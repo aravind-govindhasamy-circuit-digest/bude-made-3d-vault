@@ -1,0 +1,553 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 2000" width="100%" height="100%">
+  <defs>
+    <!-- Background Grid -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e0e0e0" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="sub-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f0f0f0" stroke-width="0.5"/>
+    </pattern>
+    <pattern id="tile-pat" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="none" stroke="#e5e5e5" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="hatch-pat" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#111111" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="wood-pat" width="8" height="40" patternUnits="userSpaceOnUse">
+      <rect width="8" height="40" fill="none" stroke="#cccccc" stroke-width="0.5"/>
+    </pattern>
+
+    <!-- Markers -->
+    <marker id="dim-tick" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <line x1="2" y1="8" x2="8" y2="2" stroke="#000000" stroke-width="2"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <style>
+    /* Pure Black & White CAD Styling */
+    .bg { fill: #ffffff; }
+    .plinth { fill: #fcfcfc; stroke: #000000; stroke-width: 2; }
+    .room-floor { fill: #ffffff; stroke: #e0e0e0; stroke-width: 0.8; }
+    .porch-floor { fill: #fafafa; stroke: #000000; stroke-width: 1.5; }
+    .stair-floor { fill: #f5f5f5; stroke: #000000; stroke-width: 1.2; }
+    .pooja-floor { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+    .wash-floor { fill: #f8f8f8; stroke: #000000; stroke-width: 1.2; }
+    
+    /* Walls & Partitions (Solid Black CAD) */
+    .wall-solid { fill: #111111; stroke: #000000; stroke-width: 1.5; }
+    
+    /* Doors & Windows */
+    .window-line { stroke: #000000; stroke-width: 4; stroke-linecap: square; }
+    .window-glass { stroke: #666666; stroke-width: 1.5; stroke-dasharray: 6,3; }
+    .door-panel { stroke: #000000; stroke-width: 3; stroke-linecap: round; }
+    .door-swing { fill: none; stroke: #444444; stroke-width: 1.2; stroke-dasharray: 4,4; }
+
+    /* Furniture & Fixtures */
+    .furniture-outline { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+    .furniture-detail { fill: none; stroke: #555555; stroke-width: 1.2; }
+    .car-outline { fill: #ffffff; stroke: #000000; stroke-width: 2; }
+    .sanitary-outline { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+
+    /* Typography */
+    .title-main { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-size: 26px; font-weight: 800; fill: #000000; letter-spacing: 2.5px; }
+    .title-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; fill: #444444; letter-spacing: 1px; }
+    .room-title { font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #000000; letter-spacing: 0.8px; }
+    .room-dim { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; fill: #222222; }
+    .room-sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 500; fill: #666666; }
+    .dim-line { stroke: #000000; stroke-width: 1; }
+    .dim-text { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; fill: #000000; }
+    .stair-arrow { stroke: #000000; stroke-width: 1.8; fill: none; }
+  </style>
+
+  <!-- Clean Canvas Background -->
+  <rect width="100%" height="100%" class="bg"/>
+  <rect width="100%" height="100%" fill="url(#sub-grid)"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <!-- ==================== TITLE BLOCK (CLEAN B&W) ==================== -->
+  <g transform="translate(80, 45)">
+    <rect x="0" y="0" width="1490" height="90" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <line x1="0" y1="84" x2="1490" y2="84" stroke="#000000" stroke-width="1"/>
+    
+    <text x="30" y="38" class="title-main">HOUSE PLAN DESIGN <tspan font-size="16" font-weight="500">// ARCHITECTURAL CAD BLUEPRINT</tspan></text>
+    <text x="30" y="65" class="title-sub">FRONT CAR PORCH &bull; DOG-LEGGED STEPS &bull; CENTRAL POOJA &amp; GRAND HALL &bull; KITCHEN + STORE + WASH AREA &bull; DUAL 4-ZONE SPA SUITES &bull; PURE B&amp;W SPECIFICATION</text>
+
+    <g transform="translate(1180, 18)">
+      <text x="0" y="16" class="dim-text">TOTAL AREA: 275 M² (2,960 SQ.FT)</text>
+      <text x="0" y="34" class="dim-text">STYLE: ARCHITECTURAL MONOCHROME</text>
+      <text x="0" y="52" class="dim-text">SCALE: 1:100 / METRIC &amp; IMPERIAL</text>
+    </g>
+  </g>
+
+  <!-- ==================== MAIN ESTATE PLAN (B&W CAD) ==================== -->
+  <g id="main-cad-plan" transform="translate(120, 170)">
+
+    <!-- Outer Perimeter Boundary & Plinth -->
+    <rect x="40" y="40" width="1380" height="1520" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>
+
+    <!-- ==================== 1. FRONT CAR PORCH (PORTICO) ==================== -->
+    <!-- Positioned Front-Left (11'-2" x 16'-0" / 3.4m x 4.8m) -->
+    <g id="car-porch">
+      <rect x="50" y="1050" width="360" height="500" class="porch-floor"/>
+      
+      <!-- Gate Line & Entrance Sills -->
+      <line x1="50" y1="1550" x2="410" y2="1550" stroke="#000000" stroke-width="3" stroke-dasharray="10,6"/>
+      <text x="210" y="1575" text-anchor="middle" class="room-title">GATE ENTRANCE</text>
+
+      <!-- Executive Car Top-View Silhouette -->
+      <g transform="translate(130, 1130)">
+        <!-- Car Body -->
+        <rect x="0" y="0" width="200" height="360" rx="35" class="car-outline"/>
+        <!-- Windshields -->
+        <path d="M 25 90 Q 100 70 175 90 L 165 140 Q 100 130 35 140 Z" fill="#f0f0f0" stroke="#000000" stroke-width="1.5"/>
+        <path d="M 30 260 Q 100 245 170 260 L 175 305 Q 100 295 25 305 Z" fill="#f0f0f0" stroke="#000000" stroke-width="1.5"/>
+        <!-- Panoramic Glass Roof -->
+        <rect x="40" y="150" width="120" height="100" rx="10" fill="#f7f7f7" stroke="#000000" stroke-width="1.2"/>
+        <!-- Side Mirrors -->
+        <polygon points="-8,105 0,100 0,120 -8,115" class="car-outline"/>
+        <polygon points="208,105 200,100 200,120 208,115" class="car-outline"/>
+        <!-- Headlights & Taillights -->
+        <rect x="18" y="5" width="30" height="8" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+        <rect x="152" y="5" width="30" height="8" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+        <rect x="20" y="348" width="32" height="8" rx="2" fill="#333333"/>
+        <rect x="148" y="348" width="32" height="8" rx="2" fill="#333333"/>
+      </g>
+
+      <text x="230" y="1085" text-anchor="middle" class="room-title">COVERED CAR PORCH</text>
+      <text x="230" y="1105" text-anchor="middle" class="room-dim">12'-0" &times; 16'-6" (3.6m &times; 5.0m)</text>
+    </g>
+
+    <!-- ==================== 2. DOG-LEGGED STEPS (STAIRCASE) ==================== -->
+    <!-- Positioned directly behind Porch on Left Flank -->
+    <g id="stairs-steps" transform="translate(50, 680)">
+      <rect x="0" y="0" width="360" height="360" class="stair-floor"/>
+      <rect x="0" y="0" width="360" height="360" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- Central Well / Handrail Divider -->
+      <rect x="165" y="10" width="30" height="340" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+
+      <!-- Flight 1 Treads (Going Up South to North) -->
+      <g id="flight-1">
+        <line x1="0" y1="35" x2="165" y2="35" stroke="#000000" stroke-width="1.2"/>
+        <line x1="0" y1="70" x2="165" y2="70" stroke="#000000" stroke-width="1.2"/>
+        <line x1="0" y1="105" x2="165" y2="105" stroke="#000000" stroke-width="1.2"/>
+        <line x1="0" y1="140" x2="165" y2="140" stroke="#000000" stroke-width="1.2"/>
+        <line x1="0" y1="175" x2="165" y2="175" stroke="#000000" stroke-width="1.2"/>
+        <line x1="0" y1="210" x2="165" y2="210" stroke="#000000" stroke-width="1.2"/>
+        <line x1="0" y1="245" x2="165" y2="245" stroke="#000000" stroke-width="1.2"/>
+        <line x1="0" y1="280" x2="165" y2="280" stroke="#000000" stroke-width="1.2"/>
+        <line x1="0" y1="315" x2="165" y2="315" stroke="#000000" stroke-width="1.2"/>
+
+        <!-- Arrow Flight 1 -->
+        <path d="M 80,335 L 80,45" class="stair-arrow" marker-end="url(#arrow)"/>
+        <text x="65" y="348" class="dim-text">UP</text>
+      </g>
+
+      <!-- Flight 2 Treads (Going Up North to South) -->
+      <g id="flight-2">
+        <line x1="195" y1="35" x2="360" y2="35" stroke="#000000" stroke-width="1.2"/>
+        <line x1="195" y1="70" x2="360" y2="70" stroke="#000000" stroke-width="1.2"/>
+        <line x1="195" y1="105" x2="360" y2="105" stroke="#000000" stroke-width="1.2"/>
+        <line x1="195" y1="140" x2="360" y2="140" stroke="#000000" stroke-width="1.2"/>
+        <line x1="195" y1="175" x2="360" y2="175" stroke="#000000" stroke-width="1.2"/>
+        <line x1="195" y1="210" x2="360" y2="210" stroke="#000000" stroke-width="1.2"/>
+        <line x1="195" y1="245" x2="360" y2="245" stroke="#000000" stroke-width="1.2"/>
+        <line x1="195" y1="280" x2="360" y2="280" stroke="#000000" stroke-width="1.2"/>
+        <line x1="195" y1="315" x2="360" y2="315" stroke="#000000" stroke-width="1.2"/>
+
+        <!-- Arrow Flight 2 -->
+        <path d="M 280,45 L 280,335" class="stair-arrow" marker-end="url(#arrow)"/>
+        <text x="270" y="348" class="dim-text">UP</text>
+      </g>
+
+      <!-- Mid-Landing -->
+      <rect x="0" y="0" width="360" height="35" fill="#f0f0f0" stroke="#000000" stroke-width="1.2"/>
+      <text x="180" y="23" text-anchor="middle" class="room-sub">MID-LANDING</text>
+    </g>
+
+    <!-- Steps Label -->
+    <text x="230" y="660" text-anchor="middle" class="room-title">DOG-LEGGED STEPS</text>
+    <text x="230" y="675" text-anchor="middle" class="room-dim">12'-0" &times; 12'-0" (3.6m &times; 3.6m)</text>
+
+    <!-- ==================== 3. GRAND ENTRANCE FOYER ==================== -->
+    <g id="entrance-foyer" transform="translate(420, 1260)">
+      <rect x="0" y="0" width="220" height="280" class="room-floor"/>
+      <text x="110" y="120" text-anchor="middle" class="room-title">FOYER</text>
+      <text x="110" y="140" text-anchor="middle" class="room-dim">7'-4" &times; 9'-4"</text>
+      <text x="110" y="160" text-anchor="middle" class="room-sub">Teak Double Doors</text>
+
+      <!-- Main Arrival Double Door D01 -->
+      <path d="M 0,280 L 0,220" class="door-panel"/>
+      <path d="M 0,280 A 60,60 0 0,1 60,280" class="door-swing"/>
+      <text x="75" y="275" class="dim-text">D01</text>
+    </g>
+
+    <!-- ==================== 4. GRAND CENTRAL HALL (LIVING & LOUNGE) ==================== -->
+    <!-- Center Hall (18'-0" x 24'-0" / 5.5m x 7.3m) -->
+    <g id="central-hall" transform="translate(420, 560)">
+      <rect x="0" y="0" width="520" height="690" class="room-floor"/>
+      <rect x="0" y="0" width="520" height="690" fill="url(#tile-pat)" opacity="0.4"/>
+
+      <!-- Large L-Shaped Sectional Sofa (matching reference!) -->
+      <g transform="translate(240, 160)">
+        <!-- Horizontal Section -->
+        <rect x="0" y="0" width="240" height="75" rx="6" class="furniture-outline"/>
+        <!-- Vertical Return Section -->
+        <rect x="165" y="75" width="75" height="230" rx="6" class="furniture-outline"/>
+        <!-- Cushions & Stitching Lines -->
+        <line x1="80" y1="0" x2="80" y2="75" class="furniture-detail"/>
+        <line x1="165" y1="0" x2="165" y2="75" class="furniture-detail"/>
+        <line x1="165" y1="150" x2="240" y2="150" class="furniture-detail"/>
+        <line x1="165" y1="225" x2="240" y2="225" class="furniture-detail"/>
+      </g>
+
+      <!-- Circular Coffee Table & Nested Side Tables -->
+      <circle cx="160" cy="280" r="45" class="furniture-outline"/>
+      <circle cx="95" cy="305" r="24" class="furniture-outline"/>
+      
+      <!-- Modern Lounge Armchairs (angled toward table) -->
+      <g transform="translate(70, 180) rotate(35)">
+        <rect x="0" y="0" width="45" height="42" rx="5" class="furniture-outline"/>
+        <line x1="0" y1="12" x2="45" y2="12" class="furniture-detail"/>
+      </g>
+      <g transform="translate(130, 360) rotate(-25)">
+        <rect x="0" y="0" width="45" height="42" rx="5" class="furniture-outline"/>
+        <line x1="0" y1="12" x2="45" y2="12" class="furniture-detail"/>
+      </g>
+
+      <!-- TV & Media Console Floating Credenza -->
+      <rect x="160" y="550" width="220" height="28" rx="3" class="furniture-outline"/>
+      <rect x="190" y="556" width="160" height="8" fill="#111111"/>
+      <text x="270" y="600" text-anchor="middle" class="room-sub">MEDIA ENTERTAINMENT WALL</text>
+
+      <!-- Hall Typography -->
+      <text x="210" y="90" text-anchor="middle" class="room-title">GRAND CENTRAL HALL</text>
+      <text x="210" y="112" text-anchor="middle" class="room-dim">18'-0" &times; 23'-6" (5.5m &times; 7.2m)</text>
+      <text x="210" y="130" text-anchor="middle" class="room-sub">Spacious Reception &amp; Family Living</text>
+    </g>
+
+    <!-- ==================== 5. SACRED POOJA MANDIR ==================== -->
+    <!-- Positioned Centrally Facing Hall (Auspicious Core) -->
+    <g id="pooja-room" transform="translate(420, 240)">
+      <rect x="0" y="0" width="180" height="220" class="pooja-floor"/>
+      <rect x="0" y="0" width="180" height="220" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- Marble Mandir Altar Pedestal -->
+      <rect x="25" y="25" width="130" height="50" rx="3" class="furniture-outline"/>
+      <!-- Sacred Diya Lamps -->
+      <circle cx="50" cy="50" r="10" class="sanitary-outline"/>
+      <circle cx="130" cy="50" r="10" class="sanitary-outline"/>
+      <circle cx="90" cy="50" r="14" fill="#000000"/>
+      <circle cx="90" cy="50" r="8" fill="#ffffff"/>
+
+      <text x="90" y="130" text-anchor="middle" class="room-title">POOJA</text>
+      <text x="90" y="150" text-anchor="middle" class="room-dim">6'-0" &times; 7'-4"</text>
+      <text x="90" y="168" text-anchor="middle" class="room-sub">Ishanya Altar</text>
+
+      <!-- Brass Bell Doorway Swing D08 -->
+      <path d="M 50,220 L 50,175" class="door-panel"/>
+      <path d="M 50,220 A 45,45 0 0,1 95,220" class="door-swing"/>
+      <text x="105" y="215" class="dim-text">D08</text>
+    </g>
+
+    <!-- ==================== 6. STORE ROOM / CHEF'S PANTRY ==================== -->
+    <!-- Adjacent to Pooja & Kitchen (4'-0" x 7'-4" / 1.3m x 2.2m) -->
+    <g id="store-room" transform="translate(610, 240)">
+      <rect x="0" y="0" width="140" height="220" class="room-floor"/>
+      <rect x="0" y="0" width="140" height="220" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- Full-Length Deep Storage Shelving -->
+      <rect x="10" y="10" width="40" height="200" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line x1="30" y1="10" x2="30" y2="210" stroke="#999999" stroke-width="1"/>
+
+      <text x="75" y="115" text-anchor="middle" class="room-title">STORE</text>
+      <text x="75" y="135" text-anchor="middle" class="room-dim">4'-8" &times; 7'-4"</text>
+      <text x="75" y="152" text-anchor="middle" class="room-sub">Pantry</text>
+
+      <!-- Door D09 from Kitchen -->
+      <path d="M 140,180 L 95,180" class="door-panel"/>
+      <path d="M 140,180 A 45,45 0 0,0 140,135" class="door-swing"/>
+      <text x="105" y="170" class="dim-text">D09</text>
+    </g>
+
+    <!-- ==================== 7. CHEF'S KITCHEN SUITE ==================== -->
+    <!-- Modular Modern Kitchen (10'-0" x 14'-0" / 3.0m x 4.2m) -->
+    <g id="kitchen-suite" transform="translate(760, 240)">
+      <rect x="0" y="0" width="310" height="300" class="room-floor"/>
+      <rect x="0" y="0" width="310" height="300" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- Continuous L-Shaped Granite Cooking Counter -->
+      <rect x="10" y="10" width="290" height="60" class="furniture-outline"/>
+      <rect x="240" y="70" width="60" height="220" class="furniture-outline"/>
+
+      <!-- Undermount Double Stainless Sink with Drainboard -->
+      <g transform="translate(50, 18)">
+        <rect x="0" y="0" width="85" height="42" rx="4" class="sanitary-outline"/>
+        <line x1="42" y1="0" x2="42" y2="42" class="sanitary-outline"/>
+        <circle cx="21" cy="21" r="5" fill="#333333"/>
+        <circle cx="63" cy="21" r="5" fill="#333333"/>
+      </g>
+
+      <!-- 4-Burner Glass Induction Cooktop -->
+      <g transform="translate(248, 110)">
+        <rect x="0" y="0" width="44" height="75" rx="3" fill="#111111"/>
+        <circle cx="15" cy="20" r="9" fill="#ffffff" stroke="#000000"/>
+        <circle cx="30" cy="20" r="7" fill="#ffffff" stroke="#000000"/>
+        <circle cx="15" cy="55" r="7" fill="#ffffff" stroke="#000000"/>
+        <circle cx="30" cy="55" r="9" fill="#ffffff" stroke="#000000"/>
+      </g>
+
+      <!-- Kitchen Island / Serving Counter Bar -->
+      <rect x="10" y="240" width="180" height="50" rx="4" class="furniture-outline"/>
+      <circle cx="45" cy="265" r="14" class="furniture-outline"/>
+      <circle cx="95" cy="265" r="14" class="furniture-outline"/>
+      <circle cx="145" cy="265" r="14" class="furniture-outline"/>
+
+      <text x="120" y="130" text-anchor="middle" class="room-title">MODULAR KITCHEN</text>
+      <text x="120" y="150" text-anchor="middle" class="room-dim">10'-4" &times; 10'-0" (3.2m &times; 3.0m)</text>
+      <text x="120" y="168" text-anchor="middle" class="room-sub">Island + Prep Counters</text>
+    </g>
+
+    <!-- ==================== 8. REAR WASH AREA / UTILITY YARD ==================== -->
+    <!-- Positioned across the rear (14'-0" x 5'-6" / 4.2m x 1.7m) -->
+    <g id="wash-area" transform="translate(610, 50)">
+      <rect x="0" y="0" width="460" height="180" class="wash-floor"/>
+      <rect x="0" y="0" width="460" height="180" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- Utility Wash Tub & Laundry Washing Machine Base -->
+      <rect x="20" y="20" width="80" height="50" rx="3" class="sanitary-outline"/>
+      <circle cx="60" cy="45" r="12" fill="#e0e0e0" stroke="#000000" stroke-width="1.5"/>
+      <circle cx="60" cy="45" r="6" fill="#111111"/>
+
+      <rect x="120" y="20" width="70" height="50" rx="3" class="furniture-outline"/>
+      <text x="155" y="50" text-anchor="middle" class="room-sub">WASHER</text>
+
+      <text x="280" y="85" text-anchor="middle" class="room-title">WASH AREA &amp; UTILITY</text>
+      <text x="280" y="105" text-anchor="middle" class="room-dim">15'-4" &times; 6'-0" (4.6m &times; 1.8m)</text>
+      <text x="280" y="125" text-anchor="middle" class="room-sub">Direct Exterior Service Access &bull; Zero Bath Proximity</text>
+
+      <!-- Exterior Service Door D10 -->
+      <path d="M 460,110 L 405,110" class="door-panel"/>
+      <path d="M 460,110 A 55,55 0 0,0 460,55" class="door-swing"/>
+      <text x="415" y="100" class="dim-text">D10</text>
+    </g>
+
+    <!-- ==================== 9. MASTER SUITE 2 (FRONT-RIGHT) ==================== -->
+    <!-- Bedroom 2 with Walk-in Wardrobe and 4-Division Spa Bathroom! -->
+    <g id="suite-2" transform="translate(950, 960)">
+      <!-- Bedroom Space -->
+      <rect x="0" y="0" width="460" height="340" class="room-floor"/>
+      <rect x="0" y="0" width="460" height="340" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- King Size Bed with Pillows & Side Tables -->
+      <g transform="translate(180, 50)">
+        <rect x="0" y="0" width="240" height="230" rx="8" class="furniture-outline"/>
+        <rect x="18" y="15" width="90" height="50" rx="6" class="furniture-outline"/>
+        <rect x="132" y="15" width="90" height="50" rx="6" class="furniture-outline"/>
+        <line x1="0" y1="80" x2="240" y2="80" class="furniture-detail"/>
+        <!-- Side Tables -->
+        <rect x="-42" y="20" width="35" height="45" rx="3" class="furniture-outline"/>
+        <rect x="247" y="20" width="35" height="45" rx="3" class="furniture-outline"/>
+      </g>
+
+      <!-- TV Console -->
+      <rect x="20" y="120" width="22" height="140" rx="2" class="furniture-outline"/>
+
+      <text x="100" y="80" class="room-title">BEDROOM 2</text>
+      <text x="100" y="100" class="room-dim">15'-0" &times; 11'-2"</text>
+      <text x="100" y="118" class="room-sub">Guest Master Suite</text>
+
+      <!-- Clear Entry Door D05 from Central Gallery -->
+      <path d="M 0,280 L 55,280" class="door-panel"/>
+      <path d="M 0,280 A 55,55 0 0,1 0,225" class="door-swing"/>
+      <text x="15" y="265" class="dim-text">D05</text>
+    </g>
+
+    <!-- Suite 2: Walk-In Wardrobe / Dressing Room -->
+    <g id="suite-2-dress" transform="translate(1220, 1310)">
+      <rect x="0" y="0" width="190" height="230" class="room-floor"/>
+      <rect x="0" y="0" width="190" height="230" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <rect x="15" y="15" width="160" height="40" class="furniture-outline"/>
+      <line x1="55" y1="15" x2="55" y2="55" class="furniture-detail"/>
+      <line x1="115" y1="15" x2="115" y2="55" class="furniture-detail"/>
+
+      <text x="95" y="115" text-anchor="middle" class="room-title">DRESS</text>
+      <text x="95" y="135" text-anchor="middle" class="room-dim">6'-4" &times; 7'-8"</text>
+      <text x="95" y="152" text-anchor="middle" class="room-sub">Wardrobe</text>
+    </g>
+
+    <!-- Suite 2: 4-Division Spa Bathroom (Tub + Shower + WC + Dual Mirrors!) -->
+    <g id="suite-2-bath" transform="translate(950, 1310)">
+      <rect x="0" y="0" width="260" height="230" class="room-floor"/>
+      <rect x="0" y="0" width="260" height="230" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- 1. Freestanding Soaking Bathtub -->
+      <rect x="15" y="15" width="100" height="55" rx="20" class="sanitary-outline"/>
+      <circle cx="65" cy="42" r="5" fill="#000000"/>
+
+      <!-- 2. Wet Walk-in Rain Shower Cubicle -->
+      <rect x="130" y="15" width="115" height="75" fill="#f8f8f8" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,2"/>
+      <circle cx="185" cy="50" r="14" class="sanitary-outline"/>
+      <circle cx="185" cy="50" r="5" fill="#000000"/>
+
+      <!-- 3. Enclosed Water Closet (WC) -->
+      <rect x="15" y="140" width="75" height="75" class="sanitary-outline"/>
+      <ellipse cx="52" cy="180" rx="16" ry="22" class="sanitary-outline"/>
+      <rect x="36" y="148" width="32" height="14" rx="2" class="sanitary-outline"/>
+
+      <!-- 4. Dry Vanity with 2 MIRRORS FOR COUPLES -->
+      <rect x="110" y="140" width="135" height="75" class="furniture-outline"/>
+      <!-- Mirror 1 & Basin 1 -->
+      <rect x="120" y="142" width="50" height="8" rx="2" fill="#111111"/>
+      <ellipse cx="145" cy="178" rx="15" ry="12" class="sanitary-outline"/>
+      <!-- Mirror 2 & Basin 2 -->
+      <rect x="185" y="142" width="50" height="8" rx="2" fill="#111111"/>
+      <ellipse cx="210" cy="178" rx="15" ry="12" class="sanitary-outline"/>
+
+      <text x="130" y="115" text-anchor="middle" class="room-sub">4-ZONE SPA BATH (DUAL MIRRORS)</text>
+    </g>
+
+    <!-- ==================== 10. MAIN MASTER BEDROOM SUITE 1 (16' x 16') ==================== -->
+    <!-- Positioned Rear-West (Auspicious Nairutya / SW Zone) -->
+    <g id="suite-1-master" transform="translate(50, 50)">
+      <rect x="0" y="0" width="480" height="480" class="room-floor"/>
+      <rect x="0" y="0" width="480" height="480" fill="none" stroke="#000000" stroke-width="2"/>
+
+      <!-- Palatial King Size Bed -->
+      <g transform="translate(110, 40)">
+        <rect x="0" y="0" width="260" height="250" rx="8" class="furniture-outline"/>
+        <rect x="20" y="15" width="100" height="55" rx="6" class="furniture-outline"/>
+        <rect x="140" y="15" width="100" height="55" rx="6" class="furniture-outline"/>
+        <line x1="0" y1="90" x2="260" y2="90" class="furniture-detail"/>
+        <!-- Nightstands -->
+        <rect x="-48" y="20" width="40" height="50" rx="3" class="furniture-outline"/>
+        <rect x="268" y="20" width="40" height="50" rx="3" class="furniture-outline"/>
+      </g>
+
+      <!-- Master Lounge Seating & Media Wall -->
+      <rect x="80" y="380" width="320" height="30" rx="3" class="furniture-outline"/>
+      <rect x="140" y="387" width="200" height="8" fill="#111111"/>
+
+      <text x="240" y="330" text-anchor="middle" class="room-title">MAIN MASTER BEDROOM</text>
+      <text x="240" y="352" text-anchor="middle" class="room-dim">16'-0" &times; 16'-0" (4.88m &times; 4.88m)</text>
+      <text x="240" y="370" text-anchor="middle" class="room-sub">Pradhana Perumuri &bull; Nairutya Master Suite</text>
+    </g>
+
+    <!-- Suite 1: Walk-In Dressing Room -->
+    <g id="suite-1-dress" transform="translate(50, 540)">
+      <rect x="0" y="0" width="160" height="130" class="room-floor"/>
+      <rect x="0" y="0" width="160" height="130" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <rect x="10" y="10" width="140" height="30" class="furniture-outline"/>
+      <text x="80" y="75" text-anchor="middle" class="room-title">WALK-IN DRESS</text>
+      <text x="80" y="95" text-anchor="middle" class="room-dim">5'-4" &times; 4'-4"</text>
+    </g>
+
+    <!-- Suite 1: 4-Division Luxury Spa Bath (Tub + Shower + WC + Dual Mirrors!) -->
+    <g id="suite-1-bath" transform="translate(220, 540)">
+      <rect x="0" y="0" width="190" height="130" class="room-floor"/>
+      <rect x="0" y="0" width="190" height="130" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- Bathtub -->
+      <rect x="10" y="10" width="70" height="42" rx="14" class="sanitary-outline"/>
+      <!-- Rain Shower -->
+      <rect x="90" y="10" width="90" height="50" fill="#f8f8f8" stroke="#000000" stroke-width="1.2" stroke-dasharray="4,2"/>
+      <circle cx="135" cy="35" r="10" class="sanitary-outline"/>
+      <!-- WC -->
+      <ellipse cx="40" cy="95" rx="14" ry="18" class="sanitary-outline"/>
+      <!-- Dual Vanity Mirrors -->
+      <rect x="90" y="70" width="90" height="50" class="furniture-outline"/>
+      <rect x="96" y="72" width="35" height="6" fill="#111111"/>
+      <rect x="139" y="72" width="35" height="6" fill="#111111"/>
+      <circle cx="113" cy="95" r="8" class="sanitary-outline"/>
+      <circle cx="156" cy="95" r="8" class="sanitary-outline"/>
+    </g>
+
+    <!-- ==================== 11. GRAND DINING & GAMING / THEATRE ==================== -->
+    <!-- Grand Dining (Mid-West, Opening to Veranda) -->
+    <g id="dining-room" transform="translate(1080, 560)">
+      <rect x="0" y="0" width="330" height="380" class="room-floor"/>
+      <rect x="0" y="0" width="330" height="380" fill="none" stroke="#000000" stroke-width="1.8"/>
+
+      <!-- 8-Seater Solid Teak Dining Table -->
+      <g transform="translate(60, 100)">
+        <rect x="0" y="0" width="210" height="110" rx="6" class="furniture-outline"/>
+        <!-- 8 Chairs -->
+        <rect x="25" y="-30" width="38" height="25" rx="3" class="furniture-outline"/>
+        <rect x="85" y="-30" width="38" height="25" rx="3" class="furniture-outline"/>
+        <rect x="145" y="-30" width="38" height="25" rx="3" class="furniture-outline"/>
+        <rect x="25" y="115" width="38" height="25" rx="3" class="furniture-outline"/>
+        <rect x="85" y="115" width="38" height="25" rx="3" class="furniture-outline"/>
+        <rect x="145" y="115" width="38" height="25" rx="3" class="furniture-outline"/>
+        <rect x="-30" y="35" width="25" height="38" rx="3" class="furniture-outline"/>
+        <rect x="215" y="35" width="25" height="38" rx="3" class="furniture-outline"/>
+      </g>
+
+      <text x="165" y="50" text-anchor="middle" class="room-title">GRAND DINING HALL</text>
+      <text x="165" y="70" text-anchor="middle" class="room-dim">11'-0" &times; 12'-6"</text>
+      <text x="165" y="280" text-anchor="middle" class="room-sub">Direct Open Kitchen &amp; Garden Access</text>
+    </g>
+
+    <!-- ==================== EXTERIOR SOLID WALLS & OPENINGS (B&W) ==================== -->
+    <!-- Heavy Solid Black Wall Contours -->
+    <!-- Outer Walls (T = 240mm) -->
+    <rect x="40" y="40" width="1380" height="1520" fill="none" stroke="#000000" stroke-width="14"/>
+
+    <!-- Windows (Outer Walls) -->
+    <!-- W01 Front Porch East Window -->
+    <line x1="1200" y1="1560" x2="1360" y2="1560" class="window-line"/>
+    <line x1="1200" y1="1560" x2="1360" y2="1560" class="window-glass"/>
+    <text x="1280" y="1585" class="dim-text">W01</text>
+
+    <!-- W02 Bedroom 2 East Window -->
+    <line x1="1420" y1="1080" x2="1420" y2="1240" class="window-line"/>
+    <line x1="1420" y1="1080" x2="1420" y2="1240" class="window-glass"/>
+    <text x="1435" y="1165" class="dim-text">W02</text>
+
+    <!-- W03 Dining East Window -->
+    <line x1="1420" y1="680" x2="1420" y2="840" class="window-line"/>
+    <line x1="1420" y1="680" x2="1420" y2="840" class="window-glass"/>
+    <text x="1435" y="765" class="dim-text">W03</text>
+
+    <!-- W04 Kitchen Rear Window -->
+    <line x1="860" y1="40" x2="1020" y2="40" class="window-line"/>
+    <line x1="860" y1="40" x2="1020" y2="40" class="window-glass"/>
+    <text x="940" y="25" class="dim-text">W04</text>
+
+    <!-- W05 Master Bedroom 1 Rear Window -->
+    <line x1="180" y1="40" x2="340" y2="40" class="window-line"/>
+    <line x1="180" y1="40" x2="340" y2="40" class="window-glass"/>
+    <text x="260" y="25" class="dim-text">W05</text>
+
+    <!-- W06 Master Suite 1 West Window -->
+    <line x1="40" y1="180" x2="40" y2="340" class="window-line"/>
+    <line x1="40" y1="180" x2="40" y2="340" class="window-glass"/>
+    <text x="10" y="265" class="dim-text">W06</text>
+
+    <!-- W07 Staircase Window -->
+    <line x1="40" y1="800" x2="40" y2="940" class="window-line"/>
+    <line x1="40" y1="800" x2="40" y2="940" class="window-glass"/>
+    <text x="10" y="875" class="dim-text">W07</text>
+
+  </g>
+
+  <!-- ==================== COMPASS & SIGN-OFF BLOCK ==================== -->
+  <g transform="translate(1450, 1820)">
+    <circle cx="50" cy="50" r="35" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <polygon points="50,22 62,50 50,45" fill="#000000"/>
+    <polygon points="50,22 38,50 50,45" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    <polygon points="50,78 62,50 50,55" fill="#cccccc" stroke="#000000" stroke-width="1.2"/>
+    <polygon points="50,78 38,50 50,55" fill="#000000"/>
+    <text x="50" y="14" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="16" fill="#000000">N</text>
+  </g>
+
+  <!-- Architect Stamp -->
+  <g transform="translate(80, 1830)">
+    <text x="0" y="20" class="title-sub" fill="#000000">ARCHITECTURE &bull; INTERIOR &bull; DESIGNER</text>
+    <text x="0" y="38" class="room-sub">BUDE MADE 3D VAULT // PURE MONOCHROME ARCHITECTURAL SPECIFICATION // REV 4.0</text>
+  </g>
+</svg>

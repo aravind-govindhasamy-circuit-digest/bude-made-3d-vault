@@ -57,6 +57,9 @@ bude-made-3d-vault/
 │   ├── 02-particle-nebula/       # GPU particle simulation & turbulence
 │   └── 03-holographic-shader/    # Rim-lighting & holographic GLSL shaders
 │
+├── projects/                     # Standalone CAD & architectural design packages
+│   └── tropical-courtyard-villa/ # Kerala vernacular villa: 3D WebGL viewer, OpenSCAD CAD & 2D blueprint
+│
 ├── renders/                      # Stills, turntable clips & wireframe breakdowns
 │
 ├── index.html                    # Interactive 3D Web Vault & Build Plate Viewer
