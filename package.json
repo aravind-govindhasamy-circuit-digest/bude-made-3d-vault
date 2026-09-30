@@ -1,0 +1,21 @@
+{
+  "name": "bude-made-3d-vault",
+  "version": "1.0.0",
+  "description": "Personal 3D laboratory, asset collections, real-time experiments, and interactive model vault.",
+  "scripts": {
+    "start": "npx -y serve . -l 3000",
+    "dev": "npx -y serve . -l 3000",
+    "preview": "npx -y serve . -l 3000"
+  },
+  "keywords": [
+    "3d",
+    "threejs",
+    "blender",
+    "webgl",
+    "gltf",
+    "vault",
+    "experiments"
+  ],
+  "author": "bude",
+  "license": "MIT"
+}

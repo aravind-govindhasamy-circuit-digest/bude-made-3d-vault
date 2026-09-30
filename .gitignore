@@ -1,0 +1,82 @@
+# ==========================================
+# Bude Made 3D Vault - Git Ignore Rules
+# Optimized for 3D Art, DCC Tools & WebGL
+# ==========================================
+
+# --- Blender ---
+*.blend1
+*.blend2
+*.blend@
+*.blend[0-9]
+*.autosave.blend
+.blend.swp
+
+# --- Maya & 3ds Max ---
+*.mb~
+*.ma~
+*.swatches
+*.bak
+*.max.bak
+autoback/
+
+# --- Cinema 4D & ZBrush ---
+*.c4d~
+*.ZPR.bak
+*.ZTL.bak
+QuickSave/
+
+# --- Substance 3D ---
+*.spp.bak
+*.sbs.bak
+*.sbsar.bak
+.substance/
+
+# --- Houdini & Simulation Caches ---
+*.hip.bak
+*.hipnc.bak
+cache/
+geo_cache/
+bphys/
+*.bphys
+*.vdb
+sim_cache/
+
+# --- Unity & Unreal Temporary Files ---
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+Saved/
+Intermediate/
+DerivedDataCache/
+
+# --- Render Outputs & Intermediate Sequences (Optional) ---
+# Uncomment if you want to exclude local high-res multi-gigabyte render caches:
+# renders/raw/
+# *.exr
+# *.dng
+# *.raw
+
+# --- Operating System Files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# --- Node / Web Dev ---
+node_modules/
+dist/
+.cache/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env.local
+.env.*.local

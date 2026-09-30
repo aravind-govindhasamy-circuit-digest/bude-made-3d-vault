@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bude Made 3D Vault | 3D Experiments & Collections</title>
+  <meta name="description" content="Personal repository and real-time interactive laboratory for 3D experiments, models, and material collections.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Import map for modern Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-cube">
+          <div class="cube-inner"></div>
+        </div>
+        <div class="brand-text">
+          <span class="vault-badge">VAULT v1.0</span>
+          <h1>BUDE MADE <span>3D LAB</span></h1>
+        </div>
+      </div>
+
+      <div class="nav-metrics">
+        <div class="metric-item">
+          <span class="metric-dot live"></span>
+          <span class="metric-label">WebGL 2.0:</span>
+          <span class="metric-val" id="webgl-status">Active</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">FPS:</span>
+          <span class="metric-val" id="fps-counter">60</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Triangles:</span>
+          <span class="metric-val" id="poly-counter">0</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="btn-snapshot" class="btn btn-secondary" title="Capture High-Res Viewport Snapshot">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          Snapshot
+        </button>
+        <button id="btn-guide-modal" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Add 3D Asset
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <!-- 3D Interactive Stage / Viewport -->
+      <section class="viewport-section">
+        <div id="canvas-container" class="canvas-container">
+          <!-- Drop Zone Overlay -->
+          <div id="drop-overlay" class="drop-overlay">
+            <div class="drop-box">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <h3>Drop your 3D Model here</h3>
+              <p>Supports .GLB, .GLTF, or .OBJ files</p>
+            </div>
+          </div>
+
+          <!-- Scene Overlay Controls -->
+          <div class="viewport-overlay-controls">
+            <!-- Scene switcher buttons -->
+            <div class="scene-selector-pill">
+              <button class="scene-btn active" data-scene="crystal">
+                <span class="dot"></span> Cyber Crystal
+              </button>
+              <button class="scene-btn" data-scene="nebula">
+                <span class="dot"></span> Particle Nebula
+              </button>
+              <button class="scene-btn" data-scene="torus">
+                <span class="dot"></span> Chrome Torus
+              </button>
+              <button class="scene-btn" data-scene="rings">
+                <span class="dot"></span> Quantum Rings
+              </button>
+            </div>
+
+            <!-- Floating Viewport Tools -->
+            <div class="floating-tools">
+              <button id="tool-wireframe" class="tool-btn" title="Toggle Wireframe">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                <span>Wireframe</span>
+              </button>
+              <button id="tool-autorotate" class="tool-btn active" title="Toggle Turntable Rotation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                <span>Rotate</span>
+              </button>
+              <button id="tool-grid" class="tool-btn active" title="Toggle Ground Grid">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+                <span>Grid</span>
+              </button>
+              <button id="tool-theme" class="tool-btn" title="Change Environment Mood">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                <span>Lighting</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Camera Instructions -->
+          <div class="viewport-footer-hint">
+            <span>🖱️ <strong>Left Click + Drag</strong> to Orbit</span>
+            <span>•</span>
+            <span><strong>Right Click + Drag</strong> to Pan</span>
+            <span>•</span>
+            <span><strong>Scroll</strong> to Zoom</span>
+            <span>•</span>
+            <span><strong>Drag & Drop</strong> any .glb/.gltf</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vault Catalog / Sidebar Explorer -->
+      <aside class="vault-catalog">
+        <div class="catalog-header">
+          <div class="catalog-title-row">
+            <h2>Vault Index</h2>
+            <span class="catalog-count-pill" id="catalog-count">5 Items</span>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="catalog-search" placeholder="Search experiments, materials...">
+          </div>
+          <div class="category-filters" id="category-filters">
+            <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="experiments">Experiments</button>
+            <button class="filter-pill" data-filter="collections">Collections</button>
+            <button class="filter-pill" data-filter="shaders">Shaders</button>
+          </div>
+        </div>
+
+        <div class="catalog-list" id="catalog-list">
+          <!-- Dynamic cards rendered by vault.js -->
+        </div>
+
+        <div class="catalog-footer">
+          <div class="repo-tip">
+            <div class="tip-icon">📁</div>
+            <div class="tip-content">
+              <strong>Local Repo Ready</strong>
+              <p>Store your raw <code>.blend</code> and <code>.glb</code> in <code>collections/models/</code></p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modal for Adding Assets & Repo Guide -->
+    <div id="modal-guide" class="modal-backdrop hidden">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h3>⚡ Adding 3D Files to Your Vault</h3>
+          <button id="modal-close" class="modal-close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="guide-step">
+            <div class="step-num">1</div>
+            <div class="step-text">
+              <h4>Place your 3D assets in organized folders</h4>
+              <p>Copy your exported models into <code>collections/models/</code> and materials in <code>collections/materials/</code>.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-num">2</div>
+            <div class="step-text">
+              <h4>Recommended Formats</h4>
+              <p>Use <strong>.GLB</strong> for web-ready models with packed textures, and keep raw master files in <strong>.blend</strong>.</p>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-num">3</div>
+            <div class="step-text">
+              <h4>Git & Git LFS Tracking</h4>
+              <p>Your repository is pre-configured with <code>.gitattributes</code> to track binary 3D formats with Git LFS.</p>
+              <pre class="code-snippet"><code>git add collections/models/your_asset.glb
+git commit -m "feat(models): add cyberpunk drone asset"</code></pre>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="step-num">4</div>
+            <div class="step-text">
+              <h4>Drag & Drop Preview</h4>
+              <p>You can drag any <code>.glb</code> or <code>.gltf</code> right from your file explorer onto the main viewport to inspect it instantly!</p>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="modal-ok-btn" class="btn btn-primary">Got it!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="vault.js"></script>
+</body>
+</html>
