@@ -12,6 +12,7 @@
   --accent-cyan: #00f2fe;
   --accent-blue: #4facfe;
   --accent-violet: #8a2be2;
+  --accent-orange: #f97316;
   --accent-pink: #f72585;
   --accent-green: #10b981;
   --gradient-neon: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #8a2be2 100%);
@@ -46,7 +47,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Overall Layout */
 .app-layout {
   display: flex;
   flex-direction: column;
@@ -73,8 +73,8 @@ body {
 }
 
 .brand-cube {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 8px;
   background: var(--gradient-neon);
   display: flex;
@@ -89,6 +89,12 @@ body {
   background: var(--bg-primary);
   border-radius: 4px;
   transform: rotate(45deg);
+}
+
+.brand-tags {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 3px;
 }
 
 .brand-text h1 {
@@ -114,13 +120,18 @@ body {
   border-radius: 4px;
   border: 1px solid rgba(0, 242, 254, 0.25);
   display: inline-block;
-  margin-bottom: 2px;
+}
+
+.vault-badge.cad {
+  color: var(--accent-orange);
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(249, 115, 22, 0.3);
 }
 
 .nav-metrics {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   background: rgba(255, 255, 255, 0.03);
   padding: 6px 16px;
   border-radius: var(--radius-full);
@@ -142,6 +153,10 @@ body {
 .metric-val {
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.metric-val.highlight {
+  color: var(--accent-cyan);
 }
 
 .metric-dot {
@@ -197,14 +212,14 @@ body {
 /* Main Workspace */
 .main-content {
   display: grid;
-  grid-template-columns: 1fr 380px;
+  grid-template-columns: 1fr 390px;
   flex: 1;
   height: calc(100vh - 64px);
   position: relative;
   overflow: hidden;
 }
 
-/* 3D Viewport Section */
+/* 3D Viewport */
 .viewport-section {
   position: relative;
   height: 100%;
@@ -229,7 +244,7 @@ body {
 .drop-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(7, 9, 14, 0.85);
+  background: rgba(7, 9, 14, 0.88);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -255,15 +270,27 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-.drop-box svg {
+.drop-icon-row {
+  display: flex;
+  gap: 8px;
+}
+
+.format-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 242, 254, 0.15);
   color: var(--accent-cyan);
+  border: 1px solid rgba(0, 242, 254, 0.3);
 }
 
 .drop-box h3 {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
@@ -272,7 +299,7 @@ body {
   font-size: 0.9rem;
 }
 
-/* Viewport Overlay Controls */
+/* Viewport Controls */
 .viewport-overlay-controls {
   position: absolute;
   top: 20px;
@@ -301,7 +328,7 @@ body {
   background: transparent;
   border: none;
   color: var(--text-secondary);
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-radius: var(--radius-full);
   font-size: 0.8rem;
   font-weight: 600;
@@ -317,7 +344,6 @@ body {
   height: 6px;
   border-radius: 50%;
   background: var(--text-muted);
-  transition: var(--transition);
 }
 
 .scene-btn:hover {
@@ -336,7 +362,6 @@ body {
   box-shadow: 0 0 8px var(--accent-cyan);
 }
 
-/* Floating Tools */
 .floating-tools {
   display: flex;
   background: var(--bg-glass);
@@ -374,7 +399,6 @@ body {
   background: rgba(0, 242, 254, 0.12);
 }
 
-/* Viewport Footer Hint */
 .viewport-footer-hint {
   position: absolute;
   bottom: 20px;
@@ -383,7 +407,7 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(13, 18, 29, 0.65);
+  background: rgba(13, 18, 29, 0.7);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-subtle);
   padding: 6px 18px;
@@ -498,7 +522,7 @@ body {
   border-color: transparent;
 }
 
-/* Catalog Item List */
+/* Catalog Cards */
 .catalog-list {
   flex: 1;
   overflow-y: auto;
@@ -515,7 +539,7 @@ body {
   padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   transition: var(--transition);
 }
@@ -541,7 +565,7 @@ body {
   font-size: 0.95rem;
   font-weight: 700;
   color: #fff;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .card-category {
@@ -565,6 +589,19 @@ body {
   font-size: 0.8rem;
   color: var(--text-secondary);
   line-height: 1.4;
+}
+
+.card-print-specs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent-orange);
+  background: rgba(249, 115, 22, 0.08);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(249, 115, 22, 0.2);
 }
 
 .card-meta {
@@ -599,7 +636,6 @@ body {
   color: #000;
 }
 
-/* Catalog Footer */
 .catalog-footer {
   padding: 16px 20px;
   border-top: 1px solid var(--border-subtle);
@@ -637,7 +673,7 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(3, 5, 10, 0.75);
+  background: rgba(3, 5, 10, 0.78);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
@@ -657,7 +693,7 @@ body {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   width: 90%;
-  max-width: 560px;
+  max-width: 580px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
   overflow: hidden;
 }
@@ -684,15 +720,13 @@ body {
   line-height: 1;
 }
 
-.modal-close-btn:hover {
-  color: #fff;
-}
-
 .modal-body {
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  max-height: 70vh;
+  overflow-y: auto;
 }
 
 .guide-step {
@@ -774,7 +808,6 @@ body {
   pointer-events: none;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .main-content {
     grid-template-columns: 1fr;

@@ -1,24 +1,32 @@
 # 💎 bude-made-3d-vault
 
-> **A personal repository & real-time laboratory to store, document, and showcase 3D experiments, models, shader sandboxes, and asset collections.**
+> **A personal repository, CAD laboratory, and 3D printing asset vault built for Autodesk Fusion 360, OpenSCAD parametric design, real-time WebGL experiments, and printable collections.**
 
-[![WebGL 2.0](https://img.shields.io/badge/WebGL-2.0-00f2fe?style=for-the-badge&logo=webgl&logoColor=black)](https://threejs.org/)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-BUDEGlobalEnterprise%2Fbude--made--3d--vault-00f2fe?style=for-the-badge&logo=github&logoColor=black)](https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault)
+[![Fusion 360 Ready](https://img.shields.io/badge/Autodesk-Fusion_360-E56B24?style=for-the-badge&logo=autodesk&logoColor=white)](https://www.autodesk.com/products/fusion-360/)
+[![OpenSCAD Powered](https://img.shields.io/badge/OpenSCAD-Parametric_CAD-F7B600?style=for-the-badge&logo=openscad&logoColor=black)](https://openscad.org/)
+[![3D Printing Focused](https://img.shields.io/badge/3D_Printing-FDM_%26_SLA-10b981?style=for-the-badge&logo=makerbot&logoColor=white)](https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault)
 [![Three.js](https://img.shields.io/badge/Three.js-r160-8a2be2?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org/)
-[![Blender Ready](https://img.shields.io/badge/Blender-4.x-E87D0D?style=for-the-badge&logo=blender&logoColor=white)](https://www.blender.org/)
-[![Git LFS](https://img.shields.io/badge/Git_LFS-Configured-4facfe?style=for-the-badge&logo=git-lfs&logoColor=white)](https://git-lfs.com/)
+[![Git LFS](https://img.shields.io/badge/Git_LFS-Enabled-4facfe?style=for-the-badge&logo=git-lfs&logoColor=white)](https://git-lfs.com/)
 
 ---
 
 ## 🌟 Overview
 
-`bude-made-3d-vault` is an organized hub designed for 3D creators, technical artists, and creative coders. It includes:
+`bude-made-3d-vault` is an engineered workspace uniting **CAD engineering**, **3D printing workflows**, and **creative 3D experiments** under one roof:
 
-1. **Structured Asset Vault**: Clean separation for production models (`.blend`, `.glb`, `.obj`, `.fbx`), PBR materials, HDRI environments, and texture maps.
-2. **Interactive 3D Web Viewer & Lab**: A built-in real-time Three.js viewport (`index.html`) featuring:
-   - Drag-and-drop 3D model inspector (`.glb`, `.gltf`, `.obj`).
-   - Built-in procedural demo scenes (*Cyber Crystal Core*, *Particle Nebula Vortex*, *Chrome Torus Knot*, *Quantum Rings*).
-   - Wireframe inspection, ground grid, lighting mood presets, and 4K camera snapshot tool.
-3. **Optimized Git Setup**: Ready-to-use `.gitignore` (ignoring DCC auto-saves and heavy simulation caches) and `.gitattributes` (tracking binary 3D assets with Git LFS).
+1. **Autodesk Fusion 360 Integration**:
+   - Organized archive for `.f3d` native parametric files and `.step` universal boundary-representation solids for high-accuracy slicing.
+2. **OpenSCAD Parametric Code**:
+   - Code-driven 3D models (`.scad`) with customizer sliders, math-based geometries, and modular libraries. Plain-text `.scad` files feature full Git diff tracking!
+3. **3D Printing Hub (STL / 3MF / Slicer Profiles)**:
+   - Dedicated folders for functional parts, mechanical mechanisms, and electronics enclosures.
+   - Slicer presets for Bambu Studio, OrcaSlicer, PrusaSlicer, and Cura.
+4. **Interactive 3D Stage & Print Bed Inspector**:
+   - Built-in real-time Three.js viewer with drag-and-drop support for `.stl`, `.glb`, `.gltf`, and `.obj`.
+   - Visual 256&times;256 mm build plate with live bounding box measurements (`X × Y × Z mm`) to check whether a part fits your printer before slicing.
+5. **Git LFS Configured**:
+   - Automated Large File Storage tracking for `.stl`, `.3mf`, `.step`, `.f3d`, `.blend`, `.hdr`, and `.glb`.
 
 ---
 
@@ -26,78 +34,86 @@
 
 ```text
 bude-made-3d-vault/
-├── collections/                  # Curated production assets & libraries
-│   ├── models/                   # Final 3D meshes (.glb, .blend, .fbx, .obj)
-│   ├── materials/                # Procedural shaders & material presets
-│   ├── textures/                 # PBR textures (Albedo, Normal, Roughness, Metalness)
-│   └── hdri/                     # Lighting environment maps (.hdr, .exr)
+├── cad/                          # CAD engineering & parametric sources
+│   ├── fusion360/                # Autodesk Fusion 360 projects (.f3d) & .step
+│   │   ├── projects/             # Native .f3d / .f3z component archives
+│   │   └── step/                 # Universal STEP solids for high-precision slicing
+│   └── openscad/                 # Parametric code-based 3D models
+│       ├── libraries/            # Reusable OpenSCAD modules (threads, joints)
+│       └── parametric_enclosure.scad # Starter snap-fit project enclosure
 │
-├── experiments/                  # Real-time experiments, prototypes & sandboxes
+├── collections/                  # 3D printable assets & material libraries
+│   ├── 3d-printing/              # Ready-to-print production models (.3mf, .stl)
+│   │   ├── functional/           # Brackets, tool holders, wall mounts
+│   │   ├── mechanical/           # Gears, bearings, compliant mechanisms
+│   │   └── enclosures/           # Custom electronics & Raspberry Pi cases
+│   ├── slicer-profiles/          # Bambu Studio, OrcaSlicer & PrusaSlicer presets
+│   ├── models/                   # Digital assets (.glb, .blend, .obj)
+│   ├── materials/                # Procedural shaders & material setups
+│   └── hdri/                     # Lighting environment maps (.hdr)
+│
+├── experiments/                  # Creative 3D prototypes & WebGL sandboxes
 │   ├── 01-cyber-crystal/         # Procedural geometry & refraction study
 │   ├── 02-particle-nebula/       # GPU particle simulation & turbulence
 │   └── 03-holographic-shader/    # Rim-lighting & holographic GLSL shaders
 │
-├── renders/                      # Stills, turntable animations & beauty shots
-│   ├── showcase/                 # Final high-res renders (2K/4K)
-│   ├── turntables/               # 360-degree rotation video loops
-│   └── wireframes/               # Topology breakdown captures
+├── renders/                      # Stills, turntable clips & wireframe breakdowns
 │
-├── index.html                    # Interactive 3D Web Vault & Model Viewer
-├── style.css                     # Cyber-glass dark mode styling
-├── vault.js                      # Three.js viewport engine & asset dropper
-├── package.json                  # Local development server scripts
-├── .gitattributes                # Git LFS configuration for 3D binary formats
-└── .gitignore                    # 3D DCC tools & web build artifacts ignore rules
+├── index.html                    # Interactive 3D Web Vault & Build Plate Viewer
+├── style.css                     # Cyber-glass styling with print metrics
+├── vault.js                      # Three.js engine with STLLoader & mm measurement
+├── package.json                  # Local web server runner
+├── .gitattributes                # Git LFS tracking for CAD, STL & 3MF formats
+└── .gitignore                    # Slicer temp files, CAD caches & DCC rules
 ```
 
 ---
 
-## 🚀 Quick Start
+## 🛠️ CAD & 3D Printing Workflows
 
-### 1. Launch the Interactive 3D Vault Viewer
+### 🔹 Autodesk Fusion 360
+1. Save master project files using **File > Export > Autodesk Fusion Archive (*.f3d)** into `cad/fusion360/projects/`.
+2. Export **STEP** (`.step`) into `cad/fusion360/step/`. Modern slicers (Bambu Studio, OrcaSlicer, PrusaSlicer) slice directly from STEP files, producing curved arcs without polygon faceting.
 
-You can open the vault viewer directly in your browser or run the local development server:
+### 🔹 OpenSCAD
+1. Place parametric scripts in `cad/openscad/`.
+2. Group user variables at the top to activate the **OpenSCAD Customizer GUI**.
+3. Compile directly to STL from your terminal:
+   ```bash
+   openscad -o collections/3d-printing/functional/bracket.stl cad/openscad/bracket.scad
+   ```
+
+### 🔹 Inspecting Models in the 3D Viewer
+1. Launch the viewer:
+   ```bash
+   npm start
+   # Server runs at http://localhost:3000
+   ```
+2. Drag and drop any **`.stl`**, **`.3mf`**, or **`.glb`** directly onto the stage.
+3. The viewer immediately renders the part directly on a **256&times;256 mm build plate** and calculates real-world dimensions in millimeters (`X × Y × Z mm`).
+
+---
+
+## 🧵 Recommended 3D Printing Tolerances (FDM)
+
+| Fit Type | Recommended Clearance | Best Application |
+| :--- | :--- | :--- |
+| **Press Fit** | `0.05 mm - 0.10 mm` | Magnets, bearings, brass heat-set inserts |
+| **Snap / Sliding Fit** | `0.15 mm - 0.20 mm` | Enclosure lids, sliding covers, clips |
+| **Print-in-Place** | `0.30 mm - 0.40 mm` | Hinges, swivel joints, geared mechanisms |
+
+---
+
+## 💻 Git Synchronization
+
+Push updates directly to your GitHub repository:
 
 ```bash
-# Using Node / npm
-npm start
+git add .
+git commit -m "feat(cad): add parametric enclosure with OpenSCAD source"
+git push origin main
 ```
-*Or simply open `index.html` directly in any modern WebGL-supported browser.*
-
-### 2. Inspect Your Own 3D Models
-1. Launch the viewer.
-2. Drag and drop any `.glb`, `.gltf`, or `.obj` file directly into the 3D canvas.
-3. Use the top toolbar to toggle **Wireframe**, **Turntable Auto-Rotation**, change **Lighting Moods**, or take a **Snapshot**.
-
-### 3. Adding New Assets to the Vault
-
-When saving new 3D works from Blender or other DCC software:
-- Export web-ready compressed models to: `collections/models/your_model.glb`
-- Save the master Blender file to: `collections/models/your_model.blend`
-- Commit with clear semantic commit messages:
-  ```bash
-  git add collections/models/cyber_drone.glb
-  git commit -m "feat(models): add cyberpunk drone asset"
-  ```
 
 ---
 
-## 🏷️ Asset Naming Guidelines
-
-| Asset Type | Convention | Example |
-| :--- | :--- | :--- |
-| **3D Models** | `asset_<category>_<name>_v<ver>.<ext>` | `asset_prop_mecha_helmet_v01.glb` |
-| **PBR Textures** | `<name>_<channel>_<res>.<ext>` | `scifi_panel_roughness_2k.png` |
-| **HDRIs** | `env_<mood>_<name>_<res>.hdr` | `env_sunset_tokyo_4k.hdr` |
-| **Experiments** | `<index>-<slug-name>` | `04-raymarching-orb` |
-
----
-
-## 🛠️ Supported Formats
-- **Meshes & Scenes**: `.glb`, `.gltf`, `.blend`, `.obj`, `.fbx`, `.usd`, `.usdz`
-- **Lighting & HDRI**: `.hdr`, `.exr`
-- **Textures**: `.png`, `.jpg`, `.tga`, `.webp`
-
----
-
-*Crafted with precision for 3D creativity.*
+*Engineered for precision CAD, additive manufacturing, and 3D creativity.*
