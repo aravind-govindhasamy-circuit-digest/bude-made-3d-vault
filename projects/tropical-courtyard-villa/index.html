@@ -2,292 +2,129 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clean B&amp;W Architectural Villa | Car Porch, Steps, Central Pooja &amp; Hall, Dual Spa Suites | 3D CAD Lab</title>
-  <meta name="description" content="Clean Black &amp; White architectural 3D cutaway and 2D CAD floor plan of a spacious Kerala tropical estate villa featuring a covered car porch, dog-legged timber steps, grand central hall, sacred pooja room, modern kitchen with store and wash area, two 4-division spa master suites, and strict sanitary isolation.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tropical Courtyard Villa · Plan</title>
+  <meta name="description" content="Interactive black & white 3D floor plan of an east-facing Kerala villa: car porch, dog-legged stairs, grand hall, pooja, open + closed kitchen, game & theatre room and two suites with 4-division baths.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
-  <!-- Import map for Three.js & Controls -->
   <script type="importmap">
-    {
-      "imports": {
+    { "imports": {
         "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
   </script>
 </head>
-<body class="bw-theme">
-  <!-- 3D Canvas Viewport -->
-  <div id="canvas-container"></div>
+<body>
+  <div id="stage" aria-label="3D floor plan of the villa"></div>
 
-  <!-- Hover Tooltip -->
-  <div id="hover-tooltip" class="room-hover-tooltip"></div>
+  <div class="actions" id="actions">
+    <button class="btn mobile-only" id="btn-layers">Layers</button>
+    <button class="btn mobile-only" id="btn-rooms">Rooms</button>
+    <button class="btn" id="btn-refs">References</button>
+    <button class="btn ink" id="btn-shot" title="Download a high-resolution PNG of the current view">Save PNG</button>
+  </div>
 
-  <!-- ==================== TOP NAVIGATION & SPECS HUD ==================== -->
-  <header class="top-header">
-    <div class="brand-section">
-      <a href="../../index.html" class="back-link" title="Back to 3D Vault">
-        &larr;
-      </a>
-      <div>
-        <div style="display: flex; gap: 6px; margin-bottom: 3px; flex-wrap: wrap;">
-          <span class="badge-tag">PROJECT // 01</span>
-          <span class="badge-tag bw-badge">BLACK &amp; WHITE CAD</span>
-          <span class="badge-tag bw-badge">CAR PORCH &amp; STEPS</span>
-          <span class="badge-tag bw-badge">CENTRAL POOJA &amp; HALL</span>
-          <span class="badge-tag bw-badge">DUAL 4-ZONE SPA SUITES</span>
-          <span class="badge-tag bw-badge">2,960 SQ.FT</span>
-        </div>
-        <h1 class="project-title">ARCHITECTURAL <span>ESTATE VILLA</span></h1>
-      </div>
+  <!-- ============================== LEFT: title + view controls ============================== -->
+  <div class="leftcol" id="leftcol">
+  <header class="titleblock card" id="titleblock">
+    <div class="tb-top">
+      <a class="back" href="../../index.html" title="Back to the vault" aria-label="Back to the vault">←</a>
+      <p class="eyebrow">Project 01 · Ground floor</p>
     </div>
-
-    <!-- Center Architectural Metrics -->
-    <div class="header-specs">
-      <div class="spec-pill">
-        <span class="spec-label">Carpet Area</span>
-        <span class="spec-value">275.0 m² <span style="font-size: 10px; color: var(--text-muted);">(2,960 SQ.FT)</span></span>
-      </div>
-      <div class="spec-pill">
-        <span class="spec-label">Front Entry</span>
-        <span class="spec-value">Car Porch + Gate</span>
-      </div>
-      <div class="spec-pill">
-        <span class="spec-label">Circulation</span>
-        <span class="spec-value">Dog-Legged Steps</span>
-      </div>
-      <div class="spec-pill">
-        <span class="spec-label">Core Spaces</span>
-        <span class="spec-value">Central Pooja &amp; Hall</span>
-      </div>
-      <div class="spec-pill">
-        <span class="spec-label">Kitchen Suite</span>
-        <span class="spec-value">Kitchen + Store + Wash Area</span>
-      </div>
-      <div class="spec-pill">
-        <span class="spec-label">Sanitary Rule</span>
-        <span class="spec-value">Zero Bath near Kitchen</span>
-      </div>
-    </div>
-
-    <!-- Right Quick Actions -->
-    <div class="header-actions">
-      <button id="open-ref-btn" class="btn-pill" title="View Source Reference Images">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        Reference Plans
-      </button>
-
-      <button id="open-blueprint-btn" class="btn-pill" title="Open 2D Black &amp; White Blueprint">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        2D B&amp;W Blueprint
-      </button>
-
-      <button id="snapshot-btn" class="btn-pill" title="Take HD Screenshot">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        Snapshot
-      </button>
-
-      <a href="tropical_villa_floorplan.scad" download class="btn-pill primary" title="Download OpenSCAD Parametric Script">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        OpenSCAD .scad
-      </a>
-    </div>
+    <h1>Tropical Courtyard Villa</h1>
+    <dl class="tb-stats" id="stats"></dl>
   </header>
 
-  <!-- ==================== LEFT FLOATING PALETTE ==================== -->
-  <aside class="left-palette">
-    <!-- Wall Cutaway Slider -->
-    <div class="slider-container">
-      <div class="slider-label">
-        <span>Wall Cutaway Level</span>
-        <span id="wall-value">1.8m</span>
+  <aside class="side left card" id="panel-left" aria-label="View controls">
+    <section>
+      <h2>Wall cut <output id="cut-val"></output></h2>
+      <input type="range" id="cut" min="0.5" max="10" step="0.5" value="4.5" aria-label="Wall cut height">
+      <p class="note">Height the walls are sliced at. Raise it to see windows, mirrors and screens.</p>
+    </section>
+    <section>
+      <h2>Layers</h2>
+      <label class="tog"><input type="checkbox" data-layer="labels" checked><span>Room names &amp; sizes</span></label>
+      <label class="tog"><input type="checkbox" data-layer="furniture" checked><span>Furniture &amp; fittings</span></label>
+      <label class="tog"><input type="checkbox" data-layer="openings" checked><span>Doors &amp; windows</span></label>
+      <label class="tog"><input type="checkbox" data-layer="dims" checked><span>Dimensions &amp; north</span></label>
+      <label class="tog"><input type="checkbox" data-layer="vastu"><span>Vastu grid</span></label>
+      <label class="tog"><input type="checkbox" data-layer="site" checked><span>Garden &amp; palms</span></label>
+      <label class="tog"><input type="checkbox" data-layer="roof"><span>Roof</span></label>
+    </section>
+    <section>
+      <h2>Light</h2>
+      <div class="seg" id="light">
+        <button data-light="studio" class="on">Studio</button>
+        <button data-light="sun">Morning</button>
+        <button data-light="night">Night</button>
       </div>
-      <input type="range" id="wall-slider" class="range-input" min="0.4" max="3.4" step="0.1" value="1.8">
-    </div>
+    </section>
+    <section class="legend">
+      <h2>Legend</h2>
+      <ul>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="4" width="40" height="6" fill="#111"/></svg>Wall (cut)</li>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="4" width="9" height="6" fill="#111"/><rect x="31" y="4" width="9" height="6" fill="#111"/><rect x="9" y="4" width="22" height="6" fill="#f2f2f2" stroke="#111" stroke-width=".6"/><line x1="9" y1="6" x2="31" y2="6" stroke="#111"/><line x1="9" y1="8" x2="31" y2="8" stroke="#111"/></svg>Window</li>
+        <li><svg viewBox="0 0 40 20"><rect x="0" y="14" width="8" height="5" fill="#111"/><rect x="32" y="14" width="8" height="5" fill="#111"/><line x1="8.5" y1="14" x2="8.5" y2="0" stroke="#111" stroke-width="1.6"/><path d="M8.5 1 A 23 13 0 0 1 32 14" fill="none" stroke="#777" stroke-width="1"/></svg>Door &amp; swing</li>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="4" width="8" height="6" fill="#111"/><rect x="32" y="4" width="8" height="6" fill="#111"/></svg>Arch / opening</li>
+      </ul>
+    </section>
+  </aside>
+  </div>
 
-    <!-- Roof Mode Control -->
-    <div style="display: flex; align-items: center; justify-content: space-between;">
-      <span style="font-size: 12px; color: var(--text-main); font-weight: 500;">Pitched Roof:</span>
-      <button id="roof-cycle-btn" class="btn-pill" style="padding: 4px 10px; font-size: 11px;">
-        <span id="roof-status-label">Hidden</span> ⟳
-      </button>
-    </div>
-
-    <div class="palette-heading">
-      <span>Architectural Layers</span>
-    </div>
-
-    <!-- Layer Toggles -->
-    <div class="toggle-list">
-      <label class="toggle-item">
-        <span>Black &amp; White Walls</span>
-        <input type="checkbox" id="toggle-walls" class="toggle-checkbox" checked>
-      </label>
-      <label class="toggle-item">
-        <span>Doors &amp; Glazed Windows</span>
-        <input type="checkbox" id="toggle-openings" class="toggle-checkbox" checked>
-      </label>
-      <label class="toggle-item">
-        <span>Monochrome Furniture &amp; Car</span>
-        <input type="checkbox" id="toggle-furniture" class="toggle-checkbox" checked>
-      </label>
-      <label class="toggle-item">
-        <span>Dog-Legged Stairs ("Steps")</span>
-        <input type="checkbox" id="toggle-stairs" class="toggle-checkbox" checked>
-      </label>
-      <label class="toggle-item">
-        <span>Thinnai Columns &amp; Benches</span>
-        <input type="checkbox" id="toggle-columns" class="toggle-checkbox" checked>
-      </label>
-      <label class="toggle-item">
-        <span>3D Dimension Callouts</span>
-        <input type="checkbox" id="toggle-dims" class="toggle-checkbox" checked>
-      </label>
-    </div>
-
-    <div class="palette-heading">
-      <span>Clean Studio Lighting</span>
-    </div>
-
-    <!-- Mood Lighting Grid -->
-    <div class="mood-grid">
-      <button class="mood-btn active" data-mood="studio">
-        <span class="mood-icon">⚪</span>
-        <span>Studio B&amp;W</span>
-      </button>
-      <button class="mood-btn" data-mood="day">
-        <span class="mood-icon">☀️</span>
-        <span>High Sun</span>
-      </button>
-      <button class="mood-btn" data-mood="night">
-        <span class="mood-icon">⚫</span>
-        <span>Dark Noir</span>
-      </button>
-    </div>
+  <!-- ============================== RIGHT: rooms ============================== -->
+  <aside class="side right card" id="panel-right" aria-label="Rooms">
+    <button class="collapse" data-collapse aria-expanded="true" title="Collapse panel">›</button>
+    <section class="inspector" id="inspector" hidden>
+      <div class="insp-head">
+        <div>
+          <p class="eyebrow" id="i-group"></p>
+          <h2 id="i-name"></h2>
+          <p class="local" id="i-local" lang="ml"></p>
+        </div>
+        <button class="icon" id="i-close" aria-label="Clear selection">×</button>
+      </div>
+      <div class="chips" id="i-chips"></div>
+      <dl class="facts" id="i-facts"></dl>
+      <ul class="notes" id="i-notes"></ul>
+      <button class="btn wide" id="i-focus">Zoom to room</button>
+    </section>
+    <section class="schedule">
+      <h2>Room schedule <span class="unit">sq.ft</span></h2>
+      <div id="schedule"></div>
+    </section>
   </aside>
 
-  <!-- ==================== BOTTOM FLOATING VIEWPORT TOOLBAR ==================== -->
-  <nav class="bottom-controls">
-    <div class="control-tab-group">
-      <button class="view-btn active" data-view="top-cutaway" title="Clean Top-Down 3D Cutaway (like Reference Plan)">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        Clean 3D Plan View
-      </button>
-      <button class="view-btn" data-view="iso" title="Perspective 3D Isometric View">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        3D Isometric
-      </button>
-      <button class="view-btn" data-view="top" title="Orthographic Blueprint View">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
-        2D Top-Down
-      </button>
-      <button class="view-btn" data-view="front" title="Front Porch &amp; Gate View">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Car Porch View
-      </button>
-    </div>
+  <nav class="viewbar card" id="views" aria-label="Views">
+    <button data-view="plan3d" class="on" title="1">3D plan</button>
+    <button data-view="top" title="2">Top</button>
+    <button data-view="cad" title="3">CAD drawing</button>
+    <button data-view="iso" title="4">Isometric</button>
+    <button data-view="street" title="5">Street</button>
   </nav>
 
-  <!-- ==================== RIGHT SLIDE-OUT ROOM INSPECTOR ==================== -->
-  <section id="inspector-card" class="inspector-card hidden">
-    <div class="inspector-header">
-      <div class="room-title-area">
-        <h2 id="room-name">Main Master Bedroom (16' × 16')</h2>
-        <div id="room-vernacular" class="room-vernacular">Pradhana Perumuri (പ്രധാന പെരുമുറി)</div>
-      </div>
-      <button id="close-inspector" class="close-btn" title="Close Panel">&times;</button>
+  <div class="compass" title="North arrow — the main door faces east"><div class="rose" id="rose"><i></i><b>N</b></div></div>
+  <div class="scalebar" id="scalebar" hidden><div class="bar"></div><span></span></div>
+  <p class="hint" id="hint"></p>
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <dialog id="refs" aria-label="Reference images">
+    <div class="refs-head">
+      <h2>References used for this plan</h2>
+      <button class="icon" data-close aria-label="Close">×</button>
     </div>
-
-    <!-- Area & Dimensions -->
-    <div class="room-metric-grid">
-      <div class="metric-cell">
-        <span class="label">Floor Area</span>
-        <span id="metric-area" class="val">23.81 m²</span>
-        <span id="imperial-area" class="sub-val">256.3 SQ.FT</span>
-      </div>
-      <div class="metric-cell">
-        <span class="label">Dimensions</span>
-        <span id="metric-dims" class="val">4.88 &times; 4.88m</span>
-        <span id="imperial-dims" class="sub-val">16'0" &times; 16'0"</span>
-      </div>
+    <div class="refs-grid">
+      <figure><img src="ref-images/tropical_villa_reference_facade_and_plan.jpg" alt="Kerala villa facade and original plan" loading="lazy">
+        <figcaption><b>1 · Starting point.</b> Kerala tropical villa: sloped tiled roof, thinnai seating along the left, central foyer.</figcaption></figure>
+      <figure><img src="ref-images/vastu_purusha_mandala_reference.jpg" alt="Vastu purusha mandala" loading="lazy">
+        <figcaption><b>2 · Vastu mandala.</b> Toggle <i>Vastu grid</i> to see the nine zones over this plan.</figcaption></figure>
+      <figure><img src="ref-images/ref_plan_3.png" alt="3D cutaway house plan with porch, stairs, hall, pooja and kitchen" loading="lazy">
+        <figcaption><b>3 · Placements &amp; view.</b> Porch with car and gate at the front-left, stairs behind it, central hall, pooja facing the hall, kitchen and wash area at the rear.</figcaption></figure>
+      <figure><img src="ref-images/ref_plan_4_bw.png" alt="Black and white CAD floor plan" loading="lazy">
+        <figcaption><b>4 · CAD style.</b> Black &amp; white line drawing, which the <i>CAD drawing</i> view reproduces.</figcaption></figure>
     </div>
+  </dialog>
 
-    <!-- Features & Ventilation -->
-    <div>
-      <span class="spec-label" style="display: block; margin-bottom: 6px;">Key Features &amp; Specifications</span>
-      <div id="feature-items" class="feature-list"></div>
-    </div>
-
-    <div>
-      <span class="spec-label" style="display: block; margin-bottom: 4px;">Ventilation &amp; Climate Design</span>
-      <p id="room-ventilation" style="font-size: 11px; color: var(--text-muted); line-height: 1.4;"></p>
-    </div>
-
-    <button id="focus-room-btn" class="focus-room-btn">Focus Camera on Space</button>
-  </section>
-
-  <!-- ==================== 2D ARCHITECTURAL BLUEPRINT MODAL ==================== -->
-  <div id="blueprint-modal" class="modal-overlay">
-    <div class="modal-window">
-      <div class="modal-header">
-        <div class="modal-title">
-          <span>📐</span>
-          <span>BLACK &amp; WHITE ARCHITECTURAL CAD BLUEPRINT</span>
-        </div>
-        <div style="display: flex; gap: 8px;">
-          <a href="floorplan_blueprint.svg" download class="btn-pill" style="font-size: 11px;">Download B&amp;W SVG</a>
-          <button id="close-modal-btn" class="btn-pill">&times; Close</button>
-        </div>
-      </div>
-      <div class="modal-body" style="background: #ffffff; padding: 20px;">
-        <img src="floorplan_blueprint.svg" alt="Clean Black &amp; White Vector Architectural Blueprint" style="max-height: 80vh; width: auto; object-fit: contain;">
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== REFERENCE IMAGES MODAL ==================== -->
-  <div id="ref-modal" class="modal-overlay">
-    <div class="modal-window" style="max-width: 1300px;">
-      <div class="modal-header">
-        <div class="modal-title">
-          <span>🖼️</span>
-          <span>PROJECT REFERENCE PLANS &amp; DESIGN INSPIRATIONS</span>
-        </div>
-        <button id="close-ref-modal-btn" class="btn-pill">&times; Close</button>
-      </div>
-      <div class="modal-body" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding: 20px;">
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <h4 style="font-size: 12px; color: #ffffff; font-family: var(--font-mono); letter-spacing: 0.5px;">1. CLEAN 3D CUTAWAY HOUSE PLAN DESIGN</h4>
-          <img src="ref-images/ref_plan_3.png" alt="Clean 3D Cutaway House Plan Design" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-subtle); object-fit: cover;">
-          <p style="font-size: 11px; color: var(--text-muted);">Layout inspiration: Porch with Car, Steps, Central Hall, Centered Pooja &amp; Store, Kitchen + Wash Area.</p>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <h4 style="font-size: 12px; color: #ffffff; font-family: var(--font-mono); letter-spacing: 0.5px;">2. 2D B&amp;W CAD DRAWING LAYOUT</h4>
-          <img src="ref-images/ref_plan_4_bw.png" alt="2D Black &amp; White Floor Plan" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-subtle); object-fit: cover;">
-          <p style="font-size: 11px; color: var(--text-muted);">Pure black and white line-art presentation showing doors, window sills, stairs, and dimensions.</p>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <h4 style="font-size: 12px; color: #ffffff; font-family: var(--font-mono); letter-spacing: 0.5px;">3. TROPICAL KERALA ELEVATION &amp; COURTYARD</h4>
-          <img src="ref-images/tropical_villa_reference_facade_and_plan.jpg" alt="Villa Facade and Original Plan" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-subtle); object-fit: cover;">
-          <p style="font-size: 11px; color: var(--text-muted);">Traditional timber pillars, sweeping clay-tiled roofs, Charupadi benches, and shaded verandas.</p>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <h4 style="font-size: 12px; color: #ffffff; font-family: var(--font-mono); letter-spacing: 0.5px;">4. VASTU PURUSHA MANDALA ORIENTATION</h4>
-          <img src="ref-images/vastu_purusha_mandala_reference.jpg" alt="Vastu Purusha Mandala Orientation Guide" style="width: 100%; border-radius: 8px; border: 1px solid var(--border-subtle); object-fit: cover;">
-          <p style="font-size: 11px; color: var(--text-muted);">Auspicious placement: Pooja in Ishanya (NE), Master Suite in Nairutya (SW), Agni (SE) Kitchen.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Compass HUD -->
-  <div class="compass-hud">N</div>
-
-  <!-- Application Script -->
   <script type="module" src="app.js"></script>
 </body>
 </html>

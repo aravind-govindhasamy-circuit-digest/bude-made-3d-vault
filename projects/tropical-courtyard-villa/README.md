@@ -1,110 +1,91 @@
-# 🏛️ Architectural Estate Villa // Black & White CAD & 3D Lab
+# Tropical Courtyard Villa — ground floor plan
 
-> **A luxury architectural estate villa engineered to clean Black & White / Monochromatic CAD standards (matching Ref Plan 3 & 4): featuring a front covered car porch with gate arrival, dog-legged timber steps, grand central hall with L-shaped sectional lounge, centered sacred pooja room & store, chef's kitchen suite with rear wash area, DUAL 4-division spa master suites (both with soaking tub, wet rain shower, private WC, and 2 mirrors for couples), and strict sanitary isolation.**
+An east-facing Kerala villa drawn as an interactive black & white 3D plan. Open
+[`index.html`](index.html) through a local server (ES modules do not load from `file://`):
 
-[![OpenSCAD Ready](https://img.shields.io/badge/OpenSCAD-Parametric_CAD-F7B600?style=for-the-badge&logo=openscad&logoColor=black)](tropical_villa_floorplan.scad)
-[![Three.js Explorer](https://img.shields.io/badge/Three.js-WebGL_3D_Viewer-000000?style=for-the-badge&logo=three.js&logoColor=white)](index.html)
-[![2D B&W Blueprint](https://img.shields.io/badge/Vector_CAD-B%26W_Blueprint-ffffff?style=for-the-badge&logo=inkscape&logoColor=black)](floorplan_blueprint.svg)
-[![Reference Images](https://img.shields.io/badge/Reference_Plans-Saved_in_Repo-4facfe?style=for-the-badge)](#-reference-images-archive)
-[![3D Print Ready](https://img.shields.io/badge/Scale_1:100-256x256mm_Bed-10b981?style=for-the-badge&logo=makerbot&logoColor=white)](#-3d-printing--fabrication-guide)
+```bash
+npm start            # from the repo root, then open /projects/tropical-courtyard-villa/
+```
 
----
+![Reference placements](ref-images/ref_plan_3.png)
 
-## 🏛️ Architectural Overview & Spatial Program
+## What the viewer shows
 
-1. **Pure Black & White Architectural Aesthetics**:
-   - **Color Theme**: Pure high-contrast architectural monochrome (deep matte charcoal walls, clean white/light grey floors, white porcelain fixtures, dark graphite timber, and crisp CAD linework).
-   - **Clean 3D Cutaway Plan View**: Top-down high-angle axonometric view mode with soft directional ambient shadows directly replicating the clean presentation of **Reference Plan 3**.
-   - **2D B&W Architectural Blueprint**: Pure black & white CAD linework, door swings, window sills, and dimension callouts matching **Reference Plan 4**.
+| View | What it is for |
+| --- | --- |
+| **3D plan** | Clean top-down cutaway, like reference plan 3: walls sliced at 4'-6", every room labelled with its clear size |
+| **Top** | Straight-down orthographic plan with a live scale bar |
+| **CAD drawing** | Pure black & white line drawing, like reference plan 4 (walls poché, door swings, window symbols, dimensions) |
+| **Isometric** | 3D model view to read heights, furniture and the stair |
+| **Street** | Eye-level view of the east facade: hip roof, Kerala entrance gable, thinnai pillars |
 
-2. **Front Covered Car Porch & Gate Arrival**:
-   - **Car Portico (`3.6m × 5.0m // 12' × 16'-6"`)**: Positioned at the front-left with gate boundary, sheltered executive parking bay, and direct step connection to the Entrance Foyer.
+- **Click a room** (or a row in the room schedule): clear size in ft-in and metres, area, which rooms it opens from, windows and the way they face, Vastu zone, and notes.
+- **Wall cut** slider: raise it to see window glass, mirrors and the TV screens; switch on **Roof** for the full house.
+- **Vastu grid** overlays the nine mandala zones on the plan.
+- **Save PNG** exports the current view at 2–3× resolution, labels included.
+- Keys `1`–`5` switch views, `Esc` clears the selection.
 
-3. **Dog-Legged Steps (Staircase)**:
-   - **Staircase (`3.6m × 3.6m // 12' × 12'`)**: Positioned directly behind the car porch along the western circulation spine.
-   - Features 9 lower treads ascending to a mid-landing, central open well with handrail, and 9 upper treads ascending in the opposite flight.
+## Layout (all rules from the brief)
 
-4. **Grand Central Hall (Living & Lounge Core)**:
-   - **Spacious Central Core (`5.5m × 7.2m // 18' × 23'-6"`)**: Serves as the welcoming heart of the estate.
-   - Deep L-shaped sectional sofa with soft cushions, circular nested coffee tables, angled armchairs, and floating media entertainment wall.
+- **Arrival:** car porch with gate at the front-left, side door straight into the foyer; sit-out and steps to the main door on the east face; thinnai verandah with charupadi bench along the full left side.
+- **Centre:** grand hall on the brahmasthan. The pooja room sits centred on its rear wall with carved double doors. The dog-legged stair opens off the hall, directly behind the porch.
+- **Kitchen suite (rear-right):** open kitchen with island, closed work kitchen, store, and utility/wash with a service door. The dining is open to the kitchen and to **family living**.
+- **Master suite (south-west):** 16'-0" × 16'-0" bedroom → walk-in wardrobe → **4-division bath** (1 tub · 2 wet shower · 3 WC · 4 dry vanity with two mirrors for a couple).
+- **Suite 2 (north-east):** entered from the hall through its own wardrobe lobby, with the **same 4-division bath**.
+- **Game & theatre room** next to the foyer; the suite 2 wardrobe wall separates it from the bedroom.
+- **Common bath & toilet** off the hall, on the south side.
+- **Kitchen and pooja never share a wall with any bathroom.**
 
-5. **Centered Sacred Pooja Room & Store / Pantry**:
-   - **Sacred Pooja Mandir (`2.4m × 2.6m`)**: Centered facing the Grand Hall in auspicious Ishanya orientation, featuring a pure white marble Mandir altar and brass diya lamps.
-   - **Store Room / Pantry (`2.0m × 2.6m`)**: Positioned adjacent to the pooja room and kitchen with full-height modular provisions racks.
+## Room schedule
 
-6. **Chef's Kitchen Suite & Rear Wash Area**:
-   - **Modular Kitchen (`3.6m × 4.2m`)**: L-shaped polished black granite counters, double undermount sink, induction hob, and breakfast serving island bar.
-   - **Rear Wash Area & Utility (`4.6m × 2.0m`)**: Positioned across the rear with deep laundry tub, washer/dryer station, and exterior service door.
-   - **STRICT SANITARY RULE**: Zero bathrooms or plumbing lines anywhere near the kitchen or wash area (100% physically isolated).
+| Room | Group | Clear size | sq.ft | Vastu zone |
+| --- | --- | --- | --- | --- |
+| Car Porch | Arrival | 12'-7½" × 19'-7½" | 248 | SE · Agni |
+| Thinnai Verandah | Arrival | 6'-7½" × 72'-0" | 477 | S · Yama |
+| Sit-out | Arrival | 12'-0" × 3'-7½" | 44 | SE · Agni |
+| Entrance Foyer | Arrival | 11'-4½" × 19'-4½" | 220 | SE · Agni |
+| Grand Hall | Living | 26'-6" × 23'-6" | 645 | C · Brahmasthan |
+| Pooja Room | Living | 7'-6" × 9'-6" | 71 | W · Varuna |
+| Family Living | Living | 23'-4½" × 17'-9" | 415 | N · Kubera |
+| Dining | Living | 15'-7½" × 16'-3" | 254 | NW · Vayavya |
+| Game & Theatre | Living | 14'-6" × 19'-4½" | 281 | E · Indra |
+| Open Kitchen | Kitchen | 16'-9" × 16'-0" | 268 | W · Varuna |
+| Closed Kitchen | Kitchen | 16'-6" × 10'-10½" | 179 | W · Varuna |
+| Store | Kitchen | 7'-6" × 17'-4½" | 130 | W · Varuna |
+| Utility & Wash | Kitchen | 15'-4½" × 10'-10½" | 167 | NW · Vayavya |
+| Master Bedroom | Master Suite | 16'-0" × 16'-0" | 256 | SW · Nairutya |
+| Walk-in Wardrobe | Master Suite | 5'-10½" × 27'-4½" | 161 | SW · Nairutya |
+| Master Bath | Master Suite | 16'-0" × 10'-10½" | 174 | SW · Nairutya |
+| Suite 2 Wardrobe | Suite 2 | 5'-10½" × 25'-4½" | 149 | NE · Ishanya |
+| Bedroom 2 | Suite 2 | 17'-0" × 14'-0" | 238 | NE · Ishanya |
+| Suite 2 Bath | Suite 2 | 17'-0" × 10'-10½" | 185 | NE · Ishanya |
+| Common Bath | Service | 9'-4½" × 8'-0" | 75 | S · Yama |
+| Staircase | Service | 12'-4½" × 14'-10½" | 184 | S · Yama |
 
-7. **DUAL COMPLETE MASTER SUITES (Suite 1 & Suite 2)**:
-   - **Main Master Suite 1 (16' × 16' // South-West Nairutya)**:
-     - Palatial `4.88m × 4.88m` square bedroom with Emperor King bed.
-     - Dedicated Walk-In Wardrobe (`2.6m × 3.2m`).
-     - **4-Division Spa Bathroom (`4.5m × 3.2m`)**:
-       1. Freestanding soaking bathtub
-       2. Wet walk-in rain shower cubicle
-       3. Enclosed private water closet (WC)
-       4. Dry double vanity counter with **2 individual mirrors for couples**
-   - **Master Suite 2 (Front-East Guest Master)**:
-     - Clear doorway entrance from the foyer and central circulation gallery.
-     - King bed chamber with morning courtyard views.
-     - Dedicated Walk-In Wardrobe (`2.2m × 2.6m`).
-     - **Matching 4-Division Spa Bathroom (`3.6m × 2.6m`)**:
-       1. Freestanding soaking bathtub
-       2. Wet walk-in rain shower cubicle
-       3. Enclosed private WC
-       4. Dry double vanity counter with **2 individual mirrors for couples**
+**Carpet area (indoor rooms): 4,053 sq.ft · 376.5 m²** — building footprint 64'-9" × 72'-9", plus a 6'-7½" thinnai.
 
-8. **Grand Dining Hall**:
-   - `4.5m × 4.0m` dining room with 8-seater solid timber banquet table, adjacent to the open kitchen serving island and opening to garden views.
+Clear sizes are measured inside the walls: 9" outer walls, 6" partitions. The viewer and the table are computed from the same data, so they always match.
 
-9. **Full-Length Left Thinnai Veranda**:
-   - `1.8m × 18.0m` shaded veranda with 7 turned columns and continuous Charupadi wooden bench seating.
+## Changing the layout
 
----
+Everything is generated from [`plan.js`](plan.js): room rectangles (wall centre-lines, in feet), doors, windows,
+furniture and label positions. Walls, openings, clear sizes and areas are derived — nothing is typed twice.
 
-## 📐 Room Schedule & Area Statement
+After an edit, check the rules and print a fresh schedule:
 
-| Space / Room | Vernacular Name | Dimensions (Metric) | Dimensions (Imperial) | Carpet Area (m²) | Carpet Area (sq.ft) | Key Features |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Covered Car Porch** | *Vahana Mandapam* | 3.60m &times; 5.00m | 11' - 10" &times; 16' - 5" | 18.00 m² | 193.8 sq.ft | **Front-left executive parking, gate line & foyer steps** |
-| **Dog-Legged Steps** | *Aarohana Padavukal* | 3.60m &times; 3.60m | 11' - 10" &times; 11' - 10" | 12.96 m² | 139.5 sq.ft | **Behind porch, timber treads, mid-landing & handrails** |
-| **Entrance Foyer** | *Pravesana Mandiram* | 3.20m &times; 3.60m | 10' - 6" &times; 11' - 10" | 11.52 m² | 124.0 sq.ft | Sheltered arrival, double teak doors, console table |
-| **Grand Central Hall** | *Mahasala* | 5.50m &times; 7.20m | 18' - 0" &times; 23' - 7" | 39.60 m² | 426.3 sq.ft | **L-sectional sofa &bull; nested tables &bull; armchairs &bull; TV wall** |
-| **Sacred Pooja Room** | *Thevarapura* | 2.40m &times; 2.60m | 7' - 10" &times; 8' - 6" | 6.24 m² | 67.2 sq.ft | **Centered facing hall, marble altar, diya lamps, zero baths** |
-| **Store Room / Pantry**| *Kalavara* | 2.00m &times; 2.60m | 6' - 7" &times; 8' - 6" | 5.20 m² | 56.0 sq.ft | Modular provisions racks, pest-proof sealed storage |
-| **Modern Kitchen** | *Naveena Adukkala* | 3.60m &times; 4.20m | 11' - 10" &times; 13' - 9" | 15.12 m² | 162.8 sq.ft | L-counter, undermount sink, induction hob, island bar |
-| **Rear Wash Area** | *Alakkumuri* | 4.60m &times; 2.00m | 15' - 1" &times; 6' - 7" | 9.20 m² | 99.0 sq.ft | Laundry tub, washer/dryer, exterior yard service door |
-| **Bedroom 2 Suite** | *Vadakkini Suite 2* | 4.60m &times; 4.00m | 15' - 1" &times; 13' - 1" | 18.40 m² | 198.1 sq.ft | **Clear foyer entrance, king bed, sunrise window** |
-| **Suite 2 Walk-In Dress**| *Vastramuri 2* | 2.20m &times; 2.60m | 7' - 3" &times; 8' - 6" | 5.72 m² | 61.6 sq.ft | Dedicated walk-in wardrobe closets for Suite 2 |
-| **Suite 2 4-Div Spa Bath**| *Naalu Thalam Bath 2*| 3.60m &times; 2.60m | 11' - 10" &times; 8' - 6" | 9.36 m² | 100.8 sq.ft | **1. Tub &bull; 2. Shower &bull; 3. WC &bull; 4. Dual Mirrors** |
-| **Main Master Bedroom 1** | *Pradhana Perumuri 1*| **4.88m &times; 4.88m** | **16' - 0" &times; 16' - 0"** | **23.81 m²** | **256.3 sq.ft** | **Grand 16'x16' Nairutya sanctuary, emperor king bed** |
-| **Master 1 Walk-In Dress**| *Vastramuri 1* | 2.60m &times; 3.20m | 8' - 6" &times; 10' - 6" | 8.32 m² | 89.6 sq.ft | Custom wardrobes for his & hers, dressing mirror |
-| **Master 1 4-Div Spa Bath**| *Naalu Thalam Bath 1*| 4.50m &times; 3.20m | 14' - 9" &times; 10' - 6" | 14.40 m² | 155.0 sq.ft | **1. Soaking Tub &bull; 2. Rain Shower &bull; 3. WC &bull; 4. Dual Mirrors** |
-| **Grand Dining Hall** | *Oonumuri* | 4.50m &times; 4.00m | 14' - 9" &times; 13' - 1" | 18.00 m² | 193.8 sq.ft | 8-seater dining suite, open kitchen sightlines |
-| **Full-Length Thinnai** | *Charupadi Thinnai* | 1.80m &times; 18.00m | 5' - 11" &times; 59' - 1" | 32.40 m² | 348.8 sq.ft | Continuous wooden bench, 7 pillars, full left flank |
-| **TOTALS** | **Footprint: 17.6m &times; 20.2m** | | | **275.0 m²** | **2,960.0 SQ.FT** | **Net Carpet Area (Excl. External Plinth Steps)** |
+```bash
+node projects/tropical-courtyard-villa/check-plan.mjs
+```
 
----
+It fails if rooms overlap or leave gaps, if a kitchen or the pooja touches a bathroom, if a room cannot be reached
+from the foyer, if the master stops being 16'-0" × 16'-0", or if the two suites stop having the same 4-division bath.
 
-## 🖼️ Reference Images Archive
+## Files
 
-All user-supplied reference images and design guides are preserved in `projects/tropical-courtyard-villa/ref-images/`:
-
-1. `ref_plan_3.png`: Clean 3D Top-Down Cutaway House Plan Design showing Porch with Car, Steps, Central Hall with L-Sofa, Centered Pooja & Store, Kitchen + Wash Area, and Bedrooms.
-2. `ref_plan_4_bw.png`: Pure 2D Black & White CAD Line Drawing showing door swing arcs, window sill details, stairs, dimensions, and furniture outlines.
-3. `tropical_villa_reference_facade_and_plan.jpg`: Traditional Kerala facade elevation, clay-tiled hip roof, and courtyard layout.
-4. `vastu_purusha_mandala_reference.jpg`: Sacred 9-zone Vastu Purusha Mandala orientation guide (Ishanya Pooja, Nairutya Master Suite, Agni Kitchen).
-
----
-
-## 🖨️ 3D Printing & Fabrication Guide
-
-- **Solid STL File**: `projects/tropical-courtyard-villa/tropical_villa_printable_solid.stl`
-- **Architectural Scale**: 1:100 (176mm &times; 202mm &times; 24.5mm).
-- **Recommended Slicer Settings**:
-  - Layer Height: 0.16mm or 0.20mm
-  - Infill: 15% Gyroid
-  - Walls: 3 perimeters
-  - Bed Temp: 60°C (PLA) / 80°C (PETG)
+| File | |
+| --- | --- |
+| `index.html`, `style.css`, `app.js` | The viewer (Three.js r160 from unpkg) |
+| `plan.js` | Layout data + derived geometry |
+| `check-plan.mjs` | Rule check and schedule |
+| `ref-images/` | The four reference images from the brief |
+| `tropical_villa_floorplan.scad`, `*.stl`, `floorplan_blueprint.svg`, `renders/` | Earlier layout. They do not match the current plan |
