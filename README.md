@@ -59,7 +59,8 @@ bude-made-3d-vault/
 │
 ├── projects/                     # Standalone CAD & architectural design packages
 │   ├── tropical-courtyard-villa/ # Kerala vernacular villa: 3D WebGL viewer, OpenSCAD CAD & 2D blueprint
-│   └── duplex-villa/             # H-shaped concrete duplex on a walled rural plot: ground / first / roof terrace / stacked / site views
+│   ├── duplex-villa/             # H-shaped concrete duplex on a walled rural plot: ground / first / roof terrace / stacked / site views
+│   └── compact-duplex-villa/     # Compact H-shaped duplex (~2,500 sq.ft): full 22+ room brief retained, 42% smaller footprint, ₹65L–₹78L savings
 │
 ├── renders/                      # Stills, turntable clips & wireframe breakdowns
 │
