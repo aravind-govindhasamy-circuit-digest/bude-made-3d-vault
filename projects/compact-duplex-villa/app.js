@@ -4,8 +4,8 @@
 // openings, RCC columns on one grid, flat concrete slabs, the OTS and its
 // skylight, the stair through every floor, terrace parapets, roof utilities,
 // floor finishes, printed room labels and furniture. World units are feet;
-// plan (x, y) → world (x - 26, height, y - 22). The look and furniture code
-// is shared with the duplex villa viewer.
+// plan (x, y) → world (x - 26.25, height, y - 23). This is the duplex viewer with the
+// compact house's site geometry (plinths, steps, paving, dimensions, framing).
 // =============================================================================
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -13,7 +13,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import * as P from './plan.js';
 
 const { FFL, WALL_H, DOOR_H, SLAB, RAIL_H, PARAPET_H, COLUMN, LEVELS, roomById } = P;
-const CX = 26, CY = 22;
+const CX = 26.25, CY = 23;
 const wx = x => x - CX, wz = y => y - CY;
 const DEG = Math.PI / 180;
 const DEFAULT_CUT = 4.5;
@@ -760,16 +760,14 @@ class Viewer {
       m.castShadow = m.receiveShadow = true; base.add(m); return m;
     };
     // plinth under the H (left wing, crossbar, right wing), the sit-out, the thinnai and the outbuilding
-    for (const r of [
-      [-0.375, -0.375, 18.375, 44.375], [18.375, 13.625, 33.625, 36], [18.375, 36, 33.625, 44.375], [33.625, -0.375, 52.375, 44.375],
-      [-5.4, -0.375, -0.375, 44.375], [-16.375, 81.625, 12.375, 108.375], [67.625, 83.125, 77.375, 110.375], [73.625, -29.375, 83.375, -19.625]
-    ]) slab(...r, 0, FFL - 0.02, M.plinth);
+    for (const r of [[-0.375, -0.375, 19.875, 46.375], [19.875, 13.375, 40.875, 36], [19.875, 36, 40.875, 41.5], [40.875, -0.375, 57.875, 46.375],
+      [-5.4, -0.375, -0.375, 46.375], [-16.375, 81.625, 12.375, 108.375], [67.625, 83.125, 77.375, 110.375], [73.625, -29.375, 83.375, -19.625]]) slab(...r, 0, FFL - 0.02, M.plinth);
     // steps down: sit-out, thinnai front + side, service door into the courtyard garden, worker room door
     const down = (place) => { for (let i = 0; i < 3; i++) place(i, FFL - (i + 1) * FFL / 4); };
-    down((i, top) => slab(20, 44.375 + i, 32, 45.375 + i, 0, top));
-    down((i, top) => slab(-5.4, 44.375 + i, -0.375, 45.375 + i, 0, top));
-    down((i, top) => slab(-6.4 - i, 20, -5.4 - i, 24, 0, top));
-    down((i, top) => slab(33 - i, 2, 34 - i, 5, 0, top));
+    down((i, top) => slab(23.5, 41.5 + i, 37.5, 42.5 + i, 0, top));
+    down((i, top) => slab(-5.4, 46.375 + i, -0.375, 47.375 + i, 0, top));
+    down((i, top) => slab(-6.4 - i, 27.1, -5.4 - i, 30.9, 0, top));
+    down((i, top) => slab(39.875 - i, 2.4, 40.875 - i, 6.1, 0, top));
     down((i, top) => slab(-1.75, 80.625 - i, 1.75, 81.625 - i, 0, top));
     for (const [a, b] of [[104.1, 107.1], [95.5, 98], [86.5, 89.5]])                 // shop, wash store, dog room: south doors onto the yard
       down((i, top) => slab(66.625 - i, a, 67.625 - i, b, 0, top));
@@ -783,17 +781,16 @@ class Viewer {
       m.scale.set(w, 0.4, Math.hypot(run, FFL)); m.position.y = FFL - 0.4 * Math.cos(ang) - 0.02; m.rotation.x = ang;
       m.receiveShadow = true; g.add(m);
     };
-    ramp(9, 44.375, 17.5, 0); ramp(12.375, 101, 9.6, 90);
+    ramp(9.75, 46.375, 19.4, 0); ramp(12.375, 101, 9.6, 90);
     // paving and lawns (pavers sit just above the lawn where they meet)
     const ground = (x0, y0, x1, y1, key, h = 0.02) => { add(site, flatQuad(x0, y0, x1, y1, h, FINISH[key].ft), std(0xffffff, 0.9, 0, { map: finish(key) })).castShadow = false; };
     const [X0, Y0, X1, Y1] = P.PLOT;
-    ground(0.3, 50, 34, Y1 - 0.4, 'paver', 0.025);
+    ground(0.3, 53.9, 19.875, Y1 - 0.4, 'paver', 0.025);
+    ground(19.875, 46.4, 31.5, Y1 - 0.4, 'paver', 0.025);
     ground(34, 95, P.GATE.b, Y1 - 0.4, 'paver', 0.025);
-    ground(20, 44, 32, Y1 - 0.4, 'stone', 0.03);
-    for (const r of [
-      [18.4, 0.1, 33.6, 13.9], [X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [52.4, -0.4, X1 - 0.4, Y1 - 0.4],
-      [X0 + 0.4, -0.4, -5.4, 81], [34, 44.4, 52.4, Y1 - 0.4]
-    ]) ground(...r, 'lawn');
+    ground(31.5, 44.5, 37.5, Y1 - 0.4, 'stone', 0.03);
+    for (const r of [[19.9, 0.1, 40.85, 13.35], [X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [58.3, -0.4, X1 - 0.4, Y1 - 0.4],
+      [X0 + 0.4, -0.4, -5.4, 81], [37.5, 46.4, 58.3, Y1 - 0.4]]) ground(...r, 'lawn');
     // compound wall with pillars, the main gate on the east wall
     const wall = (x0, y0, x1, y1, h = 5.5, t = 0.75) => {
       const m = new THREE.Mesh(UNIT_BOX, M.walls); m.userData.cad = M.cadWalls;
@@ -825,7 +822,7 @@ class Viewer {
     }
     // a low hedge inside the compound wall, low shrubs only in the north-east garden
     const shrub = cached('shrub', () => new THREE.IcosahedronGeometry(1, 1));
-    const shrubs = [[24.6, 54.2, 1.3], [46.4, 54.2, 1.3], ...[59.5, 62.5, 67.5, 70.5].map(y => [44.9, y, 1.0])];   // hedge along the play area, gap for the way in
+    const shrubs = [[21.8, 44.0, 1.0], [39.2, 44.0, 1.0], ...[59.5, 62.5, 67.5, 70.5].map(y => [44.9, y, 1.0])];   // hedge along the play area, gap for the way in
     for (let y = -24; y < 70; y += 12) shrubs.push([X1 - 2, y, 1.5]);
     for (let y = -24; y < 78; y += 12) shrubs.push([X0 + 2, y, 1.5]);
     for (let x = -6; x < 80; x += 12) shrubs.push([x, Y0 + 2, 1.5]);
@@ -836,7 +833,7 @@ class Viewer {
   buildFloors(L) {
     for (const room of P.ROOMS.filter(r => r.level === L.id)) {
       const mat = std(0xffffff, 0.8, 0, { map: finish(room.floor) });
-      const rects = room.floorRects || (room.id === 'thinnai' ? [[-6.4, 0, 0, 56.375]] : room.rects);
+      const rects = room.floorRects || (room.id === 'thinnai' ? [[-5.4, 0, 0, 46.375]] : room.rects);
       const grow = room.floorRects ? 0 : 0.375;         // part-floors at a stairwell stop at the well edge
       const fy = room.grade ? 0.035 : L.ffl;            // garden rooms sit on the ground, above the lawn
       for (const [x0, y0, x1, y1] of rects) {
@@ -1044,7 +1041,7 @@ class Viewer {
       if (cut) CUTS[L.id].push({ m, y0: h0, y1: h1 });
       return m;
     };
-    slab(L0, -6.9, -0.6, -0.375, 56.9, WALL_H + 0.4, WALL_H + SLAB);
+    slab(L0, -5.9, -0.6, -0.375, 46.9, WALL_H + 0.4, WALL_H + SLAB);
     const h = 0.375;
     for (const room of P.ROOMS.filter(r => r.level === 1 && r.outdoor && P.roomsBelow(r.id).every(id => roomById[id].outdoor)))
       for (const [x0, y0, x1, y1] of room.rects) for (const [a, b, c, d] of [[x0, y0, x1, y0], [x0, y1, x1, y1], [x0, y0, x0, y1], [x1, y0, x1, y1]])
@@ -1108,15 +1105,15 @@ class Viewer {
       if (!H) lab.rotation.y = 90 * DEG;
       g.add(lab);
     };
-    dim(-5, -6, 0, -6, P.ftIn(5), 5.6);
-    dim(0, -6, 18, -6, P.ftIn(18), 5.6);
-    dim(18, -6, 34, -6, P.ftIn(16), 19.6);
-    dim(34, -6, 52, -6, P.ftIn(18), 5.6);
-    dim(58, 0, 58, 44, P.ftIn(44), 7.6);
+    dim(-5.4, -6, -0.375, -6, P.ftIn(5.025), 5.6);
+    dim(-0.375, -6, 19.875, -6, P.ftIn(20.25), 5.6);
+    dim(19.875, -6, 40.875, -6, P.ftIn(21), 19.4);
+    dim(40.875, -6, 57.875, -6, P.ftIn(17), 5.6);
+    dim(66, -0.375, 66, 46.375, P.ftIn(46.75), 8.1);
     const [X0, Y0, X1, Y1] = P.PLOT;                                            // plot, along the compound wall
     dim(X0, Y0 - 4, X1, Y0 - 4, `PLOT ${P.ftIn(X1 - X0)}`, 3.6);
     dim(X1 + 4, Y0, X1 + 4, Y1, `PLOT ${P.ftIn(Y1 - Y0)}`, 3.6);
-    const [nx, nz] = [wx(81), wz(85)];
+    const [nx, nz] = [wx(62), wz(51.5)];
     add(g, stripGeo(arcPts(nx, nz, 3.2, 0, Math.PI * 2, 48), 0.14, 0.06), M.dim);
     const tri = new THREE.Shape([new THREE.Vector2(4.2, 0), new THREE.Vector2(-2.2, 1.5), new THREE.Vector2(-1.2, 0), new THREE.Vector2(-2.2, -1.5)]);
     add(g, new THREE.ShapeGeometry(tri).rotateX(-Math.PI / 2), M.dim, nx, 0.07, nz);
@@ -1318,9 +1315,9 @@ class Viewer {
       const [X0, Y0, X1, Y1] = P.PLOT;
       return new THREE.Box3(new THREE.Vector3(wx(X0 - 3), 0, wz(Y0 - 7)), new THREE.Vector3(wx(X1 + 8), this.focusHeight() + 3, wz(Y1 + 4)));
     }
-    if (this.whole) return new THREE.Box3(new THREE.Vector3(wx(-8), 0, wz(-3)), new THREE.Vector3(wx(56), LEVELS.at(-1).ffl + 11, wz(48)));
+    if (this.whole) return new THREE.Box3(new THREE.Vector3(wx(-9), 0, wz(-3)), new THREE.Vector3(wx(61), LEVELS.at(-1).ffl + 11, wz(50)));
     const top = this.mode === 'all' ? LEVELS.at(-1).ffl + LEVELS.at(-1).id * EXPLODE + 6 : this.focusHeight() + 3;
-    return new THREE.Box3(new THREE.Vector3(wx(-8), 0, wz(-6)), new THREE.Vector3(wx(58), top, wz(48)));
+    return new THREE.Box3(new THREE.Vector3(wx(-10), 0, wz(-7.5)), new THREE.Vector3(wx(70), top, wz(57.5)));
   }
 
   setView(name, instant = false) {
@@ -1531,7 +1528,7 @@ class Viewer {
     r.shadowMap.needsUpdate = true;
     r.render(this.scene, this.camera);
     const a = document.createElement('a');
-    a.download = `duplex-villa-${this.mode}-${this.view}.png`;
+    a.download = `compact-duplex-villa-${this.mode}-${this.view}.png`;
     a.href = r.domElement.toDataURL('image/png');
     a.click();
     r.setPixelRatio(pr); r.setSize(W, H, false);

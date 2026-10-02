@@ -1,176 +1,270 @@
-# Compact Duplex Villa — Efficient H-Shaped Concrete Duplex for Rural Tamil Nadu
+# Compact Duplex Villa — the same house, every room sized to fit
 
-An east-facing, compact duplex on the exact same walled rural plot (**103' × 140' = 14,420 sq.ft ≈ 33 cents**), retaining **every room and luxury feature** from the original duplex brief — but with an optimized, compact footprint (**52' × 44'** vs **71' × 56'**). Drawn as an interactive black & white 3D plan with ground floor, first floor, roof terrace, and complete compound site.
+The [Duplex Villa](../duplex-villa/) brief on the same plot, with **every room kept** and each one reduced to the
+smallest size that still holds its furniture with working clearances and clears the NBC 2016 minimums. The plot,
+gate, outbuilding, sump corner, gardens and outside bath are unchanged. The H shape, zoning, structure and Vastu fixes
+are the same. The result is 36% less carpet area and about ₹42–60 lakh less to build.
 
-Open [`index.html`](index.html) through a local development server:
+Open [`index.html`](index.html) through a local server (ES modules do not load from `file://`):
 
 ```bash
-npm start            # from repo root, then navigate to /projects/compact-duplex-villa/
-# or with VS Code Live Server at http://127.0.0.1:5500/projects/compact-duplex-villa/
+npm start            # from the repo root, then open /projects/compact-duplex-villa/
+# or with VS Code Live Server: http://127.0.0.1:5500/projects/compact-duplex-villa/
 ```
 
----
+![Compact Duplex Villa — ground floor 3D plan](assets/images/compact-duplex-villa-g-plan3d.png)
 
-## 📐 Comparison: Original Duplex vs Compact Duplex
+## Compact vs duplex at a glance
 
-| Parameter | Original Duplex Villa | Compact Duplex Villa | Optimization |
-| :--- | :---: | :---: | :--- |
-| **Site Plot** | 103' × 140' (33 cents) | 103' × 140' (33 cents) | **Identical plot & orientation** |
-| **Outbuilding & Shop** | Garage, Worker Suite, Shop, Sump | Garage, Worker Suite, Shop, Sump | **Identical placement & sizes** |
-| **Main House Footprint** | 71' × 56' (3,976 sq.ft) | 52' × 44' (2,288 sq.ft) | **~42% footprint reduction** |
-| **Total Carpet Area (House)** | ~5,400 sq.ft | **2,816 sq.ft** | **Sleek, zero-waste circulation** |
-| **Built-up Area (House)** | ~4,200 sq.ft | **~2,400 – 2,500 sq.ft** | **High-efficiency compact layout** |
-| **Estimated 2026 Cost** | ₹2.23 Cr | **₹1.45 – ₹1.60 Cr** | **Saves ~₹65L – ₹78L (32–35%)** |
-| **10-Year Target (2036)** | ₹4.20 Cr | **₹2.75 – ₹3.00 Cr** | **Lower required SIP (~₹75k/mo)** |
-| **Rooms Kept** | All 22+ spaces | **All 22+ spaces** | **100% room retention** |
+| | Duplex Villa | Compact Duplex | Change |
+| --- | --- | --- | --- |
+| Plot | 103' × 140' (0.33 acre) | same | — |
+| Outbuilding, sump corner, outside bath, gardens | 925 sq.ft of outbuildings | same | — |
+| House footprint (without the thinnai) | 71'-9" × 56'-9" | 58'-3" × 46'-9" | −33% |
+| House carpet area, all floors | 4,651 sq.ft | **2,958 sq.ft** | **−36%** |
+| House built-up area, all floors | 5,060 sq.ft | **3,285 sq.ft** | **−35%** |
+| Ground covered by buildings | 4,760 sq.ft (33%) | 3,526 sq.ft (24%) | +1,234 sq.ft of garden |
+| Rooms | 31 house rooms | **the same 31** | none dropped |
+| Budget, standard finish | ₹1.82–2.21 Cr | **₹1.39–1.73 Cr** | **−₹42–48 L** |
+| Budget, as drawn | ₹2.12–2.56 Cr | **₹1.61–1.96 Cr** | **−₹51–60 L** |
 
----
+## How the rooms were sized
 
-## 🏛️ The 5 Core Architectural Pillars
+The duplex sized rooms generously. Here each room is sized from what it has to hold:
 
-1. **Compact H-Shape & Central OTS Courtyard (Brahmasthan)**
-   - Two 18'-wide wings connected by a 16'-wide central crossbar create two open courtyards: the front arrival sit-out court and the rear courtyard garden with a lotus pond.
-   - The central **Brahmasthan** holds the compact square clockwise staircase (`8'-3" × 8'-3"`) on the ground floor, capped by a light-filled **Open-to-Sky (OTS) Courtyard** (`7'-1½" × 7'-7½"`) on the first floor with sliding glass walls, a sacred Tulsi maadam, and protective roof grill.
+- **Furniture first.** The furniture the room is planned for, plus working clearances: 2' beside a bed and 2'-6" at
+  its foot, 2'-6" to pull a dining chair out, a 3'-6" galley aisle, and a 2'-6" wardrobe aisle.
+- **Code minimums.** The room must clear the NBC 2016 (Part 3) minimums for its type.
+- **Daylight.** Window area must be at least 1/10 of the floor.
+- **Checked automatically.** Every one of these numbers is tested by
+  [`check-plan.mjs`](check-plan.mjs), so a later edit can't quietly shrink a room below what works.
 
-2. **Dual Master Suites with 4-Division Spa Baths (Nairutya / SW)**
-   - **Suite 2 (Ground Floor)** for parents sits in the south-west; the **Master Suite (First Floor)** stacks directly above it on identical walls and plumbing lines.
-   - Both feature a comfortable `12'-4½" × 13'-4½"` bedroom, a `4'-4½" × 21'-4½"` walk-in dressing wardrobe, and a full **4-division luxury bath** (`12'-4½" × 7'-6"`):
-     1. Deep soaking tub
-     2. Enclosed wet rain-shower
-     3. Dedicated WC water closet
-     4. Dry double-basin vanity counter
+NBC 2016 (Part 3) minimums used:
 
-3. **Screened Privacy Foyer with Jali Screen**
-   - Strictly **one front entrance door** (`3'-6"` wide double door) in Indra's east zone.
-   - Standing `3'-0"` inside the doorway, an ornate **wood jali screen** (`3'-6"` wide) completely shields the private family hall from outside eyes while allowing uninterrupted cross-ventilation.
+| Room type | Minimum area | Minimum width |
+| --- | --- | --- |
+| Habitable room | 9.5 m² (102 sq.ft) | 2.4 m (7'-10") |
+| Kitchen | 5.0 m² (54 sq.ft) | 1.8 m (5'-11") |
+| Bath + WC | 2.8 m² (30 sq.ft) | 1.2 m (3'-11") |
+| Store | 3.0 m² (32 sq.ft) | — |
+| Corridor | — | 1.0 m |
 
-4. **Dual Kitchen Suite (Open Modular + Heavy Closed Galley)**
-   - **Open Kitchen (`12'-4½" × 6'-6"`)**: Open to the dining hall with an eat-in breakfast island counter where the cook faces east.
-   - **Closed Kitchen (`10'-4½" × 6'-4½"`)**: Heavy cooking galley with east-facing hob, adjoining dry pantry store (`4'-4½" × 6'-6"`), and direct door into the utility wash room (`6'-4½" × 6'-4½"`).
-   - Dedicated **Service Door** leads out from the utility room straight into the rear courtyard garden for discreet domestic servicing.
+Building-wide minimums: 2.75 m room height, 450 mm plinth, 1.0 m parapet. The stair needs 0.9 m flights, 250 mm
+treads and risers no higher than 190 mm.
 
-5. **Self-Sustaining Rural Compound & North-East Sump Corner**
-   - **Outbuilding (South-East / Agni):** Car garage with rolling shutter, garden tools store, and a worker room with detached private kitchen and bath.
-   - **Sump Corner (North-East / Ishanya):** Roadside shop with street window counter, pump motor room beside the 10,000 L sump, wash store, and dog room opening south onto an open yard.
-   - **Open Yard & Banana Grove:** Washing stone and water tank surrounded by **5+ banana trees** to naturally absorb greywater, fronting an equipped children's play park (`38' × 14'`).
-   - **Outside Toilet & Septic Tank (North-West / Vayavya):** Positioned safely over 118 ft away from the north-east borewell (far exceeding the 15-meter sanitary standard).
+### Ground floor (carpet 1,587 sq.ft, was 2,535)
 
----
+| Room | Compact | Duplex | Sized for |
+| --- | --- | --- | --- |
+| Entrance Foyer | 7'-9" × 6'-4½" · 49 | 9'-6" × 7'-4½" · 70 | 3'-6" double door, jali 3'-3" inside it, 3' passages behind and beside the jali. The jali still blocks every sight line into the family hall. |
+| Formal Living | 15'-6" × 13'-1½" · 203 | 22'-3" × 17'-4½" · 387 | 8' sofa, two armchairs and a round table: seats six, 4' clear path from the arch |
+| Family Hall | 11'-1½" × 14'-7½" + alcoves · 251 | 13'-3" × 17'-4½" + alcoves · 348 | TV corner by the pond window (5'-6" sofa, armchair); reading nook in the alcove |
+| Pooja Room | 5'-10½" × 6'-4½" · 37 | 7'-4½" × 7'-4½" · 54 | 3'-7" altar on the east wall, two lamps, space to sit facing east |
+| Dining | 15'-7½" × 13'-3" · 207 | 22'-4½" × 15'-6" · 347 | 8-seater table (6'-6" × 3'-6") with 2'-6" pull-out on every side, sideboard, hand-wash basin |
+| Open Kitchen | 11'-1½" × 9'-6" · 106 | 13'-4½" × 11'-6" · 154 | L-counter with the sink under the window, fridge, hob on a breakfast counter facing east |
+| Closed Kitchen | 9'-1½" × 7'-10½" · 72 | 14'-4½" × 9'-4½" · 135 | Galley: 2' counters on both sides, 3'-10" aisle, hob on the east wall |
+| Store | 3'-10½" × 9'-6" · 37 | 8'-4½" × 11'-6" · 96 | 9' of racks and a row of grain sacks |
+| Utility & Wash | 5'-10½" × 7'-10½" · 46 | 7'-4½" × 9'-4½" · 69 | Washer, dryer, utility sink, shelves; service door clears the washer |
+| Common Bath | 5'-10½" × 5'-10½" · 35 | 7'-4½" × 7'-4½" · 54 | WC, basin and a 3'-2" shower; the door swings clear of the shower glass |
+| Bedroom Lobby | 12'-6" × 5'-10½" · 73 | 14'-6" × 7'-4½" · 107 | Corridor wider than 1.0 m, wash basin, shoe cabinet |
+| Staircase | 10'-1½" × 10'-1½" · 103 | 11'-3" × 11'-3" · 127 | 3'-4½" flights, 10⅛" treads, 6.6" risers; same square, clockwise, open-well stair |
+| Bedroom 2 | 13'-6" × 12'-0" · 162 | 16'-0" × 16'-0" · 256 | King bed with 2' each side and 6' to the TV wall; side tables, TV, reading chair |
+| Suite 2 Wardrobe | 4'-9" × 20'-6" · 97 | 5'-9" × 27'-4½" · 157 | 17' of 2'-deep wardrobes and a 2'-9" aisle; full-length mirror |
+| Suite 2 Bath | 13'-6" × 8'-0" · 108 | 16'-0" × 10'-10½" · 174 | Still 4 divisions: 5'-7" tub · 3' wet shower · 3' WC cubicle · 3'-11" twin-basin vanity |
+| Car Porch | 19'-1½" × 18'-0" · 344 | 22'-7½" × 19'-7½" · 444 | One car with doors open and 2' to spare, plus two-wheelers; the second car is in the garage, as before |
+| Thinnai · Sit-out | 4'-7½" × 46' · 213 / 21'-4½" × 5'-1½" · 110 | 5'-7½" × 56' · 315 / 24'-7½" × 5'-7½" · 139 | Bench and pillars along the whole south side / two chairs and the shoe cabinet by the main door |
 
-## 📋 Comprehensive Room Schedule
+### First floor (carpet 1,277 sq.ft, was 1,999)
 
-### Ground Floor (Carpet Area: 1,510 sq.ft)
+| Room | Compact | Duplex | Sized for |
+| --- | --- | --- | --- |
+| Master Bedroom · Wardrobe · Bath | as suite 2 | as suite 2 | Stacked on suite 2: same walls, one wet stack |
+| Linen Store · Upper Lobby | 35 · 73 | 54 · 107 | Shelving; corridor to the master suite and the porch terrace |
+| OTS Courtyard | 8'-0" × 7'-7½" · 61 | 10'-0" × 9'-7½" · 96 | Tulsi maadam and a planter, open to the sky at the centre (Brahmasthan) |
+| Upper Lounge | 11'-1½" × 13'-10½" + wings · 291 | 13'-3" × 15'-7½" + wings · 393 | 7' sofa facing the courtyard glass, bookshelf, study desk |
+| Work Studio | 15'-7½" × 13'-1½" · 205 | 22'-4½" × 15'-4½" · 344 | North-facing desk, table for four, sofa, 8' bookshelf; still matches the game room |
+| Game & Theatre | 15'-6" × 13'-1½" · 203 | 22'-3" × 17'-4½" · 387 | 4 recliners on two rows (was 6), foosball with room to play, office desk |
+| Balcony · Porch Terrace · Studio Terrace | 110 · 344 · 288 | 139 · 444 · 489 | Same terraces over the sit-out, porch and kitchens |
 
-| Room | Group | Clear Size | Carpet Area | Vastu Zone | Purpose / Features |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **Car Porch** | Arrival | 17'-7½" × 13'-7½" | 240 sq.ft | SE · Agni | Shaded portico with concrete ramp to forecourt |
-| **Thinnai Verandah** | Arrival | 4'-7½" × 44'-0" | 204 sq.ft | S · Yama | Traditional raised verandah with carved pillars & bench |
-| **Sit-out** | Arrival | 15'-7½" × 7'-7½" | 119 sq.ft | E · Indra | Covered front court verandah shaded by upper balcony |
-| **Entrance Foyer** | Arrival | 7'-0" × 5'-4½" | 38 sq.ft | E · Indra | Main entrance with privacy jali screen |
-| **Formal Living** | Living | 17'-3" × 13'-4½" | 231 sq.ft | NE · Ishanya | Formal guest reception with east and north windows |
-| **Family Hall** | Living | 7'-3" × 15'-4½" | 170 sq.ft | C · Brahmasthan | Central family gathering with view to lotus pond |
-| **Pooja Room** | Living | 7'-10½" × 5'-4½" | 42 sq.ft | E · Indra | Marble floor altar on east wall; face east while praying |
-| **Dining** | Living | 17'-4½" × 15'-6" | 269 sq.ft | N · Kubera | 6–8 seater dining open to kitchen & family hall |
-| **Open Kitchen** | Kitchen | 12'-4½" × 6'-6" | 80 sq.ft | NW · Vayavya | Modular island kitchen; cook faces east |
-| **Closed Kitchen** | Kitchen | 10'-4½" × 6'-4½" | 66 sq.ft | NW · Vayavya | Heavy cooking galley with east hob & sliding door |
-| **Store** | Kitchen | 4'-4½" × 6'-6" | 28 sq.ft | NW · Vayavya | Dry pantry storage shelves |
-| **Utility & Wash** | Kitchen | 6'-4½" × 6'-4½" | 41 sq.ft | NW · Vayavya | Washing machine, sink, and service door to garden |
-| **Common Bath** | Service | 5'-10½" × 7'-4½" | 43 sq.ft | S · Yama | Guest powder bath with shower, WC, and basin |
-| **Bedroom Lobby** | Service | 11'-0" × 7'-4½" | 81 sq.ft | S · Yama | Private arched vestibule buffering parents suite |
-| **Staircase** | Service | 8'-3" × 8'-3" | 68 sq.ft | C · Brahmasthan | Clockwise 4-flight square stair around 2'-9" well |
-| **Bedroom 2** | Suite 2 | 12'-4½" × 13'-4½" | 166 sq.ft | SW · Nairutya | Ground-floor parents bedroom; head to south |
-| **Suite 2 Wardrobe** | Suite 2 | 4'-4½" × 21'-4½" | 94 sq.ft | SW · Nairutya | 16' run of built-in wardrobes & dressing mirror |
-| **Suite 2 Bath** | Suite 2 | 12'-4½" × 7'-6" | 93 sq.ft | S · Yama | 4-division spa bath (tub, shower, WC, vanity) |
+### Roof terrace (stair cabin 94 sq.ft, was 117)
 
----
+Same layout on a smaller roof:
 
-### First Floor (Carpet Area: 1,245 sq.ft)
+- Solar deck: 528 sq.ft (was 815), with ≈ 5 kW of panels instead of 7.5 kW. The two rows are spaced so the front row
+  doesn't shade the back row at winter noon.
+- Utility deck: 302 sq.ft. Terrace garden: 223 sq.ft. Yoga deck: 223 sq.ft.
 
-| Room | Group | Clear Size | Carpet Area | Vastu Zone | Purpose / Features |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **Master Bedroom** | Master Suite | 12'-4½" × 13'-4½" | 166 sq.ft | SW · Nairutya | Primary master bedroom; stacked over Bedroom 2 |
-| **Walk-in Wardrobe** | Master Suite | 4'-4½" × 21'-4½" | 94 sq.ft | SW · Nairutya | Dressing gallery leading directly into master bath |
-| **Master Bath** | Master Suite | 12'-4½" × 7'-6" | 93 sq.ft | S · Yama | Stacked 4-division luxury bath matching ground floor |
-| **Linen Store** | Circulation | 5'-10½" × 7'-4½" | 43 sq.ft | S · Yama | Upper linen & laundry storage over common bath |
-| **Upper Lobby** | Circulation | 11'-0" × 7'-4½" | 81 sq.ft | S · Yama | Upper hallway connecting master suite to lounge |
-| **Stairwell** | Circulation | 8'-3" × 8'-3" | 68 sq.ft | C · Brahmasthan | Mid-landing stair continuing to roof cabin |
-| **OTS Courtyard** | Circulation | 7'-1½" × 7'-7½" | 54 sq.ft | C · Brahmasthan | Open-to-sky light well with Tulsi & glass walls |
-| **Upper Lounge** | Work & Leisure | 8'-1½" × 13'-0" | 204 sq.ft | C · Brahmasthan | Central family lounge overlooking OTS court |
-| **Work Studio** | Work & Leisure | 17'-3" × 15'-4½" | 265 sq.ft | N · Kubera | Private work office; desk faces North (Kubera) |
-| **Game & Theatre** | Work & Leisure | 17'-3" × 13'-4½" | 231 sq.ft | NE · Ishanya | Media entertainment room with projector & audio |
-| **Front Balcony** | Terrace | 15'-7½" × 7'-7½" | 119 sq.ft | E · Indra | Covered balcony over sit-out with glass railing |
-| **Porch Terrace** | Terrace | 17'-7½" × 13'-7½" | 240 sq.ft | SE · Agni | Open terrace over car porch |
-| **Studio Terrace** | Terrace | 18'-0" × 13'-7½" | 245 sq.ft | NW · Vayavya | Planter terrace over kitchen with herb garden |
+### What the compact version gives up
 
----
+Nothing on the room list. These are the real differences:
 
-### Roof Terrace (Carpet Area: 61 sq.ft enclosed + 1,279 sq.ft decks)
+- The **island** becomes a **breakfast counter** with the hob on it.
+- The **theatre** seats 4 instead of 6.
+- The **solar** array is ≈ 5 kW instead of 7.5 kW. That's still about 20 units a day, enough for most homes.
+- The **OTS courtyard** is 8' × 7'-7" instead of 10' × 9'-7".
+- The **openings** between the family hall, dining and kitchen are 9' wide (were 13' and 10').
+- **Rooms are close to their limits.** The pooja, store, common bath and closed kitchen sit near their minimums. They
+  work, but a bigger fridge, a larger altar or a full-size wardrobe would need checking.
 
-| Room | Group | Clear Size | Carpet Area | Vastu Zone | Purpose / Features |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **Stair Cabin** | Utilities | 7'-9" × 7'-10½" | 61 sq.ft | C · Brahmasthan | Weatherproof stair mumty cabin with terrace door |
-| **OTS Opening** | Utilities | 7'-1½" × 8'-0" | *Void* | C · Brahmasthan | Roof opening over OTS courtyard with safety grill |
-| **Solar Deck** | Utilities | 17'-7½" × 30'-0" | 529 sq.ft | S · Yama | Two 2,000 L overhead tanks + 5 kW solar PV array |
-| **Utility Deck** | Utilities | 8'-6" × 13'-0" | 210 sq.ft | C · Brahmasthan | Clothes drying lines and RWH downpipe filter |
-| **Terrace Garden** | Terrace | 18'-0" × 16'-0" | 288 sq.ft | N · Kubera | Lightweight artificial turf & timber pergola |
-| **Yoga Deck** | Terrace | 18'-0" × 14'-0" | 252 sq.ft | NE · Ishanya | Open morning meditation deck in light north-east |
+## Budget (rough estimate, rural Tamil Nadu 2025–26 rates, ±15%)
 
----
+Same per-sq.ft method as the duplex estimate. The compact rate is set about 5% higher: the same three bathrooms and
+two kitchens, the most expensive parts of a house, now sit in less area.
 
-### Outbuildings & Site Facilities (Carpet Area: 925 sq.ft)
+| ₹ lakh | Duplex | Compact |
+| --- | --- | --- |
+| House: built-up × rate, standard finish (₹2,300–2,600 / ₹2,400–2,750 per sq.ft) | 116–132 | 79–90 |
+| House: built-up × rate, as drawn (₹2,900–3,300 / ₹3,050–3,450 per sq.ft) | 147–167 | 100–113 |
+| Porch, sit-out and thinnai (₹1,400–1,650 per sq.ft) | 13–16 | 10–12 |
+| Solar PV, after the PM Surya Ghar subsidy | 3.7–4.7 | 2.3–2.8 |
+| OTS courtyard waterproofing and grill | 1–2 | 0.8–1.5 |
+| Site works (identical for both)¹ | 47.5–67 | 47.5–67 |
+| **Total, standard finish** | **182–221 (₹1.82–2.21 Cr)** | **139–173 (₹1.39–1.73 Cr)** |
+| **Total, as drawn** | **212–256 (₹2.12–2.56 Cr)** | **161–196 (₹1.61–1.96 Cr)** |
 
-| Facility | Location | Clear Size | Area | Key Features |
-| :--- | :--- | :---: | :---: | :--- |
-| **Car Garage** | Outbuilding (SE) | 19'-4½" × 13'-4½" | 259 sq.ft | Lockable enclosed garage with roll-up shutter |
-| **Tools Store** | Outbuilding (SE) | 7'-4½" × 13'-4½" | 99 sq.ft | Garden tools & equipment store inside garage |
-| **Worker Room** | Outbuilding (SE) | 12'-6" × 11'-4½" | 142 sq.ft | Full residential room for caretaker / domestic staff |
-| **Worker Kitchen** | Outbuilding (SE) | 8'-4½" × 11'-4½" | 95 sq.ft | Dedicated cooking counter with sink & east hob |
-| **Worker Bath** | Outbuilding (SE) | 5'-4½" × 11'-4½" | 61 sq.ft | Private toilet and shower for worker |
-| **Shop · Window** | Sump Corner (NE) | 8'-3" × 8'-3" | 68 sq.ft | Street counter window shop on compound boundary |
-| **Motor Room** | Sump Corner (NE) | 3'-10½" × 8'-3" | 32 sq.ft | Pump controls for borewell & 10,000 L sump |
-| **Wash Store** | Sump Corner (NE) | 3'-10½" × 8'-3" | 32 sq.ft | Yard supply & detergents store |
-| **Dog Room** | Sump Corner (NE) | 8'-3" × 8'-3" | 68 sq.ft | Ventilated dog shelter with steel security grille |
-| **Outside Bath** | North-West (NW) | 8'-3" × 8'-3" | 68 sq.ft | Exterior guest/field toilet beside septic tank |
-| **Open Yard** | Sump Corner (NE) | 31'-0" × 9'-1½" | 766 sq.ft | Washing stone, water tap & 5+ banana trees |
-| **Play Area** | Sump Corner (NE) | 38'-0" × 14'-0" | 532 sq.ft | Sandpit, swing, slide, see-saw on rubber tiles |
+¹ Site works, the same for both:
 
----
+| Item | ₹ lakh |
+| --- | --- |
+| Garage and worker block | 13–16 |
+| Sump-corner block | 3.5–4.5 |
+| Outside bath | 2–3 |
+| Compound wall | 9–12 |
+| Borewell, sump, tanks, septic tank, rain-water harvesting, solar water heater | 7–10 |
+| Pond, lawns, play area, yard | 9–14 |
+| Power connection, earthing | 1–1.5 |
+| Approvals, design, soil test | 3–6 |
 
-## ☸️ Vastu Shastra Compliance Matrix
+**Saving: ₹42–48 lakh at a standard finish, ₹51–60 lakh as drawn, about 23%.**
 
-| Quadrant | Deity / Element | Allocation in Compact Villa | Vastu Shastra Rule Verified |
-| :--- | :--- | :--- | :--- |
-| **South-West (SW)** | *Nairutya* (Earth) | Dual Master Suites (Parent & Master) | Heaviest master bedrooms in SW; beds sleep head-to-south. **Passed ✓** |
-| **South-East (SE)** | *Agni* (Fire) | Car Porch, Garage, Worker Kitchen | Auxiliary fire & vehicular engines in SE. **Passed ✓** |
-| **North-East (NE)** | *Ishanya* (Water) | Formal Living, Yoga Deck, Sump, Borewell | NE kept light and open; water sump & borewell in NE corner. **Passed ✓** |
-| **North-West (NW)** | *Vayavya* (Air) | Open & Closed Kitchens, Store, Outside Bath | Cooking & ventilation in Vayavya; septic tank in far NW. **Passed ✓** |
-| **Centre (C)** | *Brahmasthan* (Space) | Staircase, OTS Courtyard, Family Hall | Central open light well (OTS) brings daylight down to centre. **Passed ✓** |
-| **East (E)** | *Indra* (Sun) | Main Entrance Door, Foyer, Pooja Room | Entrance & sacred pooja facing east for auspicious dawn sun. **Passed ✓** |
-| **North (N)** | *Kubera* (Wealth) | Dining Hall, Work Studio, Terrace Garden | Wealth & wisdom zones house study office & dining. **Passed ✓** |
+- The house itself costs about 35% less, in line with its area.
+- The site works (₹47–67 L) stay the same, which is why the total falls by less.
+- Interiors come on top: about ₹12–25 L here, against ₹18–35 L for the duplex.
+- Get a quantity estimate (BOQ) from a local engineer before committing.
 
----
+## Views
 
-## 🛠️ Automated Plan Rule Verification
+### Floors
 
-Every architectural rule, door swing, wall overlap, room size constraint, and Vastu requirement is mathematically enforced via automated regression testing:
+| Ground floor | First floor |
+| :---: | :---: |
+| ![Ground floor](assets/images/compact-duplex-villa-g-plan3d.png) | ![First floor](assets/images/compact-duplex-villa-f-plan3d.png) |
+| **Ground floor, CAD** | **First floor, CAD** |
+| ![Ground floor CAD](assets/images/compact-duplex-villa-g-cad.png) | ![First floor CAD](assets/images/compact-duplex-villa-f-cad.png) |
+| **Roof terrace** | **Roof: tanks, solar, stair cabin** |
+| ![Roof terrace](assets/images/compact-duplex-villa-t-plan3d.png) | ![Roof detail](assets/images/compact-duplex-villa-t-roof.png) |
+
+### Stack, site and street
+
+| Floors lifted apart | Floors lifted apart, CAD |
+| :---: | :---: |
+| ![Exploded stack](assets/images/compact-duplex-villa-all-iso.png) | ![Exploded stack CAD](assets/images/compact-duplex-villa-all-cad.png) |
+| **Site** | **Street, morning** |
+| ![Site](assets/images/compact-duplex-villa-g-site.png) | ![Street by day](assets/images/compact-duplex-villa-day-street.png) |
+| **Street, night** | |
+| ![Street at night](assets/images/compact-duplex-villa-night-street.png) | |
+
+### Room details
+
+| Foyer and jali | Square clockwise stair |
+| :---: | :---: |
+| ![Foyer](assets/images/compact-duplex-villa-detail-foyer.png) | ![Stair](assets/images/compact-duplex-villa-detail-stair.png) |
+| **Kitchen, breakfast counter and dining** | **Suite: bedroom, wardrobe, 4-division bath** |
+| ![Kitchen](assets/images/compact-duplex-villa-detail-kitchen.png) | ![Suite](assets/images/compact-duplex-villa-detail-suite.png) |
+| **Work studio** | **Game & theatre** |
+| ![Studio](assets/images/compact-duplex-villa-detail-studio.png) | ![Game room](assets/images/compact-duplex-villa-detail-game.png) |
+| **OTS courtyard** | |
+| ![Courtyard](assets/images/compact-duplex-villa-detail-courtyard.png) | |
+
+## Vastu
+
+Everything from the duplex carries over:
+
+- **Entrance:** main door and gate in the east (Mahendra pada).
+- **Centre:** the OTS courtyard keeps it open.
+- **South-west:** bedrooms (beds head-to-south) and water tanks.
+- **Kitchens:** north-west, with the cook facing east at every hob.
+- **Pooja:** in the east, facing east.
+- **Bathrooms:** none in the south-west or north-east.
+- **North-east:** kept light.
+- **Outside toilet:** in the plot's north-west.
+
+The same two trade-offs remain: the stair sits in the centre zone, and the lotus pond is in the west.
+
+## Before you build: the 5 review points
+
+These carry over from the duplex review. Ticked items are already done in this plan.
+
+1. **Confirm the plot.**
+   - [ ] Real dimensions, the road side, true north, the slope and the soil type. The 103' × 140' plot is an
+     assumption.
+2. **Safety.**
+   - [x] Terrace and roof parapets at 3'-6" (1.07 m), above the NBC 1.0 m minimum. The duplex drawing still shows 3'.
+   - [ ] Lotus pond no deeper than 1'-6", or a grille just below the water.
+   - [ ] Full-height balustrade or a safety net round the stair well on every floor.
+3. **Services the drawings don't show yet.**
+   - [ ] EB meter board on the gate wall.
+   - [ ] LPG cylinder cage outside the closed kitchen.
+   - [ ] Rain-water recharge pit by the sump (mandatory in Tamil Nadu).
+   - [ ] Clear access for the septic tanker and a future borewell rig.
+   - [ ] Lightning arrester on the tank stand, and earthing pits.
+4. **Comfort.**
+   - [ ] Step-free 1:12 ramp to the sit-out.
+   - [ ] Walk-in shower with a seat and grab bars in the parents' bath (suite 2).
+   - [ ] Pedestrian door in the main gate.
+5. **Approvals and the next stage.**
+   - [ ] Front setback for the garage block and the shop.
+   - [ ] Shop trade licence and commercial power connection.
+   - [ ] Soil test, structural design, plumbing and electrical drawings, BOQ and approval drawings by a local
+     architect or engineer.
+   - [ ] Decide the build phases.
+
+## The viewer
+
+The viewer is the same as the duplex's:
+
+| Control | Options |
+| --- | --- |
+| Floors (`G` `F` `T`, `E` for the stack) | Ground, First, Terrace, Stack |
+| Views (`1`–`6`) | 3D plan, top, CAD drawing, isometric, street, site |
+| Other | Wall-cut slider, layers, three light presets, Save PNG |
+
+Click any room for its clear size, area, access, windows, Vastu zone, and the rooms above and below it.
+
+## Changing the layout
+
+Everything is generated from [`plan.js`](plan.js). Run the rule check after any change:
 
 ```bash
 node projects/compact-duplex-villa/check-plan.mjs
 ```
 
-**Output:**
-```text
-Carpet area, house (indoor rooms, all floors): 2,816 sq.ft · 261.6 m²
-Outbuildings (garage block, sump-corner block, outside bath): 925 sq.ft
-Columns: 63 on the ground floor, 25 carried up to the first, 5 to the roof
-All plan rules pass ✓
-```
+It runs every duplex rule except the fixed 16' × 16' bedrooms:
 
----
+- H shape, one bedroom on the ground floor with the master stacked on it;
+- two outside doors, the jali sight line, the pooja off the family hall;
+- no bath beside or above a kitchen or the pooja;
+- OTS at the centre, the square clockwise stair;
+- walls over walls;
+- the site layout and the Vastu fixes.
 
-## 💡 Summary of Key Advantages
+It then adds the compact rules:
 
-1. **Massive Cost Savings:** Reduces construction outlay by ~₹65L–₹78L compared to the original design, making it immediately viable or significantly easing the 10-year investment roadmap.
-2. **Every Room Retained:** No compromises were made on lifestyle: formal living, family hall, pooja, open + closed kitchen, work studio, game & theatre room, dual master suites with 4-division baths, and all outbuildings are 100% intact.
-3. **Optimized Maintenance:** A tighter envelope reduces domestic air conditioning loads, exterior painting maintenance, and daily housekeeping effort.
-4. **Uncompromised Vastu & Structural Rigidity:** Every single Level 1 wall sits squarely on a load-bearing Level 0 wall or RCC column beam.
+- **Room list:** the same rooms as the duplex, each no bigger than before.
+- **Site:** the plot, gate, outbuilding and sump corner are unchanged.
+- **Area:** carpet and built-up area at least 30% below the duplex.
+- **Code:** every NBC minimum above, plus the stair geometry and 1/10 daylight in each habitable room and kitchen.
+- **Furniture fit:**
+  - king bed, dining chairs, the porch car, the galley aisle and the wardrobe aisle with their clearances;
+  - 3' passages round the jali.
+
+The check prints the room schedule side by side with the duplex.
+
+## Files
+
+| File | |
+| --- | --- |
+| `index.html`, `style.css`, `app.js` | The viewer (Three.js r160 from unpkg): the duplex viewer with this house's site geometry |
+| `plan.js` | Plot, rooms, doors, windows, furniture and derived geometry for all three levels |
+| `check-plan.mjs` | Rule check, NBC and furniture-fit checks, and the side-by-side schedule |
+| `assets/images/` | The renders above |
