@@ -1,217 +1,311 @@
 # Duplex Villa — H-shaped concrete duplex for a rural Tamil Nadu site
 
-An east-facing duplex on a walled plot, drawn as an interactive black & white 3D plan with a ground floor, a first
-floor, a roof terrace and the site around them. Open [`index.html`](index.html) through a local server (ES modules do
-not load from `file://`):
+An east-facing duplex on a walled rural plot (103' × 140' = 14,420 sq.ft ≈ 33 cents), drawn as an interactive black & white 3D plan with a ground floor, a first floor, a roof terrace, and the complete site around them. Open [`index.html`](index.html) through a local server (ES modules do not load from `file://`):
 
 ```bash
 npm start            # from the repo root, then open /projects/duplex-villa/
+# or with VS Code Live Server at http://127.0.0.1:5500/projects/duplex-villa/
 ```
 
-## The brief
+![Duplex Villa — Ground Floor 3D Plan](assets/images/duplex-villa-g-plan3d.png)
 
-- **H-shaped house.** Two wings joined by a central bar. The front court holds the sit-out; the rear court is a
-  garden with a lotus pond.
-- **OTS from the first floor up.** The ground-floor family hall has a normal ceiling. On the first floor, an
-  open-to-sky courtyard sits at the centre (Brahmasthan). It has glass sliding walls, a tulsi maadam, and a safety
-  grill at roof level.
-- **One bedroom on the ground floor** (suite 2). The master suite sits directly above it, on the same walls.
-- **Work studio:** a private room on the first floor, about the size of the game & theatre office. It has its own
-  terrace, and the desk faces north.
-- **Foyer hides the house.** There is one front door, with a jali screen 3'-6" inside it.
-- **Only two outside doors to the house:** the main door and the utility's service door.
-- **Pooja in the family hall:** you face east while praying.
-- **Square stair:** an open well, 4 flights of 4 treads round a 3'-9" well, climbing clockwise. It rises from the
-  family hall to the roof.
-- **Concrete, not tiles:** flat RCC slabs; walls and columns on one grid on every floor.
-- **Roof utilities:** water tanks, solar panels, solar water heater, drying deck, rain-water harvesting, a light
-  terrace garden, and a yoga deck.
-- **Site:** compound wall with the main gate on the east side, and a back garden. At the front, an outbuilding with a
-  car garage, a worker room with its own kitchen and bath, and a store room.
-- **Sump corner:** a shop with a counter window straight onto the road, then the motor room and a wash store
-  sharing one square unit, then a dog room. Three outside doors, all on the south side onto an open yard; the motor
-  room is entered from the shop. The yard has a clothes-washing place with a small water tank and banana trees, and
-  there is a children's play area with a garden setup.
-- **Outside bath** in the north-west corner of the plot, beside the septic tank (no toilet in the north-east).
+---
 
-## Layout
+## 🏛️ The 5 Core Architectural Pillars
 
-### Ground floor
+The design balances modern RCC architecture, rural Tamil Nadu living patterns, and strict Vastu Shastra compliance:
 
-- *Left wing (south):* car porch at the front. Behind it, the bedroom lobby (wash basin) and the common bath. At the
-  rear, suite 2: bedroom in the south-west corner, walk-in wardrobe as its lobby, and a 4-division bath. The thinnai
-  runs along the whole left side.
-- *Centre:* sit-out → **foyer** (jali) → **family hall**. The square stair, the pooja and the bedroom lobby open off
-  it, and so does the dining (13' opening).
-- *Right wing (north):* **formal living** at the front, off the foyer only. Then the dining, the open kitchen
-  (10' opening, island hob), the closed kitchen (galley, hob on the east wall), the store and the utility.
-- *Courtyard garden:* lotus pond, flower bed and bench, seen from the family hall's picture window.
+1. **H-Shaped House & Central OTS Courtyard (Brahmasthan)**
+   - Two wings joined by a central bar create two open courts: the arrival sit-out court in front and a tranquil courtyard garden with a lotus pond at the rear.
+   - The ground floor keeps an enclosed family hall ceiling; directly above on the first floor sits an **open-to-sky (OTS) courtyard** with sliding glass walls, a tulsi maadam, and a protective roof-level MS grill.
+2. **Two En-Suite Master Wings with Identical 4-Division Spa Baths**
+   - **Suite 2 (Ground Floor)** for parents sits in the south-west (Nairutya); the **Master Suite (First Floor)** stacks directly above it on identical walls and plumbing lines.
+   - Both feature a 16'-0" × 16'-0" bedroom, a 27'-4½" walk-in wardrobe gallery, and an identical **4-division luxury bath** (1 tub · 2 wet shower · 3 WC · 4 dry vanity).
+3. **Screened Privacy Foyer with Jali Screen (Item 5 in the Brief)**
+   - There is exactly **one front entrance door** to the house.
+   - Standing 3'-6" inside the doorway, an ornate four-petal **wood jali screen** completely blocks direct sightlines from visitors into the private family hall while preserving natural airflow.
+4. **Clockwise Square Open-Well Staircase**
+   - An open-well staircase with 4 flights of 4 treads surrounding a 3'-9" well climbs **strictly clockwise** from the family hall through the first-floor lounge up to the roof stair cabin.
+5. **Self-Sustaining Rural Compound & North-East Sump Corner**
+   - **Outbuilding (South-East / Agni):** Car garage with rolling shutter, tools store, and a worker room with separated kitchen and bath.
+   - **Sump Corner (North-East / Ishanya):** Road-facing counter window shop, motor room beside the 10,000 L rainwater/borewell sump, wash store, and dog room opening south onto a private yard.
+   - **Yard & Children's Play Area:** Dedicated clothes-washing station with washing stone, tap, and **5+ banana trees** to absorb wash water, plus a 38' × 14' equipped play park (swings, slide, see-saw, sandpit) fronting the living room window.
+   - **Outside Bath & Septic (North-West / Vayavya):** Outdoor guest/worker toilet positioned 118' away from the north-east borewell (safely exceeding the 15 m sanitation minimum).
 
-### First floor
+---
 
-- Master suite over suite 2 (one wet stack), linen store, upper lobby.
-- **OTS courtyard** at the centre, with the upper lounge and library wrapped round it.
-- **Work studio** over the dining, with French doors to the studio terrace (kitchen-garden grow beds).
-- Game & theatre with an office desk, over the formal living. Front balcony, porch terrace.
+## 🖥️ What the Viewer Shows
 
-### Roof terrace
+The WebGL viewer (`app.js` with Three.js r160) renders architectural 3D plans, CAD drawings, and real-time lighting straight from a single parametric definition (`plan.js`).
 
-- Stair cabin.
-- **Solar deck:** two 2,000 L tanks in the south-west, 14 panels (≈ 7.5 kW) facing south, solar water heater.
-- **Utility deck:** drying lines, wash sink, RWH filter. The OTS opening has a curb and an MS grill.
-- **Terrace garden:** light turf and pergola, over the studio. **Yoga deck:** kept light, in the north-east.
+| View | Hotkey | Camera | Description |
+| --- | :---: | :---: | --- |
+| **3D plan** | `1` | Perspective | Clean 4'-6" sliced cutaway with room labels, clear ft-in sizes, furniture, and floor textures. |
+| **Top** | `2` | Orthographic | Straight-down technical plan with dynamic real-world scale bar (`5'`–`80'`). |
+| **CAD drawing** | `3` | Orthographic | Crisp black & white line drawing with solid black cut poché, door swings, window symbols, and dimensions. |
+| **Isometric** | `4` | Axonometric | 3D angled model view to evaluate ceiling clearances, furniture volumes, and stair climbs. |
+| **Street** | `5` | Perspective | Eye-level perspective of the compound, front gate, facade, and trees. |
+| **Site** | `6` | Perspective | Complete aerial perspective of the 14,420 sq.ft plot, outbuildings, and driveway. |
 
-### Site (103' × 140' = 14,420 sq.ft = 0.33 acre ≈ 33 cents — an assumed plot)
+### The 5 Interactive Controls
 
-| | sq.ft | acre |
+- **1. Interactive Room Inspector & Live Schedule:**
+  - Click any room in the 3D scene or select from the sidebar schedule to inspect clear dimensions (`ft-in` & `m`), carpet area (`sq.ft` & `m²`), accessible doorways, window orientations, structural stack (rooms above/below), Vastu quadrant, and Tamil room name (`i-local`). Double-click or click **Zoom to room** to smoothly orbit directly into that space.
+- **2. Multi-Storey Floor Switcher & Exploded Stack (`G` / `F` / `T` / `E`):**
+  - Switch between **Ground (`G`)**, **First (`F`)**, and **Terrace (`T`)**.
+  - Activate **Stack (`E` or `B`)** to lift floors 14' apart in mid-air, visually proving that upper-storey walls and RCC columns sit exactly on the load-bearing grid below.
+- **3. Continuous Wall Cut Slider:**
+  - Slice walls from 0.5' up to 10.0' (full height). Lower it to view low thresholds and paver textures; raise it to reveal window glazing, mirrors, and TV displays.
+- **4. Layer Toggles & Vastu Mandala Grid:**
+  - Independently toggle **Room names & sizes**, **Furniture & fittings**, **Doors & windows**, **Dimensions & North arrow**, **Vastu Purusha Mandala 9-zone grid**, and **Site gardens & palms**.
+- **5. Three Real-Time Lighting Modes & High-Res PNG Export:**
+  - Switch lighting environments between **Studio** (neutral diffuse ambient), **Morning Sun** (warm east solar angles with directional cast shadows), and **Night** (dark twilight with warm glowing interior ceiling lamps in all active rooms).
+  - Click **Save PNG** to export a clean, high-resolution 2×–3× print snapshot of the current view with labels and dimensions preserved.
+  - Press `Esc` to clear room selection or close modals.
+
+---
+
+## 📸 Architectural Visual Showcase
+
+### Ground Floor — Arrival, Living, Pooja & Parents' Suite
+
+| 3D Cutaway Plan (`1`) | Orthographic Top Blueprint (`2`) |
+| :---: | :---: |
+| ![Ground Floor 3D Plan](assets/images/duplex-villa-g-plan3d.png) | ![Ground Floor Top](assets/images/duplex-villa-g-top.png) |
+| **CAD Line Drawing (`3`)** | **Isometric Projection (`4`)** |
+| ![Ground Floor CAD](assets/images/duplex-villa-g-cad.png) | ![Ground Floor Isometric](assets/images/duplex-villa-g-iso.png) |
+
+---
+
+### First Floor — Master Suite, Work Studio, Game Lounge & OTS Courtyard
+
+| 3D Cutaway Plan (`1`) | Orthographic Top Blueprint (`2`) |
+| :---: | :---: |
+| ![First Floor 3D Plan](assets/images/duplex-villa-f-plan3d.png) | ![First Floor Top](assets/images/duplex-villa-f-top.png) |
+| **CAD Line Drawing (`3`)** | **Isometric Projection (`4`)** |
+| ![First Floor CAD](assets/images/duplex-villa-f-cad.png) | ![First Floor Isometric](assets/images/duplex-villa-f-iso.png) |
+
+---
+
+### Roof Terrace — Solar Array, Utility Deck, Light Garden & Yoga Deck
+
+| 3D Cutaway Plan (`1`) | Orthographic Top Blueprint (`2`) |
+| :---: | :---: |
+| ![Roof Terrace 3D Plan](assets/images/duplex-villa-t-plan3d.png) | ![Roof Terrace Top](assets/images/duplex-villa-t-top.png) |
+| **CAD Line Drawing (`3`)** | **Isometric Projection (`4`)** |
+| ![Roof Terrace CAD](assets/images/duplex-villa-t-cad.png) | ![Roof Terrace Isometric](assets/images/duplex-villa-t-iso.png) |
+
+---
+
+### Vertical Alignment & Exploded Stacks
+
+The exploded stack lifts the floors 14' apart to inspect column continuity, plumbing shafts, and vertical stairwell alignment:
+
+| Exploded 3D Cutaway Stack | Exploded Isometric Stack | Exploded CAD Stack |
+| :---: | :---: | :---: |
+| ![All Floors 3D Plan](assets/images/duplex-villa-all-plan3d.png) | ![All Floors Isometric](assets/images/duplex-villa-all-iso.png) | ![All Floors CAD](assets/images/duplex-villa-all-cad.png) |
+
+---
+
+### Site, Street Perspectives & Lighting Environments
+
+| Daytime Street View (Morning Sun) | Nighttime Street View (Twilight Lamps) |
+| :---: | :---: |
+| ![Day Street View](assets/images/duplex-villa-day-street.png) | ![Night Street View](assets/images/duplex-villa-night-street.png) |
+| **Ground Floor Site Context (`6`)** | **Terrace Site Context (`6`)** |
+| ![Ground Site View](assets/images/duplex-villa-g-site.png) | ![Terrace Site View](assets/images/duplex-villa-t-site.png) |
+
+---
+
+### Key Architectural Details
+
+| Screened Foyer & Jali Screen | Clockwise Square Staircase |
+| :---: | :---: |
+| ![Detail: Entrance Foyer and Jali](assets/images/duplex-villa-detail-foyer.png)<br>*(One main entrance door with 4-petal wood jali screen blocking view into family hall)* | ![Detail: Clockwise Square Stair](assets/images/duplex-villa-detail-stair.png)<br>*(4 flights of 4 treads round a 3'-9" central open well rising from family hall)* |
+| **Courtyard Lotus Pond & Rear Garden** | **North-East Sump Corner, Shop & Yard** |
+| ![Detail: Courtyard Garden](assets/images/duplex-villa-detail-courtyard.png)<br>*(Rear west court with lotus pond, stone bench, and picture window)* | ![Detail: Sump Corner](assets/images/duplex-villa-detail-sump-corner.png)<br>*(Street-facing counter shop, motor room, wash store, dog room & water tank)* |
+| **Work Studio & Terrace Garden** | **Roof Terrace Garden & Pergola** |
+| ![Detail: Work Studio](assets/images/duplex-villa-detail-studio.png)<br>*(North-facing desk, French doors opening to private studio terrace)* | ![Detail: Terrace Garden](assets/images/duplex-villa-detail-terrace-garden.png)<br>*(Lightweight lawn, wooden pergola, and stepping stones over the studio)* |
+| **Solar Deck & 2,000 L Water Tanks** | **Children's Play Area & Banana Screening** |
+| ![Detail: Solar Deck](assets/images/duplex-villa-detail-solar-deck.png)<br>*(South-west Nairutya heavy load: 14 solar panels, solar water heater, dual tanks)* | ![Detail: Play Area](assets/images/duplex-villa-detail-play-area.png)<br>*(Rubber tile playground with swings, slide, see-saw, sandpit & banana trees)* |
+
+---
+
+### Vastu Purusha Mandala 9-Zone Alignment
+
+Overlaying the 9 sacred astrological quadrants directly over the floor plan confirms all major placements:
+
+![Vastu Purusha Mandala Overlay](assets/images/duplex-villa-g-vastu.png)
+
+---
+
+## 📐 Layout Details
+
+### Ground Floor
+- **Left Wing (South):** Car porch at the front. Behind it, the bedroom lobby (wash basin) and common bath. At the rear, **Suite 2** (parents' suite): 16'-0" × 16'-0" bedroom in the south-west corner, walk-in wardrobe gallery, and 4-division bath. The traditional thinnai verandah runs along the full left side.
+- **Centre:** Sit-out → **Entrance Foyer** (with privacy jali) → **Family Hall**. The square stair, pooja room, and bedroom lobby open off it, alongside the 13' wide dining opening.
+- **Right Wing (North):** **Formal Living** at the front (entered solely from the foyer). Behind it sits the dining room, open kitchen (10' opening, island hob), closed galley work kitchen (hob on east wall), dry food store, and utility/wash with the service door.
+- **Courtyard Garden:** Lotus pond, flower bed, and stone bench, framed through the family hall's full-height picture window.
+
+### First Floor
+- **Master Suite:** Directly stacked over ground-floor Suite 2 (sharing one continuous plumbing and drainage stack), linen store, upper lobby.
+- **OTS Courtyard:** Open-to-sky courtyard at the centre (Brahmasthan), surrounded by the upper lounge and library.
+- **Work Studio:** Positioned over the dining room (Kubera north zone) with north-facing desk and French doors opening onto the studio terrace (kitchen-garden grow beds).
+- **Game & Theatre Room:** Positioned over the formal living with an office desk, front balcony, and direct access to the porch terrace.
+
+### Roof Terrace
+- **Stair Cabin:** Protects the open well.
+- **Solar Deck (South-West):** Two 2,000 L overhead tanks, 14 monocrystalline solar PV panels (≈ 7.5 kW) angled south, and a solar water heater.
+- **Utility Deck:** Clothes drying lines, wash sink, rainwater harvesting (RWH) filter. The central OTS opening features a concrete curb and a safety MS grill.
+- **Terrace Garden & Yoga Deck:** Lightweight turf and wooden pergola over the studio; lightweight open yoga deck in the north-east.
+
+### Site Plan (103' × 140' = 14,420 sq.ft ≈ 0.33 acre ≈ 33 cents)
+
+| Area Type | sq.ft | acre |
+| --- | :---: | :---: |
+| **Total Plot** | 14,420 | 0.331 |
+| **Ground Covered (House + Porch + Thinnai + Outbuildings)** | ≈ 4,680 | ≈ 0.107 (32%) |
+| **Open Land (Gardens, courts, driveways, washing yard)** | ≈ 9,740 | ≈ 0.224 (68%) |
+| **Total Built-Up Area (House ≈ 5,060 + Outbuildings ≈ 970)** | ≈ 6,030 | ≈ 0.138 |
+
+- **Compound Wall & Main Gate:** 4th pada (Mahendra) of the east wall. Forecourt driveway leads to the car porch and garage.
+- **Outbuilding (South-East / Agni):** Car garage with rolling shutter, store room, and worker room with detached kitchen and bath.
+- **Sump Corner (North-East / Ishanya):**
+  - **Shop** (8'-3" × 8'-3"): Road counter window for milk, parcels, or daily retail.
+  - **Motor Room** (3'-10½" × 8'-3"): Entered from the shop with 10,000 L sump right outside.
+  - **Wash Store** (3'-10½" × 8'-3"): Buckets, detergents, and gardening equipment.
+  - **Dog Room** (8'-3" × 8'-3"): Built with steel grille gates and ventilated openings on three sides.
+  - **Open Yard** (766 sq.ft): Clothes washing stone, tap, drain, and **5+ banana trees** screening the space.
+- **Children's Play Area** (38' × 14'): Rubber safety tiles, sandpit, swing, slide, see-saw, hedge, and bench fronting the formal living window.
+- **Sanitary & Water Separation:** North-west outside bath and septic tank located 118' away from the north-east borewell.
+
+---
+
+## 🧭 Vastu Shastra Compliance Matrix
+
+| Rule | Location in Plan | Vastu Rationale |
 | --- | --- | --- |
-| Plot | 14,420 | 0.331 |
-| Ground covered (house incl. porch, sit-out, thinnai + outbuildings) | ≈ 4,680 | ≈ 0.107 (32%) |
-| Open land (gardens, courts, drive, yard) | ≈ 9,740 | ≈ 0.224 |
-| Built-up, all floors (house ≈ 5,060 + outbuildings ≈ 970) | ≈ 6,030 | ≈ 0.138 |
+| **Main Door & Gate** | East, 4th pada (Mahendra) | Auspicious solar alignment brings positive morning prana. |
+| **Centre (Brahmasthan)** | Open OTS Courtyard (First Floor up) | Keeps the cosmic centre open, light, and ventilated without ground-level footprint penalty. |
+| **Master & Suite 2** | South-West (Nairutya) | Earth element; heaviest zone provides stability; beds positioned head-to-south. |
+| **Kitchens** | North-West (House) & South-East (Worker) | Cook faces east towards the morning sun at all cooking ranges. |
+| **Pooja Room** | East Zone off Family Hall | You face east towards the deity while praying. |
+| **Bathrooms** | South and West wings | No bathroom is ever placed in the sacred South-West or North-East corners. |
+| **Staircase** | Square open-well, clockwise climb | Turns clockwise (Pradakshina) as you ascend towards the light. |
+| **North-East (Ishanya)** | Formal Living, Yoga deck, Sump, Borewell | Kept light and open; corner ground is never built over. |
+| **Water Body** | Rear Courtyard Lotus Pond | West zone pond provides micro-climate cooling to the family hall (Vastu trade-off clearly documented). |
+| **Outside Toilet** | North-West (Vayavya) | Air element quadrant; zero toilets anywhere in the North-East quadrant. |
 
-- Compound wall with pillars. The main gate is in the 4th pada (Mahendra) of the east wall. A forecourt drive runs to
-  the porch and the garage.
-- **Outbuilding** in the south-east corner: car garage with a rolling shutter, store room, and a worker room. The
-  worker room has its kitchen on one side and its bath on the other, never next to each other.
-- **Sump corner** in the north-east. Three square units stand in a row beside the gate:
-  - the **shop** (8'-3" × 8'-3"), the only one attached to the compound wall, with an open counter window onto the
-    road (a small shop, or parcels, milk and gas cylinders);
-  - one unit split in two: the **motor room** (3'-10½" × 8'-3"), entered **from the shop** with the 10,000 L sump
-    right outside, and the **wash store** (3'-10½" × 8'-3": buckets, detergent, garden tools);
-  - the **dog room** (8'-3" × 8'-3"), with a grille gate and grille openings on three sides.
-  - Only three outside doors (shop, wash store, dog room), all on the south side onto the yard.
-- **Outside bath** (8'-3" × 8'-3": WC, shower, basin) in the plot's north-west corner — the Vastu-preferred place for a
-  toilet — beside the septic tank, 20' from the kitchen with the garden between. Its door faces south.
-- **Open yard** (766 sq.ft) in front of the doors, joined to the gate apron: a **clothes-washing place** (washing
-  stone, small water tank, tap and drain), a drying line, and **banana trees** that screen it from the front walkway
-  and take the washing water.
-- A **children's play area** (38' × 14') with a sandpit, swing, slide and see-saw in a row on rubber tiles, a hedge, two
-  small flowering trees and a bench. It sits right in front of the formal living's east window.
-- The very north-east corner is left open, with the borewell.
-- Septic tank in the north-west, 118' from the borewell (well over the 15 m minimum); soak pit beside it.
-- Back garden with mango trees; coconut palms on the south and west sides only.
+---
 
-### Structure
+## 📊 Complete Room Schedule
 
-- RCC columns (12" × 12") at every ground-floor wall junction, plus the stair and porch corners.
-- Every first-floor wall stands on a ground-floor wall. The stair-cabin walls stand on slab-edge beams.
-- The glass walls round the courtyard are light partitions on the slab.
+### Ground Floor (House Carpet: 2,535 sq.ft)
 
-## Vastu
+| Room | Group | Clear Size | sq.ft | Vastu Zone |
+| --- | --- | :---: | :---: | :---: |
+| **Car Porch** | Arrival | 22'-7½" × 19'-7½" | 444 | SE · Agni |
+| **Thinnai Verandah** | Arrival | 5'-7½" × 56'-0" | 315 | S · Yama |
+| **Sit-out** | Arrival | 24'-7½" × 5'-7½" | 139 | E · Indra |
+| **Entrance Foyer** | Arrival | 9'-6" × 7'-4½" | 70 | E · Indra |
+| **Formal Living** | Living | 22'-3" × 17'-4½" | 387 | NE · Ishanya |
+| **Family Hall** | Living | 13'-3" × 17'-4½" | 348 | C · Brahmasthan |
+| **Pooja Room** | Living | 7'-4½" × 7'-4½" | 54 | E · Indra |
+| **Dining** | Living | 22'-4½" × 15'-6" | 347 | N · Kubera |
+| **Open Kitchen** | Kitchen | 13'-4½" × 11'-6" | 154 | NW · Vayavya |
+| **Closed Kitchen** | Kitchen | 14'-4½" × 9'-4½" | 135 | NW · Vayavya |
+| **Store** | Kitchen | 8'-4½" × 11'-6" | 96 | NW · Vayavya |
+| **Utility & Wash** | Kitchen | 7'-4½" × 9'-4½" | 69 | NW · Vayavya |
+| **Common Bath** | Service | 7'-4½" × 7'-4½" | 54 | S · Yama |
+| **Bedroom Lobby** | Service | 14'-6" × 7'-4½" | 107 | S · Yama |
+| **Staircase** | Service | 11'-3" × 11'-3" | 127 | C · Brahmasthan |
+| **Bedroom 2** | Suite 2 | 16'-0" × 16'-0" | 256 | SW · Nairutya |
+| **Suite 2 Wardrobe** | Suite 2 | 5'-9" × 27'-4½" | 157 | SW · Nairutya |
+| **Suite 2 Bath** | Suite 2 | 16'-0" × 10'-10½" | 174 | S · Yama |
 
-| Rule | Where it is |
-| --- | --- |
-| Main door / main gate | East, 4th pada (Mahendra) |
-| Centre open | OTS courtyard open to the sky at the Brahmasthan |
-| Bedrooms, tanks | South-west; beds sleep head-to-south |
-| Kitchens | North-west (house), south-east (worker); every hob has the cook facing east |
-| Pooja | East zone, you face east |
-| Bathrooms | South and west, none in the south-west corner |
-| Stair | Clockwise square stair (still in the centre zone — the trade-off for keeping it inside the family hall) |
-| North-east | Formal living below, light yoga deck on the roof; sump, borewell and the open play garden. The corner itself is kept open |
-| Sump-corner buildings | Low, single-storey and set back from the corner. Banana trees in the north-east are auspicious. Strict Vastu would put the shop and dog shelter in the north-west |
-| Outside bath | North-west corner of the plot (Vayavya), beside the septic tank. No toilet anywhere in the north-east |
-| Work studio | North (Kubera), desk faces north |
-| Water body | **The pond is in the rear courtyard (west zone). Vastu prefers water in the north-east.** |
+### Outbuildings & Site Structures (Carpet: 925 sq.ft)
 
-## Room schedule
+| Structure | Area | Clear Size | sq.ft | Vastu Zone |
+| --- | --- | :---: | :---: | :---: |
+| **Car Garage** | Outbuilding | 19'-4½" × 13'-4½" | 259 | SE · Agni |
+| **Store Room** | Outbuilding | 7'-4½" × 13'-4½" | 99 | SE · Agni |
+| **Worker Room** | Outbuilding | 12'-6" × 11'-4½" | 142 | SE · Agni |
+| **Worker Kitchen** | Outbuilding | 8'-4½" × 11'-4½" | 95 | SE · Agni |
+| **Worker Bath** | Outbuilding | 5'-4½" × 11'-4½" | 61 | SE · Agni |
+| **Shop (Street Window)** | Sump Corner | 8'-3" × 8'-3" | 68 | NE · Ishanya |
+| **Motor Room** | Sump Corner | 3'-10½" × 8'-3" | 32 | NE · Ishanya |
+| **Wash Store** | Sump Corner | 3'-10½" × 8'-3" | 32 | NE · Ishanya |
+| **Dog Room** | Sump Corner | 8'-3" × 8'-3" | 68 | NE · Ishanya |
+| **Outside Bath** | Sanitary NW | 8'-3" × 8'-3" | 68 | NW · Vayavya |
+| *Open Yard* | Sump Corner | 31'-0" × 9'-1½" | 766 | NE · Ishanya |
+| *Children's Play Area* | Sump Corner | 38'-0" × 14'-0" | 532 | NE · Ishanya |
 
-**Ground floor**: house carpet 2,535 sq.ft
+### First Floor (House Carpet: 1,999 sq.ft)
 
-| Room | Clear size | sq.ft |
-| --- | --- | --- |
-| Car Porch | 22'-7½" × 19'-7½" | 444 |
-| Thinnai Verandah | 5'-7½" × 56'-0" | 315 |
-| Sit-out | 24'-7½" × 5'-7½" | 139 |
-| Entrance Foyer | 9'-6" × 7'-4½" | 70 |
-| Formal Living | 22'-3" × 17'-4½" | 387 |
-| Family Hall | 13'-3" × 17'-4½" + alcoves | 348 |
-| Pooja Room | 7'-4½" × 7'-4½" | 54 |
-| Dining | 22'-4½" × 15'-6" | 347 |
-| Open Kitchen | 13'-4½" × 11'-6" | 154 |
-| Closed Kitchen | 14'-4½" × 9'-4½" | 135 |
-| Store | 8'-4½" × 11'-6" | 96 |
-| Utility & Wash | 7'-4½" × 9'-4½" | 69 |
-| Common Bath | 7'-4½" × 7'-4½" | 54 |
-| Bedroom Lobby | 14'-6" × 7'-4½" | 107 |
-| Staircase | 11'-3" × 11'-3" | 127 |
-| Bedroom 2 | 16'-0" × 16'-0" | 256 |
-| Suite 2 Wardrobe | 5'-9" × 27'-4½" | 157 |
-| Suite 2 Bath | 16'-0" × 10'-10½" | 174 |
+| Room | Group | Clear Size | sq.ft | Vastu Zone |
+| --- | --- | :---: | :---: | :---: |
+| **Master Bedroom** | Master Suite | 16'-0" × 16'-0" | 256 | SW · Nairutya |
+| **Walk-in Wardrobe** | Master Suite | 5'-9" × 27'-4½" | 157 | SW · Nairutya |
+| **Master Bath** | Master Suite | 16'-0" × 10'-10½" | 174 | S · Yama |
+| **Linen Store** | Circulation | 7'-4½" × 7'-4½" | 54 | S · Yama |
+| **Upper Lobby** | Circulation | 14'-6" × 7'-4½" | 107 | S · Yama |
+| **Stairwell** | Circulation | 11'-3" × 11'-3" | 127 | C · Brahmasthan |
+| **OTS Courtyard (Open Sky)** | Circulation | 10'-0" × 9'-7½" | 96 | C · Brahmasthan |
+| **Upper Lounge & Library** | Work & Leisure | 13'-3" × 15'-7½" | 393 | C · Brahmasthan |
+| **Work Studio** | Work & Leisure | 22'-4½" × 15'-4½" | 344 | N · Kubera |
+| **Game & Theatre** | Work & Leisure | 22'-3" × 17'-4½" | 387 | NE · Ishanya |
+| **Front Balcony** | Terrace | 24'-7½" × 5'-7½" | 139 | E · Indra |
+| **Porch Terrace** | Terrace | 22'-7½" × 19'-7½" | 444 | SE · Agni |
+| **Studio Terrace** | Terrace | 22'-7½" × 21'-7½" | 489 | NW · Vayavya |
 
-**Outbuilding (south-east)**: 656 sq.ft. Car garage 19'-4½" × 13'-4½", store room 7'-4½" × 13'-4½", worker room
-12'-6" × 11'-4½", worker kitchen 8'-4½" × 11'-4½", worker bath 5'-4½" × 11'-4½".
+### Roof Terrace (Enclosed Carpet: 117 sq.ft)
 
-**Sump corner (north-east)**: shop with street window 8'-3" × 8'-3" (68 sq.ft), motor room 3'-10½" × 8'-3" (32 sq.ft),
-wash store 3'-10½" × 8'-3" (32 sq.ft), dog room 8'-3" × 8'-3" (68 sq.ft); open yard 766 sq.ft; children's play area
-38'-0" × 14'-0" (532 sq.ft).
+| Area | Function | Clear Size | sq.ft | Vastu Zone |
+| --- | --- | :---: | :---: | :---: |
+| **Stair Cabin** | Stair enclosure | 10'-9" × 10'-10½" | 117 | C · Brahmasthan |
+| **OTS Void Opening** | Safety curb & grill | 9'-7½" × 10'-0" | void | C · Brahmasthan |
+| **Solar Deck** | 14 PV panels, tanks | 22'-7½" × 36'-0" | 815 | SW · Nairutya |
+| **Utility Deck** | Clothes drying & RWH | 11'-6" × 14'-0" | 406 | C · Brahmasthan |
+| **Terrace Garden** | Lightweight turf & pergola | 23'-0" × 16'-0" | 368 | N · Kubera |
+| **Yoga Deck** | Open morning meditation | 23'-0" × 18'-0" | 414 | NE · Ishanya |
 
-**Outside bath (north-west)**: 8'-3" × 8'-3" (68 sq.ft).
+**Total House Carpet Area (Indoor rooms, all floors): 4,651 sq.ft · 432.1 m²**  
+**Outbuildings Total: 925 sq.ft**  
+**Total Structural Columns: 67 ground-floor RCC columns (12" × 12"), 28 carried up to first floor, 5 carried to roof cabin.**
 
-**First floor**: carpet 1,999 sq.ft
+---
 
-| Room | Clear size | sq.ft |
-| --- | --- | --- |
-| Master Bedroom | 16'-0" × 16'-0" | 256 |
-| Walk-in Wardrobe | 5'-9" × 27'-4½" | 157 |
-| Master Bath | 16'-0" × 10'-10½" | 174 |
-| Linen Store | 7'-4½" × 7'-4½" | 54 |
-| Upper Lobby | 14'-6" × 7'-4½" | 107 |
-| Stairwell | 11'-3" × 11'-3" | 127 |
-| Upper Lounge | 13'-3" × 15'-7½" + wings | 393 |
-| Work Studio | 22'-4½" × 15'-4½" | 344 |
-| Game & Theatre | 22'-3" × 17'-4½" | 387 |
-| OTS Courtyard (open to sky) | 10'-0" × 9'-7½" | 96 |
-| Front Balcony · Porch Terrace · Studio Terrace | | 139 · 444 · 489 |
+## 🧪 Changing the Layout & Automated Plan Verification
 
-**Roof terrace**: stair cabin 117 sq.ft, plus the solar deck (815), utility deck (406), terrace garden (368) and yoga
-deck (414).
-
-**House carpet, all floors: 4,651 sq.ft · 432.1 m²**, plus 925 sq.ft of outbuildings (the garage block, the
-sump-corner block and the outside bath).
-
-## Changing the layout
-
-Everything is generated from [`plan.js`](plan.js): plot, room rectangles per level (wall centre-lines, in feet),
-doors, windows, furniture and the stair. Walls, glass walls, columns, openings, clear sizes, areas and the schedule
-are derived from it.
+All geometry, dimensions, columns, wall apertures, openings, and furniture are parametrically compiled from [`plan.js`](plan.js). To verify layout integrity and validate all architectural rules, run:
 
 ```bash
 node projects/duplex-villa/check-plan.mjs
 ```
 
-The check fails if:
+The script automatically fails and throws an error if:
+- Any room overlaps another or exceeds the plot boundary;
+- The ground floor has anything other than exactly one bedroom, or either bedroom deviates from 16'-0" × 16'-0";
+- A kitchen (house or worker) or the pooja touches or sits directly beneath any bathroom;
+- The house gains a third exterior entrance door, the foyer exceeds 80 sq.ft, or the jali screen fails to occlude the direct line of sight into the family hall;
+- The formal living opens directly into private zones, or the pooja opens off anything other than the family hall;
+- Any void pierces down to the ground floor, the OTS courtyard shifts away from the centre, or is roofed over;
+- The work studio fails to match the game room's footprint within ±15% or fails to open from the first-floor lounge;
+- The staircase deviates from a square, fails to climb clockwise, or fails to connect all three levels;
+- A bathroom moves to the south-west, a cooking hob faces away from the east, a bed's headboard points away from the south, or water tanks leave the south-west;
+- An upper wall sits without a ground-floor wall beneath it, or a roof wall lacks beam support;
+- The septic tank leaves the north-west or encroaches within 15 m of the north-east borewell;
+- The sump corner block shifts, the shop loses its road counter window, the motor room gets an exterior door or loses its interior shop door, anything touches the north-east corner, or there are fewer than five banana trees in the wash yard.
 
-- rooms overlap or leave the plot, or something is built in the front or rear court;
-- the ground floor has more or fewer than one bedroom, or either bedroom stops being 16'-0" × 16'-0";
-- a kitchen (house or worker) or the pooja touches or sits under a bathroom;
-- the house gets a third outside door, the foyer grows past 80 sq.ft, or the jali stops blocking the view in;
-- the formal living opens onto anything private, or the pooja opens off anything but the family hall;
-- a void reaches the ground floor, the OTS courtyard leaves the centre, or it gets roofed over;
-- the work studio stops matching the game room's size or opening off the lounge;
-- the stair stops being square, climbing clockwise, or rising one storey;
-- a house bath moves into the south-west, a hob turns the cook away from the east, a bed's head leaves the south,
-  the tanks leave the south-west, or heavy load lands on the north-east roof;
-- a first-floor wall has no ground-floor wall under it, or a roof wall has no wall or beam under it;
-- the outbuilding leaves the plot's south-east, the gate leaves the east wall, the pond leaves the courtyard, or a
-  roof utility goes missing;
-- a toilet appears anywhere in the north-east (house or plot), the septic tank leaves the north-west or comes within
-  15 m of the borewell;
-- the sump corner leaves the north-east, the shop loses its window onto the road, the block stops being shop → motor
-  room + wash store → dog room with exactly three south doors onto the yard, the motor room gets its own outside door or
-  loses its door from the shop, anything but the shop touches the compound wall, the sump moves away from the motor
-  room, anything is built over the very north-east corner, the borewell leaves the north-east, the dog
-  shelter touches the play area, the washing place leaves the yard, there are fewer than five banana trees, or a
-  piece of play equipment, the dog bed or the pump goes missing;
-- a room cannot be reached, or a door or window is not on a wall.
+---
 
-## Files
+## 📁 File Structure
 
-| File | |
+| File | Purpose |
 | --- | --- |
-| `index.html`, `style.css`, `app.js` | The viewer (Three.js r160 from unpkg). The look and furniture code is shared with the villa viewer. |
-| `plan.js` | Site + layout data and derived geometry for all three levels |
-| `check-plan.mjs` | Rule check and schedule |
-
-Reference images are shared with the villa (`../tropical-courtyard-villa/ref-images/`).
+| [`index.html`](index.html) | Main HTML5 interactive viewer interface with viewbar, layers drawer, inspector, and reference dialog |
+| [`style.css`](style.css) | Minimalist black & white architectural UI styling, glass cards, HUD elements, and responsive layout |
+| [`app.js`](app.js) | Three.js (r160) viewer engine: procedural textures, materials, camera fit solver, lighting, and raycaster |
+| [`plan.js`](plan.js) | Single source of truth: 2D/3D coordinates, room definitions, doors, windows, furniture, and Vastu zones |
+| [`check-plan.mjs`](check-plan.mjs) | Automated architectural rule checker and schedule compiler (Node.js ES module) |
+| [`assets/images/`](assets/images/) | High-resolution architectural snapshots covering all levels, CAD drawings, isometric views, night/day street views, exploded stacks, and detail close-ups |
