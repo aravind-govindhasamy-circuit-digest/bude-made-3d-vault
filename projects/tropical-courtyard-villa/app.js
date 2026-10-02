@@ -1114,8 +1114,8 @@ class Villa {
       this.tint(id, this.cadOn ? 0.08 : 0.12);
       const room = roomById[id], g = new THREE.Group();
       room.rects.forEach((_, i) => {
-        const [a, b, c, d] = P.clearRect(room, i);
-        const m = add(g, stripGeo([[wx(a), wz(b)], [wx(c), wz(b)], [wx(c), wz(d)], [wx(a), wz(d)], [wx(a), wz(b)]], 0.22, FFL + 0.05), M.outline);
+        const [a, b, c, d] = P.clearRect(room, i).map((v, k) => v + (k < 2 ? 0.45 : -0.45));   // inset so it never merges with the black walls
+        const m = add(g, stripGeo([[wx(a), wz(b)], [wx(c), wz(b)], [wx(c), wz(d)], [wx(a), wz(d)], [wx(a), wz(b)]], 0.2, FFL + 0.05), M.outline);
         m.castShadow = false; m.renderOrder = 3;
       });
       this.g.fx.add(g); this.outline = g;
