@@ -1,0 +1,1581 @@
+// =============================================================================
+// DUPLEX VILLA — 3D PLAN VIEWER (Three.js r160)
+// All three levels are generated from plan.js: walls with real door and window
+// openings, RCC columns on one grid, flat concrete slabs, the OTS and its
+// skylight, the stair through every floor, terrace parapets, roof utilities,
+// floor finishes, printed room labels and furniture. World units are feet;
+// plan (x, y) → world (x - 32.5, height, y - 28). The look and furniture code
+// is shared with the single-storey villa viewer.
+// =============================================================================
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import * as P from './plan.js';
+
+const { FFL, WALL_H, DOOR_H, SLAB, RAIL_H, PARAPET_H, COLUMN, LEVELS, roomById } = P;
+const CX = 32.5, CY = 28;
+const wx = x => x - CX, wz = y => y - CY;
+const DEG = Math.PI / 180;
+const DEFAULT_CUT = 4.5;
+
+/* ============================================================== textures == */
+let seed = 11;                                   // deterministic "noise"
+const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+function canvasTexture(w, h, draw, repeat = true) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+const grey = v => `rgb(${v},${v},${v})`;
+const gridTex = (fill, line, cells, lw = 2) => (g, w, h) => {
+  g.fillStyle = fill; g.fillRect(0, 0, w, h);
+  g.fillStyle = line;
+  for (let i = 0; i <= cells; i++) {
+    const p = Math.round(i * w / cells);
+    g.fillRect(p - lw / 2, 0, lw, h); g.fillRect(0, p - lw / 2, w, lw);
+  }
+};
+const plankTex = (base, line, rows) => (g, w, h) => {
+  const rh = h / rows;
+  for (let r = 0; r < rows; r++) {
+    g.fillStyle = grey(base + Math.round((rnd() - 0.5) * 12)); g.fillRect(0, r * rh, w, rh);
+    g.fillStyle = line; g.fillRect(0, r * rh, w, 1.5);
+    for (let x = rnd() * w * 0.5; x < w; x += w * (0.3 + rnd() * 0.45)) g.fillRect(x, r * rh, 1.5, rh);
+  }
+};
+const noiseTex = (base, spread, dots = 9000) => (g, w, h) => {
+  g.fillStyle = grey(base); g.fillRect(0, 0, w, h);
+  for (let i = 0; i < dots; i++) {
+    g.fillStyle = grey(base + Math.round((rnd() - 0.5) * spread));
+    g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2);
+  }
+};
+const bondTex = (fill, line) => (g, w, h) => {           // running-bond pavers
+  g.fillStyle = fill; g.fillRect(0, 0, w, h);
+  g.fillStyle = line;
+  const rows = 8, rh = h / rows;
+  for (let r = 0; r < rows; r++) {
+    g.fillRect(0, r * rh, w, 2);
+    for (let x = (r % 2) * w / 8; x < w; x += w / 4) g.fillRect(x, r * rh, 2, rh);
+  }
+};
+
+// Floor finishes: texture + how many feet one texture repeat covers.
+const FINISH = {
+  tile: { ft: 4, draw: gridTex('#f3f3f3', '#d9d9d9', 2) },          // 2' vitrified
+  wet: { ft: 2, draw: gridTex('#dedede', '#c4c4c4', 2) },           // 1' anti-skid
+  wood: { ft: 6, draw: plankTex(226, '#c9c9c9', 12), size: 512 },   // 6" planks
+  marble: { ft: 4, draw: (g, w, h) => { gridTex('#fbfbfb', '#e4e4e4', 2)(g, w, h); g.strokeStyle = 'rgba(0,0,0,.05)'; g.lineWidth = 2; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(rnd() * w, 0); g.bezierCurveTo(rnd() * w, h * .3, rnd() * w, h * .7, rnd() * w, h); g.stroke(); } } },
+  paver: { ft: 4, draw: bondTex('#d2d2d2', '#b3b3b3') },
+  oxide: { ft: 8, draw: noiseTex(168, 18) },                        // red-oxide thinnai floor
+  stone: { ft: 6, draw: gridTex('#cdcdcd', '#adadad', 2) },
+  carpet: { ft: 4, draw: noiseTex(186, 22, 14000) },
+  deck: { ft: 6, draw: plankTex(150, '#7d7d7d', 12), size: 512 },
+  roof: { ft: 4, draw: gridTex('#e2e2e2', '#c6c6c6', 4) },          // 1' weathering tiles on the roof slab
+  lawn: { ft: 6, draw: noiseTex(160, 46, 16000) },
+  pebble: { ft: 3, draw: noiseTex(196, 90, 12000) },               // courtyard pebbles
+  soft: { ft: 4, draw: (g, w, h) => { noiseTex(206, 26, 6000)(g, w, h); g.fillStyle = 'rgba(0,0,0,0.13)'; g.fillRect(0, h / 2 - 1, w, 2); g.fillRect(w / 2 - 1, 0, 2, h); } },   // rubber play tiles
+  sand: { ft: 3, draw: noiseTex(226, 30, 9000) },
+};
+const finishTex = {};
+function finish(key) {
+  if (!finishTex[key]) { const f = FINISH[key]; finishTex[key] = canvasTexture(f.size || 256, f.size || 256, f.draw); }
+  return finishTex[key];
+}
+
+// Plan symbol shown on top of the wall under a window: light fill + two glass lines.
+const windowTop = vertical => canvasTexture(64, 64, (g, w, h) => {
+  g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#1b1b1b';
+  for (const f of [0.3, 0.7]) vertical ? g.fillRect(f * w - 2, 0, 4, h) : g.fillRect(0, f * h - 2, w, 4);
+}, false);
+
+/* ============================================================= materials == */
+const std = (color, roughness = 0.85, metalness = 0, extra = {}) =>
+  new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
+const basic = (color, extra = {}) => new THREE.MeshBasicMaterial({ color, ...extra });
+
+const M = {
+  wallSide: std(0xd4d4d4, 0.92), wallTop: basic(0x161616),     // white plaster, solid black cut
+  plinth: std(0x505050, 0.9), stepSide: std(0x6c6c6c, 0.9), stepTop: std(0xc9c9c9, 0.8),
+  treadTop: std(0x9a9a9a, 0.7), treadSide: std(0x4a4a4a, 0.8),
+  fabricDark: std(0x4a4a4a, 0.95), fabric: std(0x5f5f5f, 0.95),
+  linen: std(0xf7f7f7, 0.9), linenGrey: std(0xdcdcdc, 0.9),
+  woodDark: std(0x333333, 0.65), woodMid: std(0x7a7a7a, 0.7), woodLight: std(0xb2b2b2, 0.7),
+  stone: std(0x1f1f1f, 0.3, 0.1), quartz: std(0xefefef, 0.3), cabinet: std(0xf1f1f1, 0.55),
+  porcelain: std(0xffffff, 0.22), water: std(0xe1e1e1, 0.1),
+  metal: std(0xc4c4c4, 0.35, 0.6), brass: std(0xa6a6a6, 0.3, 0.75),
+  brassIn: std(0xa6a6a6, 0.3, 0.75, { side: THREE.DoubleSide }),
+  mirror: std(0xe0e0e0, 0.08, 0.9), screen: std(0x0d0d0d, 0.2),
+  glass: std(0xcfcfcf, 0.05, 0, { transparent: true, opacity: 0.38, depthWrite: false }),
+  rug: std(0xcfcfcf, 1), rugBorder: std(0xb4b4b4, 1),
+  leaf: std(0x7c7c7c, 0.9, 0, { flatShading: true }), pot: std(0x3c3c3c, 0.8),
+  palmLeaf: std(0xa9a9a9, 0.9, 0, { flatShading: true, side: THREE.DoubleSide }), trunk: std(0x7a7a7a, 0.95),
+  carBody: std(0xf3f3f3, 0.25, 0.3), carGlass: std(0x1c1c1c, 0.1, 0.5), tyre: std(0x151515, 0.9),
+  door: std(0x2d2d2d, 0.6), pillar: std(0xd6d6d6, 0.8), granite: std(0x555555, 0.7),
+  showerFloor: std(0xa8a8a8, 0.8), carpetDark: std(0x8c8c8c, 1), threshold: std(0xdadada, 0.5),
+  ground: std(0xe6e6e6, 1), roofEdge: std(0x242424, 0.8), gable: std(0x2f2f2f, 0.7),
+  arc: basic(0x777777, { depthWrite: false, side: THREE.DoubleSide }), outline: basic(0x000000, { depthWrite: false, side: THREE.DoubleSide }), dim: basic(0x3d3d3d, { side: THREE.DoubleSide }),
+  cadWhite: basic(0xffffff, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+  cadBlack: basic(0x111111), cadLine: new THREE.LineBasicMaterial({ color: 0x111111 }),
+};
+// Roof kit: water tanks, solar panels (dark cells, light grid), evacuated tubes, soil, jali.
+Object.assign(M, {
+  tank: std(0x262626, 0.55), soil: std(0x575757, 1), pondWater: std(0x383838, 0.08, 0.3),
+  mesh: std(0x5a5a5a, 0.7, 0.3, { transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide }),
+  sand: std(0xffffff, 1, 0, { map: finish('sand') }), play: std(0x9a9a9a, 0.5),
+  pv: std(0xffffff, 0.35, 0.2, { map: canvasTexture(120, 240, (g, w, h) => {
+    g.fillStyle = '#1b1b1b'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a5a5a';
+    for (let i = 1; i < 6; i++) g.fillRect(i * w / 6 - 1, 0, 2, h);
+    for (let i = 1; i < 12; i++) g.fillRect(0, i * h / 12 - 1, w, 2);
+    g.strokeStyle = '#cfcfcf'; g.lineWidth = 6; g.strokeRect(0, 0, w, h);
+  }) }),
+  tubes: std(0xffffff, 0.3, 0.3, { map: canvasTexture(256, 64, (g, w, h) => {
+    g.fillStyle = '#2b2b2b'; g.fillRect(0, 0, w, h); g.fillStyle = '#9a9a9a';
+    for (let i = 0; i < 16; i++) g.fillRect(i * w / 16 + 3, 0, w / 16 - 6, h);
+  }, false) }),
+  jali: std(0x2e2e2e, 0.6, 0, { side: THREE.DoubleSide, alphaTest: 0.5, map: canvasTexture(128, 128, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'destination-out';          // four-petal lattice: overlapping round cut-outs
+    for (const [x, y] of [[w / 2, h / 2], [0, 0], [w, 0], [0, h], [w, h]]) { g.beginPath(); g.arc(x, y, w * 0.33, 0, 7); g.fill(); }
+  }) }),
+});
+M.jali.map.repeat.set(4, 8);
+M.jaliBox = [M.woodDark, M.woodDark, M.woodDark, M.woodDark, M.jali, M.jali];
+M.walls = [M.wallSide, M.wallSide, M.wallTop, M.wallSide, M.wallSide, M.wallSide];
+M.sillH = [M.wallSide, M.wallSide, basic(0xffffff, { map: windowTop(false) }), M.wallSide, M.wallSide, M.wallSide];
+M.sillV = [M.wallSide, M.wallSide, basic(0xffffff, { map: windowTop(true) }), M.wallSide, M.wallSide, M.wallSide];
+M.steps = [M.stepSide, M.stepSide, M.stepTop, M.stepSide, M.stepSide, M.stepSide];
+M.treads = [M.treadSide, M.treadSide, M.treadTop, M.treadSide, M.treadSide, M.treadSide];
+M.cadWalls = Array(6).fill(M.cadBlack);
+M.cadSillH = [M.cadBlack, M.cadBlack, M.sillH[2], M.cadBlack, M.cadBlack, M.cadBlack];
+M.cadSillV = [M.cadBlack, M.cadBlack, M.sillV[2], M.cadBlack, M.cadBlack, M.cadBlack];
+
+/* ============================================================== geometry == */
+const geoCache = new Map();
+const cached = (key, make) => { if (!geoCache.has(key)) geoCache.set(key, make()); return geoCache.get(key); };
+const boxGeo = (w, h, d) => cached(`b${w}|${h}|${d}`, () => new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0));
+const rboxGeo = (w, h, d, r) => cached(`r${w}|${h}|${d}|${r}`, () => {
+  const g = new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 0.01, h / 2 - 0.01, d / 2 - 0.01)).translate(0, h / 2, 0);
+  g.userData.outline = boxGeo(w, h, d);   // CAD mode draws the crisp box outline instead of the rounded facets
+  return g;
+});
+const cylGeo = (rt, rb, h, seg = 24) => cached(`c${rt}|${rb}|${h}|${seg}`, () => new THREE.CylinderGeometry(rt, rb, h, seg).translate(0, h / 2, 0));
+const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);    // base at y = 0
+const UNIT_CYL = new THREE.CylinderGeometry(1, 1, 1, 20).translate(0, 0.5, 0);
+
+function add(g, geo, mat, x = 0, y = 0, z = 0, ry = 0) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z); m.rotation.y = ry;
+  m.castShadow = m.receiveShadow = true;
+  g.add(m); return m;
+}
+const addMesh = add;
+const box = (g, w, h, d, x, y, z, mat, ry) => add(g, boxGeo(w, h, d), mat, x, y, z, ry);
+const rbox = (g, w, h, d, r, x, y, z, mat, ry) => add(g, rboxGeo(w, h, d, r), mat, x, y, z, ry);
+const cyl = (g, rt, rb, h, x, y, z, mat, seg) => add(g, cylGeo(rt, rb, h, seg), mat, x, y, z);
+const ellipse = (g, rx, rz, h, x, y, z, mat, taper = 1) => { const m = add(g, cylGeo(1, taper, h, 40), mat, x, y, z); m.scale.set(rx, 1, rz); return m; };
+
+// Tall pieces are trimmed to the wall-cut height, like a real plan section.
+const CUTS = LEVELS.map(() => []);   // one list per storey
+let cutLevel = 0;                  // storey the builders are adding to
+function tall(g, w, h, d, x, y0, z, mat, geo = UNIT_BOX) {
+  const m = add(g, geo, mat, x, y0, z);
+  m.scale.set(w, h, d);
+  CUTS[cutLevel].push({ m, y0, y1: y0 + h });
+  return m;
+}
+
+// Flat quad at height h with world-aligned UVs (tile = feet per texture repeat).
+function flatQuad(x0, y0, x1, y1, h, tile = 1) {
+  const g = new THREE.BufferGeometry();
+  const [X0, X1, Z0, Z1] = [wx(x0), wx(x1), wz(y0), wz(y1)];
+  g.setAttribute('position', new THREE.Float32BufferAttribute([X0, h, Z0, X0, h, Z1, X1, h, Z1, X1, h, Z0], 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute([x0 / tile, -y0 / tile, x0 / tile, -y1 / tile, x1 / tile, -y1 / tile, x1 / tile, -y0 / tile], 2));
+  g.setIndex([0, 1, 2, 0, 2, 3]);
+  return g;
+}
+
+// Flat strip along a polyline of world [x, z] points (for arcs, dimension lines).
+function stripGeo(pts, width, h) {
+  const pos = [], idx = [];
+  pts.forEach(([x, z], i) => {
+    const [ax, az] = pts[Math.max(0, i - 1)], [bx, bz] = pts[Math.min(pts.length - 1, i + 1)];
+    const len = Math.hypot(bx - ax, bz - az) || 1, nx = -(bz - az) / len * width / 2, nz = (bx - ax) / len * width / 2;
+    pos.push(x + nx, h, z + nz, x - nx, h, z - nz);
+    if (i) idx.push(2 * i - 2, 2 * i, 2 * i - 1, 2 * i - 1, 2 * i, 2 * i + 1);   // wound to face up
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  return g;
+}
+const arcPts = (cx, cz, r, a0, a1, n = 20) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * r, cz + Math.sin(a) * r]; });
+
+/* ================================================================ labels == */
+const PX = 96;   // canvas pixels per foot of label
+function textMesh(lines, { opacity = 1, bg = null } = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  const fonts = lines.map(l => `${l.weight || 700} ${l.size * PX}px ${l.mono ? '"JetBrains Mono", ui-monospace, monospace' : '"Plus Jakarta Sans", system-ui, sans-serif'}`);
+  const spacing = lines.map(l => (l.track ?? (l.mono ? 0 : 0.07)) * l.size * PX);
+  const widths = lines.map((l, i) => { g.font = fonts[i]; g.letterSpacing = `${spacing[i]}px`; return g.measureText(l.text).width; });
+  const pad = 0.18 * PX, gap = 0.16 * PX;
+  const H = lines.reduce((s, l) => s + l.size * PX * 1.12, 0) + gap * (lines.length - 1) + pad * 2;
+  c.width = Math.ceil(Math.max(...widths) + pad * 2); c.height = Math.ceil(H);
+  if (bg) { g.fillStyle = bg; g.beginPath(); g.roundRect(0, 0, c.width, c.height, pad); g.fill(); }
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  let y = pad;
+  lines.forEach((l, i) => {
+    g.font = fonts[i]; g.letterSpacing = `${spacing[i]}px`; g.fillStyle = l.color || '#111';
+    g.fillText(l.text, c.width / 2 + spacing[i] / 2, y);
+    y += l.size * PX * 1.12 + gap;
+  });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(c.width / PX, c.height / PX).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity }));
+  m.userData.keep = true; m.renderOrder = 2;
+  return m;
+}
+
+/* ============================================================ furniture == */
+// Local frame: footprint centred on the origin, floor at y = 0, front faces +z.
+function chair(g, x, z, ry) {
+  const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = ry; g.add(c);
+  rbox(c, 1.5, 0.22, 1.5, 0.08, 0, 1.45, 0.05, M.fabric);
+  rbox(c, 1.5, 1.45, 0.22, 0.08, 0, 1.55, -0.62, M.fabric);
+  for (const sx of [-0.62, 0.62]) for (const sz of [-0.6, 0.62]) box(c, 0.12, 1.45, 0.12, sx, 0, sz, M.woodDark);
+}
+function stool(g, x, z) {
+  cyl(g, 0.55, 0.55, 0.06, x, 0, z, M.metal);
+  cyl(g, 0.07, 0.07, 2.25, x, 0, z, M.metal);
+  cyl(g, 0.6, 0.6, 0.18, x, 2.25, z, M.fabricDark);
+}
+function burners(g, x, y, z) { for (const dx of [-0.5, 0.5]) for (const dz of [-0.36, 0.36]) cyl(g, 0.26, 0.26, 0.015, x + dx, y, z + dz, M.metal, 18); }
+
+const F = {
+  bed(g, { w = 6.5, l = 7.25 }) {
+    const hb = 0.35, dl = (l - hb) * 0.6;
+    rbox(g, w, 0.95, l - hb, 0.12, 0, 0, hb / 2, M.woodDark);
+    rbox(g, w - 0.25, 0.7, l - hb - 0.25, 0.22, 0, 0.9, hb / 2, M.linen);
+    rbox(g, w - 0.02, 0.22, dl, 0.1, 0, 1.45, l / 2 - dl / 2 - 0.02, M.linenGrey);
+    for (const s of [-1, 1]) rbox(g, w * 0.4, 0.34, 1.25, 0.16, s * w * 0.23, 1.5, -l / 2 + hb + 0.95, M.linen);
+    rbox(g, w + 0.5, 3.6, hb, 0.08, 0, 0, -l / 2 + hb / 2, M.fabricDark);
+    for (const s of [-1, 1]) {
+      const x = s * (w / 2 + 0.3 + 0.7), z = -l / 2 + 0.95;
+      rbox(g, 1.4, 1.9, 1.4, 0.06, x, 0, z, M.woodDark);
+      cyl(g, 0.12, 0.2, 0.5, x, 1.9, z, M.brass);
+      cyl(g, 0.3, 0.42, 0.55, x, 2.35, z, M.linen);
+    }
+  },
+  sofa(g, { w = 8, d = 3.2, arms = 'LR' }) {
+    const aw = 0.55, L = arms.includes('L'), R = arms.includes('R');
+    const seatW = w - (L ? aw : 0) - (R ? aw : 0), x0 = -w / 2 + (L ? aw : 0);
+    rbox(g, w, 1.0, d, 0.12, 0, 0.25, 0, M.fabricDark);
+    rbox(g, w, 1.55, 0.75, 0.15, 0, 0.25, -d / 2 + 0.375, M.fabricDark);
+    if (L) rbox(g, aw, 1.05, d, 0.12, -w / 2 + aw / 2, 0.25, 0, M.fabricDark);
+    if (R) rbox(g, aw, 1.05, d, 0.12, w / 2 - aw / 2, 0.25, 0, M.fabricDark);
+    const n = Math.max(1, Math.round(seatW / 2.6)), cw = seatW / n;
+    for (let i = 0; i < n; i++) {
+      const x = x0 + cw * (i + 0.5);
+      rbox(g, cw - 0.08, 0.45, d - 0.85, 0.18, x, 1.2, 0.375, M.fabric);
+      rbox(g, cw - 0.12, 1.2, 0.5, 0.2, x, 1.35, -d / 2 + 0.95, M.fabric);
+    }
+    for (const s of [L ? -1 : 0, R ? 1 : 0].filter(Boolean)) {
+      const p = rbox(g, 1.1, 1.1, 0.35, 0.15, x0 + (s > 0 ? seatW - 0.8 : 0.8), 1.55, -d / 2 + 1.35, M.linen);
+      p.rotation.z = s * 0.25;
+    }
+  },
+  armchair(g) { F.sofa(g, { w: 2.7, d: 2.7 }); },
+  recliner(g) {
+    F.sofa(g, { w: 2.9, d: 3.3 });
+    rbox(g, 2.0, 0.35, 1.2, 0.12, 0, 0.95, 2.1, M.fabricDark);
+  },
+  roundTable(g, { r = 1.5, h = 1.3 }) {
+    cyl(g, r * 0.45, r * 0.5, 0.08, 0, 0, 0, M.woodDark, 32);
+    cyl(g, 0.15, 0.2, h - 0.12, 0, 0, 0, M.woodDark);
+    cyl(g, r, r, 0.12, 0, h - 0.12, 0, M.quartz, 40);
+  },
+  coffeeTable(g, { w = 4, d = 2, h = 1.3 }) {
+    rbox(g, w, 0.14, d, 0.05, 0, h - 0.14, 0, M.woodDark);
+    rbox(g, w - 0.3, 0.1, d - 0.3, 0.04, 0, 0.3, 0, M.woodMid);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.15, h - 0.14, 0.15, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.2), M.woodDark);
+  },
+  rug(g, { w, d }) {
+    const a = box(g, w, 0.025, d, 0, 0.005, 0, M.rugBorder), b = box(g, w - 0.5, 0.03, d - 0.5, 0, 0.005, 0, M.rug);
+    for (const m of [a, b]) { m.castShadow = false; m.userData.rug = true; }
+  },
+  tvUnit(g, { w = 7 }) {
+    rbox(g, w, 1.5, 1.5, 0.05, 0, 0.2, 0, M.woodDark);
+    tall(g, w * 0.72, 2.9, 0.12, 0, 3.0, -0.62, M.screen);
+  },
+  wardrobe(g, { len, d = 2, h = 7.5 }) {
+    tall(g, len, h, d, 0, 0, 0, M.woodDark);
+    const n = Math.max(2, Math.round(len / 2.2));
+    for (let i = 1; i < n; i++) tall(g, 0.05, h - 0.4, 0.05, -len / 2 + i * len / n, 0.2, d / 2 + 0.02, M.linenGrey);
+  },
+  counter(g, { len, d = 2, sink = [], hob = [], upper = false }) {
+    box(g, len, 2.8, d - 0.12, 0, 0, -0.06, M.cabinet);
+    box(g, len, 0.14, d, 0, 2.8, 0, M.stone);
+    for (const s of sink) { box(g, 1.9, 0.02, 1.3, s, 2.94, 0.08, M.metal); cyl(g, 0.05, 0.05, 1.0, s, 2.94, -d / 2 + 0.25, M.metal); }
+    for (const h of hob) {
+      box(g, 2.1, 0.02, 1.6, h, 2.94, 0.05, M.screen); burners(g, h, 2.96, 0.05);
+      tall(g, 2.6, 1.8, 1.8, h, 5.4, -d / 2 + 0.9, M.metal);
+    }
+    if (upper) tall(g, len, 2.3, 1.1, 0, 5.2, -d / 2 + 0.55, M.cabinet);
+  },
+  island(g, { w = 9, d = 3.6, stools = 4 }) {
+    box(g, w, 2.8, d - 1.0, 0, 0, -0.5, M.cabinet);
+    box(g, w + 0.1, 0.15, d, 0, 2.8, 0, M.stone);
+    box(g, 2.4, 0.02, 1.4, -w * 0.22, 2.96, -0.5, M.screen); burners(g, -w * 0.22, 2.98, -0.5);
+    box(g, 1.5, 0.02, 1.1, w * 0.28, 2.96, -0.5, M.metal);
+    for (let i = 0; i < stools; i++) stool(g, -w / 2 + w / stools * (i + 0.5), d / 2 + 0.95);
+  },
+  diningTable(g, { len = 8.5, wid = 3.8 }) {
+    rbox(g, len, 0.16, wid, 0.06, 0, 2.3, 0, M.woodDark);
+    for (const s of [-1, 1]) box(g, 0.35, 2.3, wid - 0.9, s * (len / 2 - 1.2), 0, 0, M.woodDark);
+    for (const x of [-len / 3, 0, len / 3]) { chair(g, x, wid / 2 + 0.55, Math.PI); chair(g, x, -wid / 2 - 0.55, 0); }
+    chair(g, len / 2 + 0.6, 0, -Math.PI / 2); chair(g, -len / 2 - 0.6, 0, Math.PI / 2);
+    for (const x of [-len / 4, len / 4]) tall(g, 0.9, 0.7, 0.9, x, 6.2, 0, M.linen, UNIT_CYL);   // pendants
+  },
+  sideboard(g, { w = 6, d = 1.5 }) {
+    rbox(g, w, 2.9, d, 0.05, 0, 0.2, 0, M.woodDark);
+    box(g, w, 0.08, d, 0, 3.1, 0, M.quartz);
+    cyl(g, 0.3, 0.22, 1.0, -w / 3, 3.18, 0, M.porcelain);
+  },
+  bookshelf(g, { w = 6, d = 1.4 }) {
+    tall(g, w, 7, d, 0, 0, 0, M.woodMid);
+    for (let i = 1; i < 3; i++) tall(g, 0.06, 6.8, 0.06, -w / 2 + i * w / 3, 0.1, d / 2 + 0.02, M.woodDark);
+  },
+  desk(g, { w = 5, d = 2.2, monitors = 1 }) {
+    box(g, w, 0.12, d, 0, 2.4, 0, M.woodLight);
+    for (const s of [-1, 1]) box(g, 0.12, 2.4, d - 0.2, s * (w / 2 - 0.12), 0, 0, M.woodDark);
+    for (let i = 0; i < monitors; i++) {
+      const x = monitors === 1 ? 0 : (i - (monitors - 1) / 2) * 2.0;
+      box(g, 1.9, 1.15, 0.08, x, 3.0, -d / 2 + 0.45, M.screen);
+      box(g, 0.12, 0.5, 0.12, x, 2.52, -d / 2 + 0.5, M.metal);
+    }
+    cyl(g, 0.9, 0.9, 0.08, 0, 0, d / 2 + 1.0, M.metal, 5);
+    cyl(g, 0.08, 0.08, 1.4, 0, 0, d / 2 + 1.0, M.metal);
+    rbox(g, 1.6, 0.3, 1.6, 0.1, 0, 1.4, d / 2 + 1.0, M.fabricDark);
+    rbox(g, 1.5, 1.7, 0.25, 0.1, 0, 1.7, d / 2 + 1.75, M.fabricDark);
+  },
+  screenWall(g, { w = 10 }) {
+    rbox(g, w, 1.6, 1.5, 0.05, 0, 0, 0, M.woodDark);
+    tall(g, w * 0.9, 5.0, 0.12, 0, 2.2, -0.62, M.screen);
+    for (const s of [-1, 1]) rbox(g, 1.1, 4.0, 1.1, 0.08, s * (w / 2 + 0.7), 0, -0.1, M.woodDark);
+  },
+  riser(g, { w, d, h = 0.6 }) { box(g, w, h, d, 0, 0, 0, M.carpetDark).castShadow = false; },
+  foosball(g) {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.3, 2.0, 0.3, sx * 1.9, 0, sz * 0.95, M.woodDark);
+    box(g, 4.6, 0.9, 2.5, 0, 2.0, 0, M.woodDark);
+    box(g, 4.2, 0.02, 2.1, 0, 2.91, 0, M.linenGrey);
+    for (let i = 0; i < 8; i++) box(g, 0.06, 0.06, 3.4, -1.75 + i * 0.5, 2.75, 0, M.metal);
+  },
+  tub(g, { l = 5.6, w = 2.7 }) {
+    ellipse(g, l / 2, w / 2, 1.9, 0, 0, 0, M.porcelain, 0.88);
+    ellipse(g, l / 2 - 0.25, w / 2 - 0.25, 0.02, 0, 1.9, 0, M.water);
+    cyl(g, 0.06, 0.06, 2.9, l / 2 + 0.4, 0, 0, M.metal);
+    box(g, 0.5, 0.08, 0.1, l / 2 + 0.2, 2.85, 0, M.metal);
+  },
+  wc(g) {
+    rbox(g, 1.5, 1.3, 0.55, 0.08, 0, 0, -0.9, M.porcelain);
+    ellipse(g, 0.62, 0.85, 1.3, 0, 0, 0.1, M.porcelain, 0.8);
+    ellipse(g, 0.64, 0.87, 0.06, 0, 1.3, 0.1, M.linenGrey);
+  },
+  vanity(g, { w = 4.3, d = 1.85, basins = 2 }) {
+    rbox(g, w, 2.0, d - 0.1, 0.04, 0, 0.7, -0.05, M.woodDark);
+    box(g, w, 0.14, d, 0, 2.7, 0, M.quartz);
+    const xs = basins === 2 ? [-w / 4, w / 4] : [0];
+    for (const x of xs) {
+      ellipse(g, 0.75, 0.55, 0.5, x, 2.84, 0.1, M.porcelain, 0.7);
+      cyl(g, 0.04, 0.04, 0.8, x, 2.84, -d / 2 + 0.2, M.metal);
+      tall(g, 1.55, 2.6, 0.08, x, 4.0, -d / 2 + 0.04, M.mirror);      // one mirror per basin
+    }
+  },
+  basinCounter(g, { w = 3.2 }) { F.vanity(g, { w, d: 1.7, basins: 1 }); },
+  shower(g, { w, d, glass = [] }) {
+    box(g, w, 0.04, d, 0, 0, 0, M.showerFloor).castShadow = false;
+    box(g, 0.5, 0.012, 0.5, 0, 0.04, d * 0.2, M.metal);
+    box(g, 0.4, 0.4, 0.1, 0, 3.6, -d / 2 + 0.05, M.metal);
+    tall(g, 0.45, 0.06, 0.45, 0, 7.4, -d / 2 + 1.2, M.metal, UNIT_CYL);
+    if (glass.includes('left')) tall(g, 0.06, 6.8, d, -w / 2, 0.04, 0, M.glass);
+    if (glass.includes('right')) tall(g, 0.06, 6.8, d, w / 2, 0.04, 0, M.glass);
+    if (glass.includes('front')) tall(g, w * 0.55, 6.8, 0.06, -w * 0.225, 0.04, d / 2, M.glass);
+  },
+  partition(g, { len, h = 7 }) { tall(g, 0.25, h, len, 0, -0.02, 0, M.walls).userData.cad = M.cadWalls; },
+  washer(g, { dryer = false }) {
+    rbox(g, 2.1, 2.8, 2.1, 0.1, 0, 0, 0, M.porcelain);
+    cyl(g, 0.75, 0.75, 0.012, 0, 2.8, 0, dryer ? M.linenGrey : M.metal, 32);
+    const door = add(g, cylGeo(0.7, 0.7, 0.08, 32), M.screen, 0, 1.3, 1.05); door.rotation.x = Math.PI / 2;
+  },
+  dryingRack(g, { w = 4.5 }) {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.08, 3.2, 0.08, sx * (w / 2 - 0.1), 0, sz * 0.9, M.metal);
+    for (let i = 0; i < 6; i++) box(g, w, 0.05, 0.05, 0, 3.15, -0.9 + i * 0.36, M.metal);
+  },
+  shelves(g, { len, d = 1.5 }) { tall(g, len, 7, d, 0, 0, 0, M.woodLight); },
+  racks(g, { len, d = 1.5 }) {
+    tall(g, len, 7, d, 0, 0, 0, M.woodMid);
+    for (let i = 1; i < Math.round(len / 3); i++) tall(g, 0.06, 6.8, 0.06, -len / 2 + i * len / Math.round(len / 3), 0.1, d / 2 + 0.02, M.woodDark);
+  },
+  sacks(g) { for (const x of [-1.6, 0, 1.6]) rbox(g, 1.4, 1.1, 1.0, 0.3, x, 0, 0, M.linenGrey); },
+  pantry(g, { len, d = 2 }) { tall(g, len, 7.2, d, 0, 0, 0, M.cabinet); tall(g, 0.05, 6.8, 0.05, 0, 0.2, d / 2 + 0.02, M.linenGrey); },
+  fridge(g) { tall(g, 3, 6.4, 2.6, 0, 0, 0, M.metal); tall(g, 0.05, 6.0, 0.05, 0, 0.2, 1.32, M.woodDark); },
+  altar(g, { w = 4.2 }) {
+    box(g, w, 1.0, 2.2, 0, 0, 0, M.porcelain);
+    box(g, w - 0.7, 0.8, 1.5, 0, 1.0, -0.25, M.porcelain);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.14, 1.5, 0.14, sx * 0.8, 1.8, -0.25 + sz * 0.5, M.brass);
+    add(g, cached('pyr', () => new THREE.ConeGeometry(1.4, 0.9, 4).rotateY(Math.PI / 4).translate(0, 0.45, 0)), M.brass, 0, 3.3, -0.25);
+    rbox(g, 0.6, 1.1, 0.4, 0.15, 0, 1.8, -0.45, M.woodDark);
+    for (const x of [-1.4, -0.9, 0.9, 1.4]) cyl(g, 0.12, 0.1, 0.18, x, 1.0, 0.6, M.brass, 12);
+  },
+  nilavilakku(g) {
+    cyl(g, 0.55, 0.65, 0.15, 0, 0, 0, M.brass, 28);
+    cyl(g, 0.07, 0.1, 3.2, 0, 0.15, 0, M.brass, 12);
+    cyl(g, 0.3, 0.3, 0.05, 0, 1.8, 0, M.brass, 24);
+    cyl(g, 0.5, 0.32, 0.18, 0, 3.35, 0, M.brass, 28);
+    cyl(g, 0, 0.08, 0.5, 0, 3.53, 0, M.brass, 12);
+  },
+  bench(g, { w = 4.5 }) {
+    rbox(g, w, 1.45, 1.4, 0.06, 0, 0, 0, M.woodMid);
+    rbox(g, w - 0.2, 0.2, 1.3, 0.08, 0, 1.45, 0, M.fabric);
+  },
+  console(g, { w = 4, d = 1.2 }) {
+    box(g, w, 0.12, d, 0, 2.6, 0, M.woodDark);
+    for (const s of [-1, 1]) box(g, 0.12, 2.6, d - 0.1, s * (w / 2 - 0.15), 0, 0, M.woodDark);
+    cyl(g, 0.25, 0.18, 1.1, w / 4, 2.72, 0, M.porcelain);
+    cyl(g, 0.35, 0.35, 0.08, -w / 4, 2.72, 0, M.brass);
+  },
+  shoeCabinet(g, { w = 6, d = 1.4 }) { rbox(g, w, 3.2, d, 0.04, 0, 0.3, 0, M.cabinet); },
+  plant(g, { s = 1 }) {
+    cyl(g, 0.5 * s, 0.38 * s, 1.1 * s, 0, 0, 0, M.pot);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (const [x, y, z, r] of [[0, 1.7, 0, 0.8], [0.4, 2.2, 0.25, 0.6], [-0.35, 2.5, -0.2, 0.55]]) add(g, ico, M.leaf, x * s, y * s, z * s).scale.setScalar(r * s);
+  },
+  uruli(g) {
+    cyl(g, 0.7, 0.9, 0.5, 0, 0, 0, M.woodDark, 32);
+    add(g, cached('bowl', () => new THREE.SphereGeometry(1, 36, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), M.brassIn, 0, 1.05, 0).scale.set(1.6, 0.55, 1.6);
+    cyl(g, 1.45, 1.45, 0.02, 0, 0.93, 0, M.water, 40);
+    for (let i = 0; i < 7; i++) add(g, cached('bud', () => new THREE.SphereGeometry(0.16, 10, 8)), M.linen, Math.cos(i * 0.9) * 0.9 * (i % 2 ? 0.5 : 1), 0.97, Math.sin(i * 0.9) * 0.9 * (i % 2 ? 0.5 : 1));
+  },
+  mirror(g, { w = 2.5 }) { tall(g, w, 6, 0.1, 0, 0.5, 0, M.mirror); },
+  car(g) {
+    const L = 15.2, W = 6.1;
+    rbox(g, W, 1.6, L, 0.55, 0, 0.9, 0, M.carBody);
+    rbox(g, W - 0.9, 1.45, 7.6, 0.45, 0, 2.3, -0.6, M.carGlass);
+    rbox(g, W - 1.25, 0.18, 5.4, 0.08, 0, 3.72, -0.8, M.carBody);
+    const wheel = cached('wheel', () => new THREE.CylinderGeometry(1.15, 1.15, 0.75, 28).rotateZ(Math.PI / 2));
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(g, wheel, M.tyre, sx * (W / 2 - 0.3), 1.15, sz * 4.7);
+    for (const sx of [-1, 1]) {
+      box(g, 1.3, 0.3, 0.1, sx * 1.9, 1.9, L / 2 - 0.02, M.linen);
+      box(g, 1.3, 0.3, 0.1, sx * 1.9, 1.9, -L / 2 - 0.08, M.screen);
+      box(g, 0.5, 0.3, 0.3, sx * (W / 2 + 0.15), 2.6, 2.1, M.carBody);
+    }
+  },
+  gate(g, { w = 12 }) {
+    for (const y of [0.3, 4.2]) box(g, w, 0.14, 0.14, 0, y, 0, M.door);
+    for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.45) box(g, 0.07, 3.9, 0.07, x, 0.3, 0, M.door);
+  },
+  pillar(g) {
+    box(g, 1.5, 0.5, 1.5, 0, 0, 0, M.granite);
+    tall(g, 1.25, WALL_H - 0.5, 1.25, 0, 0.5, 0, M.pillar);
+  },
+  keralaColumn(g) {
+    box(g, 1.1, 0.9, 1.1, 0, 0, 0, M.granite);
+    cyl(g, 0.48, 0.42, 0.35, 0, 0.9, 0, M.woodDark);
+    tall(g, 0.33, 8.3, 0.33, 0, 1.25, 0, M.woodDark, UNIT_CYL);
+    tall(g, 1.0, 0.45, 1.0, 0, 9.55, 0, M.woodDark);
+  },
+  charupadi(g, { len }) {
+    box(g, len, 1.3, 1.25, 0, 0, 0.1, M.stepSide);
+    box(g, len, 0.2, 1.6, 0, 1.3, 0, M.woodDark);
+    box(g, len, 1.9, 0.18, 0, 1.4, -0.72, M.woodDark).rotation.x = -0.32;
+  },
+  // Free-standing CNC jali facing the main door, console shelf on the door side.
+  jali(g, { w = 4, h = 8 }) {
+    tall(g, w, h, 0.14, 0, 0, 0, M.jaliBox);
+    for (const s of [-1, 1]) tall(g, 0.25, h + 0.25, 0.3, s * (w / 2 + 0.12), 0, 0, M.woodDark);
+    box(g, w - 0.6, 0.12, 1.0, 0, 2.6, 0.6, M.woodDark);
+    for (const s of [-1, 1]) box(g, 0.1, 2.6, 0.8, s * (w / 2 - 0.5), 0, 0.6, M.woodDark);
+    cyl(g, 0.4, 0.28, 0.5, 0, 2.72, 0.6, M.brass);
+  },
+  planter(g, { len, d = 1.4 }) {
+    box(g, len, 1.8, d, 0, 0, 0, M.wallSide);
+    box(g, len - 0.3, 0.05, d - 0.3, 0, 1.76, 0, M.soil);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (let x = -len / 2 + 1; x < len / 2 - 0.5; x += 2.2) add(g, ico, M.leaf, x, 2.3, 0).scale.set(0.8, 0.7, 0.7);
+  },
+  planterBed(g, { len, d = 3 }) {
+    box(g, len, 0.9, d, 0, 0, 0, M.stepSide);
+    box(g, len - 0.4, 0.05, d - 0.4, 0, 0.88, 0, M.soil);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (let x = -len / 2 + 1.2; x < len / 2 - 0.8; x += 2.4) add(g, ico, M.leaf, x, 1.5, 0).scale.set(0.95, 0.8, Math.min(1.1, d / 2.6));
+  },
+  // Two 2,000 L tanks on an RCC stand.
+  tankStand(g) {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.75, 4, 0.75, sx * 4.6, 0, sz * 2.3, M.wallSide);
+    box(g, 10.4, 0.45, 5.6, 0, 4, 0, M.wallSide);
+    for (const sx of [-1, 1]) {
+      cyl(g, 2.3, 2.3, 4.9, sx * 2.6, 4.45, 0, M.tank, 32);
+      cyl(g, 0.55, 0.6, 0.4, sx * 2.6, 9.35, 0, M.tank, 20);
+    }
+  },
+  // Row of solar panels tilted 15° to face the row's front (+z).
+  solarRow(g, { len }) {
+    const D = 6.5, a = 15 * DEG, zf = D * Math.cos(a) / 2, hb = 1.2 + D * Math.sin(a);
+    const p = new THREE.Group(); p.position.set(0, 1.2, zf); p.rotation.x = a; g.add(p);
+    const panel = add(p, boxGeo(len, 0.12, D), M.pv.clone(), 0, 0, -D / 2);
+    panel.material.map = M.pv.map.clone(); panel.material.map.repeat.set(len / 3.3, 1);
+    const n = Math.round(len / 6.6) + 1;
+    for (let i = 0; i < n; i++) {
+      const x = -len / 2 + 0.6 + i * (len - 1.2) / (n - 1);
+      box(g, 0.15, 1.2, 0.15, x, 0, zf - 0.3, M.metal); box(g, 0.15, hb, 0.15, x, 0, -zf + 0.3, M.metal);
+    }
+  },
+  // Evacuated-tube solar water heater, storage tank along the high edge.
+  solarHeater(g) {
+    const D = 5, a = 35 * DEG, zf = D * Math.cos(a) / 2, top = 0.6 + D * Math.sin(a);
+    const p = new THREE.Group(); p.position.set(0, 0.6, zf); p.rotation.x = a; g.add(p);
+    add(p, boxGeo(5.5, 0.12, D), M.tubes, 0, 0, -D / 2);
+    add(g, cached('swhTank', () => new THREE.CylinderGeometry(0.8, 0.8, 6.2, 24).rotateZ(Math.PI / 2)), M.tank, 0, top + 0.55, -zf);
+    for (const s of [-1, 1]) { box(g, 0.12, top, 0.12, s * 2.6, 0, -zf, M.metal); box(g, 0.12, 0.6, 0.12, s * 2.6, 0, zf, M.metal); }
+  },
+  dryingLines(g, { w = 12 }) {
+    for (const s of [-1, 1]) { box(g, 0.15, 6, 0.15, s * w / 2, 0, 0, M.metal); box(g, 0.12, 0.12, 4, s * w / 2, 5.88, 0, M.metal); }
+    for (const z of [-1.8, -0.6, 0.6, 1.8]) box(g, w, 0.04, 0.04, 0, 5.94, z, M.metal);
+  },
+  pergola(g, { w, d, h = 8.5 }) {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.6, h, 0.6, sx * (w / 2 - 0.3), 0, sz * (d / 2 - 0.3), M.woodDark);
+    for (const sz of [-1, 1]) box(g, w + 1, 0.6, 0.35, 0, h, sz * (d / 2 - 0.3), M.woodDark);
+    for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 11) box(g, 0.25, 0.45, d + 1, x, h + 0.6, 0, M.woodMid);
+  },
+  rwh(g) {                                              // rain-water filter drum on the downpipe
+    cyl(g, 1.1, 1.1, 2.4, 0, 0, 0, M.tank, 24);
+    cyl(g, 0.16, 0.16, 3.4, 0.7, 0, 0.7, M.metal, 10);
+  },
+  pond(g, { w = 10, d = 6 }) {                          // lotus pond: stone kerb, dark water, pads and buds
+    for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.8, 0.8], [0, d / 2, w + 0.8, 0.8], [-w / 2, 0, 0.8, d], [w / 2, 0, 0.8, d]]) box(g, sx, 0.7, sz, x, 0, z, M.granite);
+    box(g, w - 0.2, 0.02, d - 0.2, 0, 0.35, 0, M.pondWater).castShadow = false;
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, k = 0.35 + (i % 3) * 0.25; cyl(g, 0.7, 0.7, 0.03, Math.cos(a) * k * w / 2, 0.38, Math.sin(a) * k * d / 2, M.leaf, 16); }
+    for (const [x, z] of [[-1.5, 0.6], [1.8, -0.8], [0.3, 1.4]]) cyl(g, 0.25, 0.1, 0.5, x, 0.4, z, M.linen, 10);
+  },
+  tulsi(g) {                                            // tulsi maadam: stepped pedestal, the plant on top
+    box(g, 2.4, 0.5, 2.4, 0, 0, 0, M.stepSide); box(g, 1.8, 2.4, 1.8, 0, 0.5, 0, M.wallSide); box(g, 2.1, 0.25, 2.1, 0, 2.9, 0, M.stepSide);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (const [x, y, z, s] of [[0, 3.6, 0, 0.6], [0.3, 4.0, 0.2, 0.45], [-0.25, 4.2, -0.15, 0.4]]) add(g, ico, M.leaf, x, y, z).scale.setScalar(s);
+  },
+  tree(g, { h = 9, r = 5 }) {                           // mango tree: trunk + broad canopy
+    cyl(g, 0.5, 0.7, h, 0, 0, 0, M.trunk, 10);
+    add(g, cached('shrub', () => new THREE.IcosahedronGeometry(1, 1)), M.leaf, 0, h + r * 0.35, 0).scale.set(r, r * 0.7, r);
+  },
+  cover(g, { w, d, round = false, pipe = false }) {     // tank / borewell cover flush with the ground
+    (round ? cyl(g, w / 2, w / 2, 0.35, 0, 0, 0, M.granite, 24) : box(g, w, 0.35, d, 0, 0, 0, M.granite)).castShadow = false;
+    if (pipe) cyl(g, 0.3, 0.3, 1.6, 0, 0.35, 0, M.metal, 12);       // borewell casing
+  },
+  // ---- sump corner ----
+  pumpSet(g) {                                          // pump on a plinth, pressure tank, starter panel, pipe down to the sump
+    box(g, 2.4, 0.4, 1.4, -0.6, 0, 0.6, M.stepSide);
+    add(g, cached('motorCyl', () => new THREE.CylinderGeometry(0.55, 0.55, 1.6, 18).rotateZ(Math.PI / 2)), M.metal, -0.6, 0.95, 0.6);
+    cyl(g, 0.7, 0.7, 2.6, 1.3, 0, -0.8, M.carBody, 20);
+    box(g, 1.6, 2.0, 0.4, -0.8, 3.0, -1.6, M.screen);
+    cyl(g, 0.15, 0.15, 3.0, -1.7, 0, 0.6, M.metal, 10);
+  },
+  dogBed(g) {                                           // raised wooden dog bed with a cushion
+    box(g, 4.2, 0.7, 3, 0, 0, 0, M.woodMid);
+    rbox(g, 3.6, 0.35, 2.4, 0.15, 0, 0.7, 0, M.fabric);
+    box(g, 4.2, 1.2, 0.2, 0, 0.7, -1.4, M.woodMid);
+  },
+  bowl(g) { cyl(g, 0.45, 0.35, 0.25, 0, 0, 0, M.metal, 16); cyl(g, 0.38, 0.38, 0.02, 0, 0.22, 0, M.water, 16); },
+  banana(g, { h = 8 }) {                                // banana plant: soft stem, long paddle leaves arching out, a bunch
+    cyl(g, 0.28, 0.42, h, 0, 0, 0, M.trunk, 10);
+    const leaf = cached('bananaLeaf', () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(2.4, 0.95, 5.6, 0); s.quadraticCurveTo(2.4, -0.95, 0, 0); return new THREE.ShapeGeometry(s, 6).rotateX(-Math.PI / 2); });
+    for (let i = 0; i < 7; i++) { const f = add(g, leaf, M.palmLeaf, 0, h - 0.2, 0); f.rotation.set(0, i * 0.9 + (i % 2) * 0.4, 0.35 - (i % 3) * 0.32, 'YZX'); f.castShadow = false; }
+    add(g, cached('bunch', () => new THREE.ConeGeometry(0.5, 1.4, 8).rotateX(Math.PI).translate(0, 0.7, 0)), M.woodMid, 0.5, h - 2.2, 0);
+  },
+  washArea(g) {                                         // clothes-washing place: platform, washing stone, small water tank + tap, drain
+    box(g, 6, 0.3, 4.6, 0, 0, 0, M.stepTop);
+    box(g, 1.6, 1.9, 1.2, -1.2, 0.3, 0.6, M.stepSide);
+    box(g, 2.6, 0.35, 1.8, -1.2, 2.2, 0.6, M.granite).rotation.x = 0.25;
+    const [tx, tz, tw, td, th] = [1.6, -0.9, 2.6, 2.2, 3.0];
+    for (const [x, z, sx, sz] of [[tx, tz - td / 2 + 0.12, tw, 0.25], [tx, tz + td / 2 - 0.12, tw, 0.25], [tx - tw / 2 + 0.12, tz, 0.25, td], [tx + tw / 2 - 0.12, tz, 0.25, td]])
+      box(g, sx, th, sz, x, 0.3, z, M.wallSide);
+    box(g, tw - 0.5, 0.02, td - 0.5, tx, 2.9, tz, M.water);
+    cyl(g, 0.06, 0.06, 1.0, 0.25, 2.4, tz, M.metal, 8);
+    box(g, 0.5, 0.04, 2.0, -1.2, 0.3, 1.6, M.screen);
+  },
+  sandpit(g, { w = 7, d = 6 }) {
+    for (const [x, z, sx, sz] of [[0, -d / 2, w, 0.5], [0, d / 2, w, 0.5], [-w / 2, 0, 0.5, d], [w / 2, 0, 0.5, d]]) box(g, sx, 0.8, sz, x, 0, z, M.woodMid);
+    box(g, w - 0.5, 0.4, d - 0.5, 0, 0, 0, M.sand).castShadow = false;
+    cyl(g, 0.35, 0.28, 0.6, 1.2, 0.4, 0.8, M.play, 12);
+  },
+  slide(g) {                                            // ladder tower at the back, chute down to the front (+z)
+    const H = 4;
+    for (const s of [-1, 1]) for (const z of [-2.2, -1.0]) box(g, 0.15, H + 2.5, 0.15, s * 0.9, 0, z, M.metal);
+    box(g, 2.0, 0.15, 1.4, 0, H, -1.6, M.woodMid);
+    for (let i = 1; i < 5; i++) box(g, 1.6, 0.1, 0.12, 0, i * H / 5, -2.25, M.metal);
+    const c = new THREE.Group(); c.position.set(0, (H + 0.3) / 2, 1.6); c.rotation.x = Math.atan2(H - 0.3, 5); g.add(c);
+    const L = Math.hypot(5, H - 0.3);
+    box(c, 1.6, 0.1, L, 0, 0, 0, M.play);
+    for (const s of [-1, 1]) box(c, 0.1, 0.45, L, s * 0.8, 0, 0, M.play);
+  },
+  swing(g, { w = 9 }) {                                 // A-frame swing set with two seats
+    const H = 7.5;
+    for (const s of [-1, 1]) for (const k of [-1, 1]) box(g, 0.2, H * 1.04, 0.2, s * w / 2, 0, k * 1.9, M.metal).rotation.x = -k * 0.27;
+    box(g, w + 0.6, 0.25, 0.25, 0, H * Math.cos(0.27), 0, M.metal);
+    for (const x of [-w / 4, w / 4]) {
+      for (const s of [-1, 1]) box(g, 0.04, H * Math.cos(0.27) - 1.5, 0.04, x + s * 0.75, 1.5, 0, M.metal);
+      box(g, 1.7, 0.12, 0.7, x, 1.5, 0, M.play);
+    }
+  },
+  seesaw(g, { len = 8 }) {
+    box(g, 0.8, 1.3, 0.8, 0, 0, 0, M.metal);
+    box(g, len, 0.15, 0.9, 0, 1.3, 0, M.play).rotation.z = 0.12;
+  },
+  stones(g, { len = 8 }) {                              // stepping-stone path along local x
+    for (let x = -len / 2 + 0.8, i = 0; x < len / 2; x += 1.6, i++) cyl(g, 0.6, 0.6, 0.08, x, 0.02, i % 2 ? 0.25 : -0.25, M.stepTop, 14);
+  },
+};
+
+/* ============================================================ the viewer == */
+const VIEWS = {
+  plan3d: { cam: 'persp', dir: [0, 1, 0.26], fov: 30 },
+  top: { cam: 'ortho', dir: [0, 1, 0.0001] },
+  cad: { cam: 'ortho', dir: [0, 1, 0.0001], cad: true },
+  iso: { cam: 'persp', dir: [0.72, 0.68, 0.9], fov: 30 },
+  street: { cam: 'persp', dir: [0.12, 0.26, 1], fov: 40, whole: true },
+  site: { cam: 'persp', dir: [0, 1, 0.42], fov: 30, site: true },
+};
+const LIGHTS = {
+  studio: { bg: 0xe6e6e6, hemi: 2.1, sun: 2.3, sunPos: [-45, 110, -35], fill: 0.5, rooms: 0 },
+  sun: { bg: 0xe2e2e2, hemi: 1.1, sun: 3.6, sunPos: [18, 38, 120], fill: 0.2, rooms: 0 },
+  night: { bg: 0x141414, hemi: 0.22, sun: 0.35, sunPos: [-40, 90, 30], fill: 0, rooms: 60 },
+};
+const EXPLODE = 14;                                   // extra lift per storey in the stacked view
+const MODE_OF = { 0: 'g', 1: 'f', 2: 't', all: 'all' };
+const KEY_MODE = { g: 'g', f: 'f', t: 't', e: 'all', b: 'all' };
+const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+const lineDrawn = o => { for (let p = o.parent; p; p = p.parent) if (p.userData.lines) return true; return false; };
+
+class Viewer {
+  constructor() {
+    this.el = document.getElementById('stage');
+    this.cut = DEFAULT_CUT;
+    this.mode = 'g';
+    this.view = 'plan3d';
+    this.selected = null;
+    this.hovered = null;
+    this.layers = { labels: true, furniture: true, openings: true, dims: true, vastu: false, site: true };
+    this.floorMeshes = [];
+    this.wallMeshes = [];
+    this.overlays = new Map();
+    this.dirty = true;
+    this.initRenderer();
+    this.build();
+    this.initUI();
+    this.initInteraction();
+    this.setLight('studio');
+    const q = new URLSearchParams(location.search);
+    this.setMode(MODE_OF[q.get('floor')] || 'g', true);
+    this.setView(VIEWS[q.get('view')] ? q.get('view') : 'plan3d', true);
+    if (roomById[q.get('room')]) this.select(q.get('room'));
+    this.loop();
+  }
+
+  get whole() { return !!VIEWS[this.view].whole && !this.cadOn; }
+  get active() { return LEVELS.findIndex(L => L.key === this.mode); }     // -1 in the stacked view
+
+  /* ------------------------------------------------------------ setup --- */
+  initRenderer() {
+    const r = this.renderer = new THREE.WebGLRenderer({ antialias: true });
+    r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r.setSize(this.el.clientWidth, this.el.clientHeight);
+    r.shadowMap.enabled = true;
+    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.autoUpdate = false;   // the house is static: re-bake shadows only when it changes
+    this.el.appendChild(r.domElement);
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(LIGHTS.studio.bg);
+    const aspect = this.el.clientWidth / this.el.clientHeight;
+    this.persp = new THREE.PerspectiveCamera(30, aspect, 1, 4000);
+    this.ortho = new THREE.OrthographicCamera(-60 * aspect, 60 * aspect, 60, -60, -2000, 4000);
+    this.controls = {};
+    for (const [k, cam] of [['persp', this.persp], ['ortho', this.ortho]]) {
+      const c = new OrbitControls(cam, r.domElement);
+      c.enableDamping = true; c.dampingFactor = 0.08; c.enabled = false;
+      c.maxPolarAngle = Math.PI / 2 - 0.03; c.screenSpacePanning = true;
+      c.addEventListener('change', () => { this.dirty = true; });
+      this.controls[k] = c;
+    }
+    this.camera = this.persp;
+
+    this.hemi = new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2);
+    this.sun = new THREE.DirectionalLight(0xffffff, 2.3);
+    this.sun.castShadow = true;
+    Object.assign(this.sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 500 });
+    this.sun.shadow.mapSize.set(4096, 4096);
+    this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.03;
+    this.fill = new THREE.DirectionalLight(0xffffff, 0.5);
+    this.fill.position.set(60, 80, 70);
+    this.scene.add(this.hemi, this.sun, this.sun.target, this.fill);
+    window.addEventListener('resize', () => this.onResize());
+  }
+
+  group(name, parent = this.scene) { const g = new THREE.Group(); g.name = name; parent.add(g); return g; }
+
+  build() {
+    this.g = { site: this.group('landscape'), base: this.group('base'), dims: this.group('dims'), vastu: this.group('vastu') };
+    this.g.base.userData.lines = true;
+    this.levels = LEVELS.map(L => {
+      const root = this.group(`level-${L.id}`);
+      const sub = (name, lines = false) => { const g = this.group(name, root); g.userData.lines = lines; return g; };
+      return { ...L, root, floors: sub('floors'), walls: sub('walls'), openings: sub('openings', true), arch: sub('arch', true),
+        stairs: sub('stairs', true), furniture: sub('furniture', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps') };
+    });
+    this.buildSite();
+    for (const L of this.levels) {
+      cutLevel = L.id;
+      this.buildFloors(L); this.buildWalls(L); this.buildOpenings(L); this.buildFurniture(L); this.buildLabels(L); this.buildLamps(L);
+      if (P.STAIR.rooms[L.id]) this.buildStairs(L);
+    }
+    cutLevel = 0;
+    this.buildConcrete(); this.buildDims(); this.buildVastu();
+  }
+
+  /* ------------------------------------------------------------- site --- */
+  buildSite() {
+    const { site, base } = this.g;
+    this.ground = add(site, new THREE.PlaneGeometry(3000, 3000).rotateX(-Math.PI / 2), M.ground, 0, -0.01, 0);
+    this.ground.castShadow = false;
+    const slab = (x0, y0, x1, y1, h0, h1, mats = M.steps) => {
+      const m = new THREE.Mesh(UNIT_BOX, mats);
+      m.position.set(wx((x0 + x1) / 2), h0, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, h1 - h0, y1 - y0);
+      m.castShadow = m.receiveShadow = true; base.add(m); return m;
+    };
+    // plinth under the H (left wing, crossbar, right wing), the sit-out, the thinnai and the outbuilding
+    for (const r of [[-0.375, -0.375, 23.375, 56.375], [23.375, 19.625, 47.625, 46], [23.375, 46, 47.625, 52], [47.625, -0.375, 71.375, 56.375],
+      [-6.4, -0.375, -0.375, 56.375], [-16.375, 81.625, 12.375, 108.375], [67.625, 83.125, 77.375, 110.375], [73.625, -29.375, 83.375, -19.625]]) slab(...r, 0, FFL - 0.02, M.plinth);
+    // steps down: sit-out, thinnai front + side, service door into the courtyard garden, worker room door
+    const down = (place) => { for (let i = 0; i < 3; i++) place(i, FFL - (i + 1) * FFL / 4); };
+    down((i, top) => slab(26.5, 52 + i, 44.5, 53 + i, 0, top));
+    down((i, top) => slab(-6.4, 56.375 + i, -0.375, 57.375 + i, 0, top));
+    down((i, top) => slab(-7.4 - i, 28.6, -6.4 - i, 32.4, 0, top));
+    down((i, top) => slab(46.625 - i, 3.6, 47.625 - i, 7.4, 0, top));
+    down((i, top) => slab(-1.75, 80.625 - i, 1.75, 81.625 - i, 0, top));
+    for (const [a, b] of [[104.1, 107.1], [95.5, 98], [86.5, 89.5]])                 // shop, wash store, dog room: south doors onto the yard
+      down((i, top) => slab(66.625 - i, a, 67.625 - i, b, 0, top));
+    down((i, top) => slab(72.625 - i, -25.8, 73.625 - i, -23.3, 0, top));            // outside bath (north-west)
+    // car ramps: porch → forecourt, garage → forecourt
+    const rampMat = std(0xc4c4c4, 0.9);
+    const ramp = (x, y, w, deg) => {
+      const g = new THREE.Group(); g.position.set(wx(x), 0, wz(y)); g.rotation.y = deg * DEG; base.add(g);
+      const m = new THREE.Mesh(cached('ramp', () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5)), rampMat);
+      const run = 7.5, ang = Math.atan2(FFL, run);
+      m.scale.set(w, 0.4, Math.hypot(run, FFL)); m.position.y = FFL - 0.4 * Math.cos(ang) - 0.02; m.rotation.x = ang;
+      m.receiveShadow = true; g.add(m);
+    };
+    ramp(11.5, 56.375, 22.4, 0); ramp(12.375, 101, 9.6, 90);
+    // paving and lawns (pavers sit just above the lawn where they meet)
+    const ground = (x0, y0, x1, y1, key, h = 0.02) => { add(site, flatQuad(x0, y0, x1, y1, h, FINISH[key].ft), std(0xffffff, 0.9, 0, { map: finish(key) })).castShadow = false; };
+    const [X0, Y0, X1, Y1] = P.PLOT;
+    ground(0.3, 63.9, 34, Y1 - 0.4, 'paver', 0.025);
+    ground(34, 95, P.GATE.b, Y1 - 0.4, 'paver', 0.025);
+    ground(36, 55.2, 44, Y1 - 0.4, 'stone', 0.03);
+    for (const r of [[23.4, 52.1, 47.6, 55.9], [23.4, 0.1, 47.6, 19.6], [X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [71.4, -0.4, X1 - 0.4, Y1 - 0.4],
+      [X0 + 0.4, -0.4, -6.4, 81], [44, 56.4, 71.4, Y1 - 0.4]]) ground(...r, 'lawn');
+    // compound wall with pillars, the main gate on the east wall
+    const wall = (x0, y0, x1, y1, h = 5.5, t = 0.75) => {
+      const m = new THREE.Mesh(UNIT_BOX, M.walls); m.userData.cad = M.cadWalls;
+      m.position.set(wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2)); m.scale.set(Math.max(t, x1 - x0), h, Math.max(t, y1 - y0));
+      m.castShadow = m.receiveShadow = true; base.add(m);
+    };
+    const pillar = (x, y, r = 0.7, h = 6.2) => wall(x - r, y - r, x + r, y + r, h);
+    for (const s of P.compoundWalls()) {                  // runs stop at the gate and where a building's wall takes over
+      const at = t => s.axis === 'h' ? [t, s.c] : [s.c, t];
+      wall(...at(s.a), ...at(s.b));
+      const n = Math.max(1, Math.round((s.b - s.a) / 13));
+      for (let i = 1; i < n; i++) pillar(...at(s.a + i * (s.b - s.a) / n));
+    }
+    for (const [x, y] of [[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]]) pillar(x, y);
+    for (const x of [P.GATE.a, P.GATE.b]) pillar(x, Y1, 1, 7.5);
+    const gate = new THREE.Group(); gate.position.set(wx((P.GATE.a + P.GATE.b) / 2), 0, wz(Y1)); base.add(gate);
+    F.gate(gate, { w: P.GATE.b - P.GATE.a - 2 });
+    // coconut palms on the south and west sides only (Vastu: tall trees away from the north-east)
+    const frond = cached('frond', () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(4, 1.1, 9, 0); s.quadraticCurveTo(4, -1.1, 0, 0); return new THREE.ShapeGeometry(s, 6).rotateX(-Math.PI / 2); });
+    for (const [x, y, h, lean] of [[-14, -12, 30, 0.10], [-14.5, 42, 28, -0.08], [10, -25, 31, -0.1], [60, -25.5, 29, 0.06], [-14.5, 70, 27, 0.12]]) {
+      const p = new THREE.Group(); p.position.set(wx(x), 0, wz(y)); p.rotation.set(lean, x * 7 % 6, lean * 0.6); site.add(p);
+      add(p, cylGeo(0.45, 0.7, h, 10), M.trunk);
+      for (let i = 0; i < 10; i++) {
+        const f = add(p, frond, M.palmLeaf, 0, h, 0);
+        f.rotation.set(0, i * 2 * Math.PI / 10 + rnd() * 0.3, -0.35 - rnd() * 0.35, 'YZX');
+        f.scale.setScalar(0.8); f.castShadow = false;
+      }
+      for (let i = 0; i < 4; i++) add(p, cached('nut', () => new THREE.SphereGeometry(0.55, 10, 8)), M.trunk, Math.cos(i * 1.6) * 0.7, h - 0.7, Math.sin(i * 1.6) * 0.7);
+    }
+    // a low hedge inside the compound wall, low shrubs only in the north-east garden
+    const shrub = cached('shrub', () => new THREE.IcosahedronGeometry(1, 1));
+    const shrubs = [[24.6, 54.2, 1.3], [46.4, 54.2, 1.3], ...[59.5, 62.5, 67.5, 70.5].map(y => [44.9, y, 1.0])];   // hedge along the play area, gap for the way in
+    for (let y = -24; y < 70; y += 12) shrubs.push([X1 - 2, y, 1.5]);
+    for (let y = -24; y < 78; y += 12) shrubs.push([X0 + 2, y, 1.5]);
+    for (let x = -6; x < 80; x += 12) shrubs.push([x, Y0 + 2, 1.5]);
+    for (const [x, y, r] of shrubs) add(site, shrub, M.leaf, wx(x), r * 0.6, wz(y)).scale.set(r, r * 0.8, r);
+  }
+
+  /* ----------------------------------------------------------- floors --- */
+  buildFloors(L) {
+    for (const room of P.ROOMS.filter(r => r.level === L.id)) {
+      const mat = std(0xffffff, 0.8, 0, { map: finish(room.floor) });
+      const rects = room.floorRects || (room.id === 'thinnai' ? [[-6.4, 0, 0, 56.375]] : room.rects);
+      const grow = room.floorRects ? 0 : 0.375;         // part-floors at a stairwell stop at the well edge
+      const fy = room.grade ? 0.035 : L.ffl;            // garden rooms sit on the ground, above the lawn
+      for (const [x0, y0, x1, y1] of rects) {
+        const m = add(L.floors, flatQuad(x0, y0, x1, y1, fy, FINISH[room.floor].ft), mat);
+        m.castShadow = false; m.userData.room = room.id;
+        this.floorMeshes.push(m);
+        if (L.id > 0) {                                   // RCC slab, grown under the outer walls so it reads as one plate
+          const s = new THREE.Mesh(UNIT_BOX, M.plinth);
+          s.position.set(wx((x0 + x1) / 2), L.ffl - SLAB, wz((y0 + y1) / 2)); s.scale.set(x1 - x0 + 2 * grow, SLAB - 0.01, y1 - y0 + 2 * grow);
+          s.castShadow = s.receiveShadow = true; L.floors.add(s);
+        }
+      }
+      // voids (OTS, skylight) have no floor: an invisible plate keeps them clickable
+      if (room.void) for (const [x0, y0, x1, y1] of room.rects) {
+        const m = add(L.floors, flatQuad(x0, y0, x1, y1, L.ffl), basic(0x000000, { transparent: true, opacity: 0, depthWrite: false }));
+        m.castShadow = m.receiveShadow = false; m.userData.room = room.id; m.userData.keep = true;
+        this.floorMeshes.push(m);
+      }
+      // hover / selection tint over the clear area
+      room.rects.forEach((_, i) => {
+        if (room.floorRects && !room.void) return;
+        const [a, b, c, d] = P.clearRect(room, i);
+        const o = add(L.fx, flatQuad(a, b, c, d, fy + 0.012), basic(0x000000, { transparent: true, opacity: 0, depthWrite: false }));
+        o.castShadow = o.receiveShadow = false; o.userData.keep = true; o.visible = false;
+        if (!this.overlays.has(room.id)) this.overlays.set(room.id, []);
+        this.overlays.get(room.id).push(o);
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------ walls --- */
+  buildWalls(L) {
+    const wall = (p, mats, cad) => {
+      const len = p.b - p.a, mid = (p.a + p.b) / 2;
+      const [cx, cz, sx, sz] = p.axis === 'h' ? [wx(mid), wz(p.c), len, p.t] : [wx(p.c), wz(mid), p.t, len];
+      const m = new THREE.Mesh(UNIT_BOX, mats);
+      m.position.set(cx, L.ffl + p.y0, cz); m.scale.set(sx, p.y1 - p.y0, sz);
+      m.castShadow = m.receiveShadow = true;
+      m.userData.wall = true; m.userData.cad = cad;
+      L.walls.add(m); this.wallMeshes.push(m);
+      return m;
+    };
+    for (const p of P.wallPieces(L.id)) {
+      const sill = p.kind === 'sill';
+      const m = wall(p, sill ? (p.axis === 'h' ? M.sillH : M.sillV) : M.walls, sill ? (p.axis === 'h' ? M.cadSillH : M.cadSillV) : M.cadWalls);
+      CUTS[L.id].push({ m, y0: p.y0, y1: p.y1 });
+    }
+    // RCC columns on the one grid shared by every floor: 12" square, proud of the 9" and 6" walls
+    for (const [x, y] of P.columnsOn(L.id)) {
+      const m = wall({ axis: 'h', c: y, a: x - COLUMN / 2, b: x + COLUMN / 2, t: COLUMN, y0: -0.02, y1: WALL_H }, M.walls, M.cadWalls);
+      CUTS[L.id].push({ m, y0: -0.02, y1: WALL_H });
+    }
+    // full-height glass sliding walls round the OTS courtyard, mullions every ~4'
+    for (const v of P.wallIntervals(L.id).filter(P.isGlass)) {
+      const len = v.b - v.a, H = v.axis === 'h', at = s => H ? [wx(s), wz(v.c)] : [wx(v.c), wz(s)];
+      const [px, pz] = at((v.a + v.b) / 2), pane = add(L.walls, UNIT_BOX, M.glass, px, L.ffl, pz);
+      pane.scale.set(H ? len : 0.1, WALL_H, H ? 0.1 : len); pane.castShadow = false; pane.userData.cad = M.cadBlack;
+      CUTS[L.id].push({ m: pane, y0: 0, y1: WALL_H });
+      const n = Math.max(2, Math.round(len / 4));
+      for (let i = 0; i <= n; i++) {
+        const [mx, mz] = at(v.a + i * len / n), mul = add(L.walls, UNIT_BOX, M.door, mx, L.ffl, mz);
+        mul.scale.set(0.15, WALL_H, 0.15); mul.userData.cad = M.cadBlack;
+        CUTS[L.id].push({ m: mul, y0: 0, y1: WALL_H });
+      }
+    }
+    // terrace and roof parapets (always 3', never cut)
+    for (const v of P.parapets(L.id)) wall({ ...v, t: 0.5, y0: -0.02, y1: PARAPET_H }, M.walls, M.cadWalls);
+    for (const r of P.RAILS.filter(r => r.level === L.id)) {
+      const len = r.b - r.a, mid = (r.a + r.b) / 2;
+      const [cx, cz, sx, sz] = r.axis === 'h' ? [wx(mid), wz(r.c), len, 0.06] : [wx(r.c), wz(mid), 0.06, len];
+      add(L.arch, UNIT_BOX, M.glass, cx, L.ffl, cz).scale.set(sx, RAIL_H, sz);
+      add(L.arch, UNIT_BOX, M.door, cx, L.ffl + RAIL_H, cz).scale.set(r.axis === 'h' ? len : 0.18, 0.12, r.axis === 'h' ? 0.18 : len);
+    }
+  }
+
+  /* --------------------------------------------------------- openings --- */
+  buildOpenings(L) {
+    const g = L.openings;
+    const piece = (x, z, sx, sz, y0, h, mat) => {
+      const m = add(g, UNIT_BOX, mat, x, L.ffl + y0, z); m.scale.set(sx, h, sz);
+      CUTS[L.id].push({ m, y0, y1: y0 + h }); return m;
+    };
+    for (const d of P.DOORS.filter(d => d.level === L.id)) {
+      const sp = P.openingSpan(d), t = sp.iv.t, H = sp.axis === 'h';
+      const at = (along, across = 0) => H ? [wx(along), wz(sp.c + across)] : [wx(sp.c + across), wz(along)];
+      if (d.type === 'arch' || d.type === 'opening') continue;
+      if (d.type === 'shutter') { piece(...at((sp.s + sp.e) / 2), H ? d.w : 0.12, H ? 0.12 : d.w, 0, DOOR_H, M.door); continue; }
+      const [tx, tz] = at((sp.s + sp.e) / 2);                       // threshold across the wall
+      const th = add(g, UNIT_BOX, M.threshold, tx, L.ffl - 0.01, tz); th.scale.set(H ? d.w : t, 0.03, H ? t : d.w); th.castShadow = false;
+      if (d.type === 'slide') {
+        const pw = d.w / 2 + 0.25;
+        for (const [off, s] of [[-0.12, sp.s + pw / 2], [0.12, sp.s + pw / 2 + 0.55]]) {
+          const [px, pz] = at(s, off);
+          piece(px, pz, H ? pw : 0.1, H ? 0.1 : pw, 0, DOOR_H, M.glass);
+        }
+        continue;
+      }
+      const side = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'grille' ? M.mesh : M.door;
+      const hinges = d.type === 'double' ? [['a', d.w / 2], ['b', d.w / 2]] : [[d.hinge || 'a', d.w]];
+      for (const [hg, lw] of hinges) {
+        const along = hg === 'a' ? sp.s : sp.e, toward = hg === 'a' ? 1 : -1;
+        const [hx, hz] = at(along, side * t / 2);
+        const n = H ? [0, side] : [side, 0], u = H ? [toward, 0] : [0, toward];
+        piece(hx + n[0] * lw / 2 + u[0] * 0.07, hz + n[1] * lw / 2 + u[1] * 0.07, H ? 0.13 : lw, H ? lw : 0.13, 0, DOOR_H, leaf);
+        const a0 = Math.atan2(n[1], n[0]), a1 = Math.atan2(u[1], u[0]);
+        let da = a1 - a0; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
+        const arc = add(g, stripGeo(arcPts(hx, hz, lw - 0.05, a0, a0 + da), 0.1, L.ffl + 0.03), M.arc);
+        arc.castShadow = arc.receiveShadow = false; arc.userData.keep = true; arc.renderOrder = 1;
+      }
+    }
+    for (const w of P.WINDOWS.filter(w => w.level === L.id)) {
+      const sp = P.openingSpan(w), H = sp.axis === 'h', mid = (sp.s + sp.e) / 2;
+      const [x, z] = H ? [wx(mid), wz(sp.c)] : [wx(sp.c), wz(mid)];
+      if (w.hatch) {                                     // open counter window: stone shelf through the wall, shutter rolled up
+        const deep = sp.iv.t + 2.4;
+        piece(x, z, H ? w.w + 0.6 : deep, H ? deep : w.w + 0.6, w.sill - 0.15, 0.15, M.granite);
+        piece(x, z, H ? w.w : 0.6, H ? 0.6 : w.w, w.head - 0.55, 0.5, M.door);
+      } else if (w.grille) {                             // open grille: vertical MS bars, no glass
+        for (let s = sp.s + 0.25; s < sp.e - 0.1; s += 0.4) piece(...(H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)]), 0.08, 0.08, w.sill, w.head - w.sill, M.metal);
+      } else {
+        piece(x, z, H ? w.w : 0.08, H ? 0.08 : w.w, w.sill, w.head - w.sill, M.glass);
+        for (const s of [sp.s + 0.06, sp.e - 0.06]) {
+          const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
+          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, M.door);
+        }
+      }
+      // concrete sunshade (chajja) over windows that face open air
+      const out = !sp.iv.plus ? 1 : !sp.iv.minus ? -1 : 0, deep = 1.75, off = sp.iv.t / 2 + deep / 2;
+      if (out && w.head <= 8.5) {
+        const [cx, cz] = H ? [wx(mid), wz(sp.c + out * off)] : [wx(sp.c + out * off), wz(mid)];
+        piece(cx, cz, H ? w.w + 1 : deep, H ? deep : w.w + 1, w.head + 0.15, 0.3, M.wallSide);
+      }
+    }
+  }
+
+  /* ----------------------------------------------------------- stairs --- */
+  // One square run per storey (plan.stairPlan): 4 flights of 4 treads round a square well, climbing
+  // clockwise. Steps are cut with the walls, so a plan shows the stair up to the cut, as drawn by hand.
+  buildStairs(L) {
+    const g = L.stairs, S = P.stairPlan(), r = P.STAIR.riser, n = P.STAIR.treads, [bx0, by0, bx1, by1] = S.box;
+    const step = ([xa, ya, xb, yb], t) => {
+      const b = Math.max(0, t - 0.6);                               // waist slab, solid near the floor
+      const m = new THREE.Mesh(UNIT_BOX, M.treads);
+      m.position.set(wx((xa + xb) / 2), L.ffl + b, wz((ya + yb) / 2)); m.scale.set(xb - xa, t - b, yb - ya);
+      m.castShadow = m.receiveShadow = true; g.add(m);
+      CUTS[L.id].push({ m, y0: b, y1: t });
+    };
+    const glass = (a, b) => {                                        // glass balustrade from a to b ([x, y, h])
+      const A = new THREE.Vector3(wx(a[0]), L.ffl + a[2], wz(a[1])), B = new THREE.Vector3(wx(b[0]), L.ffl + b[2], wz(b[1]));
+      const m = new THREE.Mesh(UNIT_BOX, M.glass); m.scale.set(0.06, 3, A.distanceTo(B)); m.castShadow = false;
+      m.position.copy(A).lerp(B, 0.5); g.add(m); m.lookAt(B);
+    };
+    const walled = (onX, c) => Math.abs(c - (onX ? bx0 : by0)) < 1e-6;       // the south and west sides are walls
+    for (const f of S.flights) {
+      const [xa, ya, xb, yb] = f.rect, [dx, dy] = f.dir, len = dx ? xb - xa : yb - ya;
+      for (let k = 0; k < n; k++) {
+        const s0 = k / n * len, s1 = (k + 1) / n * len;
+        step(dx ? (dx > 0 ? [xa + s0, ya, xa + s1, yb] : [xb - s1, ya, xb - s0, yb])
+          : (dy > 0 ? [xa, ya + s0, xb, ya + s1] : [xa, yb - s1, xb, yb - s0]), f.h0 + (k + 1) * r);
+      }
+      const from = dx ? (dx > 0 ? xa : xb) : (dy > 0 ? ya : yb), to = dx ? (dx > 0 ? xb : xa) : (dy > 0 ? yb : ya);
+      for (const side of dx ? [ya, yb] : [xa, xb]) {
+        if (walled(!dx, side)) continue;
+        const p = (s, h) => dx ? [s, side, h] : [side, s, h];
+        glass(p(from, f.h0 + r), p(to, f.h0 + n * r));
+      }
+    }
+    for (const l of S.landings) {
+      step(l.rect, l.h);
+      const [xa, ya, xb, yb] = l.rect;
+      if (Math.abs(yb - by1) < 1e-6) glass([xa, yb, l.h], [xb, yb, l.h]);
+      if (Math.abs(xb - bx1) < 1e-6) glass([xb, ya, l.h], [xb, yb, l.h]);
+    }
+    // walking line + arrow: from the foot along the first flight to the first landing
+    const mid = ([xa, ya, xb, yb], h) => new THREE.Vector3(wx((xa + xb) / 2), L.ffl + h, wz((ya + yb) / 2));
+    const line = [mid(S.foot, 0.05), mid(S.flights[0].rect, n * r / 2 + 0.05), mid(S.landings[0].rect, S.landings[0].h + 0.05)];
+    const arrow = new THREE.Line(new THREE.BufferGeometry().setFromPoints(line), new THREE.LineBasicMaterial({ color: 0x111111 }));
+    arrow.userData.keep = true; g.add(arrow);
+    const tip = add(g, cached('tipZ', () => new THREE.ConeGeometry(0.45, 1.1, 3).rotateX(Math.PI / 2)), M.cadBlack);
+    tip.position.copy(line[1]).lerp(line[2], 0.7); tip.lookAt(line[2]); tip.castShadow = false; tip.userData.keep = true;
+  }
+
+  /* -------------------------------------------------------- furniture --- */
+  buildFurniture(L) {
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi']);
+    for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
+      const g = new THREE.Group();
+      F[f.t](g, f);
+      g.position.set(wx(f.x), L.ffl + (f.lift || 0), wz(f.y));
+      g.rotation.y = (f.rot || 0) * DEG;
+      (architecture.has(f.t) ? L.arch : L.furniture).add(g);
+    }
+  }
+
+  /* --------------------------------------------------- concrete frame --- */
+  // Flat RCC everywhere: thinnai canopy, beams under the porch and sit-out slabs, the stair-cabin and
+  // outbuilding roofs, and the curb + safety grill round the OTS opening. (Floor and roof slabs come with
+  // each level's rooms.)
+  buildConcrete() {
+    const [L0, L1, L2] = this.levels;
+    const slab = (L, x0, y0, x1, y1, h0, h1, cut = true) => {
+      const m = new THREE.Mesh(UNIT_BOX, M.plinth);
+      m.position.set(wx((x0 + x1) / 2), L.ffl + h0, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, h1 - h0, y1 - y0);
+      m.castShadow = m.receiveShadow = true; L.arch.add(m);
+      if (cut) CUTS[L.id].push({ m, y0: h0, y1: h1 });
+      return m;
+    };
+    slab(L0, -6.9, -0.6, -0.375, 56.9, WALL_H + 0.4, WALL_H + SLAB);
+    const h = 0.375;
+    for (const room of P.ROOMS.filter(r => r.level === 1 && r.outdoor && P.roomsBelow(r.id).every(id => roomById[id].outdoor)))
+      for (const [x0, y0, x1, y1] of room.rects) for (const [a, b, c, d] of [[x0, y0, x1, y0], [x0, y1, x1, y1], [x0, y0, x0, y1], [x1, y0, x1, y1]])
+        slab(L1, a - h, b - h, c + h, d + h, -SLAB - 1.25, -SLAB, false);
+    for (const room of P.ROOMS.filter(r => r.level === 2 && !r.outdoor)) for (const [x0, y0, x1, y1] of room.rects)
+      slab(L2, x0 - 1.1, y0 - 1.1, x1 + 1.1, y1 + 1.1, WALL_H, WALL_H + 0.6);
+    for (const key of new Set(P.ROOMS.filter(r => r.annex && !r.outdoor).map(r => r.annex))) {   // one roof per outbuilding
+      const q = P.ROOMS.filter(r => r.annex === key && !r.outdoor).flatMap(r => r.rects);
+      slab(L0, Math.min(...q.map(r => r[0])) - 1.1, Math.min(...q.map(r => r[1])) - 1.1,
+        Math.max(...q.map(r => r[2])) + 1.1, Math.max(...q.map(r => r[3])) + 1.1, WALL_H, WALL_H + 0.6);
+    }
+    // OTS opening: curb on the two open sides, MS safety grill across the top
+    const [sx0, sy0, sx1, sy1] = roomById.ots_sky.rects[0], gh = L2.ffl + 1.5;
+    for (const [x0, y0, x1, y1] of [[sx1 - 0.25, sy0, sx1 + 0.25, sy1 + 0.25], [sx0, sy1 - 0.25, sx1, sy1 + 0.25]]) {
+      const m = add(L2.arch, UNIT_BOX, M.walls, wx((x0 + x1) / 2), L2.ffl - 0.02, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, 1.52, y1 - y0);
+      m.userData.cad = M.cadWalls;
+    }
+    for (let x = sx0 + 1; x < sx1 - 0.5; x += 1) add(L2.arch, UNIT_BOX, M.door, wx(x), gh, wz((sy0 + sy1) / 2)).scale.set(0.08, 0.08, sy1 - sy0);
+    for (let y = sy0 + 1; y < sy1 - 0.5; y += 1) add(L2.arch, UNIT_BOX, M.door, wx((sx0 + sx1) / 2), gh, wz(y)).scale.set(sx1 - sx0, 0.08, 0.08);
+  }
+
+  /* ----------------------------------------------------------- labels --- */
+  buildLabels(L) {
+    for (const room of P.ROOMS.filter(r => r.level === L.id)) {
+      const s = P.roomSize(room), rot = room.labelRot || 0;
+      const k = room.labelScale || Math.min(1.75, Math.max(0.95, Math.min(s.w, s.d) / 10));
+      const m = textMesh([
+        { text: room.name.toUpperCase(), size: 1.0 * k },
+        { text: `${P.ftIn(s.w)} × ${P.ftIn(s.d)}`, size: 0.7 * k, mono: true, weight: 500, color: '#4a4a4a' },
+      ]);
+      m.geometry.computeBoundingBox();
+      const lw = m.geometry.boundingBox.max.x - m.geometry.boundingBox.min.x;
+      const avail = room.labelW || (rot ? s.d : s.w) * 0.86;
+      if (lw > avail) m.scale.setScalar(avail / lw);
+      const [x, y] = room.label;
+      m.position.set(wx(x), (room.grade ? 0.015 : L.ffl) + 0.045, wz(y));
+      m.rotation.y = rot * DEG;
+      L.labels.add(m);
+    }
+    for (const t of P.TAGS.filter(t => t.level === L.id)) {
+      const m = textMesh([{ text: t.text, size: /^(UP|DN|MAIN GATE)/.test(t.text) ? 0.9 : t.small ? 0.55 : 0.62, color: '#222' }]);
+      m.position.set(wx(t.x), t.ground ? 0.06 : L.ffl + 0.05, wz(t.y));
+      L.labels.add(m);
+    }
+  }
+
+  /* -------------------------------------------- dimensions + north arrow --- */
+  buildDims() {
+    const g = this.g.dims;
+    const add = (...a) => { const m = addMesh(...a); m.userData.keep = true; m.castShadow = false; return m; };   // dims stay ink in CAD
+    const dim = (ax, ay, bx, by, text, off) => {
+      const H = ay === by, h = 0.06;
+      add(g, stripGeo([[wx(ax), wz(ay)], [wx(bx), wz(by)]], 0.12, h), M.dim);
+      for (const [px, py] of [[ax, ay], [bx, by]]) {
+        const [X, Z] = [wx(px), wz(py)];
+        add(g, stripGeo([[X - 0.7, Z + 0.7], [X + 0.7, Z - 0.7]], 0.14, h), M.dim);
+        add(g, stripGeo(H ? [[X, Z + off], [X, Z - 0.9]] : [[X - off, Z], [X + 0.9, Z]], 0.06, h), M.dim);
+      }
+      const lab = textMesh([{ text, size: 1.1, mono: true, weight: 600, color: '#222' }]);
+      lab.position.set(wx((ax + bx) / 2) + (H ? 0 : -1.1), h, wz((ay + by) / 2) + (H ? -1.1 : 0));
+      if (!H) lab.rotation.y = 90 * DEG;
+      g.add(lab);
+    };
+    dim(-6.4, -6, -0.375, -6, P.ftIn(6.025), 5.6);
+    dim(-0.375, -6, 23.375, -6, P.ftIn(23.75), 5.6);
+    dim(23.375, -6, 47.625, -6, P.ftIn(24.25), 25.6);
+    dim(47.625, -6, 71.375, -6, P.ftIn(23.75), 5.6);
+    dim(80, -0.375, 80, 56.375, P.ftIn(56.75), 8.6);
+    const [X0, Y0, X1, Y1] = P.PLOT;                                            // plot, along the compound wall
+    dim(X0, Y0 - 4, X1, Y0 - 4, `PLOT ${P.ftIn(X1 - X0)}`, 3.6);
+    dim(X1 + 4, Y0, X1 + 4, Y1, `PLOT ${P.ftIn(Y1 - Y0)}`, 3.6);
+    const [nx, nz] = [wx(81), wz(85)];
+    add(g, stripGeo(arcPts(nx, nz, 3.2, 0, Math.PI * 2, 48), 0.14, 0.06), M.dim);
+    const tri = new THREE.Shape([new THREE.Vector2(4.2, 0), new THREE.Vector2(-2.2, 1.5), new THREE.Vector2(-1.2, 0), new THREE.Vector2(-2.2, -1.5)]);
+    add(g, new THREE.ShapeGeometry(tri).rotateX(-Math.PI / 2), M.dim, nx, 0.07, nz);
+    const n = textMesh([{ text: 'N', size: 1.6 }]);
+    n.position.set(nx + 6.1, 0.07, nz); g.add(n);
+    const caption = textMesh([{ text: 'MAIN DOOR FACES EAST', size: 0.7, mono: true, weight: 500, color: '#444' }]);
+    caption.position.set(nx + 1.5, 0.07, nz + 4.6); g.add(caption);
+  }
+
+  /* ------------------------------------------------------------ vastu --- */
+  buildVastu() {
+    const g = this.g.vastu;
+    const [X0, Y0, X1, Y1] = P.BLOCK, cw = (X1 - X0) / 3, rh = (Y1 - Y0) / 3, h = FFL + 0.2;
+    const mat = basic(0x111111, { transparent: true, opacity: 0.55, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
+    const dash = (ax, ay, bx, by) => {
+      const L = Math.hypot(bx - ax, by - ay), n = Math.floor(L / 1.6);
+      for (let i = 0; i < n; i++) {
+        const t0 = i / n, t1 = (i + 0.55) / n;
+        const m = add(g, stripGeo([[wx(ax + (bx - ax) * t0), wz(ay + (by - ay) * t0)], [wx(ax + (bx - ax) * t1), wz(ay + (by - ay) * t1)]], 0.18, h), mat);
+        m.castShadow = false; m.renderOrder = 5; m.userData.keep = true;
+      }
+    };
+    for (let i = 0; i <= 3; i++) { dash(X0 + i * cw, Y0, X0 + i * cw, Y1); dash(X0, Y0 + i * rh, X1, Y0 + i * rh); }
+    P.VASTU.forEach((row, r) => row.forEach(([dir, name], c) => {
+      const m = textMesh([{ text: `${dir === 'C' ? '' : dir + ' · '}${name.toUpperCase()}`, size: 0.95, mono: true, weight: 600, color: '#111' }], { bg: 'rgba(255,255,255,0.9)' });
+      m.material.depthTest = false; m.renderOrder = 9; m.userData.keep = true;
+      m.geometry.computeBoundingBox();
+      m.position.set(wx(X0 + c * cw + 0.9 + m.geometry.boundingBox.max.x), h, wz(Y0 + r * rh + 1.4)); g.add(m);
+    }));
+  }
+
+  /* ------------------------------------------------ night room lights --- */
+  buildLamps(L) {
+    for (const id of ['hall', 'family', 'dining', 'open_kitchen', 'foyer', 'sitout', 'porch', 'pooja', 'bed2_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden']) {
+      const room = roomById[id];
+      if (room.level !== L.id) continue;
+      const [x, y] = P.roomCentroid(room);
+      const l = new THREE.PointLight(0xffffff, 0, 34, 1.4);
+      l.position.set(wx(x), L.ffl + 8.5, wz(y));
+      L.lamps.add(l);
+    }
+  }
+
+  /* ----------------------------------------------------- state changes --- */
+  // One place decides what every level shows: visibility, cut height, lift and labels.
+  // A floor shows cut; floors below it stand at full height; floors above are hidden.
+  applyLevels() {
+    const whole = this.whole, stack = this.mode === 'all' && !whole, active = this.active;
+    const flatView = !['iso', 'street'].includes(this.view) && !stack;
+    for (const L of this.levels) {
+      const show = whole || stack || L.id <= active;
+      const cut = !whole && (stack || L.id === active) ? this.cut : Infinity;
+      L.root.visible = show;
+      L.root.position.y = stack ? L.id * EXPLODE : 0;
+      for (const { m, y0, y1 } of CUTS[L.id]) {
+        const v = Math.min(y1, cut) - y0;
+        m.visible = v > 0.005;
+        if (m.visible) m.scale.y = v;
+      }
+      // labels under a slab would print through it: only the floor you look at keeps them
+      L.labels.visible = this.layers.labels && (whole || stack || L.id === active);
+      L.labels.traverse(o => { if (o.material) { o.material.depthTest = !flatView; o.renderOrder = flatView ? 8 : 2; } });
+      L.furniture.visible = this.layers.furniture;
+      L.openings.visible = this.layers.openings;
+      L.lamps.visible = !this.cadOn;
+    }
+    this.g.site.visible = this.layers.site && !this.cadOn;
+    this.g.dims.visible = this.layers.dims;
+    this.g.vastu.visible = this.layers.vastu && !whole;
+    this.g.vastu.position.y = active > 0 ? LEVELS[active].ffl - FFL : 0;
+    const slider = document.getElementById('cut');
+    slider.disabled = whole; slider.value = whole ? 10 : this.cut;
+    this.showCut();
+    this.dirty = this.shadows = true;
+  }
+
+  setCut(h) { this.cut = h; this.applyLevels(); }
+
+  setLayer(name, on) {
+    this.layers[name] = on;
+    document.querySelector(`[data-layer="${name}"]`).checked = on;
+    this.applyLevels();
+  }
+
+  setMode(mode, quiet = false) {
+    this.mode = mode;
+    document.querySelectorAll('#floor-switch button').forEach(b => b.classList.toggle('on', MODE_OF[b.dataset.floor] === mode));
+    this.applyLevels();
+    if (!quiet) this.setView(this.view === 'street' ? 'plan3d' : this.view);
+  }
+
+  setLight(name) {
+    const L = LIGHTS[name];
+    this.light = name;
+    if (!this.cadOn) this.scene.background.set(L.bg);
+    M.ground.color.set(L.bg);
+    this.hemi.intensity = L.hemi;
+    this.sun.intensity = L.sun;
+    this.sun.position.set(...L.sunPos);
+    this.fill.intensity = L.fill;
+    for (const Lv of this.levels) Lv.lamps.children.forEach(l => { l.intensity = L.rooms; });
+    document.body.classList.toggle('night', name === 'night' && !this.cadOn);
+    this.dirty = this.shadows = true;
+  }
+
+  // CAD drawing: white fills + black outlines, black cut walls, no shadows.
+  setCad(on) {
+    this.cadOn = on;
+    this.scene.traverse(o => {
+      if (!o.isMesh || o.userData.keep) return;
+      if (on) {
+        o.userData.mat3d ??= o.material;
+        o.material = o.userData.cad || M.cadWhite;
+        if (o.userData.rug) o.visible = false;
+        if (!o.userData.edges && lineDrawn(o)) {
+          const src = o.geometry.userData.outline || o.geometry;
+          const e = new THREE.LineSegments(cached('e' + src.uuid, () => new THREE.EdgesGeometry(src, 25)), M.cadLine);
+          e.userData.keep = true; o.add(e); o.userData.edges = e;
+        }
+        if (o.userData.edges) o.userData.edges.visible = true;
+      } else if (o.userData.mat3d) {
+        o.material = o.userData.mat3d;
+        if (o.userData.rug) o.visible = true;
+        if (o.userData.edges) o.userData.edges.visible = false;
+      }
+    });
+    this.scene.background.set(on ? 0xffffff : LIGHTS[this.light].bg);
+    this.sun.castShadow = !on;
+    document.body.classList.toggle('cad', on);
+    document.body.classList.toggle('night', !on && this.light === 'night');
+    this.applyLevels();
+  }
+
+  /* ------------------------------------------------------------ views --- */
+  freeArea() {
+    const W = this.el.clientWidth, H = this.el.clientHeight, pad = 12;
+    const area = { x0: 0, y0: 0, x1: W, y1: H };
+    const rect = id => { const el = document.getElementById(id); return el && getComputedStyle(el).display !== 'none' && !el.classList.contains('collapsed') ? el.getBoundingClientRect() : null; };
+    if (W > 820) {
+      const l = rect('leftcol'), r = rect('panel-right');
+      if (l) area.x0 = l.right + pad;
+      if (r) area.x1 = r.left - pad;
+    }
+    for (const id of ['titleblock', 'actions']) {
+      const b = rect(id);
+      if (b && b.right > area.x0 && b.left < area.x1) area.y0 = Math.max(area.y0, b.bottom + pad);
+    }
+    const bar = rect('views');
+    if (bar) area.y1 = bar.top - pad;
+    return area;
+  }
+
+  applyOffset(cam, area = this.freeArea()) {
+    const W = this.el.clientWidth, H = this.el.clientHeight;
+    const dx = (area.x0 + area.x1) / 2 - W / 2, dy = (area.y0 + area.y1) / 2 - H / 2;
+    const fw = W + 2 * Math.abs(dx), fh = H + 2 * Math.abs(dy);
+    cam.aspect = fw / fh;
+    if (cam.isOrthographicCamera) { const hh = 60; Object.assign(cam, { left: -hh * fw / fh, right: hh * fw / fh, top: hh, bottom: -hh }); }
+    cam.setViewOffset(fw, fh, Math.abs(dx) - dx, Math.abs(dy) - dy, W, H);
+    cam.updateProjectionMatrix();
+  }
+
+  fitState(cam, dir, target, box) {
+    const area = this.freeArea(), pad = 18;
+    const W = this.el.clientWidth, H = this.el.clientHeight;
+    this.applyOffset(cam, area);
+    const pts = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) pts.push(new THREE.Vector3(x, y, z));
+    const v = new THREE.Vector3();
+    const fits = () => {
+      cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      return pts.every(p => {
+        v.copy(p).project(cam);
+        const sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H;
+        return v.z < 1 && sx > area.x0 + pad && sx < area.x1 - pad && sy > area.y0 + pad && sy < area.y1 - pad;
+      });
+    };
+    const d = new THREE.Vector3(...dir).normalize();
+    if (cam.isPerspectiveCamera) {
+      let lo = 5, hi = 4000;
+      for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; cam.position.copy(target).addScaledVector(d, m); cam.lookAt(target); if (fits()) hi = m; else lo = m; }
+      return { pos: target.clone().addScaledVector(d, hi), target: target.clone(), zoom: 1 };
+    }
+    cam.position.copy(target).addScaledVector(d, 600); cam.lookAt(target);
+    let lo = 0.02, hi = 60;
+    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; cam.zoom = m; if (fits()) lo = m; else hi = m; }
+    return { pos: cam.position.clone(), target: target.clone(), zoom: lo };
+  }
+
+  // Height of the floor being looked at (stacked view: halfway up the exploded stack).
+  focusHeight() {
+    if (this.whole) return 14;
+    const top = LEVELS.at(-1);
+    return this.mode === 'all' ? (FFL + top.ffl + top.id * EXPLODE) / 2 : LEVELS[this.active].ffl;
+  }
+
+  houseBox() {
+    if (VIEWS[this.view].site) {
+      const [X0, Y0, X1, Y1] = P.PLOT;
+      return new THREE.Box3(new THREE.Vector3(wx(X0 - 3), 0, wz(Y0 - 7)), new THREE.Vector3(wx(X1 + 8), this.focusHeight() + 3, wz(Y1 + 4)));
+    }
+    if (this.whole) return new THREE.Box3(new THREE.Vector3(wx(-10), 0, wz(-3)), new THREE.Vector3(wx(75), LEVELS.at(-1).ffl + 11, wz(60)));
+    const top = this.mode === 'all' ? LEVELS.at(-1).ffl + LEVELS.at(-1).id * EXPLODE + 6 : this.focusHeight() + 3;
+    return new THREE.Box3(new THREE.Vector3(wx(-10), 0, wz(-7.5)), new THREE.Vector3(wx(84), top, wz(71)));
+  }
+
+  setView(name, instant = false) {
+    const V = VIEWS[name];
+    this.view = name;
+    const cam = V.cam === 'ortho' ? this.ortho : this.persp;
+    if (V.fov) cam.fov = V.fov;
+    if (this.camera !== cam) this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].enabled = false;
+    this.camera = cam;
+    const ctl = this.controls[V.cam];
+    ctl.enabled = true;
+    const flat = V.cam === 'ortho';
+    ctl.enableRotate = !V.cad;
+    ctl.mouseButtons.LEFT = V.cad ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+    ctl.touches.ONE = V.cad ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+    if (!!V.cad !== !!this.cadOn) this.setCad(!!V.cad);
+    this.applyLevels();
+    const box = this.houseBox(), target = box.getCenter(new THREE.Vector3()).setY(this.focusHeight());
+    const s0 = { pos: cam.position.clone(), target: ctl.target.clone(), zoom: cam.zoom };
+    const s1 = this.fitState(cam, V.dir, target, box);
+    if (instant || flat !== this.lastFlat) this.applyState(cam, ctl, s1);
+    else { this.applyState(cam, ctl, s0); this.tween = { cam, ctl, s0, s1, t0: performance.now(), dur: 750 }; }
+    this.lastFlat = flat;
+    document.getElementById('scalebar').hidden = !flat;
+    document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.view === name));
+    document.getElementById('hint').textContent = V.cad ? 'Drag to pan · scroll to zoom · click a room' : 'Drag to orbit · right-drag to pan · scroll to zoom · click a room';
+    this.dirty = true;
+  }
+
+  applyState(cam, ctl, s) {
+    cam.position.copy(s.pos); cam.zoom = s.zoom; ctl.target.copy(s.target);
+    cam.lookAt(s.target); cam.updateProjectionMatrix(); ctl.update();
+  }
+
+  focusRoom(id) {
+    const room = roomById[id], L = this.levels[room.level];
+    const y = (room.grade ? 0 : L.ffl) + L.root.position.y;
+    const xs = room.rects.flatMap(r => [r[0], r[2]]), ys = room.rects.flatMap(r => [r[1], r[3]]);
+    const box = new THREE.Box3(new THREE.Vector3(wx(Math.min(...xs)) - 2, y, wz(Math.min(...ys)) - 2), new THREE.Vector3(wx(Math.max(...xs)) + 2, y + 3, wz(Math.max(...ys)) + 2));
+    const target = box.getCenter(new THREE.Vector3()).setY(y);
+    const cam = this.camera, ctl = this.controls[cam === this.ortho ? 'ortho' : 'persp'];
+    const dir = cam.position.clone().sub(ctl.target).normalize();
+    const s0 = { pos: cam.position.clone(), target: ctl.target.clone(), zoom: cam.zoom };
+    const s1 = this.fitState(cam, dir.toArray(), target, box);
+    this.applyState(cam, ctl, s0);
+    this.tween = { cam, ctl, s0, s1, t0: performance.now(), dur: 700 };
+  }
+
+  /* ------------------------------------------------------- interaction --- */
+  initInteraction() {
+    const dom = this.renderer.domElement;
+    this.ray = new THREE.Raycaster();
+    this.pickables = [...this.floorMeshes, ...this.wallMeshes];
+    dom.addEventListener('pointermove', e => { this.pointer = e; this.needsPick = true; });
+    dom.addEventListener('pointerleave', () => { this.pointer = null; this.setHover(null); });
+    dom.addEventListener('pointerdown', e => { this.down = [e.clientX, e.clientY]; });
+    dom.addEventListener('pointerup', e => {
+      if (!this.down) return;
+      const moved = Math.hypot(e.clientX - this.down[0], e.clientY - this.down[1]);
+      this.down = null;
+      if (moved < 6) this.select(this.pick(e));
+    });
+    dom.addEventListener('dblclick', e => { const id = this.pick(e); if (id) this.focusRoom(id); });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') this.select(null);
+      if (e.target.closest?.('input, textarea')) return;
+      const k = Object.keys(VIEWS)[Number(e.key) - 1];
+      if (k) this.setView(k);
+      if (KEY_MODE[e.key]) this.setMode(KEY_MODE[e.key]);
+    });
+  }
+
+  pick(e) {
+    const r = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    this.ray.setFromCamera(ndc, this.camera);
+    const hit = this.ray.intersectObjects(this.pickables, false).find(h => shown(h.object));
+    return hit?.object.userData.room || null;
+  }
+
+  tint(id, opacity) {
+    for (const o of this.overlays.get(id) || []) { o.visible = opacity > 0; o.material.opacity = opacity; }
+  }
+
+  setHover(id, e) {
+    if (id !== this.hovered) {
+      if (this.hovered && this.hovered !== this.selected) this.tint(this.hovered, 0);
+      this.hovered = id;
+      if (id && id !== this.selected) this.tint(id, this.cadOn ? 0.05 : 0.07);
+      document.querySelectorAll('#schedule .row').forEach(r => r.classList.toggle('hover', r.dataset.room === id));
+      this.renderer.domElement.style.cursor = id ? 'pointer' : '';
+      this.dirty = true;
+    }
+    const tip = document.getElementById('tooltip');
+    if (!id || !e) { tip.hidden = true; return; }
+    const room = roomById[id], s = P.roomSize(room);
+    tip.innerHTML = `<b>${room.name}</b><span>${LEVELS[room.level].short} · ${P.ftIn(s.w)} × ${P.ftIn(s.d)} · ${P.sqft(P.roomArea(room))} sq.ft</span>`;
+    tip.hidden = false;
+    tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 16}px)`;
+  }
+
+  select(id) {
+    if (this.selected) this.tint(this.selected, 0);
+    this.selected = id;
+    this.outline?.userData.dispose(); this.outline?.removeFromParent();
+    this.outline = null;
+    if (id) {
+      const room = roomById[id], L = this.levels[room.level];
+      // a room on another storey switches the floor shown
+      if (this.mode !== 'all' && !this.whole && room.level !== this.active) this.setMode(L.key);
+      this.tint(id, this.cadOn ? 0.08 : 0.12);
+      const g = new THREE.Group();
+      room.rects.forEach((_, i) => {
+        const [a, b, c, d] = P.clearRect(room, i).map((v, k) => v + (k < 2 ? 0.45 : -0.45));   // inset so it never merges with the black walls
+        const m = add(g, stripGeo([[wx(a), wz(b)], [wx(c), wz(b)], [wx(c), wz(d)], [wx(a), wz(d)], [wx(a), wz(b)]], 0.2, (room.grade ? 0.02 : L.ffl) + 0.05), M.outline);
+        m.castShadow = false; m.renderOrder = 3;
+      });
+      g.userData.dispose = () => g.children.forEach(m => m.geometry.dispose());
+      L.fx.add(g); this.outline = g;
+    }
+    this.fillInspector(id);
+    document.querySelectorAll('#schedule .row').forEach(r => r.classList.toggle('on', r.dataset.room === id));
+    this.dirty = true;
+  }
+
+  /* --------------------------------------------------------------- UI --- */
+  initUI() {
+    const $ = id => document.getElementById(id);
+    const total = LEVELS.reduce((s, L) => s + P.carpet(L.id), 0);
+    $('stats').innerHTML = [
+      ['Carpet, house', `${P.sqft(total)} sq.ft`], ['Ground · First', `${P.sqft(P.carpet(0))} · ${P.sqft(P.carpet(1))}`],
+      ['Plot', `${P.PLOT[2] - P.PLOT[0]}' × ${P.PLOT[3] - P.PLOT[1]}' · ${((P.PLOT[2] - P.PLOT[0]) * (P.PLOT[3] - P.PLOT[1]) / 43560).toFixed(2)} acre`], ['Facing', `${P.FACING} · H-plan`],
+    ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+    $('schedule').innerHTML = LEVELS.map(L => {
+      const groups = P.GROUPS.map(gname => {
+        const rows = P.ROOMS.filter(r => r.level === L.id && r.group === gname).map(r => `<button class="row" data-room="${r.id}"><span>${r.name}</span><span class="num">${r.void ? 'void' : P.sqft(P.roomArea(r))}</span></button>`).join('');
+        return rows && `<div class="grp"><h3>${gname}</h3>${rows}</div>`;
+      }).join('');
+      return `<div class="lvl"><h3 class="lvl-h"><span>${L.name}</span><span class="num">${P.sqft(P.carpet(L.id))} sq.ft</span></h3>${groups}</div>`;
+    }).join('') + `<div class="total"><span>Carpet area, house</span><span class="num">${P.sqft(total)} sq.ft</span></div>`
+      + `<div class="total"><span>Outbuildings</span><span class="num">${P.sqft(P.annexArea())} sq.ft</span></div>`;
+    $('schedule').addEventListener('click', e => { const r = e.target.closest('.row'); if (r) { this.select(r.dataset.room); this.focusRoom(r.dataset.room); } });
+    $('schedule').addEventListener('pointerover', e => { const r = e.target.closest('.row'); if (r && r.dataset.room !== this.hovered) this.setHover(r.dataset.room); });
+    $('schedule').addEventListener('pointerleave', () => this.setHover(null));
+
+    const cut = $('cut');
+    cut.addEventListener('input', () => this.setCut(Number(cut.value)));
+    document.querySelectorAll('[data-layer]').forEach(el => el.addEventListener('change', () => this.setLayer(el.dataset.layer, el.checked)));
+    document.querySelectorAll('#floor-switch button').forEach(b => b.addEventListener('click', () => this.setMode(MODE_OF[b.dataset.floor])));
+    document.querySelectorAll('#light button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#light button').forEach(x => x.classList.toggle('on', x === b));
+      this.setLight(b.dataset.light);
+    }));
+    document.querySelectorAll('#views button').forEach(b => b.addEventListener('click', () => this.setView(b.dataset.view)));
+    $('i-close').addEventListener('click', () => { this.select(null); if (innerWidth <= 820) $('panel-right').classList.remove('open'); });
+    $('i-focus').addEventListener('click', () => this.selected && this.focusRoom(this.selected));
+    $('btn-shot').addEventListener('click', () => this.snapshot());
+    $('btn-refs').addEventListener('click', () => $('refs').showModal());
+    $('refs').addEventListener('click', e => { if (e.target === $('refs') || e.target.closest('[data-close]')) $('refs').close(); });
+    for (const [btn, panel, other] of [['btn-layers', 'panel-left', 'panel-right'], ['btn-rooms', 'panel-right', 'panel-left']]) {
+      $(btn).addEventListener('click', () => { $(other).classList.remove('open'); $(panel).classList.toggle('open'); });
+    }
+    document.querySelectorAll('[data-collapse]').forEach(b => b.addEventListener('click', () => {
+      const p = b.closest('.side'); p.classList.toggle('collapsed');
+      b.setAttribute('aria-expanded', !p.classList.contains('collapsed'));
+      this.applyOffset(this.camera); this.dirty = true;
+    }));
+  }
+
+  showCut() {
+    document.getElementById('cut-val').textContent = this.whole || this.cut >= WALL_H ? 'Full height' : P.ftIn(this.cut);
+  }
+
+  fillInspector(id) {
+    const $ = x => document.getElementById(x), box = $('inspector');
+    box.hidden = !id;
+    if (!id) return;
+    const room = roomById[id], s = P.roomSize(room), area = P.roomArea(room);
+    const [cx, cy] = P.roomCentroid(room), [zd, zn] = P.vastuZone(cx, cy, room.annex ? P.PLOT : P.BLOCK);
+    const names = ids => ids.map(r => roomById[r].name).join(' · ');
+    const wins = P.roomWindows(id), faces = [...new Set(wins.map(w => w.faces))];
+    const stack = [];
+    if (room.level < LEVELS.length - 1) stack.push(['Above it', names(P.roomsAbove(id)) || 'Open sky', '']);
+    if (room.level > 0) stack.push(['Below it', names(P.roomsBelow(id)) || '—', '']);
+    $('i-group').textContent = `${LEVELS[room.level].name} · ${room.group}${room.outdoor ? ' · outdoor' : ''}`;
+    $('i-name').textContent = room.name;
+    $('i-local').textContent = room.local || '';
+    const finishName = { wet: 'Anti-skid tile', tile: 'Vitrified tile', wood: 'Wood floor', marble: 'Marble', paver: 'Pavers', oxide: 'Red-oxide floor', stone: 'Granite', carpet: 'Carpet', roof: 'Weathering tiles', lawn: 'Lawn', pebble: 'Pebbles', deck: 'Deck tiles', soft: 'Rubber play tiles' }[room.floor];
+    $('i-chips').innerHTML = `<span class="chip">Vastu · ${zd === 'C' ? 'Centre' : zd} ${zn}</span><span class="chip">${room.void ? 'Open void' : finishName}</span>`;
+    $('i-facts').innerHTML = [
+      ['Clear size', `${P.ftIn(s.w)} × ${P.ftIn(s.d)}`, `${P.metres(s.w)} × ${P.metres(s.d)} m`],
+      ['Area', `${P.sqft(area)} sq.ft`, `${P.sqm(area)} m²`],
+      ['Access from', names(P.access(id)) || (room.outdoor ? 'Open garden' : 'Outside'), ''],
+      ['Windows', wins.length ? `${wins.length} · faces ${faces.join(', ')}` : room.outdoor || room.void ? 'Open' : 'None (inner room)', ''],
+      ...stack,
+    ].map(([k, v, m]) => `<div><dt>${k}</dt><dd>${v}${m ? `<small>${m}</small>` : ''}</dd></div>`).join('');
+    $('i-notes').innerHTML = room.notes.map(n => `<li>${n}</li>`).join('');
+    const panel = $('panel-right');
+    panel.classList.add('open');
+    if (panel.classList.contains('collapsed')) { panel.classList.remove('collapsed'); this.applyOffset(this.camera); }
+  }
+
+  snapshot() {
+    const r = this.renderer, pr = r.getPixelRatio(), W = this.el.clientWidth, H = this.el.clientHeight;
+    r.setPixelRatio(Math.min(3, pr * 2));
+    r.setSize(W, H, false);
+    r.shadowMap.needsUpdate = true;
+    r.render(this.scene, this.camera);
+    const a = document.createElement('a');
+    a.download = `duplex-villa-${this.mode}-${this.view}.png`;
+    a.href = r.domElement.toDataURL('image/png');
+    a.click();
+    r.setPixelRatio(pr); r.setSize(W, H, false);
+    this.dirty = true;
+  }
+
+  updateHud() {
+    const cam = this.camera, ctl = this.controls[cam === this.ortho ? 'ortho' : 'persp'];
+    const a = ctl.target.clone().project(cam), b = ctl.target.clone().add(new THREE.Vector3(1, 0, 0)).project(cam);
+    const ang = Math.atan2(-(b.y - a.y) * this.el.clientHeight, (b.x - a.x) * this.el.clientWidth) + Math.PI / 2;
+    document.getElementById('rose').style.setProperty('--a', `${ang}rad`);
+    if (cam.isOrthographicCamera) {
+      const pxPerFt = this.el.clientHeight * (1 / (cam.top - cam.bottom)) * cam.zoom * (cam.view ? cam.view.fullHeight / cam.view.height : 1);
+      const ft = [5, 10, 20, 40, 80].find(f => f * pxPerFt > 70) || 80;
+      const sb = document.getElementById('scalebar');
+      sb.querySelector('.bar').style.width = `${ft * pxPerFt}px`;
+      sb.querySelector('span').textContent = `${ft}'-0"`;
+    }
+  }
+
+  onResize() {
+    this.renderer.setSize(this.el.clientWidth, this.el.clientHeight);
+    this.applyOffset(this.persp); this.applyOffset(this.ortho);
+    this.dirty = true;
+  }
+
+  loop() {
+    requestAnimationFrame(() => this.loop());
+    if (this.tween) {
+      const { cam, ctl, s0, s1, t0, dur } = this.tween;
+      const k = Math.min(1, (performance.now() - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      cam.position.lerpVectors(s0.pos, s1.pos, e); ctl.target.lerpVectors(s0.target, s1.target, e);
+      cam.zoom = s0.zoom + (s1.zoom - s0.zoom) * e; cam.updateProjectionMatrix();
+      if (k >= 1) this.tween = null;
+      this.dirty = true;
+    }
+    this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].update();
+    if (this.pointer && this.needsPick) { this.needsPick = false; this.setHover(this.pick(this.pointer), this.pointer); }
+    if (this.dirty) {
+      this.dirty = false;
+      if (this.shadows) { this.renderer.shadowMap.needsUpdate = true; this.shadows = false; }
+      // ponytail: ~2k draw calls with all floors; merge static furniture per material if phones struggle
+      this.renderer.render(this.scene, this.camera);
+      this.updateHud();
+    }
+  }
+}
+
+// Labels are drawn into canvases, so wait (briefly) for the web fonts first.
+const fonts = ['700 40px "Plus Jakarta Sans"', '500 40px "JetBrains Mono"', '600 40px "JetBrains Mono"'].map(f => document.fonts.load(f));
+Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 2500))]).finally(() => { window.villa = new Viewer(); });
