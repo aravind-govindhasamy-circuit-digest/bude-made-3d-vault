@@ -58,7 +58,8 @@ bude-made-3d-vault/
 │   └── 03-holographic-shader/    # Rim-lighting & holographic GLSL shaders
 │
 ├── projects/                     # Standalone CAD & architectural design packages
-│   └── tropical-courtyard-villa/ # Kerala vernacular villa: 3D WebGL viewer, OpenSCAD CAD & 2D blueprint
+│   ├── tropical-courtyard-villa/ # Kerala vernacular villa: 3D WebGL viewer, OpenSCAD CAD & 2D blueprint
+│   └── duplex-villa/             # H-shaped concrete duplex on a walled rural plot: ground / first / roof terrace / stacked / site views
 │
 ├── renders/                      # Stills, turntable clips & wireframe breakdowns
 │
