@@ -9,6 +9,9 @@ npm start            # from the repo root, then open /projects/duplex-villa/
 
 ![Duplex Villa — Ground Floor 3D Plan](assets/images/duplex-villa-g-plan3d.png)
 
+> **See also:** the [Compact Duplex Villa](../compact-duplex-villa/) — every room of this house on the same plot, each
+> sized to its furniture and the NBC minimums: 2,958 sq.ft carpet (−36%), about ₹42–60 lakh cheaper.
+
 ---
 
 ## 🏛️ The 5 Core Architectural Pillars
@@ -125,7 +128,7 @@ The exploded stack lifts the floors 14' apart to inspect column continuity, plum
 | **Courtyard Lotus Pond & Rear Garden** | **North-East Sump Corner, Shop & Yard** |
 | ![Detail: Courtyard Garden](assets/images/duplex-villa-detail-courtyard.png)<br>*(Rear west court with lotus pond, stone bench, and picture window)* | ![Detail: Sump Corner](assets/images/duplex-villa-detail-sump-corner.png)<br>*(Street-facing counter shop, motor room, wash store, dog room & water tank)* |
 | **Work Studio & Terrace Garden** | **Roof Terrace Garden & Pergola** |
-| ![Detail: Work Studio](assets/images/duplex-villa-detail-studio.png)<br>*(North-facing desk, French doors opening to private studio terrace)* | ![Detail: Terrace Garden](assets/images/duplex-villa-detail-terrace-garden.png)<br>*(Lightweight lawn, wooden pergola, and stepping stones over the studio)* |
+| ![Detail: Work Studio](assets/images/duplex-villa-detail-studio.png)<br>*(North-facing desk, French doors opening to private studio terrace)* | ![Detail: Terrace Garden](assets/images/duplex-villa-detail-terrace-garden.png)<br>*(Lightweight turf, wooden pergola, seating and planters over the studio)* |
 | **Solar Deck & 2,000 L Water Tanks** | **Children's Play Area & Banana Screening** |
 | ![Detail: Solar Deck](assets/images/duplex-villa-detail-solar-deck.png)<br>*(South-west Nairutya heavy load: 14 solar panels, solar water heater, dual tanks)* | ![Detail: Play Area](assets/images/duplex-villa-detail-play-area.png)<br>*(Rubber tile playground with swings, slide, see-saw, sandpit & banana trees)* |
 
@@ -272,6 +275,38 @@ Overlaying the 9 sacred astrological quadrants directly over the floor plan conf
 **Total House Carpet Area (Indoor rooms, all floors): 4,651 sq.ft · 432.1 m²**  
 **Outbuildings Total: 925 sq.ft**  
 **Total Structural Columns: 67 ground-floor RCC columns (12" × 12"), 28 carried up to first floor, 5 carried to roof cabin.**
+
+---
+
+## ✅ Before You Build — the 5 Review Points
+
+Open items from the design review, marked so they can be ticked off with the architect and contractor.
+
+1. **Confirm the plot**
+   - [ ] Real dimensions, road side, true north, slope and soil type. The 103' × 140' plot is an assumption, and the
+     compound, outbuildings and Vastu zones all depend on it.
+2. **Safety**
+   - [ ] Raise the terrace and roof parapets from 3' to 3'-6". NBC 2016 asks for at least 1.0 m, and children will
+     use the roof garden and yoga deck. (Done in the compact version.)
+   - [ ] Keep the lotus pond to about 1'-6" deep, or fit a grille just below the water.
+   - [ ] Full-height balustrade or a safety net round the 3'-9" stair well on every floor.
+3. **Services the drawings don't show yet**
+   - [ ] EB meter board on the compound wall by the gate (readable from the road).
+   - [ ] LPG cylinder cage outside the closed kitchen on the north side, piped through the wall.
+   - [ ] Rain-water recharge pit by the sump: mandatory in Tamil Nadu (the roof filter has nowhere to drain yet).
+   - [ ] Keep the north-side path clear for the septic tanker; a removable wall section by the borewell for a
+     drilling rig.
+   - [ ] Lightning arrester on the water-tank stand, and earthing pits.
+4. **Comfort**
+   - [ ] Step-free 1:12 ramp to the sit-out. The 2' porch ramp over 7'-6" is too steep for a wheelchair or walker.
+   - [ ] Parents' bath (suite 2): walk-in shower with a seat and grab bars in place of the tub.
+   - [ ] Pedestrian door within the main gate.
+5. **Approvals and the next stage**
+   - [ ] Check the front setback for the garage block and the shop with the panchayat (DTCP / TNCDBR 2019).
+   - [ ] Shop: trade licence and a commercial power connection.
+   - [ ] Accept or fix the Vastu trade-offs: the stair in the centre zone, the pond in the west.
+   - [ ] Soil test, structural design, plumbing and electrical drawings, BOQ and approval drawings by a local
+     architect or engineer; decide the build phases.
 
 ---
 
