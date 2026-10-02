@@ -308,4 +308,5 @@ The script automatically fails and throws an error if:
 | [`app.js`](app.js) | Three.js (r160) viewer engine: procedural textures, materials, camera fit solver, lighting, and raycaster |
 | [`plan.js`](plan.js) | Single source of truth: 2D/3D coordinates, room definitions, doors, windows, furniture, and Vastu zones |
 | [`check-plan.mjs`](check-plan.mjs) | Automated architectural rule checker and schedule compiler (Node.js ES module) |
+| [`budget-and-10year-investment-plan.md`](budget-and-10year-investment-plan.md) | Per-sq.ft construction budget estimation (2026 baseline), 10-year inflation projection (2036), and Step-up SIP investment roadmap |
 | [`assets/images/`](assets/images/) | High-resolution architectural snapshots covering all levels, CAD drawings, isometric views, night/day street views, exploded stacks, and detail close-ups |
