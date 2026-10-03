@@ -175,6 +175,9 @@ Rooms that changed against the compact (sq.ft):
 
 **About ₹13–16 lakh more than the compact at a standard finish (₹15–18 L as drawn).**
 
+A fuller phase-wise plan, with separate budgets for each floor, the shop, the worker unit, the compound, plumbing,
+electricity, interiors and garden at three levels (Low, Medium, Premium), is in [BUDGET-PLAN.md](BUDGET-PLAN.md).
+
 - **Adds cost:**
   - bedroom 3 and its bath;
   - the game room upstairs on bedroom 3;
