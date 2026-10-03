@@ -2,7 +2,8 @@
 // Fails loudly if the layout breaks one of the owner's rules or a room drops below its working size or an
 // NBC 2016 minimum. The lite brief = the compact (../compact-duplex-villa) with bedroom 3 where the pond was,
 // a step-free parents' bath, no OTS courtyard, the store where the service court was, the stair outside on the south
-// beside the car porch, and the game room over bedroom 3. Prints the schedule side by side with the compact.
+// beside the car porch, the game room over bedroom 3, and common toilets on the studio terrace. Prints the schedule
+// side by side with the compact.
 import assert from 'node:assert/strict';
 import * as P from './plan.js';
 import * as D from '../duplex-villa/plan.js';
@@ -33,7 +34,7 @@ assert.deepEqual(beds.filter(r => r.level === 0).map(r => r.id).sort(), ['bed2_b
 assert.deepEqual(roomById.master_bed.rects, roomById.bed2_bed.rects, 'master bedroom does not stack on bedroom 2');
 
 // 4. Kitchens and the pooja never touch a bathroom — beside them or directly above them (outbuilding too).
-const baths = ['master_bath', 'bed2_bath', 'bed3_bath', 'common_bath', 'worker_bath', 'out_bath'];
+const baths = ['master_bath', 'bed2_bath', 'bed3_bath', 'common_bath', 'worker_bath', 'out_bath', 'mens_bath', 'ladies_bath'];
 const kitchens = ['open_kitchen', 'closed_kitchen', 'store', 'worker_kitchen'];
 for (const k of [...kitchens, 'pooja']) for (const b of baths) assert.ok(!P.neighbours(k).includes(b), `${k} shares a wall with ${b}`);
 for (const b of baths) for (const k of [...kitchens, 'pooja']) assert.ok(!P.roomsBelow(b).includes(k), `${b} sits above ${k}`);
@@ -92,13 +93,15 @@ for (const r of ['master_bed', 'bed2_bed', 'bed3_bed', 'studio']) assert.ok(with
 assert.deepEqual(P.access('bed3_bed').filter(id => !id.startsWith('bed3')), ['family'], 'bedroom 3 must open off the family hall only');
 assert.deepEqual(P.access('pooja'), ['family'], 'pooja must open off the family hall only');
 // Upstairs: the outside stair lands on the porch terrace (the solar deck on the roof); the front terraces (porch terrace
-// and balcony, open to each other) have one door, from the upper lobby; the studio terrace has doors from the studio
-// and the game room.
+// and balcony, open to each other) have one door, into the lounge; the common toilets (men's with a urinal, ladies')
+// open off the studio terrace beside a shared handwash.
 assert.ok(P.access('ext_stair_1').includes('terrace_porch') && P.access('ext_stair_2').includes('roof_solar'), 'the outside stair does not land on the porch terrace and the solar deck');
 assert.ok(P.access('terrace_porch').includes('balcony'), 'the balcony is not open to the porch terrace');
 { const front = ['terrace_porch', 'balcony'], ways = P.DOORS.filter(d => d.level === 1 && P.doorRooms(d).some(id => front.includes(id)));
-  assert.deepEqual(ways.map(d => P.doorRooms(d).find(id => !front.includes(id))), ['upper_lobby'], 'the front terraces need one door, from the upper lobby'); }
-for (const r of ['studio', 'game']) assert.ok(P.access('terrace_rear').includes(r), `no door from the ${r} to the studio terrace`);
+  assert.deepEqual(ways.map(d => P.doorRooms(d).find(id => !front.includes(id))), ['lounge'], 'the front terraces need one door, into the lounge'); }
+for (const b of ['mens_bath', 'ladies_bath']) assert.deepEqual(P.access(b), ['terrace_rear'], `${b} must open off the studio terrace only`);
+assert.ok(P.FURNITURE.some(f => f.t === 'urinal' && inside(f, 'mens_bath')), 'no urinal in the men\'s bath');
+assert.ok(P.FURNITURE.some(f => f.t === 'basinCounter' && inside(f, 'terrace_rear')), 'no shared handwash on the studio terrace');
 assert.ok(P.access('dining').includes('open_kitchen') && P.access('dining').includes('family'), 'dining is not open to the kitchen and family hall');
 assert.ok(P.access('closed_kitchen').includes('utility'), 'no direct kitchen → utility door');
 assert.ok(P.access('closed_kitchen').includes('open_kitchen'), 'no door between the two kitchens');
@@ -112,10 +115,12 @@ assert.deepEqual(P.vastuZone(sky.x, sky.y), ['C', 'Brahmasthan'], 'the skylight 
 { const tulsi = P.FURNITURE.find(f => f.t === 'tulsi');
   assert.ok(tulsi && tulsi.level === 0 && tulsi.lift === -P.FFL && ['E', 'NE'].includes(P.vastuZone(tulsi.x, tulsi.y)[0]), 'the tulsi maadam is not outdoors in the east'); }
 
-// 10. Work studio upstairs, about the size of the game & theatre office, reached from the lounge.
+// 10. Work studio upstairs, about the size of the game & theatre office. The studio and the game room are entered from
+// the studio terrace only (no door from the lounge straight into either); the lounge has a door onto that terrace.
 const studio = P.roomArea(roomById.studio), game = P.roomArea(roomById.game);
 assert.ok(studio > 0.85 * game && studio < 1.15 * game, `studio ${studio} sq.ft vs game room ${game}`);
-assert.ok(roomById.studio.level === 1 && P.access('studio').includes('lounge'), 'studio must open off the first-floor lounge');
+for (const r of ['studio', 'game']) assert.deepEqual(P.access(r), ['terrace_rear'], `${r} must open off the studio terrace only`);
+assert.ok(P.access('lounge').includes('terrace_rear'), 'no door from the lounge to the studio terrace');
 
 // 11. Vastu fixes.
 //  a. the outside U-stair climbs clockwise (from the inner flight it turns right onto the outer one), one storey a run;
@@ -227,12 +232,12 @@ for (const { id } of LEVELS) for (const p of P.wallPieces(id)) assert.ok(p.b > p
 
 // 15. Lite: the duplex rooms minus the OTS, plus bedroom 3; every duplex room no bigger than in the duplex; each room big
 // enough to work.
-const added = ['bed3_bed', 'bed3_bath', 'ext_stair', 'ext_stair_1', 'ext_stair_2'], removed = ['ots', 'ots_sky', 'stairs', 'stair_upper', 'stair_roof'];
+const added = ['bed3_bed', 'bed3_bath', 'wash', 'ext_stair', 'ext_stair_1', 'ext_stair_2', 'mens_bath', 'ladies_bath'], removed = ['ots', 'ots_sky', 'stairs', 'stair_upper', 'stair_roof'];
 const houseIds = M => M.ROOMS.filter(r => !r.annex).map(r => r.id).sort();
-assert.deepEqual(houseIds(P), [...houseIds(D).filter(id => !removed.includes(id)), ...added].sort(), 'the lite house = the duplex rooms − the OTS and the inside stair + bedroom 3 and the outside stair');
-// Grown on purpose: the family hall and lounge took the old stair, the utility the wash area, the balcony the game room's
-// place, the utility deck its roof.
-const grown = ['family', 'lounge', 'utility', 'balcony', 'roof_utility'];
+assert.deepEqual(houseIds(P), [...houseIds(D).filter(id => !removed.includes(id)), ...added].sort(), 'the lite house = the duplex rooms − the OTS and the inside stair + bedroom 3, the wash area, the outside stair and the common toilets');
+// Grown on purpose: the family hall and lounge took the old stair, the balcony the game room's place, the utility deck
+// its roof and the toilets' roof.
+const grown = ['family', 'lounge', 'balcony', 'roof_utility'];
 for (const r of house.filter(r => !added.includes(r.id) && !grown.includes(r.id))) assert.ok(P.roomArea(r) <= D.roomArea(D.roomById[r.id]) + 1e-6, `${r.id} is bigger than in the duplex`);
 const site = M => M.ROOMS.filter(r => r.annex).map(r => JSON.stringify([r.id, r.rects])).sort();
 assert.deepEqual(site(P), site(D), 'outbuildings, the outside bath and the sump corner must stay as in the duplex');
@@ -252,7 +257,7 @@ const minSize = (id, area, width) => {
 };
 for (const id of ['bed2_bed', 'bed3_bed', 'master_bed', 'hall', 'family', 'dining', 'studio', 'game', 'lounge']) minSize(id, 9.5 * M2, 2.4 * M);   // habitable room
 for (const id of ['open_kitchen', 'closed_kitchen']) minSize(id, 5.0 * M2, 1.8 * M);                                              // kitchen
-for (const id of ['bed2_bath', 'bed3_bath', 'master_bath', 'common_bath', 'out_bath']) minSize(id, 2.8 * M2, 1.2 * M);                        // bath + WC
+for (const id of ['bed2_bath', 'bed3_bath', 'master_bath', 'common_bath', 'out_bath', 'mens_bath', 'ladies_bath']) minSize(id, 2.8 * M2, 1.2 * M);                        // bath + WC
 minSize('store', 3.0 * M2, 0);
 minSize('garage', 2.5 * 5.0 * M2, 2.5 * M);
 assert.ok(P.WALL_H >= 2.75 * M, 'room height under 2.75 m');

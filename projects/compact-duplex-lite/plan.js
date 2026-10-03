@@ -4,8 +4,10 @@
 // bedroom with its own bath stands there, with the store and the utility's wash area where the service court was (the
 // open kitchen takes the old store); the parents' bath (suite 2) is step-free; the first-floor OTS courtyard is gone
 // (lounge floor, with a glass skylight above it); the stair is outside, on the south side beside the car porch, and
-// lands on the porch terrace (the one way in upstairs, through the upper lobby); upstairs the game & theatre room sits
-// over bedroom 3, so the front balcony runs on over the formal living, covered by the yoga deck.
+// lands on the porch terrace, which runs into the front balcony (its doors into the lounge are the one way in
+// upstairs); upstairs the game & theatre room sits over bedroom 3, so the front balcony runs on over the formal living,
+// covered by the yoga deck; common men's and ladies' baths with a urinal and a shared handwash stand on the studio
+// terrace, over the utility and the wash area.
 // Read by app.js (3D viewer) and check-plan.mjs (rule checks).
 //
 // The duplex villa's brief (../duplex-villa) on the same plot, with every room kept and
@@ -121,11 +123,15 @@ export const ROOMS = [
     rects: [[35, 7, 41.25, 13.75]], label: [38.6, 11.0], labelScale: 0.6,
     notes: ['Dry-goods pantry where the service court was: 6\' of racks and a row of grain sacks', 'Door from the open kitchen',
       'Keeps clear of the bedroom 3 bath wall (no damp on the grain); the wash area takes the court\'s other half'] },
-  { id: 'utility', name: 'Utility & Wash', level: 0, group: 'Kitchen', floor: 'wet',
-    rects: [[41.25, 0, 47.75, 8.5], [35, 0, 41.25, 7]], label: [44.5, 4.4], labelScale: 0.6,
-    notes: ['Washer, dryer and a utility sink; a vessel-washing sink in the wash area where the service court was',
-      'Door from the closed kitchen',
-      'Service door to the back garden: the second and last outside door'] },
+  { id: 'utility', name: 'Utility', level: 0, group: 'Kitchen', floor: 'wet',
+    rects: [[41.25, 0, 47.75, 8.5]], label: [44.5, 4.4], labelScale: 0.6,
+    notes: ['Washer, dryer and a utility sink', 'Door from the closed kitchen, arch to the wash area',
+      'The men\'s bath stands on it upstairs (wet over wet)'] },
+  { id: 'wash', name: 'Wash Area', level: 0, group: 'Kitchen', floor: 'wet',
+    rects: [[35, 0, 41.25, 7]], label: [38.1, 2.6], labelScale: 0.55,
+    notes: ['Vessel-washing sink where the service court was; arch to the utility',
+      'Service door to the back garden: the second and last outside door',
+      'The ladies\' bath stands on it upstairs (wet over wet)'] },
 
   // ---- Service -------------------------------------------------------------
   { id: 'common_bath', name: 'Common Bath', local: 'குளியலறை', level: 0, group: 'Service', floor: 'wet',
@@ -241,11 +247,11 @@ export const ROOMS = [
   // ---- Circulation ---------------------------------------------------------
   { id: 'upper_lobby', name: 'Upper Lobby', level: 1, group: 'Circulation', floor: 'wood',
     rects: [[6.5, 21.125, 19.5, 27.625]], label: [13.0, 24.6],
-    notes: ['Arch from the lounge to the master suite', 'Door out to the porch terrace'] },
+    notes: ['Arch from the lounge to the master suite', 'Window onto the porch terrace'] },
   { id: 'lounge', name: 'Upper Lounge', level: 1, group: 'Work & Leisure', floor: 'wood',
     rects: [[19.5, 13.75, 41.25, 36]], label: [32.6, 30.4],
     notes: ['Family lounge and library; a reading corner under a glass skylight where the OTS courtyard was',
-      'Arch from the upper lobby, doors to the work studio and the game room; windows onto the balcony and porch terrace',
+      'Arch to the upper lobby; a door onto the balcony (the way in from the stair) and one onto the studio terrace',
       'Above the pooja, foyer and family hall'] },
 
   // ---- Work, leisure + terraces --------------------------------------------
@@ -253,24 +259,34 @@ export const ROOMS = [
     rects: [[41.25, 18.5, 57.5, 32.25]], label: [49.2, 29.2], labelW: 6.6,
     notes: ['Private work room: same size as the game & theatre room',
       'Desk faces north (Kubera — the Vastu direction for work and money)',
-      'Meeting table for four; French doors to its own terrace'] },
+      'Meeting table for four; entered by its French doors from the studio terrace, no door from the lounge'] },
   { id: 'game', name: 'Game & Theatre', level: 1, group: 'Work & Leisure', floor: 'carpet',
     rects: [[19.5, 0, 35, 13.75]], label: [32.4, 5.4], labelRot: 90, labelScale: 0.6,
     notes: ['Over bedroom 3, on its walls: screen wall, two rows of recliners (rear row raised), foosball',
-      'Office desk by the north window; its own door onto the studio terrace',
-      'Double door from the lounge; about the size of the work studio'] },
+      'Office desk on the north wall; a window onto the studio terrace',
+      'Entered from the studio terrace only, no door from the lounge; about the size of the work studio'] },
+
+  // ---- Common toilets: on the studio terrace, over the wash area and the utility (wet over wet, never a kitchen) ----
+  { id: 'ladies_bath', name: 'Ladies\' Bath', local: 'குளியலறை', level: 1, group: 'Service', floor: 'wet',
+    rects: [[35, 0, 41.25, 7]], label: [37.0, 4.9], labelScale: 0.45, labelW: 3.4,
+    notes: ['WC and a shower', 'Door from the studio terrace, beside the shared handwash', 'Over the wash area'] },
+  { id: 'mens_bath', name: 'Men\'s Bath', local: 'குளியலறை', level: 1, group: 'Service', floor: 'wet',
+    rects: [[41.25, 0, 47.75, 8.5]], label: [43.4, 5.6], labelScale: 0.45, labelW: 3.4,
+    notes: ['A urinal, and a WC behind a partition', 'Door from the studio terrace, beside the shared handwash',
+      'Over the utility'] },
   { id: 'balcony', name: 'Front Balcony', level: 1, group: 'Terrace', outdoor: true, floor: 'stone',
     rects: [[19.5, 36, 41.25, 41.5], [41.25, 32.25, 57.5, 46]], label: [30.4, 38.7],
     notes: ['Over the sit-out and on over the formal living, where the game room was',
       'The north-east part is roofed by the yoga deck on two timber-clad columns',
-      'Open to the porch terrace, so the upper-lobby door is the one way out onto both'] },
+      'Open to the porch terrace; its doors into the lounge are the one way in from both'] },
   { id: 'terrace_porch', name: 'Porch Terrace', level: 1, group: 'Terrace', outdoor: true, floor: 'stone',
     rects: [[0, 27.625, 19.5, 46]], label: [10.0, 42.4],
-    notes: ['On the porch slab: the outside stair lands here; the upper-lobby door is the one way in upstairs',
-      'Runs on into the front balcony; planters on the parapet, seating for two'] },
+    notes: ['On the porch slab: the outside stair lands here',
+      'Runs on into the front balcony, whose doors into the lounge are the one way in upstairs; seating for two'] },
   { id: 'terrace_rear', name: 'Studio Terrace', level: 1, group: 'Terrace', outdoor: true, floor: 'stone',
-    rects: [[41.25, 0, 57.5, 18.5], [35, 0, 41.25, 13.75]], label: [49.0, 15.3],
-    notes: ['On the kitchen, store and wash-area slab', 'Doors from the work studio and from the game room',
+    rects: [[41.25, 8.5, 57.5, 18.5], [47.75, 0, 57.5, 8.5], [35, 7, 41.25, 13.75]], label: [49.0, 15.3],
+    notes: ['On the kitchen and store slab; the common toilets stand on the utility and wash-area part',
+      'Door from the lounge; the work studio, the game room, the men\'s and ladies\' baths and a handwash open off it',
       'Kitchen-garden grow beds'] },
   { id: 'ext_stair_1', name: 'Stair Landing', level: 1, group: 'Circulation', outdoor: true, stair: true, floor: 'stone',
     rects: [[-12.9, 24.25, 0, 31]], label: [-9.4, 27.6], labelScale: 0.45, labelW: 4,
@@ -284,10 +300,10 @@ export const ROOMS = [
       '10 solar panels (≈ 5 kW) facing south, solar water heater; the outside stair arrives at its east end',
       'Over the master suite, so the hot-water run is short'] },
   { id: 'roof_utility', name: 'Utility Deck', level: 2, group: 'Utilities', outdoor: true, floor: 'roof',
-    rects: [[19.5, 13.75, 41.25, 36], [19.5, 0, 35, 13.75]], label: [24.7, 30.6],
+    rects: [[19.5, 13.75, 41.25, 36], [19.5, 0, 35, 13.75], [35, 0, 41.25, 7], [41.25, 0, 47.75, 8.5]], label: [24.7, 30.6],
     notes: ['Clothes-drying lines and a wash sink; glass skylight over the lounge reading corner',
       'Rain-water harvesting filter on the downpipe',
-      'Over the lounge and the game room; reached across the solar deck from the outside stair'] },
+      'Over the lounge, the game room and the common toilets; reached across the solar deck from the outside stair'] },
   { id: 'roof_garden', name: 'Terrace Garden', level: 2, group: 'Terrace', outdoor: true, floor: 'lawn',
     rects: [[41.25, 18.5, 57.5, 32.25]], label: [42.7, 25.4], labelRot: 90, labelScale: 0.7,
     notes: ['Light synthetic turf and planters over the work studio',
@@ -331,7 +347,8 @@ export const DOORS = [
   { level: 0, x: 50.4, y: 8.5, w: 3.5, type: 'slide' },                 // closed ↔ open kitchen
   { level: 0, x: 47.75, y: 4.25, w: 2.75, type: 'single', into: 'utility', hinge: 'a' },
   { level: 0, x: 41.25, y: 11.0, w: 2.5, type: 'single', into: 'store', hinge: 'b' },
-  { level: 0, x: 38.0, y: 0, w: 3, type: 'single', into: 'utility', hinge: 'a', name: 'Service door' },
+  { level: 0, x: 38.0, y: 0, w: 3, type: 'single', into: 'wash', hinge: 'a', name: 'Service door' },
+  { level: 0, x: 41.25, y: 4.5, w: 3, type: 'arch' },                  // utility ↔ wash area
   { level: 0, x: 31.85, y: 13.75, w: 2.75, type: 'single', into: 'bed3_bed', hinge: 'a' },   // family hall → bedroom 3
   { level: 0, x: 29.5, y: 3.6, w: 2.5, type: 'single', into: 'bed3_bath', hinge: 'b' },
   // ── Outbuilding ──
@@ -352,11 +369,12 @@ export const DOORS = [
   { level: 1, x: 14.125, y: 17.6, w: 2.5, type: 'single', into: 'master_bath', hinge: 'a' },
   { level: 1, x: 6.5, y: 24.4, w: 2.5, type: 'single', into: 'linen', hinge: 'a' },
   { level: 1, x: 19.5, y: 25.9, w: 3, type: 'arch' },                   // lounge → upper lobby
-  { level: 1, x: 12.5, y: 27.625, w: 3, type: 'single', into: 'upper_lobby', hinge: 'a', name: 'Porch terrace door' },
-  { level: 1, x: 41.25, y: 30, w: 3, type: 'single', into: 'studio', hinge: 'a' },
-  { level: 1, x: 21.75, y: 13.75, w: 3.5, type: 'double', into: 'game' },
+  { level: 1, x: 41.25, y: 16.1, w: 3, type: 'single', into: 'terrace_rear', hinge: 'b', name: 'Lounge terrace door' },   // opens out, clear of the bookshelf
   { level: 1, x: 49.4, y: 18.5, w: 4.5, type: 'double', into: 'studio', name: 'Studio terrace doors' },
-  { level: 1, x: 35, y: 3.5, w: 3, type: 'single', into: 'game', hinge: 'a', name: 'Game room terrace door' },
+  { level: 1, x: 30.5, y: 36, w: 4.5, type: 'double', into: 'lounge', name: 'Balcony doors' },
+  { level: 1, x: 35, y: 12.0, w: 2.5, type: 'single', into: 'game', hinge: 'b', name: 'Game room terrace door' },
+  { level: 1, x: 36.85, y: 7, w: 2.5, type: 'single', into: 'ladies_bath', hinge: 'a', name: 'Ladies\' bath door' },
+  { level: 1, x: 43.0, y: 8.5, w: 2.5, type: 'single', into: 'mens_bath', hinge: 'a', name: 'Men\'s bath door' },
 ];
 
 // Windows on outer walls. sill / head: height above that level's floor.
@@ -400,13 +418,14 @@ export const WINDOWS = [
   { level: 1, x: 15.75, y: 0, w: 2, sill: 5, head: 7 },         // master wardrobe, over the aisle
   { level: 1, x: 0, y: 24.4, w: 2, sill: 4, head: 7 },          // linen
   { level: 1, x: 9, y: 27.625, w: 3, sill: 3, head: 7 },        // upper lobby
-  { level: 1, x: 41.25, y: 16.75, w: 2.5, sill: 2.5, head: 7 },  // upper lounge reading corner, onto the studio terrace
   { level: 1, x: 19.5, y: 32.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → porch terrace
   { level: 1, x: 24.5, y: 36, w: 3.5, sill: 2.5, head: 7 },     // lounge → balcony
-  { level: 1, x: 30.5, y: 36, w: 4.5, sill: 2.5, head: 7 },     // lounge → balcony (no door: the way out is the upper lobby)
   { level: 1, x: 41.25, y: 34.1, w: 3, sill: 2.5, head: 7 },    // lounge → balcony over the formal living
   { level: 1, x: 57.5, y: 25.4, w: 5, sill: 2.5, head: 7 },     // work studio, north, over the desk
-  { level: 1, x: 35, y: 9.6, w: 6, sill: 3, head: 7 },          // game room, north onto the studio terrace, by the desk
+  { level: 1, x: 35, y: 8.75, w: 3, sill: 3, head: 7 },         // game room, north onto the studio terrace
+  { level: 1, x: 21.0, y: 0, w: 2.5, sill: 3, head: 7 },        // game room, west, clear of the screen wall
+  { level: 1, x: 39.75, y: 0, w: 2, sill: 5, head: 7 },         // ladies' bath ventilator
+  { level: 1, x: 44.5, y: 0, w: 2, sill: 5.5, head: 7 },        // men's bath ventilator
 ];
 
 // Small floor tags (bath divisions, stair arrows, notes on the plan).
@@ -633,21 +652,28 @@ export const FURNITURE = [
   { level: 1, t: 'riser', x: 27.6, y: 10.075, w: 6.2, d: 4.4 },
   { level: 1, t: 'recliner', x: 26.15, y: 10.075, rot: 180, lift: 0.6 }, { level: 1, t: 'recliner', x: 29.05, y: 10.075, rot: 180, lift: 0.6 },
   { level: 1, t: 'foosball', x: 22.15, y: 6.9 },
-  { level: 1, t: 'desk', x: 33.5, y: 11.2, w: 4.4, rot: 270, monitors: 2 },
+  { level: 1, t: 'desk', x: 33.5, y: 4.6, w: 4.4, rot: 270, monitors: 2 },
+
+  // Common toilets: ladies' WC + shower; men's urinal, WC behind a partition; a shared handwash on the terrace
+  { level: 1, t: 'wc', x: 36.6, y: 1.35 },
+  { level: 1, t: 'shower', x: 39.75, y: 1.9, w: 2.5, d: 3, glass: ['left', 'front'] },
+  { level: 1, t: 'urinal', x: 43.2, y: 0.875 },
+  { level: 1, t: 'partition', x: 45.0, y: 2.375, len: 4 },
+  { level: 1, t: 'wc', x: 46.2, y: 1.35 },
+  { level: 1, t: 'basinCounter', x: 39.8, y: 8.1, w: 2.4 },
 
   // Terraces
   { level: 1, t: 'planter', x: 9.75, y: 44.95, len: 18 }, { level: 1, t: 'planter', x: 0.9, y: 37.85, len: 12.5, rot: 90 },
   { level: 1, t: 'armchair', x: 7.8, y: 37.4, rot: 70 }, { level: 1, t: 'armchair', x: 11.8, y: 37.4, rot: 290 },
   { level: 1, t: 'roundTable', x: 9.8, y: 39.2, r: 1.0, h: 1.6 },
-  { level: 1, t: 'planter', x: 30.4, y: 40.75, len: 20 },
-  { level: 1, t: 'armchair', x: 22.6, y: 38.6, rot: 160 }, { level: 1, t: 'armchair', x: 37.6, y: 38.6, rot: 200 },
+  { level: 1, t: 'planter', x: 30.4, y: 40.75, len: 20 },   // the balcony strip is the way in from the stair: kept clear
   // balcony over the formal living: two timber-clad columns carry the yoga deck over it
   { level: 1, t: 'keralaColumn', x: 41.8, y: 45.45 }, { level: 1, t: 'keralaColumn', x: 56.95, y: 45.45 },
   { level: 1, t: 'sofa', x: 49.4, y: 34.4, w: 6.5 },
   { level: 1, t: 'coffeeTable', x: 49.4, y: 38.2, w: 3.4, d: 1.6 },
   { level: 1, t: 'armchair', x: 46.4, y: 41.6, rot: 160 }, { level: 1, t: 'armchair', x: 52.4, y: 41.6, rot: 200 },
   { level: 1, t: 'planter', x: 49.4, y: 45.25, len: 12 },
-  { level: 1, t: 'planterBed', x: 49.0, y: 5.0, len: 12, d: 3 }, { level: 1, t: 'planterBed', x: 49.0, y: 10.5, len: 12, d: 3 },
+  { level: 1, t: 'planterBed', x: 52.0, y: 4.25, len: 7, d: 3 }, { level: 1, t: 'planterBed', x: 49.5, y: 12.5, len: 11, d: 3 },
   { level: 1, t: 'planter', x: 56.4, y: 9.0, len: 16, rot: 270 },
 
   // ══ Roof terrace ══

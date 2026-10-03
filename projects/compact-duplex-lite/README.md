@@ -1,6 +1,6 @@
 # Compact Duplex Lite — three bedrooms, an outside stair, no OTS
 
-The [Compact Duplex Villa](../compact-duplex-villa/) with six changes. Everything else is the same as the compact:
+The [Compact Duplex Villa](../compact-duplex-villa/) with seven changes. Everything else is the same as the compact:
 
 - the plot, outbuildings, outside bath and sump corner;
 - the H plan's front court, the structure grid and the Vastu fixes;
@@ -11,12 +11,13 @@ The room-by-room sizing reasons are in [the compact's README](../compact-duplex-
 1. **Bedroom 3** stands in the rear court where the lotus pond was.
 2. The **parents' bath** (suite 2) is step-free: a walk-in seat shower and grab bars instead of the tub.
 3. The first-floor **OTS courtyard** is gone. It is now a reading corner in the upper lounge, under a roof skylight.
-4. The **stair is outside**, on the south side beside the car porch. It lands on the porch terrace, and the upper
-   lobby's door is the one way in upstairs.
+4. The **stair is outside**, on the south side beside the car porch. It lands on the porch terrace, which runs into
+   the front balcony; the balcony doors into the lounge are the one way in upstairs.
 5. The **service court is gone**: the store and the utility's wash area stand there, and the **open kitchen** takes the
    old store.
 6. Upstairs, the **game & theatre room sits over bedroom 3**, with its own door onto the studio terrace, so the
    **front balcony** runs on over the formal living.
+7. **Common toilets** stand on the studio terrace: a men's bath with a urinal, a ladies' bath, and a shared handwash.
 
 ```bash
 npm start            # from the repo root, then open /projects/compact-duplex-lite/
@@ -70,8 +71,10 @@ node projects/compact-duplex-lite/check-plan.mjs
     (swing) where the stair stood.
   - Upstairs, the old box is now part of the **lounge** (291 → 452 sq.ft), with a library corner.
   - On the roof, the stair cabin has gone and the utility deck takes its place.
-- **One way in upstairs:** the stair lands on the porch terrace, which runs on into the front balcony. The upper
-  lobby's door is the only door onto either. The lounge's two balcony doors are now windows.
+- **One way in upstairs:** the stair lands on the porch terrace, which runs on into the front balcony. A 4'-6" double
+  door from the balcony into the lounge is the only door onto either. The upper lobby's old porch-terrace door and the
+  lounge's second balcony door are gone (the upper lobby keeps its window), and the balcony strip is kept clear as the
+  way in.
 - **Outside bath:** back in the plot's north-west beside the septic tank, as in the compact (8'-3" × 8'-3", 68 sq.ft).
 - **Roof:** the two solar rows are 5 panels each, as before, and end short of the stair, leaving a 3'-6" path from the
   roof landing to the utility deck.
@@ -82,27 +85,44 @@ node projects/compact-duplex-lite/check-plan.mjs
   and the sink under a new 4'-6" north window. The hob stays on the breakfast counter, so the cook still faces east.
 - **Store:** it moves into the north half of the old service court (5'-9" × 6'-3", 36 sq.ft, 6' of racks and the grain
   sacks). Its door opens from the open kitchen.
-- **Wash area:** the south half joins the utility, with a vessel-washing sink. The **service door** moves here, in the
-  west wall onto the back garden, so it is still the second and last outside door.
+- **Wash area:** the south half is a wash area with a vessel-washing sink, open to the utility through an arch. The
+  wall between them carries the toilet partition upstairs. The **service door** moves here, in the west wall onto the
+  back garden, so it is still the second and last outside door.
 - **Why not one big store:** the court's south half backs onto the bedroom 3 bath. A grain store on a shower wall
   takes damp, and the rule check keeps every kitchen room off bathroom walls.
 
 ### 6. Game room over bedroom 3; front balcony over the formal living
 
 - **Game & theatre:** it sits on bedroom 3's walls, 14'-10½" × 13'-1½" (195 sq.ft), about the size of the work studio.
-  It has the screen wall, two rows of recliners (the rear row raised), foosball, and an office desk by a north window
-  onto the studio terrace. A double door opens from the lounge, and a door of its own opens onto the studio terrace.
+  It has the screen wall, two rows of recliners (the rear row raised), foosball, and an office desk on the north
+  wall. Its only door opens onto the studio terrace; there is no door from the lounge. It has a window
+  onto the terrace and a small west window beside the screen wall.
 - **Front balcony:** it now carries on over the formal living (110 → 324 sq.ft), with a sofa set out of the sun.
-  The yoga deck roofs that part, on two timber-clad columns like the sit-out's. It is reached from the porch terrace.
-- **Studio terrace:** it also takes the roof of the store and wash area (288 → 366 sq.ft). The work studio keeps its
-  own French doors onto it, and the game room has its own door.
+  The yoga deck roofs that part, on two timber-clad columns like the sit-out's. It is reached from the porch terrace,
+  and the lounge opens onto it.
+- **Studio terrace:** it takes the roof of the store as well; the common toilets stand on the utility and wash-area
+  part (288 → 260 sq.ft). The lounge has a door onto it, and the work studio (by its French doors) and the game room
+  are entered only from it, not from the lounge.
+
+### 7. Common toilets on the studio terrace
+
+- **Men's bath** (5'-9" × 7'-9", 45 sq.ft): a wall-hung urinal, and a WC behind a partition.
+- **Ladies' bath** (5'-9" × 6'-3", 36 sq.ft): a WC and a shower.
+- **Handwash:** one basin counter on the terrace between the two doors, shared by both.
+- **Doors:** each bath has its own door off the studio terrace, and the terrace has a door from the lounge.
+- **Where exactly:** only over the utility and the wash area, so they stack wet over wet. The rule check keeps every
+  bath off the kitchens, the store and the pooja, beside or below, and the rest of the terrace is over the kitchens.
+- **Structure:** their walls stand on ground-floor walls. That is why the wash area got its own wall and arch. The
+  utility deck on the roof covers them.
+- **Vastu:** they are in the west and north-west of the house, out of the north-east and the south-west.
 
 ## Trade-offs to know
 
 - **No inside stair.** Going from the master bedroom to the kitchen means going outside. The way from the main door to
   the stair foot is covered, and so are the landings, but the flights are open to rain. For elderly parents, bedroom 2
   is on the ground floor.
-- **Arrival upstairs** is at the upper lobby, beside the master suite door, not in the lounge.
+- **The studio terrace is the hall upstairs:** from the lounge you cross the open terrace to reach the work studio,
+  the game room or the toilets, and the handwash is in the open. In rain that walk is uncovered.
 - **The family hall is darker.** It lost its window onto the service court. Its only window now is a 5'-6" jali window
   onto the sit-out. That gives 36 sq.ft of glass for 355 sq.ft of floor, just over the 1/10 rule.
 - **Side setback:** the stair leaves 4'-8" to the south compound wall. Check the local rule for an open stair in the
@@ -114,8 +134,8 @@ node projects/compact-duplex-lite/check-plan.mjs
 | | Duplex | Compact | **Lite** |
 | --- | --- | --- | --- |
 | Bedrooms | 2 | 2 | **3** |
-| House carpet, all floors | 4,651 sq.ft | 2,958 sq.ft | **3,189 sq.ft** |
-| House built-up, all floors | 5,060 sq.ft | 3,285 sq.ft | **3,528 sq.ft** |
+| House carpet, all floors | 4,651 sq.ft | 2,958 sq.ft | **3,268 sq.ft** |
+| House built-up, all floors | 5,060 sq.ft | 3,285 sq.ft | **3,627 sq.ft** |
 | Ground covered by buildings | 4,760 sq.ft | 3,526 sq.ft | **3,950 sq.ft (27%)** |
 
 Rooms that changed against the compact (sq.ft):
@@ -127,21 +147,22 @@ Rooms that changed against the compact (sq.ft):
 | Family Hall | 21'-1½" × 14'-9" · 355 | 251 |
 | Open Kitchen | 15'-7½" × 9'-6" · 148 | 106 |
 | Store | 5'-9" × 6'-3" · 36 | 37 |
-| Utility & Wash | 86 | 46 |
+| Utility · Wash Area | 47 · 37 | 46 · — |
 | Staircase (inside) | — | 103 + 103 + stair cabin 94 |
 | Outside Stair | 3'-3" flights, landings 87 + 87 | — |
 | Upper Lounge | 21'-0" × 21'-6" · 452 | 291 |
 | Game & Theatre | 14'-10½" × 13'-1½" · 195 | 15'-6" × 13'-1½" · 203 |
+| Men's Bath · Ladies' Bath (first floor) | 45 · 36 | — |
 | Front Balcony | 324 | 110 |
 | OTS Courtyard | — | 61 |
-| Studio Terrace · Utility Deck (roof) | 366 · 697 | 288 · 302 |
+| Studio Terrace · Utility Deck (roof) | 260 · 796 | 288 · 302 |
 
 ## Budget (rough estimate, same method as the compact, ±15%)
 
 | ₹ lakh | Compact | **Lite** |
 | --- | --- | --- |
-| House: built-up × rate, standard finish (₹2,400–2,750 per sq.ft) | 79–90 | **85–97** |
-| House: built-up × rate, as drawn (₹3,050–3,450 per sq.ft) | 100–113 | **108–122** |
+| House: built-up × rate, standard finish (₹2,400–2,750 per sq.ft) | 79–90 | **87–100** |
+| House: built-up × rate, as drawn (₹3,050–3,450 per sq.ft) | 100–113 | **111–125** |
 | Porch, sit-out, thinnai | 10–12 | 10–12 |
 | Covered balcony over the formal living (₹1,400–1,650 per sq.ft) | — | 3.1–3.7 |
 | Outside RCC stair, two storeys, with railings and landings across the thinnai | — | 3.5–4.5 |
@@ -149,23 +170,24 @@ Rooms that changed against the compact (sq.ft):
 | OTS waterproofing and grill → skylight | 0.8–1.5 | 0.5–1.2 |
 | Parents' bath: tub out, seat and grab bars in | — | −0.3 to −0.8 |
 | Site works (the compact's, minus the pond) | 47.5–67 | 46.5–65.5 |
-| **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.50–1.86 Cr** |
-| **Total, as drawn** | ₹1.61–1.96 Cr | **₹1.73–2.11 Cr** |
+| **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.52–1.89 Cr** |
+| **Total, as drawn** | ₹1.61–1.96 Cr | **₹1.76–2.14 Cr** |
 
-**About ₹11–13 lakh more than the compact at a standard finish (₹12–15 L as drawn).**
+**About ₹13–16 lakh more than the compact at a standard finish (₹15–18 L as drawn).**
 
 - **Adds cost:**
   - bedroom 3 and its bath;
   - the game room upstairs on bedroom 3;
   - the store and wash area in the old court;
   - the outside stair;
-  - the covered balcony.
+  - the covered balcony;
+  - the common toilets on the studio terrace.
 - **Takes some back:**
   - the inside stair and its roof cabin;
   - the pond;
   - the OTS works;
   - the tub.
-- **Against the duplex:** it is still about ₹31–36 L cheaper at a standard finish, with one more bedroom.
+- **Against the duplex:** it is still about ₹30–32 L cheaper at a standard finish, with one more bedroom.
 
 ## Vastu
 
@@ -194,7 +216,7 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Ground floor CAD](assets/images/compact-duplex-lite-g-cad.png) | ![Roof terrace](assets/images/compact-duplex-lite-t-plan3d.png) |
 | **Outside stair, landing over the thinnai** | **Outside bath, plot north-west** |
 | ![Outside stair](assets/images/compact-duplex-lite-detail-outside-stair.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
-| **Open kitchen, store and wash area** | **Game & theatre over bedroom 3** |
+| **Open kitchen, store and wash area** | **Game room, common toilets and handwash** |
 | ![Kitchen and store](assets/images/compact-duplex-lite-detail-kitchen-store.png) | ![Game room](assets/images/compact-duplex-lite-detail-game-room.png) |
 | **Front balcony over the formal living** | **Upper lounge and reading corner** |
 | ![Balcony](assets/images/compact-duplex-lite-detail-balcony.png) | ![Lounge](assets/images/compact-duplex-lite-detail-reading-corner.png) |
@@ -221,11 +243,15 @@ parents. The terrace parapets are 3'-6" here too.
   - it meets the NBC flight width, tread, riser and landing limits;
   - it lands on the porch terrace and, on the roof, the solar deck;
   - the house is reachable from the foyer out of the main door and round to the stair.
-- **Upstairs doors:** the porch terrace is open to the balcony, and the upper lobby's is the only door onto them. The
-  studio terrace has doors from the work studio and the game room.
+- **Upstairs doors:** the porch terrace is open to the balcony, and the lounge's balcony door is the only door onto
+  them. The studio terrace has doors from the work studio and the game room.
+- **Common toilets:** the men's and ladies' baths each open off the studio terrace only, the men's has a urinal, and
+  a shared handwash stands on the terrace.
+- **Studio terrace as the hall:** the work studio and the game room open off it only, and the lounge has a door onto
+  it.
 - **Outside bath:** it is in the plot's north-west beside the septic tank, as in the duplex, and clears the NBC bath
   minimum.
-- **Kitchen block:** no kitchen room, the store included, shares a wall with a bath.
+- **Kitchen block:** no kitchen room, the store included, shares a wall with a bath or has one above it.
 - **Daylight:** every habitable room and kitchen has windows (plus rooflights) of at least 1/10 of its floor.
 - **No OTS and no pond:**
   - no OTS or void anywhere;
@@ -233,7 +259,8 @@ parents. The terrace parapets are 3'-6" here too.
   - the tulsi maadam outdoors in the east;
   - no pond.
 - **Room list and sizes:**
-  - the room list is the duplex's, minus the OTS and the inside stair, plus bedroom 3 and the outside stair;
+  - the room list is the duplex's, minus the OTS and the inside stair, plus bedroom 3, the wash area, the outside
+    stair and the common toilets;
   - only the rooms this brief enlarged may be bigger than in the duplex;
   - the house is still at least 25% smaller than the duplex.
 

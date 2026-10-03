@@ -390,6 +390,7 @@ const F = {
     ellipse(g, 0.62, 0.85, 1.3, 0, 0, 0.1, M.porcelain, 0.8);
     ellipse(g, 0.64, 0.87, 0.06, 0, 1.3, 0.1, M.linenGrey);
   },
+  urinal(g) { rbox(g, 1.2, 1.8, 1.0, 0.3, 0, 1.1, 0, M.porcelain); },   // wall-hung, rim at 2' (wall behind, -z)
   vanity(g, { w = 4.3, d = 1.85, basins = 2 }) {
     rbox(g, w, 2.0, d - 0.1, 0.04, 0, 0.7, -0.05, M.woodDark);
     box(g, w, 0.14, d, 0, 2.7, 0, M.quartz);
