@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compact Duplex Lite · Plan</title>
+  <meta name="description" content="The Compact Duplex Villa with three bedrooms: a third ground-floor bedroom with its own bath where the rear-court pond was, a step-free parents' bath with a seat shower and grab bars, no OTS courtyard (a skylit reading corner instead), an outside stair on the south beside the car porch, the store where the service court was, and the game room over bedroom 3 with the front balcony carried over the formal living. Interactive black & white 3D plan of an east-facing H-shaped concrete duplex on a rural Tamil Nadu plot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="stage" aria-label="3D floor plan of the compact duplex lite"></div>
+
+  <div class="actions" id="actions">
+    <button class="btn mobile-only" id="btn-layers">Layers</button>
+    <button class="btn mobile-only" id="btn-rooms">Rooms</button>
+    <button class="btn" id="btn-refs">References</button>
+    <button class="btn ink" id="btn-shot" title="Download a high-resolution PNG of the current view">Save PNG</button>
+  </div>
+
+  <!-- ============================== LEFT: title + view controls ============================== -->
+  <div class="leftcol" id="leftcol">
+  <header class="titleblock card" id="titleblock">
+    <div class="tb-top">
+      <a class="back" href="../../index.html" title="Back to the vault" aria-label="Back to the vault">←</a>
+      <p class="eyebrow">Project 04 · Duplex Lite</p>
+    </div>
+    <h1>Compact Duplex Lite</h1>
+    <dl class="tb-stats" id="stats"></dl>
+  </header>
+
+  <aside class="side left card" id="panel-left" aria-label="View controls">
+    <section>
+      <h2>Floor</h2>
+      <div class="seg" id="floor-switch" title="Keys G / F / T / E">
+        <button data-floor="0" class="on">Ground</button>
+        <button data-floor="1">First</button>
+        <button data-floor="2">Terrace</button>
+        <button data-floor="all">Stack</button>
+      </div>
+      <p class="note">Each floor stands on the full-height floor below it. Stack lifts the floors apart to show that walls and columns line up.</p>
+    </section>
+    <section>
+      <h2>Wall cut <output id="cut-val"></output></h2>
+      <input type="range" id="cut" min="0.5" max="10" step="0.5" value="4.5" aria-label="Wall cut height">
+      <p class="note">Height the walls are sliced at. Raise it to see windows, mirrors and screens.</p>
+    </section>
+    <section>
+      <h2>Layers</h2>
+      <label class="tog"><input type="checkbox" data-layer="labels" checked><span>Room names &amp; sizes</span></label>
+      <label class="tog"><input type="checkbox" data-layer="furniture" checked><span>Furniture &amp; fittings</span></label>
+      <label class="tog"><input type="checkbox" data-layer="openings" checked><span>Doors &amp; windows</span></label>
+      <label class="tog"><input type="checkbox" data-layer="dims" checked><span>Dimensions &amp; north</span></label>
+      <label class="tog"><input type="checkbox" data-layer="vastu"><span>Vastu grid</span></label>
+      <label class="tog"><input type="checkbox" data-layer="site" checked><span>Garden &amp; palms</span></label>
+    </section>
+    <section>
+      <h2>Light</h2>
+      <div class="seg" id="light">
+        <button data-light="studio" class="on">Studio</button>
+        <button data-light="sun">Morning</button>
+        <button data-light="night">Night</button>
+      </div>
+    </section>
+    <section class="legend">
+      <h2>Legend</h2>
+      <ul>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="4" width="40" height="6" fill="#111"/></svg>Wall (cut)</li>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="5" width="40" height="4" fill="#111"/><rect x="15" y="2" width="10" height="10" fill="#111"/></svg>RCC column</li>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="4" width="9" height="6" fill="#111"/><rect x="31" y="4" width="9" height="6" fill="#111"/><rect x="9" y="4" width="22" height="6" fill="#f2f2f2" stroke="#111" stroke-width=".6"/><line x1="9" y1="6" x2="31" y2="6" stroke="#111"/><line x1="9" y1="8" x2="31" y2="8" stroke="#111"/></svg>Window</li>
+        <li><svg viewBox="0 0 40 20"><rect x="0" y="14" width="8" height="5" fill="#111"/><rect x="32" y="14" width="8" height="5" fill="#111"/><line x1="8.5" y1="14" x2="8.5" y2="0" stroke="#111" stroke-width="1.6"/><path d="M8.5 1 A 23 13 0 0 1 32 14" fill="none" stroke="#777" stroke-width="1"/></svg>Door &amp; swing</li>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="4" width="8" height="6" fill="#111"/><rect x="32" y="4" width="8" height="6" fill="#111"/></svg>Arch / opening</li>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="6" width="40" height="2" fill="#bbb"/><rect x="0" y="5" width="40" height="1.2" fill="#333"/></svg>Glass railing</li>
+        <li><svg viewBox="0 0 40 14"><rect x="0" y="6.2" width="40" height="1.6" fill="#111"/><rect x="0" y="5" width="2" height="4" fill="#111"/><rect x="19" y="5" width="2" height="4" fill="#111"/><rect x="38" y="5" width="2" height="4" fill="#111"/></svg>Glass wall</li>
+      </ul>
+    </section>
+  </aside>
+  </div>
+
+  <!-- ============================== RIGHT: rooms ============================== -->
+  <aside class="side right card" id="panel-right" aria-label="Rooms">
+    <button class="collapse" data-collapse aria-expanded="true" title="Collapse panel">›</button>
+    <section class="inspector" id="inspector" hidden>
+      <div class="insp-head">
+        <div>
+          <p class="eyebrow" id="i-group"></p>
+          <h2 id="i-name"></h2>
+          <p class="local" id="i-local" lang="ta"></p>
+        </div>
+        <button class="icon" id="i-close" aria-label="Clear selection">×</button>
+      </div>
+      <div class="chips" id="i-chips"></div>
+      <dl class="facts" id="i-facts"></dl>
+      <ul class="notes" id="i-notes"></ul>
+      <button class="btn wide" id="i-focus">Zoom to room</button>
+    </section>
+    <section class="schedule">
+      <h2>Room schedule <span class="unit">sq.ft</span></h2>
+      <div id="schedule"></div>
+    </section>
+  </aside>
+
+  <nav class="viewbar card" id="views" aria-label="Views">
+    <button data-view="plan3d" class="on" title="1">3D plan</button>
+    <button data-view="top" title="2">Top</button>
+    <button data-view="cad" title="3">CAD drawing</button>
+    <button data-view="iso" title="4">Isometric</button>
+    <button data-view="street" title="5">Street</button>
+    <button data-view="site" title="6">Site</button>
+  </nav>
+
+  <div class="compass" title="North arrow — the main door faces east"><div class="rose" id="rose"><i></i><b>N</b></div></div>
+  <div class="scalebar" id="scalebar" hidden><div class="bar"></div><span></span></div>
+  <p class="hint" id="hint"></p>
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <dialog id="refs" aria-label="Reference images">
+    <div class="refs-head">
+      <h2>References used for this plan</h2>
+      <button class="icon" data-close aria-label="Close">×</button>
+    </div>
+    <div class="refs-grid">
+      <figure><img src="../tropical-courtyard-villa/ref-images/tropical_villa_reference_facade_and_plan.jpg" alt="Kerala villa facade and original plan" loading="lazy">
+        <figcaption><b>1 · Starting point.</b> Kerala tropical villa: sloped tiled roof, thinnai seating along the left, central foyer.</figcaption></figure>
+      <figure><img src="../tropical-courtyard-villa/ref-images/vastu_purusha_mandala_reference.jpg" alt="Vastu purusha mandala" loading="lazy">
+        <figcaption><b>2 · Vastu mandala.</b> Toggle <i>Vastu grid</i> to see the nine zones over this plan.</figcaption></figure>
+      <figure><img src="../tropical-courtyard-villa/ref-images/ref_plan_3.png" alt="3D cutaway house plan with porch, stairs, hall, pooja and kitchen" loading="lazy">
+        <figcaption><b>3 · Placements &amp; view.</b> Porch with car and gate at the front-left, stairs behind it, kitchen and wash area at the rear.</figcaption></figure>
+      <figure><img src="../tropical-courtyard-villa/ref-images/ref_plan_4_bw.png" alt="Black and white CAD floor plan" loading="lazy">
+        <figcaption><b>4 · CAD style.</b> Black &amp; white line drawing, which the <i>CAD drawing</i> view reproduces.</figcaption></figure>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

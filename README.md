@@ -60,7 +60,8 @@ bude-made-3d-vault/
 ├── projects/                     # Standalone CAD & architectural design packages
 │   ├── tropical-courtyard-villa/ # Kerala vernacular villa: 3D WebGL viewer, OpenSCAD CAD & 2D blueprint
 │   ├── duplex-villa/             # H-shaped concrete duplex on a walled rural plot: ground / first / roof terrace / stacked / site views
-│   └── compact-duplex-villa/     # Same rooms and site as the duplex, each sized to its furniture and NBC minimums: 2,958 sq.ft carpet (−36%), ≈ ₹42–60 L cheaper
+│   ├── compact-duplex-villa/     # Same rooms and site as the duplex, each sized to its furniture and NBC minimums: 2,958 sq.ft carpet (−36%), ≈ ₹42–60 L cheaper
+│   └── compact-duplex-lite/      # The compact with a 3rd ground-floor bedroom where the pond was, a step-free parents' bath, and no OTS (skylight instead)
 │
 ├── renders/                      # Stills, turntable clips & wireframe breakdowns
 │
