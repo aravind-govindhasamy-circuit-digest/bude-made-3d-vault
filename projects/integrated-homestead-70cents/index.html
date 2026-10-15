@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>70-Cent Integrated Homestead · Plan</title>
+  <meta name="description" content="Interactive black & white 3D master plan of a 70-cent (30,492 sq.ft) integrated agro-homestead for a 6-member family. Machinery barn, dairy cattle, goats, poultry, 231kL aquaculture pond, polyhouse, food forest, 10kWp solar, biogas, and living green wall perimeter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="stage" aria-label="3D homestead plan"></div>
+
+  <div class="actions" id="actions">
+    <button class="btn" id="btn-zones">Zones</button>
+    <button class="btn ink" id="btn-shot" title="Download a high-resolution PNG of the current view">Save PNG</button>
+  </div>
+
+  <!-- ============================== LEFT: title + view controls ============================== -->
+  <div class="leftcol" id="leftcol">
+  <header class="titleblock card" id="titleblock">
+    <div class="tb-top">
+      <a class="back" href="../../viewer/" title="All home plans" aria-label="All home plans">←</a>
+      <p class="eyebrow">Project 05 · Homestead</p>
+    </div>
+    <h1>70-Cent Integrated Homestead</h1>
+    <dl class="tb-stats" id="stats">
+      <dt>Land</dt><dd class="num">70.0 cents</dd>
+      <dt>Area</dt><dd class="num">30,492 sq.ft</dd>
+      <dt>Family</dt><dd class="num">6 members</dd>
+      <dt>Calories</dt><dd class="num">186% surplus</dd>
+      <dt>Solar</dt><dd class="num">10 kWp</dd>
+      <dt>Water</dt><dd class="num">231 m³ pond</dd>
+    </dl>
+  </header>
+
+  <aside class="side left card" id="panel-left" aria-label="View controls">
+    <section>
+      <h2>Zone</h2>
+      <div class="seg" id="zone-switch">
+        <button data-zone="all" class="on">All</button>
+        <button data-zone="0">Ops</button>
+        <button data-zone="1">Crops</button>
+        <button data-zone="2">Animal</button>
+        <button data-zone="3">Pond</button>
+        <button data-zone="4">Forest</button>
+      </div>
+      <p class="note">Each zone highlights a functional area. 'All' shows the full 70-cent plan.</p>
+    </section>
+    <section>
+      <h2>Layers</h2>
+      <label class="tog"><input type="checkbox" data-layer="buildings" checked><span>Buildings &amp; machinery</span></label>
+      <label class="tog"><input type="checkbox" data-layer="livestock" checked><span>Livestock &amp; fish pond</span></label>
+      <label class="tog"><input type="checkbox" data-layer="crops" checked><span>Crops &amp; orchard</span></label>
+      <label class="tog"><input type="checkbox" data-layer="perimeter" checked><span>Perimeter &amp; palms</span></label>
+      <label class="tog"><input type="checkbox" data-layer="labels" checked><span>Labels &amp; dimensions</span></label>
+    </section>
+    <section>
+      <h2>Light</h2>
+      <div class="seg" id="light">
+        <button data-light="studio" class="on">Studio</button>
+        <button data-light="morning">Morning</button>
+        <button data-light="night">Night</button>
+      </div>
+    </section>
+  </aside>
+  </div>
+
+  <!-- ============================== RIGHT: zones ============================== -->
+  <aside class="side right card" id="panel-right" aria-label="Zones">
+    <button class="collapse" data-collapse aria-expanded="true" title="Collapse panel">›</button>
+    <section class="inspector" id="inspector" hidden>
+      <div class="insp-head">
+        <div>
+          <p class="eyebrow" id="i-group"></p>
+          <h2 id="i-name"></h2>
+          <p class="local" id="i-local"></p>
+        </div>
+        <button class="icon" id="i-close" aria-label="Clear selection">×</button>
+      </div>
+      <div class="chips" id="i-chips"></div>
+      <dl class="facts" id="i-facts"></dl>
+      <ul class="equip-list" id="i-equip"></ul>
+      <button class="btn wide" id="i-focus">Zoom to facility</button>
+    </section>
+    <section class="schedule">
+      <h2>Zone schedule <span class="unit">sq.ft</span></h2>
+      <div id="schedule"></div>
+    </section>
+  </aside>
+
+  <nav class="viewbar card" id="views" aria-label="Views">
+    <button data-view="plan3d" class="on" title="1">3D plan</button>
+    <button data-view="top" title="2">Top</button>
+    <button data-view="iso" title="3">Isometric</button>
+    <button data-view="site" title="4">Site</button>
+  </nav>
+
+  <div class="compass" title="North arrow — road frontage faces north"><div class="rose" id="rose"><i></i><b>N</b></div></div>
+  <p class="hint" id="hint">Click a building or zone to inspect · Scroll to zoom · Drag to orbit</p>
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
