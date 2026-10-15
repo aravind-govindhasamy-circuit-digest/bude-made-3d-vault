@@ -57,11 +57,18 @@ bude-made-3d-vault/
 │   ├── 02-particle-nebula/       # GPU particle simulation & turbulence
 │   └── 03-holographic-shader/    # Rim-lighting & holographic GLSL shaders
 │
+├── viewer/                       # One 3D plan viewer for every house (Three.js r160): viewer/?plan=<id>
+│   ├── index.html                # Viewer UI with the plan picker
+│   ├── app.js                    # Shared engine: walls, openings, stairs, furniture, site, roof, CAD mode
+│   ├── plans.js                  # The list of plans (name, eyebrow, own-viewer link)
+│   └── style.css                 # Black & white architectural UI
+│
 ├── projects/                     # Standalone CAD & architectural design packages
-│   ├── tropical-courtyard-villa/ # Kerala vernacular villa: 3D WebGL viewer, OpenSCAD CAD & 2D blueprint
+│   ├── tropical-courtyard-villa/ # Kerala vernacular villa: plan data, OpenSCAD CAD & 2D blueprint
 │   ├── duplex-villa/             # H-shaped concrete duplex on a walled rural plot: ground / first / roof terrace / stacked / site views
 │   ├── compact-duplex-villa/     # Same rooms and site as the duplex, each sized to its furniture and NBC minimums: 2,958 sq.ft carpet (−36%), ≈ ₹42–60 L cheaper
-│   └── compact-duplex-lite/      # The compact with a 3rd ground-floor bedroom where the pond was, a step-free parents' bath, and no OTS (skylight instead)
+│   ├── compact-duplex-lite/      # The compact with a 3rd ground-floor bedroom where the pond was, a step-free parents' bath, and no OTS (skylight instead)
+│   └── integrated-homestead-70cents/ # 70-Cent (30,492 sq.ft) mechanized homestead for 6 members: food autonomy, dairy/goats/poultry, 231kL fish pond, polyhouse, machinery barn & living green wall
 │
 ├── renders/                      # Stills, turntable clips & wireframe breakdowns
 │
@@ -90,13 +97,24 @@ bude-made-3d-vault/
    ```
 
 ### 🔹 Inspecting Models in the 3D Viewer
-1. Launch the viewer:
+1. Launch the server (it also prints a network URL for other devices on your LAN):
    ```bash
    npm start
-   # Server runs at http://localhost:3000
    ```
-2. Drag and drop any **`.stl`**, **`.3mf`**, or **`.glb`** directly onto the stage.
-3. The viewer immediately renders the part directly on a **256&times;256 mm build plate** and calculates real-world dimensions in millimeters (`X × Y × Z mm`).
+2. Open `http://localhost:3000` in your browser.
+3. Drag and drop any **`.stl`**, **`.3mf`**, or **`.glb`** directly onto the stage.
+4. The viewer immediately renders the part directly on a **256&times;256 mm build plate** and calculates real-world dimensions in millimeters (`X × Y × Z mm`).
+
+### 🏛️ Home Plan Viewer
+Every house plays in one viewer at `http://localhost:3000/viewer/`. Pick a plan from the drop-down under the title, or step through them with <kbd>[</kbd> and <kbd>]</kbd>.
+- **Plan links** (`floor` and `view` also work, e.g. `viewer/?plan=duplex-villa&floor=1&view=iso`):
+  - `viewer/?plan=compact-duplex-lite`: Compact Duplex Lite (3 bedrooms, outside stair, skylit reading nook)
+  - `viewer/?plan=compact-duplex-villa`: Compact Duplex Villa (central OTS courtyard, lotus pond)
+  - `viewer/?plan=duplex-villa`: Duplex Villa (H-shaped, grand suites, theatre & game room)
+  - `viewer/?plan=tropical-courtyard-villa`: Tropical Courtyard Villa (single storey, Kerala hip roof)
+  - The 70¢ Integrated Homestead is a site master plan with its own viewer: `projects/integrated-homestead-70cents/`
+- **Features**: wall-cut slider, floor switch and stacked view, Vastu grid, CAD line drawing, street and site views, room schedule and inspector, studio / morning / night light, and high-res PNG export.
+- **Adding a house**: write `projects/<id>/plan.js` (rooms, doors, windows, furniture, stairs, plus a `SITE` block for plinths, steps, paving, planting, dimensions and framing) and add a line to `viewer/plans.js`. The viewer has no per-house code.
 
 ---
 

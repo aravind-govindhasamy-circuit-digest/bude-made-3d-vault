@@ -84,8 +84,8 @@ from the foyer, if the master stops being 16'-0" × 16'-0", or if the two suites
 
 | File | |
 | --- | --- |
-| `index.html`, `style.css`, `app.js` | The viewer (Three.js r160 from unpkg) |
-| `plan.js` | Layout data + derived geometry |
+| `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=tropical-courtyard-villa`](../../viewer/?plan=tropical-courtyard-villa) |
+| `plan.js` | Layout data + derived geometry, the dog-leg stair, and the viewer's `SITE` block (incl. the hip roof) |
 | `check-plan.mjs` | Rule check and schedule |
 | `ref-images/` | The four reference images from the brief |
 | `tropical_villa_floorplan.scad`, `*.stl`, `floorplan_blueprint.svg`, `renders/` | Earlier layout. They do not match the current plan |

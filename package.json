@@ -1,6 +1,7 @@
 {
   "name": "bude-made-3d-vault",
   "version": "1.0.0",
+  "type": "module",
   "description": "Personal 3D laboratory, asset collections, real-time experiments, and interactive model vault.",
   "scripts": {
     "start": "npx -y serve . -l 3000",
@@ -17,5 +18,14 @@
     "experiments"
   ],
   "author": "bude",
-  "license": "MIT"
+  "license": "MIT",
+  "main": "vault.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault/issues"
+  },
+  "homepage": "https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault#readme"
 }

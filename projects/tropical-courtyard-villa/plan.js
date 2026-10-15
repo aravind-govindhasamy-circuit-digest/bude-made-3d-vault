@@ -1,6 +1,6 @@
 // =============================================================================
 // TROPICAL COURTYARD VILLA — LAYOUT DATA (single source of truth)
-// Read by app.js (3D viewer) and check-plan.mjs (rule checks).
+// Read by viewer/app.js (the shared 3D viewer) and check-plan.mjs (rule checks).
 //
 // Units: feet. Plan coords: X runs left→right (south→north), Y runs rear→front
 // (west→east). The main door faces EAST. Room rects are wall CENTRE-LINES;
@@ -37,7 +37,7 @@ export const ROOMS = [
       'Shades the south walls of the master suite, bath and stairs',
       'Opens to the car porch; steps down to the garden'] },
   { id: 'sitout', name: 'Sit-out', local: 'പൂമുഖം', group: 'Arrival', outdoor: true, floor: 'stone',
-    rects: [[13, 72, 25, 76]], label: [19, 80.9],
+    rects: [[13, 72, 25, 76]], label: [19, 80.9], labelOut: true,
     notes: ['Covered entrance landing under the front gable',
       'Four 6" risers up to the 2\'-0" plinth',
       'Main double door opens into the foyer'] },
@@ -507,3 +507,51 @@ export function roomSize(room) {
   const [a, b, c, d] = clearRect(room, 0);
   return { w: c - a, d: d - b };
 }
+
+// =============================================================================
+// SHARED VIEWER — what viewer/app.js needs from every plan. This house is one
+// storey with no RCC grid, no parapets and no compound wall.
+// =============================================================================
+export const LEVELS = [{ id: 0, name: 'Ground floor', short: 'Ground', key: 'g', ffl: FFL, block: BLOCK }];
+for (const list of [ROOMS, DOORS, WINDOWS, FURNITURE, TAGS]) for (const o of list) o.level ??= 0;
+export const RAILS = [];
+export const isGlass = () => false;
+export const parapets = () => [];
+export const columnsOn = () => [];
+export const carpet = () => ROOMS.filter(r => !r.outdoor).reduce((s, r) => s + roomArea(r), 0);
+
+// Dog-legged stair: flight 1 climbs west from the hall, a full-width landing, flight 2 climbs back east, mid wall between.
+export const STAIR = { rooms: ['stairs'], riser: 0.55, treads: 9 };
+export function stairPlan() {
+  const [x0, y0, x1] = clearRect(roomById.stairs), { riser: r, treads: n } = STAIR, ys = 50, yl = 42.5;
+  const f1 = [x1 - 5.4, x1], f2 = [x0, x0 + 5.375], wm = (f2[1] + f1[0]) / 2;
+  return {
+    flights: [{ rect: [f1[0], yl, f1[1], ys], dir: [0, -1], h0: 0 }, { rect: [f2[0], yl, f2[1], ys], dir: [0, 1], h0: (n + 1) * r }],
+    landings: [{ rect: [x0, y0, x1, yl], h: (n + 1) * r }],
+    foot: [f1[0], ys, f1[1], ys + 1.8],
+    walls: [{ rect: [wm - 0.225, yl, wm + 0.225, ys], h: 11.3 }],
+    rails: [],
+  };
+}
+
+// What the viewer draws around the house, in plan feet
+export const SITE = {
+  center: [32, 36],                          // plan point at the world origin
+  plinths: [[-7.4, -0.375, 64.375, 72.375], [13, 72.375, 25, 76], [64.375, 13, 71, 27]],   // house + thinnai, sit-out landing, dining deck
+  // three steps down [x0, y0, x1, y1, dx, dy]: sit-out (east), thinnai front + side, deck, service door
+  steps: [[13, 76, 25, 77, 0, 1], [-7.4, 72.375, -0.375, 73.375, 0, 1], [-8.4, 30.5, -7.4, 34.5, -1, 0],
+    [71, 16, 72, 24, 1, 0], [58.5, -1.375, 61.5, -0.375, 0, -1]],
+  ramps: [[6.5, 72.375, 12.4, 0]],                                        // [x, y, width, deg]: porch → drive
+  paving: [[64.375, 13, 71, 27, 'deck', FFL - 0.01], [0, 79.8, 13, 104, 'paver'], [14.5, 79, 23.5, 104, 'stone']],   // deck, drive, walkway
+  palms: [[-19, -3, 24, 0.10], [-21, 57, 22, -0.08], [84, 6, 25, -0.1], [-15, 95, 23, 0.12], [64, 100, 24, 0.06]],   // [x, y, height, lean]
+  shrubs: [[-2, 77, 1.6], [27, 77.5, 1.9], [31, 76.6, 1.4], [36, 77.2, 1.8], [41, 76.5, 1.3], [46, 77.4, 1.9], [52, 76.6, 1.5], [58, 77.3, 1.8],
+    [63, 76.4, 1.4], [67.5, 72, 1.7], [68, 60, 1.5], [68.4, 50, 1.9], [67.8, 36, 1.4], [-11, 20, 1.8], [-11.5, 52, 1.6], [-10.6, 64, 1.9],
+    [10, -4, 1.6], [30, -4.5, 1.9], [48, -4, 1.5]],
+  floors: { thinnai: [[-7.4, 0, 0, 72.375]] },                           // floor finish carried out to the plinth edge
+  dims: [[-7.4, -6.5, -0.375, -6.5, 7.025, 6.1], [-0.375, -6.5, 64.375, -6.5, 64.75, 6.1], [77, -0.375, 77, 72.375, 72.75, 12.6]],
+  north: [70.5, 81.5],
+  frame: { whole: [-11, -4, 74, 80, 30], plan: [-11, -9, 79, 87] },      // camera framing: street view (up to the ridge), plan views
+  lamps: ['hall', 'family', 'dining', 'open_kitchen', 'master_bed', 'bed2_bed', 'foyer', 'game', 'porch', 'pooja'],
+  // tiled hip roof over the eaves, ridge east–west, with a Kerala gable (mukhappu) over the entrance
+  roof: { eaves: [-8.5, -2.5, 66.5, 75.5], pitch: 24, gable: [10.5, 58, 27.5, 79.5], gablePitch: 38 },
+};

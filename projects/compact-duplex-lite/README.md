@@ -273,7 +273,7 @@ The check prints the schedule side by side with the compact.
 
 | File | |
 | --- | --- |
-| `index.html`, `style.css`, `app.js` | The viewer: the compact's, plus grab bar, shower seat, skylight, oonjal and the outside U-stair |
-| `plan.js` | Plot, rooms, doors, windows, furniture and derived geometry |
+| `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-lite`](../../viewer/?plan=compact-duplex-lite) |
+| `plan.js` | Plot, rooms, doors, windows, furniture, the outside U-stair, derived geometry and the viewer's `SITE` block |
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
 | `assets/images/` | The renders above |

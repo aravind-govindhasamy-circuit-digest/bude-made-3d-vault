@@ -1,16 +1,26 @@
 // =============================================================================
-// TROPICAL COURTYARD VILLA — 3D PLAN VIEWER (Three.js r160)
-// Everything is generated from plan.js: walls with real door and window
-// openings, floor finishes, printed room labels, furniture, stairs, site and
-// roof. World units are feet; plan (x, y) → world (x - 32, height, y - 36).
+// BUDE HOME PLANS — ONE 3D PLAN VIEWER FOR EVERY HOUSE (Three.js r160)
+// ?plan=<id> picks a house from plans.js and loads projects/<id>/plan.js. Every
+// storey is generated from it: walls with real door and window openings, RCC
+// columns, slabs, stairs, parapets, floor finishes, printed room labels and
+// furniture. Everything that differs between houses (plinths, steps, paving,
+// planting, dimensions, framing, the pitched roof) is data in plan.SITE; the
+// viewer never branches on the plan id. World units are feet;
+// plan (x, y) → world (x - SITE.center[0], height, y - SITE.center[1]).
 // =============================================================================
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import * as P from './plan.js';
+import { PLANS } from './plans.js';
 
-const { FFL, WALL_H, DOOR_H, roomById } = P;
-const CX = 32, CY = 36;
+const query = new URLSearchParams(location.search);
+const META = PLANS.find(p => p.id === query.get('plan')) || PLANS[0];
+if (META.href) { location.replace(META.href); await new Promise(() => {}); }   // the homestead has its own viewer
+// ponytail: switching plans reloads the page; in-place teardown only if reload speed ever matters
+const P = await import(`../projects/${META.id}/plan.js`);
+
+const { FFL, WALL_H, DOOR_H, SLAB, RAIL_H, PARAPET_H, COLUMN, LEVELS, SITE, roomById } = P;
+const [CX, CY] = SITE.center;
 const wx = x => x - CX, wz = y => y - CY;
 const DEG = Math.PI / 180;
 const DEFAULT_CUT = 4.5;
@@ -74,6 +84,11 @@ const FINISH = {
   stone: { ft: 6, draw: gridTex('#cdcdcd', '#adadad', 2) },
   carpet: { ft: 4, draw: noiseTex(186, 22, 14000) },
   deck: { ft: 6, draw: plankTex(150, '#7d7d7d', 12), size: 512 },
+  roof: { ft: 4, draw: gridTex('#e2e2e2', '#c6c6c6', 4) },          // 1' weathering tiles on the roof slab
+  lawn: { ft: 6, draw: noiseTex(160, 46, 16000) },
+  pebble: { ft: 3, draw: noiseTex(196, 90, 12000) },               // courtyard pebbles
+  soft: { ft: 4, draw: (g, w, h) => { noiseTex(206, 26, 6000)(g, w, h); g.fillStyle = 'rgba(0,0,0,0.13)'; g.fillRect(0, h / 2 - 1, w, 2); g.fillRect(w / 2 - 1, 0, 2, h); } },   // rubber play tiles
+  sand: { ft: 3, draw: noiseTex(226, 30, 9000) },
 };
 const finishTex = {};
 function finish(key) {
@@ -117,6 +132,29 @@ const M = {
   cadWhite: basic(0xffffff, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
   cadBlack: basic(0x111111), cadLine: new THREE.LineBasicMaterial({ color: 0x111111 }),
 };
+// Roof kit: water tanks, solar panels (dark cells, light grid), evacuated tubes, soil, jali.
+Object.assign(M, {
+  tank: std(0x262626, 0.55), soil: std(0x575757, 1), pondWater: std(0x383838, 0.08, 0.3),
+  mesh: std(0x5a5a5a, 0.7, 0.3, { transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide }),
+  sand: std(0xffffff, 1, 0, { map: finish('sand') }), play: std(0x9a9a9a, 0.5),
+  pv: std(0xffffff, 0.35, 0.2, { map: canvasTexture(120, 240, (g, w, h) => {
+    g.fillStyle = '#1b1b1b'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a5a5a';
+    for (let i = 1; i < 6; i++) g.fillRect(i * w / 6 - 1, 0, 2, h);
+    for (let i = 1; i < 12; i++) g.fillRect(0, i * h / 12 - 1, w, 2);
+    g.strokeStyle = '#cfcfcf'; g.lineWidth = 6; g.strokeRect(0, 0, w, h);
+  }) }),
+  tubes: std(0xffffff, 0.3, 0.3, { map: canvasTexture(256, 64, (g, w, h) => {
+    g.fillStyle = '#2b2b2b'; g.fillRect(0, 0, w, h); g.fillStyle = '#9a9a9a';
+    for (let i = 0; i < 16; i++) g.fillRect(i * w / 16 + 3, 0, w / 16 - 6, h);
+  }, false) }),
+  jali: std(0x2e2e2e, 0.6, 0, { side: THREE.DoubleSide, alphaTest: 0.5, map: canvasTexture(128, 128, (g, w, h) => {
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'destination-out';          // four-petal lattice: overlapping round cut-outs
+    for (const [x, y] of [[w / 2, h / 2], [0, 0], [w, 0], [0, h], [w, h]]) { g.beginPath(); g.arc(x, y, w * 0.33, 0, 7); g.fill(); }
+  }) }),
+});
+M.jali.map.repeat.set(4, 8);
+M.jaliBox = [M.woodDark, M.woodDark, M.woodDark, M.woodDark, M.jali, M.jali];
 M.walls = [M.wallSide, M.wallSide, M.wallTop, M.wallSide, M.wallSide, M.wallSide];
 M.sillH = [M.wallSide, M.wallSide, basic(0xffffff, { map: windowTop(false) }), M.wallSide, M.wallSide, M.wallSide];
 M.sillV = [M.wallSide, M.wallSide, basic(0xffffff, { map: windowTop(true) }), M.wallSide, M.wallSide, M.wallSide];
@@ -152,11 +190,12 @@ const cyl = (g, rt, rb, h, x, y, z, mat, seg) => add(g, cylGeo(rt, rb, h, seg), 
 const ellipse = (g, rx, rz, h, x, y, z, mat, taper = 1) => { const m = add(g, cylGeo(1, taper, h, 40), mat, x, y, z); m.scale.set(rx, 1, rz); return m; };
 
 // Tall pieces are trimmed to the wall-cut height, like a real plan section.
-const CUTS = [];
+const CUTS = LEVELS.map(() => []);   // one list per storey
+let cutLevel = 0;                  // storey the builders are adding to
 function tall(g, w, h, d, x, y0, z, mat, geo = UNIT_BOX) {
   const m = add(g, geo, mat, x, y0, z);
   m.scale.set(w, h, d);
-  CUTS.push({ m, y0, y1: y0 + h });
+  CUTS[cutLevel].push({ m, y0, y1: y0 + h });
   return m;
 }
 
@@ -358,6 +397,7 @@ const F = {
     ellipse(g, 0.62, 0.85, 1.3, 0, 0, 0.1, M.porcelain, 0.8);
     ellipse(g, 0.64, 0.87, 0.06, 0, 1.3, 0.1, M.linenGrey);
   },
+  urinal(g) { rbox(g, 1.2, 1.8, 1.0, 0.3, 0, 1.1, 0, M.porcelain); },   // wall-hung, rim at 2' (wall behind, -z)
   vanity(g, { w = 4.3, d = 1.85, basins = 2 }) {
     rbox(g, w, 2.0, d - 0.1, 0.04, 0, 0.7, -0.05, M.woodDark);
     box(g, w, 0.14, d, 0, 2.7, 0, M.quartz);
@@ -466,6 +506,168 @@ const F = {
     box(g, len, 0.2, 1.6, 0, 1.3, 0, M.woodDark);
     box(g, len, 1.9, 0.18, 0, 1.4, -0.72, M.woodDark).rotation.x = -0.32;
   },
+  // Free-standing CNC jali facing the main door, console shelf on the door side.
+  jali(g, { w = 4, h = 8 }) {
+    tall(g, w, h, 0.14, 0, 0, 0, M.jaliBox);
+    for (const s of [-1, 1]) tall(g, 0.25, h + 0.25, 0.3, s * (w / 2 + 0.12), 0, 0, M.woodDark);
+    box(g, w - 0.6, 0.12, 1.0, 0, 2.6, 0.6, M.woodDark);
+    for (const s of [-1, 1]) box(g, 0.1, 2.6, 0.8, s * (w / 2 - 0.5), 0, 0.6, M.woodDark);
+    cyl(g, 0.4, 0.28, 0.5, 0, 2.72, 0.6, M.brass);
+  },
+  planter(g, { len, d = 1.4 }) {
+    box(g, len, 1.8, d, 0, 0, 0, M.wallSide);
+    box(g, len - 0.3, 0.05, d - 0.3, 0, 1.76, 0, M.soil);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (let x = -len / 2 + 1; x < len / 2 - 0.5; x += 2.2) add(g, ico, M.leaf, x, 2.3, 0).scale.set(0.8, 0.7, 0.7);
+  },
+  planterBed(g, { len, d = 3 }) {
+    box(g, len, 0.9, d, 0, 0, 0, M.stepSide);
+    box(g, len - 0.4, 0.05, d - 0.4, 0, 0.88, 0, M.soil);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (let x = -len / 2 + 1.2; x < len / 2 - 0.8; x += 2.4) add(g, ico, M.leaf, x, 1.5, 0).scale.set(0.95, 0.8, Math.min(1.1, d / 2.6));
+  },
+  // Two 2,000 L tanks on an RCC stand.
+  tankStand(g) {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.75, 4, 0.75, sx * 4.6, 0, sz * 2.3, M.wallSide);
+    box(g, 10.4, 0.45, 5.6, 0, 4, 0, M.wallSide);
+    for (const sx of [-1, 1]) {
+      cyl(g, 2.3, 2.3, 4.9, sx * 2.6, 4.45, 0, M.tank, 32);
+      cyl(g, 0.55, 0.6, 0.4, sx * 2.6, 9.35, 0, M.tank, 20);
+    }
+  },
+  // Row of solar panels tilted 15° to face the row's front (+z).
+  solarRow(g, { len }) {
+    const D = 6.5, a = 15 * DEG, zf = D * Math.cos(a) / 2, hb = 1.2 + D * Math.sin(a);
+    const p = new THREE.Group(); p.position.set(0, 1.2, zf); p.rotation.x = a; g.add(p);
+    const panel = add(p, boxGeo(len, 0.12, D), M.pv.clone(), 0, 0, -D / 2);
+    panel.material.map = M.pv.map.clone(); panel.material.map.repeat.set(len / 3.3, 1);
+    const n = Math.round(len / 6.6) + 1;
+    for (let i = 0; i < n; i++) {
+      const x = -len / 2 + 0.6 + i * (len - 1.2) / (n - 1);
+      box(g, 0.15, 1.2, 0.15, x, 0, zf - 0.3, M.metal); box(g, 0.15, hb, 0.15, x, 0, -zf + 0.3, M.metal);
+    }
+  },
+  // Evacuated-tube solar water heater, storage tank along the high edge.
+  solarHeater(g) {
+    const D = 5, a = 35 * DEG, zf = D * Math.cos(a) / 2, top = 0.6 + D * Math.sin(a);
+    const p = new THREE.Group(); p.position.set(0, 0.6, zf); p.rotation.x = a; g.add(p);
+    add(p, boxGeo(5.5, 0.12, D), M.tubes, 0, 0, -D / 2);
+    add(g, cached('swhTank', () => new THREE.CylinderGeometry(0.8, 0.8, 6.2, 24).rotateZ(Math.PI / 2)), M.tank, 0, top + 0.55, -zf);
+    for (const s of [-1, 1]) { box(g, 0.12, top, 0.12, s * 2.6, 0, -zf, M.metal); box(g, 0.12, 0.6, 0.12, s * 2.6, 0, zf, M.metal); }
+  },
+  dryingLines(g, { w = 12 }) {
+    for (const s of [-1, 1]) { box(g, 0.15, 6, 0.15, s * w / 2, 0, 0, M.metal); box(g, 0.12, 0.12, 4, s * w / 2, 5.88, 0, M.metal); }
+    for (const z of [-1.8, -0.6, 0.6, 1.8]) box(g, w, 0.04, 0.04, 0, 5.94, z, M.metal);
+  },
+  pergola(g, { w, d, h = 8.5 }) {
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.6, h, 0.6, sx * (w / 2 - 0.3), 0, sz * (d / 2 - 0.3), M.woodDark);
+    for (const sz of [-1, 1]) box(g, w + 1, 0.6, 0.35, 0, h, sz * (d / 2 - 0.3), M.woodDark);
+    for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 11) box(g, 0.25, 0.45, d + 1, x, h + 0.6, 0, M.woodMid);
+  },
+  rwh(g) {                                              // rain-water filter drum on the downpipe
+    cyl(g, 1.1, 1.1, 2.4, 0, 0, 0, M.tank, 24);
+    cyl(g, 0.16, 0.16, 3.4, 0.7, 0, 0.7, M.metal, 10);
+  },
+  pond(g, { w = 10, d = 6 }) {                          // lotus pond: stone kerb, dark water, pads and buds
+    for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.8, 0.8], [0, d / 2, w + 0.8, 0.8], [-w / 2, 0, 0.8, d], [w / 2, 0, 0.8, d]]) box(g, sx, 0.7, sz, x, 0, z, M.granite);
+    box(g, w - 0.2, 0.02, d - 0.2, 0, 0.35, 0, M.pondWater).castShadow = false;
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, k = 0.35 + (i % 3) * 0.25; cyl(g, 0.7, 0.7, 0.03, Math.cos(a) * k * w / 2, 0.38, Math.sin(a) * k * d / 2, M.leaf, 16); }
+    for (const [x, z] of [[-1.5, 0.6], [1.8, -0.8], [0.3, 1.4]]) cyl(g, 0.25, 0.1, 0.5, x, 0.4, z, M.linen, 10);
+  },
+  tulsi(g) {                                            // tulsi maadam: stepped pedestal, the plant on top
+    box(g, 2.4, 0.5, 2.4, 0, 0, 0, M.stepSide); box(g, 1.8, 2.4, 1.8, 0, 0.5, 0, M.wallSide); box(g, 2.1, 0.25, 2.1, 0, 2.9, 0, M.stepSide);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (const [x, y, z, s] of [[0, 3.6, 0, 0.6], [0.3, 4.0, 0.2, 0.45], [-0.25, 4.2, -0.15, 0.4]]) add(g, ico, M.leaf, x, y, z).scale.setScalar(s);
+  },
+  tree(g, { h = 9, r = 5 }) {                           // mango tree: trunk + broad canopy
+    cyl(g, 0.5, 0.7, h, 0, 0, 0, M.trunk, 10);
+    add(g, cached('shrub', () => new THREE.IcosahedronGeometry(1, 1)), M.leaf, 0, h + r * 0.35, 0).scale.set(r, r * 0.7, r);
+  },
+  cover(g, { w, d, round = false, pipe = false }) {     // tank / borewell cover flush with the ground
+    (round ? cyl(g, w / 2, w / 2, 0.35, 0, 0, 0, M.granite, 24) : box(g, w, 0.35, d, 0, 0, 0, M.granite)).castShadow = false;
+    if (pipe) cyl(g, 0.3, 0.3, 1.6, 0, 0.35, 0, M.metal, 12);       // borewell casing
+  },
+  // ---- sump corner ----
+  pumpSet(g) {                                          // pump on a plinth, pressure tank, starter panel, pipe down to the sump
+    box(g, 2.4, 0.4, 1.4, -0.6, 0, 0.6, M.stepSide);
+    add(g, cached('motorCyl', () => new THREE.CylinderGeometry(0.55, 0.55, 1.6, 18).rotateZ(Math.PI / 2)), M.metal, -0.6, 0.95, 0.6);
+    cyl(g, 0.7, 0.7, 2.6, 1.3, 0, -0.8, M.carBody, 20);
+    box(g, 1.6, 2.0, 0.4, -0.8, 3.0, -1.6, M.screen);
+    cyl(g, 0.15, 0.15, 3.0, -1.7, 0, 0.6, M.metal, 10);
+  },
+  dogBed(g) {                                           // raised wooden dog bed with a cushion
+    box(g, 4.2, 0.7, 3, 0, 0, 0, M.woodMid);
+    rbox(g, 3.6, 0.35, 2.4, 0.15, 0, 0.7, 0, M.fabric);
+    box(g, 4.2, 1.2, 0.2, 0, 0.7, -1.4, M.woodMid);
+  },
+  bowl(g) { cyl(g, 0.45, 0.35, 0.25, 0, 0, 0, M.metal, 16); cyl(g, 0.38, 0.38, 0.02, 0, 0.22, 0, M.water, 16); },
+  grabBar(g, { len = 2 }) {                             // stainless grab rail at 2'-9" on two stand-offs (wall behind, -z)
+    box(g, len, 0.12, 0.12, 0, 2.75, 0, M.metal);
+    for (const s of [-1, 1]) box(g, 0.1, 0.1, 0.25, s * (len / 2 - 0.15), 2.76, -0.12, M.metal);
+  },
+  showerSeat(g, { w = 2 }) {                            // fold-down shower seat on wall brackets (wall behind, -z)
+    box(g, w, 0.12, 1.3, 0, 1.55, 0.1, M.woodMid);
+    for (const s of [-1, 1]) box(g, 0.1, 0.9, 0.1, s * (w / 2 - 0.15), 0.75, -0.45, M.metal);
+  },
+  skylight(g, { w = 6, d = 6 }) {                       // glass hip skylight on an upstand curb, MS grill under the glass
+    for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.5, 0.25], [0, d / 2, w + 0.5, 0.25], [-w / 2, 0, 0.25, d], [w / 2, 0, 0.25, d]])
+      box(g, sx, 1.2, sz, x, 0, z, M.wallSide);
+    for (let x = -w / 2 + 1; x < w / 2 - 0.5; x += 1) box(g, 0.08, 0.08, d, x, 1.05, 0, M.door);
+    const hip = cached('skyHip', () => new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1, true).rotateY(Math.PI / 4).translate(0, 0.5, 0));
+    const glass = add(g, hip, M.glass, 0, 1.2, 0); glass.scale.set(w + 0.2, 1.4, d + 0.2); glass.castShadow = false;
+  },
+  oonjal(g, { w = 5, d = 2.4 }) {                       // wooden swing hung from the ceiling on four chains
+    box(g, w, 0.25, d, 0, 1.5, 0, M.woodDark);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.06, WALL_H - 1.75, 0.06, sx * (w / 2 - 0.2), 1.75, sz * (d / 2 - 0.2), M.metal);
+  },
+  banana(g, { h = 8 }) {                                // banana plant: soft stem, long paddle leaves arching out, a bunch
+    cyl(g, 0.28, 0.42, h, 0, 0, 0, M.trunk, 10);
+    const leaf = cached('bananaLeaf', () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(2.4, 0.95, 5.6, 0); s.quadraticCurveTo(2.4, -0.95, 0, 0); return new THREE.ShapeGeometry(s, 6).rotateX(-Math.PI / 2); });
+    for (let i = 0; i < 7; i++) { const f = add(g, leaf, M.palmLeaf, 0, h - 0.2, 0); f.rotation.set(0, i * 0.9 + (i % 2) * 0.4, 0.35 - (i % 3) * 0.32, 'YZX'); f.castShadow = false; }
+    add(g, cached('bunch', () => new THREE.ConeGeometry(0.5, 1.4, 8).rotateX(Math.PI).translate(0, 0.7, 0)), M.woodMid, 0.5, h - 2.2, 0);
+  },
+  washArea(g) {                                         // clothes-washing place: platform, washing stone, small water tank + tap, drain
+    box(g, 6, 0.3, 4.6, 0, 0, 0, M.stepTop);
+    box(g, 1.6, 1.9, 1.2, -1.2, 0.3, 0.6, M.stepSide);
+    box(g, 2.6, 0.35, 1.8, -1.2, 2.2, 0.6, M.granite).rotation.x = 0.25;
+    const [tx, tz, tw, td, th] = [1.6, -0.9, 2.6, 2.2, 3.0];
+    for (const [x, z, sx, sz] of [[tx, tz - td / 2 + 0.12, tw, 0.25], [tx, tz + td / 2 - 0.12, tw, 0.25], [tx - tw / 2 + 0.12, tz, 0.25, td], [tx + tw / 2 - 0.12, tz, 0.25, td]])
+      box(g, sx, th, sz, x, 0.3, z, M.wallSide);
+    box(g, tw - 0.5, 0.02, td - 0.5, tx, 2.9, tz, M.water);
+    cyl(g, 0.06, 0.06, 1.0, 0.25, 2.4, tz, M.metal, 8);
+    box(g, 0.5, 0.04, 2.0, -1.2, 0.3, 1.6, M.screen);
+  },
+  sandpit(g, { w = 7, d = 6 }) {
+    for (const [x, z, sx, sz] of [[0, -d / 2, w, 0.5], [0, d / 2, w, 0.5], [-w / 2, 0, 0.5, d], [w / 2, 0, 0.5, d]]) box(g, sx, 0.8, sz, x, 0, z, M.woodMid);
+    box(g, w - 0.5, 0.4, d - 0.5, 0, 0, 0, M.sand).castShadow = false;
+    cyl(g, 0.35, 0.28, 0.6, 1.2, 0.4, 0.8, M.play, 12);
+  },
+  slide(g) {                                            // ladder tower at the back, chute down to the front (+z)
+    const H = 4;
+    for (const s of [-1, 1]) for (const z of [-2.2, -1.0]) box(g, 0.15, H + 2.5, 0.15, s * 0.9, 0, z, M.metal);
+    box(g, 2.0, 0.15, 1.4, 0, H, -1.6, M.woodMid);
+    for (let i = 1; i < 5; i++) box(g, 1.6, 0.1, 0.12, 0, i * H / 5, -2.25, M.metal);
+    const c = new THREE.Group(); c.position.set(0, (H + 0.3) / 2, 1.6); c.rotation.x = Math.atan2(H - 0.3, 5); g.add(c);
+    const L = Math.hypot(5, H - 0.3);
+    box(c, 1.6, 0.1, L, 0, 0, 0, M.play);
+    for (const s of [-1, 1]) box(c, 0.1, 0.45, L, s * 0.8, 0, 0, M.play);
+  },
+  swing(g, { w = 9 }) {                                 // A-frame swing set with two seats
+    const H = 7.5;
+    for (const s of [-1, 1]) for (const k of [-1, 1]) box(g, 0.2, H * 1.04, 0.2, s * w / 2, 0, k * 1.9, M.metal).rotation.x = -k * 0.27;
+    box(g, w + 0.6, 0.25, 0.25, 0, H * Math.cos(0.27), 0, M.metal);
+    for (const x of [-w / 4, w / 4]) {
+      for (const s of [-1, 1]) box(g, 0.04, H * Math.cos(0.27) - 1.5, 0.04, x + s * 0.75, 1.5, 0, M.metal);
+      box(g, 1.7, 0.12, 0.7, x, 1.5, 0, M.play);
+    }
+  },
+  seesaw(g, { len = 8 }) {
+    box(g, 0.8, 1.3, 0.8, 0, 0, 0, M.metal);
+    box(g, len, 0.15, 0.9, 0, 1.3, 0, M.play).rotation.z = 0.12;
+  },
+  stones(g, { len = 8 }) {                              // stepping-stone path along local x
+    for (let x = -len / 2 + 0.8, i = 0; x < len / 2; x += 1.6, i++) cyl(g, 0.6, 0.6, 0.08, x, 0.02, i % 2 ? 0.25 : -0.25, M.stepTop, 14);
+  },
 };
 
 /* ============================================================ the viewer == */
@@ -474,22 +676,32 @@ const VIEWS = {
   top: { cam: 'ortho', dir: [0, 1, 0.0001] },
   cad: { cam: 'ortho', dir: [0, 1, 0.0001], cad: true },
   iso: { cam: 'persp', dir: [0.72, 0.68, 0.9], fov: 30 },
-  street: { cam: 'persp', dir: [-0.14, 0.1, 1], fov: 40, roof: true },
+  street: { cam: 'persp', dir: [0.12, 0.26, 1], fov: 40, whole: true },
+  site: { cam: 'persp', dir: [0, 1, 0.42], fov: 30, site: true },
 };
 const LIGHTS = {
   studio: { bg: 0xe6e6e6, hemi: 2.1, sun: 2.3, sunPos: [-45, 110, -35], fill: 0.5, rooms: 0 },
   sun: { bg: 0xe2e2e2, hemi: 1.1, sun: 3.6, sunPos: [18, 38, 120], fill: 0.2, rooms: 0 },
   night: { bg: 0x141414, hemi: 0.22, sun: 0.35, sunPos: [-40, 90, 30], fill: 0, rooms: 60 },
 };
+if (!P.PLOT) delete VIEWS.site;                      // no compound wall drawn, nothing to frame
+const EXPLODE = 14;                                   // extra lift per storey in the stacked view
+const MODE_OF = { ...Object.fromEntries(LEVELS.map(L => [L.id, L.key])), all: 'all' };
+const KEY_MODE = { ...Object.fromEntries(LEVELS.map(L => [L.key, L.key])), ...(LEVELS.length > 1 && { e: 'all', b: 'all' }) };
+const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+const lineDrawn = o => { for (let p = o.parent; p; p = p.parent) if (p.userData.lines) return true; return false; };
 
-class Villa {
+class Viewer {
   constructor() {
     this.el = document.getElementById('stage');
     this.cut = DEFAULT_CUT;
-    this.view = null;
+    this.mode = 'g';
+    this.view = 'plan3d';
     this.selected = null;
     this.hovered = null;
+    this.layers = { labels: true, furniture: true, openings: true, dims: true, vastu: false, site: true, roof: false };
     this.floorMeshes = [];
+    this.wallMeshes = [];
     this.overlays = new Map();
     this.dirty = true;
     this.initRenderer();
@@ -498,10 +710,14 @@ class Villa {
     this.initInteraction();
     this.setLight('studio');
     const q = new URLSearchParams(location.search);
+    this.setMode(MODE_OF[q.get('floor')] || 'g', true);
     this.setView(VIEWS[q.get('view')] ? q.get('view') : 'plan3d', true);
     if (roomById[q.get('room')]) this.select(q.get('room'));
     this.loop();
   }
+
+  get whole() { return !!VIEWS[this.view].whole && !this.cadOn; }
+  get active() { return LEVELS.findIndex(L => L.key === this.mode); }     // -1 in the stacked view
 
   /* ------------------------------------------------------------ setup --- */
   initRenderer() {
@@ -526,11 +742,12 @@ class Villa {
       c.addEventListener('change', () => { this.dirty = true; });
       this.controls[k] = c;
     }
+    this.camera = this.persp;
 
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2);
     this.sun = new THREE.DirectionalLight(0xffffff, 2.3);
     this.sun.castShadow = true;
-    Object.assign(this.sun.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 1, far: 500 });
+    Object.assign(this.sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 500 });
     this.sun.shadow.mapSize.set(4096, 4096);
     this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.03;
     this.fill = new THREE.DirectionalLight(0xffffff, 0.5);
@@ -539,19 +756,26 @@ class Villa {
     window.addEventListener('resize', () => this.onResize());
   }
 
-  group(name) { const g = new THREE.Group(); g.name = name; this.scene.add(g); return g; }
+  group(name, parent = this.scene) { const g = new THREE.Group(); g.name = name; parent.add(g); return g; }
 
   build() {
-    this.g = {
-      site: this.group('landscape'), base: this.group('base'), floors: this.group('floors'),
-      walls: this.group('walls'), openings: this.group('openings'), stairs: this.group('stairs'),
-      furniture: this.group('furniture'), labels: this.group('labels'), dims: this.group('dims'),
-      vastu: this.group('vastu'), roof: this.group('roof'), fx: this.group('fx'), lamps: this.group('lamps'),
-    };
-    this.buildSite(); this.buildFloors(); this.buildWalls(); this.buildOpenings(); this.buildStairs();
-    this.buildFurniture(); this.buildLabels(); this.buildDims(); this.buildVastu(); this.buildRoof(); this.buildLamps();
-    this.g.vastu.visible = false; this.g.roof.visible = false;
-    this.setCut(this.cut);
+    this.g = { site: this.group('landscape'), base: this.group('base'), dims: this.group('dims'), vastu: this.group('vastu'), roof: this.group('roof') };
+    this.g.base.userData.lines = true;
+    this.levels = LEVELS.map(L => {
+      const root = this.group(`level-${L.id}`);
+      const sub = (name, lines = false) => { const g = this.group(name, root); g.userData.lines = lines; return g; };
+      return { ...L, root, floors: sub('floors'), walls: sub('walls'), openings: sub('openings', true), arch: sub('arch', true),
+        stairs: sub('stairs', true), furniture: sub('furniture', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps') };
+    });
+    this.buildSite();
+    for (const L of this.levels) {
+      cutLevel = L.id;
+      this.buildFloors(L); this.buildWalls(L); this.buildOpenings(L); this.buildFurniture(L); this.buildLabels(L); this.buildLamps(L);
+      this.buildStairs(L);
+    }
+    cutLevel = 0;
+    this.buildConcrete(); this.buildDims(); this.buildVastu();
+    if (SITE.roof) this.buildRoof();
   }
 
   /* ------------------------------------------------------------- site --- */
@@ -559,39 +783,58 @@ class Villa {
     const { site, base } = this.g;
     this.ground = add(site, new THREE.PlaneGeometry(3000, 3000).rotateX(-Math.PI / 2), M.ground, 0, -0.01, 0);
     this.ground.castShadow = false;
-    const slab = (x0, y0, x1, y1, h0, h1, mats = M.steps, parent = base) => {
+    const slab = (x0, y0, x1, y1, h0, h1, mats = M.steps) => {
       const m = new THREE.Mesh(UNIT_BOX, mats);
       m.position.set(wx((x0 + x1) / 2), h0, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, h1 - h0, y1 - y0);
-      m.castShadow = m.receiveShadow = true; parent.add(m); return m;
+      m.castShadow = m.receiveShadow = true; base.add(m); return m;
     };
-    this.slab = slab;
-    // plinth under the house + thinnai, sit-out landing, and a dining deck
-    slab(-7.4, -0.375, 64.375, 72.375, 0, FFL - 0.02, M.plinth);
-    slab(13, 72.375, 25, 76, 0, FFL - 0.02, M.plinth);
-    const deck = slab(64.375, 13, 71, 27, 0, FFL - 0.02, M.plinth);
-    add(base, flatQuad(64.375, 13, 71, 27, FFL - 0.01, FINISH.deck.ft), std(0xffffff, 0.8, 0, { map: finish('deck') })).castShadow = false;
-    deck.userData.deck = true;
-    // steps: sit-out (east), thinnai front + side, deck, service door
-    const stairsDown = (n, run, place) => { for (let i = 0; i < n; i++) place(i, FFL - (i + 1) * FFL / (n + 1), run); };
-    stairsDown(3, 1, (i, top) => slab(13, 76 + i, 25, 77 + i, 0, top));
-    stairsDown(3, 1, (i, top) => slab(-7.4, 72.375 + i, -0.375, 73.375 + i, 0, top));
-    stairsDown(3, 1, (i, top) => slab(-8.4 - i, 30.5, -7.4 - i, 34.5, 0, top));
-    stairsDown(3, 1, (i, top) => slab(71 + i, 16, 72 + i, 24, 0, top));
-    stairsDown(3, 1, (i, top) => slab(58.5, -1.375 - i, 61.5, -0.375 - i, 0, top));
-    // car ramp from the porch down to the drive
-    const ramp = new THREE.Mesh(UNIT_BOX, std(0xc4c4c4, 0.9));
-    const run = 7.5, ang = Math.atan2(FFL, run);
-    ramp.scale.set(12.4, 0.4, Math.hypot(run, FFL));
-    ramp.position.set(wx(6.5), FFL - 0.4 * Math.cos(ang) - 0.02, wz(72.375));
-    ramp.geometry = cached('ramp', () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5));
-    ramp.rotation.x = ang; ramp.receiveShadow = true;
-    base.add(ramp);
-    // drive + walkway
-    add(site, flatQuad(0, 79.8, 13, 104, 0.02, FINISH.paver.ft), std(0xffffff, 0.9, 0, { map: finish('paver') })).castShadow = false;
-    add(site, flatQuad(14.5, 79, 23.5, 104, 0.02, FINISH.stone.ft), std(0xffffff, 0.9, 0, { map: finish('stone') })).castShadow = false;
-    // coconut palms + shrubs
+    for (const r of SITE.plinths) slab(...r, 0, FFL - 0.02, M.plinth);
+    // three steps down from the plinth, each moved (dx, dy) on from the one above
+    for (const [x0, y0, x1, y1, dx, dy] of SITE.steps)
+      for (let i = 0; i < 3; i++) slab(x0 + i * dx, y0 + i * dy, x1 + i * dx, y1 + i * dy, 0, FFL - (i + 1) * FFL / 4);
+    // car ramps up to the plinth
+    const rampMat = std(0xc4c4c4, 0.9);
+    const ramp = (x, y, w, deg) => {
+      const g = new THREE.Group(); g.position.set(wx(x), 0, wz(y)); g.rotation.y = deg * DEG; base.add(g);
+      const m = new THREE.Mesh(cached('ramp', () => new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5)), rampMat);
+      const run = 7.5, ang = Math.atan2(FFL, run);
+      m.scale.set(w, 0.4, Math.hypot(run, FFL)); m.position.y = FFL - 0.4 * Math.cos(ang) - 0.02; m.rotation.x = ang;
+      m.receiveShadow = true; g.add(m);
+    };
+    for (const r of SITE.ramps) ramp(...r);
+    // paving and lawns (pavers sit just above the lawn where they meet)
+    const ground = (x0, y0, x1, y1, key, h = 0.02) => { add(site, flatQuad(x0, y0, x1, y1, h, FINISH[key].ft), std(0xffffff, 0.9, 0, { map: finish(key) })).castShadow = false; };
+    for (const r of SITE.paving) ground(...r);
+    if (P.PLOT) this.buildCompound();
+    this.buildPlanting();
+  }
+
+  // compound wall with pillars, the main gate on the east wall
+  buildCompound() {
+    const { base } = this.g, [X0, Y0, X1, Y1] = P.PLOT;
+    const wall = (x0, y0, x1, y1, h = 5.5, t = 0.75) => {
+      const m = new THREE.Mesh(UNIT_BOX, M.walls); m.userData.cad = M.cadWalls;
+      m.position.set(wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2)); m.scale.set(Math.max(t, x1 - x0), h, Math.max(t, y1 - y0));
+      m.castShadow = m.receiveShadow = true; base.add(m);
+    };
+    const pillar = (x, y, r = 0.7, h = 6.2) => wall(x - r, y - r, x + r, y + r, h);
+    for (const s of P.compoundWalls()) {                  // runs stop at the gate and where a building's wall takes over
+      const at = t => s.axis === 'h' ? [t, s.c] : [s.c, t];
+      wall(...at(s.a), ...at(s.b));
+      const n = Math.max(1, Math.round((s.b - s.a) / 13));
+      for (let i = 1; i < n; i++) pillar(...at(s.a + i * (s.b - s.a) / n));
+    }
+    for (const [x, y] of [[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]]) pillar(x, y);
+    for (const x of [P.GATE.a, P.GATE.b]) pillar(x, Y1, 1, 7.5);
+    const gate = new THREE.Group(); gate.position.set(wx((P.GATE.a + P.GATE.b) / 2), 0, wz(Y1)); base.add(gate);
+    F.gate(gate, { w: P.GATE.b - P.GATE.a - 2 });
+  }
+
+  // coconut palms on the south and west sides only (Vastu: tall trees away from the north-east), low shrubs and hedges
+  buildPlanting() {
+    const { site } = this.g;
     const frond = cached('frond', () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(4, 1.1, 9, 0); s.quadraticCurveTo(4, -1.1, 0, 0); return new THREE.ShapeGeometry(s, 6).rotateX(-Math.PI / 2); });
-    for (const [x, y, h, lean] of [[-19, -3, 24, 0.10], [-21, 57, 22, -0.08], [84, 6, 25, -0.1], [-15, 95, 23, 0.12], [64, 100, 24, 0.06]]) {
+    for (const [x, y, h, lean] of SITE.palms) {
       const p = new THREE.Group(); p.position.set(wx(x), 0, wz(y)); p.rotation.set(lean, x * 7 % 6, lean * 0.6); site.add(p);
       add(p, cylGeo(0.45, 0.7, h, 10), M.trunk);
       for (let i = 0; i < 10; i++) {
@@ -602,23 +845,37 @@ class Villa {
       for (let i = 0; i < 4; i++) add(p, cached('nut', () => new THREE.SphereGeometry(0.55, 10, 8)), M.trunk, Math.cos(i * 1.6) * 0.7, h - 0.7, Math.sin(i * 1.6) * 0.7);
     }
     const shrub = cached('shrub', () => new THREE.IcosahedronGeometry(1, 1));
-    for (const [x, y, r] of [[-2, 77, 1.6], [27, 77.5, 1.9], [31, 76.6, 1.4], [36, 77.2, 1.8], [41, 76.5, 1.3], [46, 77.4, 1.9], [52, 76.6, 1.5], [58, 77.3, 1.8], [63, 76.4, 1.4], [67.5, 72, 1.7], [68, 60, 1.5], [68.4, 50, 1.9], [67.8, 36, 1.4], [-11, 20, 1.8], [-11.5, 52, 1.6], [-10.6, 64, 1.9], [10, -4, 1.6], [30, -4.5, 1.9], [48, -4, 1.5]]) {
-      add(site, shrub, M.leaf, wx(x), r * 0.6, wz(y)).scale.set(r, r * 0.8, r);
-    }
+    for (const [x, y, r] of SITE.shrubs) add(site, shrub, M.leaf, wx(x), r * 0.6, wz(y)).scale.set(r, r * 0.8, r);
   }
 
   /* ----------------------------------------------------------- floors --- */
-  buildFloors() {
-    for (const room of P.ROOMS) {
+  buildFloors(L) {
+    for (const room of P.ROOMS.filter(r => r.level === L.id)) {
       const mat = std(0xffffff, 0.8, 0, { map: finish(room.floor) });
-      room.rects.forEach((r, i) => {
-        const [x0, y0, x1, y1] = room.id === 'thinnai' ? [-7.4, 0, 0, 72.375] : r;
-        const m = add(this.g.floors, flatQuad(x0, y0, x1, y1, FFL, FINISH[room.floor].ft), mat);
-        m.castShadow = false; m.userData.room = room.id; m.userData.floor = true;
+      const rects = room.floorRects || SITE.floors?.[room.id] || room.rects;
+      const grow = room.floorRects ? 0 : 0.375;         // part-floors at a stairwell stop at the well edge
+      const fy = room.grade ? 0.035 : L.ffl;            // garden rooms sit on the ground, above the lawn
+      for (const [x0, y0, x1, y1] of rects) {
+        const m = add(L.floors, flatQuad(x0, y0, x1, y1, fy, FINISH[room.floor].ft), mat);
+        m.castShadow = false; m.userData.room = room.id;
         this.floorMeshes.push(m);
-        // hover / selection tint over the clear area
+        if (L.id > 0) {                                   // RCC slab, grown under the outer walls so it reads as one plate
+          const s = new THREE.Mesh(UNIT_BOX, M.plinth);
+          s.position.set(wx((x0 + x1) / 2), L.ffl - SLAB, wz((y0 + y1) / 2)); s.scale.set(x1 - x0 + 2 * grow, SLAB - 0.01, y1 - y0 + 2 * grow);
+          s.castShadow = s.receiveShadow = true; L.floors.add(s);
+        }
+      }
+      // voids (OTS, skylight) have no floor: an invisible plate keeps them clickable
+      if (room.void) for (const [x0, y0, x1, y1] of room.rects) {
+        const m = add(L.floors, flatQuad(x0, y0, x1, y1, L.ffl), basic(0x000000, { transparent: true, opacity: 0, depthWrite: false }));
+        m.castShadow = m.receiveShadow = false; m.userData.room = room.id; m.userData.keep = true;
+        this.floorMeshes.push(m);
+      }
+      // hover / selection tint over the clear area
+      room.rects.forEach((_, i) => {
+        if (room.floorRects && !room.void) return;
         const [a, b, c, d] = P.clearRect(room, i);
-        const o = add(this.g.fx, flatQuad(a, b, c, d, FFL + 0.012), basic(0x000000, { transparent: true, opacity: 0, depthWrite: false }));
+        const o = add(L.fx, flatQuad(a, b, c, d, fy + 0.012), basic(0x000000, { transparent: true, opacity: 0, depthWrite: false }));
         o.castShadow = o.receiveShadow = false; o.userData.keep = true; o.visible = false;
         if (!this.overlays.has(room.id)) this.overlays.set(room.id, []);
         this.overlays.get(room.id).push(o);
@@ -627,35 +884,64 @@ class Villa {
   }
 
   /* ------------------------------------------------------------ walls --- */
-  buildWalls() {
-    this.wallMeshes = [];
-    for (const p of P.wallPieces()) {
+  buildWalls(L) {
+    const wall = (p, mats, cad) => {
       const len = p.b - p.a, mid = (p.a + p.b) / 2;
       const [cx, cz, sx, sz] = p.axis === 'h' ? [wx(mid), wz(p.c), len, p.t] : [wx(p.c), wz(mid), p.t, len];
-      const sill = p.kind === 'sill';
-      const m = new THREE.Mesh(UNIT_BOX, sill ? (p.axis === 'h' ? M.sillH : M.sillV) : M.walls);
-      m.position.set(cx, FFL + p.y0, cz); m.scale.set(sx, p.y1 - p.y0, sz);
+      const m = new THREE.Mesh(UNIT_BOX, mats);
+      m.position.set(cx, L.ffl + p.y0, cz); m.scale.set(sx, p.y1 - p.y0, sz);
       m.castShadow = m.receiveShadow = true;
-      m.userData.wall = true; m.userData.cad = sill ? (p.axis === 'h' ? M.cadSillH : M.cadSillV) : M.cadWalls;
-      this.g.walls.add(m); this.wallMeshes.push(m);
-      CUTS.push({ m, y0: p.y0, y1: p.y1 });
+      m.userData.wall = true; m.userData.cad = cad;
+      L.walls.add(m); this.wallMeshes.push(m);
+      return m;
+    };
+    for (const p of P.wallPieces(L.id)) {
+      const sill = p.kind === 'sill';
+      const m = wall(p, sill ? (p.axis === 'h' ? M.sillH : M.sillV) : M.walls, sill ? (p.axis === 'h' ? M.cadSillH : M.cadSillV) : M.cadWalls);
+      CUTS[L.id].push({ m, y0: p.y0, y1: p.y1 });
+    }
+    // RCC columns on the one grid shared by every floor: 12" square, proud of the 9" and 6" walls
+    for (const [x, y] of P.columnsOn(L.id)) {
+      const m = wall({ axis: 'h', c: y, a: x - COLUMN / 2, b: x + COLUMN / 2, t: COLUMN, y0: -0.02, y1: WALL_H }, M.walls, M.cadWalls);
+      CUTS[L.id].push({ m, y0: -0.02, y1: WALL_H });
+    }
+    // full-height glass sliding walls round the OTS courtyard, mullions every ~4'
+    for (const v of P.wallIntervals(L.id).filter(P.isGlass)) {
+      const len = v.b - v.a, H = v.axis === 'h', at = s => H ? [wx(s), wz(v.c)] : [wx(v.c), wz(s)];
+      const [px, pz] = at((v.a + v.b) / 2), pane = add(L.walls, UNIT_BOX, M.glass, px, L.ffl, pz);
+      pane.scale.set(H ? len : 0.1, WALL_H, H ? 0.1 : len); pane.castShadow = false; pane.userData.cad = M.cadBlack;
+      CUTS[L.id].push({ m: pane, y0: 0, y1: WALL_H });
+      const n = Math.max(2, Math.round(len / 4));
+      for (let i = 0; i <= n; i++) {
+        const [mx, mz] = at(v.a + i * len / n), mul = add(L.walls, UNIT_BOX, M.door, mx, L.ffl, mz);
+        mul.scale.set(0.15, WALL_H, 0.15); mul.userData.cad = M.cadBlack;
+        CUTS[L.id].push({ m: mul, y0: 0, y1: WALL_H });
+      }
+    }
+    // terrace and roof parapets (always 3', never cut)
+    for (const v of P.parapets(L.id)) wall({ ...v, t: 0.5, y0: -0.02, y1: PARAPET_H }, M.walls, M.cadWalls);
+    for (const r of P.RAILS.filter(r => r.level === L.id)) {
+      const len = r.b - r.a, mid = (r.a + r.b) / 2;
+      const [cx, cz, sx, sz] = r.axis === 'h' ? [wx(mid), wz(r.c), len, 0.06] : [wx(r.c), wz(mid), 0.06, len];
+      add(L.arch, UNIT_BOX, M.glass, cx, L.ffl, cz).scale.set(sx, RAIL_H, sz);
+      add(L.arch, UNIT_BOX, M.door, cx, L.ffl + RAIL_H, cz).scale.set(r.axis === 'h' ? len : 0.18, 0.12, r.axis === 'h' ? 0.18 : len);
     }
   }
 
   /* --------------------------------------------------------- openings --- */
-  buildOpenings() {
-    const g = this.g.openings;
+  buildOpenings(L) {
+    const g = L.openings;
     const piece = (x, z, sx, sz, y0, h, mat) => {
-      const m = add(g, UNIT_BOX, mat, x, FFL + y0, z); m.scale.set(sx, h, sz);
-      CUTS.push({ m, y0, y1: y0 + h }); return m;
+      const m = add(g, UNIT_BOX, mat, x, L.ffl + y0, z); m.scale.set(sx, h, sz);
+      CUTS[L.id].push({ m, y0, y1: y0 + h }); return m;
     };
-    for (const d of P.DOORS) {
+    for (const d of P.DOORS.filter(d => d.level === L.id)) {
       const sp = P.openingSpan(d), t = sp.iv.t, H = sp.axis === 'h';
       const at = (along, across = 0) => H ? [wx(along), wz(sp.c + across)] : [wx(sp.c + across), wz(along)];
       if (d.type === 'arch' || d.type === 'opening') continue;
-      // threshold strip across the wall thickness
-      const [tx, tz] = at((sp.s + sp.e) / 2);
-      const th = add(g, UNIT_BOX, M.threshold, tx, FFL - 0.01, tz); th.scale.set(H ? d.w : t, 0.03, H ? t : d.w); th.castShadow = false;
+      if (d.type === 'shutter') { piece(...at((sp.s + sp.e) / 2), H ? d.w : 0.12, H ? 0.12 : d.w, 0, DOOR_H, M.door); continue; }
+      const [tx, tz] = at((sp.s + sp.e) / 2);                       // threshold across the wall
+      const th = add(g, UNIT_BOX, M.threshold, tx, L.ffl - 0.01, tz); th.scale.set(H ? d.w : t, 0.03, H ? t : d.w); th.castShadow = false;
       if (d.type === 'slide') {
         const pw = d.w / 2 + 0.25;
         for (const [off, s] of [[-0.12, sp.s + pw / 2], [0.12, sp.s + pw / 2 + 0.55]]) {
@@ -664,82 +950,147 @@ class Villa {
         }
         continue;
       }
-      const side = sp.iv.plus === d.into ? 1 : -1;               // swing side
+      const side = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'grille' ? M.mesh : M.door;
       const hinges = d.type === 'double' ? [['a', d.w / 2], ['b', d.w / 2]] : [[d.hinge || 'a', d.w]];
       for (const [hg, lw] of hinges) {
         const along = hg === 'a' ? sp.s : sp.e, toward = hg === 'a' ? 1 : -1;
-        const [hx, hz] = at(along, side * t / 2);                    // hinge on the wall face
+        const [hx, hz] = at(along, side * t / 2);
         const n = H ? [0, side] : [side, 0], u = H ? [toward, 0] : [0, toward];
-        const cx = hx + n[0] * lw / 2 + u[0] * 0.07, cz = hz + n[1] * lw / 2 + u[1] * 0.07;
-        piece(cx, cz, H ? 0.13 : lw, H ? lw : 0.13, 0, DOOR_H, M.door);
+        piece(hx + n[0] * lw / 2 + u[0] * 0.07, hz + n[1] * lw / 2 + u[1] * 0.07, H ? 0.13 : lw, H ? lw : 0.13, 0, DOOR_H, leaf);
         const a0 = Math.atan2(n[1], n[0]), a1 = Math.atan2(u[1], u[0]);
         let da = a1 - a0; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
-        const arc = add(g, stripGeo(arcPts(hx, hz, lw - 0.05, a0, a0 + da), 0.1, FFL + 0.03), M.arc);
+        const arc = add(g, stripGeo(arcPts(hx, hz, lw - 0.05, a0, a0 + da), 0.1, L.ffl + 0.03), M.arc);
         arc.castShadow = arc.receiveShadow = false; arc.userData.keep = true; arc.renderOrder = 1;
       }
     }
-    for (const w of P.WINDOWS) {
-      const sp = P.openingSpan(w), H = sp.axis === 'h';
-      const mid = (sp.s + sp.e) / 2;
+    for (const w of P.WINDOWS.filter(w => w.level === L.id)) {
+      const sp = P.openingSpan(w), H = sp.axis === 'h', mid = (sp.s + sp.e) / 2;
       const [x, z] = H ? [wx(mid), wz(sp.c)] : [wx(sp.c), wz(mid)];
-      piece(x, z, H ? w.w : 0.08, H ? 0.08 : w.w, w.sill, w.head - w.sill, M.glass);
-      for (const s of [sp.s + 0.06, sp.e - 0.06]) {                  // frame jambs
-        const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
-        piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, M.door);
+      if (w.hatch) {                                     // open counter window: stone shelf through the wall, shutter rolled up
+        const deep = sp.iv.t + 2.4;
+        piece(x, z, H ? w.w + 0.6 : deep, H ? deep : w.w + 0.6, w.sill - 0.15, 0.15, M.granite);
+        piece(x, z, H ? w.w : 0.6, H ? 0.6 : w.w, w.head - 0.55, 0.5, M.door);
+      } else if (w.grille) {                             // open grille: vertical MS bars, no glass
+        for (let s = sp.s + 0.25; s < sp.e - 0.1; s += 0.4) piece(...(H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)]), 0.08, 0.08, w.sill, w.head - w.sill, M.metal);
+      } else {
+        piece(x, z, H ? w.w : 0.08, H ? 0.08 : w.w, w.sill, w.head - w.sill, M.glass);
+        for (const s of [sp.s + 0.06, sp.e - 0.06]) {
+          const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
+          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, M.door);
+        }
+      }
+      // concrete sunshade (chajja) over windows that face open air
+      const out = !sp.iv.plus ? 1 : !sp.iv.minus ? -1 : 0, deep = 1.75, off = sp.iv.t / 2 + deep / 2;
+      if (out && w.head <= 8.5) {
+        const [cx, cz] = H ? [wx(mid), wz(sp.c + out * off)] : [wx(sp.c + out * off), wz(mid)];
+        piece(cx, cz, H ? w.w + 1 : deep, H ? deep : w.w + 1, w.head + 0.15, 0.3, M.wallSide);
       }
     }
   }
 
   /* ----------------------------------------------------------- stairs --- */
-  buildStairs() {
-    const g = this.g.stairs;
-    const [x0, y0, x1] = P.clearRect(roomById.stairs);
-    const riser = 0.55, tread = 7.5 / 9, yStart = 50, yLand = 42.5;
-    const step = (xa, ya, xb, yb, b, t) => {
-      const m = new THREE.Mesh(UNIT_BOX, M.treads);
-      m.position.set(wx((xa + xb) / 2), FFL + b, wz((ya + yb) / 2)); m.scale.set(xb - xa, t - b, yb - ya);
+  // One run per storey from plan.stairPlan(storey): flights of treads (along x or y), landings, railings
+  // (MS grille sheared to the slope, or glass balustrade panes), RCC posts and walls. Steps are cut with
+  // the walls, so a plan shows the stair up to the cut, as drawn by hand.
+  buildStairs(L) {
+    const g = L.stairs, S = P.stairPlan(L.id), r = P.STAIR.riser, n = P.STAIR.treads;
+    const solid = ([xa, ya, xb, yb], b, t, mat = M.treads) => {
+      const m = new THREE.Mesh(UNIT_BOX, mat);
+      m.position.set(wx((xa + xb) / 2), L.ffl + b, wz((ya + yb) / 2)); m.scale.set(xb - xa, t - b, yb - ya);
       m.castShadow = m.receiveShadow = true; g.add(m);
+      CUTS[L.id].push({ m, y0: b, y1: t });
+      return m;
     };
-    const f1 = [x1 - 5.4, x1], f2 = [x0, x0 + 5.375];
-    const line = [];
-    for (let i = 0; i < 9; i++) {
-      const top = (i + 1) * riser, ya = yStart - (i + 1) * tread, yb = yStart - i * tread;
-      step(f1[0], ya, f1[1], yb, 0, top);
-      line.push([wx((f1[0] + f1[1]) / 2), FFL + top + 0.03, wz((ya + yb) / 2)]);
+    const step = (q, t) => solid(q, Math.max(0, t - 0.6), t);       // waist slab, solid near the floor
+    for (const [a, b] of S.rails) {                                  // railing along a → b ([x, y, h])
+      const A = new THREE.Vector3(wx(a[0]), L.ffl + a[2], wz(a[1])), B = new THREE.Vector3(wx(b[0]), L.ffl + b[2], wz(b[1])), d = B.clone().sub(A);
+      if (S.railKind === 'glass') {                                  // glass pane, tilted to the slope
+        const m = new THREE.Mesh(UNIT_BOX, M.glass); m.scale.set(0.06, 3, A.distanceTo(B)); m.castShadow = false;
+        m.position.copy(A).lerp(B, 0.5); g.add(m); m.lookAt(B);
+        continue;
+      }
+      const m = new THREE.Mesh(UNIT_BOX, M.mesh); m.castShadow = false; m.matrixAutoUpdate = false;   // grille, upright, sheared to the slope
+      m.matrix.makeBasis(new THREE.Vector3(-d.z, 0, d.x).setLength(0.06), new THREE.Vector3(0, RAIL_H, 0), d).setPosition(A.lerp(B, 0.5));
+      g.add(m);
     }
-    step(x0, y0, x1, yLand, 0, 10 * riser);                         // landing
-    for (let j = 0; j < 9; j++) step(f2[0], yLand + j * tread, f2[1], yLand + (j + 1) * tread, 10 * riser + j * riser - 0.6, 10 * riser + (j + 1) * riser);
-    // mid wall between the flights
-    const mw = new THREE.Mesh(UNIT_BOX, M.walls);
-    mw.position.set(wx((f2[1] + f1[0]) / 2), FFL - 0.02, wz((yStart + yLand) / 2)); mw.scale.set(0.45, 11.3, yStart - yLand);
-    mw.castShadow = mw.receiveShadow = true; mw.userData.wall = true; mw.userData.cad = M.cadWalls;
-    g.add(mw); CUTS.push({ m: mw, y0: -0.02, y1: 11.28 });
-    // UP arrow up the first flight
-    line.unshift([line[0][0], FFL + 0.03, wz(yStart + 0.9)]);
-    const arrow = new THREE.Line(new THREE.BufferGeometry().setFromPoints(line.map(p => new THREE.Vector3(...p))), new THREE.LineBasicMaterial({ color: 0x111111 }));
+    for (const [x, y, h] of S.posts || []) solid([x - 0.5, y - 0.5, x + 0.5, y + 0.5], 0, h, M.plinth);
+    for (const w of S.walls || []) {                                 // e.g. the mid wall of a dog-legged stair
+      const m = solid(w.rect, -0.02, w.h, M.walls); m.userData.wall = true; m.userData.cad = M.cadWalls;
+    }
+    if (!S.flights.length) return;
+    for (const f of S.flights) {
+      const [xa, ya, xb, yb] = f.rect, [dx, dy] = f.dir, len = dx ? xb - xa : yb - ya;
+      for (let k = 0; k < n; k++) {
+        const s0 = k / n * len, s1 = (k + 1) / n * len;
+        step(dx ? (dx > 0 ? [xa + s0, ya, xa + s1, yb] : [xb - s1, ya, xb - s0, yb])
+          : (dy > 0 ? [xa, ya + s0, xb, ya + s1] : [xa, yb - s1, xb, yb - s0]), f.h0 + (k + 1) * r);
+      }
+    }
+    for (const l of S.landings) step(l.rect, l.h);
+    // walking line + arrow: from the foot along the first flight to the first landing
+    const mid = ([xa, ya, xb, yb], h) => new THREE.Vector3(wx((xa + xb) / 2), L.ffl + h, wz((ya + yb) / 2));
+    const line = [mid(S.foot, 0.05), mid(S.flights[0].rect, n * r / 2 + 0.05), mid(S.landings[0].rect, S.landings[0].h + 0.05)];
+    const arrow = new THREE.Line(new THREE.BufferGeometry().setFromPoints(line), new THREE.LineBasicMaterial({ color: 0x111111 }));
     arrow.userData.keep = true; g.add(arrow);
-    const tip = add(g, cached('tip', () => new THREE.ConeGeometry(0.45, 1.1, 3).rotateX(-Math.PI / 2)), M.cadBlack, ...line[line.length - 1]);
-    tip.position.z -= 0.6; tip.castShadow = false; tip.userData.keep = true;
+    const tip = add(g, cached('tipZ', () => new THREE.ConeGeometry(0.45, 1.1, 3).rotateX(Math.PI / 2)), M.cadBlack);
+    tip.position.copy(line[1]).lerp(line[2], 0.7); tip.lookAt(line[2]); tip.castShadow = false; tip.userData.keep = true;
   }
 
   /* -------------------------------------------------------- furniture --- */
-  buildFurniture() {
-    const outdoor = new Set(['pillar', 'keralaColumn', 'charupadi']);   // architecture, not loose furniture
-    for (const f of P.FURNITURE) {
+  buildFurniture(L) {
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi']);
+    for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
-      g.position.set(wx(f.x), FFL + (f.lift || 0), wz(f.y));
+      g.position.set(wx(f.x), L.ffl + (f.lift || 0), wz(f.y));
       g.rotation.y = (f.rot || 0) * DEG;
-      (outdoor.has(f.t) ? this.g.base : this.g.furniture).add(g);
+      (architecture.has(f.t) ? L.arch : L.furniture).add(g);
     }
   }
 
+  /* --------------------------------------------------- concrete frame --- */
+  // Flat RCC everywhere: thinnai canopy (SITE.canopy), edge beams under slabs over open space (porch, sit-out,
+  // covered balconies, stair landings), the curb + safety grill round an OTS opening, stair-cabin and outbuilding
+  // roofs. (Floor and roof slabs come with each level's rooms.)
+  buildConcrete() {
+    const [L0, ...upper] = this.levels;
+    const slab = (L, x0, y0, x1, y1, h0, h1, cut = true) => {
+      const m = new THREE.Mesh(UNIT_BOX, M.plinth);
+      m.position.set(wx((x0 + x1) / 2), L.ffl + h0, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, h1 - h0, y1 - y0);
+      m.castShadow = m.receiveShadow = true; L.arch.add(m);
+      if (cut) CUTS[L.id].push({ m, y0: h0, y1: h1 });
+      return m;
+    };
+    if (SITE.canopy) slab(L0, ...SITE.canopy, WALL_H + 0.4, WALL_H + SLAB - 0.02);   // just under any landing floor that crosses it
+    const h = 0.375, overRoom = (L, q) => P.ROOMS.some(o => o.level === L.id - 1 && !o.outdoor && o.rects.some(p =>
+      Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 0.01 && Math.min(p[3], q[3]) - Math.max(p[1], q[1]) > 0.01));
+    for (const L of upper) for (const room of P.ROOMS.filter(r => r.level === L.id && r.outdoor))
+      for (const [x0, y0, x1, y1] of room.rects.filter(q => !overRoom(L, q)))
+        for (const [a, b, c, d] of [[x0, y0, x1, y0], [x0, y1, x1, y1], [x0, y0, x0, y1], [x1, y0, x1, y1]])
+          slab(L, a - h, b - h, c + h, d + h, -SLAB - 1.25, -SLAB, false);
+    for (const room of P.ROOMS.filter(r => r.level > 1 && !r.outdoor)) for (const [x0, y0, x1, y1] of room.rects)
+      slab(this.levels[room.level], x0 - 1.1, y0 - 1.1, x1 + 1.1, y1 + 1.1, WALL_H, WALL_H + 0.6);
+    for (const key of new Set(P.ROOMS.filter(r => r.annex && !r.outdoor).map(r => r.annex))) {   // one roof per outbuilding
+      const q = P.ROOMS.filter(r => r.annex === key && !r.outdoor).flatMap(r => r.rects);
+      slab(L0, Math.min(...q.map(r => r[0])) - 1.1, Math.min(...q.map(r => r[1])) - 1.1,
+        Math.max(...q.map(r => r[2])) + 1.1, Math.max(...q.map(r => r[3])) + 1.1, WALL_H, WALL_H + 0.6);
+    }
+    // OTS opening on the roof terrace: curb on the two open sides, MS safety grill across the top
+    const ots = roomById.ots_sky, L2 = this.levels[ots?.level];
+    if (!ots) return;
+    const [sx0, sy0, sx1, sy1] = ots.rects[0], gh = L2.ffl + 1.5;
+    for (const [x0, y0, x1, y1] of [[sx1 - 0.25, sy0, sx1 + 0.25, sy1 + 0.25], [sx0, sy1 - 0.25, sx1, sy1 + 0.25]]) {
+      const m = add(L2.arch, UNIT_BOX, M.walls, wx((x0 + x1) / 2), L2.ffl - 0.02, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, 1.52, y1 - y0);
+      m.userData.cad = M.cadWalls;
+    }
+    for (let x = sx0 + 1; x < sx1 - 0.5; x += 1) add(L2.arch, UNIT_BOX, M.door, wx(x), gh, wz((sy0 + sy1) / 2)).scale.set(0.08, 0.08, sy1 - sy0);
+    for (let y = sy0 + 1; y < sy1 - 0.5; y += 1) add(L2.arch, UNIT_BOX, M.door, wx((sx0 + sx1) / 2), gh, wz(y)).scale.set(sx1 - sx0, 0.08, 0.08);
+  }
+
   /* ----------------------------------------------------------- labels --- */
-  buildLabels() {
-    const g = this.g.labels;
-    for (const room of P.ROOMS) {
+  buildLabels(L) {
+    for (const room of P.ROOMS.filter(r => r.level === L.id)) {
       const s = P.roomSize(room), rot = room.labelRot || 0;
-      // text grows with the room, then shrinks if it would not fit between the walls
       const k = room.labelScale || Math.min(1.75, Math.max(0.95, Math.min(s.w, s.d) / 10));
       const m = textMesh([
         { text: room.name.toUpperCase(), size: 1.0 * k },
@@ -748,50 +1099,49 @@ class Villa {
       m.geometry.computeBoundingBox();
       const lw = m.geometry.boundingBox.max.x - m.geometry.boundingBox.min.x;
       const avail = room.labelW || (rot ? s.d : s.w) * 0.86;
-      if (lw > avail && room.id !== 'sitout') m.scale.setScalar(avail / lw);
+      if (lw > avail && !room.labelOut) m.scale.setScalar(avail / lw);   // labelOut: printed on the ground outside the room
       const [x, y] = room.label;
-      m.position.set(wx(x), room.id === 'sitout' ? 0.06 : FFL + 0.045, wz(room.id === 'sitout' ? 80.9 : y));
+      m.position.set(wx(x), (room.grade || room.labelOut ? 0.015 : L.ffl) + 0.045, wz(y));
       m.rotation.y = rot * DEG;
-      m.userData.room = room.id;
-      g.add(m);
+      L.labels.add(m);
     }
-    for (const t of P.TAGS) {
-      const m = textMesh([{ text: t.text, size: t.text === 'UP' || t.text === 'GATE' ? 0.9 : 0.62, color: '#222' }]);
-      m.position.set(wx(t.x), FFL + 0.05, wz(t.y));
-      g.add(m);
+    for (const t of P.TAGS.filter(t => t.level === L.id)) {
+      const m = textMesh([{ text: t.text, size: /^(UP|DN|MAIN GATE|GATE)/.test(t.text) ? 0.9 : t.small ? 0.55 : 0.62, color: '#222' }]);
+      m.position.set(wx(t.x), t.ground ? 0.06 : L.ffl + 0.05, wz(t.y));
+      L.labels.add(m);
     }
   }
 
   /* -------------------------------------------- dimensions + north arrow --- */
   buildDims() {
     const g = this.g.dims;
-    const add = (...a) => { const m = addMesh(...a); m.userData.keep = true; return m; };   // dims stay ink in CAD
+    const add = (...a) => { const m = addMesh(...a); m.userData.keep = true; m.castShadow = false; return m; };   // dims stay ink in CAD
     const dim = (ax, ay, bx, by, text, off) => {
       const H = ay === by, h = 0.06;
-      const pts = [[wx(ax), wz(ay)], [wx(bx), wz(by)]];
-      add(g, stripGeo(pts, 0.12, h), M.dim).castShadow = false;
+      add(g, stripGeo([[wx(ax), wz(ay)], [wx(bx), wz(by)]], 0.12, h), M.dim);
       for (const [px, py] of [[ax, ay], [bx, by]]) {
         const [X, Z] = [wx(px), wz(py)];
-        add(g, stripGeo([[X - 0.7, Z + 0.7], [X + 0.7, Z - 0.7]], 0.14, h), M.dim).castShadow = false;
-        const e = H ? [[X, Z + off], [X, Z - 0.9]] : [[X - off, Z], [X + 0.9, Z]];   // from the building out past the line
-        add(g, stripGeo(e, 0.06, h), M.dim).castShadow = false;
+        add(g, stripGeo([[X - 0.7, Z + 0.7], [X + 0.7, Z - 0.7]], 0.14, h), M.dim);
+        add(g, stripGeo(H ? [[X, Z + off], [X, Z - 0.9]] : [[X - off, Z], [X + 0.9, Z]], 0.06, h), M.dim);
       }
       const lab = textMesh([{ text, size: 1.1, mono: true, weight: 600, color: '#222' }]);
       lab.position.set(wx((ax + bx) / 2) + (H ? 0 : -1.1), h, wz((ay + by) / 2) + (H ? -1.1 : 0));
       if (!H) lab.rotation.y = 90 * DEG;
       g.add(lab);
     };
-    dim(-7.4, -6.5, -0.375, -6.5, P.ftIn(7.025), 6.1);
-    dim(-0.375, -6.5, 64.375, -6.5, P.ftIn(64.75), 6.1);
-    dim(77, -0.375, 77, 72.375, P.ftIn(72.75), 12.6);
-    // north arrow (north = +X on this east-facing plan)
-    const [nx, nz] = [wx(70.5), wz(81.5)];
-    add(g, stripGeo(arcPts(nx, nz, 3.2, 0, Math.PI * 2, 48), 0.14, 0.06), M.dim).castShadow = false;
+    for (const [ax, ay, bx, by, ft, off] of SITE.dims) dim(ax, ay, bx, by, P.ftIn(ft), off);
+    if (P.PLOT) {                                                              // plot, along the compound wall
+      const [X0, Y0, X1, Y1] = P.PLOT;
+      dim(X0, Y0 - 4, X1, Y0 - 4, `PLOT ${P.ftIn(X1 - X0)}`, 3.6);
+      dim(X1 + 4, Y0, X1 + 4, Y1, `PLOT ${P.ftIn(Y1 - Y0)}`, 3.6);
+    }
+    const [nx, nz] = [wx(SITE.north[0]), wz(SITE.north[1])];
+    add(g, stripGeo(arcPts(nx, nz, 3.2, 0, Math.PI * 2, 48), 0.14, 0.06), M.dim);
     const tri = new THREE.Shape([new THREE.Vector2(4.2, 0), new THREE.Vector2(-2.2, 1.5), new THREE.Vector2(-1.2, 0), new THREE.Vector2(-2.2, -1.5)]);
-    add(g, new THREE.ShapeGeometry(tri).rotateX(-Math.PI / 2), M.dim, nx, 0.07, nz).castShadow = false;
+    add(g, new THREE.ShapeGeometry(tri).rotateX(-Math.PI / 2), M.dim, nx, 0.07, nz);
     const n = textMesh([{ text: 'N', size: 1.6 }]);
     n.position.set(nx + 6.1, 0.07, nz); g.add(n);
-    const caption = textMesh([{ text: 'MAIN DOOR FACES EAST', size: 0.7, mono: true, weight: 500, color: '#444' }]);
+    const caption = textMesh([{ text: `MAIN DOOR FACES ${P.FACING.toUpperCase()}`, size: 0.7, mono: true, weight: 500, color: '#444' }]);
     caption.position.set(nx + 1.5, 0.07, nz + 4.6); g.add(caption);
   }
 
@@ -799,7 +1149,7 @@ class Villa {
   buildVastu() {
     const g = this.g.vastu;
     const [X0, Y0, X1, Y1] = P.BLOCK, cw = (X1 - X0) / 3, rh = (Y1 - Y0) / 3, h = FFL + 0.2;
-    const mat = basic(0x111111, { transparent: true, opacity: 0.55, depthTest: false, depthWrite: false });
+    const mat = basic(0x111111, { transparent: true, opacity: 0.55, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
     const dash = (ax, ay, bx, by) => {
       const L = Math.hypot(bx - ax, by - ay), n = Math.floor(L / 1.6);
       for (let i = 0; i < n; i++) {
@@ -809,19 +1159,19 @@ class Villa {
       }
     };
     for (let i = 0; i <= 3; i++) { dash(X0 + i * cw, Y0, X0 + i * cw, Y1); dash(X0, Y0 + i * rh, X1, Y0 + i * rh); }
-    // zone tags sit in each cell's rear-left corner on a white chip, clear of the room names
     P.VASTU.forEach((row, r) => row.forEach(([dir, name], c) => {
       const m = textMesh([{ text: `${dir === 'C' ? '' : dir + ' · '}${name.toUpperCase()}`, size: 0.95, mono: true, weight: 600, color: '#111' }], { bg: 'rgba(255,255,255,0.9)' });
       m.material.depthTest = false; m.renderOrder = 9; m.userData.keep = true;
       m.geometry.computeBoundingBox();
-      const half = m.geometry.boundingBox.max.x;
-      m.position.set(wx(X0 + c * cw + 0.9 + half), h, wz(Y0 + r * rh + 1.4)); g.add(m);
+      m.position.set(wx(X0 + c * cw + 0.9 + m.geometry.boundingBox.max.x), h, wz(Y0 + r * rh + 1.4)); g.add(m);
     }));
   }
 
   /* ------------------------------------------------------------- roof --- */
+  // Tiled hip roof over the eaves rect (SITE.roof), ridge along the long axis, with a Kerala gable (mukhappu)
+  // over the entrance. Shown in the street view or with the Roof layer; the walls then stand full height.
   buildRoof() {
-    const g = this.g.roof;
+    const g = this.g.roof, { eaves, pitch, gable, gablePitch } = SITE.roof;
     const tex = canvasTexture(128, 128, (c, w, h) => { c.fillStyle = '#404040'; c.fillRect(0, 0, w, h); c.fillStyle = '#2a2a2a'; for (let i = 0; i < 4; i++) c.fillRect(0, i * h / 4, w, 3); for (let i = 0; i < 2; i++) c.fillRect(i * w / 2, 0, 2, h); });
     const mat = std(0xffffff, 0.8, 0, { map: tex, side: THREE.DoubleSide });
     const faces = (quads) => {
@@ -833,61 +1183,83 @@ class Villa {
       geo.computeVertexNormals();
       return geo;
     };
-    // hip roof with the ridge along the long (east–west) axis
-    const [ex0, ey0, ex1, ey1] = [-8.5, -2.5, 66.5, 75.5], hE = FFL + WALL_H - 0.8;
-    const half = (ex1 - ex0) / 2, hR = hE + half * Math.tan(24 * DEG), xm = (ex0 + ex1) / 2;
+    const [ex0, ey0, ex1, ey1] = eaves, hE = LEVELS.at(-1).ffl + WALL_H - 0.8;
+    const half = (ex1 - ex0) / 2, hR = hE + half * Math.tan(pitch * DEG), xm = (ex0 + ex1) / 2;
     const v = (x, h, y) => [wx(x), h, wz(y)];
     const A = v(ex0, hE, ey0), B = v(ex1, hE, ey0), C = v(ex1, hE, ey1), D = v(ex0, hE, ey1);
     const R1 = v(xm, hR, ey0 + half), R2 = v(xm, hR, ey1 - half);
     add(g, faces([[A, B, R1], [C, D, R2], [D, A, R1, R2], [B, C, R2, R1]]), mat);
-    // Kerala gable (mukhappu) over the entrance
-    const gx0 = 10.5, gx1 = 27.5, gm = 19, gy0 = 58, gy1 = 79.5, hG = hE + (gm - gx0) * Math.tan(38 * DEG);
-    add(g, faces([[v(gx0, hE, gy1), v(gm, hG, gy1), v(gm, hG, gy0), v(gx0, hE, gy0)], [v(gm, hG, gy1), v(gx1, hE, gy1), v(gx1, hE, gy0), v(gm, hG, gy0)]]), mat);
-    add(g, faces([[v(gx0 + 0.6, hE + 0.3, gy1 - 0.3), v(gx1 - 0.6, hE + 0.3, gy1 - 0.3), v(gm, hG - 0.3, gy1 - 0.3)]]), M.gable);
-    // fascia along the eaves
-    for (const [x0, y0, x1, y1] of [[ex0, ey0, ex1, ey0], [ex0, ey1, ex1, ey1], [ex0, ey0, ex0, ey1], [ex1, ey0, ex1, ey1]]) {
+    if (gable) {
+      const [gx0, gy0, gx1, gy1] = gable, gm = (gx0 + gx1) / 2, hG = hE + (gm - gx0) * Math.tan(gablePitch * DEG);
+      add(g, faces([[v(gx0, hE, gy1), v(gm, hG, gy1), v(gm, hG, gy0), v(gx0, hE, gy0)], [v(gm, hG, gy1), v(gx1, hE, gy1), v(gx1, hE, gy0), v(gm, hG, gy0)]]), mat);
+      add(g, faces([[v(gx0 + 0.6, hE + 0.3, gy1 - 0.3), v(gx1 - 0.6, hE + 0.3, gy1 - 0.3), v(gm, hG - 0.3, gy1 - 0.3)]]), M.gable);
+    }
+    for (const [x0, y0, x1, y1] of [[ex0, ey0, ex1, ey0], [ex0, ey1, ex1, ey1], [ex0, ey0, ex0, ey1], [ex1, ey0, ex1, ey1]]) {   // fascia along the eaves
       const m = add(g, UNIT_BOX, M.roofEdge, wx((x0 + x1) / 2), hE - 0.6, wz((y0 + y1) / 2));
       m.scale.set(Math.max(0.35, x1 - x0), 0.6, Math.max(0.35, y1 - y0));
     }
   }
 
   /* ------------------------------------------------ night room lights --- */
-  buildLamps() {
-    for (const id of ['hall', 'family', 'dining', 'open_kitchen', 'master_bed', 'bed2_bed', 'foyer', 'game', 'porch', 'pooja']) {
-      const [x, y] = P.roomCentroid(roomById[id]);
+  buildLamps(L) {
+    for (const id of SITE.lamps) {
+      const room = roomById[id];
+      if (room.level !== L.id) continue;
+      const [x, y] = P.roomCentroid(room);
       const l = new THREE.PointLight(0xffffff, 0, 34, 1.4);
-      l.position.set(wx(x), FFL + 8.5, wz(y));
-      this.g.lamps.add(l);
+      l.position.set(wx(x), L.ffl + 8.5, wz(y));
+      L.lamps.add(l);
     }
   }
 
   /* ----------------------------------------------------- state changes --- */
-  setCut(h) {
-    this.cut = h;
-    for (const { m, y0, y1 } of CUTS) {
-      const v = Math.min(y1, h) - y0;
-      m.visible = v > 0.005;
-      if (m.visible) m.scale.y = v;
+  // One place decides what every level shows: visibility, cut height, lift and labels.
+  // A floor shows cut; floors below it stand at full height; floors above are hidden.
+  applyLevels() {
+    const roof = !!SITE.roof && this.layers.roof && !this.cadOn;      // under a roof every wall stands full height
+    const whole = this.whole || roof, stack = this.mode === 'all' && !whole, active = this.active;
+    const flatView = !['iso', 'street'].includes(this.view) && !stack;
+    for (const L of this.levels) {
+      const show = whole || stack || L.id <= active;
+      const cut = !whole && (stack || L.id === active) ? this.cut : Infinity;
+      L.root.visible = show;
+      L.root.position.y = stack ? L.id * EXPLODE : 0;
+      for (const { m, y0, y1 } of CUTS[L.id]) {
+        const v = Math.min(y1, cut) - y0;
+        m.visible = v > 0.005;
+        if (m.visible) m.scale.y = v;
+      }
+      // labels under a slab would print through it: only the floor you look at keeps them
+      L.labels.visible = this.layers.labels && (whole || stack || L.id === active);
+      L.labels.traverse(o => { if (o.material) { o.material.depthTest = !flatView; o.renderOrder = flatView ? 8 : 2; } });
+      L.furniture.visible = this.layers.furniture;
+      L.openings.visible = this.layers.openings;
+      L.lamps.visible = !this.cadOn;
     }
+    this.g.site.visible = this.layers.site && !this.cadOn;
+    this.g.roof.visible = roof;
+    this.g.dims.visible = this.layers.dims;
+    this.g.vastu.visible = this.layers.vastu && !whole;
+    this.g.vastu.position.y = active > 0 ? LEVELS[active].ffl - FFL : 0;
+    const slider = document.getElementById('cut');
+    slider.disabled = whole; slider.value = whole ? 10 : this.cut;
+    this.showCut();
     this.dirty = this.shadows = true;
   }
+
+  setCut(h) { this.cut = h; this.applyLevels(); }
 
   setLayer(name, on) {
-    const g = this.g[name];
-    if (!g) return;
-    if (name === 'roof') this.setRoof(on);
-    else g.visible = on && !(this.cadOn && name === 'site');
-    this.dirty = this.shadows = true;
+    this.layers[name] = on;
+    document.querySelector(`[data-layer="${name}"]`).checked = on;
+    this.applyLevels();
   }
 
-  setRoof(on) {
-    this.g.roof.visible = on && !this.cadOn;
-    const slider = document.getElementById('cut');
-    if (on) { this.cutBeforeRoof ??= this.cut; this.setCut(WALL_H); }
-    else if (this.cutBeforeRoof != null) { this.setCut(this.cutBeforeRoof); this.cutBeforeRoof = null; }
-    slider.value = this.cut; slider.disabled = on;
-    this.showCut();
-    document.querySelector('[data-layer="roof"]').checked = on;
+  setMode(mode, quiet = false) {
+    this.mode = mode;
+    document.querySelectorAll('#floor-switch button').forEach(b => b.classList.toggle('on', MODE_OF[b.dataset.floor] === mode));
+    this.applyLevels();
+    if (!quiet) this.setView(this.view === 'street' ? 'plan3d' : this.view);
   }
 
   setLight(name) {
@@ -899,7 +1271,7 @@ class Villa {
     this.sun.intensity = L.sun;
     this.sun.position.set(...L.sunPos);
     this.fill.intensity = L.fill;
-    this.g.lamps.children.forEach(l => { l.intensity = L.rooms; });
+    for (const Lv of this.levels) Lv.lamps.children.forEach(l => { l.intensity = L.rooms; });
     document.body.classList.toggle('night', name === 'night' && !this.cadOn);
     this.dirty = this.shadows = true;
   }
@@ -907,14 +1279,13 @@ class Villa {
   // CAD drawing: white fills + black outlines, black cut walls, no shadows.
   setCad(on) {
     this.cadOn = on;
-    const lineGroups = ['furniture', 'stairs', 'base', 'openings'];
     this.scene.traverse(o => {
       if (!o.isMesh || o.userData.keep) return;
       if (on) {
         o.userData.mat3d ??= o.material;
         o.material = o.userData.cad || M.cadWhite;
         if (o.userData.rug) o.visible = false;
-        if (!o.userData.edges && lineGroups.some(n => this.inGroup(o, n))) {
+        if (!o.userData.edges && lineDrawn(o)) {
           const src = o.geometry.userData.outline || o.geometry;
           const e = new THREE.LineSegments(cached('e' + src.uuid, () => new THREE.EdgesGeometry(src, 25)), M.cadLine);
           e.userData.keep = true; o.add(e); o.userData.edges = e;
@@ -928,14 +1299,10 @@ class Villa {
     });
     this.scene.background.set(on ? 0xffffff : LIGHTS[this.light].bg);
     this.sun.castShadow = !on;
-    this.g.site.visible = !on && document.querySelector('[data-layer="site"]').checked;
-    this.g.lamps.visible = !on;
-    this.g.roof.visible = !on && document.querySelector('[data-layer="roof"]').checked;
     document.body.classList.toggle('cad', on);
     document.body.classList.toggle('night', !on && this.light === 'night');
-    this.dirty = this.shadows = true;
+    this.applyLevels();
   }
-  inGroup(o, name) { for (let p = o.parent; p; p = p.parent) if (p === this.g[name]) return true; return false; }
 
   /* ------------------------------------------------------------ views --- */
   freeArea() {
@@ -947,7 +1314,6 @@ class Villa {
       if (l) area.x0 = l.right + pad;
       if (r) area.x1 = r.left - pad;
     }
-    // only boxes that actually hang over the free column push it down / up
     for (const id of ['titleblock', 'actions']) {
       const b = rect(id);
       if (b && b.right > area.x0 && b.left < area.x1) area.y0 = Math.max(area.y0, b.bottom + pad);
@@ -957,7 +1323,6 @@ class Villa {
     return area;
   }
 
-  // Shift the projection centre into the free area between the panels.
   applyOffset(cam, area = this.freeArea()) {
     const W = this.el.clientWidth, H = this.el.clientHeight;
     const dx = (area.x0 + area.x1) / 2 - W / 2, dy = (area.y0 + area.y1) / 2 - H / 2;
@@ -968,7 +1333,6 @@ class Villa {
     cam.updateProjectionMatrix();
   }
 
-  // Distance (perspective) or zoom (ortho) that fits `box` inside the free area.
   fitState(cam, dir, target, box) {
     const area = this.freeArea(), pad = 18;
     const W = this.el.clientWidth, H = this.el.clientHeight;
@@ -996,11 +1360,24 @@ class Villa {
     return { pos: cam.position.clone(), target: target.clone(), zoom: lo };
   }
 
-  // What a preset must fit: the house plus its dimension strings (plans) or roof (street).
-  houseBox(street) {
-    return street
-      ? new THREE.Box3(new THREE.Vector3(wx(-11), 0, wz(-4)), new THREE.Vector3(wx(74), 30, wz(80)))
-      : new THREE.Box3(new THREE.Vector3(wx(-11), 0, wz(-9)), new THREE.Vector3(wx(79), FFL + 3, wz(87)));
+  // Height of the floor being looked at (stacked view: halfway up the exploded stack).
+  focusHeight() {
+    if (this.whole) return 14;
+    const top = LEVELS.at(-1);
+    return this.mode === 'all' ? (FFL + top.ffl + top.id * EXPLODE) / 2 : LEVELS[this.active].ffl;
+  }
+
+  houseBox() {
+    if (VIEWS[this.view].site) {
+      const [X0, Y0, X1, Y1] = P.PLOT;
+      return new THREE.Box3(new THREE.Vector3(wx(X0 - 3), 0, wz(Y0 - 7)), new THREE.Vector3(wx(X1 + 8), this.focusHeight() + 3, wz(Y1 + 4)));
+    }
+    if (this.whole) {
+      const [x0, y0, x1, y1, h = LEVELS.at(-1).ffl + 11] = SITE.frame.whole;
+      return new THREE.Box3(new THREE.Vector3(wx(x0), 0, wz(y0)), new THREE.Vector3(wx(x1), h, wz(y1)));
+    }
+    const top = this.mode === 'all' ? LEVELS.at(-1).ffl + LEVELS.at(-1).id * EXPLODE + 6 : this.focusHeight() + 3, [x0, y0, x1, y1] = SITE.frame.plan;
+    return new THREE.Box3(new THREE.Vector3(wx(x0), 0, wz(y0)), new THREE.Vector3(wx(x1), top, wz(y1)));
   }
 
   setView(name, instant = false) {
@@ -1008,7 +1385,7 @@ class Villa {
     this.view = name;
     const cam = V.cam === 'ortho' ? this.ortho : this.persp;
     if (V.fov) cam.fov = V.fov;
-    if (this.camera && this.camera !== cam) this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].enabled = false;
+    if (this.camera !== cam) this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].enabled = false;
     this.camera = cam;
     const ctl = this.controls[V.cam];
     ctl.enabled = true;
@@ -1017,16 +1394,12 @@ class Villa {
     ctl.mouseButtons.LEFT = V.cad ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
     ctl.touches.ONE = V.cad ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
     if (!!V.cad !== !!this.cadOn) this.setCad(!!V.cad);
-    // plan views read labels like print: always on top. Angled views let walls hide them.
-    const onTop = name !== 'iso' && name !== 'street';
-    this.g.labels.traverse(o => { if (o.material) { o.material.depthTest = !onTop; o.renderOrder = onTop ? 8 : 2; } });
-    const roofBox = document.querySelector('[data-layer="roof"]');
-    if (V.roof && !roofBox.checked) this.setRoof(true);
-    if (!V.roof && name !== 'iso' && roofBox.checked) this.setRoof(false);
-    const street = name === 'street';
-    const target = new THREE.Vector3(wx(street ? 30 : 36), street ? 9 : FFL, wz(street ? 38 : 40));
+    if (SITE.roof && name !== 'iso') this.layers.roof = !!V.whole;    // the street view shows the roof, plan views take it off
+    document.querySelector('[data-layer="roof"]').checked = this.layers.roof;
+    this.applyLevels();
+    const box = this.houseBox(), target = box.getCenter(new THREE.Vector3()).setY(this.focusHeight());
     const s0 = { pos: cam.position.clone(), target: ctl.target.clone(), zoom: cam.zoom };
-    const s1 = this.fitState(cam, V.dir, target, this.houseBox(street));
+    const s1 = this.fitState(cam, V.dir, target, box);
     if (instant || flat !== this.lastFlat) this.applyState(cam, ctl, s1);
     else { this.applyState(cam, ctl, s0); this.tween = { cam, ctl, s0, s1, t0: performance.now(), dur: 750 }; }
     this.lastFlat = flat;
@@ -1042,10 +1415,11 @@ class Villa {
   }
 
   focusRoom(id) {
-    const room = roomById[id];
+    const room = roomById[id], L = this.levels[room.level];
+    const y = (room.grade ? 0 : L.ffl) + L.root.position.y;
     const xs = room.rects.flatMap(r => [r[0], r[2]]), ys = room.rects.flatMap(r => [r[1], r[3]]);
-    const box = new THREE.Box3(new THREE.Vector3(wx(Math.min(...xs)) - 2, FFL, wz(Math.min(...ys)) - 2), new THREE.Vector3(wx(Math.max(...xs)) + 2, FFL + 3, wz(Math.max(...ys)) + 2));
-    const target = box.getCenter(new THREE.Vector3()).setY(FFL);
+    const box = new THREE.Box3(new THREE.Vector3(wx(Math.min(...xs)) - 2, y, wz(Math.min(...ys)) - 2), new THREE.Vector3(wx(Math.max(...xs)) + 2, y + 3, wz(Math.max(...ys)) + 2));
+    const target = box.getCenter(new THREE.Vector3()).setY(y);
     const cam = this.camera, ctl = this.controls[cam === this.ortho ? 'ortho' : 'persp'];
     const dir = cam.position.clone().sub(ctl.target).normalize();
     const s0 = { pos: cam.position.clone(), target: ctl.target.clone(), zoom: cam.zoom };
@@ -1071,8 +1445,10 @@ class Villa {
     dom.addEventListener('dblclick', e => { const id = this.pick(e); if (id) this.focusRoom(id); });
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape') this.select(null);
+      if (e.target.closest?.('input, textarea')) return;
       const k = Object.keys(VIEWS)[Number(e.key) - 1];
-      if (k && !e.target.closest('input, textarea')) this.setView(k);
+      if (k) this.setView(k);
+      if (KEY_MODE[e.key]) this.setMode(KEY_MODE[e.key]);
     });
   }
 
@@ -1080,7 +1456,7 @@ class Villa {
     const r = this.renderer.domElement.getBoundingClientRect();
     const ndc = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     this.ray.setFromCamera(ndc, this.camera);
-    const hit = this.ray.intersectObjects(this.pickables, false).find(h => h.object.visible);
+    const hit = this.ray.intersectObjects(this.pickables, false).find(h => shown(h.object));
     return hit?.object.userData.room || null;
   }
 
@@ -1100,7 +1476,7 @@ class Villa {
     const tip = document.getElementById('tooltip');
     if (!id || !e) { tip.hidden = true; return; }
     const room = roomById[id], s = P.roomSize(room);
-    tip.innerHTML = `<b>${room.name}</b><span>${P.ftIn(s.w)} × ${P.ftIn(s.d)} · ${P.sqft(P.roomArea(room))} sq.ft</span>`;
+    tip.innerHTML = `<b>${room.name}</b><span>${LEVELS[room.level].short} · ${P.ftIn(s.w)} × ${P.ftIn(s.d)} · ${P.sqft(P.roomArea(room))} sq.ft</span>`;
     tip.hidden = false;
     tip.style.transform = `translate(${e.clientX + 16}px, ${e.clientY + 16}px)`;
   }
@@ -1111,15 +1487,18 @@ class Villa {
     this.outline?.userData.dispose(); this.outline?.removeFromParent();
     this.outline = null;
     if (id) {
+      const room = roomById[id], L = this.levels[room.level];
+      // a room on another storey switches the floor shown
+      if (this.mode !== 'all' && !this.whole && room.level !== this.active) this.setMode(L.key);
       this.tint(id, this.cadOn ? 0.08 : 0.12);
-      const room = roomById[id], g = new THREE.Group();
+      const g = new THREE.Group();
       room.rects.forEach((_, i) => {
         const [a, b, c, d] = P.clearRect(room, i).map((v, k) => v + (k < 2 ? 0.45 : -0.45));   // inset so it never merges with the black walls
-        const m = add(g, stripGeo([[wx(a), wz(b)], [wx(c), wz(b)], [wx(c), wz(d)], [wx(a), wz(d)], [wx(a), wz(b)]], 0.2, FFL + 0.05), M.outline);
+        const m = add(g, stripGeo([[wx(a), wz(b)], [wx(c), wz(b)], [wx(c), wz(d)], [wx(a), wz(d)], [wx(a), wz(b)]], 0.2, (room.grade ? 0.02 : L.ffl) + 0.05), M.outline);
         m.castShadow = false; m.renderOrder = 3;
       });
-      this.g.fx.add(g); this.outline = g;
       g.userData.dispose = () => g.children.forEach(m => m.geometry.dispose());
+      L.fx.add(g); this.outline = g;
     }
     this.fillInspector(id);
     document.querySelectorAll('#schedule .row').forEach(r => r.classList.toggle('on', r.dataset.room === id));
@@ -1129,26 +1508,50 @@ class Villa {
   /* --------------------------------------------------------------- UI --- */
   initUI() {
     const $ = id => document.getElementById(id);
-    const indoor = P.ROOMS.filter(r => !r.outdoor);
-    const carpet = indoor.reduce((s, r) => s + P.roomArea(r), 0);
-    const covered = P.ROOMS.filter(r => r.outdoor).reduce((s, r) => s + P.roomArea(r), 0);
+    // which house: title, picker (keys [ and ] step through the plans), and the controls this house needs
+    document.title = `${META.name} · Plan`;
+    $('tb-eyebrow').textContent = META.eyebrow;
+    $('tb-title').textContent = META.name;
+    $('stage').setAttribute('aria-label', `3D floor plan of the ${META.name}`);
+    const go = id => { const q = new URLSearchParams(location.search); q.set('plan', id); q.delete('room'); location.search = q; };
+    $('plan').innerHTML = PLANS.map(p => `<option value="${p.id}"${p === META ? ' selected' : ''}>${p.name}</option>`).join('');
+    $('plan').addEventListener('change', e => go(e.target.value));
+    window.addEventListener('keydown', e => {
+      const k = { '[': -1, ']': 1 }[e.key];
+      if (k && !e.target.closest?.('input, select, textarea')) go(PLANS[(PLANS.indexOf(META) + k + PLANS.length) % PLANS.length].id);
+    });
+    $('floor-sec').hidden = LEVELS.length < 2;
+    $('floor-switch').innerHTML = LEVELS.map(L => `<button data-floor="${L.id}">${L.short}</button>`).join('') + '<button data-floor="all">Stack</button>';
+    $('floor-switch').title = `Keys ${LEVELS.map(L => L.key.toUpperCase()).join(' / ')} / E`;
+    $('roof-tog').hidden = !SITE.roof;
+    document.querySelector('#views [data-view="site"]').hidden = !VIEWS.site;
+
+    const total = LEVELS.reduce((s, L) => s + P.carpet(L.id), 0), lv = LEVELS.slice(0, 2);
+    const [X0, Y0, X1, Y1] = P.PLOT || P.BLOCK;
     $('stats').innerHTML = [
-      ['Carpet area', `${P.sqft(carpet)} sq.ft`], ['Verandah + porch', `${P.sqft(covered)} sq.ft`],
-      ['Footprint', `${P.ftIn(64.75)} × ${P.ftIn(72.75)}`], ['Facing', `${P.FACING} · 2 suites`],
+      ['Carpet, house', `${P.sqft(total)} sq.ft`],
+      ...(LEVELS.length > 1 ? [[lv.map(L => L.short).join(' · '), lv.map(L => P.sqft(P.carpet(L.id))).join(' · ')]] : []),
+      P.PLOT ? ['Plot', `${X1 - X0}' × ${Y1 - Y0}' · ${((X1 - X0) * (Y1 - Y0) / 43560).toFixed(2)} acre`]
+        : ['Footprint', `${P.ftIn(X1 - X0 + P.T_EXT)} × ${P.ftIn(Y1 - Y0 + P.T_EXT)}`],
+      ['Facing', `${P.FACING} · ${META.form}`],
     ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 
-    $('schedule').innerHTML = P.GROUPS.map(gname => {
-      const rows = P.ROOMS.filter(r => r.group === gname).map(r => `<button class="row" data-room="${r.id}"><span>${r.name}</span><span class="num">${P.sqft(P.roomArea(r))}</span></button>`).join('');
-      return `<div class="grp"><h3>${gname}</h3>${rows}</div>`;
-    }).join('') + `<div class="total"><span>Carpet area (indoor)</span><span class="num">${P.sqft(carpet)} sq.ft</span></div>`;
+    $('schedule').innerHTML = LEVELS.map(L => {
+      const groups = P.GROUPS.map(gname => {
+        const rows = P.ROOMS.filter(r => r.level === L.id && r.group === gname).map(r => `<button class="row" data-room="${r.id}"><span>${r.name}</span><span class="num">${r.void ? 'void' : P.sqft(P.roomArea(r))}</span></button>`).join('');
+        return rows && `<div class="grp"><h3>${gname}</h3>${rows}</div>`;
+      }).join('');
+      return `<div class="lvl"><h3 class="lvl-h"><span>${L.name}</span><span class="num">${P.sqft(P.carpet(L.id))} sq.ft</span></h3>${groups}</div>`;
+    }).join('') + `<div class="total"><span>Carpet area, house</span><span class="num">${P.sqft(total)} sq.ft</span></div>`
+      + (P.annexArea ? `<div class="total"><span>Outbuildings</span><span class="num">${P.sqft(P.annexArea())} sq.ft</span></div>` : '');
     $('schedule').addEventListener('click', e => { const r = e.target.closest('.row'); if (r) { this.select(r.dataset.room); this.focusRoom(r.dataset.room); } });
     $('schedule').addEventListener('pointerover', e => { const r = e.target.closest('.row'); if (r && r.dataset.room !== this.hovered) this.setHover(r.dataset.room); });
     $('schedule').addEventListener('pointerleave', () => this.setHover(null));
 
     const cut = $('cut');
-    cut.addEventListener('input', () => { this.setCut(Number(cut.value)); this.showCut(); });
-    this.showCut();
+    cut.addEventListener('input', () => this.setCut(Number(cut.value)));
     document.querySelectorAll('[data-layer]').forEach(el => el.addEventListener('change', () => this.setLayer(el.dataset.layer, el.checked)));
+    document.querySelectorAll('#floor-switch button').forEach(b => b.addEventListener('click', () => this.setMode(MODE_OF[b.dataset.floor])));
     document.querySelectorAll('#light button').forEach(b => b.addEventListener('click', () => {
       document.querySelectorAll('#light button').forEach(x => x.classList.toggle('on', x === b));
       this.setLight(b.dataset.light);
@@ -1159,7 +1562,6 @@ class Villa {
     $('btn-shot').addEventListener('click', () => this.snapshot());
     $('btn-refs').addEventListener('click', () => $('refs').showModal());
     $('refs').addEventListener('click', e => { if (e.target === $('refs') || e.target.closest('[data-close]')) $('refs').close(); });
-    // phone: Layers / Rooms open as bottom sheets, one at a time
     for (const [btn, panel, other] of [['btn-layers', 'panel-left', 'panel-right'], ['btn-rooms', 'panel-right', 'panel-left']]) {
       $(btn).addEventListener('click', () => { $(other).classList.remove('open'); $(panel).classList.toggle('open'); });
     }
@@ -1171,32 +1573,34 @@ class Villa {
   }
 
   showCut() {
-    const out = document.getElementById('cut-val');
-    out.textContent = this.cut >= WALL_H ? 'Full height' : P.ftIn(this.cut);
+    document.getElementById('cut-val').textContent = this.whole || this.cut >= WALL_H ? 'Full height' : P.ftIn(this.cut);
   }
 
   fillInspector(id) {
     const $ = x => document.getElementById(x), box = $('inspector');
     box.hidden = !id;
-    document.body.classList.toggle('has-selection', !!id);
     if (!id) return;
     const room = roomById[id], s = P.roomSize(room), area = P.roomArea(room);
-    const [cx, cy] = P.roomCentroid(room), [zd, zn] = P.vastuZone(cx, cy);
-    const acc = P.access(id).map(r => roomById[r].name);
-    const wins = P.roomWindows(id);
-    const faces = [...new Set(wins.map(w => w.faces))];
-    $('i-group').textContent = room.group + (room.outdoor ? ' · outdoor' : '');
+    const [cx, cy] = P.roomCentroid(room), [zd, zn] = P.vastuZone(cx, cy, room.annex ? P.PLOT : P.BLOCK);
+    const names = ids => ids.map(r => roomById[r].name).join(' · ');
+    const wins = P.roomWindows(id), faces = [...new Set(wins.map(w => w.faces))];
+    const stack = [];
+    if (room.level < LEVELS.length - 1) stack.push(['Above it', names(P.roomsAbove(id)) || 'Open sky', '']);
+    if (room.level > 0) stack.push(['Below it', names(P.roomsBelow(id)) || '—', '']);
+    $('i-group').textContent = `${LEVELS[room.level].name} · ${room.group}${room.outdoor ? ' · outdoor' : ''}`;
     $('i-name').textContent = room.name;
     $('i-local').textContent = room.local || '';
-    $('i-chips').innerHTML = `<span class="chip">Vastu · ${zd === 'C' ? 'Centre' : zd} ${zn}</span><span class="chip">${room.floor === 'wet' ? 'Anti-skid tile' : { tile: 'Vitrified tile', wood: 'Wood floor', marble: 'Marble', paver: 'Pavers', oxide: 'Red-oxide floor', stone: 'Granite', carpet: 'Carpet' }[room.floor]}</span>`;
+    const finishName = { wet: 'Anti-skid tile', tile: 'Vitrified tile', wood: 'Wood floor', marble: 'Marble', paver: 'Pavers', oxide: 'Red-oxide floor', stone: 'Granite', carpet: 'Carpet', roof: 'Weathering tiles', lawn: 'Lawn', pebble: 'Pebbles', deck: 'Deck tiles', soft: 'Rubber play tiles' }[room.floor];
+    $('i-chips').innerHTML = `<span class="chip">Vastu · ${zd === 'C' ? 'Centre' : zd} ${zn}</span><span class="chip">${room.void ? 'Open void' : finishName}</span>`;
     $('i-facts').innerHTML = [
       ['Clear size', `${P.ftIn(s.w)} × ${P.ftIn(s.d)}`, `${P.metres(s.w)} × ${P.metres(s.d)} m`],
       ['Area', `${P.sqft(area)} sq.ft`, `${P.sqm(area)} m²`],
-      ['Access from', acc.join(' · ') || '—', ''],
-      ['Windows', wins.length ? `${wins.length} · faces ${faces.join(', ')}` : room.outdoor ? 'Open-sided' : 'None (inner room)', ''],
+      ['Access from', names(P.access(id)) || (room.outdoor ? 'Open garden' : 'Outside'), ''],
+      ['Windows', wins.length ? `${wins.length} · faces ${faces.join(', ')}` : room.outdoor || room.void ? 'Open' : 'None (inner room)', ''],
+      ...stack,
     ].map(([k, v, m]) => `<div><dt>${k}</dt><dd>${v}${m ? `<small>${m}</small>` : ''}</dd></div>`).join('');
     $('i-notes').innerHTML = room.notes.map(n => `<li>${n}</li>`).join('');
-    const panel = document.getElementById('panel-right');
+    const panel = $('panel-right');
     panel.classList.add('open');
     if (panel.classList.contains('collapsed')) { panel.classList.remove('collapsed'); this.applyOffset(this.camera); }
   }
@@ -1208,7 +1612,7 @@ class Villa {
     r.shadowMap.needsUpdate = true;
     r.render(this.scene, this.camera);
     const a = document.createElement('a');
-    a.download = `tropical-villa-${this.view}.png`;
+    a.download = `${META.id}-${this.mode}-${this.view}.png`;
     a.href = r.domElement.toDataURL('image/png');
     a.click();
     r.setPixelRatio(pr); r.setSize(W, H, false);
@@ -1230,8 +1634,7 @@ class Villa {
   }
 
   onResize() {
-    const W = this.el.clientWidth, H = this.el.clientHeight;
-    this.renderer.setSize(W, H);
+    this.renderer.setSize(this.el.clientWidth, this.el.clientHeight);
     this.applyOffset(this.persp); this.applyOffset(this.ortho);
     this.dirty = true;
   }
@@ -1246,13 +1649,12 @@ class Villa {
       if (k >= 1) this.tween = null;
       this.dirty = true;
     }
-    const ctl = this.controls[this.camera === this.ortho ? 'ortho' : 'persp'];
-    ctl.update();
+    this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].update();
     if (this.pointer && this.needsPick) { this.needsPick = false; this.setHover(this.pick(this.pointer), this.pointer); }
     if (this.dirty) {
       this.dirty = false;
       if (this.shadows) { this.renderer.shadowMap.needsUpdate = true; this.shadows = false; }
-      // ponytail: ~1.4k draw calls; merge static furniture per material if phones struggle
+      // ponytail: ~2k draw calls with all floors; merge static furniture per material if phones struggle
       this.renderer.render(this.scene, this.camera);
       this.updateHud();
     }
@@ -1261,4 +1663,4 @@ class Villa {
 
 // Labels are drawn into canvases, so wait (briefly) for the web fonts first.
 const fonts = ['700 40px "Plus Jakarta Sans"', '500 40px "JetBrains Mono"', '600 40px "JetBrains Mono"'].map(f => document.fonts.load(f));
-Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 2500))]).finally(() => { window.villa = new Villa(); });
+Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 2500))]).finally(() => { window.villa = new Viewer(); });

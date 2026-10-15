@@ -39,7 +39,7 @@ The design balances modern RCC architecture, rural Tamil Nadu living patterns, a
 
 ## 🖥️ What the Viewer Shows
 
-The WebGL viewer (`app.js` with Three.js r160) renders architectural 3D plans, CAD drawings, and real-time lighting straight from a single parametric definition (`plan.js`).
+The shared WebGL viewer ([`viewer/`](../../viewer/?plan=duplex-villa), Three.js r160) renders architectural 3D plans, CAD drawings, and real-time lighting straight from a single parametric definition (`plan.js`).
 
 | View | Hotkey | Camera | Description |
 | --- | :---: | :---: | --- |
@@ -338,10 +338,8 @@ The script automatically fails and throws an error if:
 
 | File | Purpose |
 | --- | --- |
-| [`index.html`](index.html) | Main HTML5 interactive viewer interface with viewbar, layers drawer, inspector, and reference dialog |
-| [`style.css`](style.css) | Minimalist black & white architectural UI styling, glass cards, HUD elements, and responsive layout |
-| [`app.js`](app.js) | Three.js (r160) viewer engine: procedural textures, materials, camera fit solver, lighting, and raycaster |
-| [`plan.js`](plan.js) | Single source of truth: 2D/3D coordinates, room definitions, doors, windows, furniture, and Vastu zones |
+| [`index.html`](index.html) | Opens this plan in the shared viewer, [`viewer/?plan=duplex-villa`](../../viewer/?plan=duplex-villa) |
+| [`plan.js`](plan.js) | Single source of truth: 2D/3D coordinates, room definitions, doors, windows, furniture, Vastu zones, and the viewer's `SITE` block |
 | [`check-plan.mjs`](check-plan.mjs) | Automated architectural rule checker and schedule compiler (Node.js ES module) |
 | [`budget-and-10year-investment-plan.md`](budget-and-10year-investment-plan.md) | Per-sq.ft construction budget estimation (2026 baseline), 10-year inflation projection (2036), and Step-up SIP investment roadmap |
 | [`assets/images/`](assets/images/) | High-resolution architectural snapshots covering all levels, CAD drawings, isometric views, night/day street views, exploded stacks, and detail close-ups |

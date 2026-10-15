@@ -1,6 +1,6 @@
 // =============================================================================
 // DUPLEX VILLA — LAYOUT DATA (single source of truth)
-// Read by app.js (3D viewer) and check-plan.mjs (rule checks).
+// Read by viewer/app.js (the shared 3D viewer) and check-plan.mjs (rule checks).
 //
 // An H-shaped RCC (concrete, flat-roof) house for a rural Tamil Nadu site, three levels:
 //   level 0 = Ground floor — arrival, formal + family living, pooja, kitchen suite,
@@ -785,13 +785,29 @@ export function clearRect(room, i = 0) {
 // Corner cells are landings, side cells are flights of STAIR.treads, the centre is the well.
 // It climbs clockwise (turning right at every landing) from the north-east corner, the foot,
 // and arrives back over it one storey up. Cells are [i, j]: i along x (south → north), j along y (west → east).
-export function stairPlan() {
+export function stairPlan(storey = 0) {
+  if (!STAIR.rooms[storey]) return { flights: [], landings: [], rails: [] };   // no stair up from the roof terrace
   const [x0, y0] = clearRect(roomById[STAIR.rooms[0]]), c = STAIR.cell, n = STAIR.treads, r = STAIR.riser;
   const cell = ([i, j]) => [x0 + i * c, y0 + j * c, x0 + (i + 1) * c, y0 + (j + 1) * c];
   const flights = [[[1, 2], [-1, 0]], [[0, 1], [0, -1]], [[1, 0], [1, 0]], [[2, 1], [0, 1]]]   // S, W, N, E
     .map(([ij, dir], k) => ({ rect: cell(ij), dir, h0: k * (n + 1) * r }));
   const landings = [[0, 2], [0, 0], [2, 0]].map((ij, k) => ({ rect: cell(ij), h: (k + 1) * (n + 1) * r }));
-  return { foot: cell([2, 2]), well: cell([1, 1]), flights, landings, rise: 4 * (n + 1) * r, box: [x0, y0, x0 + 3 * c, y0 + 3 * c] };
+  const box = [x0, y0, x0 + 3 * c, y0 + 3 * c], [bx0, by0, bx1, by1] = box;
+  // glass balustrade along each flight's open side (the south and west sides are walls) and the landings' outer edges
+  const walled = (onX, v) => Math.abs(v - (onX ? bx0 : by0)) < 1e-6, rails = [];
+  for (const { rect: [xa, ya, xb, yb], dir: [dx, dy], h0 } of flights) {
+    const from = dx ? (dx > 0 ? xa : xb) : (dy > 0 ? ya : yb), to = dx ? (dx > 0 ? xb : xa) : (dy > 0 ? yb : ya);
+    for (const side of dx ? [ya, yb] : [xa, xb]) {
+      if (walled(!dx, side)) continue;
+      const p = (s, h) => dx ? [s, side, h] : [side, s, h];
+      rails.push([p(from, h0 + r), p(to, h0 + n * r)]);
+    }
+  }
+  for (const { rect: [xa, ya, xb, yb], h } of landings) {
+    if (Math.abs(yb - by1) < 1e-6) rails.push([[xa, yb, h], [xb, yb, h]]);
+    if (Math.abs(xb - bx1) < 1e-6) rails.push([[xb, ya, h], [xb, yb, h]]);
+  }
+  return { foot: cell([2, 2]), well: cell([1, 1]), flights, landings, rails, railKind: 'glass', rise: 4 * (n + 1) * r, box };
 }
 
 export function roomArea(room) {
@@ -880,3 +896,38 @@ export function roomSize(room) {
   const [a, b, c, d] = clearRect(room, 0);
   return { w: c - a, d: d - b };
 }
+
+// =============================================================================
+// SITE — what the shared viewer (viewer/app.js) draws around the house, in plan feet
+// =============================================================================
+export const SITE = (() => {
+  const [X0, Y0, X1, Y1] = PLOT;
+  const shrubs = [[24.6, 54.2, 1.3], [46.4, 54.2, 1.3], ...[59.5, 62.5, 67.5, 70.5].map(y => [44.9, y, 1.0])];   // hedge along the play area, gap for the way in
+  for (let y = -24; y < 70; y += 12) shrubs.push([X1 - 2, y, 1.5]);                       // low hedge inside the compound wall
+  for (let y = -24; y < 78; y += 12) shrubs.push([X0 + 2, y, 1.5]);
+  for (let x = -6; x < 80; x += 12) shrubs.push([x, Y0 + 2, 1.5]);
+  return {
+    center: [32.5, 28],                      // plan point at the world origin
+    // plinth under the H (left wing, crossbar, right wing), the sit-out, the thinnai and the outbuilding
+    plinths: [[-0.375, -0.375, 23.375, 56.375], [23.375, 19.625, 47.625, 46], [23.375, 46, 47.625, 52], [47.625, -0.375, 71.375, 56.375],
+      [-6.4, -0.375, -0.375, 56.375], [-16.375, 81.625, 12.375, 108.375], [67.625, 83.125, 77.375, 110.375], [73.625, -29.375, 83.375, -19.625]],
+    // three steps down [x0, y0, x1, y1, dx, dy]: sit-out, thinnai front + side, service door into the courtyard garden,
+    // worker room door, shop / wash store / dog room onto the yard, outside bath (north-west)
+    steps: [[26.5, 52, 44.5, 53, 0, 1], [-6.4, 56.375, -0.375, 57.375, 0, 1], [-7.4, 28.6, -6.4, 32.4, -1, 0],
+      [46.625, 3.6, 47.625, 7.4, -1, 0], [-1.75, 80.625, 1.75, 81.625, 0, -1],
+      ...[[104.1, 107.1], [95.5, 98], [86.5, 89.5]].map(([a, b]) => [66.625, a, 67.625, b, -1, 0]), [72.625, -25.8, 73.625, -23.3, -1, 0]],
+    ramps: [[11.5, 56.375, 22.4, 0], [12.375, 101, 9.6, 90]],             // [x, y, width, deg]: porch → forecourt, garage → forecourt
+    paving: [[0.3, 63.9, 34, Y1 - 0.4, 'paver', 0.025], [34, 95, GATE.b, Y1 - 0.4, 'paver', 0.025], [36, 55.2, 44, Y1 - 0.4, 'stone', 0.03],
+      ...[[23.4, 52.1, 47.6, 55.9], [23.4, 0.1, 47.6, 19.6], [X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [71.4, -0.4, X1 - 0.4, Y1 - 0.4],
+        [X0 + 0.4, -0.4, -6.4, 81], [44, 56.4, 71.4, Y1 - 0.4]].map(r => [...r, 'lawn'])],
+    palms: [[-14, -12, 30, 0.10], [-14.5, 42, 28, -0.08], [10, -25, 31, -0.1], [60, -25.5, 29, 0.06], [-14.5, 70, 27, 0.12]],   // [x, y, height, lean]
+    shrubs,
+    floors: { thinnai: [[-6.4, 0, 0, 56.375]] },                         // floor finish carried out to the plinth edge
+    canopy: [-6.9, -0.6, -0.375, 56.9],                                   // RCC canopy over the thinnai
+    dims: [[-6.4, -6, -0.375, -6, 6.025, 5.6], [-0.375, -6, 23.375, -6, 23.75, 5.6], [23.375, -6, 47.625, -6, 24.25, 25.6],
+      [47.625, -6, 71.375, -6, 23.75, 5.6], [80, -0.375, 80, 56.375, 56.75, 8.6]],   // [ax, ay, bx, by, length, extension]
+    north: [81, 85],
+    frame: { whole: [-10, -3, 75, 60], plan: [-10, -7.5, 84, 71] },      // camera framing: street view, plan views
+    lamps: ['hall', 'family', 'dining', 'open_kitchen', 'foyer', 'sitout', 'porch', 'pooja', 'bed2_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
+  };
+})();
