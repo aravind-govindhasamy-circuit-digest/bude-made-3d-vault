@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { PLANS } from './plans.js';
 
 const query = new URLSearchParams(location.search);
@@ -174,7 +175,12 @@ const rboxGeo = (w, h, d, r) => cached(`r${w}|${h}|${d}|${r}`, () => {
   return g;
 });
 const cylGeo = (rt, rb, h, seg = 24) => cached(`c${rt}|${rb}|${h}|${seg}`, () => new THREE.CylinderGeometry(rt, rb, h, seg).translate(0, h / 2, 0));
-const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);    // base at y = 0
+const BOX6 = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);        // base at y = 0, one draw group per face
+// The same box with its faces in two draw groups, the four sides + bottom (material 0) and the top (material 2):
+// walls, steps and treads differ only on top, so each costs 2 draw calls instead of 6.
+const UNIT_BOX = BOX6.clone();
+UNIT_BOX.setIndex([0, 1, 3, 4, 5, 2].flatMap(f => [...BOX6.index.array.slice(f * 6, f * 6 + 6)]));
+UNIT_BOX.clearGroups(); UNIT_BOX.addGroup(0, 30, 0); UNIT_BOX.addGroup(30, 6, 2);
 const UNIT_CYL = new THREE.CylinderGeometry(1, 1, 1, 20).translate(0, 0.5, 0);
 
 function add(g, geo, mat, x = 0, y = 0, z = 0, ry = 0) {
@@ -508,7 +514,7 @@ const F = {
   },
   // Free-standing CNC jali facing the main door, console shelf on the door side.
   jali(g, { w = 4, h = 8 }) {
-    tall(g, w, h, 0.14, 0, 0, 0, M.jaliBox);
+    tall(g, w, h, 0.14, 0, 0, 0, M.jaliBox, BOX6);   // jali on the ±z faces: needs all six groups
     for (const s of [-1, 1]) tall(g, 0.25, h + 0.25, 0.3, s * (w / 2 + 0.12), 0, 0, M.woodDark);
     box(g, w - 0.6, 0.12, 1.0, 0, 2.6, 0.6, M.woodDark);
     for (const s of [-1, 1]) box(g, 0.1, 2.6, 0.8, s * (w / 2 - 0.5), 0, 0.6, M.woodDark);
@@ -691,6 +697,40 @@ const KEY_MODE = { ...Object.fromEntries(LEVELS.map(L => [L.key, L.key])), ...(L
 const shown = o => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
 const lineDrawn = o => { for (let p = o.parent; p; p = p.parent) if (p.userData.lines) return true; return false; };
 
+// A house is ~3k small meshes (chair legs, fronds, door arcs) and each one is a draw call. Once built, fold every
+// mesh that never changes on its own into one mesh per layer group + material. Meshes the viewer trims (wall cut),
+// picks (floors, walls) or tints (hover overlays) stay separate.
+function mergeStatic(layer, apart) {
+  layer.updateMatrixWorld(true);
+  const inv = layer.matrixWorld.clone().invert(), bins = new Map();
+  layer.traverse(o => {
+    if (!o.isMesh || apart.has(o) || Array.isArray(o.material) || !o.visible) return;
+    const k = [o.material.uuid, o.userData.cad?.uuid, o.castShadow, o.receiveShadow, !!o.userData.rug, !!o.userData.keep, o.renderOrder].join();
+    if (!bins.has(k)) bins.set(k, []);
+    bins.get(k).push(o);
+  });
+  const flat = (g, m) => {                       // same attribute set for every piece: non-indexed position / normal / uv
+    const x = g.index ? g.toNonIndexed() : g.clone();
+    for (const a of Object.keys(x.attributes)) if (!['position', 'normal', 'uv'].includes(a)) x.deleteAttribute(a);
+    if (!x.attributes.normal) x.computeVertexNormals();
+    if (!x.attributes.uv) x.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(x.attributes.position.count * 2), 2));
+    x.clearGroups();
+    return x.applyMatrix4(m);
+  };
+  for (const ms of bins.values()) {
+    if (ms.length < 2) continue;
+    const mats = ms.map(o => new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+    const geo = mergeGeometries(ms.map((o, i) => flat(o.geometry, mats[i])));
+    if (ms.some(o => o.geometry.userData.outline))  // CAD mode outlines rounded boxes as crisp boxes
+      geo.userData.outline = mergeGeometries(ms.map((o, i) => flat(o.geometry.userData.outline || o.geometry, mats[i])));
+    const m = new THREE.Mesh(geo, ms[0].material);
+    Object.assign(m, { castShadow: ms[0].castShadow, receiveShadow: ms[0].receiveShadow, renderOrder: ms[0].renderOrder });
+    Object.assign(m.userData, ms[0].userData);
+    ms.forEach(o => o.removeFromParent());
+    layer.add(m);
+  }
+}
+
 class Viewer {
   constructor() {
     this.el = document.getElementById('stage');
@@ -776,6 +816,9 @@ class Viewer {
     cutLevel = 0;
     this.buildConcrete(); this.buildDims(); this.buildVastu();
     if (SITE.roof) this.buildRoof();
+    const apart = new Set([...CUTS.flat().map(c => c.m), ...this.floorMeshes, ...this.wallMeshes]);
+    for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture])])
+      mergeStatic(g, apart);
   }
 
   /* ------------------------------------------------------------- site --- */
@@ -1654,7 +1697,7 @@ class Viewer {
     if (this.dirty) {
       this.dirty = false;
       if (this.shadows) { this.renderer.shadowMap.needsUpdate = true; this.shadows = false; }
-      // ponytail: ~2k draw calls with all floors; merge static furniture per material if phones struggle
+      // ponytail: ~560 draw calls on one floor, mostly cut-trimmed wall pieces; instance those if phones struggle
       this.renderer.render(this.scene, this.camera);
       this.updateHud();
     }
