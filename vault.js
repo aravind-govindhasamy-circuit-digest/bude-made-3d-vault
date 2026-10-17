@@ -28,6 +28,71 @@ const moods = [
 // Curated items for CAD, 3D printing & experiments
 const catalogItems = [
   {
+    id: 'arch-compact-duplex-lite',
+    title: 'Compact Duplex Lite',
+    category: 'architecture',
+    format: '3D BIM / HOME PLAN',
+    polys: '70k Plan Data',
+    date: 'Project 04',
+    tags: ['Architecture', 'Duplex', 'Skylight', 'Step-Free Bath', 'H-Plan'],
+    printSpecs: '2,958 sq.ft Carpet • 3 Bed • Outside Stair',
+    desc: 'Ground-floor parent suite with accessible bath, skylit reading corner, and exterior stair for independent rental.',
+    sceneKey: 'villa',
+    viewerUrl: 'projects/architecture/viewer/?plan=compact-duplex-lite'
+  },
+  {
+    id: 'arch-compact-duplex-villa',
+    title: 'Compact Duplex Villa',
+    category: 'architecture',
+    format: '3D BIM / HOME PLAN',
+    polys: '63k Plan Data',
+    date: 'Project 03',
+    tags: ['Architecture', 'Courtyard', 'OTS Pond', 'NBC Code'],
+    printSpecs: '2,958 sq.ft Carpet • −36% Cost Optimized',
+    desc: 'Central open-to-sky courtyard with lotus pond, natural cross-ventilation, and strict NBC clearance adherence.',
+    sceneKey: 'villa',
+    viewerUrl: 'projects/architecture/viewer/?plan=compact-duplex-villa'
+  },
+  {
+    id: 'arch-duplex-villa',
+    title: 'Duplex Villa (Grand H-Plan)',
+    category: 'architecture',
+    format: '3D BIM / HOME PLAN',
+    polys: '63k Plan Data',
+    date: 'Project 02',
+    tags: ['Architecture', 'Luxury Duplex', 'Home Theatre', 'Vastu'],
+    printSpecs: '4,651 sq.ft Carpet • 5 Balconies • Solar Deck',
+    desc: 'Grand H-shaped concrete duplex with private master suites, home theatre, games lounge, and rooftop terrace.',
+    sceneKey: 'villa',
+    viewerUrl: 'projects/architecture/viewer/?plan=duplex-villa'
+  },
+  {
+    id: 'arch-tropical-courtyard-villa',
+    title: 'Tropical Courtyard Villa',
+    category: 'architecture',
+    format: '3D CAD / STL / OPENSCAD',
+    polys: '10,800 Polys',
+    date: 'Project 01',
+    tags: ['Architecture', 'Kerala Vernacular', 'OpenSCAD', 'Printable STL'],
+    printSpecs: '4,053 sq.ft Carpet • 1:100 Scale STL Ready',
+    desc: 'Traditional Kerala tropical courtyard home with sloped roof, thinnai verandah, OpenSCAD CAD and 3D printable STL.',
+    sceneKey: 'villa',
+    viewerUrl: 'projects/architecture/viewer/?plan=tropical-courtyard-villa'
+  },
+  {
+    id: 'arch-integrated-homestead',
+    title: '70-Cent Agro-Homestead',
+    category: 'architecture',
+    format: 'MASTER SITE PLAN',
+    polys: '30k Master Plan',
+    date: 'Project 05',
+    tags: ['Permaculture', 'Agro-Homestead', 'Aquaculture', 'Solar 10kWp'],
+    printSpecs: '30,492 sq.ft Land • 6 Zones • 186% Calorie Surplus',
+    desc: 'Mechanized food & energy autonomous homestead with cattle dairy, 231kL fish pond, polyhouse, and living green wall.',
+    sceneKey: 'villa',
+    viewerUrl: 'projects/architecture/integrated-homestead-70cents/'
+  },
+  {
     id: 'cad-enclosure',
     title: 'Parametric Snap-Fit Box',
     category: 'cad',
@@ -386,6 +451,62 @@ function createNebulaScene() {
   return group;
 }
 
+// 5. Tropical Courtyard Villa (Architecture STL & Massing)
+function createVillaScene() {
+  const group = new THREE.Group();
+  const loader = new STLLoader();
+
+  // Temporary sleek massing while STL loads
+  const baseGeo = new THREE.BoxGeometry(4.2, 0.5, 3.8);
+  const baseMat = new THREE.MeshStandardMaterial({
+    color: 0x1e293b,
+    roughness: 0.6,
+    metalness: 0.2,
+    wireframe: state.isWireframe
+  });
+  const placeholder = new THREE.Mesh(baseGeo, baseMat);
+  placeholder.position.y = 0.25;
+  placeholder.castShadow = true;
+  placeholder.receiveShadow = true;
+  group.add(placeholder);
+
+  loader.load(
+    'projects/architecture/tropical-courtyard-villa/tropical_villa_printable_solid.stl',
+    (geometry) => {
+      group.remove(placeholder);
+      const material = new THREE.MeshStandardMaterial({
+        color: 0xe2e8f0,
+        roughness: 0.45,
+        metalness: 0.1,
+        wireframe: state.isWireframe
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.scale.set(0.019, 0.019, 0.019);
+
+      const box = new THREE.Box3().setFromObject(mesh);
+      const center = box.getCenter(new THREE.Vector3());
+      mesh.position.x = -center.x;
+      mesh.position.z = -center.z;
+      mesh.position.y = -box.min.y;
+
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+
+      updateModelStats(group, { x: 215, y: 55, z: 195 });
+    },
+    undefined,
+    (err) => {
+      console.warn('Fallback to procedural villa massing:', err);
+      updateModelStats(group, { x: 215, y: 55, z: 195 });
+    }
+  );
+
+  updateModelStats(group, { x: 215, y: 55, z: 195 });
+  return group;
+}
+
 function updateModelStats(group, manualMm = null) {
   let tris = 0;
   group.traverse((child) => {
@@ -440,6 +561,8 @@ function loadScene(sceneKey) {
     currentObject = createEnclosureScene();
   } else if (sceneKey === 'bracket') {
     currentObject = createBracketScene();
+  } else if (sceneKey === 'villa') {
+    currentObject = createVillaScene();
   } else if (sceneKey === 'crystal') {
     currentObject = createCrystalScene();
   } else if (sceneKey === 'nebula') {
@@ -636,11 +759,12 @@ function renderCatalog() {
           <span>•</span>
           <span>${item.date}</span>
         </div>
-        <button class="card-action-btn">Inspect in 3D</button>
+        ${item.viewerUrl ? `<a href="${item.viewerUrl}" class="card-action-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">Launch 3D Plan ↗</a>` : `<button class="card-action-btn">Inspect in 3D</button>`}
       </div>
     `;
 
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
       loadScene(item.sceneKey);
     });
 

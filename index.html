@@ -58,22 +58,22 @@
       </div>
 
       <div class="nav-actions">
-        <a href="viewer/" class="btn btn-primary" style="background: linear-gradient(135deg, #00e5a3, #00f2fe); color: #07090e; font-weight: 800; border: none; box-shadow: 0 0 15px rgba(0, 229, 163, 0.4);" title="Open Unified Dynamic 3D Home Architecture Viewer">
+        <a href="projects/architecture/viewer/" class="btn btn-primary" style="background: linear-gradient(135deg, #00e5a3, #00f2fe); color: #07090e; font-weight: 800; border: none; box-shadow: 0 0 15px rgba(0, 229, 163, 0.4);" title="Open Unified Dynamic 3D Home Architecture Viewer">
           🏛️ Dynamic Home Planner
         </a>
-        <a href="viewer/?plan=compact-duplex-lite" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Compact Duplex Lite in Dynamic Viewer">
+        <a href="projects/architecture/viewer/?plan=compact-duplex-lite" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Compact Duplex Lite in Dynamic Viewer">
           ✂️ Duplex Lite
         </a>
-        <a href="viewer/?plan=compact-duplex-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Compact Duplex in Dynamic Viewer">
+        <a href="projects/architecture/viewer/?plan=compact-duplex-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Compact Duplex in Dynamic Viewer">
           ✨ Compact Duplex
         </a>
-        <a href="viewer/?plan=duplex-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Duplex Villa in Dynamic Viewer">
+        <a href="projects/architecture/viewer/?plan=duplex-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Duplex Villa in Dynamic Viewer">
           🏠 Duplex Villa
         </a>
-        <a href="viewer/?plan=tropical-courtyard-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Tropical Villa in Dynamic Viewer">
+        <a href="projects/architecture/viewer/?plan=tropical-courtyard-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Tropical Villa in Dynamic Viewer">
           🌴 Tropical Villa
         </a>
-        <a href="projects/integrated-homestead-70cents/" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore 70-Cent Agro-Homestead">
+        <a href="projects/architecture/integrated-homestead-70cents/" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore 70-Cent Agro-Homestead">
           🌿 70¢ Homestead
         </a>
         <button id="btn-snapshot" class="btn btn-secondary" title="Capture High-Res Viewport Snapshot">
@@ -115,6 +115,9 @@
               </button>
               <button class="scene-btn" data-scene="bracket">
                 <span class="dot"></span> Fusion 360 Bracket
+              </button>
+              <button class="scene-btn" data-scene="villa">
+                <span class="dot"></span> Tropical Villa
               </button>
               <button class="scene-btn" data-scene="crystal">
                 <span class="dot"></span> Cyber Crystal
@@ -163,7 +166,7 @@
         <div class="catalog-header">
           <div class="catalog-title-row">
             <h2>Vault Index</h2>
-            <span class="catalog-count-pill" id="catalog-count">5 Items</span>
+            <span class="catalog-count-pill" id="catalog-count">10 Items</span>
           </div>
           <div class="search-box">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -171,6 +174,7 @@
           </div>
           <div class="category-filters" id="category-filters">
             <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="architecture">Architecture</button>
             <button class="filter-pill" data-filter="printing">3D Printing</button>
             <button class="filter-pill" data-filter="cad">CAD / Code</button>
             <button class="filter-pill" data-filter="experiments">Experiments</button>

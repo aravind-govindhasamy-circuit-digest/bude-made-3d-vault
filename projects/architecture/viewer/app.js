@@ -18,7 +18,7 @@ const query = new URLSearchParams(location.search);
 const META = PLANS.find(p => p.id === query.get('plan')) || PLANS[0];
 if (META.href) { location.replace(META.href); await new Promise(() => {}); }   // the homestead has its own viewer
 // ponytail: switching plans reloads the page; in-place teardown only if reload speed ever matters
-const P = await import(`../projects/${META.id}/plan.js`);
+const P = await import(`../${META.id}/plan.js`);
 
 const { FFL, WALL_H, DOOR_H, SLAB, RAIL_H, PARAPET_H, COLUMN, LEVELS, SITE, roomById } = P;
 const [CX, CY] = SITE.center;

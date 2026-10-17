@@ -1,0 +1,14 @@
+# ⚙️ Mechanical & Robotics Projects
+
+CAD engineering, robotics mechanisms, kinematic linkages, and high-precision assemblies.
+
+## 📐 Standards & Formats
+- **Master CAD**: Autodesk Fusion 360 archives (`.f3d`, `.f3z`)
+- **Solid Geometry**: Universal STEP solids (`.step` / `.stp`) for curved toolpaths in modern slicers
+- **Printable Parts**: High-resolution binary STL / 3MF
+- **Fasteners**: Standardized on ISO metric threads (M2.5, M3, M4, M5) and heat-set brass threaded inserts
+
+## 🗂️ Upcoming & Active Assemblies
+- **Robotic Servo Joint (M3 Tap)**: High-torque bracket mount with reinforced gussets.
+- **Cycloidal Gearbox**: Compact zero-backlash speed reducer for robotic articulation.
+- **Linear Rail Carriage**: Belt-driven MGN12H sliding block mount.
