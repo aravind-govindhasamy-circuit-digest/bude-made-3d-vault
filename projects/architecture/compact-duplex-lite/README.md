@@ -1,6 +1,6 @@
 # Compact Duplex Lite — four bedrooms, a south-east kitchen, an inside stair
 
-The [Compact Duplex Villa](../compact-duplex-villa/) with seven changes. Everything else is the same as the compact:
+The [Compact Duplex Villa](../compact-duplex-villa/) with eight changes. Everything else is the same as the compact:
 
 - the plot, outbuildings, outside bath and sump corner;
 - the H plan's front court, the structure grid and the Vastu fixes;
@@ -18,6 +18,8 @@ The room-by-room sizing reasons are in [the compact's README](../compact-duplex-
 6. Upstairs, the **game & theatre room sits over bedroom 3**, with its own door onto the studio terrace, so the
    **front balcony** runs on over the formal living.
 7. **Common toilets** stand on the studio terrace: a men's bath with a urinal, a ladies' bath, and a shared handwash.
+8. A **Chettinad finish** in blue and white: red-oxide floors, Athangudi tiles, kolam, wall paintings, and peacock and
+   elephant reliefs and statues at the front and back.
 
 ```bash
 npm start            # from the repo root, then open /projects/architecture/viewer/?plan=compact-duplex-lite
@@ -126,6 +128,41 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
   utility deck on the roof covers them.
 - **Vastu:** they are in the west and north-west of the house, out of the north-east and the south-west.
 
+### 8. Chettinad finish, blue and white
+
+- **Walls:** lime-white plaster with a 3' Chettinad-blue band at the base, inside and out. The plinth and the slab edges
+  are the same blue, so each floor reads as a blue line on the facade.
+- **Doors and windows:** blue doors, window frames and railings. The pillars on the thinnai, sit-out and balcony are
+  teak, as in Chettinad houses.
+- **Floors:**
+  - red oxide in every living room, bedroom, the kitchen, dining, lobbies, the stair and the upper lounge and studio;
+  - Athangudi tiles (blue rounds, red-oxide flowers on lime white) in the sit-out, the foyer and the pooja;
+  - pale blue anti-skid tiles in the baths.
+- **Kolam on the floor:** at the main door, on a red-oxide round, and in front of the pooja door.
+- **Wall paintings:**
+
+  | Where | Painting |
+  | --- | --- |
+  | Foyer, behind the lamp | Kolam panel, white on red oxide |
+  | Formal living, above the sofa | Tanjore-style: gold arch, gems, a brass lamp on a lotus |
+  | Family hall, above the oonjal | Chettinad fresco: blue scalloped border, medallion, vines |
+  | Dining | An elephant procession on the stair wall; a kolam panel on the pooja wall |
+  | Guest bedroom · bedroom 3 · bedroom 2 | Peacock · elephants · Chettinad fresco, above the bed heads |
+  | Master bedroom · upper lounge | Tanjore-style · a large kolam panel |
+
+- **Front (east):**
+  - a pair of white elephant statues with red-and-gold caparisons, on blue-banded pedestals at the front-court
+    corners beside the steps, facing the gate;
+  - elephant reliefs either side of the kitchen window;
+  - peacock reliefs either side of the formal living's window.
+- **Back (west):** elephant reliefs either side of bedroom 2's window, and a large peacock relief on the guest suite's
+  blank wall.
+- **Tulsi maadam:** it moves to the lawn north-east of the entrance, to make room for the elephants. It is still in the
+  north-east.
+- **In the viewer:** paintings and reliefs show where the walls stand full height. That means the Street, **Back** and
+  Isometric views, or with the wall cut raised to the top. At the default cut they are hidden, so nothing floats
+  above a sliced wall.
+
 ## Trade-offs to know
 
 - **No covered car space at the house.** The car parks on the open forecourt pad. A light carport over the pad, or a
@@ -192,6 +229,10 @@ Rooms that changed against the compact (sq.ft):
 **About ₹17–19 lakh more than the compact at a standard finish (₹22–25 L as drawn).** The inside stair, the stair
 cabin, the kitchen and the dining are in the house rate.
 
+**Chettinad finish, extra:** about ₹4–8 L, not in the totals above. That covers Athangudi tiles for the sit-out,
+foyer and pooja, an artist for the ten wall paintings, the six cast-and-painted reliefs and the elephant pair. Red
+oxide costs about the same as the vitrified tile it replaces.
+
 A fuller phase-wise plan, with separate budgets for each floor, the shop, the worker unit, the compound, plumbing,
 electricity, interiors and garden at three levels (Low, Medium, Premium), is in [BUDGET-PLAN.md](BUDGET-PLAN.md).
 
@@ -239,18 +280,22 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Ground floor](assets/images/compact-duplex-lite-g-plan3d.png) | ![First floor](assets/images/compact-duplex-lite-f-plan3d.png) |
 | **Ground floor, CAD** | **Roof terrace** |
 | ![Ground floor CAD](assets/images/compact-duplex-lite-g-cad.png) | ![Roof terrace](assets/images/compact-duplex-lite-t-plan3d.png) |
-| **Kitchen in the south-east, dining beside it** | **Inside stair on the south side** |
-| ![Kitchen and dining](assets/images/compact-duplex-lite-detail-kitchen.png) | ![Stair](assets/images/compact-duplex-lite-detail-stair.png) |
-| **Guest suite: lobby, bedroom, common bath** | **Outside bath, plot north-west** |
-| ![Guest suite](assets/images/compact-duplex-lite-detail-guest-suite.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
-| **Game room, common toilets and handwash** | **Front balcony over the formal living** |
-| ![Game room](assets/images/compact-duplex-lite-detail-game-room.png) | ![Balcony](assets/images/compact-duplex-lite-detail-balcony.png) |
-| **Upper lounge and reading corner** | **Bedroom 3 and its bath** |
-| ![Lounge](assets/images/compact-duplex-lite-detail-reading-corner.png) | ![Bedroom 3](assets/images/compact-duplex-lite-detail-bedroom3.png) |
-| **Step-free parents' bath** | **Skylight and utility deck on the roof** |
-| ![Parents' bath](assets/images/compact-duplex-lite-detail-parents-bath.png) | ![Skylight](assets/images/compact-duplex-lite-detail-skylight.png) |
-| **Floors lifted apart** | **Street, morning** |
-| ![Exploded stack](assets/images/compact-duplex-lite-all-iso.png) | ![Street](assets/images/compact-duplex-lite-day-street.png) |
+| **Street: peacock and elephant reliefs, the elephant pair** | **Back: elephant reliefs and the peacock** |
+| ![Street](assets/images/compact-duplex-lite-day-street.png) | ![Back](assets/images/compact-duplex-lite-day-back.png) |
+| **Entrance: Athangudi sit-out, kolam, elephants** | **Peacock reliefs and the Tanjore painting** |
+| ![Entrance](assets/images/compact-duplex-lite-detail-entrance.png) | ![Peacocks](assets/images/compact-duplex-lite-detail-paintings-living.png) |
+| **Paintings: fresco, Tanjore, elephant procession** | **Kitchen in the south-east, dining beside it** |
+| ![Paintings](assets/images/compact-duplex-lite-detail-paintings-family.png) | ![Kitchen and dining](assets/images/compact-duplex-lite-detail-kitchen.png) |
+| **Inside stair on the south side** | **Guest suite: lobby, bedroom, common bath** |
+| ![Stair](assets/images/compact-duplex-lite-detail-stair.png) | ![Guest suite](assets/images/compact-duplex-lite-detail-guest-suite.png) |
+| **Outside bath, plot north-west** | **Game room, common toilets and handwash** |
+| ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) | ![Game room](assets/images/compact-duplex-lite-detail-game-room.png) |
+| **Front balcony over the formal living** | **Upper lounge and reading corner** |
+| ![Balcony](assets/images/compact-duplex-lite-detail-balcony.png) | ![Lounge](assets/images/compact-duplex-lite-detail-reading-corner.png) |
+| **Bedroom 3 and its bath** | **Step-free parents' bath** |
+| ![Bedroom 3](assets/images/compact-duplex-lite-detail-bedroom3.png) | ![Parents' bath](assets/images/compact-duplex-lite-detail-parents-bath.png) |
+| **Skylight and utility deck on the roof** | **Floors lifted apart** |
+| ![Skylight](assets/images/compact-duplex-lite-detail-skylight.png) | ![Exploded stack](assets/images/compact-duplex-lite-all-iso.png) |
 
 ## Rule check
 
@@ -284,6 +329,12 @@ parents. The terrace parapets are 3'-6" here too.
   - a skylight over the lounge at the centre;
   - the tulsi maadam outdoors in the east;
   - no pond.
+- **Chettinad finish:**
+  - the palette, the blue dado and Athangudi floors are in place;
+  - every painting and relief hangs on a real wall face, facing out of it, clear of doors, windows and columns;
+  - a kolam lies at the main door;
+  - the elephant pair faces the street;
+  - the front and back walls each carry a peacock and an elephant relief.
 - **Room list and sizes:**
   - the room list is the duplex's, minus the OTS, the car porch and the two kitchens, plus bedroom 3, the wash area,
     the common toilets, the kitchen and the guest suite;
@@ -297,7 +348,7 @@ The check prints the schedule side by side with the compact.
 | File | |
 | --- | --- |
 | `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-lite`](../viewer/?plan=compact-duplex-lite) |
-| `plan.js` | Plot, rooms, doors, windows, furniture, the dog-legged stair, derived geometry and the viewer's `SITE` block |
+| `plan.js` | Plot, rooms, doors, windows, furniture and art, the dog-legged stair, the Chettinad `THEME`, derived geometry and the viewer's `SITE` block |
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
 | `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
 | `assets/images/` | The renders above |

@@ -34,7 +34,7 @@ const catalogItems = [
     format: '3D BIM / HOME PLAN',
     polys: '70k Plan Data',
     date: 'Project 04',
-    tags: ['Architecture', 'Duplex', 'Skylight', 'Step-Free Bath', 'H-Plan'],
+    tags: ['Architecture', 'Duplex', 'Chettinad', 'Skylight', 'Step-Free Bath', 'H-Plan'],
     printSpecs: '3,722 sq.ft Carpet • 4 Bed • Inside Stair',
     desc: 'Ground-floor parent suite with accessible bath, Vastu south-east kitchen, inside stair, guest suite and a skylit reading corner.',
     sceneKey: 'villa',

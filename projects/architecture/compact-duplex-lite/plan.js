@@ -53,6 +53,22 @@ export const DIR = { '+x': 'North', '-x': 'South', '+y': 'East', '-y': 'West' };
 
 export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Service', 'Suite 2', 'Bedroom 3', 'Guest Suite', 'Master Suite', 'Circulation', 'Work & Leisure', 'Terrace', 'Utilities', 'Outbuilding', 'Sump Corner'];
 
+// Chettinad palette for the shared viewer (other plans stay grey): lime-white walls with a 3' Chettinad-blue dado inside
+// and out, blue doors, window frames, plinth and slab bands, teak timber, indigo fabrics, mustard rugs with blue borders,
+// brass lamps; red-oxide floors (the 'oxide' finish), Athangudi tiles at the entrance and the pooja (their own colours).
+const BLUE = 0x1f4f9c;
+export const THEME = {
+  colors: {
+    wallSide: 0xf6f3ea, door: BLUE, plinth: BLUE,
+    woodDark: 0x5b3a1f, woodMid: 0x8a5a2b, woodLight: 0xc49a6c,
+    fabricDark: 0x23396b, fabric: 0x3d5c9c, linen: 0xfbfaf6, linenGrey: 0xe8e2d4,
+    rug: 0xd9a441, rugBorder: BLUE, cabinet: 0xf3efe6, brass: 0xc9a14a, brassIn: 0xc9a14a,
+    leaf: 0x4e7d3c, palmLeaf: 0x6a9a48, trunk: 0x6b4c31, pot: 0xa5532e, soil: 0x6b4a32,
+  },
+  floors: { oxide: 0xb5453a, wet: 0xe4effc, stone: 0xfff1dc, paver: 0xf5c79a, lawn: 0x9fd47a, roof: 0xf0a58a, deck: 0xe0a878, carpet: 0x8fa6d8 },
+  dado: { h: 3, color: BLUE },
+};
+
 // Dog-legged stair (see stairPlan): per storey two flights of 9 treads (10") and 10 risers (6.6"), 3'-5½" wide.
 export const STAIR = { rooms: ['stairs', 'stair_upper'], riser: 0.55, treads: 9, tread: 10 / 12 };
 
@@ -72,46 +88,46 @@ export const ROOMS = [
     notes: ['Raised verandah along the whole left (south) side',
       'Flat concrete canopy on seven timber-clad pillars, bench between them',
       'The kitchen\'s service door opens onto its front end; steps down to the forecourt'] },
-  { id: 'sitout', name: 'Sit-out', local: 'முகப்பு', level: 0, group: 'Arrival', outdoor: true, floor: 'stone',
+  { id: 'sitout', name: 'Sit-out', local: 'முகப்பு', level: 0, group: 'Arrival', outdoor: true, floor: 'athangudi',
     rects: [[19.5, 36, 41.25, 41.5]], label: [31.6, 39.7],
     notes: ['Covered verandah inside the front court of the H',
       'Footwear stays here: shoe cabinet beside the main door',
       'The car parks on the forecourt pad (the porch is now the kitchen); the second car is in the garage'] },
-  { id: 'foyer', name: 'Entrance Foyer', level: 0, group: 'Arrival', floor: 'marble',
+  { id: 'foyer', name: 'Entrance Foyer', level: 0, group: 'Arrival', floor: 'athangudi',
     rects: [[33, 29, 41.25, 36]], label: [38.9, 30.9], labelW: 4.2,
     notes: ['The only front door. A jali screen stands 3\'-6" inside it,',
       'so nothing of the family hall shows from the doorway',
       'Right → formal living. Round the screen → family hall'] },
 
   // ---- Living --------------------------------------------------------------
-  { id: 'hall', name: 'Formal Living', local: 'வரவேற்பறை', level: 0, group: 'Living', floor: 'tile',
+  { id: 'hall', name: 'Formal Living', local: 'வரவேற்பறை', level: 0, group: 'Living', floor: 'oxide',
     rects: [[41.25, 32.25, 57.5, 46]], label: [49.4, 44.7], labelScale: 0.95,
     notes: ['Guest living in the north-east wing, off the foyer only',
       'A dead end by design: no door to the family hall, stairs or bedrooms',
       'Sofa set for six; windows east, north and onto the front court'] },
-  { id: 'family', name: 'Family Hall', local: 'கூடம்', level: 0, group: 'Living', floor: 'tile',
+  { id: 'family', name: 'Family Hall', local: 'கூடம்', level: 0, group: 'Living', floor: 'oxide',
     rects: [[19.5, 13.75, 41.25, 29], [26, 29, 33, 36]], label: [35.6, 25.6], labelW: 7,
     notes: ['The heart of the house: an oonjal (swing) where the compact\'s stair was',
       'TV wall beside the door to bedroom 3; a wide jali window onto the sit-out by the reading nook',
       'Pooja, bedroom 3, the guest lobby and the bedroom lobby (to the stair, dining and kitchen) open off it'] },
-  { id: 'pooja', name: 'Pooja Room', local: 'பூஜை அறை', level: 0, group: 'Living', floor: 'marble',
+  { id: 'pooja', name: 'Pooja Room', local: 'பூஜை அறை', level: 0, group: 'Living', floor: 'athangudi',
     rects: [[19.5, 29, 26, 36]], label: [22.8, 30.6], labelScale: 0.62,
     notes: ['Opens off the family hall, east zone of the house',
       'Altar on the east wall: you face east while praying',
       'Lounge above it, no bathroom beside or above'] },
-  { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'tile',
+  { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'oxide',
     rects: [[0, 29, 19.5, 37.5]], label: [13.6, 34.6], labelW: 6,
     notes: ['Where the car porch was: a 6–8 seater beside the kitchen, windows south onto the thinnai',
       'A 5\' opening into the kitchen: serve straight across',
       'Opens off the bedroom lobby; hand-wash basin on the stair wall'] },
 
   // ---- Kitchen (south-east corner: Agni, the Vastu place for fire) ------------
-  { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'tile',
+  { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'oxide',
     rects: [[0, 37.5, 19.5, 46]], label: [9.7, 41.6], labelW: 6,
     notes: ['South-east corner of the house (Agni): the hob in the kitchen\'s own south-east corner, the cook faces east',
       'Sink in its north-east under the north window, fridge in its south-west; chimney over the hob',
       'Service door onto the thinnai; porch terrace above — never a bathroom'] },
-  { id: 'store', name: 'Store', local: 'களஞ்சியம்', level: 0, group: 'Kitchen', floor: 'tile',
+  { id: 'store', name: 'Store', local: 'களஞ்சியம்', level: 0, group: 'Kitchen', floor: 'oxide',
     rects: [[35, 7, 41.25, 13.75]], label: [38.6, 11.0], labelScale: 0.6,
     notes: ['Household and bulk-grain store where the service court was: 6\' of racks and a row of grain sacks',
       'Door from the guest lobby; the day-to-day pantry is under the stair landing',
@@ -127,21 +143,21 @@ export const ROOMS = [
       'The ladies\' bath stands on it upstairs (wet over wet)'] },
 
   // ---- Service -------------------------------------------------------------
-  { id: 'lobby', name: 'Bedroom Lobby', level: 0, group: 'Service', floor: 'tile',
+  { id: 'lobby', name: 'Bedroom Lobby', level: 0, group: 'Service', floor: 'oxide',
     rects: [[15.5, 21.125, 19.5, 29]], label: [17.5, 25.1], labelRot: 90, labelScale: 0.45, labelW: 6,
     notes: ['Arch from the family hall keeps bedroom 2 out of sight',
       'Doors to the suite 2 wardrobe, the stair and the dining'] },
-  { id: 'stairs', name: 'Staircase', local: 'மாடிப்படி', level: 0, group: 'Circulation', floor: 'tile',
+  { id: 'stairs', name: 'Staircase', local: 'மாடிப்படி', level: 0, group: 'Circulation', floor: 'oxide',
     rects: [[0, 21.125, 15.5, 29]], label: [7.6, 25.1], labelScale: 0.45, labelW: 6,
     notes: ['Inside the house on the south side (Yama zone, where Vastu wants the stair); none in the centre or north-east',
       'Dog-legged and clockwise: up south from the lobby, right across the landing on the south wall, back north',
       '20 risers of 6.6" a storey, 10" treads, 3\'-5½" flights; pantry shelves under the top landing'] },
 
   // ---- Suite 2 (ground floor, south-west) ----------------------------------
-  { id: 'bed2_bed', name: 'Bedroom 2', local: 'படுக்கையறை', level: 0, group: 'Suite 2', floor: 'wood', bedroom: true,
+  { id: 'bed2_bed', name: 'Bedroom 2', local: 'படுக்கையறை', level: 0, group: 'Suite 2', floor: 'oxide', bedroom: true,
     rects: [[0, 0, 14.125, 12.625]], label: [10.0, 10.4], labelW: 4.2,
     notes: [...SUITE_NOTES.bed.slice(0, 2), 'Ground-floor suite for parents: no stairs to climb, step-free bath'] },
-  { id: 'bed2_wardrobe', name: 'Suite 2 Wardrobe', level: 0, group: 'Suite 2', floor: 'wood',
+  { id: 'bed2_wardrobe', name: 'Suite 2 Wardrobe', level: 0, group: 'Suite 2', floor: 'oxide',
     rects: [[14.125, 0, 19.5, 21.125]], label: [15.7, 10.6], labelRot: 90, labelScale: 0.8, notes: SUITE_NOTES.wardrobe },
   { id: 'bed2_bath', name: 'Suite 2 Bath', local: 'குளியலறை', level: 0, group: 'Suite 2', floor: 'wet',
     rects: [[0, 12.625, 14.125, 21.125]], label: [7.0, 13.45], labelScale: 0.55, labelW: 9,
@@ -150,7 +166,7 @@ export const ROOMS = [
       'WC cubicle and twin-basin dry vanity as in the master; directly below the master bath'] },
 
   // ---- Bedroom 3 (ground floor, where the rear-court pond was) ---------------
-  { id: 'bed3_bed', name: 'Bedroom 3', local: 'படுக்கையறை', level: 0, group: 'Bedroom 3', floor: 'wood', bedroom: true,
+  { id: 'bed3_bed', name: 'Bedroom 3', local: 'படுக்கையறை', level: 0, group: 'Bedroom 3', floor: 'oxide', bedroom: true,
     rects: [[19.5, 0, 29.5, 13.75], [29.5, 7, 35, 13.75]], label: [25.6, 12.3], labelW: 5.6,
     notes: ['Third bedroom, built in the rear court where the lotus pond was',
       'Queen bed head-to-south, study desk under the west window, wardrobe; door from the family hall',
@@ -160,15 +176,15 @@ export const ROOMS = [
     notes: ['Shower, WC and basin', 'Windows onto the back garden; shares no wall with the kitchen, utility or pooja'] },
 
   // ---- Guest suite (north / north-west, where the two kitchens and the dining were) ----
-  { id: 'guest_bed', name: 'Guest Bedroom', local: 'விருந்தினர் அறை', level: 0, group: 'Guest Suite', floor: 'wood', bedroom: true,
+  { id: 'guest_bed', name: 'Guest Bedroom', local: 'விருந்தினர் அறை', level: 0, group: 'Guest Suite', floor: 'oxide', bedroom: true,
     rects: [[41.25, 18.5, 57.5, 32.25]], label: [50.4, 21.4], labelW: 6,
     notes: ['Where the dining was: queen bed head-to-south, wardrobe, two north windows',
       'Entered from the guest lobby, not straight off the family hall', 'Work studio above'] },
-  { id: 'guest_lobby', name: 'Guest Lobby', level: 0, group: 'Guest Suite', floor: 'tile',
+  { id: 'guest_lobby', name: 'Guest Lobby', level: 0, group: 'Guest Suite', floor: 'oxide',
     rects: [[41.25, 8.5, 57.5, 18.5]], label: [48.4, 11.6], labelW: 6,
     notes: ['Where the open kitchen was: wardrobe and a study desk under the north window',
       'Door from the family hall; doors to the guest bedroom, the common bath, the linen store, the utility and the store'] },
-  { id: 'linen', name: 'Linen Store', level: 0, group: 'Guest Suite', floor: 'tile',
+  { id: 'linen', name: 'Linen Store', level: 0, group: 'Guest Suite', floor: 'oxide',
     rects: [[47.75, 0, 51.5, 8.5]], label: [49.6, 4.3], labelRot: 90, labelScale: 0.45,
     notes: ['Shelving for linen, luggage and seasonal things', 'Off the guest lobby (it was upstairs where the stair now lands)'] },
   { id: 'common_bath', name: 'Common Bath', local: 'குளியலறை', level: 0, group: 'Guest Suite', floor: 'wet',
@@ -237,31 +253,31 @@ export const ROOMS = [
 
   // ═══════════════════════════ FIRST FLOOR ════════════════════════════════
   // ---- Master suite (above suite 2, same walls) ---------------------------
-  { id: 'master_bed', name: 'Master Bedroom', local: 'படுக்கையறை', level: 1, group: 'Master Suite', floor: 'wood', bedroom: true,
+  { id: 'master_bed', name: 'Master Bedroom', local: 'படுக்கையறை', level: 1, group: 'Master Suite', floor: 'oxide', bedroom: true,
     rects: [[0, 0, 14.125, 12.625]], label: [10.0, 10.4], labelW: 4.2,
     notes: [...SUITE_NOTES.bed, 'Its walls stand on the walls of bedroom 2 below'] },
-  { id: 'master_wardrobe', name: 'Walk-in Wardrobe', level: 1, group: 'Master Suite', floor: 'wood',
+  { id: 'master_wardrobe', name: 'Walk-in Wardrobe', level: 1, group: 'Master Suite', floor: 'oxide',
     rects: [[14.125, 0, 19.5, 21.125]], label: [15.7, 10.6], labelRot: 90, labelScale: 0.8, notes: SUITE_NOTES.wardrobe },
   { id: 'master_bath', name: 'Master Bath', local: 'குளியலறை', level: 1, group: 'Master Suite', floor: 'wet',
     rects: [[0, 12.625, 14.125, 21.125]], label: [7.0, 13.7], labelScale: 0.7, labelW: 9,
     notes: [...SUITE_NOTES.bath, 'Directly above the suite 2 bath'] },
 
   // ---- Circulation ---------------------------------------------------------
-  { id: 'stair_upper', name: 'Stairwell', level: 1, group: 'Circulation', floor: 'tile',
+  { id: 'stair_upper', name: 'Stairwell', level: 1, group: 'Circulation', floor: 'oxide',
     rects: [[0, 21.125, 15.5, 29]], floorRects: [[11.375, 21.125, 15.5, 29]], label: [13.4, 25.1], labelRot: 90, labelScale: 0.42, labelW: 5,
     notes: ['The stair arrives on a landing over its foot, beside the upper lobby',
       'The same dog-leg climbs on to the roof cabin'] },
-  { id: 'upper_lobby', name: 'Upper Lobby', level: 1, group: 'Circulation', floor: 'wood',
+  { id: 'upper_lobby', name: 'Upper Lobby', level: 1, group: 'Circulation', floor: 'oxide',
     rects: [[15.5, 21.125, 19.5, 29]], label: [17.5, 25.1], labelRot: 90, labelScale: 0.45, labelW: 6,
     notes: ['Top of the stair: arch to the lounge, door to the master suite', 'Door out to the porch terrace'] },
-  { id: 'lounge', name: 'Upper Lounge', level: 1, group: 'Work & Leisure', floor: 'wood',
+  { id: 'lounge', name: 'Upper Lounge', level: 1, group: 'Work & Leisure', floor: 'oxide',
     rects: [[19.5, 13.75, 41.25, 36]], label: [32.6, 30.4],
     notes: ['Family lounge and library; a reading corner under a glass skylight where the OTS courtyard was',
       'Arch to the upper lobby and the stair; doors onto the balcony and the studio terrace',
       'Above the pooja, foyer and family hall'] },
 
   // ---- Work, leisure + terraces --------------------------------------------
-  { id: 'studio', name: 'Work Studio', level: 1, group: 'Work & Leisure', floor: 'wood',
+  { id: 'studio', name: 'Work Studio', level: 1, group: 'Work & Leisure', floor: 'oxide',
     rects: [[41.25, 18.5, 57.5, 32.25]], label: [49.2, 29.2], labelW: 6.6,
     notes: ['Private work room: same size as the game & theatre room',
       'Desk faces north (Kubera — the Vastu direction for work and money)',
@@ -296,7 +312,7 @@ export const ROOMS = [
       'Kitchen-garden grow beds'] },
 
   // ═══════════════════════════ ROOF TERRACE ═══════════════════════════════
-  { id: 'stair_roof', name: 'Stair Cabin', level: 2, group: 'Utilities', floor: 'tile',
+  { id: 'stair_roof', name: 'Stair Cabin', level: 2, group: 'Utilities', floor: 'oxide',
     rects: [[0, 21.125, 15.5, 29]], floorRects: [[11.375, 21.125, 15.5, 29]], label: [13.4, 25.1], labelRot: 90, labelScale: 0.42, labelW: 5,
     notes: ['Stair head-room (mumty) with a door onto the solar deck', 'Heavy in the south, as Vastu prefers'] },
   { id: 'roof_solar', name: 'Solar Deck', level: 2, group: 'Utilities', outdoor: true, floor: 'roof',
@@ -587,8 +603,33 @@ export const FURNITURE = [
   // Car on the forecourt pad, where the porch ramp was
   yard({ t: 'car', x: 9.8, y: 58, rot: 180 }),
 
-  // Tulsi maadam in the front court, in the east, beside the formal living's court window
-  yard({ t: 'tulsi', x: 39.3, y: 43.6 }),
+  // Tulsi maadam on the lawn north-east of the entrance (Vastu: north-east), in open sun
+  yard({ t: 'tulsi', x: 40.5, y: 49.0 }),
+
+  // ── Chettinad art ──
+  // Kolam on the floor: at the main door, and in front of the pooja door
+  { level: 0, t: 'kolam', x: 35.3, y: 38.7, r: 1.5 },
+  { level: 0, t: 'kolam', x: 22.75, y: 27.5, r: 1.0 },
+  // A pair of elephant statues on pedestals at the front-court corners, beside the steps, facing the gate
+  yard({ t: 'elephant', x: 21.7, y: 43.9 }), yard({ t: 'elephant', x: 39.2, y: 43.9 }),
+  // Paintings (mural: w × h at y0 above the floor, back on the wall face; rot = the way it faces)
+  { level: 0, t: 'mural', art: 'kolam', x: 39.0, y: 29.3, w: 2.6, h: 2.6, y0: 4.0 },                   // foyer, behind the lamp
+  { level: 0, t: 'mural', art: 'tanjore', x: 49.4, y: 32.55, w: 3.2, h: 3.6, y0: 3.6 },                // formal living, above the sofa
+  { level: 0, t: 'mural', art: 'chettinad', x: 19.8, y: 17.4, w: 5, h: 3.2, y0: 4.2, rot: 90 },         // family hall, above the oonjal
+  { level: 0, t: 'mural', art: 'elephant', x: 6.6, y: 29.3, w: 4.4, h: 2.4, y0: 4.0 },                 // dining, on the stair wall
+  { level: 0, t: 'mural', art: 'kolam', x: 19.2, y: 32.6, w: 2.8, h: 2.8, y0: 4.0, rot: 270 },          // dining, on the pooja wall
+  { level: 0, t: 'mural', art: 'peacock', x: 41.55, y: 25.4, w: 3.6, h: 3.0, y0: 4.2, rot: 90 },        // guest bedroom, above the bed
+  { level: 0, t: 'mural', art: 'elephant', x: 19.8, y: 7.6, w: 3.6, h: 2.2, y0: 4.2, rot: 90 },         // bedroom 3, above the bed
+  { level: 0, t: 'mural', art: 'chettinad', x: 0.425, y: 6.2, w: 3.6, h: 2.6, y0: 4.2, rot: 90 },       // bedroom 2, above the bed
+  // Front (east) wall: elephant reliefs either side of the kitchen window, peacocks either side of the formal living's
+  { level: 0, t: 'relief', art: 'elephant', x: 3.9, y: 46.385, w: 4.4, h: 3.6, y0: 2.6, face: 1 },
+  { level: 0, t: 'relief', art: 'elephant', x: 15.6, y: 46.385, w: 4.4, h: 3.6, y0: 2.6, face: -1 },
+  { level: 0, t: 'relief', art: 'peacock', x: 44.1, y: 46.385, w: 4, h: 4.2, y0: 2.4, face: 1 },
+  { level: 0, t: 'relief', art: 'peacock', x: 54.7, y: 46.385, w: 4, h: 4.2, y0: 2.4, face: -1 },
+  // Back (west) wall: elephants either side of bedroom 2's window, a peacock on the guest suite's blank wall
+  { level: 0, t: 'relief', art: 'elephant', x: 2.6, y: -0.385, w: 3.8, h: 3.2, y0: 2.6, face: -1, rot: 180 },
+  { level: 0, t: 'relief', art: 'elephant', x: 11.5, y: -0.385, w: 3.8, h: 3.2, y0: 2.6, face: 1, rot: 180 },
+  { level: 0, t: 'relief', art: 'peacock', x: 54.5, y: -0.385, w: 4.4, h: 4.2, y0: 2.4, face: 1, rot: 180 },
 
   // Outbuilding: garage, store, worker unit
   { level: 0, t: 'car', x: 2, y: 101, rot: 270 },
@@ -627,6 +668,8 @@ export const FURNITURE = [
 
   // ══ First floor ══
   ...SUITE(1), ...BATH4(1),
+  { level: 1, t: 'mural', art: 'tanjore', x: 0.425, y: 6.2, w: 3, h: 3.4, y0: 4.0, rot: 90 },           // master bedroom, above the bed
+  { level: 1, t: 'mural', art: 'kolam', x: 40.95, y: 25.4, w: 4.4, h: 4.0, y0: 3.4, rot: 270 },         // upper lounge, north wall
 
   // Upper lounge: reading corner under the skylight (where the OTS courtyard was)
   { level: 1, t: 'armchair', x: 32.2, y: 17.4, rot: 90 }, { level: 1, t: 'armchair', x: 36.2, y: 17.4, rot: 270 },
@@ -963,7 +1006,7 @@ export function roomSize(room) {
 // =============================================================================
 export const SITE = (() => {
   const [X0, Y0, X1, Y1] = PLOT;
-  const shrubs = [[21.8, 44.0, 1.0], ...[59.5, 62.5, 67.5, 70.5].map(y => [44.9, y, 1.0])];   // hedge along the play area, gap for the way in
+  const shrubs = [59.5, 62.5, 67.5, 70.5].map(y => [44.9, y, 1.0]);   // hedge along the play area, gap for the way in
   for (let y = -24; y < 70; y += 12) shrubs.push([X1 - 2, y, 1.5]);                       // low hedge inside the compound wall
   for (let y = -24; y < 78; y += 12) shrubs.push([X0 + 2, y, 1.5]);
   for (let x = -6; x < 80; x += 12) shrubs.push([x, Y0 + 2, 1.5]);

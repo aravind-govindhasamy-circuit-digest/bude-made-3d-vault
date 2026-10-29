@@ -90,6 +90,18 @@ const FINISH = {
   pebble: { ft: 3, draw: noiseTex(196, 90, 12000) },               // courtyard pebbles
   soft: { ft: 4, draw: (g, w, h) => { noiseTex(206, 26, 6000)(g, w, h); g.fillStyle = 'rgba(0,0,0,0.13)'; g.fillRect(0, h / 2 - 1, w, 2); g.fillRect(w / 2 - 1, 0, 2, h); } },   // rubber play tiles
   sand: { ft: 3, draw: noiseTex(226, 30, 9000) },
+  athangudi: { ft: 2, draw: (g, w) => {                             // hand-made Athangudi tiles, 1' square: blue rounds at the
+    const t = w / 2;                                                 // joints, a red-oxide flower in each tile (the one coloured finish)
+    g.fillStyle = '#f2ede0'; g.fillRect(0, 0, w, w);
+    for (const [x, y] of [[0, 0], [t, 0], [0, t], [t, t]]) {
+      g.fillStyle = '#1f4f9c';
+      for (const [cx, cy] of [[x, y], [x + t, y], [x, y + t], [x + t, y + t]]) { g.beginPath(); g.arc(cx, cy, t * 0.3, 0, 7); g.fill(); }
+      g.fillStyle = '#a8402c';
+      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2; g.beginPath(); g.ellipse(x + t / 2 + Math.cos(a) * t * 0.17, y + t / 2 + Math.sin(a) * t * 0.17, t * 0.17, t * 0.08, a, 0, 7); g.fill(); }
+      g.fillStyle = '#d9a441'; g.beginPath(); g.arc(x + t / 2, y + t / 2, t * 0.07, 0, 7); g.fill();
+      g.fillStyle = '#d6ccb6'; g.fillRect(x, y, t, 1.5); g.fillRect(x, y, 1.5, t);
+    }
+  } },
 };
 const finishTex = {};
 function finish(key) {
@@ -164,6 +176,147 @@ M.treads = [M.treadSide, M.treadSide, M.treadTop, M.treadSide, M.treadSide, M.tr
 M.cadWalls = Array(6).fill(M.cadBlack);
 M.cadSillH = [M.cadBlack, M.cadBlack, M.sillH[2], M.cadBlack, M.cadBlack, M.cadBlack];
 M.cadSillV = [M.cadBlack, M.cadBlack, M.sillV[2], M.cadBlack, M.cadBlack, M.cadBlack];
+
+// Optional palette a plan can ship (plan.js THEME): recolour shared materials, tint floor finishes (the tint multiplies
+// over the grey texture) and paint a dado band. Plans without one stay grey.
+const THEME = P.THEME || {};
+for (const [k, hex] of Object.entries(THEME.colors || {})) M[k].color.setHex(hex);
+const finishMat = (key, rough) => std(THEME.floors?.[key] ?? 0xffffff, rough, 0, { map: finish(key) });
+if (THEME.dado) {
+  const d = std(THEME.dado.color, 0.92);
+  M.dado = [d, d, M.wallTop, d, d, d];
+  M.dadoSillH = [d, d, M.sillH[2], d, d, d];
+  M.dadoSillV = [d, d, M.sillV[2], d, d, d];
+}
+
+/* =================================================================== art == */
+// Chettinad art for themed plans: kolam, wall paintings, elephant and peacock statues and reliefs.
+Object.assign(M, {
+  statue: std(0xf1ede4, 0.65), slate: std(0x6e7787, 0.8), gold: std(0xd4a640, 0.35, 0.7), caparison: std(0xa8232b, 0.8),
+  peacockBlue: std(0x1a5bb5, 0.45, 0.1), peacockGreen: std(0x2f8f5b, 0.6, 0, { side: THREE.DoubleSide }),
+  fanBack: std(0x1f6b4a, 0.75, 0, { side: THREE.DoubleSide }),
+  kolam: std(0xffffff, 0.9, 0, { alphaTest: 0.5, map: canvasTexture(256, 256, (g, w) => {   // white lines on a red-oxide round
+    g.fillStyle = '#8e3424'; g.beginPath(); g.arc(w / 2, w / 2, w / 2, 0, 7); g.fill();
+    drawKolam(g, w, '#ffffff');
+  }, false) }),
+});
+
+// Pulli kolam: a 5 × 5 dot grid, a diamond round every other dot, eight petals round the centre, a ring to close it.
+function drawKolam(g, s, ink) {
+  const n = 5, d = s / (n + 1), c = s / 2;
+  g.strokeStyle = g.fillStyle = ink; g.lineWidth = s / 80; g.lineCap = g.lineJoin = 'round';
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
+    const x = i * d, y = j * d;
+    g.beginPath(); g.arc(x, y, s / 110, 0, 7); g.fill();
+    if ((i + j) % 2) continue;
+    g.beginPath(); g.moveTo(x, y - d * 0.7); g.lineTo(x + d * 0.7, y); g.lineTo(x, y + d * 0.7); g.lineTo(x - d * 0.7, y); g.closePath(); g.stroke();
+  }
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.beginPath(); g.ellipse(c + Math.cos(a) * d * 1.55, c + Math.sin(a) * d * 1.55, d * 0.85, d * 0.38, a, 0, 7); g.stroke(); }
+  g.beginPath(); g.arc(c, c, c - g.lineWidth, 0, 7); g.stroke();
+}
+const frameBand = (g, W, H, color, k = 0.06) => {
+  const b = Math.min(W, H) * k;
+  g.fillStyle = color; g.fillRect(0, 0, W, b); g.fillRect(0, H - b, W, b); g.fillRect(0, 0, b, H); g.fillRect(W - b, 0, b, H);
+  return b;
+};
+// Elephant in profile, feet at (x, y), facing dir (±1); s = body length in px (drawn in a 100-unit box).
+function drawElephant2D(g, x, y, s, dir) {
+  g.save(); g.translate(x, y); g.scale(dir * s / 100, s / 100);
+  g.fillStyle = g.strokeStyle = '#5d6b80'; g.lineCap = 'round';
+  g.beginPath(); g.ellipse(0, -40, 42, 25, 0, 0, 7); g.fill();                                  // body
+  for (const lx of [-28, -12, 14, 28]) g.fillRect(lx - 6, -30, 12, 30);                          // legs
+  g.beginPath(); g.ellipse(42, -48, 17, 18, 0, 0, 7); g.fill();                                  // head
+  g.lineWidth = 9; g.beginPath(); g.moveTo(54, -42); g.quadraticCurveTo(66, -20, 58, -6); g.quadraticCurveTo(54, 0, 62, -4); g.stroke();   // trunk
+  g.fillStyle = '#4b576a'; g.beginPath(); g.ellipse(34, -48, 9, 13, 0, 0, 7); g.fill();           // ear
+  g.strokeStyle = '#f4efe2'; g.lineWidth = 3; g.beginPath(); g.moveTo(52, -34); g.quadraticCurveTo(60, -28, 64, -32); g.stroke();   // tusk
+  g.fillStyle = '#a8232b'; g.fillRect(-22, -66, 40, 32);                                         // caparison
+  g.fillStyle = '#d4a640'; g.fillRect(-22, -36, 40, 4);
+  for (let i = -19; i < 18; i += 6) { g.beginPath(); g.arc(i, -30, 2, 0, 7); g.fill(); }        // gold fringe
+  g.beginPath(); g.ellipse(48, -56, 5, 9, 0, 0, 7); g.fill();                                    // forehead plate
+  g.restore();
+}
+// Peacock displaying, feet at (x, y), fan of radius s raised behind it.
+function drawPeacock2D(g, x, y, s) {
+  g.save(); g.translate(x, y);
+  const cy = -s * 0.45;
+  g.fillStyle = '#1f6b4a'; g.beginPath(); g.moveTo(0, cy); g.arc(0, cy, s, Math.PI * 1.05, Math.PI * 1.95); g.closePath(); g.fill();
+  for (let i = 0; i <= 14; i++) {
+    const a = Math.PI * (1.08 + i * 0.84 / 14), ex = Math.cos(a) * s * 0.86, ey = cy + Math.sin(a) * s * 0.86;
+    g.strokeStyle = '#2f8f5b'; g.lineWidth = s / 40; g.beginPath(); g.moveTo(0, cy); g.lineTo(Math.cos(a) * s * 0.95, cy + Math.sin(a) * s * 0.95); g.stroke();
+    for (const [r, col] of [[0.09, '#d4a640'], [0.06, '#1a5bb5'], [0.025, '#0d1b3a']]) { g.fillStyle = col; g.beginPath(); g.arc(ex, ey, s * r, 0, 7); g.fill(); }
+  }
+  g.fillStyle = '#1a5bb5';
+  g.beginPath(); g.ellipse(0, cy + s * 0.05, s * 0.16, s * 0.24, 0, 0, 7); g.fill();               // body
+  g.beginPath(); g.ellipse(s * 0.05, cy - s * 0.3, s * 0.05, s * 0.16, 0.15, 0, 7); g.fill();       // neck
+  g.beginPath(); g.arc(s * 0.08, cy - s * 0.46, s * 0.06, 0, 7); g.fill();                          // head
+  g.fillStyle = '#d4a640';
+  for (const dx of [-0.03, 0.02, 0.07]) { g.beginPath(); g.arc(s * (0.08 + dx), cy - s * 0.58, s * 0.015, 0, 7); g.fill(); }   // crest
+  g.beginPath(); g.moveTo(s * 0.13, cy - s * 0.47); g.lineTo(s * 0.2, cy - s * 0.44); g.lineTo(s * 0.13, cy - s * 0.42); g.fill();   // beak
+  g.strokeStyle = '#8a7a5a'; g.lineWidth = s / 60;
+  for (const dx of [-0.05, 0.05]) { g.beginPath(); g.moveTo(s * dx, cy + s * 0.25); g.lineTo(s * dx, 0); g.stroke(); }   // legs
+  g.restore();
+}
+// Wall paintings, drawn to the mural's own proportions.
+const ART = {
+  kolam(g, W, H) {                                     // white kolam on red oxide
+    g.fillStyle = '#9c3a26'; g.fillRect(0, 0, W, H);
+    const b = frameBand(g, W, H, '#1f4f9c'), s = Math.min(W, H) - 4 * b;
+    g.save(); g.translate((W - s) / 2, (H - s) / 2); drawKolam(g, s, '#f6f1e4'); g.restore();
+  },
+  tanjore(g, W, H) {                                   // gold arch on deep red, gems, a brass lamp on a lotus (no figure)
+    g.fillStyle = '#1f6b3a'; g.fillRect(0, 0, W, H);
+    const b = Math.min(W, H) * 0.1, aw = W - 2 * b, top = b + aw / 2, i = b * 0.6;
+    const arch = (inset, color) => {
+      g.fillStyle = color; g.beginPath(); g.moveTo(b + inset, H - b - inset); g.lineTo(b + inset, top);
+      g.arc(W / 2, top, aw / 2 - inset, Math.PI, 0); g.lineTo(W - b - inset, H - b - inset); g.closePath(); g.fill();
+    };
+    arch(0, '#d4a640'); arch(i, '#8e1c1c');
+    for (let k = 0; k <= 12; k++) {
+      const a = Math.PI + k * Math.PI / 12;
+      g.fillStyle = k % 2 ? '#2f8f5b' : '#c0262d';
+      g.beginPath(); g.arc(W / 2 + Math.cos(a) * (aw / 2 - i / 2), top + Math.sin(a) * (aw / 2 - i / 2), i * 0.3, 0, 7); g.fill();
+    }
+    const cx = W / 2, by = H - b - i * 1.6, u = aw / 10;
+    g.fillStyle = '#e58fa6';
+    for (let k = -2; k <= 2; k++) { g.beginPath(); g.ellipse(cx + k * u * 0.8, by, u * 0.5, u * 1.1, k * 0.35, 0, 7); g.fill(); }
+    g.fillStyle = '#d4a640'; g.fillRect(cx - u * 0.25, by - u * 5, u * 0.5, u * 4.5);
+    g.beginPath(); g.ellipse(cx, by - u * 0.6, u * 1.6, u * 0.5, 0, 0, 7); g.fill();
+    g.beginPath(); g.ellipse(cx, by - u * 5, u * 1.3, u * 0.45, 0, 0, Math.PI); g.fill();
+    g.fillStyle = '#ffb02e'; g.beginPath(); g.ellipse(cx, by - u * 5.8, u * 0.3, u * 0.7, 0, 0, 7); g.fill();
+  },
+  chettinad(g, W, H) {                                 // lime fresco: blue scalloped border, medallion, vines
+    g.fillStyle = '#f3ecd9'; g.fillRect(0, 0, W, H);
+    const b = frameBand(g, W, H, '#1f4f9c', 0.08), cx = W / 2, cy = H / 2, r = Math.min(W, H) * 0.28;
+    g.fillStyle = '#f3ecd9';
+    for (let x = b; x < W - b; x += b) { g.beginPath(); g.arc(x + b / 2, b, b / 2, 0, Math.PI); g.fill(); g.beginPath(); g.arc(x + b / 2, H - b, b / 2, Math.PI, 0); g.fill(); }
+    g.fillStyle = '#1f4f9c'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+    g.fillStyle = '#a8402c';
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; g.beginPath(); g.ellipse(cx + Math.cos(a) * r * 0.55, cy + Math.sin(a) * r * 0.55, r * 0.38, r * 0.16, a, 0, 7); g.fill(); }
+    g.fillStyle = '#d9a441'; g.beginPath(); g.arc(cx, cy, r * 0.22, 0, 7); g.fill();
+    for (const sx of [-1, 1]) {
+      const vx = cx + sx * r * 1.6;
+      g.strokeStyle = '#3f7d3a'; g.lineWidth = r / 12;
+      g.beginPath(); g.moveTo(vx, cy + r); g.bezierCurveTo(vx + sx * r * 0.5, cy + r * 0.3, vx - sx * r * 0.5, cy - r * 0.3, vx, cy - r); g.stroke();
+      for (const k of [-0.7, 0, 0.7]) {
+        g.fillStyle = '#3f7d3a'; g.beginPath(); g.ellipse(vx + sx * r * 0.25, cy + k * r, r * 0.2, r * 0.08, sx * 0.6, 0, 7); g.fill();
+        g.fillStyle = '#c0262d'; g.beginPath(); g.arc(vx - sx * r * 0.15, cy + k * r - r * 0.2, r * 0.1, 0, 7); g.fill();
+      }
+    }
+  },
+  peacock(g, W, H) {
+    g.fillStyle = '#f1e6c8'; g.fillRect(0, 0, W, H);
+    const b = frameBand(g, W, H, '#1f4f9c');
+    drawPeacock2D(g, W / 2, H - b * 1.6, Math.min(W * 0.4, H * 0.62));
+  },
+  elephant(g, W, H) {                                  // a procession, as many as the width takes
+    g.fillStyle = '#e9dcc0'; g.fillRect(0, 0, W, H);
+    const b = frameBand(g, W, H, '#a8232b'), n = Math.max(1, Math.round(W / H * 0.9));
+    const s = Math.min((W - 2 * b) / n * 0.62, (H - 2 * b) * 0.85);
+    for (let i = 0; i < n; i++) drawElephant2D(g, b + (i + 0.5) * (W - 2 * b) / n - s * 0.08, H - b * 1.4, s, 1);
+  },
+};
+const muralMat = (art, w, h) => cached(`mural|${art}|${w}|${h}`, () =>
+  std(0xffffff, 0.8, 0, { map: canvasTexture(Math.round(w * 96), Math.round(h * 96), ART[art], false) }));
 
 /* ============================================================== geometry == */
 const geoCache = new Map();
@@ -272,6 +425,45 @@ function stool(g, x, z) {
   cyl(g, 0.6, 0.6, 0.18, x, 2.25, z, M.fabricDark);
 }
 function burners(g, x, y, z) { for (const dx of [-0.5, 0.5]) for (const dz of [-0.36, 0.36]) cyl(g, 0.26, 0.26, 0.015, x + dx, y, z + dz, M.metal, 18); }
+
+// Elephant in profile along x, facing f (±1), feet at y = 0: raised trunk, tusks, red caparison, gold forehead plate.
+// Mirrored by f in the geometry itself, never by a negative scale (the merge bakes matrices and would turn it inside out).
+function elephantFig(g, f, mat) {
+  const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14));
+  const blob = (x, y, z, rx, ry, rz, m = mat) => add(g, sph, m, x * f, y, z).scale.set(rx, ry, rz);
+  blob(0, 2.0, 0, 1.5, 1.0, 0.85);                                          // body
+  blob(1.45, 2.35, 0, 0.62, 0.66, 0.6);                                     // head
+  for (const s of [-1, 1]) blob(1.1, 2.4, s * 0.62, 0.45, 0.62, 0.08);      // ears
+  for (const x of [-0.95, 0.95]) for (const s of [-1, 1]) cyl(g, 0.3, 0.27, 1.45, x * f, 0, s * 0.45, mat, 14);
+  add(g, cached('trunk' + f, () => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(
+    [[1.9, 2.25], [2.15, 1.7], [2.2, 1.1], [2.4, 0.8], [2.65, 1.1]].map(([x, y]) => new THREE.Vector3(x * f, y, 0))), 24, 0.15, 10)), mat);
+  for (const s of [-1, 1]) add(g, cached('tusk' + f, () => new THREE.ConeGeometry(0.07, 0.65, 10).rotateZ(-f * 1.9)), M.statue, 1.95 * f, 1.85, s * 0.24);
+  box(g, 1.5, 1.15, 1.78, -0.1 * f, 1.9, 0, M.caparison);                   // caparison over the back
+  box(g, 1.6, 0.14, 1.84, -0.1 * f, 1.85, 0, M.gold);                       // its gold fringe
+  blob(2.02, 2.3, 0, 0.07, 0.5, 0.32, M.gold);                              // nettipattam
+  cyl(g, 0.05, 0.05, 0.8, -1.5 * f, 1.3, 0, mat, 8);                        // tail
+}
+// Peacock in profile along x, facing f, feet at y = 0, its fan raised behind it (fan back at z = -0.3).
+function peacockFig(g, f) {
+  const cx = -0.15, cy = 1.25, R = 2.2, sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14));
+  add(g, cached('fan', () => new THREE.CircleGeometry(R, 40, 12 * DEG, 156 * DEG)), M.fanBack, cx * f, cy, -0.3);
+  const feather = cached('feather', () => new THREE.BoxGeometry(0.14, R - 0.1, 0.04).translate(0, (R - 0.1) / 2, 0));
+  const disc = cached('disc', () => new THREE.CylinderGeometry(1, 1, 0.03, 18).rotateX(Math.PI / 2));
+  for (let i = 0; i < 15; i++) {
+    const a = (14 + i * 152 / 14) * DEG, x = cx * f + Math.cos(a) * (R - 0.25), y = cy + Math.sin(a) * (R - 0.25);
+    add(g, feather, M.peacockGreen, cx * f, cy, -0.25).rotation.z = a - Math.PI / 2;
+    for (const [r, m, z] of [[0.2, M.gold, -0.22], [0.12, M.peacockBlue, -0.2], [0.05, M.screen, -0.18]]) add(g, disc, m, x, y, z).scale.set(r, r, 1);
+  }
+  add(g, sph, M.peacockBlue, 0.05 * f, 1.15, 0).scale.set(0.6, 0.42, 0.35);                         // body
+  add(g, cached('neck', () => new THREE.CylinderGeometry(0.1, 0.14, 0.85, 12)), M.peacockBlue, 0.42 * f, 1.85, 0).rotation.z = -0.35 * f;
+  add(g, sph, M.peacockBlue, 0.6 * f, 2.3, 0).scale.setScalar(0.16);                                // head
+  add(g, cached('beak' + f, () => new THREE.ConeGeometry(0.05, 0.22, 8).rotateZ(-f * Math.PI / 2)), M.gold, 0.8 * f, 2.27, 0);
+  for (const dx of [-0.06, 0, 0.06]) {                                                               // crest
+    cyl(g, 0.012, 0.012, 0.22, (0.58 + dx) * f, 2.42, 0, M.gold, 6);
+    add(g, sph, M.gold, (0.58 + dx) * f, 2.66, 0).scale.setScalar(0.04);
+  }
+  for (const s of [-1, 1]) cyl(g, 0.035, 0.035, 0.8, 0.05 * f, 0, s * 0.1, M.metal, 6);              // legs
+}
 
 const F = {
   bed(g, { w = 6.5, l = 7.25 }) {
@@ -585,6 +777,29 @@ const F = {
     const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
     for (const [x, y, z, s] of [[0, 3.6, 0, 0.6], [0.3, 4.0, 0.2, 0.45], [-0.25, 4.2, -0.15, 0.4]]) add(g, ico, M.leaf, x, y, z).scale.setScalar(s);
   },
+  // ---- Chettinad art (plans with a THEME) ----
+  kolam(g, { r = 1.5 }) {                               // rice-flour kolam on the floor; hidden in CAD like a rug
+    const m = add(g, cached('kolamQuad', () => new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2)), M.kolam, 0, 0.03, 0);
+    m.scale.set(2 * r, 1, 2 * r); m.castShadow = false; m.userData.rug = true;
+  },
+  mural(g, { w = 3, h = 2.5, y0 = 4, art = 'kolam' }) {   // framed painting, back on the wall at z = 0
+    box(g, w + 0.3, h + 0.3, 0.1, 0, y0 - 0.15, 0.05, art === 'tanjore' ? M.gold : M.woodDark);
+    add(g, cached('plane', () => new THREE.PlaneGeometry(1, 1)), muralMat(art, w, h), 0, y0 + h / 2, 0.105).scale.set(w, h, 1);
+  },
+  elephant(g) {                                         // free-standing elephant on a pedestal, facing +z
+    box(g, 2.3, 1.1, 4.2, 0, 0, 0, M.stepSide); box(g, 2.4, 0.18, 4.3, 0, 1.1, 0, M.door);
+    const s = new THREE.Group(); s.rotation.y = -Math.PI / 2; s.position.set(0, 1.28, -0.55); g.add(s);
+    elephantFig(s, 1, M.statue);
+  },
+  relief(g, { w = 4.4, h = 3.6, y0 = 2.6, art = 'elephant', face = 1 }) {   // carved, painted wall panel, back at z = 0
+    box(g, w, h, 0.14, 0, y0, 0.07, M.statue);
+    const t = 0.2;
+    for (const [bw, bh, x, y] of [[w, t, 0, y0], [w, t, 0, y0 + h - t], [t, h, -(w - t) / 2, y0], [t, h, (w - t) / 2, y0]]) box(g, bw, bh, 0.22, x, y, 0.11, M.door);
+    const [len, ht, mid, back] = art === 'elephant' ? [4.4, 3.1, 0.55, 0.9] : [4.4, 3.5, -0.15, 0.3];   // figure size, centre, depth behind
+    const k = Math.min((w - 0.7) / len, (h - 0.6) / ht), fig = new THREE.Group();
+    fig.scale.set(k, k, k * 0.35); fig.position.set(-mid * k * face, y0 + 0.3, 0.14 + back * k * 0.35); g.add(fig);
+    if (art === 'elephant') elephantFig(fig, face, M.slate); else peacockFig(fig, face);
+  },
   tree(g, { h = 9, r = 5 }) {                           // mango tree: trunk + broad canopy
     cyl(g, 0.5, 0.7, h, 0, 0, 0, M.trunk, 10);
     add(g, cached('shrub', () => new THREE.IcosahedronGeometry(1, 1)), M.leaf, 0, h + r * 0.35, 0).scale.set(r, r * 0.7, r);
@@ -684,6 +899,7 @@ const VIEWS = {
   iso: { cam: 'persp', dir: [0.72, 0.68, 0.9], fov: 30 },
   street: { cam: 'persp', dir: [0.12, 0.26, 1], fov: 40, whole: true },
   site: { cam: 'persp', dir: [0, 1, 0.42], fov: 30, site: true },
+  rear: { cam: 'persp', dir: [-0.12, 0.26, -1], fov: 40, whole: true },   // the street view from the back garden
 };
 const LIGHTS = {
   studio: { bg: 0xe6e6e6, hemi: 2.1, sun: 2.3, sunPos: [-45, 110, -35], fill: 0.5, rooms: 0 },
@@ -805,7 +1021,7 @@ class Viewer {
       const root = this.group(`level-${L.id}`);
       const sub = (name, lines = false) => { const g = this.group(name, root); g.userData.lines = lines; return g; };
       return { ...L, root, floors: sub('floors'), walls: sub('walls'), openings: sub('openings', true), arch: sub('arch', true),
-        stairs: sub('stairs', true), furniture: sub('furniture', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps') };
+        stairs: sub('stairs', true), furniture: sub('furniture', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps') };
     });
     this.buildSite();
     for (const L of this.levels) {
@@ -817,7 +1033,7 @@ class Viewer {
     this.buildConcrete(); this.buildDims(); this.buildVastu();
     if (SITE.roof) this.buildRoof();
     const apart = new Set([...CUTS.flat().map(c => c.m), ...this.floorMeshes, ...this.wallMeshes]);
-    for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture])])
+    for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture, L.art])])
       mergeStatic(g, apart);
   }
 
@@ -846,7 +1062,7 @@ class Viewer {
     };
     for (const r of SITE.ramps) ramp(...r);
     // paving and lawns (pavers sit just above the lawn where they meet)
-    const ground = (x0, y0, x1, y1, key, h = 0.02) => { add(site, flatQuad(x0, y0, x1, y1, h, FINISH[key].ft), std(0xffffff, 0.9, 0, { map: finish(key) })).castShadow = false; };
+    const ground = (x0, y0, x1, y1, key, h = 0.02) => { add(site, flatQuad(x0, y0, x1, y1, h, FINISH[key].ft), finishMat(key, 0.9)).castShadow = false; };
     for (const r of SITE.paving) ground(...r);
     if (P.PLOT) this.buildCompound();
     this.buildPlanting();
@@ -894,7 +1110,7 @@ class Viewer {
   /* ----------------------------------------------------------- floors --- */
   buildFloors(L) {
     for (const room of P.ROOMS.filter(r => r.level === L.id)) {
-      const mat = std(0xffffff, 0.8, 0, { map: finish(room.floor) });
+      const mat = finishMat(room.floor, 0.8);
       const rects = room.floorRects || SITE.floors?.[room.id] || room.rects;
       const grow = room.floorRects ? 0 : 0.375;         // part-floors at a stairwell stop at the well edge
       const fy = room.grade ? 0.035 : L.ffl;            // garden rooms sit on the ground, above the lawn
@@ -938,16 +1154,22 @@ class Viewer {
       L.walls.add(m); this.wallMeshes.push(m);
       return m;
     };
+    // A THEME dado splits each piece at the band height: painted below, plaster above; a sill keeps its top symbol.
+    const dado = THEME.dado?.h ?? -Infinity;
+    const cutWall = (p, mats, cad, dadoMats = M.dado) => {
+      for (const [y0, y1, low] of [[p.y0, Math.min(p.y1, dado), true], [Math.max(p.y0, dado), p.y1, false]]) {
+        if (y1 - y0 < 0.01) continue;
+        const top = y1 === p.y1, m = wall({ ...p, y0, y1 }, low ? (top ? dadoMats : M.dado) : mats, top ? cad : M.cadWalls);
+        CUTS[L.id].push({ m, y0, y1 });
+      }
+    };
     for (const p of P.wallPieces(L.id)) {
-      const sill = p.kind === 'sill';
-      const m = wall(p, sill ? (p.axis === 'h' ? M.sillH : M.sillV) : M.walls, sill ? (p.axis === 'h' ? M.cadSillH : M.cadSillV) : M.cadWalls);
-      CUTS[L.id].push({ m, y0: p.y0, y1: p.y1 });
+      const H = p.axis === 'h';
+      if (p.kind === 'sill') cutWall(p, H ? M.sillH : M.sillV, H ? M.cadSillH : M.cadSillV, H ? M.dadoSillH : M.dadoSillV);
+      else cutWall(p, M.walls, M.cadWalls);
     }
     // RCC columns on the one grid shared by every floor: 12" square, proud of the 9" and 6" walls
-    for (const [x, y] of P.columnsOn(L.id)) {
-      const m = wall({ axis: 'h', c: y, a: x - COLUMN / 2, b: x + COLUMN / 2, t: COLUMN, y0: -0.02, y1: WALL_H }, M.walls, M.cadWalls);
-      CUTS[L.id].push({ m, y0: -0.02, y1: WALL_H });
-    }
+    for (const [x, y] of P.columnsOn(L.id)) cutWall({ axis: 'h', c: y, a: x - COLUMN / 2, b: x + COLUMN / 2, t: COLUMN, y0: -0.02, y1: WALL_H }, M.walls, M.cadWalls);
     // full-height glass sliding walls round the OTS courtyard, mullions every ~4'
     for (const v of P.wallIntervals(L.id).filter(P.isGlass)) {
       const len = v.b - v.a, H = v.axis === 'h', at = s => H ? [wx(s), wz(v.c)] : [wx(v.c), wz(s)];
@@ -1081,13 +1303,13 @@ class Viewer {
 
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
-    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi']);
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi']), wallArt = new Set(['mural', 'relief']);
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
       g.position.set(wx(f.x), L.ffl + (f.lift || 0), wz(f.y));
       g.rotation.y = (f.rot || 0) * DEG;
-      (architecture.has(f.t) ? L.arch : L.furniture).add(g);
+      (architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture).add(g);
     }
   }
 
@@ -1261,7 +1483,7 @@ class Viewer {
   applyLevels() {
     const roof = !!SITE.roof && this.layers.roof && !this.cadOn;      // under a roof every wall stands full height
     const whole = this.whole || roof, stack = this.mode === 'all' && !whole, active = this.active;
-    const flatView = !['iso', 'street'].includes(this.view) && !stack;
+    const flatView = this.view !== 'iso' && !VIEWS[this.view].whole && !stack;
     for (const L of this.levels) {
       const show = whole || stack || L.id <= active;
       const cut = !whole && (stack || L.id === active) ? this.cut : Infinity;
@@ -1276,6 +1498,7 @@ class Viewer {
       L.labels.visible = this.layers.labels && (whole || stack || L.id === active);
       L.labels.traverse(o => { if (o.material) { o.material.depthTest = !flatView; o.renderOrder = flatView ? 8 : 2; } });
       L.furniture.visible = this.layers.furniture;
+      L.art.visible = this.layers.furniture && cut >= WALL_H;   // wall art only where the walls stand full height, never over a cut
       L.openings.visible = this.layers.openings;
       L.lamps.visible = !this.cadOn;
     }
@@ -1302,7 +1525,7 @@ class Viewer {
     this.mode = mode;
     document.querySelectorAll('#floor-switch button').forEach(b => b.classList.toggle('on', MODE_OF[b.dataset.floor] === mode));
     this.applyLevels();
-    if (!quiet) this.setView(this.view === 'street' ? 'plan3d' : this.view);
+    if (!quiet) this.setView(VIEWS[this.view].whole ? 'plan3d' : this.view);
   }
 
   setLight(name) {

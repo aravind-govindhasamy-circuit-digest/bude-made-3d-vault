@@ -235,6 +235,28 @@ for (const w of P.WINDOWS) {
 for (const r of beds) assert.ok(P.roomWindows(r.id).length, `${r.id} has no window`);
 for (const { id } of LEVELS) for (const p of P.wallPieces(id)) assert.ok(p.b > p.a && p.y1 > p.y0, 'degenerate wall piece');
 
+// 16. Chettinad finish: every painting and relief hangs flat on a real wall face of its floor, facing out of the wall,
+// clear of doors, windows and columns; a kolam at the main door; two elephant statues face the street at the entrance;
+// the front and back walls each carry a peacock and an elephant relief.
+assert.ok(P.THEME?.dado && P.ROOMS.some(r => r.floor === 'athangudi'), 'no Chettinad palette, dado or Athangudi floor');
+const ART = P.FURNITURE.filter(f => f.t === 'mural' || f.t === 'relief');
+for (const f of ART) {
+  const rot = f.rot || 0, H = rot % 180 === 0, c = H ? f.y : f.x, s = H ? f.x : f.y, out = rot < 180 ? 1 : -1, at = `${f.t} (${f.art}) at ${f.x},${f.y}`;
+  const run = P.wallRuns(f.level).find(r => r.axis === (H ? 'h' : 'v') && Math.abs((c - r.c) * out - r.t / 2) < 0.15 && r.a < s - f.w / 2 && s + f.w / 2 < r.b);
+  assert.ok(run, `${at} does not hang on a wall face`);
+  for (const sp of [...P.DOORS, ...P.WINDOWS].filter(o => o.level === f.level).map(P.openingSpan))
+    if (sp.axis === run.axis && Math.abs(sp.c - run.c) < 1e-6) assert.ok(sp.e <= s - f.w / 2 || sp.s >= s + f.w / 2, `${at} covers an opening`);
+  for (const [x, y] of P.columnsOn(f.level)) {
+    const [pc, ps] = H ? [y, x] : [x, y];
+    assert.ok(Math.abs(pc - run.c) > 1e-6 || Math.abs(ps - s) >= f.w / 2 + P.COLUMN / 2, `${at} runs into a column`);
+  }
+}
+assert.ok(P.FURNITURE.some(f => f.t === 'kolam' && Math.hypot(f.x - main.x, f.y - main.y) < 4), 'no kolam at the main door');
+{ const pair = P.FURNITURE.filter(f => f.t === 'elephant');
+  assert.ok(pair.length === 2 && pair.every(f => !f.rot && f.y > P.BLOCK[3] - 5 && f.lift === -P.FFL), 'two elephant statues must face the street at the entrance'); }
+for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < P.BLOCK[1]]])
+  for (const art of ['peacock', 'elephant']) assert.ok(ART.some(f => f.t === 'relief' && f.art === art && on(f)), `no ${art} relief on the ${side} wall`);
+
 
 // 15. Lite: the duplex rooms minus the OTS, the car porch and the two kitchens, plus bedroom 3, the south-east kitchen and
 // the guest suite; every duplex room no bigger than in the duplex; each room big enough to work.
