@@ -35,8 +35,8 @@ const catalogItems = [
     polys: '70k Plan Data',
     date: 'Project 04',
     tags: ['Architecture', 'Duplex', 'Skylight', 'Step-Free Bath', 'H-Plan'],
-    printSpecs: '2,958 sq.ft Carpet • 3 Bed • Outside Stair',
-    desc: 'Ground-floor parent suite with accessible bath, skylit reading corner, and exterior stair for independent rental.',
+    printSpecs: '3,722 sq.ft Carpet • 4 Bed • Inside Stair',
+    desc: 'Ground-floor parent suite with accessible bath, Vastu south-east kitchen, inside stair, guest suite and a skylit reading corner.',
     sceneKey: 'villa',
     viewerUrl: 'projects/architecture/viewer/?plan=compact-duplex-lite'
   },
@@ -91,6 +91,19 @@ const catalogItems = [
     desc: 'Mechanized food & energy autonomous homestead with cattle dairy, 231kL fish pond, polyhouse, and living green wall.',
     sceneKey: 'villa',
     viewerUrl: 'projects/architecture/integrated-homestead-70cents/'
+  },
+  {
+    id: 'arch-salem-dharmapuri-farm',
+    title: '5-Acre Salem–Dharmapuri Farm',
+    category: 'architecture',
+    format: '3D + 2D SITE PLAN',
+    polys: '5-Acre Master Plan',
+    date: 'Project 06',
+    tags: ['Food Forest', 'Integrated Farm', 'Apiary', 'Rainwater Pond'],
+    printSpecs: '5 Acres • 14 Forest Guilds • 47 Species',
+    desc: 'Semi-arid red-soil farm with roadside shop, lined rain pond, elevated goat shed, polyhouse, a 14-guild food forest and 32 Indian bee colonies.',
+    sceneKey: 'villa',
+    viewerUrl: 'projects/architecture/salem-dharmapuri-farm-5acres/'
   },
   {
     id: 'cad-enclosure',

@@ -7,7 +7,7 @@
     "start": "npx -y serve . -l 3000",
     "dev": "npx -y serve . -l 3000",
     "preview": "npx -y serve . -l 3000",
-    "check:plans": "node projects/architecture/compact-duplex-lite/check-plan.mjs && node projects/architecture/compact-duplex-villa/check-plan.mjs && node projects/architecture/duplex-villa/check-plan.mjs && node projects/architecture/tropical-courtyard-villa/check-plan.mjs && node projects/architecture/integrated-homestead-70cents/check-plan.mjs",
+    "check:plans": "node projects/architecture/compact-duplex-lite/check-plan.mjs && node projects/architecture/compact-duplex-villa/check-plan.mjs && node projects/architecture/duplex-villa/check-plan.mjs && node projects/architecture/tropical-courtyard-villa/check-plan.mjs && node projects/architecture/integrated-homestead-70cents/check-plan.mjs && node projects/architecture/salem-dharmapuri-farm-5acres/check-plan.mjs",
     "test": "npm run check:plans"
   },
   "keywords": [

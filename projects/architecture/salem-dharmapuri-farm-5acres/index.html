@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5-Acre Salem–Dharmapuri Farm · Plan</title>
+  <meta name="description" content="Interactive colour 3D master plan and 2D site plan of a 5-acre integrated farm in the Salem–Dharmapuri belt, Tamil Nadu: roadside farm shop, lined rainwater pond, elevated goat shed, country chickens, polyhouse, a 14-guild multi-strata food forest, 32 Indian bee colonies and a timber windbreak.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- ponytail: shares the homestead's stylesheet; same panels, same look -->
+  <link rel="stylesheet" href="../integrated-homestead-70cents/style.css">
+  <style>
+    /* 2D site plan overlay (drawn by site-plan-2d.js) */
+    #plan2d { position: fixed; inset: 0; z-index: 2; background: #f4f2ec; overflow: hidden; cursor: grab; touch-action: none; }
+    #plan2d:active { cursor: grabbing; }
+    #plan2d svg { position: absolute; left: 0; top: 0; transform-origin: 0 0; box-shadow: 0 6px 30px rgba(0, 0, 0, .12); }
+    #plan2d [data-spec], #plan2d [data-patch] { cursor: pointer; }
+    #plan2d [data-spec]:hover, #plan2d [data-patch]:hover { filter: brightness(1.08) saturate(1.2); }
+  </style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <div id="stage" aria-label="3D farm plan"></div>
+  <div id="plan2d" hidden aria-label="2D site plan"></div>
+
+  <div class="actions" id="actions">
+    <button class="btn" id="btn-zones">Zones</button>
+    <button class="btn ink" id="btn-shot" title="Download a high-resolution PNG of the current view">Save PNG</button>
+  </div>
+
+  <!-- ============================== LEFT: title + view controls ============================== -->
+  <div class="leftcol" id="leftcol">
+  <header class="titleblock card" id="titleblock">
+    <div class="tb-top">
+      <a class="back" href="../viewer/" title="All home plans" aria-label="All home plans">←</a>
+      <p class="eyebrow">Project 06 · Farm</p>
+    </div>
+    <h1>5-Acre Salem–Dharmapuri Farm</h1>
+    <dl class="tb-stats" id="stats">
+      <dt>Land</dt><dd class="num">5.00 acres</dd>
+      <dt>Forest</dt><dd class="num">14 guilds</dd>
+      <dt>Species</dt><dd class="num">47</dd>
+      <dt>Pond</dt><dd class="num">2,070 m³</dd>
+      <dt>Bees</dt><dd class="num">32 hives</dd>
+      <dt>Goats</dt><dd class="num">50 head</dd>
+    </dl>
+  </header>
+
+  <aside class="side left card" id="panel-left" aria-label="View controls">
+    <section>
+      <h2>Layers</h2>
+      <label class="tog"><input type="checkbox" data-layer="buildings" checked><span>Shop, stores &amp; roads</span></label>
+      <label class="tog"><input type="checkbox" data-layer="livestock" checked><span>Livestock, fodder &amp; water</span></label>
+      <label class="tog"><input type="checkbox" data-layer="crops" checked><span>Polyhouse, beds &amp; food forest</span></label>
+      <label class="tog"><input type="checkbox" data-layer="perimeter" checked><span>Windbreak &amp; avenues</span></label>
+      <label class="tog"><input type="checkbox" data-layer="labels" checked><span>Labels &amp; dimensions</span></label>
+    </section>
+    <section>
+      <h2>Light</h2>
+      <div class="seg" id="light">
+        <button data-light="studio" class="on">Studio</button>
+        <button data-light="morning">Morning</button>
+        <button data-light="night">Night</button>
+      </div>
+    </section>
+  </aside>
+  </div>
+
+  <!-- ============================== RIGHT: zones ============================== -->
+  <aside class="side right card" id="panel-right" aria-label="Zones">
+    <button class="collapse" data-collapse aria-expanded="true" title="Collapse panel">›</button>
+    <section class="inspector" id="inspector" hidden>
+      <div class="insp-head">
+        <div>
+          <p class="eyebrow" id="i-group"></p>
+          <h2 id="i-name"></h2>
+          <p class="local" id="i-local"></p>
+        </div>
+        <button class="icon" id="i-close" aria-label="Clear selection">×</button>
+      </div>
+      <div class="chips" id="i-chips"></div>
+      <dl class="facts" id="i-facts"></dl>
+      <ul class="equip-list" id="i-equip"></ul>
+      <button class="btn wide" id="i-focus">Zoom to facility</button>
+    </section>
+    <section class="schedule">
+      <h2>Zone schedule <span class="unit">sq.ft</span></h2>
+      <div id="schedule"></div>
+    </section>
+  </aside>
+
+  <nav class="viewbar card" id="views" aria-label="Views">
+    <button data-view="plan3d" class="on" title="1">3D plan</button>
+    <button data-view="top" title="2">Top</button>
+    <button data-view="iso" title="3">Isometric</button>
+    <button data-view="site" title="4">Site</button>
+    <button data-view="plan2d" title="5">2D plan</button>
+  </nav>
+
+  <div class="compass" title="North arrow — road frontage faces north"><div class="rose" id="rose"><i></i><b>N</b></div></div>
+  <p class="hint" id="hint">Click a building, forest patch or zone to inspect · Scroll to zoom · Drag to orbit</p>
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

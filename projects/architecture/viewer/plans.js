@@ -6,6 +6,7 @@ export const PLANS = [
   { id: 'duplex-villa', name: 'Duplex Villa', eyebrow: 'Project 02 · Duplex', form: 'H-plan' },
   { id: 'tropical-courtyard-villa', name: 'Tropical Courtyard Villa', eyebrow: 'Project 01 · Ground floor', form: '2 suites' },
   { id: 'integrated-homestead-70cents', name: '70-Cent Integrated Homestead', eyebrow: 'Project 05 · Homestead', href: '../integrated-homestead-70cents/' },
+  { id: 'salem-dharmapuri-farm-5acres', name: '5-Acre Salem–Dharmapuri Farm', eyebrow: 'Project 06 · Farm', href: '../salem-dharmapuri-farm-5acres/' },
 ];
 
 

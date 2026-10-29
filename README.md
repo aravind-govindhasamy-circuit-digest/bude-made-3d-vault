@@ -65,7 +65,8 @@ bude-made-3d-vault/
 │   │   ├── duplex-villa/             # H-shaped concrete duplex on a walled rural plot: 5 views
 │   │   ├── compact-duplex-villa/     # Courtyard duplex: 2,958 sq.ft carpet (−36%), NBC optimized
 │   │   ├── compact-duplex-lite/      # 3rd ground bedroom, step-free parents' bath, reading nook
-│   │   └── integrated-homestead-70cents/ # 70-Cent (30,492 sq.ft) mechanized agro-homestead master plan
+│   │   ├── integrated-homestead-70cents/ # 70-Cent (30,492 sq.ft) mechanized agro-homestead master plan
+│   │   └── salem-dharmapuri-farm-5acres/ # 5-acre semi-arid farm: food forest, pond, goats & apiary
 │   ├── mechanical/               # Robotics, kinematics, gearboxes & servo brackets
 │   └── product-design/           # Consumer electronics, enclosures & desk accessories
 │
@@ -105,11 +106,12 @@ bude-made-3d-vault/
 ### 🏛️ Home Plan Viewer
 Every house plays in one viewer at `http://localhost:3000/projects/architecture/viewer/`. Pick a plan from the drop-down under the title, or step through them with <kbd>[</kbd> and <kbd>]</kbd>.
 - **Plan links** (`floor` and `view` also work, e.g. `projects/architecture/viewer/?plan=duplex-villa&floor=1&view=iso`):
-  - `projects/architecture/viewer/?plan=compact-duplex-lite`: Compact Duplex Lite (3 bedrooms, outside stair, skylit reading nook)
+  - `projects/architecture/viewer/?plan=compact-duplex-lite`: Compact Duplex Lite (4 bedrooms, south-east kitchen, inside stair, skylit reading nook)
   - `projects/architecture/viewer/?plan=compact-duplex-villa`: Compact Duplex Villa (central OTS courtyard, lotus pond)
   - `projects/architecture/viewer/?plan=duplex-villa`: Duplex Villa (H-shaped, grand suites, theatre & game room)
   - `projects/architecture/viewer/?plan=tropical-courtyard-villa`: Tropical Courtyard Villa (single storey, Kerala hip roof)
   - The 70¢ Integrated Homestead is a site master plan with its own viewer: `projects/architecture/integrated-homestead-70cents/`
+  - So is the 5-Acre Salem–Dharmapuri Farm, in colour 3D with a drafted 2D site plan: `projects/architecture/salem-dharmapuri-farm-5acres/` (printable plan: `site-plan-2d.svg`)
 - **Features**: wall-cut slider, floor switch and stacked view, Vastu grid, CAD line drawing, street and site views, room schedule and inspector, studio / morning / night light, and high-res PNG export.
 - **Adding a house**: write `projects/architecture/<id>/plan.js` (rooms, doors, windows, furniture, stairs, plus a `SITE` block for plinths, steps, paving, planting, dimensions and framing) and add a line to `projects/architecture/viewer/plans.js`. The viewer has no per-house code.
 - **Validating plans**: run `npm run check:plans` to check room non-overlap, Vastu zones, and dimensional accuracy across all houses.
