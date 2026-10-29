@@ -1,4 +1,4 @@
-# Compact Duplex Lite — three bedrooms, an outside stair, no OTS
+# Compact Duplex Lite — four bedrooms, a south-east kitchen, an inside stair
 
 The [Compact Duplex Villa](../compact-duplex-villa/) with seven changes. Everything else is the same as the compact:
 
@@ -11,18 +11,17 @@ The room-by-room sizing reasons are in [the compact's README](../compact-duplex-
 1. **Bedroom 3** stands in the rear court where the lotus pond was.
 2. The **parents' bath** (suite 2) is step-free: a walk-in seat shower and grab bars instead of the tub.
 3. The first-floor **OTS courtyard** is gone. It is now a reading corner in the upper lounge, under a roof skylight.
-4. The **stair is outside**, on the south side beside the car porch. It lands on the porch terrace, which runs into
-   the front balcony; the balcony doors into the lounge are the one way in upstairs.
-5. The **service court is gone**: the store and the utility's wash area stand there, and the **open kitchen** takes the
-   old store.
+4. The **car porch is built in**: the **kitchen** takes the south-east corner (Agni, the Vastu place for fire), the
+   **dining** sits beside it, and the **stair is inside** the house on the south side.
+5. The **service court is gone**: the store and the utility's wash area stand there. The old kitchen wing in the
+   north-west is now a **guest suite**: guest bedroom, guest lobby, linen store and the common bath.
 6. Upstairs, the **game & theatre room sits over bedroom 3**, with its own door onto the studio terrace, so the
    **front balcony** runs on over the formal living.
 7. **Common toilets** stand on the studio terrace: a men's bath with a urinal, a ladies' bath, and a shared handwash.
 
 ```bash
-npm start            # from the repo root, then open /projects/compact-duplex-lite/
-# or with VS Code Live Server: http://127.0.0.1:5500/projects/compact-duplex-lite/
-node projects/compact-duplex-lite/check-plan.mjs
+npm start            # from the repo root, then open /projects/architecture/viewer/?plan=compact-duplex-lite
+node projects/architecture/compact-duplex-lite/check-plan.mjs
 ```
 
 ![Compact Duplex Lite — ground floor 3D plan](assets/images/compact-duplex-lite-g-plan3d.png)
@@ -33,7 +32,7 @@ node projects/compact-duplex-lite/check-plan.mjs
 
 - **Bedroom:** 9'-6" × 13'-1½" plus a 5'-6" wardrobe bay (158 sq.ft). It holds a queen bed head-to-south, a study
   desk under the west window and a wardrobe.
-- **Bath:** attached, 4'-10½" × 6'-4½" (31 sq.ft), with shower, WC and basin. It touches no kitchen room or the pooja.
+- **Bath:** attached, 5'-0" × 6'-4½" (32 sq.ft), with shower, WC and basin. It touches no kitchen room or the pooja.
 - **Access:** the door opens off the family hall.
 - **Vastu:** the west zone (Varuna), which suits a children's room or a study.
 - **Upstairs:** the game & theatre room now stands on its walls (change 6).
@@ -53,43 +52,54 @@ node projects/compact-duplex-lite/check-plan.mjs
   at the centre of the house with no rain, no leak risk over the family hall and no open cut-out in the roof.
 - **Tulsi maadam:** moves to the front court, in the east beside the formal living's window, where it gets open sun.
 
-### 4. The stair goes outside, on the south side
+### 4. Kitchen to the south-east, stair inside: the car porch is built in
 
-- **Where:** outside the thinnai on the south side, beside the car porch, on a plinth level with the thinnai. Its foot
-  opens off the thinnai through the gap in the bench, so from the main door you stay under cover all the way: sit-out,
-  car porch, thinnai, stair foot.
-- **Shape:** a U-stair that climbs clockwise (the Vastu direction). It runs up east along the thinnai, turns right
-  across a mid landing, and climbs back west to a landing over the foot. That landing crosses the thinnai roof onto the
-  **porch terrace**. The same U repeats above it to the roof, where the landing crosses onto the solar deck.
-- **Size:** 20 risers of 6.6" a storey, 10" treads, flights 3'-3" wide, mid landings 3'-4½" deep, top landings
-  6'-9" deep. These are within the NBC limits (250 mm treads, 190 mm risers, 0.9 m flights). It has MS grille railings,
-  and RCC posts carry the corners.
-- **Space:** the stair stands 12'-11" out from the house wall, which leaves a 4'-8" path to the compound wall. Steps
-  at the west end of the foot lead down to that path and the side garden.
-- **Inside:**
-  - On the ground floor, the old stair box is now part of the **family hall** (251 → 355 sq.ft), with an **oonjal**
-    (swing) where the stair stood.
-  - Upstairs, the old box is now part of the **lounge** (291 → 452 sq.ft), with a library corner.
-  - On the roof, the stair cabin has gone and the utility deck takes its place.
-- **One way in upstairs:** the stair lands on the porch terrace, which runs on into the front balcony. A 4'-6" double
-  door from the balcony into the lounge is the only door onto either. The upper lobby's old porch-terrace door and the
-  lounge's second balcony door are gone (the upper lobby keeps its window), and the balcony strip is kept clear as the
-  way in.
-- **Outside bath:** back in the plot's north-west beside the septic tank, as in the compact (8'-3" × 8'-3", 68 sq.ft).
-- **Roof:** the two solar rows are 5 panels each, as before, and end short of the stair, leaving a 3'-6" path from the
-  roof landing to the utility deck.
+The earlier version had two Vastu faults: the kitchen sat in the north-west (Vastu's second choice) and the stair
+stood outside the house. Both now sit in the car porch bay and the old bedroom-lobby strip, on the south side.
 
-### 5. Service court → store and wash area; bigger open kitchen
+- **Kitchen:** 18'-9" × 7'-10½" (148 sq.ft), in the south-east corner of the house.
+  - An 18'-9" counter runs along the east wall. The hob is at its south end, in the kitchen's own south-east corner, so
+    the cook faces east. The sink is at the north end (north-east) under a north window.
+  - The fridge stands in the south-west corner, and a prep counter with wall cabinets runs along the west wall.
+  - A service door opens onto the thinnai, and the porch terrace is above, so there is no bath over the kitchen.
+- **Dining:** 18'-9" × 8'-0" (150 sq.ft), between the stair and the kitchen. It has a table for six, a 5' opening into
+  the kitchen, a south window onto the thinnai and a hand-wash basin on the stair wall. It opens off the bedroom lobby,
+  which the family hall's arch leads into.
+- **Stair:** a dog-legged stair inside the house on the south side (the Yama zone, where Vastu wants a stair; never the
+  centre or the north-east). It stands where the common bath and most of the bedroom lobby were.
+  - It climbs clockwise: flight 1 runs south from the foot by the bedroom lobby to a full-width landing on the south
+    wall, then flight 2 turns right and climbs back north to the landing over the foot.
+  - 20 risers of 6.6" a storey, 10" treads, 3'-5½" flights either side of a mid wall, and a 3'-6" mid landing. These
+    are within the NBC limits.
+  - Pantry shelves sit under the top landing. Storage there is fine for Vastu; a toilet or a pooja is not.
+  - The same stair stacks up to the roof. On the first floor it opens into the upper lobby, and on the roof a stair
+    cabin (mumty) opens onto the solar deck.
+- **Upstairs:** the stair lands beside the upper lobby, next to the master suite and the arch into the lounge, so the
+  trip from the master bedroom to the kitchen stays indoors. The upper lobby has a door onto the porch terrace, which
+  runs into the front balcony; the balcony doors into the lounge stay.
+- **Car:** there is no covered porch now. The car parks on a paved pad in the forecourt, in front of the kitchen, and
+  the second car stays in the garage.
+- **Gone:** the outside stair and its landings across the thinnai. The thinnai bench is whole again, and the open stair
+  no longer needs a side-setback check.
+- **Roof:** the solar rows are 4 panels each (about 4 kW, down from 5 kW), so they stop short of the stair cabin.
 
-- **Open kitchen:** it now runs the full width (106 → 148 sq.ft). The old store is its north end, with an L-counter
-  and the sink under a new 4'-6" north window. The hob stays on the breakfast counter, so the cook still faces east.
-- **Store:** it moves into the north half of the old service court (5'-9" × 6'-3", 36 sq.ft, 6' of racks and the grain
-  sacks). Its door opens from the open kitchen.
-- **Wash area:** the south half is a wash area with a vessel-washing sink, open to the utility through an arch. The
-  wall between them carries the toilet partition upstairs. The **service door** moves here, in the west wall onto the
-  back garden, so it is still the second and last outside door.
+### 5. Service court → store and wash area; old kitchen wing → guest suite
+
+- **Store:** it stays in the north half of the old service court (5'-9" × 6'-3", 36 sq.ft, 6' of racks and the grain
+  sacks), now off the guest lobby, for bulk grain and household things. The day-to-day pantry is under the stair.
+- **Wash area:** the south half is a laundry and garden sink beside the utility, open to it through an arch. A window
+  is where its back door was: the service door moved to the kitchen.
 - **Why not one big store:** the court's south half backs onto the bedroom 3 bath. A grain store on a shower wall
   takes damp, and the rule check keeps every kitchen room off bathroom walls.
+- **Guest suite:** it fills the north and north-west, where the two kitchens and the dining were.
+  - **Guest bedroom:** 15'-7½" × 13'-3" (207 sq.ft), with a queen bed head-to-south, a wardrobe and two north
+    windows. It opens off the guest lobby only.
+  - **Guest lobby:** 15'-7½" × 9'-6" (148 sq.ft), with a wardrobe and a study desk under the north window. A door
+    leads in from the family hall, and doors lead on to the guest bedroom, the common bath, the linen store, the
+    utility and the store.
+  - **Common bath:** 5'-4½" × 7'-10½" (42 sq.ft), in the north-west corner (Vayavya), a place Vastu accepts for a
+    toilet. It opens off the lobby, so day guests do not walk through the bedroom.
+  - **Linen store:** 3'-3" × 7'-10½" (26 sq.ft), moved down from the first floor, where the stair now lands.
 
 ### 6. Game room over bedroom 3; front balcony over the formal living
 
@@ -98,7 +108,7 @@ node projects/compact-duplex-lite/check-plan.mjs
   wall. Its only door opens onto the studio terrace; there is no door from the lounge. It has a window
   onto the terrace and a small west window beside the screen wall.
 - **Front balcony:** it now carries on over the formal living (110 → 324 sq.ft), with a sofa set out of the sun.
-  The yoga deck roofs that part, on two timber-clad columns like the sit-out's. It is reached from the porch terrace,
+  The yoga deck roofs that part, on two timber-clad columns like the sit-out's. It is open to the porch terrace,
   and the lounge opens onto it.
 - **Studio terrace:** it takes the roof of the store as well; the common toilets stand on the utility and wash-area
   part (288 → 260 sq.ft). The lounge has a door onto it, and the work studio (by its French doors) and the game room
@@ -111,99 +121,111 @@ node projects/compact-duplex-lite/check-plan.mjs
 - **Handwash:** one basin counter on the terrace between the two doors, shared by both.
 - **Doors:** each bath has its own door off the studio terrace, and the terrace has a door from the lounge.
 - **Where exactly:** only over the utility and the wash area, so they stack wet over wet. The rule check keeps every
-  bath off the kitchens, the store and the pooja, beside or below, and the rest of the terrace is over the kitchens.
+  bath off the kitchens, the store and the pooja, beside or below.
 - **Structure:** their walls stand on ground-floor walls. That is why the wash area got its own wall and arch. The
   utility deck on the roof covers them.
 - **Vastu:** they are in the west and north-west of the house, out of the north-east and the south-west.
 
 ## Trade-offs to know
 
-- **No inside stair.** Going from the master bedroom to the kitchen means going outside. The way from the main door to
-  the stair foot is covered, and so are the landings, but the flights are open to rain. For elderly parents, bedroom 2
-  is on the ground floor.
+- **No covered car space at the house.** The car parks on the open forecourt pad. A light carport over the pad, or a
+  second garage bay, fixes that if you want it.
+- **One smaller kitchen.** It is 148 sq.ft, against 220 sq.ft for the old open and closed kitchens together. The dining
+  is 150 sq.ft (down from 207) and seats six.
+- **Narrow lobbies.** The bedroom lobby and the upper lobby are now 3'-6" passages, just over the 1 m corridor minimum.
+- **The common bath is in the guest suite.** It is a walk across the family hall from the stair; suite 2, bedroom 3 and
+  the master have their own baths.
 - **The studio terrace is the hall upstairs:** from the lounge you cross the open terrace to reach the work studio,
   the game room or the toilets, and the handwash is in the open. In rain that walk is uncovered.
 - **The family hall is darker.** It lost its window onto the service court. Its only window now is a 5'-6" jali window
-  onto the sit-out. That gives 36 sq.ft of glass for 355 sq.ft of floor, just over the 1/10 rule.
-- **Side setback:** the stair leaves 4'-8" to the south compound wall. Check the local rule for an open stair in the
-  side setback before building.
-- **Thinnai:** about 14' of the bench looks onto the stair instead of the side garden.
+  onto the sit-out. That gives 36 sq.ft of glass for 357 sq.ft of floor, just over the 1/10 rule.
+- **A bigger house.** Built-up is 4,135 sq.ft, 18% under the duplex. The compact's brief asked for 25% under; the rule
+  check now asks for 15%, because the built-in porch adds floor.
 
 ## Areas
 
 | | Duplex | Compact | **Lite** |
 | --- | --- | --- | --- |
-| Bedrooms | 2 | 2 | **3** |
-| House carpet, all floors | 4,651 sq.ft | 2,958 sq.ft | **3,268 sq.ft** |
-| House built-up, all floors | 5,060 sq.ft | 3,285 sq.ft | **3,627 sq.ft** |
-| Ground covered by buildings | 4,760 sq.ft | 3,526 sq.ft | **3,950 sq.ft (27%)** |
+| Bedrooms | 2 | 2 | **4** |
+| House carpet, all floors | 4,651 sq.ft | 2,958 sq.ft | **3,722 sq.ft** |
+| House built-up, all floors | 5,060 sq.ft | 3,285 sq.ft | **4,135 sq.ft** |
+| Ground covered by buildings | 4,760 sq.ft | 3,526 sq.ft | **≈ 3,810 sq.ft (26%)** |
 
 Rooms that changed against the compact (sq.ft):
 
 | Room | Lite | Compact |
 | --- | --- | --- |
-| Bedroom 3 · its bath | 158 · 31 | — |
+| Bedroom 3 · its bath | 158 · 32 | — |
+| Guest Bedroom · Guest Lobby | 207 · 148 (where the dining and open kitchen were) | — |
 | Suite 2 Bath | 108, seat shower, no tub | 108, 4 divisions |
-| Family Hall | 21'-1½" × 14'-9" · 355 | 251 |
-| Open Kitchen | 15'-7½" × 9'-6" · 148 | 106 |
+| Family Hall | 21'-3" × 14'-9" · 357 | 251 |
+| Kitchen (south-east, one room) | 18'-9" × 7'-10½" · 148 | open 106 + closed 72 |
+| Dining | 18'-9" × 8'-0" · 150 | 207 |
 | Store | 5'-9" × 6'-3" · 36 | 37 |
 | Utility · Wash Area | 47 · 37 | 46 · — |
-| Staircase (inside) | — | 103 + 103 + stair cabin 94 |
-| Outside Stair | 3'-3" flights, landings 87 + 87 | — |
+| Common Bath · Linen Store (both now in the guest suite) | 42 · 26 | 35 · 35 |
+| Bedroom Lobby · Upper Lobby | 26 · 25 | 73 · 73 |
+| Staircase · Stairwell · Stair Cabin | 110 · 108 · 105 | 103 · 103 · 94 |
+| Car Porch | — | 344 |
 | Upper Lounge | 21'-0" × 21'-6" · 452 | 291 |
 | Game & Theatre | 14'-10½" × 13'-1½" · 195 | 15'-6" × 13'-1½" · 203 |
 | Men's Bath · Ladies' Bath (first floor) | 45 · 36 | — |
-| Front Balcony | 324 | 110 |
+| Front Balcony · Porch Terrace | 324 · 318 | 110 · 344 |
 | OTS Courtyard | — | 61 |
-| Studio Terrace · Utility Deck (roof) | 260 · 796 | 288 · 302 |
+| Studio Terrace · Utility Deck · Solar Deck (roof) | 260 · 796 · 433 | 288 · 302 · 528 |
 
 ## Budget (rough estimate, same method as the compact, ±15%)
 
 | ₹ lakh | Compact | **Lite** |
 | --- | --- | --- |
-| House: built-up × rate, standard finish (₹2,400–2,750 per sq.ft) | 79–90 | **87–100** |
-| House: built-up × rate, as drawn (₹3,050–3,450 per sq.ft) | 100–113 | **111–125** |
-| Porch, sit-out, thinnai | 10–12 | 10–12 |
+| House: built-up × rate, standard finish (₹2,400–2,750 per sq.ft) | 79–90 | **99–114** |
+| House: built-up × rate, as drawn (₹3,050–3,450 per sq.ft) | 100–113 | **126–143** |
+| Porch, sit-out, thinnai (the lite has no porch) | 10–12 | 5–6 |
 | Covered balcony over the formal living (₹1,400–1,650 per sq.ft) | — | 3.1–3.7 |
-| Outside RCC stair, two storeys, with railings and landings across the thinnai | — | 3.5–4.5 |
-| Solar PV, after subsidy | 2.3–2.8 | 2.3–2.8 |
+| Solar PV, after subsidy (5 kW compact, 4 kW lite) | 2.3–2.8 | 1.7–2.1 |
 | OTS waterproofing and grill → skylight | 0.8–1.5 | 0.5–1.2 |
 | Parents' bath: tub out, seat and grab bars in | — | −0.3 to −0.8 |
 | Site works (the compact's, minus the pond) | 47.5–67 | 46.5–65.5 |
-| **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.52–1.89 Cr** |
-| **Total, as drawn** | ₹1.61–1.96 Cr | **₹1.76–2.14 Cr** |
+| **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.56–1.92 Cr** |
+| **Total, as drawn** | ₹1.61–1.96 Cr | **₹1.83–2.21 Cr** |
 
-**About ₹13–16 lakh more than the compact at a standard finish (₹15–18 L as drawn).**
+**About ₹17–19 lakh more than the compact at a standard finish (₹22–25 L as drawn).** The inside stair, the stair
+cabin, the kitchen and the dining are in the house rate.
 
 A fuller phase-wise plan, with separate budgets for each floor, the shop, the worker unit, the compound, plumbing,
 electricity, interiors and garden at three levels (Low, Medium, Premium), is in [BUDGET-PLAN.md](BUDGET-PLAN.md).
 
 - **Adds cost:**
   - bedroom 3 and its bath;
+  - the built-in porch: kitchen, dining and the inside stair, with its roof cabin;
   - the game room upstairs on bedroom 3;
   - the store and wash area in the old court;
-  - the outside stair;
   - the covered balcony;
   - the common toilets on the studio terrace.
 - **Takes some back:**
-  - the inside stair and its roof cabin;
+  - the open porch, and the compact's stair box inside the family hall;
   - the pond;
   - the OTS works;
-  - the tub.
-- **Against the duplex:** it is still about ₹30–32 L cheaper at a standard finish, with one more bedroom.
+  - the tub;
+  - two solar panels.
+- **Against the duplex:** it is still about ₹27–29 L cheaper at a standard finish, with two more bedrooms.
 
 ## Vastu
 
+- **Kitchen in the south-east (Agni).** The hob is in the kitchen's own south-east corner and the cook faces east; the
+  sink is in its north-east and the fridge in its south-west. No bath shares a wall with it or stands above it.
+- **Stair in the south (Yama).** It is inside the house, climbs clockwise, and is not in the centre or the north-east.
+  Its roof cabin keeps the heavy mass in the south. Under it is a pantry, never a toilet or a pooja.
+- **Guest suite in the north and north-west.** The north-west (Vayavya) suits guests; the common bath sits in that
+  corner, a place Vastu accepts for a toilet.
 - **Pond gone.** Vastu wants water in the north-east, so removing a pond in the west fixes a trade-off. The formal
   living's uruli, in the north-east, is the water element.
 - **No open centre.** The centre of the house (Brahmasthan) is no longer open to the sky. It stays light (skylight)
   and uncluttered, which most Vastu advice accepts.
-- **Bedroom 3** is in the west, good for children or study. Its bed sleeps head-to-south.
+- **Bedroom 3** is in the west, good for children or study. Its bed sleeps head-to-south, like every bed in the house.
 - **Tulsi maadam** is outdoors in the east.
-- **Outside stair:** on the south side, where Vastu prefers a heavy stair, and it climbs clockwise. The north and the
-  north-east stay open and light.
 - **Outside bath:** in the plot's north-west, the Vastu-preferred place for a toilet.
-- **North-east upstairs:** it is now an open balcony under a light deck, lower and lighter than the game room was.
+- **North-east upstairs:** it is an open balcony under a light deck.
 
 ## The 5 review points
 
@@ -217,55 +239,56 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Ground floor](assets/images/compact-duplex-lite-g-plan3d.png) | ![First floor](assets/images/compact-duplex-lite-f-plan3d.png) |
 | **Ground floor, CAD** | **Roof terrace** |
 | ![Ground floor CAD](assets/images/compact-duplex-lite-g-cad.png) | ![Roof terrace](assets/images/compact-duplex-lite-t-plan3d.png) |
-| **Outside stair, landing over the thinnai** | **Outside bath, plot north-west** |
-| ![Outside stair](assets/images/compact-duplex-lite-detail-outside-stair.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
-| **Open kitchen, store and wash area** | **Game room, common toilets and handwash** |
-| ![Kitchen and store](assets/images/compact-duplex-lite-detail-kitchen-store.png) | ![Game room](assets/images/compact-duplex-lite-detail-game-room.png) |
-| **Front balcony over the formal living** | **Upper lounge and reading corner** |
-| ![Balcony](assets/images/compact-duplex-lite-detail-balcony.png) | ![Lounge](assets/images/compact-duplex-lite-detail-reading-corner.png) |
-| **Bedroom 3 and its bath** | **Step-free parents' bath** |
-| ![Bedroom 3](assets/images/compact-duplex-lite-detail-bedroom3.png) | ![Parents' bath](assets/images/compact-duplex-lite-detail-parents-bath.png) |
-| **Skylight and utility deck on the roof** | **Floors lifted apart** |
-| ![Skylight](assets/images/compact-duplex-lite-detail-skylight.png) | ![Exploded stack](assets/images/compact-duplex-lite-all-iso.png) |
-| **Street, morning** | |
-| ![Street](assets/images/compact-duplex-lite-day-street.png) | |
+| **Kitchen in the south-east, dining beside it** | **Inside stair on the south side** |
+| ![Kitchen and dining](assets/images/compact-duplex-lite-detail-kitchen.png) | ![Stair](assets/images/compact-duplex-lite-detail-stair.png) |
+| **Guest suite: lobby, bedroom, common bath** | **Outside bath, plot north-west** |
+| ![Guest suite](assets/images/compact-duplex-lite-detail-guest-suite.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
+| **Game room, common toilets and handwash** | **Front balcony over the formal living** |
+| ![Game room](assets/images/compact-duplex-lite-detail-game-room.png) | ![Balcony](assets/images/compact-duplex-lite-detail-balcony.png) |
+| **Upper lounge and reading corner** | **Bedroom 3 and its bath** |
+| ![Lounge](assets/images/compact-duplex-lite-detail-reading-corner.png) | ![Bedroom 3](assets/images/compact-duplex-lite-detail-bedroom3.png) |
+| **Step-free parents' bath** | **Skylight and utility deck on the roof** |
+| ![Parents' bath](assets/images/compact-duplex-lite-detail-parents-bath.png) | ![Skylight](assets/images/compact-duplex-lite-detail-skylight.png) |
+| **Floors lifted apart** | **Street, morning** |
+| ![Exploded stack](assets/images/compact-duplex-lite-all-iso.png) | ![Street](assets/images/compact-duplex-lite-day-street.png) |
 
 ## Rule check
 
 [`check-plan.mjs`](check-plan.mjs) runs the compact's rules with these changes:
 
 - **Bedrooms:**
-  - three bedrooms (two on the ground floor), the master still stacked on bedroom 2;
+  - four bedrooms (three on the ground floor), the master still stacked on bedroom 2;
   - bedroom 3 opens off the family hall only and fits a queen bed with clearances;
-  - its bath clears the NBC minimum and touches no kitchen room.
+  - the guest bedroom opens off the guest lobby only;
+  - every bed sleeps head-to-south.
 - **Parents' bath:** no tub, a shower seat, at least two grab bars, and a door of at least 900 mm.
-- **Outside stair:**
-  - it stands outside the thinnai on the south side, beside the car porch, with a 4'-6" path left to the compound wall;
-  - no stair is left inside the house;
+- **Kitchen:**
+  - it is in the south-east zone of the house, with its hob in the kitchen's south-east quarter, facing the cook east;
+  - no kitchen room, the store included, shares a wall with a bath or has one above it;
+  - the dining opens onto the kitchen and off the bedroom lobby, and the kitchen keeps a 3'-6" work aisle.
+- **Stair:**
+  - it is inside the house, in the south zone, stacked on all three floors, and no outside stair is left;
   - it turns right (clockwise) at its landing and rises exactly one storey a run;
   - it meets the NBC flight width, tread, riser and landing limits;
-  - it lands on the porch terrace and, on the roof, the solar deck;
-  - the house is reachable from the foyer out of the main door and round to the stair.
-- **Upstairs doors:** the porch terrace is open to the balcony, and the lounge's balcony door is the only door onto
-  them. The studio terrace has doors from the work studio and the game room.
+  - it reaches the upper lobby, and the roof cabin opens onto the solar deck.
+- **Upstairs doors:** the porch terrace opens off the upper lobby and into the balcony. The studio terrace has doors
+  from the lounge, the work studio and the game room.
 - **Common toilets:** the men's and ladies' baths each open off the studio terrace only, the men's has a urinal, and
-  a shared handwash stands on the terrace.
-- **Studio terrace as the hall:** the work studio and the game room open off it only, and the lounge has a door onto
-  it.
+  a shared handwash stands on the terrace. The ground-floor common bath is reached from the family hall through the
+  guest lobby.
 - **Outside bath:** it is in the plot's north-west beside the septic tank, as in the duplex, and clears the NBC bath
   minimum.
-- **Kitchen block:** no kitchen room, the store included, shares a wall with a bath or has one above it.
-- **Daylight:** every habitable room and kitchen has windows (plus rooflights) of at least 1/10 of its floor.
+- **Daylight:** every habitable room and the kitchen have windows (plus rooflights) of at least 1/10 of the floor.
 - **No OTS and no pond:**
   - no OTS or void anywhere;
   - a skylight over the lounge at the centre;
   - the tulsi maadam outdoors in the east;
   - no pond.
 - **Room list and sizes:**
-  - the room list is the duplex's, minus the OTS and the inside stair, plus bedroom 3, the wash area, the outside
-    stair and the common toilets;
+  - the room list is the duplex's, minus the OTS, the car porch and the two kitchens, plus bedroom 3, the wash area,
+    the common toilets, the kitchen and the guest suite;
   - only the rooms this brief enlarged may be bigger than in the duplex;
-  - the house is still at least 25% smaller than the duplex.
+  - the house is still at least 15% smaller than the duplex.
 
 The check prints the schedule side by side with the compact.
 
@@ -273,7 +296,8 @@ The check prints the schedule side by side with the compact.
 
 | File | |
 | --- | --- |
-| `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-lite`](../../viewer/?plan=compact-duplex-lite) |
-| `plan.js` | Plot, rooms, doors, windows, furniture, the outside U-stair, derived geometry and the viewer's `SITE` block |
+| `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-lite`](../viewer/?plan=compact-duplex-lite) |
+| `plan.js` | Plot, rooms, doors, windows, furniture, the dog-legged stair, derived geometry and the viewer's `SITE` block |
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
+| `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
 | `assets/images/` | The renders above |

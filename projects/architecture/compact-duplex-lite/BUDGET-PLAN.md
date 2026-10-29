@@ -25,9 +25,10 @@ contractor quotes before you commit.
 
 | | Built-up sq.ft |
 | --- | --- |
-| Ground floor, indoor rooms | 2,069 |
-| First floor, indoor rooms | 1,558 |
-| House, both floors | 3,627 |
+| Ground floor, indoor rooms | 2,428 |
+| First floor, indoor rooms | 1,585 |
+| Roof, stair cabin | 122 |
+| House, all floors | 4,135 |
 | Garage and store | 358 |
 | Worker room, kitchen and bath | 298 |
 | Shop, motor room, wash store and dog room | 200 |
@@ -40,8 +41,8 @@ contractor quotes before you commit.
 | 0. Pre-construction | Month 0–2 | Boundary survey, soil test, approvals, structural drawings, BOQ, contractor quotes | 3–6 L of site works |
 | 1. Site and services | Month 2–3 | Clear and level, temporary power and water, borewell, sump pit, septic tank, compound wall footing | 12% of civil |
 | 2. Foundation and plinth | Month 3–5 | Footings and columns for the house, garage block, worker unit and sump corner, plinth beam, plinth fill | 14% |
-| 3. Ground floor structure | Month 5–7 | Walls, lintels, ground-floor slab, outside stair footing | 18% |
-| 4. First floor and roof | Month 7–9 | First-floor walls, slab, balcony and terraces, outside stair, roof slab, parapets, water tanks stand | 18% |
+| 3. Ground floor structure | Month 5–7 | Walls, lintels, the stair's ground-floor flights, ground-floor slab | 18% |
+| 4. First floor and roof | Month 7–9 | First-floor walls, stair to the roof, slab, balcony and terraces, roof slab, stair cabin, parapets, water tanks stand | 18% |
 | 5. Outbuildings | Month 5–9 (parallel) | Garage, worker room, shop and sump corner, outside bath | in phases 2–4 |
 | 6. Services rough-in | Month 8–11 | Plumbing lines, drains, conduits and wiring, before plastering | 8% |
 | 7. Plaster, flooring and joinery | Month 9–13 | Plaster, waterproofing, tiles, doors, windows, painting, sanitary fitting, electrical fitting | 24% |
@@ -54,16 +55,16 @@ The percentages are shares of the civil cost (house, outbuildings and site works
 dry months, October to March works best here.
 
 
-## Ground floor (2,069 sq.ft indoor)
+## Ground floor (2,428 sq.ft indoor)
 
-Arrival (foyer, sit-out, car porch), formal living, family hall, pooja, dining, two kitchens, store, utility and wash area, bedroom 2 with wardrobe and parents' bath, bedroom 3 with bath, common bath and bedroom lobby.
+Arrival (foyer, sit-out), formal living, family hall, pooja, the south-east kitchen and the dining beside it, the inside stair and bedroom lobby, store, utility and wash area, bedroom 2 with wardrobe and parents' bath, bedroom 3 with bath, and the guest suite (guest bedroom, guest lobby, linen store, common bath).
 
 | Item | Low | Medium | Premium |
 | --- | --- | --- | --- |
-| Civil, finishes, plumbing and electrical at the house rate | 39.3–45.5 | 49.7–56.9 | 63.1–71.4 |
-| Covered outdoor: car porch, sit-out, thinnai | 8–9.5 | 10–12 | 12–14.5 |
+| Civil, finishes, plumbing and electrical at the house rate | 46.1–53.4 | 58.3–66.8 | 74–83.7 |
+| Covered outdoor: sit-out, thinnai | 4–4.5 | 5–6 | 6–7 |
 | Parents' bath: seat shower and grab bars, no tub | −0.6 to −0.3 | −0.8 to −0.3 | −0.8 to −0.3 |
-| **Subtotal** | **46.7–54.7** | **58.9–68.6** | **74.3–85.6** |
+| **Subtotal** | **49.5–57.6** | **62.5–72.5** | **79.2–90.4** |
 
 What is inside the house rate for this floor:
 
@@ -79,30 +80,30 @@ What is inside the house rate for this floor:
 | Contractor margin and supervision | 8% |
 
 
-## First floor (1,558 sq.ft indoor, 1,076 sq.ft of terrace)
+## First floor (1,585 sq.ft indoor, 901 sq.ft of terrace)
 
-Master suite, upper lobby and linen store, upper lounge with reading corner, work studio, game & theatre room, and the common men's and ladies' baths. Outdoors: front balcony, porch terrace, studio terrace and the outside stair.
+Master suite, stairwell and upper lobby, upper lounge with reading corner, work studio, game & theatre room, and the common men's and ladies' baths. Outdoors: front balcony, porch terrace (over the kitchen and dining) and studio terrace.
 
 | Item | Low | Medium | Premium |
 | --- | --- | --- | --- |
-| Civil, finishes, plumbing and electrical at the house rate | 29.6–34.3 | 37.4–42.8 | 47.5–53.8 |
+| Civil, finishes, plumbing and electrical at the house rate (the stair included) | 30.1–34.9 | 38–43.6 | 48.3–54.7 |
 | Covered balcony over the formal living | 2.5–3 | 3.1–3.7 | 3.8–4.5 |
-| Outside RCC stair, two storeys, with railings and landings across the thinnai | 3–3.8 | 3.5–4.5 | 4.5–5.5 |
 | Skylight over the reading corner | 0.5–0.8 | 0.5–1.2 | 1.2–1.8 |
-| **Subtotal** | **35.6–41.9** | **44.5–52.2** | **57–65.6** |
+| **Subtotal** | **33.1–38.7** | **41.6–48.5** | **53.3–61** |
 
-**Optional but recommended:** a light roof over the studio terrace walkway and the stair flights, so the way between the lounge, the studio and the toilets stays dry in rain. Low ₹2.5–3.5 L (polycarbonate sheet), Medium ₹3–5 L, Premium ₹5–7 L (louvred pergola). It is not in the totals below.
+**Optional but recommended:** a light roof over the studio terrace walkway, so the way between the lounge, the studio and the toilets stays dry in rain. Low ₹2.5–3.5 L (polycarbonate sheet), Medium ₹3–5 L, Premium ₹5–7 L (louvred pergola). It is not in the totals below.
 
 
-## Roof terrace (1,869 sq.ft)
+## Roof terrace (1,676 sq.ft open, plus the 122 sq.ft stair cabin)
 
-The roof slab, parapets and waterproofing are in the house rate. Solar and the tanks are extra:
+The roof slab, parapets and waterproofing are in the house rate. The stair cabin, solar and the tanks are extra:
 
 | Item | Low | Medium | Premium |
 | --- | --- | --- | --- |
-| Solar PV: 3 kW (Low), 5 kW (Medium), 5 kW with battery backup (Premium) | 1.4–1.8 | 2.3–2.8 | 3.5–4.5 |
+| Stair cabin (mumty) at the house rate | 2.3–2.7 | 2.9–3.4 | 3.7–4.2 |
+| Solar PV: 3 kW (Low), 4 kW (Medium), 4 kW with battery backup (Premium) | 1.4–1.8 | 1.7–2.1 | 2.9–3.7 |
 | Water tanks (2 × 2,000 L) and stand, solar water heater | 0.8–1.1 | 1–1.5 | 1.4–2 |
-| **Subtotal** | **2.2–2.9** | **3.3–4.3** | **4.9–6.5** |
+| **Subtotal** | **4.5–5.6** | **5.6–7** | **8–9.9** |
 
 ## Shop (68 sq.ft, street window)
 
@@ -181,9 +182,9 @@ Plant between June and October so the roots settle in the monsoon. Keep tall tre
 
 | Item | Low | Medium | Premium |
 | --- | --- | --- | --- |
-| Modular kitchens: open and closed, with the worker kitchen | 2–2.8 | 3.5–5 | 6–9 |
-| Wardrobes: three bedrooms and the two walk-ins (17' each) | 1.8–2.8 | 3.5–5.5 | 7–10 |
-| Beds, mattresses and side tables | 0.9–1.4 | 1.5–2.5 | 3–4.5 |
+| Modular kitchens: the south-east kitchen, with the worker kitchen | 1.8–2.5 | 3–4.5 | 5–8 |
+| Wardrobes: four bedrooms, the guest lobby and the two walk-ins (17' each) | 2.1–3.2 | 4–6.2 | 8–11.5 |
+| Beds, mattresses and side tables | 1.1–1.7 | 1.9–3.1 | 3.7–5.5 |
 | Living furniture: formal living, family hall, lounge, studio | 1.4–2.2 | 2.5–4.5 | 5–8 |
 | Dining table, chairs and sideboard | 0.4–0.8 | 0.8–1.5 | 1.8–3 |
 | Game & theatre: recliners, screen, projector and sound | 1.2–2 | 2.5–4.5 | 6–10 |
@@ -191,9 +192,10 @@ Plant between June and October so the roots settle in the monsoon. Keep tall tre
 | Curtains, blinds and decor | 0.4–0.8 | 0.8–1.5 | 2–3.5 |
 | Pooja unit, oonjal (swing), thinnai and sit-out furniture | 0.4–0.8 | 0.8–1.6 | 2–3.5 |
 | Worker room furnishing | 0.2–0.3 | 0.3–0.5 | 0.5–0.8 |
-| **Subtotal** | **9.3–14.9** | **17.2–28.9** | **35.8–56.3** |
+| **Subtotal** | **9.6–15.3** | **17.6–29.7** | **36.5–57.8** |
 
-The compact villa's README gives ₹12–25 L at Medium. This plan adds a third bedroom, so it is higher.
+The compact villa's README gives ₹12–25 L at Medium. This plan adds a third bedroom and a guest bedroom, so it is
+higher.
 
 ## Approvals, design and soil test
 
@@ -206,22 +208,22 @@ The compact villa's README gives ₹12–25 L at Medium. This plan adds a third 
 
 | Part | Low | Medium | Premium |
 | --- | --- | --- | --- |
-| Ground floor | 46.7–54.7 | 58.9–68.6 | 74.3–85.6 |
-| First floor and stair, balcony, skylight | 35.6–41.9 | 44.5–52.2 | 57–65.6 |
-| Roof: solar, tanks | 2.2–2.9 | 3.3–4.3 | 4.9–6.5 |
+| Ground floor | 49.5–57.6 | 62.5–72.5 | 79.2–90.4 |
+| First floor, balcony, skylight | 33.1–38.7 | 41.6–48.5 | 53.3–61 |
+| Roof: stair cabin, solar, tanks | 4.5–5.6 | 5.6–7 | 8–9.9 |
 | Shop and sump-corner block | 2.8–3.6 | 3.5–4.5 | 4.6–5.8 |
 | Garage, worker unit, outside bath | 12–15.2 | 15–19 | 19.5–24.7 |
 | Compound water and drainage | 5.6–8 | 7–10 | 9.1–13 |
 | Compound electricity and security | 2.7–4 | 3.7–5.6 | 5.7–8.3 |
 | Compound wall and garden | 13.2–19 | 17.6–25.5 | 23.9–34.8 |
 | Approvals and design | 2.5–4.5 | 3–6 | 4.5–8 |
-| **Build, without interiors** | **123.3–153.8** | **156.5–195.7** | **203.4–252.3** |
-| Interiors | 9.3–14.9 | 17.2–28.9 | 35.8–56.3 |
-| **All in** | **132.6–168.7** | **173.7–224.6** | **239.2–308.6** |
-| Contingency, 10% | 13.3–16.9 | 17.4–22.5 | 23.9–30.9 |
-| **Plan to have ready** | **145.9–185.6** | **191.1–247.1** | **263.1–339.4** |
+| **Build, without interiors** | **125.9–156.2** | **159.5–198.6** | **207.8–255.9** |
+| Interiors | 9.6–15.3 | 17.6–29.7 | 36.5–57.8 |
+| **All in** | **135.5–171.5** | **177.1–228.3** | **244.3–313.7** |
+| Contingency, 10% | 13.6–17.2 | 17.7–22.8 | 24.4–31.4 |
+| **Plan to have ready** | **149.1–188.7** | **194.8–251.1** | **268.7–345.1** |
 
-The Medium build, without interiors, comes to about ₹1.57–1.96 Cr. That is ₹4–7 L above the README's ₹1.52–1.89 Cr,
+The Medium build, without interiors, comes to about ₹1.60–1.99 Cr. That is ₹4–7 L above the README's ₹1.56–1.92 Cr,
 because this plan prices lines the README does not: the cable run to the outbuildings, gate motor, intercom and CCTV,
 and the tank stand. The two agree within the ±15% error.
 
@@ -240,6 +242,7 @@ and the tank stand. The two agree within the ±15% error.
 1. Confirm the plot: true boundary, road side, north, slope and soil. The 103' × 140' plot is an assumption.
 2. Pick a level (or a mix: for example Medium structure with Low interiors and a phased garden).
 3. Get a BOQ and two quotes against this list, with the structural drawings.
-4. Check the south setback for the open stair (4'-8" to the wall).
+4. Have the engineer confirm the stair's headroom (2.2 m clear over every tread) and the stair-cabin height before
+   the slabs are cast.
 5. Fix the contract by phase, with the payment shares above.
 

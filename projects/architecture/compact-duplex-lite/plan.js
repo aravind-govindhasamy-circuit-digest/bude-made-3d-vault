@@ -1,13 +1,14 @@
 // =============================================================================
 // COMPACT DUPLEX LITE — LAYOUT DATA (single source of truth)
 // The compact duplex (../compact-duplex-villa) with these changes: the rear-court lotus pond is gone and a third
-// bedroom with its own bath stands there, with the store and the utility's wash area where the service court was (the
-// open kitchen takes the old store); the parents' bath (suite 2) is step-free; the first-floor OTS courtyard is gone
-// (lounge floor, with a glass skylight above it); the stair is outside, on the south side beside the car porch, and
-// lands on the porch terrace, which runs into the front balcony (its doors into the lounge are the one way in
-// upstairs); upstairs the game & theatre room sits over bedroom 3, so the front balcony runs on over the formal living,
-// covered by the yoga deck; common men's and ladies' baths with a urinal and a shared handwash stand on the studio
-// terrace, over the utility and the wash area.
+// bedroom with its own bath stands there, with the store and the utility's wash area where the service court was; the
+// parents' bath (suite 2) is step-free; the first-floor OTS courtyard is gone (lounge floor, with a glass skylight above
+// it); the car porch is built in: the kitchen in the south-east corner (Agni, Vastu), the dining beside it and a
+// dog-legged stair inside the house on the south side, climbing clockwise from the bedroom lobby to the upper lobby and
+// on to a roof cabin; the old kitchen wing in the north-west is a guest suite (guest bedroom, guest lobby, linen store
+// and the common bath); upstairs the game & theatre room sits over bedroom 3, so the front balcony runs on over the
+// formal living, covered by the yoga deck; common men's and ladies' baths with a urinal and a shared handwash stand on
+// the studio terrace, over the utility and the wash area.
 // Read by viewer/app.js (the shared 3D viewer) and check-plan.mjs (rule checks).
 //
 // The duplex villa's brief (../duplex-villa) on the same plot, with every room kept and
@@ -15,10 +16,10 @@
 // clearances and clears the NBC 2016 minimums. Same H, same zoning, same structure rules
 // and Vastu fixes. The plot, outbuilding, sump corner, gardens and outside bath are
 // copied unchanged from the duplex.
-//   level 0 = Ground floor — arrival, formal + family living, pooja, kitchen suite, bedroom suite 2, bedroom 3,
-//             the outside stair; plus the outbuilding, the outside bath and the sump corner
+//   level 0 = Ground floor — arrival, formal + family living, pooja, kitchen + dining, the stair, bedroom suite 2,
+//             bedroom 3, the guest suite; plus the outbuilding, the outside bath and the sump corner
 //   level 1 = First floor  — master suite, upper lounge, work studio, game & theatre, balcony and terraces
-//   level 2 = Roof terrace — water tanks, solar, utility deck, garden, yoga deck
+//   level 2 = Roof terrace — stair cabin, water tanks, solar, utility deck, garden, yoga deck
 //
 // Units: feet. Plan coords: X runs left→right (south→north), Y runs rear→front
 // (west→east). The main door faces EAST. Room rects are wall CENTRE-LINES;
@@ -41,8 +42,8 @@ export const PLOT = [-18, -30, 85, 110];   // compound wall centre-line (103' ×
 export const GATE = { a: 36, b: 52 };      // main gate on the east wall (4th pada, Mahendra)
 export const LEVELS = [
   { id: 0, name: 'Ground floor', short: 'Ground', key: 'g', ffl: FFL, block: PLOT },
-  { id: 1, name: 'First floor', short: 'First', key: 'f', ffl: FFL + WALL_H + SLAB, block: [-12.9, 0, 57.5, 46] },
-  { id: 2, name: 'Roof terrace', short: 'Terrace', key: 't', ffl: FFL + 2 * (WALL_H + SLAB), block: [-12.9, 0, 57.5, 46] },
+  { id: 1, name: 'First floor', short: 'First', key: 'f', ffl: FFL + WALL_H + SLAB, block: [0, 0, 57.5, 46] },
+  { id: 2, name: 'Roof terrace', short: 'Terrace', key: 't', ffl: FFL + 2 * (WALL_H + SLAB), block: [0, 0, 57.5, 46] },
 ];
 export const BLOCK = [0, 0, 57.5, 46];     // H footprint (wall centre-lines), used for the Vastu grid
 export const COURTS = { front: [19.5, 36, 41.25, 46] };   // the rear court is built over: bedroom 3, the store, the wash area
@@ -50,10 +51,10 @@ export const COURTS = { front: [19.5, 36, 41.25, 46] };   // the rear court is b
 // +X = North, -X = South, +Y = East, -Y = West (east-facing plan)
 export const DIR = { '+x': 'North', '-x': 'South', '+y': 'East', '-y': 'West' };
 
-export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Service', 'Suite 2', 'Bedroom 3', 'Master Suite', 'Circulation', 'Work & Leisure', 'Terrace', 'Utilities', 'Outbuilding', 'Sump Corner'];
+export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Service', 'Suite 2', 'Bedroom 3', 'Guest Suite', 'Master Suite', 'Circulation', 'Work & Leisure', 'Terrace', 'Utilities', 'Outbuilding', 'Sump Corner'];
 
-// Outside U-stair (see stairPlan): per storey two flights of 9 treads (10") and 10 risers (6.6"), 3'-3" wide.
-export const STAIR = { rooms: ['ext_stair', 'ext_stair_1'], riser: 0.55, treads: 9, tread: 10 / 12 };
+// Dog-legged stair (see stairPlan): per storey two flights of 9 treads (10") and 10 risers (6.6"), 3'-5½" wide.
+export const STAIR = { rooms: ['stairs', 'stair_upper'], riser: 0.55, treads: 9, tread: 10 / 12 };
 
 const SUITE_NOTES = {
   bed: ['King bed, two side tables, TV wall and a reading chair', 'Bed head to the south wall, west window onto the garden',
@@ -66,20 +67,16 @@ const SUITE_NOTES = {
 export const ROOMS = [
   // ═══════════════════════════ GROUND FLOOR ═══════════════════════════════
   // ---- Arrival -------------------------------------------------------------
-  { id: 'porch', name: 'Car Porch', level: 0, group: 'Arrival', outdoor: true, floor: 'paver',
-    rects: [[0, 27.625, 19.5, 46]], label: [13.4, 36.8], labelRot: 90, labelScale: 0.85,
-    notes: ['One car plus two-wheelers under the terrace slab; the second car is in the garage',
-      'Open to the thinnai on the left and the sit-out on the right'] },
   { id: 'thinnai', name: 'Thinnai Verandah', local: 'திண்ணை', level: 0, group: 'Arrival', outdoor: true, floor: 'oxide',
     rects: [[-5, 0, 0, 46]], label: [-2.4, 20], labelRot: 90,
     notes: ['Raised verandah along the whole left (south) side',
       'Flat concrete canopy on seven timber-clad pillars, bench between them',
-      'Steps down to the side garden halfway along'] },
+      'The kitchen\'s service door opens onto its front end; steps down to the forecourt'] },
   { id: 'sitout', name: 'Sit-out', local: 'முகப்பு', level: 0, group: 'Arrival', outdoor: true, floor: 'stone',
     rects: [[19.5, 36, 41.25, 41.5]], label: [31.6, 39.7],
     notes: ['Covered verandah inside the front court of the H',
       'Footwear stays here: shoe cabinet beside the main door',
-      'Joined to the car porch, so you stay dry from the car to the door'] },
+      'The car parks on the forecourt pad (the porch is now the kitchen); the second car is in the garage'] },
   { id: 'foyer', name: 'Entrance Foyer', level: 0, group: 'Arrival', floor: 'marble',
     rects: [[33, 29, 41.25, 36]], label: [38.9, 30.9], labelW: 4.2,
     notes: ['The only front door. A jali screen stands 3\'-6" inside it,',
@@ -94,61 +91,51 @@ export const ROOMS = [
       'Sofa set for six; windows east, north and onto the front court'] },
   { id: 'family', name: 'Family Hall', local: 'கூடம்', level: 0, group: 'Living', floor: 'tile',
     rects: [[19.5, 13.75, 41.25, 29], [26, 29, 33, 36]], label: [35.6, 25.6], labelW: 7,
-    notes: ['The heart of the house: an oonjal (swing) where the stair used to be',
+    notes: ['The heart of the house: an oonjal (swing) where the compact\'s stair was',
       'TV wall beside the door to bedroom 3; a wide jali window onto the sit-out by the reading nook',
-      'Pooja, bedroom lobby, bedroom 3 and dining open off it'] },
+      'Pooja, bedroom 3, the guest lobby and the bedroom lobby (to the stair, dining and kitchen) open off it'] },
   { id: 'pooja', name: 'Pooja Room', local: 'பூஜை அறை', level: 0, group: 'Living', floor: 'marble',
     rects: [[19.5, 29, 26, 36]], label: [22.8, 30.6], labelScale: 0.62,
     notes: ['Opens off the family hall, east zone of the house',
       'Altar on the east wall: you face east while praying',
       'Lounge above it, no bathroom beside or above'] },
   { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'tile',
-    rects: [[41.25, 18.5, 57.5, 32.25]], label: [49.8, 20.3],
-    notes: ['6–8 seater, open to the family hall through a 9\' opening',
-      'Breakfast counter on the kitchen side: serve straight across',
-      'Hand-wash basin by the family hall; work studio above'] },
+    rects: [[0, 29, 19.5, 37.5]], label: [13.6, 34.6], labelW: 6,
+    notes: ['Where the car porch was: a 6–8 seater beside the kitchen, windows south onto the thinnai',
+      'A 5\' opening into the kitchen: serve straight across',
+      'Opens off the bedroom lobby; hand-wash basin on the stair wall'] },
 
-  // ---- Kitchen -------------------------------------------------------------
-  { id: 'open_kitchen', name: 'Open Kitchen', level: 0, group: 'Kitchen', floor: 'tile',
-    rects: [[41.25, 8.5, 57.5, 18.5]], label: [50.2, 13.4], labelW: 6,
-    notes: ['Runs the full width now: the old store is its north end, with the sink under the north window',
-      'Hob on the breakfast counter: the cook faces east, toward the dining; fridge by the dining',
-      'Sliding door to the closed kitchen, door to the store'] },
-  { id: 'closed_kitchen', name: 'Closed Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'tile',
-    rects: [[47.75, 0, 57.5, 8.5]], label: [52.6, 4.3],
-    notes: ['Galley for heavy cooking: sink run on the west wall, hob on the east wall',
-      'The cook faces east (Vastu); chimney over the hob',
-      'Direct door to the utility; studio terrace above — never a bathroom'] },
+  // ---- Kitchen (south-east corner: Agni, the Vastu place for fire) ------------
+  { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'tile',
+    rects: [[0, 37.5, 19.5, 46]], label: [9.7, 41.6], labelW: 6,
+    notes: ['South-east corner of the house (Agni): the hob in the kitchen\'s own south-east corner, the cook faces east',
+      'Sink in its north-east under the north window, fridge in its south-west; chimney over the hob',
+      'Service door onto the thinnai; porch terrace above — never a bathroom'] },
   { id: 'store', name: 'Store', local: 'களஞ்சியம்', level: 0, group: 'Kitchen', floor: 'tile',
     rects: [[35, 7, 41.25, 13.75]], label: [38.6, 11.0], labelScale: 0.6,
-    notes: ['Dry-goods pantry where the service court was: 6\' of racks and a row of grain sacks', 'Door from the open kitchen',
+    notes: ['Household and bulk-grain store where the service court was: 6\' of racks and a row of grain sacks',
+      'Door from the guest lobby; the day-to-day pantry is under the stair landing',
       'Keeps clear of the bedroom 3 bath wall (no damp on the grain); the wash area takes the court\'s other half'] },
   { id: 'utility', name: 'Utility', level: 0, group: 'Kitchen', floor: 'wet',
     rects: [[41.25, 0, 47.75, 8.5]], label: [44.5, 4.4], labelScale: 0.6,
-    notes: ['Washer, dryer and a utility sink', 'Door from the closed kitchen, arch to the wash area',
+    notes: ['Washer, dryer and a utility sink', 'Door from the guest lobby, arch to the wash area',
       'The men\'s bath stands on it upstairs (wet over wet)'] },
   { id: 'wash', name: 'Wash Area', level: 0, group: 'Kitchen', floor: 'wet',
     rects: [[35, 0, 41.25, 7]], label: [38.1, 2.6], labelScale: 0.55,
-    notes: ['Vessel-washing sink where the service court was; arch to the utility',
-      'Service door to the back garden: the second and last outside door',
+    notes: ['Laundry and garden sink where the service court was; arch to the utility',
+      'Window onto the back garden (the service door moved to the kitchen)',
       'The ladies\' bath stands on it upstairs (wet over wet)'] },
 
   // ---- Service -------------------------------------------------------------
-  { id: 'common_bath', name: 'Common Bath', local: 'குளியலறை', level: 0, group: 'Service', floor: 'wet',
-    rects: [[0, 21.125, 6.5, 27.625]], label: [5.1, 25.5], labelRot: 90, labelScale: 0.5, labelW: 3.4,
-    notes: ['For guests and daily use, off the bedroom lobby',
-      'WC, basin and a glass shower corner',
-      'South wing — far from the kitchen and the pooja'] },
   { id: 'lobby', name: 'Bedroom Lobby', level: 0, group: 'Service', floor: 'tile',
-    rects: [[6.5, 21.125, 19.5, 27.625]], label: [13.4, 24.7],
+    rects: [[15.5, 21.125, 19.5, 29]], label: [17.5, 25.1], labelRot: 90, labelScale: 0.45, labelW: 6,
     notes: ['Arch from the family hall keeps bedroom 2 out of sight',
-      'Doors to the suite 2 wardrobe and the common bath',
-      'Wash basin and a linen cupboard'] },
-  { id: 'ext_stair', name: 'Outside Stair', local: 'மாடிப்படி', level: 0, group: 'Circulation', outdoor: true, floor: 'stone',
-    rects: [[-12.9, 24.25, -5, 41.875]], label: [-11.3, 34.8], labelRot: 90, labelScale: 0.5, labelW: 6,
-    notes: ['Outside the thinnai on the south side, beside the car porch; the foot opens off the thinnai, under the landing',
-      'U-stair, clockwise: east along the thinnai, right across the mid landing, back west to the landing; again to the roof',
-      '20 risers of 6.6" a storey, 10" treads, 3\'-3" flights, MS grille railings; 4\'-8" left to the compound wall'] },
+      'Doors to the suite 2 wardrobe, the stair and the dining'] },
+  { id: 'stairs', name: 'Staircase', local: 'மாடிப்படி', level: 0, group: 'Circulation', floor: 'tile',
+    rects: [[0, 21.125, 15.5, 29]], label: [7.6, 25.1], labelScale: 0.45, labelW: 6,
+    notes: ['Inside the house on the south side (Yama zone, where Vastu wants the stair); none in the centre or north-east',
+      'Dog-legged and clockwise: up south from the lobby, right across the landing on the south wall, back north',
+      '20 risers of 6.6" a storey, 10" treads, 3\'-5½" flights; pantry shelves under the top landing'] },
 
   // ---- Suite 2 (ground floor, south-west) ----------------------------------
   { id: 'bed2_bed', name: 'Bedroom 2', local: 'படுக்கையறை', level: 0, group: 'Suite 2', floor: 'wood', bedroom: true,
@@ -171,6 +158,24 @@ export const ROOMS = [
   { id: 'bed3_bath', name: 'Bedroom 3 Bath', local: 'குளியலறை', level: 0, group: 'Bedroom 3', floor: 'wet',
     rects: [[29.5, 0, 35, 7]], label: [30.95, 1.4], labelScale: 0.45, labelW: 2.3,
     notes: ['Shower, WC and basin', 'Windows onto the back garden; shares no wall with the kitchen, utility or pooja'] },
+
+  // ---- Guest suite (north / north-west, where the two kitchens and the dining were) ----
+  { id: 'guest_bed', name: 'Guest Bedroom', local: 'விருந்தினர் அறை', level: 0, group: 'Guest Suite', floor: 'wood', bedroom: true,
+    rects: [[41.25, 18.5, 57.5, 32.25]], label: [50.4, 21.4], labelW: 6,
+    notes: ['Where the dining was: queen bed head-to-south, wardrobe, two north windows',
+      'Entered from the guest lobby, not straight off the family hall', 'Work studio above'] },
+  { id: 'guest_lobby', name: 'Guest Lobby', level: 0, group: 'Guest Suite', floor: 'tile',
+    rects: [[41.25, 8.5, 57.5, 18.5]], label: [48.4, 11.6], labelW: 6,
+    notes: ['Where the open kitchen was: wardrobe and a study desk under the north window',
+      'Door from the family hall; doors to the guest bedroom, the common bath, the linen store, the utility and the store'] },
+  { id: 'linen', name: 'Linen Store', level: 0, group: 'Guest Suite', floor: 'tile',
+    rects: [[47.75, 0, 51.5, 8.5]], label: [49.6, 4.3], labelRot: 90, labelScale: 0.45,
+    notes: ['Shelving for linen, luggage and seasonal things', 'Off the guest lobby (it was upstairs where the stair now lands)'] },
+  { id: 'common_bath', name: 'Common Bath', local: 'குளியலறை', level: 0, group: 'Guest Suite', floor: 'wet',
+    rects: [[51.5, 0, 57.5, 8.5]], label: [54.3, 6.6], labelScale: 0.5, labelW: 3.6,
+    notes: ['For guests and daily use, off the guest lobby (not inside the bedroom)',
+      'WC, basin and a glass shower corner',
+      'North-west corner (Vayavya), a Vastu-accepted place for a toilet; far from the kitchen and the pooja'] },
 
   // ---- Outbuilding (front, south-east corner of the plot) -------------------
   { id: 'garage', name: 'Car Garage', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'paver',
@@ -240,18 +245,19 @@ export const ROOMS = [
   { id: 'master_bath', name: 'Master Bath', local: 'குளியலறை', level: 1, group: 'Master Suite', floor: 'wet',
     rects: [[0, 12.625, 14.125, 21.125]], label: [7.0, 13.7], labelScale: 0.7, labelW: 9,
     notes: [...SUITE_NOTES.bath, 'Directly above the suite 2 bath'] },
-  { id: 'linen', name: 'Linen Store', level: 1, group: 'Circulation', floor: 'tile',
-    rects: [[0, 21.125, 6.5, 27.625]], label: [4.6, 25.4], labelRot: 90, labelScale: 0.55,
-    notes: ['Shelving for linen, luggage and seasonal things', 'Above the common bath'] },
 
   // ---- Circulation ---------------------------------------------------------
+  { id: 'stair_upper', name: 'Stairwell', level: 1, group: 'Circulation', floor: 'tile',
+    rects: [[0, 21.125, 15.5, 29]], floorRects: [[11.375, 21.125, 15.5, 29]], label: [13.4, 25.1], labelRot: 90, labelScale: 0.42, labelW: 5,
+    notes: ['The stair arrives on a landing over its foot, beside the upper lobby',
+      'The same dog-leg climbs on to the roof cabin'] },
   { id: 'upper_lobby', name: 'Upper Lobby', level: 1, group: 'Circulation', floor: 'wood',
-    rects: [[6.5, 21.125, 19.5, 27.625]], label: [13.0, 24.6],
-    notes: ['Arch from the lounge to the master suite', 'Window onto the porch terrace'] },
+    rects: [[15.5, 21.125, 19.5, 29]], label: [17.5, 25.1], labelRot: 90, labelScale: 0.45, labelW: 6,
+    notes: ['Top of the stair: arch to the lounge, door to the master suite', 'Door out to the porch terrace'] },
   { id: 'lounge', name: 'Upper Lounge', level: 1, group: 'Work & Leisure', floor: 'wood',
     rects: [[19.5, 13.75, 41.25, 36]], label: [32.6, 30.4],
     notes: ['Family lounge and library; a reading corner under a glass skylight where the OTS courtyard was',
-      'Arch to the upper lobby; a door onto the balcony (the way in from the stair) and one onto the studio terrace',
+      'Arch to the upper lobby and the stair; doors onto the balcony and the studio terrace',
       'Above the pooja, foyer and family hall'] },
 
   // ---- Work, leisure + terraces --------------------------------------------
@@ -278,32 +284,31 @@ export const ROOMS = [
     rects: [[19.5, 36, 41.25, 41.5], [41.25, 32.25, 57.5, 46]], label: [30.4, 38.7],
     notes: ['Over the sit-out and on over the formal living, where the game room was',
       'The north-east part is roofed by the yoga deck on two timber-clad columns',
-      'Open to the porch terrace; its doors into the lounge are the one way in from both'] },
+      'Open to the porch terrace; double doors into the lounge'] },
   { id: 'terrace_porch', name: 'Porch Terrace', level: 1, group: 'Terrace', outdoor: true, floor: 'stone',
-    rects: [[0, 27.625, 19.5, 46]], label: [10.0, 42.4],
-    notes: ['On the porch slab: the outside stair lands here',
-      'Runs on into the front balcony, whose doors into the lounge are the one way in upstairs; seating for two'] },
+    rects: [[0, 29, 19.5, 46]], label: [10.0, 42.4],
+    notes: ['On the kitchen and dining slab (no bathroom over the kitchen)',
+      'Door from the upper lobby; runs on into the front balcony; seating for two'] },
   { id: 'terrace_rear', name: 'Studio Terrace', level: 1, group: 'Terrace', outdoor: true, floor: 'stone',
     rects: [[41.25, 8.5, 57.5, 18.5], [47.75, 0, 57.5, 8.5], [35, 7, 41.25, 13.75]], label: [49.0, 15.3],
     notes: ['On the kitchen and store slab; the common toilets stand on the utility and wash-area part',
       'Door from the lounge; the work studio, the game room, the men\'s and ladies\' baths and a handwash open off it',
       'Kitchen-garden grow beds'] },
-  { id: 'ext_stair_1', name: 'Stair Landing', level: 1, group: 'Circulation', outdoor: true, stair: true, floor: 'stone',
-    rects: [[-12.9, 24.25, 0, 31]], label: [-9.4, 27.6], labelScale: 0.45, labelW: 4,
-    notes: ['The outside stair arrives here and crosses the thinnai roof onto the porch terrace',
-      'It carries on up to the solar deck on the roof'] },
 
   // ═══════════════════════════ ROOF TERRACE ═══════════════════════════════
+  { id: 'stair_roof', name: 'Stair Cabin', level: 2, group: 'Utilities', floor: 'tile',
+    rects: [[0, 21.125, 15.5, 29]], floorRects: [[11.375, 21.125, 15.5, 29]], label: [13.4, 25.1], labelRot: 90, labelScale: 0.42, labelW: 5,
+    notes: ['Stair head-room (mumty) with a door onto the solar deck', 'Heavy in the south, as Vastu prefers'] },
   { id: 'roof_solar', name: 'Solar Deck', level: 2, group: 'Utilities', outdoor: true, floor: 'roof',
-    rects: [[0, 0, 19.5, 27.625]], label: [18.0, 17.2], labelRot: 90, labelScale: 0.6,
+    rects: [[0, 0, 19.5, 21.125], [15.5, 21.125, 19.5, 29]], label: [18.0, 13.2], labelRot: 90, labelScale: 0.6,
     notes: ['Two 2,000 L water tanks on an RCC stand in the south-west corner (Vastu)',
-      '10 solar panels (≈ 5 kW) facing south, solar water heater; the outside stair arrives at its east end',
+      '8 solar panels (≈ 4 kW) facing south, solar water heater; the stair cabin opens onto its east end',
       'Over the master suite, so the hot-water run is short'] },
   { id: 'roof_utility', name: 'Utility Deck', level: 2, group: 'Utilities', outdoor: true, floor: 'roof',
     rects: [[19.5, 13.75, 41.25, 36], [19.5, 0, 35, 13.75], [35, 0, 41.25, 7], [41.25, 0, 47.75, 8.5]], label: [24.7, 30.6],
     notes: ['Clothes-drying lines and a wash sink; glass skylight over the lounge reading corner',
       'Rain-water harvesting filter on the downpipe',
-      'Over the lounge, the game room and the common toilets; reached across the solar deck from the outside stair'] },
+      'Over the lounge, the game room and the common toilets; reached across the solar deck from the stair cabin'] },
   { id: 'roof_garden', name: 'Terrace Garden', level: 2, group: 'Terrace', outdoor: true, floor: 'lawn',
     rects: [[41.25, 18.5, 57.5, 32.25]], label: [42.7, 25.4], labelRot: 90, labelScale: 0.7,
     notes: ['Light synthetic turf and planters over the work studio',
@@ -312,9 +317,6 @@ export const ROOMS = [
     rects: [[41.25, 32.25, 57.5, 46]], label: [49.4, 44.2],
     notes: ['North-east roof kept low and light (Vastu): deck tiles and a few pots only',
       'Morning sun from the east for yoga and prayer; roofs the balcony below'] },
-  { id: 'ext_stair_2', name: 'Roof Landing', level: 2, group: 'Utilities', outdoor: true, stair: true, floor: 'stone',
-    rects: [[-12.9, 24.25, 0, 31]], label: [-9.4, 27.6], labelScale: 0.45, labelW: 4,
-    notes: ['Top of the outside stair, across the thinnai onto the solar deck'] },
 ];
 
 // Room pairs with no masonry wall between them (open plan, glass, open terrace).
@@ -322,12 +324,12 @@ export const OPEN = [];
 // Of those, the ones closed by full-height glass sliding walls.
 export const GLASS = [];
 // Rooms joined vertically (for reachability).
-export const LINKS = [['ext_stair', 'ext_stair_1'], ['ext_stair_1', 'ext_stair_2']];
-// Glass railings on open floor edges inside the house (none: the stair is outside, with its own railings).
+export const LINKS = [['stairs', 'stair_upper'], ['stair_upper', 'stair_roof']];
+// Glass railings on open floor edges inside the house (none: the dog-leg has a mid wall instead).
 export const RAILS = [];
 
-// Extra columns beyond the wall junctions: the free corners of the porch and sit-out slabs.
-export const EXTRA_COLUMNS = [[0, 46], [19.5, 46], [19.5, 41.5], [41.25, 41.5]];
+// Extra columns beyond the wall junctions: the free corners of the sit-out slab.
+export const EXTRA_COLUMNS = [[19.5, 41.5], [41.25, 41.5]];
 
 // Doors sit on a wall centre-line. type: single | double | slide | shutter | grille | arch | opening.
 // into: room the leaf swings into. hinge: 'a' = low-coordinate jamb, 'b' = high.
@@ -338,16 +340,19 @@ export const DOORS = [
   { level: 0, x: 41.25, y: 34.125, w: 3, type: 'arch' },                // foyer → formal living
   { level: 0, x: 22.75, y: 29, w: 3, type: 'double', into: 'pooja' },
   { level: 0, x: 19.5, y: 25.9, w: 3, type: 'arch' },                   // family hall → bedroom lobby
-  { level: 0, x: 41.25, y: 23.75, w: 9, type: 'opening' },              // family hall ↔ dining
-  { level: 0, x: 47.85, y: 18.5, w: 9, type: 'opening' },               // dining ↔ open kitchen (breakfast counter)
-  { level: 0, x: 16.8, y: 21.125, w: 2.75, type: 'single', into: 'bed2_wardrobe', hinge: 'a' },
+  { level: 0, x: 15.5, y: 27.0, w: 3, type: 'arch' },                   // bedroom lobby → stair foot
+  { level: 0, x: 17.5, y: 29, w: 3, type: 'arch' },                     // bedroom lobby → dining
+  { level: 0, x: 13.5, y: 37.5, w: 5, type: 'opening' },                // dining ↔ kitchen
+  { level: 0, x: 0, y: 42.1, w: 2.75, type: 'single', into: 'kitchen', hinge: 'b', name: 'Service door' },   // onto the thinnai
+  { level: 0, x: 17.5, y: 21.125, w: 2.75, type: 'single', into: 'bed2_wardrobe', hinge: 'a' },
   { level: 0, x: 14.125, y: 10.4, w: 3, type: 'single', into: 'bed2_bed', hinge: 'b' },
   { level: 0, x: 14.125, y: 17.4, w: 3, type: 'single', into: 'bed2_bath', hinge: 'a' },      // parents' bath: 3' door
-  { level: 0, x: 6.5, y: 24.4, w: 2.5, type: 'single', into: 'common_bath', hinge: 'a' },
-  { level: 0, x: 50.4, y: 8.5, w: 3.5, type: 'slide' },                 // closed ↔ open kitchen
-  { level: 0, x: 47.75, y: 4.25, w: 2.75, type: 'single', into: 'utility', hinge: 'a' },
+  { level: 0, x: 41.25, y: 16.1, w: 3, type: 'single', into: 'guest_lobby', hinge: 'a' },    // family hall → guest lobby
+  { level: 0, x: 44.2, y: 18.5, w: 2.75, type: 'single', into: 'guest_bed', hinge: 'a' },
+  { level: 0, x: 53.0, y: 8.5, w: 2.5, type: 'single', into: 'common_bath', hinge: 'a' },
+  { level: 0, x: 49.6, y: 8.5, w: 2, type: 'single', into: 'linen', hinge: 'a' },
+  { level: 0, x: 42.9, y: 8.5, w: 2.5, type: 'single', into: 'utility', hinge: 'a' },
   { level: 0, x: 41.25, y: 11.0, w: 2.5, type: 'single', into: 'store', hinge: 'b' },
-  { level: 0, x: 38.0, y: 0, w: 3, type: 'single', into: 'wash', hinge: 'a', name: 'Service door' },
   { level: 0, x: 41.25, y: 4.5, w: 3, type: 'arch' },                  // utility ↔ wash area
   { level: 0, x: 31.85, y: 13.75, w: 2.75, type: 'single', into: 'bed3_bed', hinge: 'a' },   // family hall → bedroom 3
   { level: 0, x: 29.5, y: 3.6, w: 2.5, type: 'single', into: 'bed3_bath', hinge: 'b' },
@@ -364,17 +369,20 @@ export const DOORS = [
   { level: 0, x: 74, y: -24.55, w: 2.5, type: 'single', into: 'out_bath', hinge: 'a', name: 'Outside bath door' },
   { level: 0, x: 68, y: 88, w: 3, type: 'grille', into: 'dog_shelter', hinge: 'b', name: 'Dog room gate' },
   // ── First floor ──
-  { level: 1, x: 16.8, y: 21.125, w: 2.75, type: 'single', into: 'master_wardrobe', hinge: 'a' },
+  { level: 1, x: 17.5, y: 21.125, w: 2.75, type: 'single', into: 'master_wardrobe', hinge: 'a' },
   { level: 1, x: 14.125, y: 10.4, w: 3, type: 'single', into: 'master_bed', hinge: 'b' },
   { level: 1, x: 14.125, y: 17.6, w: 2.5, type: 'single', into: 'master_bath', hinge: 'a' },
-  { level: 1, x: 6.5, y: 24.4, w: 2.5, type: 'single', into: 'linen', hinge: 'a' },
   { level: 1, x: 19.5, y: 25.9, w: 3, type: 'arch' },                   // lounge → upper lobby
+  { level: 1, x: 15.5, y: 27.0, w: 3, type: 'arch' },                   // upper lobby → stair landing
+  { level: 1, x: 17.5, y: 29, w: 2.75, type: 'single', into: 'upper_lobby', hinge: 'b', name: 'Porch terrace door' },
   { level: 1, x: 41.25, y: 16.1, w: 3, type: 'single', into: 'terrace_rear', hinge: 'b', name: 'Lounge terrace door' },   // opens out, clear of the bookshelf
   { level: 1, x: 49.4, y: 18.5, w: 4.5, type: 'double', into: 'studio', name: 'Studio terrace doors' },
   { level: 1, x: 30.5, y: 36, w: 4.5, type: 'double', into: 'lounge', name: 'Balcony doors' },
   { level: 1, x: 35, y: 12.0, w: 2.5, type: 'single', into: 'game', hinge: 'b', name: 'Game room terrace door' },
   { level: 1, x: 36.85, y: 7, w: 2.5, type: 'single', into: 'ladies_bath', hinge: 'a', name: 'Ladies\' bath door' },
   { level: 1, x: 43.0, y: 8.5, w: 2.5, type: 'single', into: 'mens_bath', hinge: 'a', name: 'Men\'s bath door' },
+  // ── Roof ──
+  { level: 2, x: 15.5, y: 25.05, w: 2.75, type: 'single', into: 'stair_roof', hinge: 'a', name: 'Stair cabin door' },
 ];
 
 // Windows on outer walls. sill / head: height above that level's floor.
@@ -384,8 +392,10 @@ export const WINDOWS = [
   { level: 0, x: 0, y: 11.1, w: 2, sill: 3, head: 7 },          // bedroom 2, south
   { level: 0, x: 0, y: 17.6, w: 2.5, sill: 5, head: 7 },        // suite 2 bath, by the tub
   { level: 0, x: 15.75, y: 0, w: 2, sill: 5, head: 7 },         // suite 2 wardrobe, over the aisle
-  { level: 0, x: 0, y: 24.4, w: 2, sill: 5, head: 7 },          // common bath
-  { level: 0, x: 13, y: 27.625, w: 3.5, sill: 3.5, head: 7 },   // bedroom lobby
+  { level: 0, x: 0, y: 25.05, w: 3, sill: 6.5, head: 9.5 },     // stair, south, at the mid landing
+  { level: 0, x: 0, y: 33.25, w: 4, sill: 2.5, head: 7 },       // dining, south onto the thinnai
+  { level: 0, x: 9.75, y: 46, w: 5, sill: 3.5, head: 7 },       // kitchen, east, over the counter
+  { level: 0, x: 19.5, y: 44, w: 2.5, sill: 3.5, head: 7 },     // kitchen, north, over the sink
   { level: 0, x: 24.5, y: 0, w: 4, sill: 2.5, head: 7 },        // bedroom 3, west onto the back garden
   { level: 0, x: 33.3, y: 0, w: 2, sill: 5, head: 7 },          // bedroom 3 bath
   { level: 0, x: 22.75, y: 36, w: 2, sill: 6.5, head: 8.5 },    // pooja ventilator
@@ -393,11 +403,12 @@ export const WINDOWS = [
   { level: 0, x: 49.4, y: 46, w: 6, sill: 2, head: 7.5 },       // formal living, east
   { level: 0, x: 57.5, y: 40, w: 4.5, sill: 2.5, head: 7 },     // formal living, north
   { level: 0, x: 41.25, y: 43.75, w: 3, sill: 2.5, head: 7 },   // formal living → front court
-  { level: 0, x: 57.5, y: 20.6, w: 2.5, sill: 2.5, head: 7 },   // dining
-  { level: 0, x: 57.5, y: 29, w: 3, sill: 2.5, head: 7 },       // dining
-  { level: 0, x: 57.5, y: 4.25, w: 3, sill: 3.5, head: 7 },     // closed kitchen
-  { level: 0, x: 57.5, y: 14, w: 4.5, sill: 3.5, head: 7 },     // open kitchen, north, over the sink
+  { level: 0, x: 57.5, y: 20.6, w: 2.5, sill: 2.5, head: 7 },   // guest bedroom
+  { level: 0, x: 57.5, y: 29, w: 3, sill: 2.5, head: 7 },       // guest bedroom
+  { level: 0, x: 57.5, y: 4.25, w: 2, sill: 5, head: 7 },       // common bath ventilator
+  { level: 0, x: 57.5, y: 14, w: 4.5, sill: 3, head: 7 },       // guest lobby, north, over the desk
   { level: 0, x: 44.5, y: 0, w: 2.5, sill: 4, head: 7 },        // utility
+  { level: 0, x: 38.1, y: 0, w: 2.5, sill: 4, head: 7 },        // wash area (where the service door was)
   // ── Outbuilding ──
   { level: 0, x: 2, y: 108, w: 4, sill: 5, head: 7 },           // garage
   { level: 0, x: -16, y: 101, w: 2, sill: 5.5, head: 7 },       // store
@@ -416,8 +427,7 @@ export const WINDOWS = [
   { level: 1, x: 0, y: 11.1, w: 2, sill: 3, head: 7 },          // master bedroom, south
   { level: 1, x: 0, y: 17.6, w: 2.5, sill: 5, head: 7 },        // master bath, by the tub
   { level: 1, x: 15.75, y: 0, w: 2, sill: 5, head: 7 },         // master wardrobe, over the aisle
-  { level: 1, x: 0, y: 24.4, w: 2, sill: 4, head: 7 },          // linen
-  { level: 1, x: 9, y: 27.625, w: 3, sill: 3, head: 7 },        // upper lobby
+  { level: 1, x: 0, y: 25.05, w: 3, sill: 6.5, head: 9.5 },     // stair, south, at the mid landing
   { level: 1, x: 19.5, y: 32.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → porch terrace
   { level: 1, x: 24.5, y: 36, w: 3.5, sill: 2.5, head: 7 },     // lounge → balcony
   { level: 1, x: 41.25, y: 34.1, w: 3, sill: 2.5, head: 7 },    // lounge → balcony over the formal living
@@ -433,9 +443,9 @@ const BATH_TAGS = [['1 · TUB', 1.9], ['2 · WET', 4.875], ['3 · WC', 8.15], ['
 export const TAGS = [
   ...[['1 · SEAT SHOWER', 3.4], ['2 · WC', 8.15], ['3 · DRY', 11.9]].map(([text, x]) => ({ level: 0, room: 'bed2_bath', text, x, y: 14.45 })),
   ...BATH_TAGS.map(([text, x]) => ({ level: 1, room: 'master_bath', text, x, y: 15.4 })),
-  { level: 0, room: 'ext_stair', text: 'UP', x: -7.5, y: 29.4 },
-  { level: 1, room: 'ext_stair_1', text: 'UP · DN', x: -7.5, y: 29.4 },
-  { level: 2, room: 'ext_stair_2', text: 'DN', x: -9.4, y: 29.4 },
+  { level: 0, room: 'stairs', text: 'UP', x: 13.3, y: 27.0 },
+  { level: 1, room: 'stair_upper', text: 'UP · DN', x: 13.3, y: 25.05 },
+  { level: 2, room: 'stair_roof', text: 'DN', x: 13.3, y: 25.05 },
   { level: 0, text: 'MAIN GATE', x: 44, y: 112.4, ground: true },
   { level: 0, text: 'FRONT COURT', x: 30.4, y: 45.3, small: true, ground: true },
   { level: 0, text: 'BACK GARDEN', x: 38, y: -13, ground: true },
@@ -447,7 +457,7 @@ export const TAGS = [
   { level: 0, text: 'SEPTIC TANK (NW)', x: 76, y: -8.6, small: true, ground: true },
   { level: 0, text: 'SOAK PIT', x: 64, y: -21.8, small: true, ground: true },
   { level: 2, room: 'roof_solar', text: 'WATER TANKS 2 × 2,000 L', x: 5.6, y: 7.5, small: true },
-  { level: 2, room: 'roof_solar', text: 'SOLAR PV ≈ 5 kW', x: 9.4, y: 25.9, small: true },
+  { level: 2, room: 'roof_solar', text: 'SOLAR PV ≈ 4 kW', x: 9.4, y: 19.6, small: true },
   { level: 2, room: 'roof_utility', text: 'RWH FILTER', x: 39.6, y: 17.6, small: true },
 ];
 
@@ -482,8 +492,7 @@ const yard = o => ({ level: 0, lift: -FFL, ...o });      // things standing on t
 
 export const FURNITURE = [
   // ══ Ground floor ══
-  // Porch, sit-out, foyer
-  { level: 0, t: 'car', x: 5.6, y: 37.0, rot: 180 },
+  // Sit-out, foyer
   { level: 0, t: 'keralaColumn', x: 23.9, y: 41.0 }, { level: 0, t: 'keralaColumn', x: 37.1, y: 41.0 },
   { level: 0, t: 'armchair', x: 21.9, y: 38.4, rot: 160 }, { level: 0, t: 'armchair', x: 27.1, y: 38.4, rot: 200 },
   { level: 0, t: 'roundTable', x: 24.5, y: 37.4, r: 0.9, h: 1.6 },
@@ -518,30 +527,19 @@ export const FURNITURE = [
   { level: 0, t: 'nilavilakku', x: 20.9, y: 32.4 }, { level: 0, t: 'nilavilakku', x: 24.7, y: 32.4 },
   { level: 0, t: 'rug', x: 22.8, y: 31.5, w: 3, d: 1.4 },
 
-  // Bedroom lobby + common bath
-  { level: 0, t: 'basinCounter', x: 8.3, y: 26.4, w: 2.6, rot: 180 },
-  { level: 0, t: 'shoeCabinet', x: 12.0, y: 22.075, w: 4 },
-  { level: 0, t: 'wc', x: 1.35, y: 23.0, rot: 90 },
-  { level: 0, t: 'basinCounter', x: 4.4, y: 22.225, w: 2.4 },
-  { level: 0, t: 'shower', x: 2.05, y: 25.575, w: 3.2, d: 3.35, rot: 180, glass: ['left', 'front'] },
+  // Stair foot: pantry racks under the top landing
+  { level: 0, t: 'racks', x: 13.3, y: 22.125, len: 3.8 },
 
-  // Dining
-  { level: 0, t: 'diningTable', x: 49.5, y: 25.2, len: 6.5, wid: 3.5 },
-  { level: 0, t: 'sideboard', x: 56.35, y: 25.2, w: 5, rot: 270 },
-  { level: 0, t: 'basinCounter', x: 42.9, y: 31.15, w: 2.4, rot: 180 },
-  { level: 0, t: 'plant', x: 56.4, y: 31.2, s: 1.0 },
+  // Dining (where the car porch was): table for six, basin on the stair wall
+  { level: 0, t: 'diningTable', x: 6.6, y: 33.25, len: 6.5, wid: 3 },
+  { level: 0, t: 'basinCounter', x: 13.0, y: 30.1, w: 2.4 },
+  { level: 0, t: 'plant', x: 1.2, y: 36.5, s: 0.9 },
 
-  // Open kitchen: L-counter in the old store with the sink under the north window, wall counter, fridge by the
-  // dining, hob on the breakfast counter (cook faces east)
-  { level: 0, t: 'counter', x: 56.125, y: 14.0, len: 6.5, rot: 270, sink: [0] },
-  { level: 0, t: 'counter', x: 54.75, y: 9.75, len: 4.7, upper: true },
-  { level: 0, t: 'counter', x: 46.0, y: 9.75, len: 4.75, upper: true },
-  { level: 0, t: 'fridge', x: 42.8, y: 16.6, rot: 90 },
-  { level: 0, t: 'counter', x: 46.7, y: 17.25, len: 4.6, hob: [0], rot: 180 },
-
-  // Closed kitchen: sink run on the west wall, hob on the east wall (cook faces east)
-  { level: 0, t: 'counter', x: 52.55, y: 1.375, len: 8.9, sink: [2], upper: true },
-  { level: 0, t: 'counter', x: 54.75, y: 7.25, len: 4.6, hob: [0], upper: true, rot: 180 },
+  // Kitchen (south-east): east-wall counter with the hob in the SE corner (cook faces east) and the sink in the NE,
+  // prep counter on the west wall, fridge in the SW
+  { level: 0, t: 'counter', x: 9.75, y: 44.625, len: 18.75, hob: [6.75], sink: [-6.5], rot: 180 },
+  { level: 0, t: 'counter', x: 7.25, y: 38.75, len: 7, upper: true },
+  { level: 0, t: 'fridge', x: 2.0, y: 39.05 },
 
   // Store (north half of the old service court)
   { level: 0, t: 'racks', x: 36.0, y: 10.375, len: 6, rot: 90 },
@@ -550,8 +548,21 @@ export const FURNITURE = [
   // Utility
   { level: 0, t: 'washer', x: 42.75, y: 1.5 }, { level: 0, t: 'washer', x: 44.95, y: 1.5, dryer: true },
   { level: 0, t: 'counter', x: 46.75, y: 1.375, len: 1.5, sink: [0] },
-  { level: 0, t: 'shelves', x: 44.5, y: 7.5, len: 5, rot: 180 },
-  { level: 0, t: 'counter', x: 38.1, y: 5.75, len: 4, rot: 180, sink: [0] },     // wash area: vessel sink by the service door
+  { level: 0, t: 'shelves', x: 45.9, y: 7.5, len: 3, rot: 180 },
+  { level: 0, t: 'counter', x: 38.1, y: 5.75, len: 4, rot: 180, sink: [0] },     // wash area: laundry and garden sink
+
+  // Guest suite: bedroom, lobby with a wardrobe and a study desk at the north window, linen store, common bath
+  { level: 0, t: 'bed', x: 45.0, y: 25.4, w: 5, l: 6.75, rot: 90 },
+  { level: 0, t: 'rug', x: 47.6, y: 25.4, w: 5, d: 6 },
+  { level: 0, t: 'wardrobe', x: 50.5, y: 31.0, len: 6, rot: 180 },
+  { level: 0, t: 'armchair', x: 54.8, y: 21.2, rot: 300 },
+  { level: 0, t: 'plant', x: 56.4, y: 31.2, s: 1.0 },
+  { level: 0, t: 'wardrobe', x: 50.0, y: 17.25, len: 6, rot: 180 },
+  { level: 0, t: 'desk', x: 56.0, y: 14.0, w: 4.5, rot: 270 },
+  { level: 0, t: 'shelves', x: 48.75, y: 3.5, len: 5.6, rot: 90 },
+  { level: 0, t: 'wc', x: 55.95, y: 6.0, rot: 270 },
+  { level: 0, t: 'shower', x: 55.6, y: 2.0, w: 3.05, d: 3.25, glass: ['left', 'front'] },
+  { level: 0, t: 'basinCounter', x: 52.6, y: 3.6, w: 2.2, rot: 90 },
 
   // Suite 2 (parents) + bedroom 3
   ...SUITE(0), ...BATH_PARENTS,
@@ -568,10 +579,13 @@ export const FURNITURE = [
   { level: 0, t: 'wc', x: 81.6, y: -22.35, rot: 270 },
   { level: 0, t: 'basinCounter', x: 76.6, y: -21.25, w: 2.4, rot: 180 },
 
-  // Thinnai: pillars + charupadi (gap at y 25.8–32.2 for the outside stair foot)
+  // Thinnai: pillars + charupadi
   ...[0.6, 9, 17.6, 25.8, 32.2, 39.2, 45.4].map(y => ({ level: 0, t: 'keralaColumn', x: -4.4, y })),
-  ...[[1.2, 8.4], [9.6, 17.0], [18.2, 25.2], [32.8, 38.6], [39.8, 44.8]]
+  ...[[1.2, 8.4], [9.6, 17.0], [18.2, 25.2], [26.4, 31.6], [32.8, 38.6], [39.8, 44.8]]
     .map(([a, b]) => ({ level: 0, t: 'charupadi', x: -4.35, y: (a + b) / 2, len: b - a, rot: 90 })),
+
+  // Car on the forecourt pad, where the porch ramp was
+  yard({ t: 'car', x: 9.8, y: 58, rot: 180 }),
 
   // Tulsi maadam in the front court, in the east, beside the formal living's court window
   yard({ t: 'tulsi', x: 39.3, y: 43.6 }),
@@ -613,10 +627,6 @@ export const FURNITURE = [
 
   // ══ First floor ══
   ...SUITE(1), ...BATH4(1),
-  { level: 1, t: 'shelves', x: 1.125, y: 24.3, len: 5.6, rot: 90 },
-  { level: 1, t: 'shelves', x: 4.2, y: 22.125, len: 3.6 },
-  { level: 1, t: 'bookshelf', x: 12.0, y: 22.075, w: 4.5 },
-  { level: 1, t: 'plant', x: 8.0, y: 26.5, s: 0.8 },
 
   // Upper lounge: reading corner under the skylight (where the OTS courtyard was)
   { level: 1, t: 'armchair', x: 32.2, y: 17.4, rot: 90 }, { level: 1, t: 'armchair', x: 36.2, y: 17.4, rot: 270 },
@@ -666,7 +676,7 @@ export const FURNITURE = [
   { level: 1, t: 'planter', x: 9.75, y: 44.95, len: 18 }, { level: 1, t: 'planter', x: 0.9, y: 37.85, len: 12.5, rot: 90 },
   { level: 1, t: 'armchair', x: 7.8, y: 37.4, rot: 70 }, { level: 1, t: 'armchair', x: 11.8, y: 37.4, rot: 290 },
   { level: 1, t: 'roundTable', x: 9.8, y: 39.2, r: 1.0, h: 1.6 },
-  { level: 1, t: 'planter', x: 30.4, y: 40.75, len: 20 },   // the balcony strip is the way in from the stair: kept clear
+  { level: 1, t: 'planter', x: 30.4, y: 40.75, len: 20 },
   // balcony over the formal living: two timber-clad columns carry the yoga deck over it
   { level: 1, t: 'keralaColumn', x: 41.8, y: 45.45 }, { level: 1, t: 'keralaColumn', x: 56.95, y: 45.45 },
   { level: 1, t: 'sofa', x: 49.4, y: 34.4, w: 6.5 },
@@ -679,8 +689,8 @@ export const FURNITURE = [
   // ══ Roof terrace ══
   { level: 2, t: 'tankStand', x: 5.6, y: 4.2 },
   { level: 2, t: 'solarHeater', x: 15.5, y: 4.5, rot: 270 },
-  { level: 2, t: 'solarRow', x: 5.2, y: 15.9, len: 16.5, rot: 270 },     // 5 panels a row; a 3'-6" path to the stair
-  { level: 2, t: 'solarRow', x: 13.6, y: 15.9, len: 16.5, rot: 270 },
+  { level: 2, t: 'solarRow', x: 5.2, y: 14.1, len: 13.2, rot: 270 },     // 4 panels a row, short of the stair cabin
+  { level: 2, t: 'solarRow', x: 13.6, y: 14.1, len: 13.2, rot: 270 },
   { level: 2, t: 'dryingLines', x: 35.0, y: 30.5, w: 10 },
   { level: 2, t: 'basinCounter', x: 20.625, y: 31.5, w: 2.4, rot: 90 },
   { level: 2, t: 'rwh', x: 39.4, y: 15.6 },
@@ -844,27 +854,21 @@ export function clearRect(room, i = 0) {
     x1 - tOn('v', x1, y0, y1) / 2, y1 - tOn('h', y1, x0, x1) / 2];
 }
 
-// Outside U-stair on the south side, outside the thinnai, one run per storey (0: ground → first, 1: first → roof):
-// the inner flight climbs east along the thinnai to the mid landing, the stair turns right (clockwise) and the outer
-// flight climbs back west to the landing over the foot. That landing reaches across the thinnai roof to the porch
-// terrace (to the solar deck one storey up). Railings ([x, y, h] → [x, y, h]) on every open edge; posts carry the corners.
-const SX = [-12.9, -9.65, -9.15, -5.9], SY = 24.25, PT = 27.625;   // flight edges (x, outer → inner); west end; porch terrace
+// Dog-legged stair inside the house on the south side, one run per storey (0: ground → first, 1: first → roof):
+// flight 1 climbs south (east half) from the foot by the bedroom lobby to a full-width landing on the south wall, the
+// stair turns right (clockwise) and flight 2 climbs back north (west half) to the landing over the foot. A mid wall
+// runs between the flights.
 export function stairPlan(storey = 0) {
-  const n = STAIR.treads, r = STAIR.riser, mid = (n + 1) * r, top = 2 * mid, [o0, o1, i0, i1] = SX;
-  const yl = SY + 6.75, yf = yl + n * STAIR.tread, ye = yf + 3.375;   // landing | flights | mid landing, west → east
-  const rail = (x0, y0, h0, x1, y1, h1) => [[x0, y0, h0], [x1, y1, h1]];
-  const box = [o0, SY, i1, ye], foot = [i0, yl - 3.375, i1, yl];
-  // the landing at this storey's floor, bridge over the thinnai included; open where the flights and the floor meet it
-  const landing = [rail(o0, SY, 0, 0, SY, 0), rail(o0, SY, 0, o0, yl, 0), rail(o1, yl, 0, i0, yl, 0), rail(i1, yl, 0, 0, yl, 0)];
-  if (storey > 1) return { flights: [], landings: [], rails: [...landing, rail(i0, yl, 0, i1, yl, 0), rail(0, PT, 0, 0, yl, 0)], railKind: 'grille', posts: [], box, foot };
-  const flights = [{ rect: [i0, yl, i1, yf], dir: [0, 1], h0: 0 }, { rect: [o0, yl, o1, yf], dir: [0, -1], h0: mid }];
-  const landings = [{ rect: [o0, yf, i1, ye], h: mid }];
-  const rails = [...[o0, o1].map(x => rail(x, yf, mid + r, x, yl, top - r)), ...[i0, i1].map(x => rail(x, yl, r, x, yf, mid - r)),
-    rail(o0, ye, mid, i1, ye, mid), rail(o0, yf, mid, o0, ye, mid), rail(i1, yf, mid, i1, ye, mid), rail(o1, yf, mid, i0, yf, mid)];
-  if (storey === 1) rails.push(...landing);
-  const posts = [[o0 + 0.5, ye - 0.5, storey ? mid - 0.6 : top], [i1 - 0.5, ye - 0.5, storey ? mid - 0.6 : top],
-    [o0 + 0.5, SY + 0.5, top - SLAB], [i1 - 0.5, SY + 0.5, top - SLAB]];
-  return { flights, landings, rails, railKind: 'grille', posts, box, foot, rise: top };
+  if (!STAIR.rooms[storey]) return { flights: [], landings: [], rails: [] };   // no stair up from the roof terrace
+  const [x0, y0, x1, y1] = clearRect(roomById.stairs), { riser: r, treads: n, tread } = STAIR, mid = (n + 1) * r;
+  const xm = x0 + 3.5, xf = xm + n * tread, ym = (y0 + y1) / 2, w0 = ym - 0.225, w1 = ym + 0.225;   // landing | flights | foot, south → north
+  return {
+    flights: [{ rect: [xm, w1, xf, y1], dir: [-1, 0], h0: 0 }, { rect: [xm, y0, xf, w0], dir: [1, 0], h0: mid }],
+    landings: [{ rect: [x0, y0, xm, y1], h: mid }],
+    foot: [xf, w1, x1, y1],
+    walls: [{ rect: [xm, w0, xf, w1], h: WALL_H + SLAB }],
+    rails: [], rise: 2 * mid, box: roomById.stairs.rects[0],
+  };
 }
 
 export function roomArea(room) {
@@ -961,22 +965,22 @@ export const SITE = (() => {
   const [X0, Y0, X1, Y1] = PLOT;
   const shrubs = [[21.8, 44.0, 1.0], ...[59.5, 62.5, 67.5, 70.5].map(y => [44.9, y, 1.0])];   // hedge along the play area, gap for the way in
   for (let y = -24; y < 70; y += 12) shrubs.push([X1 - 2, y, 1.5]);                       // low hedge inside the compound wall
-  for (let y = -24; y < 78; y += 12) if (y < 22 || y > 44) shrubs.push([X0 + 2, y, 1.5]);   // the path past the stair stays clear
+  for (let y = -24; y < 78; y += 12) shrubs.push([X0 + 2, y, 1.5]);
   for (let x = -6; x < 80; x += 12) shrubs.push([x, Y0 + 2, 1.5]);
   return {
     center: [26.25, 23],                     // plan point at the world origin
     // plinth under the house (left wing, crossbar, right wing, bedroom 3 + store), the sit-out, the thinnai, the outbuilding,
-    // the sump-corner block, the outside bath and the outside stair (level with the thinnai)
+    // the sump-corner block and the outside bath
     plinths: [[-0.375, -0.375, 19.875, 46.375], [19.875, 13.375, 40.875, 36], [19.875, 36, 40.875, 41.5], [40.875, -0.375, 57.875, 46.375],
       [-5.4, -0.375, -0.375, 46.375], [19.875, -0.375, 40.875, 13.375], [-16.375, 81.625, 12.375, 108.375], [67.625, 83.125, 77.375, 110.375],
-      [73.625, -29.375, 83.375, -19.625], [-12.9, 24.25, -5.4, 41.875]],
-    // three steps down [x0, y0, x1, y1, dx, dy]: sit-out, thinnai front, stair foot → side garden, service door into the back garden,
-    // worker room door, shop / wash store / dog room onto the yard, outside bath (north-west)
-    steps: [[23.5, 41.5, 37.5, 42.5, 0, 1], [-5.4, 46.375, -0.375, 47.375, 0, 1], [-11.9, 23.25, -8.4, 24.25, 0, -1],
-      [36.5, -1.375, 39.5, -0.375, 0, -1], [-1.75, 80.625, 1.75, 81.625, 0, -1],
+      [73.625, -29.375, 83.375, -19.625]],
+    // three steps down [x0, y0, x1, y1, dx, dy]: sit-out, thinnai front, worker room door, shop / wash store / dog room
+    // onto the yard, outside bath (north-west)
+    steps: [[23.5, 41.5, 37.5, 42.5, 0, 1], [-5.4, 46.375, -0.375, 47.375, 0, 1], [-1.75, 80.625, 1.75, 81.625, 0, -1],
       ...[[104.1, 107.1], [95.5, 98], [86.5, 89.5]].map(([a, b]) => [66.625, a, 67.625, b, -1, 0]), [72.625, -25.8, 73.625, -23.3, -1, 0]],
-    ramps: [[9.75, 46.375, 19.4, 0], [12.375, 101, 9.6, 90]],             // [x, y, width, deg]: porch → forecourt, garage → forecourt
-    paving: [[0.3, 53.9, 19.875, Y1 - 0.4, 'paver', 0.025], [19.875, 46.4, 31.5, Y1 - 0.4, 'paver', 0.025], [34, 95, GATE.b, Y1 - 0.4, 'paver', 0.025],
+    ramps: [[12.375, 101, 9.6, 90]],                                      // [x, y, width, deg]: garage → forecourt
+    // the forecourt pad in front of the kitchen (where the porch ramp was) runs on to the garage
+    paving: [[0.3, 46.4, 19.875, Y1 - 0.4, 'paver', 0.025], [19.875, 46.4, 31.5, Y1 - 0.4, 'paver', 0.025], [34, 95, GATE.b, Y1 - 0.4, 'paver', 0.025],
       [31.5, 44.5, 37.5, Y1 - 0.4, 'stone', 0.03],
       ...[[X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [58.3, -0.4, X1 - 0.4, Y1 - 0.4], [X0 + 0.4, -0.4, -5.4, 81], [37.5, 46.4, 58.3, Y1 - 0.4]].map(r => [...r, 'lawn'])],
     palms: [[-14, -12, 30, 0.10], [-14.5, 54, 28, -0.08], [10, -25, 31, -0.1], [60, -25.5, 29, 0.06], [-14.5, 70, 27, 0.12]],   // [x, y, height, lean]
@@ -987,6 +991,6 @@ export const SITE = (() => {
       [40.875, -6, 57.875, -6, 17, 5.6], [75, -0.375, 75, 46.375, 46.75, 17.1]],   // [ax, ay, bx, by, length, extension]
     north: [76, 52.5],
     frame: { whole: [-9, -3, 61, 50], plan: [-10, -7.5, 70, 57.5] },     // camera framing: street view, plan views
-    lamps: ['hall', 'family', 'dining', 'open_kitchen', 'foyer', 'sitout', 'porch', 'pooja', 'bed2_bed', 'bed3_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
+    lamps: ['hall', 'family', 'dining', 'kitchen', 'foyer', 'sitout', 'guest_bed', 'pooja', 'bed2_bed', 'bed3_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
   };
 })();
