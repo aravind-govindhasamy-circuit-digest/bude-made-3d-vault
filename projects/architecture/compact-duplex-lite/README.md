@@ -1,25 +1,33 @@
-# Compact Duplex Lite — four bedrooms, a south-east kitchen, an inside stair
+# Compact Duplex Lite — a courtyard house, a south-east kitchen, an inside stair
 
-The [Compact Duplex Villa](../compact-duplex-villa/) with eight changes. Everything else is the same as the compact:
+The [Compact Duplex Villa](../compact-duplex-villa/) with ten changes. Everything else is the same as the compact:
 
 - the plot, outbuildings, outside bath and sump corner;
-- the H plan's front court, the structure grid and the Vastu fixes;
+- the H plan, the structure grid and the Vastu fixes;
 - every other room and its size.
 
 The room-by-room sizing reasons are in [the compact's README](../compact-duplex-villa/README.md).
 
-1. **Bedroom 3** stands in the rear court where the lotus pond was.
+1. **Bedroom 3** stands in the rear court where the lotus pond was. Its door is in the suite 2 wardrobe, so bedrooms 2
+   and 3 share one lobby.
 2. The **parents' bath** (suite 2) is step-free: a walk-in seat shower and grab bars instead of the tub.
-3. The first-floor **OTS courtyard** is gone. It is now a reading corner in the upper lounge, under a roof skylight.
+3. A **courtyard (nadumuttam) open to the sky** sits at the centre of the family hall. The guest bedroom is now the
+   **oonjal hall**, one hall with the family hall, and the pooja is in the north-east corner of the house, off it. The dining opens into
+   the family hall, so the TV shows from the kitchen's breakfast counter.
 4. The **car porch is built in**: the **kitchen** takes the south-east corner (Agni, the Vastu place for fire), the
    **dining** sits beside it, and the **stair is inside** the house on the south side.
-5. The **service court is gone**: the store and the utility's wash area stand there. The old kitchen wing in the
-   north-west is now a **guest suite**: guest bedroom, guest lobby, linen store and the common bath.
-6. Upstairs, the **game & theatre room sits over bedroom 3**, with its own door onto the studio terrace, so the
-   **front balcony** runs on over the formal living.
-7. **Common toilets** stand on the studio terrace: a men's bath with a urinal, a ladies' bath, and a shared handwash.
+5. The **service court is gone**: the utility, the wash area and the store stand there and in the old kitchen wing,
+   with the guest lobby, the linen store and the common bath.
+6. Upstairs, the **game & theatre room sits over bedroom 3**, the **front balcony** runs across the front
+   over the portico, and the **work studio** runs on over the formal living as one long room. The **master suite** is a
+   wide bedroom with a dressing room before the bath, and the stair opens straight into the lounge, with no lobby.
+7. **Common toilets** (a men's bath with a urinal, a ladies' bath) stand side by side in the crossbar, off the studio
+   terrace, with a shared handwash on the terrace.
 8. A **Chettinad finish** in blue and white: red-oxide floors, Athangudi tiles, kolam, wall paintings, and peacock and
    elephant reliefs and statues at the front and back.
+9. A **portico** covers the whole front court, and a **Kerala clay-tile roof** runs from the thinnai round the corner and
+   along the whole front, over the elephants. A **car shed** on four steel posts stands on the forecourt.
+10. On the roof, a closed **service room** joins the stair cabin. The **water tanks and the solar** stand on its roof.
 
 ```bash
 npm start            # from the repo root, then open /projects/architecture/viewer/?plan=compact-duplex-lite
@@ -35,7 +43,9 @@ node projects/architecture/compact-duplex-lite/check-plan.mjs
 - **Bedroom:** 9'-6" × 13'-1½" plus a 5'-6" wardrobe bay (158 sq.ft). It holds a queen bed head-to-south, a study
   desk under the west window and a wardrobe.
 - **Bath:** attached, 5'-0" × 6'-4½" (32 sq.ft), with shower, WC and basin. It touches no kitchen room or the pooja.
-- **Access:** the door opens off the family hall.
+- **Access:** the door opens from the suite 2 wardrobe, past the bed head, not straight off the family hall. Bedrooms 2
+  and 3 share that lobby: family hall → wardrobe → bedroom 2, its bath or bedroom 3. The wardrobes there are now 14'
+  long (from 17') to leave the door.
 - **Vastu:** the west zone (Varuna), which suits a children's room or a study.
 - **Upstairs:** the game & theatre room now stands on its walls (change 6).
 
@@ -44,15 +54,37 @@ node projects/architecture/compact-duplex-lite/check-plan.mjs
 - **Shower:** the tub and the wet zone are now one walk-in shower with a fold-down seat and no step.
 - **Grab bars:** at the shower and beside the WC.
 - **Door:** widened to 3', over the 900 mm accessible minimum.
-- **Unchanged:** the WC cubicle and the twin-basin vanity.
-- **Master bath:** upstairs, it keeps all four divisions, tub included.
+- **Layout:** the same as the master's above it (change 11): the shower and WC off one aisle, 9'-2" × 8'-0" (73 sq.ft),
+  with the twin basins outside in the wide end of the dressing lobby.
+- **Master bath:** upstairs, it keeps its tub (see change 11).
 
-### 3. OTS courtyard removed
+### 3. Courtyard, oonjal hall, and a TV the kitchen can see
 
-- **Upper lounge:** the 8' × 8' courtyard is now its reading corner (two armchairs and a table).
-- **Skylight:** a 6' × 6' glass skylight on a curb, with an MS grill, sits over the reading corner. It keeps daylight
-  at the centre of the house with no rain, no leak risk over the family hall and no open cut-out in the roof.
-- **Tulsi maadam:** moves to the front court, in the east beside the formal living's window, where it gets open sun.
+- **Courtyard (nadumuttam):** 8' × 8', open to the sky, at the centre of the house (the Brahmasthan, which Vastu keeps
+  open).
+  - On the ground floor it is open to the family hall on all four sides: a timber pillar at each corner, a pebble
+    floor, an uruli and plants.
+  - Upstairs it rises through the upper lounge as a void with a 3'-6" MS bar railing on all four sides. There is no
+    glass anywhere round it.
+  - **Rain funnel in the roof:** the opening's four clay-tiled sides fall 3' from 8' × 8' to a 4' × 4' neck at the
+    centre, with a drip lip, so rain and all the run-off fall in one column, 2' clear of the railing on every side. An
+    MS safety grid crosses the neck, and an 18" curb round the top keeps the terrace's own water out (it goes to the
+    rain-water filter).
+  - On the ground floor the column lands on the uruli and a 5' × 5' granite-kerbed bed of pebbles with its floor drain.
+  - It replaces the roof skylight over the lounge.
+- **Family hall:** 401 sq.ft, wrapped round the courtyard, with the TV corner at the front where the old pooja and the
+  reading alcove were.
+  - The TV stands on the foyer wall, facing the dining. The sofa faces it with its back to the dining.
+  - The dining opens into the TV corner through a 7'-4" opening, and the kitchen's wall to the dining is now a 13'
+    opening over a breakfast counter.
+  - From the breakfast counter the cook sees the TV across the dining, at an angle. The rule check traces that line
+    past every wall and column. From the hob, which faces east for Vastu, the TV is behind her.
+- **Oonjal hall:** the guest bedroom is gone. Its room is now the oonjal hall (207 sq.ft, one clean rectangle), joined to the family hall
+  through a 9' opening on a beam. The oonjal hangs there and faces the courtyard, under a Chettinad fresco.
+- **Pooja:** in the north-east corner of the house (Ishanya), the place Vastu likes best. See change 12.
+- **Guest lobby:** it stays, off the family hall, with its wardrobe and desk. It leads to the common bath, the linen
+  store, the store and the utility.
+- **Tulsi maadam:** outdoors on the lawn north-east of the entrance, out past the tiled eave in open sun.
 
 ### 4. Kitchen to the south-east, stair inside: the car porch is built in
 
@@ -62,82 +94,82 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
 - **Kitchen:** 18'-9" × 7'-10½" (148 sq.ft), in the south-east corner of the house.
   - An 18'-9" counter runs along the east wall. The hob is at its south end, in the kitchen's own south-east corner, so
     the cook faces east. The sink is at the north end (north-east) under a north window.
-  - The fridge stands in the south-west corner, and a prep counter with wall cabinets runs along the west wall.
-  - A service door opens onto the thinnai, and the porch terrace is above, so there is no bath over the kitchen.
-- **Dining:** 18'-9" × 8'-0" (150 sq.ft), between the stair and the kitchen. It has a table for six, a 5' opening into
-  the kitchen, a south window onto the thinnai and a hand-wash basin on the stair wall. It opens off the bedroom lobby,
-  which the family hall's arch leads into.
+  - The fridge stands in the south-west corner. A 9'-6" breakfast counter runs along the dining side, open above, with
+    a 3'-6" walk-through beside it.
+  - A service door opens onto the outside wash, and the porch terrace is above, so there is no bath over the kitchen.
+- **Dining:** 18'-10½" × 8'-0" (151 sq.ft), between the stair and the kitchen. It has a table for six, the breakfast
+  counter into the kitchen, a 7'-4" opening into the family hall's TV corner, a south window onto the thinnai and a
+  hand-wash basin on the stair wall.
 - **Stair:** a dog-legged stair inside the house on the south side (the Yama zone, where Vastu wants a stair; never the
-  centre or the north-east). It stands where the common bath and most of the bedroom lobby were.
-  - It climbs clockwise: flight 1 runs south from the foot by the bedroom lobby to a full-width landing on the south
+  centre or the north-east). It stands where the common bath and the old lobby were.
+  - It climbs clockwise: flight 1 runs south from the foot by the family hall to a full-width landing on the south
     wall, then flight 2 turns right and climbs back north to the landing over the foot.
   - 20 risers of 6.6" a storey, 10" treads, 3'-5½" flights either side of a mid wall, and a 3'-6" mid landing. These
     are within the NBC limits.
   - Pantry shelves sit under the top landing. Storage there is fine for Vastu; a toilet or a pooja is not.
-  - The same stair stacks up to the roof. On the first floor it opens into the upper lobby, and on the roof a stair
-    cabin (mumty) opens onto the solar deck.
-- **Upstairs:** the stair lands beside the upper lobby, next to the master suite and the arch into the lounge, so the
-  trip from the master bedroom to the kitchen stays indoors. The upper lobby has a door onto the porch terrace, which
-  runs into the front balcony; the balcony doors into the lounge stay.
-- **Car:** there is no covered porch now. The car parks on a paved pad in the forecourt, in front of the kitchen, and
-  the second car stays in the garage.
-- **Gone:** the outside stair and its landings across the thinnai. The thinnai bench is whole again, and the open stair
+  - The same stair stacks up to the roof. On the first floor it opens straight into the lounge, and on the roof a stair
+    cabin (mumty) opens into the service room (change 10).
+- **Upstairs:** the stair lands in the lounge through a 6' arch, beside the master suite's door, so the trip from the
+  master bedroom to the kitchen stays indoors. The balcony doors are the one way out to the front balcony and the
+  porch terrace, which are one open space; a window looks onto the terrace from beside the stair.
+- **Car:** it stands in the car shed on the forecourt (change 9); the second car stays in the garage.
+- **Gone:** the outside stair and its landings across the thinnai. The thinnai is clear again, and the open stair
   no longer needs a side-setback check.
-- **Roof:** the solar rows are 4 panels each (about 4 kW, down from 5 kW), so they stop short of the stair cabin.
 
-### 5. Service court → store and wash area; old kitchen wing → guest suite
+### 5. Service court and the old kitchen wing: utility, wash area, store, guest lobby
 
-- **Store:** it stays in the north half of the old service court (5'-9" × 6'-3", 36 sq.ft, 6' of racks and the grain
-  sacks), now off the guest lobby, for bulk grain and household things. The day-to-day pantry is under the stair.
-- **Wash area:** the south half is a laundry and garden sink beside the utility, open to it through an arch. A window
-  is where its back door was: the service door moved to the kitchen.
-- **Why not one big store:** the court's south half backs onto the bedroom 3 bath. A grain store on a shower wall
-  takes damp, and the rule check keeps every kitchen room off bathroom walls.
-- **Guest suite:** it fills the north and north-west, where the two kitchens and the dining were.
-  - **Guest bedroom:** 15'-7½" × 13'-3" (207 sq.ft), with a queen bed head-to-south, a wardrobe and two north
-    windows. It opens off the guest lobby only.
-  - **Guest lobby:** 15'-7½" × 9'-6" (148 sq.ft), with a wardrobe and a study desk under the north window. A door
-    leads in from the family hall, and doors lead on to the guest bedroom, the common bath, the linen store, the
-    utility and the store.
-  - **Common bath:** 5'-4½" × 7'-10½" (42 sq.ft), in the north-west corner (Vayavya), a place Vastu accepts for a
-    toilet. It opens off the lobby, so day guests do not walk through the bedroom.
-  - **Linen store:** 3'-3" × 7'-10½" (26 sq.ft), moved down from the first floor, where the stair now lands.
+- **Utility:** in the north half of the old service court (5'-9" × 6'-3", 36 sq.ft), with the washer, the dryer and a
+  utility sink. The men's bath stands on it upstairs, wet over wet. Its door is off the guest lobby.
+- **Wash area:** the south half, a laundry and garden sink under the back window, open to the utility through an arch.
+  The ladies' bath stands on it upstairs.
+- **Store:** it moves to the old utility's place in the north-west (6'-0" × 7'-10½", 47 sq.ft), for racks and the
+  grain sacks, off the guest lobby. Above it is the open studio terrace, so no bath stands over the grain. The
+  day-to-day pantry is under the stair.
+- **Guest lobby:** 15'-7½" × 9'-6" (148 sq.ft), with a wardrobe and a study desk under the north window. A door leads in
+  from the family hall, and doors lead on to the common bath, the linen store, the store and the utility.
+- **Common bath:** 5'-4½" × 7'-10½" (42 sq.ft), in the north-west corner (Vayavya), a place Vastu accepts for a toilet.
+- **Linen store:** 3'-3" × 7'-10½" (26 sq.ft), moved down from the first floor, where the stair now lands.
 
-### 6. Game room over bedroom 3; front balcony over the formal living
+### 6. Game room over bedroom 3; one straight front upstairs
 
-- **Game & theatre:** it sits on bedroom 3's walls, 14'-10½" × 13'-1½" (195 sq.ft), about the size of the work studio.
+- **Game & theatre:** it sits on bedroom 3's walls, 15'-0" × 13'-1½" (197 sq.ft).
   It has the screen wall, two rows of recliners (the rear row raised), foosball, and an office desk on the north
-  wall. Its only door opens onto the studio terrace; there is no door from the lounge. It has a window
-  onto the terrace and a small west window beside the screen wall.
-- **Front balcony:** it now carries on over the formal living (110 → 324 sq.ft), with a sofa set out of the sun.
-  The yoga deck roofs that part, on two timber-clad columns like the sit-out's. It is open to the porch terrace,
-  and the lounge opens onto it.
-- **Studio terrace:** it takes the roof of the store as well; the common toilets stand on the utility and wash-area
-  part (288 → 260 sq.ft). The lounge has a door onto it, and the work studio (by its French doors) and the game room
-  are entered only from it, not from the lounge.
+  wall. Its door is off the lounge, and it has two west windows, one either side of the screen wall.
+- **Front balcony:** it runs across the front at the same line as the porch terrace, over the sit-out and the portico,
+  up to the work studio's wall (174 sq.ft). It is open to the porch terrace, and its double doors are the lounge's one
+  door to both.
+- **Work studio:** one long room, 15'-6" × 26'-9" (415 sq.ft), from the studio terrace to the front, over the oonjal
+  hall and the formal living and on their walls. The desk and meeting table are at the rear and a sitting area at the
+  front, with windows north, east and onto the balcony. The yoga deck roofs its front half. It still opens off the
+  studio terrace only.
+- **Upper lounge:** 423 sq.ft, wrapped round the courtyard void behind a bar railing. The sofa faces the railing,
+  the library corner is on the south side, and a gallery along the back leads to the game room and the studio terrace.
+- **Studio terrace:** one clean rectangle, 15'-10½" × 18'-1½" (288 sq.ft), over the guest lobby, the store, the linen
+  store and the common bath. The lounge has a door onto it. The work studio (by its French doors) and both common
+  toilets open only from it.
 
-### 7. Common toilets on the studio terrace
+### 7. Common toilets beside the studio terrace
 
-- **Men's bath** (5'-9" × 7'-9", 45 sq.ft): a wall-hung urinal, and a WC behind a partition.
-- **Ladies' bath** (5'-9" × 6'-3", 36 sq.ft): a WC and a shower.
-- **Handwash:** one basin counter on the terrace between the two doors, shared by both.
+- **Men's bath** (5'-7½" × 6'-3", 35 sq.ft): a wall-hung urinal, and a WC behind a partition.
+- **Ladies' bath** (5'-7½" × 6'-4½", 36 sq.ft): a WC and a shower.
+- **Where exactly:** side by side in the crossbar, over the wash area and the utility, so they stack wet over wet. Their
+  outer wall lines up with the crossbar, so the studio terrace and the roof above come out straight.
+- **Handwash:** one basin counter on the terrace beside the two doors, shared by both.
 - **Doors:** each bath has its own door off the studio terrace, and the terrace has a door from the lounge.
-- **Where exactly:** only over the utility and the wash area, so they stack wet over wet. The rule check keeps every
-  bath off the kitchens, the store and the pooja, beside or below.
-- **Structure:** their walls stand on ground-floor walls. That is why the wash area got its own wall and arch. The
-  utility deck on the roof covers them.
-- **Vastu:** they are in the west and north-west of the house, out of the north-east and the south-west.
+- **Rules:** no bath is beside or above a kitchen, the store or the pooja. Their walls stand on ground-floor walls.
+- **Vastu:** they are in the west of the house, out of the north-east and the south-west.
 
 ### 8. Chettinad finish, blue and white
 
 - **Walls:** lime-white plaster with a 3' Chettinad-blue band at the base, inside and out. The plinth and the slab edges
-  are the same blue, so each floor reads as a blue line on the facade.
-- **Doors and windows:** blue doors, window frames and railings. The pillars on the thinnai, sit-out and balcony are
-  teak, as in Chettinad houses.
+  are the same blue, so each floor reads as a blue line on the facade. The ceilings are lime white.
+- **Doors and windows:** blue doors, window frames and railings. The pillars on the thinnai, the portico, the courtyard
+  and the balcony are teak, as in Chettinad houses.
 - **Floors:**
   - red oxide in every living room, bedroom, the kitchen, dining, lobbies, the stair and the upper lounge and studio;
   - Athangudi tiles (blue rounds, red-oxide flowers on lime white) in the sit-out, the foyer and the pooja;
-  - pale blue anti-skid tiles in the baths.
+  - pebbles in the courtyard;
+  - pale blue anti-skid tiles in the baths and the service room.
 - **Kolam on the floor:** at the main door, on a red-oxide round, and in front of the pooja door.
 - **Wall paintings:**
 
@@ -145,111 +177,243 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
   | --- | --- |
   | Foyer, behind the lamp | Kolam panel, white on red oxide |
   | Formal living, above the sofa | Tanjore-style: gold arch, gems, a brass lamp on a lotus |
-  | Family hall, above the oonjal | Chettinad fresco: blue scalloped border, medallion, vines |
-  | Dining | An elephant procession on the stair wall; a kolam panel on the pooja wall |
-  | Guest bedroom · bedroom 3 · bedroom 2 | Peacock · elephants · Chettinad fresco, above the bed heads |
+  | Family hall, south wall · oonjal hall, behind the swing | Chettinad fresco: blue scalloped border, medallion, vines |
+  | Dining, on the stair wall | An elephant procession |
+  | Oonjal hall, on the formal living's wall | Peacock |
+  | Bedroom 3 · bedroom 2 | Elephants · Chettinad fresco, above the bed heads |
   | Master bedroom · upper lounge | Tanjore-style · a large kolam panel |
 
 - **Front (east):**
-  - a pair of white elephant statues with red-and-gold caparisons, on blue-banded pedestals at the front-court
-    corners beside the steps, facing the gate;
+  - a pair of white elephant statues with red-and-gold caparisons, on blue-banded pedestals either side of the
+    portico steps, under the tiled eave, facing the gate;
   - elephant reliefs either side of the kitchen window;
   - peacock reliefs either side of the formal living's window.
-- **Back (west):** elephant reliefs either side of bedroom 2's window, and a large peacock relief on the guest suite's
+- **Back (west):** elephant reliefs either side of bedroom 2's windows, and a large peacock relief on the common bath's
   blank wall.
-- **Tulsi maadam:** it moves to the lawn north-east of the entrance, to make room for the elephants. It is still in the
-  north-east.
 - **In the viewer:** paintings and reliefs show where the walls stand full height. That means the Street, **Back** and
   Isometric views, or with the wall cut raised to the top. At the default cut they are hidden, so nothing floats
   above a sliced wall.
 
+### 9. Portico, Kerala tiled roof, car shed
+
+- **Sit-out and portico:** the sit-out now runs on over the whole front court, 21'-0" × 8'-1½" (171 sq.ft), under the
+  balcony. It has seating at the south end, the shoe cabinet by the main door, and three timber pillars along its
+  front. Two of the pillars frame the steps down to the front walk.
+  - To meet the kitchen's line, the TV corner and the foyer step out 1'-6" to the front, so the main door is now in
+    line with the kitchen–dining wall.
+- **Elephants:** they stand on their pedestals at the foot of the steps, one on each side, now under a roof.
+- **Kerala clay-tile roof:** one tiled lean-to round the ground floor, like a Kerala house.
+  - It springs from the wall under the first-floor slab and falls 5'-6" outward at 22½°, with a blue fascia.
+  - It replaces the thinnai's flat concrete canopy. It runs the length of the thinnai, turns the south-east corner on a
+    hip and runs along the whole front, over the kitchen, the portico steps and the formal living. Short hip returns
+    finish it on the back and north walls.
+  - The thinnai pillars stop under it. The tulsi maadam stands out past it, in the sun.
+- **Car shed:** 11'-6" × 19'-0" on the forecourt pad in front of the kitchen.
+  - Four slim steel posts (blue) and a clay-tile gable roof with its ridge along the car.
+  - The floor is pavers laid criss-cross on the diagonal.
+  - The car drives in from the gate side.
+
+### 10. Service room on the roof
+
+- **Service room:** 18'-9" × 20'-6" (410 sq.ft), closed, over the master suite, with a 3'-6" lobby where the stair cabin
+  opens into it. Stair cabin and service room make one block in the south-west, the heavy corner Vastu wants high.
+  - Inside: a washing stone with its water tank, drying lines for rainy days, storage racks, and jali windows on the
+    south and west.
+  - A door opens onto the open terrace.
+- **On its roof:** the two 2,000 L water tanks (south-west, Vastu), the solar water heater and 8 solar panels (about
+  4 kW). A steel cat ladder climbs to them from the terrace up the service room's east wall.
+- **Open terrace:** the rest of the crossbar's roof is one clean rectangle (738 sq.ft), with sun-drying lines, the
+  rain-water filter and the courtyard's rain funnel behind its curb. It runs on into the terrace garden and the
+  yoga deck.
+- **In the viewer:** the tanks and panels stand above the plan cut, so the roof plan shows the service room inside.
+  They show in the Street and Back views.
+
+### 11. Master suite, and no upper lobby
+
+The old suite had a 21' wardrobe corridor to walk before the bedroom, a 13'-6" × 12' bedroom, and a bath off the same
+corridor. The suite keeps its place in the south-west.
+
+- **Bedroom:** 18'-10½" × 12'-0" (227 sq.ft, up from 162), one wide room over bedroom 2 and its wardrobe. The bed head
+  stays on the south wall, the TV is across the room, and two chairs sit at a second west window.
+- **Window seat:** a wide 5'-6" west window over the back garden, with a plain thinnai under it inside the room, 2' deep
+  and 18" high. Nothing stands out past the wall. The window beside the bed narrows to 3' to make room.
+- **Bath below, in suite 2:** the same layout, its wall directly under the master's, with the seat shower in place of the
+  tub and shower. Its 3' door opens from the dressing lobby, which gains the basins' end (133 sq.ft).
+- **Window seat below, in bedroom 2:** the same window and thinnai directly under it, in place of the reading chair. It is
+  an easy height for parents. The window beside the bed narrows to 3' here too, and the back wall's two elephant reliefs
+  move out to either side.
+- **Dressing & walk-in:** 9'-2½" × 8'-0" (74 sq.ft), between the lounge, the bedroom and the bath. The twin basins stand
+  here, with wardrobes on two walls and a full-length mirror. From the lounge door it is a short walk to the bedroom.
+- **Bath:** 9'-2" × 8'-0" (73 sq.ft): tub, wet shower and WC off one aisle, above the suite 2 bath's wet fittings. The
+  plumbing lines stay in place.
+- **No upper lobby:** its 25 sq.ft joins the lounge (452 sq.ft), and a 6' arch opens the stair landing into it.
+- **Structure:** two walls have no wall under them and sit on short beams between columns, none over 9': bedroom |
+  dressing room, and the service room's east wall over the lounge by the stair. The bath wall stands on the suite 2
+  bath's wall below.
+
+### 12. Entrance foyer, pooja and formal living
+
+- **Pooja:** a room of its own in the north-east corner, 5'-4½" × 13'-1½" (71 sq.ft), where the whole family can sit.
+  - Its door opens from the oonjal hall, so guests in the formal living never pass it.
+  - The altar is on the east wall, straight ahead of the door, so you face east to pray. A north window gives it light.
+  - No bath is beside it or above it; the work studio is above.
+- **Entrance foyer:** a shallow entry, 7'-9" × 5'-10½" (46 sq.ft). The main door is in the fourth section of the east
+  wall, facing the steps.
+  - The door now opens onto a brass lamp under the kolam panel on the wall ahead. The old jali screen is gone.
+  - The arch to the family hall is set to the right of the lamp, so the doorway looks at the lamp, not into the hall.
+  - A 4' opening on the right leads to the formal living.
+- **Formal living:** 9'-7½" × 13'-1½" (126 sq.ft), down from 203, with a sofa set for five. The 8' sofa stands on the
+  pooja's wall with the Tanjore painting above it, and the east window faces the sofa's side between the two peacock
+  reliefs outside. It is still a dead end, off the foyer only.
+- **Family hall:** the TV corner gets its full width back, with the wide jali window onto the sit-out, and the hall
+  gains the space behind the foyer. The TV is 3'-11" and still shows from the kitchen's breakfast counter.
+- **No bedroom lobby:** its 26 sq.ft joins the family hall (401 sq.ft in all). The stair and the suite 2 wardrobe door
+  open straight off the hall, and the dining reaches the stair through its 7'-4" opening.
+
+### 13. A big main door, a plain thinnai and an outside wash
+
+- **Main door:** a 5'-0" double door, up from 3'-6", with 2'-6" leaves. It stays 7' high.
+  - The arch behind it, on to the family hall, grows from 3' to 4', so a sofa or a fridge that clears the door also clears
+    the arch. The lamp and the kolam panel moved with the door's centre.
+- **Thinnai:** a plain raised floor, 35'-6" long, with only its timber pillars. No chairs and no benches; the wooden
+  backrests between the pillars are gone.
+- **Outside wash:** the kitchen end of the thinnai, 10'-6" × 4'-7½" (49 sq.ft), on an anti-skid floor that falls to a drain. It is open,
+  under the tiled eave, and the service door opens straight onto it.
+  - **Dish wash:** a 4'-7" stone counter with two deep sinks, on the wall between the dining window and the service door.
+    One pillar moved 1'-5" to keep a 3' way past it.
+  - **Cleaning place:** a low kerbed trough with a tap and a drain past the door, for mops, buckets and big vessels. The
+    thinnai's steps go down from here to the forecourt.
+- **Budget:** not re-priced for these. The door, the counter and the plumbing are small against the thinnai line.
+
 ## Trade-offs to know
 
-- **No covered car space at the house.** The car parks on the open forecourt pad. A light carport over the pad, or a
-  second garage bay, fixes that if you want it.
+- **The wash shows from the front.** It stands at the end of the thinnai facing the forecourt, so dishes and buckets can
+  be seen from the car shed. Hard rain can blow in under the eave.
+- **An open thinnai edge.** With the backrests gone, nothing stands along the 2' drop to the garden. That is how a
+  traditional thinnai is, but small children need watching.
+- **Bedrooms and the stair open off the family hall.** With no lobby between, the suite 2 wardrobe door is the only
+  screen for bedrooms 2 and 3, and anyone going upstairs crosses the end of the hall.
+- **A smaller formal living.** It loses 77 sq.ft to give the pooja the north-east corner: fine for five guests, tight for
+  a large gathering, which can spill into the family hall.
+- **A side view from the doorway.** The wide door and arch overlap by 1'-3", so an open main door shows part of the corner
+  of the family hall by the oonjal hall, past the lamp. The TV corner stays out of sight.
+
+- **Less wardrobe in the master suite.** 9'-7" of full-height wardrobes against 17' before. Lofts above them make up
+  some of it.
+- **The stair lands in the lounge.** There is no lobby between the stair and the family lounge, so anyone going up to
+  the roof crosses it. The dressing room has no outer wall, so it runs on artificial light.
+- **Three bedrooms, no guest bedroom.** Overnight guests use the oonjal hall or the upper lounge. The guest lobby and
+  the common bath stay for day guests.
+- **The TV is seen at an angle.** From the breakfast counter and the dining side of the kitchen the cook sees it across
+  the dining; from the hob (which faces east, for Vastu) it is behind her.
+- **Rain in the courtyard.** The funnel keeps straight rain in the centre, but the neck is 19' above the courtyard floor
+  and 8' above the lounge floor, so wind drifts it. Rain slanting more than about 6° leaves the 8' courtyard and wets
+  the family hall; more than about 14° wets the lounge floor. So those floors fall gently to the void, and books and
+  sofas stay back from it. The lounge can't be closed off, so it can't be air-conditioned and it takes dust and
+  mosquitoes from the courtyard.
+- **Less sky.** The neck lets in 16 sq.ft of open sky against the opening's 64, so the courtyard and the rooms round it
+  are dimmer at midday; the tiled sides don't reflect much light down.
+- **Bedroom 3 through the parents' dressing lobby.** Whoever sleeps in bedroom 3 passes bedroom 2's wardrobes and
+  twin basins, which now stand in that lobby; both
+  doors off it close.
 - **One smaller kitchen.** It is 148 sq.ft, against 220 sq.ft for the old open and closed kitchens together. The dining
-  is 150 sq.ft (down from 207) and seats six.
-- **Narrow lobbies.** The bedroom lobby and the upper lobby are now 3'-6" passages, just over the 1 m corridor minimum.
-- **The common bath is in the guest suite.** It is a walk across the family hall from the stair; suite 2, bedroom 3 and
-  the master have their own baths.
-- **The studio terrace is the hall upstairs:** from the lounge you cross the open terrace to reach the work studio,
-  the game room or the toilets, and the handwash is in the open. In rain that walk is uncovered.
-- **The family hall is darker.** It lost its window onto the service court. Its only window now is a 5'-6" jali window
-  onto the sit-out. That gives 36 sq.ft of glass for 357 sq.ft of floor, just over the 1/10 rule.
-- **A bigger house.** Built-up is 4,135 sq.ft, 18% under the duplex. The compact's brief asked for 25% under; the rule
-  check now asks for 15%, because the built-in porch adds floor.
+  is 151 sq.ft (down from 207) and seats six.
+- **The studio terrace is the hall to the toilets upstairs:** from the lounge you cross it to the work studio or the
+  toilets, and the handwash is in the open. In rain that walk is uncovered. The game room now opens off the lounge.
+- **A bigger house.** Built-up is 4,726 sq.ft, 7% under the duplex, and carpet 4,286 sq.ft, 8% under. The compact's brief
+  asked for 25% under; the rule check now asks for 5%, because the built-in porch, the roof service room and the long
+  studio add floor.
+- **A closed room in the north-east upstairs.** Vastu likes the north-east light and open. The studio's wide north and
+  east windows, a light sitting area there and the higher service room in the south-west answer that, but it is a
+  compromise; the open balcony was the stricter choice.
 
 ## Areas
 
 | | Duplex | Compact | **Lite** |
 | --- | --- | --- | --- |
-| Bedrooms | 2 | 2 | **4** |
-| House carpet, all floors | 4,651 sq.ft | 2,958 sq.ft | **3,722 sq.ft** |
-| House built-up, all floors | 5,060 sq.ft | 3,285 sq.ft | **4,135 sq.ft** |
-| Ground covered by buildings | 4,760 sq.ft | 3,526 sq.ft | **≈ 3,810 sq.ft (26%)** |
+| Bedrooms | 2 | 2 | **3** |
+| House carpet, all floors | 4,651 sq.ft | 2,958 sq.ft | **4,286 sq.ft** |
+| House built-up, all floors | 5,060 sq.ft | 3,285 sq.ft | **4,726 sq.ft** |
+| Ground covered by buildings | 4,760 sq.ft | 3,526 sq.ft | **≈ 3,910 sq.ft (27%)**, plus the 218 sq.ft car shed |
 
 Rooms that changed against the compact (sq.ft):
 
 | Room | Lite | Compact |
 | --- | --- | --- |
 | Bedroom 3 · its bath | 158 · 32 | — |
-| Guest Bedroom · Guest Lobby | 207 · 148 (where the dining and open kitchen were) | — |
-| Suite 2 Bath | 108, seat shower, no tub | 108, 4 divisions |
-| Family Hall | 21'-3" × 14'-9" · 357 | 251 |
+| Oonjal Hall · Guest Lobby | 207 · 148 (where the dining and open kitchen were) | — |
+| Courtyard (ground floor, open to the sky) | 8'-0" × 8'-0" · 64 | — |
+| Suite 2 Bath | 73, seat shower, no tub, basins outside | 108, 4 divisions |
+| Family Hall (round the courtyard) | 401 | 251 |
+| Pooja | 71, in the north-east corner | 37 |
+| Formal Living | 126 | 203 |
+| Sit-out & Portico · Foyer | 171 · 46 | 110 · 49 |
 | Kitchen (south-east, one room) | 18'-9" × 7'-10½" · 148 | open 106 + closed 72 |
-| Dining | 18'-9" × 8'-0" · 150 | 207 |
-| Store | 5'-9" × 6'-3" · 36 | 37 |
-| Utility · Wash Area | 47 · 37 | 46 · — |
-| Common Bath · Linen Store (both now in the guest suite) | 42 · 26 | 35 · 35 |
-| Bedroom Lobby · Upper Lobby | 26 · 25 | 73 · 73 |
-| Staircase · Stairwell · Stair Cabin | 110 · 108 · 105 | 103 · 103 · 94 |
-| Car Porch | — | 344 |
-| Upper Lounge | 21'-0" × 21'-6" · 452 | 291 |
-| Game & Theatre | 14'-10½" × 13'-1½" · 195 | 15'-6" × 13'-1½" · 203 |
-| Men's Bath · Ladies' Bath (first floor) | 45 · 36 | — |
-| Front Balcony · Porch Terrace | 324 · 318 | 110 · 344 |
-| OTS Courtyard | — | 61 |
-| Studio Terrace · Utility Deck · Solar Deck (roof) | 260 · 796 · 433 | 288 · 302 · 528 |
+| Dining | 18'-10½" × 8'-0" · 151 | 207 |
+| Store · Utility · Wash Area | 47 · 36 · 37 | 37 · 46 · — |
+| Outside Wash (open, not in the carpet area) | 49 | — |
+| Common Bath · Linen Store | 42 · 26 | 35 · 35 |
+| Bedroom Lobby · Upper Lobby | — · — (now part of the family hall and the lounge) | 73 · 73 |
+| Master Bedroom · Dressing · Bath | 227 · 74 · 73 | 162 · 97 · 108 |
+| Staircase · Stairwell · Stair Cabin | 110 · 108 · 108 | 103 · 103 · 94 |
+| Car Porch | — (car shed on the forecourt) | 344 |
+| Upper Lounge (round the courtyard void) | 452 | 291 |
+| Game & Theatre | 15'-0" × 13'-1½" · 197 | 15'-6" × 13'-1½" · 203 |
+| Work Studio | 15'-6" × 26'-9" · 415 | 15'-7½" × 13'-1½" · 205 |
+| Men's Bath · Ladies' Bath (first floor) | 35 · 36 | — |
+| Front Balcony · Porch Terrace | 174 · 318 | 110 · 344 |
+| Studio Terrace | 288 | 288 |
+| Service Room · Open Terrace (roof) | 410 · 738 | — · 302 (utility deck) |
+| Solar Deck (roof) | — (on the service room's roof) | 528 |
 
 ## Budget (rough estimate, same method as the compact, ±15%)
 
 | ₹ lakh | Compact | **Lite** |
 | --- | --- | --- |
-| House: built-up × rate, standard finish (₹2,400–2,750 per sq.ft) | 79–90 | **99–114** |
-| House: built-up × rate, as drawn (₹3,050–3,450 per sq.ft) | 100–113 | **126–143** |
-| Porch, sit-out, thinnai (the lite has no porch) | 10–12 | 5–6 |
-| Covered balcony over the formal living (₹1,400–1,650 per sq.ft) | — | 3.1–3.7 |
+| House: built-up × rate, standard finish (₹2,400–2,750 per sq.ft) | 79–90 | **113–130** |
+| House: built-up × rate, as drawn (₹3,050–3,450 per sq.ft) | 100–113 | **144–163** |
+| Porch, sit-out and portico, thinnai (the lite has no porch) | 10–12 | 6–7 |
+| Kerala clay-tile roof round the ground floor (≈ 650 sq.ft) | — | 2.3–3.3 |
+| Car shed: four steel posts, tiled roof, criss-cross pavers | — | 1.3–2.0 |
 | Solar PV, after subsidy (5 kW compact, 4 kW lite) | 2.3–2.8 | 1.7–2.1 |
-| OTS waterproofing and grill → skylight | 0.8–1.5 | 0.5–1.2 |
+| OTS works → courtyard: priced with glass walls, not yet re-priced for the rain funnel and bar railing; waterproofing, drain | 0.8–1.5 | 3.7–5.4 |
 | Parents' bath: tub out, seat and grab bars in | — | −0.3 to −0.8 |
 | Site works (the compact's, minus the pond) | 47.5–67 | 46.5–65.5 |
-| **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.56–1.92 Cr** |
-| **Total, as drawn** | ₹1.61–1.96 Cr | **₹1.83–2.21 Cr** |
+| **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.74–2.15 Cr** |
+| **Total, as drawn** | ₹1.61–1.96 Cr | **₹2.05–2.48 Cr** |
 
-**About ₹17–19 lakh more than the compact at a standard finish (₹22–25 L as drawn).** The inside stair, the stair
-cabin, the kitchen and the dining are in the house rate.
+**About ₹33–40 lakh more than the compact at a standard finish (₹40–48 L as drawn).** The inside stair, the stair
+cabin, the service room, the kitchen and the dining are in the house rate. The courtyard round, with the service room,
+the tiled roof and the car shed, adds about ₹16–21 L to the previous lite.
 
-**Chettinad finish, extra:** about ₹4–8 L, not in the totals above. That covers Athangudi tiles for the sit-out,
-foyer and pooja, an artist for the ten wall paintings, the six cast-and-painted reliefs and the elephant pair. Red
-oxide costs about the same as the vitrified tile it replaces.
+**Chettinad finish, extra:** about ₹4–8 L, not in the totals above. That covers:
+
+- Athangudi tiles for the sit-out, foyer and pooja;
+- an artist for the ten wall paintings;
+- the six cast-and-painted reliefs and the elephant pair.
+
+Red oxide costs about the same as the vitrified tile it replaces.
 
 A fuller phase-wise plan, with separate budgets for each floor, the shop, the worker unit, the compound, plumbing,
-electricity, interiors and garden at three levels (Low, Medium, Premium), is in [BUDGET-PLAN.md](BUDGET-PLAN.md).
+electricity, interiors and garden at three levels (Low, Medium, Premium), is in [BUDGET-PLAN.md](BUDGET-PLAN.md). It
+still prices the layout before the courtyard round: the guest bedroom, the skylight and 4,135 sq.ft built-up.
 
 - **Adds cost:**
   - bedroom 3 and its bath;
   - the built-in porch: kitchen, dining and the inside stair, with its roof cabin;
   - the game room upstairs on bedroom 3;
   - the store and wash area in the old court;
-  - the covered balcony;
-  - the common toilets on the studio terrace.
+  - the balcony across the front over the portico;
+  - the long work studio over the formal living;
+  - the common toilets on the studio terrace;
+  - the courtyard, the tiled roof, the car shed and the roof service room.
 - **Takes some back:**
   - the open porch, and the compact's stair box inside the family hall;
   - the pond;
-  - the OTS works;
+  - the thinnai's concrete canopy;
   - the tub;
   - two solar panels.
-- **Against the duplex:** it is still about ₹27–29 L cheaper at a standard finish, with two more bedrooms.
+- **Against the duplex:** it is still about ₹6–9 L cheaper at a standard finish, with one more bedroom.
 
 ## Vastu
 
@@ -257,16 +421,21 @@ electricity, interiors and garden at three levels (Low, Medium, Premium), is in 
   sink is in its north-east and the fridge in its south-west. No bath shares a wall with it or stands above it.
 - **Stair in the south (Yama).** It is inside the house, climbs clockwise, and is not in the centre or the north-east.
   Its roof cabin keeps the heavy mass in the south. Under it is a pantry, never a toilet or a pooja.
-- **Guest suite in the north and north-west.** The north-west (Vayavya) suits guests; the common bath sits in that
-  corner, a place Vastu accepts for a toilet.
+- **Open centre.** The courtyard keeps the centre of the house (Brahmasthan) open to the sky, as Vastu and the Kerala
+  nadumuttam both want. Nothing heavy stands in it: pebbles, an uruli and plants.
+- **Pooja in the north-east (Ishanya),** in the corner of the house, off the oonjal hall. Its altar is on the east wall and
+  its door faces the altar, so you face east to pray. No bath is beside it or above it.
+- **Guest lobby and common bath in the north-west.** The north-west (Vayavya) suits guests, and Vastu accepts a toilet
+  in that corner.
 - **Pond gone.** Vastu wants water in the north-east, so removing a pond in the west fixes a trade-off. The formal
   living's uruli, in the north-east, is the water element.
-- **No open centre.** The centre of the house (Brahmasthan) is no longer open to the sky. It stays light (skylight)
-  and uncluttered, which most Vastu advice accepts.
+- **Heavy south-west on the roof.** The stair cabin and the service room, with the tanks on top, make the house
+  highest in the south-west.
 - **Bedroom 3** is in the west, good for children or study. Its bed sleeps head-to-south, like every bed in the house.
 - **Tulsi maadam** is outdoors in the east.
 - **Outside bath:** in the plot's north-west, the Vastu-preferred place for a toilet.
-- **North-east upstairs:** it is an open balcony under a light deck.
+- **North-east upstairs:** the front of the long work studio, under a light deck, with wide north and east windows. The
+  south-west stays the tallest part of the house.
 
 ## The 5 review points
 
@@ -280,66 +449,124 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Ground floor](assets/images/compact-duplex-lite-g-plan3d.png) | ![First floor](assets/images/compact-duplex-lite-f-plan3d.png) |
 | **Ground floor, CAD** | **Roof terrace** |
 | ![Ground floor CAD](assets/images/compact-duplex-lite-g-cad.png) | ![Roof terrace](assets/images/compact-duplex-lite-t-plan3d.png) |
-| **Street: peacock and elephant reliefs, the elephant pair** | **Back: elephant reliefs and the peacock** |
+| **Street: tiled roof, portico and elephants, car shed, tanks on the service room** | **Back: elephant reliefs, the peacock, the straight studio terrace** |
 | ![Street](assets/images/compact-duplex-lite-day-street.png) | ![Back](assets/images/compact-duplex-lite-day-back.png) |
-| **Entrance: Athangudi sit-out, kolam, elephants** | **Peacock reliefs and the Tanjore painting** |
+| **Sit-out and portico: Athangudi floor, kolam, pillars, elephants at the steps** | **Peacock reliefs and the Tanjore painting** |
 | ![Entrance](assets/images/compact-duplex-lite-detail-entrance.png) | ![Peacocks](assets/images/compact-duplex-lite-detail-paintings-living.png) |
-| **Paintings: fresco, Tanjore, elephant procession** | **Kitchen in the south-east, dining beside it** |
+| **Pooja in the north-east corner, the foyer and the formal living** | **The long work studio** |
+| ![Pooja](assets/images/compact-duplex-lite-detail-pooja.png) | ![Work studio](assets/images/compact-duplex-lite-detail-work-studio.png) |
+| **Courtyard in the family hall, the TV corner open to the dining** | **Oonjal hall** |
+| ![Courtyard](assets/images/compact-duplex-lite-detail-courtyard.png) | ![Oonjal hall](assets/images/compact-duplex-lite-detail-oonjal-hall.png) |
+| **Paintings: fresco, Tanjore, elephant procession** | **Kitchen: breakfast counter open to the dining** |
 | ![Paintings](assets/images/compact-duplex-lite-detail-paintings-family.png) | ![Kitchen and dining](assets/images/compact-duplex-lite-detail-kitchen.png) |
-| **Inside stair on the south side** | **Guest suite: lobby, bedroom, common bath** |
-| ![Stair](assets/images/compact-duplex-lite-detail-stair.png) | ![Guest suite](assets/images/compact-duplex-lite-detail-guest-suite.png) |
-| **Outside bath, plot north-west** | **Game room, common toilets and handwash** |
-| ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) | ![Game room](assets/images/compact-duplex-lite-detail-game-room.png) |
-| **Front balcony over the formal living** | **Upper lounge and reading corner** |
-| ![Balcony](assets/images/compact-duplex-lite-detail-balcony.png) | ![Lounge](assets/images/compact-duplex-lite-detail-reading-corner.png) |
-| **Bedroom 3 and its bath** | **Step-free parents' bath** |
-| ![Bedroom 3](assets/images/compact-duplex-lite-detail-bedroom3.png) | ![Parents' bath](assets/images/compact-duplex-lite-detail-parents-bath.png) |
-| **Skylight and utility deck on the roof** | **Floors lifted apart** |
-| ![Skylight](assets/images/compact-duplex-lite-detail-skylight.png) | ![Exploded stack](assets/images/compact-duplex-lite-all-iso.png) |
+| **Inside stair on the south side** | **Outside bath, plot north-west** |
+| ![Stair](assets/images/compact-duplex-lite-detail-stair.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
+| **Through the main door: the lamp and the kolam panel, the arch to the right** | **Outside wash: dish counter and cleaning trough, the plain thinnai beyond** |
+| ![Foyer](assets/images/compact-duplex-lite-detail-foyer.png) | ![Outside wash](assets/images/compact-duplex-lite-detail-outside-wash.png) |
+| **Master suite: bedroom, dressing room, bath, the stair open to the lounge** | **Master bedroom: the thinnai under the west window** |
+| ![Master suite](assets/images/compact-duplex-lite-detail-master-suite.png) | ![Window seat](assets/images/compact-duplex-lite-detail-window-seat.png) |
+| **Bedroom 2 with its window seat, and the suite 2 bath** | |
+| ![Suite 2](assets/images/compact-duplex-lite-detail-suite2.png) | |
+| **Game room and the common toilets** | **Upper lounge round the courtyard void** |
+| ![Game room](assets/images/compact-duplex-lite-detail-game-room.png) | ![Lounge](assets/images/compact-duplex-lite-detail-courtyard-lounge.png) |
+| **Front balcony, straight across the front** | **Bedroom 3 and its bath** |
+| ![Balcony](assets/images/compact-duplex-lite-detail-balcony.png) | ![Bedroom 3](assets/images/compact-duplex-lite-detail-bedroom3.png) |
+| **Step-free parents' bath** | **Service room on the roof** |
+| ![Parents' bath](assets/images/compact-duplex-lite-detail-parents-bath.png) | ![Service room](assets/images/compact-duplex-lite-detail-service-room.png) |
+| **Floors lifted apart** | **Rain funnel in the roof, seen from the terrace** |
+| ![Exploded stack](assets/images/compact-duplex-lite-all-iso.png) | ![Rain funnel](assets/images/compact-duplex-lite-detail-rain-funnel.png) |
+
+## Walk through, 3D model, 3D print
+
+Three buttons at the top right of the viewer:
+
+- **Walk** puts you at the front steps at eye height (5'-3"):
+  - W A S D or the arrow keys walk, the mouse looks round, Shift runs and Esc stops;
+  - walls, columns and the plinth stop you, and the doors stand open;
+  - the steps and the stair carry you to the first floor and the terrace;
+  - it needs a mouse, so phones and tablets don't show the button.
+- **3D model** downloads `compact-duplex-lite.glb` (about 18 MB, in metres) with the colours, floors and paintings.
+  It opens in Blender (File → Import → glTF 2.0), Windows 3D Viewer and other glTF viewers.
+- **3D print** downloads three STL files at 1:100 in millimetres, one per floor. The floors stack and lift off to show
+  the rooms.
+
+| Walk: the portico from the front walk | Walk: formal living and the Tanjore painting |
+| :---: | :---: |
+| ![Walk, entrance](assets/images/compact-duplex-lite-walk-entrance.png) | ![Walk, living](assets/images/compact-duplex-lite-walk-living.png) |
+| **Walk: from the breakfast counter, the TV across the dining** | **Walk: the oonjal facing the courtyard** |
+| ![Walk, kitchen to the TV](assets/images/compact-duplex-lite-walk-kitchen-tv.png) | ![Walk, oonjal hall](assets/images/compact-duplex-lite-walk-oonjal.png) |
+
+![The three print files, ground, first and terrace](assets/images/compact-duplex-lite-print-floors.png)
+
+| Print file | On the printer bed (mm) |
+| --- | --- |
+| `compact-duplex-lite-1to100-ground.stl`: plinth, steps, elephants, the tiled roof and the ground floor | 212 × 180 × 40 |
+| `compact-duplex-lite-1to100-first.stl` | 178 × 143 × 40 |
+| `compact-duplex-lite-1to100-terrace.stl`: stair cabin, service room with the tanks and solar on top, pergola, rain funnel | 180 × 145 × 67 |
+
+Printing notes:
+
+- **Size:** each floor fits a 220 mm printer bed; the ground floor, with its tiled eave, only just. For 1:50, scale to
+  200% in the slicer; each floor is then about 420 mm long and needs a large printer or a print shop.
+- **What prints:** doors and windows come out as open holes, and the courtyard as an open well under the rain funnel,
+  which hangs about 6 mm below the terrace print and drops into the first floor's void. Glass, the garden, the
+  palms, the car shed and the compound wall are left out.
+- **Supports:** the tiled eave and the first floor's edge beams over the portico hang free, so turn on supports.
+- **Fine parts:** chair legs and thin bars are under 1 mm at 1:100, and the slicer drops what it can't print.
+- **Colour:** print in white and paint the blue band and red floors by hand. For a full-colour print, give a print shop
+  the `.glb`.
 
 ## Rule check
 
 [`check-plan.mjs`](check-plan.mjs) runs the compact's rules with these changes:
 
 - **Bedrooms:**
-  - four bedrooms (three on the ground floor), the master still stacked on bedroom 2;
-  - bedroom 3 opens off the family hall only and fits a queen bed with clearances;
-  - the guest bedroom opens off the guest lobby only;
+  - three bedrooms (two on the ground floor), the master across bedroom 2 and its wardrobe, in the south-west;
+  - the master's dressing room joins the lounge, the bedroom and the bath, with the basins in it and no upper lobby;
+  - bedroom 3 opens off the suite 2 wardrobe only and fits a queen bed with clearances;
   - every bed sleeps head-to-south.
 - **Parents' bath:** no tub, a shower seat, at least two grab bars, and a door of at least 900 mm.
 - **Kitchen:**
   - it is in the south-east zone of the house, with its hob in the kitchen's south-east quarter, facing the cook east;
   - no kitchen room, the store included, shares a wall with a bath or has one above it;
-  - the dining opens onto the kitchen and off the bedroom lobby, and the kitchen keeps a 3'-6" work aisle.
+  - the dining opens onto the kitchen and into the family hall, and the kitchen keeps a 3'-6" work aisle;
+  - the stair and the suite 2 wardrobe open straight off the family hall, with no bedroom lobby;
+  - a straight line from the breakfast counter to the family-hall TV clears every wall and column at eye height.
+- **Courtyard and halls:**
+  - the courtyard is at the centre (Brahmasthan), wrapped by the family hall with no wall between;
+  - the first-floor void and the roof opening stack exactly on it, with no glass: a bar railing of guard height on every
+    edge of the void, and a funnel in the roof whose centred neck is at most half the opening, over a kerbed rain bed;
+  - the oonjal hall opens to the family hall by an opening at least 8' wide and holds the oonjal;
+  - the pooja opens off the oonjal hall only, in the north-east, with its altar on the east wall;
+  - the main door is at least 5' wide and its arch to the family hall at least 4', off the door's centre line;
+  - the thinnai holds only its pillars, and the service door opens onto the outside wash with its dish counter and
+    cleaning trough.
 - **Stair:**
   - it is inside the house, in the south zone, stacked on all three floors, and no outside stair is left;
   - it turns right (clockwise) at its landing and rises exactly one storey a run;
   - it meets the NBC flight width, tread, riser and landing limits;
-  - it reaches the upper lobby, and the roof cabin opens onto the solar deck.
-- **Upstairs doors:** the porch terrace opens off the upper lobby and into the balcony. The studio terrace has doors
-  from the lounge, the work studio and the game room.
+  - it opens into the lounge, and the roof cabin opens into the service room.
+- **Upstairs doors:** the porch terrace has no door of its own and is reached through the balcony, which opens off the lounge. The work studio runs over the oonjal hall and
+  the formal living, and opens off the studio terrace only; the game room off the lounge only; the lounge has a door onto the terrace.
 - **Common toilets:** the men's and ladies' baths each open off the studio terrace only, the men's has a urinal, and
   a shared handwash stands on the terrace. The ground-floor common bath is reached from the family hall through the
   guest lobby.
 - **Outside bath:** it is in the plot's north-west beside the septic tank, as in the duplex, and clears the NBC bath
   minimum.
-- **Daylight:** every habitable room and the kitchen have windows (plus rooflights) of at least 1/10 of the floor.
-- **No OTS and no pond:**
-  - no OTS or void anywhere;
-  - a skylight over the lounge at the centre;
-  - the tulsi maadam outdoors in the east;
-  - no pond.
+- **Daylight:** every habitable room and the kitchen have windows, rooflights or the courtyard's funnel neck of at least 1/10
+  of the floor.
+- **Outdoors:** the tulsi maadam stands outdoors in the east, and there is no pond.
 - **Chettinad finish:**
   - the palette, the blue dado and Athangudi floors are in place;
   - every painting and relief hangs on a real wall face, facing out of it, clear of doors, windows and columns;
   - a kolam lies at the main door;
-  - the elephant pair faces the street;
+  - the elephant pair stands on the ground at the entrance and faces the street;
   - the front and back walls each carry a peacock and an elephant relief.
 - **Room list and sizes:**
-  - the room list is the duplex's, minus the OTS, the car porch and the two kitchens, plus bedroom 3, the wash area,
-    the common toilets, the kitchen and the guest suite;
+  - the room list is the duplex's, minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the wash
+    area, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room;
   - only the rooms this brief enlarged may be bigger than in the duplex;
-  - the house is still at least 15% smaller than the duplex.
+  - the house is still at least 5% smaller than the duplex.
 
 The check prints the schedule side by side with the compact.
 

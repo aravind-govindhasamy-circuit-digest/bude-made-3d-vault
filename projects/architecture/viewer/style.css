@@ -411,6 +411,9 @@ input[type=range]:disabled { opacity: .4; }
   pointer-events: none;
 }
 body.night .hint { color: #bbb; }
+/* walk mode: the scene and the key hint, nothing else */
+body.walking > :not(#stage, #hint) { display: none !important; }
+body.walking .hint { color: #fff; background: rgba(0, 0, 0, .55); padding: 6px 12px; border-radius: 6px; }
 body.night .btn.ink { background: #fff; color: var(--ink); border-color: #fff; }
 .tooltip {
   position: fixed;

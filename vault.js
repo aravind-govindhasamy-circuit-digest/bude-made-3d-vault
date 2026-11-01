@@ -34,9 +34,9 @@ const catalogItems = [
     format: '3D BIM / HOME PLAN',
     polys: '70k Plan Data',
     date: 'Project 04',
-    tags: ['Architecture', 'Duplex', 'Chettinad', 'Skylight', 'Step-Free Bath', 'H-Plan'],
-    printSpecs: '3,722 sq.ft Carpet • 4 Bed • Inside Stair',
-    desc: 'Ground-floor parent suite with accessible bath, Vastu south-east kitchen, inside stair, guest suite and a skylit reading corner.',
+    tags: ['Architecture', 'Duplex', 'Chettinad', 'Courtyard', 'Kerala Roof', 'H-Plan'],
+    printSpecs: '4,066 sq.ft Carpet • 3 Bed • Courtyard',
+    desc: 'Open-to-sky courtyard at the centre with an oonjal hall, Vastu south-east kitchen that sees the family TV, Kerala tiled portico with elephants, car shed and a roof service room.',
     sceneKey: 'villa',
     viewerUrl: 'projects/architecture/viewer/?plan=compact-duplex-lite'
   },
