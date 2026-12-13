@@ -1213,3 +1213,82 @@ export const HOUSEHOLD = (() => {
   return items;
 })();
 FURNITURE.push(...HOUSEHOLD);
+
+// ═══════════════════════ 10 YEARS LATER (10-year plan, M4) ═══════════════════════
+// Clutter that piles up (flagged `aged`, shown only with the viewer's "10 years later" switch), and the marks the
+// weather and daily use leave. Every mark comes from a rule, with its cause and the maintenance step that prevents it.
+export const AGED = [
+  { level: 0, aged: true, t: 'plasticChairs', x: 56.4, y: 17.4 },                 // stacked for guests, in the guest lobby corner
+  { level: 0, aged: true, t: 'newspapers', x: 21.2, y: 36.7 },
+  { level: 0, aged: true, t: 'schoolBag', x: 28.3, y: 1.0 }, { level: 0, aged: true, t: 'schoolBag', x: 12.1, y: 36.7, rot: 30 },
+  { level: 0, aged: true, t: 'suitcase', x: 32.1, y: 8.25, lift: 7.5 }, { level: 0, aged: true, t: 'suitcase', x: 9.1, y: 11.33, lift: 6.5, rot: 180 },
+  { level: 0, aged: true, t: 'shoePile', x: 38.6, y: 38.5 },
+  { level: 0, aged: true, t: 'boxes', x: -6.6, y: 95.6 }, { level: 0, aged: true, t: 'boxes', x: -14.6, y: 106.2, rot: 90 },
+  { level: 1, aged: true, t: 'clothesPile', x: 15.2, y: 2, lift: 1.3 },
+  { level: 0, aged: true, t: 'airCooler', x: 2.2, y: 92.9, rot: 180 },
+  { level: 0, aged: true, t: 'plasticChair', x: -2.4, y: 30.5, rot: 90 },          // the thinnai keeps a chair after all
+  { level: 1, aged: true, t: 'dryingLines', x: 9.75, y: 32.4, w: 12 },             // extra lines on the porch terrace
+  { level: 1, aged: true, t: 'dryingRack', x: 35.4, y: 41.2, w: 4.5 },
+  ...[[21, 45.2], [22.6, 45.2], [39.6, 45.2]].map(([x, y], i) => ({ level: 0, aged: true, t: 'plant', x, y, s: 0.6 + i * 0.1 })),
+];
+FURNITURE.push(...AGED);
+
+const AGE_WHY = {
+  damp: ['Rising damp: the north and west plinth takes the monsoon rain and gets little sun to dry it',
+    'DPC and a 3\' sloped apron at the plinth, garden soil kept 6" below it, breathable anti-fungal paint'],
+  bath: ['Water from the bath above seeps along the slab edge and stains the wall below',
+    'Waterproof the bath floor 1\' up the walls, a drip groove at the slab edge, check the trap seals every year'],
+  parapet: ['Rain runs off the terrace edge and down the wall below',
+    'Drip moulding under the coping, a 1:100 slope to the rain outlets, clear the outlets before June'],
+  moss: ['The north-facing parapet top stays damp and shaded', 'Sloped coping with a drip; scrub and seal it every year before the monsoon'],
+  wear: ['Daily footfall wears the red oxide floor at the door', 'Re-polish the oxide every 5 years; a granite threshold at the busiest doors'],
+  rust: ['Grille and sunshade rust runs down the weather (south and west) faces', 'Galvanised grilles, a drip under each sunshade, repaint the steel every 3 years'],
+  termite: ['Timber pillars on the floor take termites and floor-wash water', 'Keep the granite base dry, anti-termite treatment at the plinth, check every year'],
+};
+export const AGEING = (() => {
+  const marks = [], out = id => !id || roomById[id].outdoor, why = k => ({ cause: AGE_WHY[k][0], fix: AGE_WHY[k][1] });
+  const side = v => out(v.minus) && !out(v.plus) ? -1 : out(v.plus) && !out(v.minus) ? 1 : 0;
+  const gaps = (v, level) => {                                  // the interval minus its door openings
+    const ds = DOORS.filter(d => lvl(d) === level).map(openingSpan).filter(s => s && s.axis === v.axis && Math.abs(s.c - v.c) < EPS && s.s > v.a - EPS && s.e < v.b + EPS)
+      .sort((p, q) => p.s - q.s);
+    const res = []; let a = v.a;
+    for (const s of ds) { if (s.s - a > 0.5) res.push([a, s.s]); a = s.e; }
+    if (v.b - a > 0.5) res.push([a, v.b]);
+    return res;
+  };
+  // damp: ground-floor walls facing west or north
+  for (const v of wallIntervals(0).filter(v => v.t > 0)) {
+    const k = side(v);
+    if (!((v.axis === 'h' && k < 0) || (v.axis === 'v' && k > 0))) continue;
+    for (const [a, b] of gaps(v, 0)) marks.push({ kind: 'damp', level: 0, axis: v.axis, c: v.c, side: k, t: v.t, a, b, y0: 0, y1: 1.6, ...why('damp') });
+  }
+  // streaks under the outer walls of baths upstairs and the roof service room
+  for (const L of [1, 2]) for (const v of wallIntervals(L).filter(v => v.t > 0)) {
+    const k = side(v), inner = k < 0 ? v.plus : v.minus;
+    if (k && inner && roomById[inner].floor === 'wet') marks.push({ kind: 'streak', level: L, axis: v.axis, c: v.c, side: k, t: v.t, a: v.a, b: v.b, y0: -4.5, y1: 0.4, drips: true, room: inner, ...why('bath') });
+  }
+  // streaks below every terrace parapet; moss on the north-facing ones
+  for (const L of [1, 2]) for (const v of parapets(L)) {
+    const k = v.plus ? -1 : 1;
+    marks.push({ kind: 'streak', level: L, axis: v.axis, c: v.c, side: k, t: 0.7, a: v.a, b: v.b, y0: -3, y1: 0, drips: true, room: v.plus || v.minus, ...why('parapet') });
+    if (v.axis === 'v' && k > 0) marks.push({ kind: 'moss', level: L, axis: v.axis, c: v.c, side: k, a: v.a, b: v.b, top: PARAPET_H, room: v.plus || v.minus, ...why('moss') });
+  }
+  // rust under the windows of the weather faces (west and south)
+  for (const w of WINDOWS.filter(w => lvl(w) < 2)) {
+    const sp = openingSpan(w); if (!sp) continue;
+    const k = side(sp.iv);
+    if (!((sp.axis === 'h' && k < 0) || (sp.axis === 'v' && k < 0))) continue;
+    const sill = w.sill ?? 2.5, m = (sp.s + sp.e) / 2;
+    marks.push({ kind: 'rust', level: lvl(w), axis: sp.axis, c: sp.c, side: k, t: sp.iv.t, a: m - w.w * 0.35, b: m + w.w * 0.35, y0: Math.max(0.2, sill - 1.8), y1: sill, drips: true, ...why('rust') });
+  }
+  // worn floor at the doors people use every day (not the baths)
+  for (const d of DOORS.filter(d => lvl(d) < 2 && ['single', 'double', 'arch', 'opening'].includes(d.type))) {
+    const rs = doorRooms(d), sp = openingSpan(d);
+    if (!sp || rs.some(id => roomById[id]?.floor === 'wet' || roomById[id]?.annex)) continue;
+    const along = Math.min(d.w, 6) * 0.42, across = d.name === 'Main door' ? 2.2 : 1.4;
+    marks.push({ kind: 'wear', level: lvl(d), x: d.x, y: d.y, rx: sp.axis === 'h' ? along : across, ry: sp.axis === 'h' ? across : along, door: d.name || rs.join(' / '), ...why('wear') });
+  }
+  // termite marks where the thinnai's timber pillars meet their bases
+  for (const f of FURNITURE.filter(f => f.t === 'keralaColumn')) marks.push({ kind: 'termite', level: lvl(f), x: f.x, y: f.y, ...why('termite') });
+  return marks;
+})();

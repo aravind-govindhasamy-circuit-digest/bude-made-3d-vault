@@ -1057,6 +1057,20 @@ const F = {
     tall(g, w + 1.6, 0.06, 0.06, 0, top, -0.05, M.metal);
     for (const k of [-1, 1]) tall(g, 0.7, top - bottom, 0.15, k * (w / 2 + 0.3), bottom, 0, M.linenGrey);
   },
+  // ---- clutter that piles up over 10 years ----
+  plasticChair(g) {
+    box(g, 1.5, 0.12, 1.5, 0, 1.45, 0, M.play);
+    box(g, 1.5, 1.4, 0.1, 0, 1.55, -0.7, M.play);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.1, 1.45, 0.1, sx * 0.65, 0, sz * 0.65, M.play);
+  },
+  plasticChairs(g) { for (let i = 0; i < 5; i++) { const c = new THREE.Group(); c.position.y = i * 0.28; g.add(c); F.plasticChair(c); } },
+  newspapers(g) { for (let i = 0; i < 6; i++) box(g, 1.4, 0.08, 1.0, (i % 2) * 0.06, i * 0.08, (i % 3) * 0.04, M.linenGrey).rotation.y = i * 0.07; },
+  schoolBag(g) { rbox(g, 1.1, 1.4, 0.55, 0.15, 0, 0, 0, M.peacockBlue); rbox(g, 0.9, 0.6, 0.2, 0.08, 0, 0.3, 0.35, M.peacockBlue); },
+  suitcase(g) { rbox(g, 2.4, 0.8, 1.6, 0.1, 0, 0, 0, M.fabricDark); rbox(g, 1.9, 0.6, 1.3, 0.1, 0.1, 0.8, 0, M.caparison); },
+  shoePile(g) { for (let i = 0; i < 7; i++) rbox(g, 0.9, 0.35, 0.35, 0.12, (i % 4) * 0.5 - 0.75, 0, Math.floor(i / 4) * 0.55 - 0.25, i % 2 ? M.fabricDark : M.woodMid).rotation.y = i * 0.6; },
+  boxes(g) { for (const [x, y, z, w] of [[0, 0, 0, 1.8], [1.9, 0, 0.1, 1.5], [0.2, 1.8, 0, 1.6], [1.8, 1.5, 0.2, 1.2]]) box(g, w, w, w * 0.9, x - 0.9, y, z, M.woodLight); },
+  clothesPile(g) { for (let i = 0; i < 4; i++) rbox(g, 1.5 - i * 0.2, 0.18, 1.0 - i * 0.1, 0.08, i * 0.05, i * 0.17, 0, i % 2 ? M.fabric : M.linen).rotation.y = i * 0.4; },
+  airCooler(g) { rbox(g, 2, 3.4, 1.4, 0.1, 0, 0.3, 0, M.porcelain); box(g, 1.6, 1.4, 0.05, 0, 1.9, 0.71, M.screen); for (const x of [-0.8, 0.8]) cyl(g, 0.15, 0.15, 0.3, x, 0, 0.5, M.tyre, 10); },
   boiler(g) {                                           // wood-fired water boiler: drum on a brick firebox, flue, tap at the front
     box(g, 2.2, 1.6, 2.2, 0, 0, 0, M.plinth);
     box(g, 0.8, 0.7, 0.05, 0, 0.3, 1.11, M.screen);
@@ -1091,6 +1105,21 @@ const lineDrawn = o => { for (let p = o.parent; p; p = p.parent) if (p.userData.
 // A house is ~3k small meshes (chair legs, fronds, door arcs) and each one is a draw call. Once built, fold every
 // mesh that never changes on its own into one mesh per layer group + material. Meshes the viewer trims (wall cut),
 // picks (floors, walls) or tints (hover overlays) stay separate.
+// Ageing materials, made once: translucent so the wall or floor reads through; damp fades out upward.
+let _ageMats;
+function AGE_MATS() {
+  if (_ageMats) return _ageMats;
+  const decal = (hex, opacity, o = {}) => std(hex, 0.95, 0, { transparent: true, opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, ...o });
+  const fade = canvasTexture(4, 64, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,1)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }, false);
+  return (_ageMats = {
+    damp: decal(0x5b4a32, 0.6, { map: fade }), streak: decal(0x3c3a30, 0.32, { map: fade }), rust: decal(0x8a4a1c, 0.42, { map: fade }),
+    moss: decal(0x45612a, 0.85), wear: decal(0xe6d9c8, 0.3), termite: decal(0x2a2015, 0.7),
+  });
+}
+
 function mergeStatic(layer, apart) {
   layer.updateMatrixWorld(true);
   const inv = layer.matrixWorld.clone().invert(), bins = new Map();
@@ -1171,6 +1200,7 @@ class Viewer {
     this.setMode(MODE_OF[q.get('floor')] || 'g', true);
     this.setView(VIEWS[q.get('view')] ? q.get('view') : 'plan3d', true);
     if (roomById[q.get('room')]) this.select(q.get('room'));
+    if (q.get('years') === '10' && P.AGEING) this.setTenYears(true);
     this.loop();
   }
 
@@ -1228,7 +1258,7 @@ class Viewer {
     this.buildSite();
     for (const L of this.levels) {
       cutLevel = L.id;
-      this.buildFloors(L); this.buildWalls(L); this.buildOpenings(L); this.buildFurniture(L); this.buildLabels(L); this.buildLamps(L);
+      this.buildFloors(L); this.buildWalls(L); this.buildOpenings(L); this.buildFurniture(L); this.buildAgeing(L); this.buildLabels(L); this.buildLamps(L);
       this.buildStairs(L);
     }
     cutLevel = 0;
@@ -1237,6 +1267,49 @@ class Viewer {
     const apart = new Set([...CUTS.flat().map(c => c.m), ...this.floorMeshes, ...this.wallMeshes]);
     for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture, L.household, L.aged, L.art])])
       mergeStatic(g, apart);
+  }
+
+  /* ---------------------------------------------------------- ageing --- */
+  // The marks ten years leave (plan.js AGEING): damp bands, drip streaks, moss, worn floor, termite rings. They go in the
+  // level's `aged` group, shown with the "10 years later" switch; wall marks are trimmed by the wall cut like walls.
+  buildAgeing(L) {
+    const marks = (P.AGEING || []).filter(m => m.level === L.id);
+    if (!marks.length) return;
+    const A = AGE_MATS(), G = new THREE.Group(); G.position.y = L.ffl; L.aged.add(G);
+    const strip = (m, a, b, y0, y1, mat) => {          // a decal on the wall face, just proud of it
+      const off = m.side * ((m.t || 0.7) / 2 + 0.03), mid = (a + b) / 2, len = b - a;
+      return m.axis === 'h' ? tall(G, len, y1 - y0, 0.02, wx(mid), y0, wz(m.c + off), mat) : tall(G, 0.02, y1 - y0, len, wx(m.c + off), y0, wz(mid), mat);
+    };
+    for (const m of marks) {
+      if (m.kind === 'wear') { ellipse(G, m.rx, m.ry, 0.01, wx(m.x), 0.045, wz(m.y), A.wear).castShadow = false; continue; }
+      if (m.kind === 'termite') { cyl(G, 0.3, 0.36, 0.6, wx(m.x), 0.9, wz(m.y), A.termite, 14).castShadow = false; continue; }
+      if (m.kind === 'moss') {
+        const mid = (m.a + m.b) / 2, len = m.b - m.a;
+        (m.axis === 'h' ? tall(G, len, 0.04, 0.7, wx(mid), m.top + 0.02, wz(m.c), A.moss) : tall(G, 0.7, 0.04, len, wx(m.c), m.top + 0.02, wz(mid), A.moss)).castShadow = false;
+        continue;
+      }
+      const mat = A[m.kind];
+      if (!m.drips) { strip(m, m.a, m.b, m.y0, m.y1, mat).castShadow = false; continue; }
+      for (let u = m.a + 0.5, i = 0; u < m.b - 0.4; u += 2.3, i++) {   // drips of varied length hanging from the top
+        const len = (m.y1 - m.y0) * (0.45 + 0.55 * ((i * 0.618) % 1));
+        strip(m, u, u + 0.6, m.y1 - len, m.y1, mat).castShadow = false;
+      }
+    }
+  }
+
+  setTenYears(on) {
+    this.tenYears = on;
+    document.getElementById('tenyears').checked = on;
+    // faded paint and doors, algae on the tanks, dust on the panels: lerp shared materials toward their aged colour
+    const tints = [[M.door, 0x9a9488, 0.45], [M.dado?.[0], 0xb9c2c8, 0.4], [M.tank, 0x3d5a2c, 0.45], [M.pv, 0xc9bfa6, 0.5], [M.walls, 0xb5ab98, 0.15], [M.wallSide, 0xb5ab98, 0.15]];
+    for (const [mat, hex, k] of tints) {
+      if (!mat?.color) continue;
+      mat.userData.c0 ??= mat.color.getHex();
+      mat.color.setHex(mat.userData.c0);
+      if (on) mat.color.lerp(new THREE.Color(hex), k);
+    }
+    this.applyLevels();
+    this.shadows = this.dirty = true;
   }
 
   /* ------------------------------------------------------------- site --- */
@@ -1807,7 +1880,7 @@ class Viewer {
       L.labels.traverse(o => { if (o.material) { o.material.depthTest = !flatView; o.renderOrder = flatView ? 8 : 2; } });
       L.furniture.visible = this.layers.furniture;
       L.household.visible = this.layers.furniture && this.layers.household;
-      L.aged.visible = this.layers.furniture && this.layers.household && !!this.tenYears;
+      L.aged.visible = !!this.tenYears;
       L.art.visible = this.layers.furniture && cut >= WALL_H;   // wall art only where the walls stand full height, never over a cut
       L.openings.visible = this.layers.openings;
       L.lamps.visible = !this.cadOn;
@@ -2114,6 +2187,8 @@ class Viewer {
     $('floor-switch').title = `Keys ${LEVELS.map(L => L.key.toUpperCase()).join(' / ')} / E`;
     $('roof-tog').hidden = !SITE.roof;
     $('household-tog').hidden = !P.FURNITURE.some(f => f.lived);
+    $('tenyears-tog').hidden = !P.AGEING;
+    $('tenyears').addEventListener('change', e => this.setTenYears(e.target.checked));
     document.querySelector('#views [data-view="site"]').hidden = !VIEWS.site;
 
     const total = LEVELS.reduce((s, L) => s + P.carpet(L.id), 0), lv = LEVELS.slice(0, 2);

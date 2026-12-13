@@ -325,6 +325,26 @@ Layers), so the clean plan is one click away:
 The rule check makes sure each of these is where it belongs and that nothing that stands on the floor is in a door's
 swing.
 
+### 16. Ten years later (10-year plan, M4)
+
+Tick **10 years later** under Layers in the viewer (or open it with `&years=10` in the address) to see the house as it
+will look after a decade, with every mark tied to a cause and a fix in `plan.js` (`AGEING`):
+
+- **Clutter:** stacked plastic chairs in the guest lobby, newspapers and school bags, suitcases on the wardrobe and the
+  almirah, shoes at the main door, boxes in the garage and store, a chair back on the thinnai, extra drying lines on the
+  porch terrace, an air cooler in the worker room, more pots at the portico.
+- **Damp** at the foot of every west and north ground-floor wall (the monsoon side, with little sun to dry it).
+- **Streaks** under the outer walls of the upstairs baths and the roof service room, and below every terrace parapet.
+- **Moss** on the north-facing parapet tops.
+- **Rust** running down from the windows on the west and south faces.
+- **Worn floor** at every door people use daily, most at the main door.
+- **Termite marks** where the thinnai's timber pillars meet their granite bases.
+- **Faded paint:** the doors and the blue dado fade, the walls dull, the water tanks grow algae and the solar panels
+  gather dust.
+
+The rule check makes sure each mark sits where its rule says (damp only on west and north faces, moss only on north
+parapets, wear only at doors and so on) and carries its cause and fix.
+
 ## Trade-offs to know
 
 - **The kitchen yard is a few steps down.** Vessels go down from the thinnai to wash, which is easy for most but

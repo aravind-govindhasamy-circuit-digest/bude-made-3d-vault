@@ -105,7 +105,7 @@ const main = P.DOORS.find(d => d.name === 'Main door'), mainSp = P.openingSpan(m
 // The thinnai is a plain floor, only its pillars stand on it. The kitchen's service door opens onto its front end, and the
 // kitchen yard lies past it on the south side, on the ground: dish counter and cleaning trough under a lean-to on its
 // south wall, a jali across its whole front so nothing shows from the gate (10-year plan, fix 2).
-for (const f of P.FURNITURE) assert.ok(!inside(f, 'thinnai') || f.t === 'keralaColumn', `the thinnai is not plain: ${f.t}`);
+for (const f of P.FURNITURE.filter(f => !f.aged)) assert.ok(!inside(f, 'thinnai') || f.t === 'keralaColumn', `the thinnai is not plain: ${f.t}`);   // as designed; the 10-years view may leave a chair there
 assert.ok(!P.FURNITURE.some(f => f.t === 'charupadi'), 'a charupadi is back on the thinnai');
 assert.ok(P.doorRooms(P.DOORS.find(d => d.name === 'Service door')).includes('thinnai'), 'the service door does not open onto the thinnai');
 { const yardR = roomById.out_wash, [kx0, ky0, kx1, ky1] = yardR.rects[0], tx0 = roomById.thinnai.rects[0][0];
@@ -389,7 +389,7 @@ for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < 
   for (const w of P.WINDOWS) { const sp = P.openingSpan(w); for (const id of [sp?.iv.plus, sp?.iv.minus].filter(id => ['bed2_bed', 'bed3_bed', 'master_bed'].includes(id)))
     assert.ok(H.some(f => f.t === 'curtain' && f.room === id && f.level === (w.level ?? 0) && Math.hypot(f.x - w.x, f.y - w.y) < 1), `a ${id} window at ${w.x},${w.y} has no curtain`); }
   // floor-standing items stay out of every door's swing (a square of the leaf's width on the side it opens to)
-  const floorItems = H.filter(f => ['almirah', 'riceDrum', 'chestFreezer', 'inverter', 'bucket', 'twoWheeler', 'cycle', 'acOutdoor', 'plant'].includes(f.t) && !f.lift);
+  const floorItems = [...H, ...P.FURNITURE.filter(f => f.aged)].filter(f => ['almirah', 'riceDrum', 'chestFreezer', 'inverter', 'bucket', 'twoWheeler', 'cycle', 'acOutdoor', 'plant', 'plasticChairs', 'plasticChair', 'newspapers', 'schoolBag', 'shoePile', 'boxes', 'airCooler', 'dryingRack'].includes(f.t) && !f.lift);
   for (const d of P.DOORS.filter(d => d.type === 'single' || d.type === 'double')) {
     const sp = P.openingSpan(d); if (!sp || !d.into) continue;
     const k = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'double' ? d.w / 2 : d.w;
@@ -399,6 +399,21 @@ for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < 
       assert.ok(!(u > sp.s && u < sp.e && v > lo && v < hi), `${f.t} at ${f.x},${f.y} stands in the swing of ${d.name || 'a door'} at ${d.x},${d.y}`);
     }
   } }
+
+// 18. Ten years later (10-year plan, M4): every ageing mark comes from a rule and carries its cause and its fix, and sits
+// where that rule says: damp only on west and north ground-floor faces, bath streaks under wet rooms, moss on north
+// parapets, rust under weather-face windows, wear at doors, termite marks at the timber pillars. Clutter is all `aged`.
+{ const A = P.AGEING, kinds = new Set(A.map(m => m.kind));
+  for (const k of ['damp', 'streak', 'moss', 'rust', 'wear', 'termite']) assert.ok(kinds.has(k), `no ${k} marks`);
+  for (const m of A) assert.ok(m.cause?.length > 20 && m.fix?.length > 20, `a ${m.kind} mark has no cause or fix`);
+  const ivs = L => P.wallIntervals(L), onLine = m => [...ivs(m.level), ...P.parapets(m.level)].some(v => v.axis === m.axis && Math.abs(v.c - m.c) < 1e-6 && m.a > v.a - 1e-6 && m.b < v.b + 1e-6);
+  for (const m of A.filter(m => m.axis)) assert.ok(onLine(m), `a ${m.kind} mark at ${m.c} floats off any wall`);
+  for (const m of A.filter(m => m.kind === 'damp')) assert.ok(m.level === 0 && ((m.axis === 'h' && m.side < 0) || (m.axis === 'v' && m.side > 0)), 'damp marked on a dry face');
+  for (const m of A.filter(m => m.kind === 'streak' && !m.room?.startsWith('terrace') && !roomById[m.room]?.outdoor)) assert.equal(roomById[m.room].floor, 'wet', `a bath streak under ${m.room}, which is dry`);
+  for (const m of A.filter(m => m.kind === 'moss')) assert.ok(m.axis === 'v' && m.side > 0, 'moss on a parapet that does not face north');
+  for (const m of A.filter(m => m.kind === 'termite')) assert.ok(P.FURNITURE.some(f => f.t === 'keralaColumn' && f.x === m.x && f.y === m.y), 'a termite mark without a timber pillar');
+  for (const m of A.filter(m => m.kind === 'wear')) assert.ok(P.DOORS.some(d => d.x === m.x && d.y === m.y), 'a worn patch away from any door');
+  assert.ok(P.FURNITURE.filter(f => f.aged).length >= 10 && !P.FURNITURE.some(f => f.aged && f.lived), 'too little clutter, or clutter mixed with the household items'); }
 
 // 15. Lite: the duplex rooms minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the south-east
 // kitchen, the guest lobby, the ground-floor courtyard, the oonjal hall and the roof service room; every duplex room no
