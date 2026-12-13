@@ -342,19 +342,19 @@ export const FAMILY = [
     ['18:30', 'sitout', 5, 'shoes'], ['18:35', 'master_bath', 15, 'wash'], ['18:50', 'family', 85, 'family time'], ['20:15', 'dining', 30, 'dinner'],
     ['20:45', 'studio', 60, 'email'], ['21:45', 'game', 45, 'film'], ['22:30', 'master_bed', 30, 'sleep']] },
   { id: 'amma', name: 'Mother', color: 0x2e9e5b, day: [
-    ['5:30', 'master_bath', 15, 'wash'], ['5:45', 'kitchen', 75, 'breakfast and lunch boxes'], ['7:00', 'bed3_bed', 15, 'wake the children'], ['7:15', 'kitchen', 30, 'lunch boxes'],
-    ['7:45', 'master_bath', 20, 'bath'], ['8:05', 'dining', 25, 'breakfast'], ['8:30', 'wash', 45, 'washing machine'], ['9:15', 'laundry_court', 25, 'hang the clothes'],
-    ['9:40', 'studio', 180, 'work'], ['12:40', 'dining', 30, 'lunch'], ['13:10', 'kitchen', 30, 'clear up'], ['13:40', 'studio', 180, 'work'],
-    ['16:40', 'kitchen', 20, 'snacks'], ['17:00', 'laundry_court', 20, 'bring the clothes in'], ['17:20', 'master_wardrobe', 20, 'fold'], ['17:40', 'family', 40, 'homework'],
+    ['5:15', 'master_bath', 25, 'bath'], ['5:40', 'kitchen', 80, 'breakfast and lunch boxes'], ['7:00', 'bed3_bed', 15, 'wake the children'], ['7:15', 'kitchen', 30, 'lunch boxes'],
+    ['7:45', 'dining', 25, 'breakfast'], ['8:10', 'terrace_rear', 30, 'washing machine, hang the clothes'],
+    ['8:40', 'studio', 240, 'work'], ['12:40', 'dining', 30, 'lunch'], ['13:10', 'kitchen', 30, 'clear up'], ['13:40', 'studio', 180, 'work'],
+    ['16:40', 'terrace_rear', 20, 'bring the clothes in'], ['17:00', 'master_wardrobe', 20, 'fold'], ['17:20', 'kitchen', 20, 'snacks'], ['17:40', 'family', 40, 'homework'],
     ['18:20', 'kitchen', 115, 'dinner'], ['20:15', 'dining', 30, 'dinner'], ['20:45', 'kitchen', 20, 'clean up'], ['21:05', 'out_wash', 20, 'vessels'],
     ['21:25', 'family', 50, 'TV'], ['22:15', 'master_bath', 15, 'wash'], ['22:30', 'master_bed', 30, 'sleep']] },
   { id: 'son', name: 'Son (12)', color: 0xe09f3e, day: [
     ['6:30', 'bed3_bath', 20, 'bath'], ['6:50', 'bed3_bed', 25, 'dress and pack'], ['7:15', 'dining', 20, 'breakfast'], ['7:35', 'sitout', 5, 'shoes'],
-    ['7:40', null, 500, 'at school'], ['16:00', 'sitout', 5, 'shoes'], ['16:05', 'bed3_bath', 15, 'wash'], ['16:20', 'dining', 20, 'snack'],
+    ['7:40', null, 500, 'at school'], ['16:00', 'sitout', 5, 'shoes'], ['16:05', 'bed3_bed', 15, 'wash at the basin'], ['16:20', 'dining', 20, 'snack'],
     ['16:40', 'play_area', 60, 'play'], ['17:40', 'bed3_bed', 90, 'homework'], ['19:10', 'game', 65, 'games'], ['20:15', 'dining', 30, 'dinner'],
-    ['20:45', 'family', 45, 'TV'], ['21:30', 'bed3_bath', 10, 'wash'], ['21:40', 'bed3_bed', 80, 'sleep']] },
+    ['20:45', 'family', 45, 'TV'], ['21:30', 'bed3_bed', 10, 'wash at the basin'], ['21:40', 'bed3_bed', 80, 'sleep']] },
   { id: 'daughter', name: 'Daughter (15)', color: 0xd1495b, day: [
-    ['6:40', 'bed3_bath', 25, 'bath'], ['7:05', 'bed3_bed', 20, 'dress and pack'], ['7:25', 'dining', 15, 'breakfast'], ['7:40', 'sitout', 5, 'shoes'],
+    ['6:05', 'bed3_bath', 25, 'bath'], ['6:30', 'bed3_bed', 55, 'dress, pack and revise'], ['7:25', 'dining', 15, 'breakfast'], ['7:40', 'sitout', 5, 'shoes'],
     ['7:45', null, 495, 'at school'], ['16:00', 'sitout', 5, 'shoes'], ['16:05', 'bed3_bath', 15, 'wash'], ['16:20', 'dining', 20, 'snack'],
     ['16:40', 'lounge', 60, 'music'], ['17:40', 'bed3_bed', 90, 'study'], ['19:10', 'family', 65, 'TV'], ['20:15', 'dining', 30, 'dinner'],
     ['20:45', 'game', 45, 'film'], ['21:30', 'bed3_bath', 10, 'wash'], ['21:40', 'bed3_bed', 80, 'sleep']] },
@@ -463,6 +463,8 @@ export function whereAt(day, m) {
 // Where problems show first by year 10 (10-year plan, M6), room by room, from the rules: wet over dry, an open terrace
 // or a roof garden overhead, the weather faces, splash zones and timber at floor level (plan.js AGEING), each with
 // roughly when it shows and the step that heads it off.
+// a cause whose construction detail is in the plan's SPEC keeps a quarter of its weight: what is left if upkeep slips
+const spec = (keys, pts) => [keys].flat().every(k => P.SPEC?.[k]) ? pts / 4 : pts;
 export function dampSim() {
   const risk = {}, add = (id, pts, why, fix, year) => {
     if (!P.roomById[id]) return;
@@ -473,21 +475,22 @@ export function dampSim() {
   const inner = m => { const v = P.wallIntervals(m.level).find(v => v.axis === m.axis && Math.abs(v.c - m.c) < 0.01 && v.a < m.b - 0.01 && v.b > m.a + 0.01); return v && (m.side < 0 ? v.plus : v.minus); };
   for (const r of P.ROOMS.filter(r => r.level > 0)) {
     const below = P.roomsBelow(r.id).map(id => P.roomById[id]).filter(b => indoor(b));
-    if (r.floor === 'wet' && !r.outdoor) for (const b of below.filter(b => b.floor !== 'wet')) add(b.id, 2, `${r.name} stands over it: a failed floor trap or tile joint shows as a damp patch on this ceiling`, 'Waterproof the bath floor with a membrane turned 1\' up the walls, test it with 48 hours of standing water before tiling, and keep the floor traps cleaned.', 5);
-    if (r.outdoor && !r.void) for (const b of below) add(b.id, r.floor === 'lawn' ? 3 : 2, `It sits under the ${r.name.toLowerCase()}, open to the sky${r.floor === 'lawn' ? ' with soil and roots on it' : ''}: when that waterproofing ages, the leak shows on this ceiling`, r.floor === 'lawn' ? 'Root-barrier membrane and a drainage mat under the planters, outlets kept clear; check the ceiling below after each monsoon.' : 'Re-coat the terrace waterproofing every 8 to 10 years, keep the outlets clear, and fix cracks at the parapet joint each summer.', r.floor === 'lawn' ? 4 : 7);
+    if (r.floor === 'wet' && !r.outdoor) for (const b of below.filter(b => b.floor !== 'wet')) add(b.id, spec('wetRoomMembrane', 2), `${r.name} stands over it: a failed floor trap or tile joint shows as a damp patch on this ceiling`, 'Waterproof the bath floor with a membrane turned 1\' up the walls, test it with 48 hours of standing water before tiling, and keep the floor traps cleaned.', 5);
+    if (r.outdoor && !r.void) for (const b of below) add(b.id, r.floor === 'lawn' ? spec('rootBarrier', 3) : spec('terraceMembrane', 2), `It sits under the ${r.name.toLowerCase()}, open to the sky${r.floor === 'lawn' ? ' with soil and roots on it' : ''}: when that waterproofing ages, the leak shows on this ceiling`, r.floor === 'lawn' ? 'Root-barrier membrane and a drainage mat under the planters, outlets kept clear; check the ceiling below after each monsoon.' : 'Re-coat the terrace waterproofing every 8 to 10 years, keep the outlets clear, and fix cracks at the parapet joint each summer.', r.floor === 'lawn' ? 4 : 7);
   }
   for (const m of P.AGEING) {
-    if (m.kind === 'damp' && inner(m)) add(inner(m), 1, 'Its west or north wall gets the monsoon rain and little sun to dry it: damp rises at the foot', 'A damp-proof course at the plinth, a 3\' sloped apron outside, and breathable lime or silicate paint on the lower wall.', 6);
-    if (m.kind === 'streak' && m.room && indoor(P.roomById[m.room])) add(m.room, 0.5, 'Water runs down its outer wall from the bath or the parapet above and leaves dark streaks', 'Drip grooves under every sunshade and coping; repaint the outside with an elastomeric paint every 5 to 6 years.', 4);
+    if (m.kind === 'damp' && inner(m)) add(inner(m), spec(['dpc', 'apron'], 1), 'Its west or north wall gets the monsoon rain and little sun to dry it: damp rises at the foot', 'A damp-proof course at the plinth, a 3\' sloped apron outside, and breathable lime or silicate paint on the lower wall.', 6);
+    if (m.kind === 'streak' && m.room && indoor(P.roomById[m.room])) add(m.room, spec('dripGrooves', 0.5), 'Water runs down its outer wall from the bath or the parapet above and leaves dark streaks', 'Drip grooves under every sunshade and coping; repaint the outside with an elastomeric paint every 5 to 6 years.', 4);
   }
   if (!splashBed()) add('thinnai', 1, 'The tiled eave drips just past its edge, so the edge and the plinth stay wet', 'A pebble bed along the drip line, or a gutter on the eave.', 3);
-  if (P.FURNITURE.some(f => f.t === 'keralaColumn')) add('thinnai', 1, 'Its timber pillars stand on stone at floor level, where termites and splash get at the foot', 'Pillars on granite bases with a copper or DPC sheet under the timber, a yearly termite check, oil the foot every year.', 5);
+  if (P.FURNITURE.some(f => f.t === 'keralaColumn')) add('thinnai', spec('pillarBases', 1), 'Its timber pillars stand on stone at floor level, where termites and splash get at the foot', 'Pillars on granite bases with a copper or DPC sheet under the timber, a yearly termite check, oil the foot every year.', 5);
   const rows = Object.entries(risk).map(([id, r]) => ({ id, ...r, level: P.roomById[id].level, band: r.score >= 3 ? 'high' : r.score >= 1.5 ? 'medium' : 'low', year: Math.min(...r.reasons.map(x => x.year)) })).sort((a, b) => b.score - a.score);
   const issues = rows.filter(r => r.band !== 'low').map(r => {
     const top = [...r.reasons].sort((a, b) => b.pts - a.pts || a.year - b.year)[0], n = r.reasons.length;
     return { sim: 'damp', room: r.id, level: r.level, title: `${nm(r.id)}: ${r.band} damp risk, likely to show by about year ${top.year}`, why: top.why + (n > 1 ? ` (and ${n - 1} more cause${n > 2 ? 's' : ''})` : '') + '.', fix: top.fix };
   });
-  return { rows, issues, notes: [`${rows.length} rooms carry some ageing risk; ${rows.filter(r => r.band === 'high').length} high, ${rows.filter(r => r.band === 'medium').length} medium. Turn on "10 years later" to see the marks.`] };
+  const specNote = P.SPEC ? [`With the construction spec in the plan (${Object.keys(P.SPEC).length} details: membranes, damp-proof course, apron, root barrier, drip grooves, pillar bases) each cause keeps a quarter of its weight: what is left is the risk of the upkeep slipping, which the maintenance calendar covers.`] : [];
+  return { rows, issues, notes: [...specNote, `${rows.length} rooms carry some ageing risk; ${rows.filter(r => r.band === 'high').length} high, ${rows.filter(r => r.band === 'medium').length} medium. Turn on "10 years later" to see the marks.`] };
 }
 
 /* --------------------------------------------------------------- fixes --- */
@@ -520,9 +523,28 @@ export const FIXES = [
   fx('F3', 'water', 'master_bath', 'Upstairs showers got about 0.51 bar, just enough', 'A booster pump by the tanks holds about 1.5 bar on the first-floor and roof lines'),
   fx('F3', 'water', 'common_bath', 'Common Bath, Suite 2 Bath and Bedroom 3 Bath ran 4.5 to 6.4 L of cold water before the solar hot water arrived (3 issues)', 'An insulated hot-water return loop past every bath, its small pump on a timer for the morning and evening'),
   fx('F3', 'water', 'service_room', 'The roof service room\'s washing tap got about 0.27 bar', 'On the booster line'),
+  fx('F4', 'day', 'bed3_bath', 'Daughter (15) waited for Bedroom 3 Bath three times a day', 'A basin in bedroom 3 outside the bath, on its wet wall, for the son\'s washes; the daughter\'s morning bath moved to 6:05 (a household habit)'),
+  fx('F4', 'day', 'stairs', 'Mother took the stairs 10 times a day', 'An upstairs washing machine under the terrace\'s covered walk and drying lines on the studio terrace, and her bath first thing: 6 flights now'),
+  fx('F4', 'damp', 'studio', 'Work Studio: high damp risk under the terrace garden', 'Planters on pedestals over a root-barrier membrane and a drainage mat (SPEC)'),
+  fx('F4', 'damp', 'lounge', 'Upper Lounge: high damp risk under the roof service room\'s wet floor', 'Membrane under every wet floor, turned up the walls and pond-tested (SPEC)'),
+  fx('F4', 'damp', 'master_bed', 'Master Bedroom and Dressing & Walk-in: medium damp risk under the service room (2 issues)', 'The same wet-floor membrane'),
+  fx('F4', 'damp', 'master_wardrobe', 'Dressing & Walk-in under the service room', 'Counted with the master bedroom above'),
+  fx('F4', 'damp', 'kitchen', 'Kitchen, Dining, Store, Guest Lobby, Linen Store and Common Bath: high or medium damp risk under the porch and studio terraces (6 issues)', 'A membrane on every terrace slab under a sloped screed, coved up the parapets; damp-proof course and a 3\' apron outside; drip grooves (SPEC)'),
+  fx('F4', 'damp', 'dining', 'Dining under the porch terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'store', 'Store under the studio terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'guest_lobby', 'Guest Lobby under the studio terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'linen', 'Linen Store under the studio terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'common_bath', 'Common Bath under the studio terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'ladies_bath', 'Ladies\' Bath, Men\'s Bath and Game & Theatre: medium damp risk under the open roof terrace (3 issues)', 'The same terrace membrane'),
+  fx('F4', 'damp', 'mens_bath', 'Men\'s Bath under the roof terrace', 'Counted with the ladies\' bath above'),
+  fx('F4', 'damp', 'game', 'Game & Theatre under the roof terrace', 'Counted with the ladies\' bath above'),
+];
+// issues left open on purpose, with the reason, shown beside the issue in ISSUES.md
+export const LEFT = [
+  { sim: 'day', room: 'family', why: 'the courtyard hall is meant to be the hub of the house. Its walk lines are kept clear of furniture and rugs, and the red-oxide floor is re-polished along them when it dulls (in the maintenance calendar)' },
 ];
 // how many of the first round's 46 issues each entry stands for
-export const fixedCount = f => +(/\((\d+) issues\)/.exec(f.was)?.[1] ?? 1);
+export const fixedCount = f => /^Counted with/.test(f.fix) ? 0 : +(/\((\d+) issues\)/.exec(f.was)?.[1] ?? 1);
 
 /* ------------------------------------------------------ maintenance calendar --- */
 // The upkeep that heads off the issues above (10-year plan, M6). when = months, or how often.
@@ -541,6 +563,10 @@ export const MAINTENANCE = [
   { task: 'Service the ACs and clean the ceiling fans', when: 'Every March, before summer', why: 'Dust and a blocked drain line cost cooling and drip on the wall' },
   { task: 'Clean the bath floor traps and re-grout where the joints have opened', when: 'Every 6 months', why: 'Water through a joint shows on the ceiling below' },
   { task: 'Top up and test the inverter battery', when: 'Every 3 months', why: 'A dry battery fails in the first power cut' },
+  { task: 'Service the booster and hot-water loop pumps; check the loop timer', when: 'Every year', why: 'A stuck booster leaves the upstairs showers weak; a loop left running wastes power' },
+  { task: 'Clean the jali ventilators and the utility\'s exhaust fan', when: 'Every 6 months', why: 'Dust and cobwebs close a jali; a greasy fan stops pulling the steam out' },
+  { task: 'Lift the terrace-garden planters and clear the drainage mat', when: 'Every 2 years, in the dry season', why: 'Silt in the mat ponds water on the membrane under the soil' },
+  { task: 'Re-polish the red-oxide floor along the family hall\'s walk lines', when: 'Every 3 to 4 years', why: 'The busiest floor in the house wears first' },
 ];
 
 /* ------------------------------------------------------------- issue list --- */
@@ -556,7 +582,7 @@ export function issuesMarkdown(R = runAll()) {
     L.push(`## ${s.name} (${r.issues.length})`, '');
     for (const n of r.notes) L.push(`- ${n}`);
     if (r.notes.length) L.push('');
-    r.issues.forEach((i, k) => L.push(`${k + 1}. **${i.title}.** ${i.why} *Fix:* ${i.fix}`));
+    r.issues.forEach((i, k) => { const left = LEFT.find(x => x.sim === i.sim && x.room === i.room); L.push(`${k + 1}. **${i.title}.** ${i.why} *Fix:* ${i.fix}${left ? ` *Left by design:* ${left.why}.` : ''}`); });
     if (!r.issues.length) L.push('No issues found.');
     L.push('');
   }
@@ -566,7 +592,7 @@ export function issuesMarkdown(R = runAll()) {
     L.push(`## Fixed in the first round (${fixed})`, '');
     for (const ms of [...new Set(FIXES.map(f => f.ms))]) {
       L.push(`### ${ms}`, '');
-      for (const f of FIXES.filter(f => f.ms === ms)) L.push(`- ~~${f.was}.~~ ${f.fix}.`);
+      for (const f of FIXES.filter(f => f.ms === ms && fixedCount(f))) L.push(`- ~~${f.was}.~~ ${f.fix}.`);
       L.push('');
     }
   }

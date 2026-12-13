@@ -519,7 +519,14 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
     assert.equal(t(f.day[k]), t(f.day[k - 1]) + f.day[k - 1][2], `${f.name}'s day has a gap or an overlap at ${f.day[k][0]}`);
   }
   // damp risk: only where a rule puts it; the maintenance calendar covers the plan's long-run list
-  assert.ok(R.damp.rows.some(r => r.id === 'studio' && r.band === 'high'), 'the studio under the terrace garden should be high damp risk');
+  // the studio under the terrace garden carries the most damp risk; with the construction spec (fix plan F4) it and
+  // every other room are low, and each spec detail is written out
+  assert.equal(R.damp.rows[0]?.id, 'studio', 'the studio under the terrace garden should carry the most damp risk');
+  assert.ok(P.SPEC && Object.values(P.SPEC).every(v => v.length > 30), 'the construction spec is written out');
+  assert.ok(R.damp.rows.every(r => r.band === 'low'), `damp risk left with the spec: ${R.damp.rows.filter(r => r.band !== 'low').map(r => r.id)}`);
+  // nobody climbs the stair more than 6 times a day (fix plan F4); every left-open issue still shows
+  assert.ok(R.day.people.every(p => p.flights <= 6), 'someone climbs the stair more than 6 times a day');
+  for (const l of S.LEFT) assert.ok(R[l.sim].issues.some(i => i.room === l.room), `left-open issue no longer found: ${l.room}`);
   for (const k of ['tank', 'septic', 'waterproofing', 'Repaint the outside', 'Termite']) assert.ok(S.MAINTENANCE.some(m => m.task.includes(k)), `maintenance calendar misses ${k}`);
   // nothing fixed in the first round (FIX-PLAN.md) comes back
   for (const f of S.FIXES) {

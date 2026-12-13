@@ -652,6 +652,7 @@ export const FURNITURE = [
   { level: 0, t: 'bed', x: 23.2, y: 7.6, w: 5, l: 6.75, rot: 90 },
   { level: 0, t: 'rug', x: 25.6, y: 7.6, w: 5, d: 6 },
   { level: 0, t: 'desk', x: 25.6, y: 1.475, w: 3.6 },
+  { level: 0, t: 'vanity', x: 28.4, y: 5.95, w: 1.8, d: 1.5, basins: 1, rot: 270 },   // fix plan F4: a basin outside the bath, on its wet wall
   { level: 0, t: 'wardrobe', x: 32.1, y: 8.25, len: 4.5 },
   { level: 0, t: 'shower', x: 33.3125, y: 1.875, w: 2.625, d: 3, glass: ['left', 'front'] },
   { level: 0, t: 'wc', x: 33.45, y: 5.3, rot: 270 },
@@ -835,6 +836,9 @@ export const FURNITURE = [
   { level: 1, t: 'coveredWalk', x: 43.5, y: 9.25, len: 18, w: 4.5, rot: 90 },
   { level: 1, t: 'coveredWalk', x: 49.5, y: 16.4, len: 7.5, w: 4.2, rot: 180 },
   { level: 1, t: 'planter', x: 56.4, y: 9.0, len: 16, rot: 270 },
+  // fix plan F4: an upstairs laundry under the covered walk by the baths' wet wall, and drying lines on the terrace
+  { level: 1, t: 'washer', x: 42.45, y: 2.1, rot: 90 },
+  { level: 1, t: 'dryingLines', x: 48.2, y: 8.0, w: 5, rot: 90 },
 
   // ══ Roof terrace ══
   // On the service room's roof (lift = its slab top): tanks on a low stand in the south-west, the heater, 8 panels
@@ -1350,4 +1354,17 @@ export const RWH = {
 export const PLUMBING = {
   booster: { levels: [1, 2], bar: 1.5 },
   hotLoop: { timer: ['5:30–8:30 am', '6–9 pm'], leftInPipe: 0.5 },   // litres that still run cold at a bath on the loop
+};
+
+// ═══════════════════════ CONSTRUCTION SPEC (fix plan F4) ═══════════════════════
+// The details that keep the damp out for the long run. sim.js counts a cause of damp as handled when its detail is
+// here; the maintenance calendar keeps each one working.
+export const SPEC = {
+  wetRoomMembrane: 'Every bath and the roof service room: a waterproofing membrane under the floor, turned 1\' up the walls, 48-hour pond test before tiling',
+  terraceMembrane: 'Every terrace slab: a membrane under a screed sloped 1:100 to the outlets, coved 1\' up the parapets',
+  rootBarrier: 'Terrace garden: planters raised on pedestals over a root-barrier membrane and a drainage mat; no soil on the slab',
+  dpc: 'A damp-proof course at plinth level under every wall',
+  apron: 'A 3\' sloped concrete apron round the house on the west and north',
+  dripGrooves: 'A drip groove under every sunshade and coping',
+  pillarBases: 'The thinnai\'s timber pillars on granite bases with a DPC sheet under the timber',
 };

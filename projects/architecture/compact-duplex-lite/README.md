@@ -393,6 +393,38 @@ Two more simulations in the **Simulate** panel (`&sim=day`, `&sim=damp`):
 Every issue from all six simulations, each with its fix, is in [`ISSUES.md`](ISSUES.md), written by
 `npm run sim:issues` (the rule check fails if it falls out of date).
 
+### 19. Fixing what the simulations found ([FIX-PLAN.md](FIX-PLAN.md))
+
+The first run of the six simulations found 46 issues (the "Found" notes in 17 and 18). A fix plan grouped them into
+four milestones, and the plan now carries every fix, so the model shows it and the simulations see it. 45 are fixed;
+one is left by design. `ISSUES.md` lists what is still open and everything fixed, by milestone; the rule check fails
+if a fixed issue comes back.
+
+- **F1, shade and shelter on the windows (15):** each window can carry its own sunshade depth, side fins and an outside
+  chick blind. The west windows of the bedrooms and the game room get 2'-6" sunshades with fins and blinds; the master
+  bedroom's bedside window becomes a high window and its sitting-corner window narrows to 3'. Every window onto an
+  open terrace or the yard gets a 1'-9" sunshade with a drip groove.
+- **F2, roof water (5):** the porch terrace drains through a lead collar in the tiled roof and a chase in the south
+  wall, under the thinnai to the kitchen garden; the balcony pipe sits in an open chase with a cleaning eye; a pebble
+  splash bed takes the tiled eave's drip; a first-flush valve, filter chamber and recharge well sit before the street
+  drain (`RWH` in `plan.js`).
+- **F3, air and water (10):** an exhaust fan in the utility; jali ventilators over the bedroom 3, game room and worker
+  kitchen doors; a booster pump holds about 1.5 bar on the upper floor and roof lines; an insulated hot-water loop on a
+  timer pump serves every bath (`PLUMBING`).
+- **F4, daily life and the long run (15):** a basin in bedroom 3 outside its bath, and the daughter's bath at 6:05; an
+  upstairs washing machine under the terrace's covered walk with drying lines on the studio terrace, so the mother
+  takes the stairs 6 times a day, not 10; a construction spec (`SPEC`: membranes under every wet floor and terrace,
+  root barrier under the terrace garden, damp-proof course and apron, drip grooves, pillar bases) that brings every
+  room to low damp risk, with the maintenance calendar keeping it there.
+- **Left by design:** the family hall is still crossed 57 times a day. It is the courtyard hub of the house; its walk
+  lines stay clear and its floor is re-polished along them.
+
+Choices made along the way: blinds rather than smaller windows on the west (they cost the view only when down, and
+the family is assumed to lower them on afternoons from March to June); a booster pump rather than a taller tank stand;
+a hot-water loop rather than leaving the far baths on their geysers; the upstairs laundry, which needs a tap and a
+drain at the terrace's wet wall. The "10 years later" view still shows the wear a house gets without the spec. The
+budget is not re-priced for these.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
@@ -413,6 +445,10 @@ The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
 | Service the ACs and clean the ceiling fans | Every March, before summer |
 | Clean the bath floor traps and re-grout where the joints have opened | Every 6 months |
 | Top up and test the inverter battery | Every 3 months |
+| Service the booster and hot-water loop pumps; check the loop timer | Every year |
+| Clean the jali ventilators and the utility's exhaust fan | Every 6 months |
+| Lift the terrace-garden planters and clear the drainage mat | Every 2 years, in the dry season |
+| Re-polish the red-oxide floor along the family hall's walk lines | Every 3 to 4 years |
 
 ## Trade-offs to know
 
@@ -700,8 +736,9 @@ Printing notes:
   street face and no outlet is overloaded in a 100 mm/hr storm; the water uses add up to 135 L a person; the tanks hold
   over three days; every issue a simulation finds names a real room and carries its cause and fix.
 - **Day in the life and damp:** every member of the family gets from each activity to the next, the day has no gaps,
-  the grandparents never climb the stair, the dinner table seats everyone, the studio under the terrace garden shows
-  as high damp risk, the maintenance calendar covers the tanks, the septic tank, the terrace waterproofing, the
+  the grandparents never climb the stair and nobody climbs it more than 6 times a day, the dinner table seats everyone,
+  the studio under the terrace garden carries the most damp risk and, with the construction spec, every room is low;
+  no issue fixed in the first round comes back, and the one left by design still shows; the maintenance calendar covers the tanks, the septic tank, the terrace waterproofing, the
   outside paint and termites, and `ISSUES.md` matches the simulations.
 - **Room list and sizes:**
   - the room list is the duplex's, minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the wash
@@ -720,6 +757,7 @@ The check prints the schedule side by side with the compact.
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
 | `sim.js` | Sun and heat, rain and drainage, airflow, water, day-in-the-life and damp simulations, their assumptions and the maintenance calendar (the viewer's Simulate panel) |
 | `sim-report.mjs` | Writes `ISSUES.md` from the simulations (`npm run sim:issues`) |
-| `ISSUES.md` | Every issue the simulations found, with its fix, and the maintenance calendar |
+| `ISSUES.md` | The issues still open, everything fixed in the first round, and the maintenance calendar |
+| `FIX-PLAN.md` | The plan that fixed the first round's 46 issues, in four milestones, with the design choices |
 | `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
 | `assets/images/` | The renders above |

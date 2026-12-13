@@ -8,6 +8,11 @@ milestones, one commit each on `main`, with the plan checks passing after each. 
 **Choice** marks a fix that is a trade-off or a design choice, with the default picked. The budget is not re-priced
 (still out of scope).
 
+**Status:** all four milestones are built on `main`. 45 of the 46 are fixed and one is left by design (Day 3); the
+simulations were run again and [`ISSUES.md`](ISSUES.md) lists both. Two changes from the plan as first written: the
+blinds and fins alone left the master bedroom at about 530 W, so its bedside window became a high window and its
+sitting-corner window went from 4' to 3'; and the thinnai's damp issue cleared in F2, with the splash bed.
+
 ## F1. Shade and shelter on the windows (15 issues)
 
 Each window can carry its own sunshade depth, side fins and an outside blind; the viewer draws them and the sun and
@@ -15,7 +20,7 @@ rain simulations use them.
 
 | Issue | Fix |
 | --- | --- |
-| Sun 1: master bedroom, 2.4 kW through the west windows on April afternoons | 2'-6" sunshade with 1'-6" side fins, and an outside bamboo chick blind rolled down on summer afternoons. **Choice:** a blind, not a smaller window, so the west view and winter sun stay |
+| Sun 1: master bedroom, 2.4 kW through the west windows on April afternoons | 2'-6" sunshade with 1'-6" side fins, and an outside bamboo chick blind rolled down on summer afternoons; the bedside window made a high window and the sitting-corner window 3'. **Choice:** blinds first, so the west view and winter sun stay, and only as much less glass as it took |
 | Sun 2: bedroom 2, 1.7 kW, west | Same as the master bedroom |
 | Sun 3: game room, west | 2'-6" sunshade with fins and an outside blind (the room is used in the evening, so the blind costs no view) |
 | Sun 4: bedroom 3, west | 2'-6" sunshade with fins and an outside blind |
@@ -56,7 +61,7 @@ rain simulations use them.
 | --- | --- |
 | Day 1: the daughter waits for bedroom 3's bath three times a day | A basin outside the bath in bedroom 3, so washing up and brushing don't need the bath, and the daughter's bath moved to 6:05 am. **Choice:** the routine change is a household habit, not a building change |
 | Day 2: the mother takes the stairs 10 times a day | A washing machine and clothes lines on the studio terrace (the north-west, beside the upstairs toilets' wet wall), so the laundry stays upstairs near the studio; and she bathes first thing before going down |
-| Day 3: the family hall is walked through 62 times a day | **Left by design:** the courtyard hall is meant to be the hub of the house. The walk lines between its doors are kept clear of furniture and rugs, and the floor there is hard-wearing Athangudi tile |
+| Day 3: the family hall is walked through 62 times a day | **Left by design:** the courtyard hall is meant to be the hub of the house. The walk lines between its doors are kept clear of furniture and rugs, and the red-oxide floor is re-polished along them when it dulls (added to the maintenance calendar) |
 | Damp 1: work studio under the terrace garden | Planters raised on pedestals over a root-barrier membrane and a drainage mat; no soil laid straight on the slab |
 | Damp 2, 11, 12: upper lounge, master bedroom and dressing room under the roof service room's wet floor | A waterproofing membrane under the service room floor turned 1' up the walls, tested with 48 hours of standing water before tiling; the same in every bath |
 | Damp 3 to 10, 13: the rooms under the porch, studio and roof terraces | A membrane over every terrace slab with a screed sloped 1:100 to the outlets and coved up the parapets; plus, where the room has a west or north wall, a damp-proof course at the plinth and a 3' sloped apron outside |

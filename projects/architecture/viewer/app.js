@@ -1400,7 +1400,8 @@ class Viewer {
     }
     out.innerHTML = head + R.notes.map(n => `<p class="note">${esc(n)}</p>`).join('')
       + `<h3 class="sim-h">${R.issues.length ? `${R.issues.length} issue${R.issues.length > 1 ? 's' : ''} found` : 'No issues found'}</h3>`
-      + `<ol class="sim-issues">${R.issues.map(i => `<li data-room="${esc(i.room || '')}"><b>${esc(i.title)}</b> ${esc(i.why || '')}<em>Fix: ${esc(i.fix || '')}</em></li>`).join('')}</ol>`;
+      + `<ol class="sim-issues">${R.issues.map(i => `<li data-room="${esc(i.room || '')}"><b>${esc(i.title)}</b> ${esc(i.why || '')}<em>Fix: ${esc(i.fix || '')}</em>${(() => { const l = S.LEFT?.find(x => x.sim === i.sim && x.room === i.room); return l ? `<em>Left by design: ${esc(l.why)}.</em>` : ''; })()}</li>`).join('')}</ol>`
+      + (S.FIXES?.some(f => f.sim === id) ? `<p class="note">${S.FIXES.filter(f => f.sim === id).reduce((a, f) => a + S.fixedCount(f), 0)} fixed in the first round: see ISSUES.md.</p>` : '');
   }
 
   setTenYears(on) {
