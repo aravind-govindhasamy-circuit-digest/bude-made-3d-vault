@@ -60,6 +60,8 @@ export function sunPosition(month, hour, lat = ASSUME.site.lat) {
 export const beam = alt => alt <= 1 ? 0 : 1353 * Math.pow(0.7, Math.pow(1 / Math.sin(rad(alt)), 0.678));
 
 const indoor = r => r && !r.outdoor && !r.void;
+// is there a pebble splash bed under the tiled eave's drip line?
+const splashBed = () => { const b = P.SITE.splash, drip = -0.375 - (P.SITE.skirt?.depth ?? 0); return !!b && b[0] <= drip && b[2] >= drip; };
 const skirt = P.SITE.skirt;
 // is an opening on the line of the ground-floor tiled eave (it covers it)?
 function underSkirt(sp, level) {
@@ -202,14 +204,15 @@ export function rainSim() {
     if (g.m2 > ASSUME.twoOutletsOver && g.pipes.length < 2) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at, title: `${names}: one outlet for ${Math.round(g.m2)} m² of roof`, why: 'A single outlet blocked by leaves or a plastic cover ponds the whole terrace and the water finds the cracks.', fix: 'Add a second outlet at the other end, and a dome grating on each.' });
     for (const p of ps) {
       if (p.spout) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at: [p.x, p.y], title: `${names} throws its water out of a spout onto the tiled roof`, why: `${each.toFixed(1)} L/s lands on one spot of the clay tiles; the tiles under it crack, moss grows and the eave below overflows onto the thinnai.`, fix: 'Run a downpipe from the spout down the wall to the ground, through a lead collar where it passes the tiles, or line that strip of roof with a sheet channel.' });
-      if (p.concealed) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at: [p.x, p.y], title: `${names} drains through a pipe hidden in the wall`, why: 'A buried pipe that leaks or chokes shows up as damp plaster inside, and you have to break the wall to fix it.', fix: 'Use a UPVC pipe in a chase with a removable cover, and a cleaning eye at the foot.' });
+      if (p.concealed && !p.chase) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at: [p.x, p.y], title: `${names} drains through a pipe hidden in the wall`, why: 'A buried pipe that leaks or chokes shows up as damp plaster inside, and you have to break the wall to fix it.', fix: 'Use a UPVC pipe in a chase with a removable cover, and a cleaning eye at the foot.' });
       if (p.y > P.BLOCK[3] - 1 && !p.concealed) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at: [p.x, p.y], title: `Downpipe ${p.id} comes down the street face`, why: 'Seen from the gate, and the splash stains the front.', fix: 'Move it to a side wall.' });
     }
   }
   // the tiled eave drips just past the thinnai's edge
   if (skirt && P.SITE.floors?.thinnai) {
     const edge = P.SITE.floors.thinnai[0][0], drip = -0.375 - skirt.depth, gap = edge - drip;
-    if (gap < 1) issues.push({ sim: 'rain', room: 'thinnai', level: 0, at: [edge, 23], title: `The tiled eave drips only ${Math.round(gap * 12)}" beyond the thinnai's edge`, why: 'Rain off the tiles splashes back onto the thinnai edge and the plinth wall below it, which stays damp all monsoon.', fix: 'A 1\'-6" pebble bed along the drip line, or a half-round gutter on the eave.' });
+    if (splashBed()) notes.push(`The tiled eave drips ${Math.round(gap * 12)}" beyond the thinnai's edge, onto a pebble splash bed.`);
+    else if (gap < 1) issues.push({ sim: 'rain', room: 'thinnai', level: 0, at: [edge, 23], title: `The tiled eave drips only ${Math.round(gap * 12)}" beyond the thinnai's edge`, why: 'Rain off the tiles splashes back onto the thinnai edge and the plinth wall below it, which stays damp all monsoon.', fix: 'A 1\'-6" pebble bed along the drip line, or a half-round gutter on the eave.' });
   }
   // wind-driven rain on windows with nothing over them that face a monsoon wind
   const windward = w => ASSUME.winds.some(wd => Math.sin(rad(wd.from)) * w.n[0] + Math.cos(rad(wd.from)) * w.n[1] > 0.35);
@@ -223,8 +226,11 @@ export function rainSim() {
   }
   // the sump in a burst, and over a year
   const roofM2 = C.reduce((s, c) => s + c.m2, 0), burstL = roofM2 * ASSUME.stormMmHr * ASSUME.runoff, yearL = roofM2 * ASSUME.annualMm * ASSUME.runoff;
-  const fillMin = ASSUME.sumpL / 2 / (burstL / 60);
-  issues.push({ sim: 'rain', room: 'yard', level: 0, title: `One hour of heavy rain brings about ${Math.round(burstL / 1000)},000 L off the roofs, more than the ${ASSUME.sumpL.toLocaleString('en-IN')} L sump holds`, why: `With the sump half full it overflows in about ${Math.round(fillMin)} minutes, and no recharge pit is drawn to take the rest.`, fix: 'A recharge pit with a filter bed beside the sump for the overflow; a first-flush valve before the sump so the dirty first rain goes to the pit, not into drinking-water storage.' });
+  const fillMin = ASSUME.sumpL / 2 / (burstL / 60), R = P.RWH;
+  if (R?.recharge?.length && R.overflow && R.firstFlush) {
+    const wellL = R.recharge.reduce((a, w) => a + Math.PI * (w.d / 2) ** 2 * w.depth * 28.317 * 0.4, 0);   // 40% voids in the fill
+    notes.push(`In an hour of heavy rain (about ${Math.round(burstL / 1000)},000 L off the roofs) the half-full sump fills in about ${Math.round(fillMin)} minutes; the overflow goes to the recharge well (about ${Math.round(wellL / 100) * 100} L of space in its fill, plus what soaks away), then to the ${R.overflow}. A first-flush valve keeps the first, dirty rain out of the sump.`);
+  } else issues.push({ sim: 'rain', room: 'yard', level: 0, title: `One hour of heavy rain brings about ${Math.round(burstL / 1000)},000 L off the roofs, more than the ${ASSUME.sumpL.toLocaleString('en-IN')} L sump holds`, why: `With the sump half full it overflows in about ${Math.round(fillMin)} minutes, and no recharge pit is drawn to take the rest.`, fix: 'A recharge pit with a filter bed beside the sump for the overflow; a first-flush valve before the sump so the dirty first rain goes to the pit, not into drinking-water storage.' });
   notes.push(`Roofs: ${Math.round(roofM2)} m² in ${C.length} parts. In a ${ASSUME.stormMmHr} mm/hr storm they shed ${lps(roofM2).toFixed(1)} L/s; in an average year about ${Math.round(yearL / 1000)},000 L, roughly ${Math.round(yearL / (ASSUME.people * ASSUME.lpcd))} days of the household's water.`);
   return { rows, issues, notes, roofM2, burstL, yearL };
 }
@@ -468,7 +474,7 @@ export function dampSim() {
     if (m.kind === 'damp' && inner(m)) add(inner(m), 1, 'Its west or north wall gets the monsoon rain and little sun to dry it: damp rises at the foot', 'A damp-proof course at the plinth, a 3\' sloped apron outside, and breathable lime or silicate paint on the lower wall.', 6);
     if (m.kind === 'streak' && m.room && indoor(P.roomById[m.room])) add(m.room, 0.5, 'Water runs down its outer wall from the bath or the parapet above and leaves dark streaks', 'Drip grooves under every sunshade and coping; repaint the outside with an elastomeric paint every 5 to 6 years.', 4);
   }
-  add('thinnai', 1, 'The tiled eave drips just past its edge, so the edge and the plinth stay wet', 'A pebble bed along the drip line, or a gutter on the eave.', 3);
+  if (!splashBed()) add('thinnai', 1, 'The tiled eave drips just past its edge, so the edge and the plinth stay wet', 'A pebble bed along the drip line, or a gutter on the eave.', 3);
   if (P.FURNITURE.some(f => f.t === 'keralaColumn')) add('thinnai', 1, 'Its timber pillars stand on stone at floor level, where termites and splash get at the foot', 'Pillars on granite bases with a copper or DPC sheet under the timber, a yearly termite check, oil the foot every year.', 5);
   const rows = Object.entries(risk).map(([id, r]) => ({ id, ...r, level: P.roomById[id].level, band: r.score >= 3 ? 'high' : r.score >= 1.5 ? 'medium' : 'low', year: Math.min(...r.reasons.map(x => x.year)) })).sort((a, b) => b.score - a.score);
   const issues = rows.filter(r => r.band !== 'low').map(r => {
@@ -478,8 +484,6 @@ export function dampSim() {
   return { rows, issues, notes: [`${rows.length} rooms carry some ageing risk; ${rows.filter(r => r.band === 'high').length} high, ${rows.filter(r => r.band === 'medium').length} medium. Turn on "10 years later" to see the marks.`] };
 }
 
-/* ------------------------------------------------------ maintenance calendar --- */
-// The upkeep that heads off the issues above (10-year plan, M6). when = months, or how often.
 /* --------------------------------------------------------------- fixes --- */
 // What the first round of simulations found and how FIX-PLAN.md fixed it. `was` is the old issue as it read; the check
 // in check-plan.mjs makes sure none of these comes back.
@@ -497,10 +501,17 @@ export const FIXES = [
   fx('F1', 'rain', 'lounge', 'Upper Lounge: three windows onto the porch terrace and balcony open to the monsoon rain (3 issues)', '1\'-9" sunshades with drip grooves'),
   fx('F1', 'rain', 'studio', 'Work Studio: south window onto the balcony open to the monsoon rain', 'Covered by its new sunshade'),
   fx('F1', 'rain', 'mens_bath', 'Men\'s Bath: north ventilator onto the studio terrace open to the monsoon rain', '1\'-9" sunshade with a drip groove'),
+  fx('F2', 'rain', 'balcony', 'Front Balcony drained through a pipe hidden in the wall', 'The pipe now sits in an open chase in the sit-out corner, with a removable cover and a cleaning eye at the foot'),
+  fx('F2', 'rain', 'terrace_porch', 'Porch Terrace threw its water out of a spout onto the tiled roof', 'A downpipe through a lead collar in the tiled roof, down a chase in the south wall behind a timber cover, under the thinnai floor to the kitchen garden'),
+  fx('F2', 'rain', 'thinnai', 'The tiled eave dripped only 6" beyond the thinnai\'s edge, onto the plinth', 'A pebble splash bed along the drip line'),
+  fx('F2', 'rain', 'yard', 'An hour of heavy rain overflowed the 10,000 L sump in about 16 minutes, with no recharge pit', 'First-flush valve and filter chamber before the sump, a recharge well for its overflow, last overflow to the street drain'),
+  fx('F2', 'damp', 'thinnai', 'Thinnai Verandah: medium damp risk from the eave drip and the timber pillars\' feet', 'The pebble splash bed takes the drip; the pillars stand on granite bases with a DPC sheet under the timber (F4 spec)'),
 ];
 // how many of the first round's 46 issues each entry stands for
 export const fixedCount = f => +(/\((\d+) issues\)/.exec(f.was)?.[1] ?? 1);
 
+/* ------------------------------------------------------ maintenance calendar --- */
+// The upkeep that heads off the issues above (10-year plan, M6). when = months, or how often.
 export const MAINTENANCE = [
   { task: 'Clean the two roof tanks and the sump', when: 'Every 6 months (April and October)', why: 'Silt and algae in drinking water' },
   { task: 'Clear the roof outlets, the dome gratings, the downpipe shoes and the rain-water filter', when: 'May, before the south-west monsoon, and September, before the north-east monsoon', why: 'A blocked outlet ponds the terrace and leaks through the slab' },

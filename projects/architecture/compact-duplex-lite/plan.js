@@ -758,6 +758,8 @@ export const FURNITURE = [
   ...[[-4, -18], [12, -14], [26, -21], [50, -19], [66, -21]].map(([x, y]) => yard({ t: 'tree', x, y })),
   yard({ t: 'planterBed', x: 35.5, y: -24.5, len: 24, d: 4 }),
   yard({ t: 'cover', x: 81, y: 105, w: 2, d: 2, pipe: true }), yard({ t: 'cover', x: 80.5, y: 97, w: 6, d: 5 }),
+  // fix plan F2: rain-water harvesting: first-flush and filter chamber before the sump, recharge well for its overflow
+  yard({ t: 'cover', x: 80.5, y: 92.5, w: 2.5, d: 2.5 }), yard({ t: 'cover', x: 81, y: 88, w: 4.5, d: 4.5, round: true }),
   yard({ t: 'cover', x: 76, y: -13, w: 10, d: 6, septic: true }), yard({ t: 'cover', x: 64, y: -25, w: 4, d: 4, round: true }),
 
   // ══ First floor ══
@@ -1135,11 +1137,12 @@ export const SITE = (() => {
     // the forecourt pad in front of the kitchen (where the porch ramp was) runs on to the garage; criss-cross pavers
     // under the car shed
     paving: [[0.3, 46.4, 19.875, Y1 - 0.4, 'paver', 0.025], [19.875, 46.4, 31, Y1 - 0.4, 'paver', 0.025], [34, 95, GATE.b, Y1 - 0.4, 'paver', 0.025],
-      [31, 46.4, 38, Y1 - 0.4, 'stone', 0.03], [3.9, 53.4, 15.7, 72.6, 'crisscross', 0.035],
+      [31, 46.4, 38, Y1 - 0.4, 'stone', 0.03], [3.9, 53.4, 15.7, 72.6, 'crisscross', 0.035], [-7.0, -0.375, -5.4, 46.375, 'pebble', 0.06],
       ...[[X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [58.3, -0.4, X1 - 0.4, Y1 - 0.4], [X0 + 0.4, -0.4, -5.4, 81], [38, 46.4, 58.3, Y1 - 0.4]].map(r => [...r, 'lawn'])],
     palms: [[-14, -12, 30, 0.10], [-14.5, 54, 28, -0.08], [10, -25, 31, -0.1], [60, -25.5, 29, 0.06], [-14.5, 70, 27, 0.12]],   // [x, y, height, lean]
     shrubs,
     floors: { thinnai: [[-5.4, 0, 0, 46.375]] },
+    splash: [-7.0, -0.375, -5.4, 46.375],   // fix plan F2: pebble bed under the tiled eave's drip line, beside the thinnai
     // drains on the ground plan [kind, points]: soil = every bath to the septic tank along the back wall; grey = the
     // kitchen and the dish wash through the grease trap to the banana pit (never joins the soil line)
     drains: [
@@ -1297,7 +1300,8 @@ export const AGEING = (() => {
 // Every roof and open terrace drains to a 110 mm downpipe on a back or side wall, never the street face, down to the
 // rain-water line at the foot of the wall (filter, then the sump). [x, y] is the pipe's centre, just off the wall face;
 // top = height of its roof outlet above ground; serves = the roofs that fall to it. A spout throws water clear instead
-// of a pipe; concealed = buried in the wall. sim.js checks these against a 100 mm/hr storm.
+// of a pipe; concealed = buried in the wall; chase = in an open chase with a removable cover. sim.js checks these against a
+// 100 mm/hr storm.
 export const SIM = true;                       // the viewer loads ./sim.js and shows the Simulate panel
 const ROOF2 = FFL + 2 * (WALL_H + SLAB), TOPS = ROOF2 + 10.6;   // roof terrace floor; the service room's and stair cabin's roof
 export const DOWNPIPES = [
@@ -1308,14 +1312,28 @@ export const DOWNPIPES = [
   { id: 'DP4', x: 58.125, y: 22, top: ROOF2, serves: ['roof_garden', 'roof_ne'], note: 'roof garden, north wall' },
   { id: 'DP5', x: 58.125, y: 36, top: ROOF2, serves: ['roof_garden', 'roof_ne'], note: 'yoga deck end, north wall' },
   { id: 'DP6', x: 50, y: -0.625, top: FFL + WALL_H + SLAB, serves: ['terrace_rear'], note: 'studio terrace, back wall, into the laundry court' },
-  { id: 'SP1', x: -0.375, y: 37, top: FFL + WALL_H + SLAB, serves: ['terrace_porch'], spout: true, note: 'porch terrace: a spout over the parapet onto the tiled roof' },
-  { id: 'DP7', x: 40.9, y: 37.9, top: FFL + WALL_H + SLAB, serves: ['balcony'], concealed: true, note: 'balcony: in the corner of the sit-out wall' },
+  // fix plan F2: the porch terrace's spout became a pipe through a lead collar in the tiled roof and down a chase in the
+  // south wall behind a removable timber cover (so the thinnai floor stays clear), then under the thinnai floor to the
+  // kitchen garden; the balcony's buried pipe now sits in an open chase with a removable cover and a cleaning eye
+  { id: 'DP8', x: -0.25, y: 37, top: FFL + WALL_H + SLAB, serves: ['terrace_porch'], collar: true, boxed: true, chase: true, note: 'porch terrace: through a lead collar in the tiled roof, down a chase in the south wall behind a timber cover, under the thinnai floor to the kitchen garden' },
+  { id: 'DP7', x: 40.9, y: 37.9, top: FFL + WALL_H + SLAB, serves: ['balcony'], chase: true, note: 'balcony: in an open chase in the sit-out corner, removable cover, cleaning eye at the foot' },
 ];
 // drawn as one piece per storey, so each floor shows its own length and the wall cut trims it
 for (const p of DOWNPIPES.filter(p => !p.concealed)) {
   if (p.spout) { FURNITURE.push({ level: 1, t: 'spout', x: p.x, y: p.y, rot: p.x < 1 ? 270 : p.y < 1 ? 180 : p.x > 57 ? 90 : 0 }); continue; }
   for (const L of LEVELS) {
     const base = L.id === 0 ? 0 : L.ffl, next = LEVELS[L.id + 1]?.ffl ?? Infinity, h = Math.min(next, p.top) - base;
-    if (h > 0.2) FURNITURE.push({ level: L.id, t: 'downpipe', x: p.x, y: p.y, lift: L.id === 0 ? -FFL : 0, h, foot: L.id === 0, head: p.top <= next });
+    if (h > 0.2) FURNITURE.push({ level: L.id, t: 'downpipe', x: p.x, y: p.y, lift: L.id === 0 ? -FFL : 0, h, foot: L.id === 0, head: p.top <= next, boxed: !!p.boxed && L.id === 0, eye: !!p.chase && L.id === 0 });
   }
 }
+
+// ═══════════════════════ RAIN-WATER HARVESTING (fix plan F2) ═══════════════════════
+// Every downpipe runs to the rain-water line: a first-flush valve sends the dirty first rain of each shower to the
+// recharge well, a filter chamber cleans the rest into the 10,000 L sump; the sump's overflow goes to a recharge well
+// (4' across, 10' deep, filled with boulders, gravel and sand over the bottom 6'), and only when that is full does the
+// water reach the street drain at the gate. sim.js checks the sump in a burst against this.
+export const RWH = {
+  firstFlush: true, filter: { x: 80.5, y: 92.5 },
+  recharge: [{ x: 81, y: 88, d: 4, depth: 10 }],
+  overflow: 'street drain at the gate',
+};

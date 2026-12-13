@@ -792,8 +792,10 @@ const F = {
     for (const sz of [-1, 1]) box(g, w + 1, 0.6, 0.35, 0, h, sz * (d / 2 - 0.3), M.woodDark);
     for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 11) box(g, 0.25, 0.45, d + 1, x, h + 0.6, 0, M.woodMid);
   },
-  downpipe(g, { h, foot, head }) {                      // 110 mm rain-water pipe, one storey of it; a shoe at the foot, an outlet at the roof
+  downpipe(g, { h, foot, head, boxed, eye }) {          // 110 mm rain-water pipe, one storey of it; a shoe at the foot, an outlet at the roof
     tall(g, 0.18, h, 0.18, 0, 0, 0, M.metal, UNIT_CYL);
+    if (boxed) tall(g, 0.75, h - 0.3, 0.75, 0, 0.3, 0, M.woodMid);              // timber box round it (in the thinnai)
+    if (eye) tall(g, 0.34, 0.3, 0.34, 0, 1.2, 0, M.metal);                       // cleaning eye in the chase
     for (let y = 2; y < h - 0.5; y += 6) tall(g, 0.5, 0.15, 0.5, 0, y, 0, M.metal);   // clamps
     if (foot) tall(g, 0.36, 0.5, 0.9, 0, 0, 0.3, M.metal);
     if (head) tall(g, 0.6, 0.5, 0.6, 0, h - 0.6, 0, M.metal);

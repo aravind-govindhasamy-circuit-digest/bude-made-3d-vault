@@ -102,10 +102,10 @@ const main = P.DOORS.find(d => d.name === 'Main door'), mainSp = P.openingSpan(m
   assert.equal(sp.axis, mainSp.axis, 'the family hall arch does not face the same way as the main door');
   assert.ok(main.w >= 5 && on[0].w >= 4, `main door ${main.w}', its arch ${on[0].w}': too narrow to carry furniture in`);
   assert.ok(sp.e <= main.x || sp.s >= main.x, 'the family hall shows straight through the main door'); }
-// The thinnai is a plain floor, only its pillars stand on it. The kitchen's service door opens onto its front end, and the
+// The thinnai is a plain floor, only its pillars stand on it (a downpipe in a chase in the house wall is not on it). The kitchen's service door opens onto its front end, and the
 // kitchen yard lies past it on the south side, on the ground: dish counter and cleaning trough under a lean-to on its
 // south wall, a jali across its whole front so nothing shows from the gate (10-year plan, fix 2).
-for (const f of P.FURNITURE.filter(f => !f.aged)) assert.ok(!inside(f, 'thinnai') || f.t === 'keralaColumn', `the thinnai is not plain: ${f.t}`);   // as designed; the 10-years view may leave a chair there
+for (const f of P.FURNITURE.filter(f => !f.aged)) assert.ok(!inside(f, 'thinnai') || f.t === 'keralaColumn' || f.t === 'downpipe' && f.x > -0.375, `the thinnai is not plain: ${f.t}`);   // as designed; the 10-years view may leave a chair there
 assert.ok(!P.FURNITURE.some(f => f.t === 'charupadi'), 'a charupadi is back on the thinnai');
 assert.ok(P.doorRooms(P.DOORS.find(d => d.name === 'Service door')).includes('thinnai'), 'the service door does not open onto the thinnai');
 { const yardR = roomById.out_wash, [kx0, ky0, kx1, ky1] = yardR.rects[0], tx0 = roomById.thinnai.rects[0][0];

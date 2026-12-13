@@ -34,7 +34,7 @@ rain simulations use them.
 | Issue | Fix |
 | --- | --- |
 | Rain 1: balcony pipe hidden in the wall | Bring it out into an open chase in the sit-out corner with a removable cover and a cleaning eye at the foot |
-| Rain 2: porch terrace spouts onto the tiled roof | A downpipe from the terrace outlet down the south wall, through a lead collar in the tiled roof, to a covered channel under the thinnai floor out to the kitchen garden. **Choice:** the pipe stands at the back end of the thinnai, boxed in timber like the pillars; the terrace has no other edge clear of the tiled roof |
+| Rain 2: porch terrace spouts onto the tiled roof | A downpipe from the terrace outlet through a lead collar in the tiled roof, down a chase in the south wall, to a covered channel under the thinnai floor out to the kitchen garden. **Choice:** the pipe runs in a wall chase behind a removable timber cover, so the thinnai floor stays clear; the terrace has no other edge clear of the tiled roof |
 | Rain 3: tiled eave drips 6" past the thinnai edge | An 18" pebble splash bed along the drip line. **Choice:** pebbles rather than an eave gutter, which would need more downpipes and clogs with leaves |
 | Rain 13: an hour of heavy rain overflows the sump in about 16 minutes, no recharge pit | A first-flush valve and filter before the sump, a recharge well beside the sump for its overflow, and the last overflow to the street drain at the gate |
 
@@ -60,7 +60,7 @@ rain simulations use them.
 | Damp 1: work studio under the terrace garden | Planters raised on pedestals over a root-barrier membrane and a drainage mat; no soil laid straight on the slab |
 | Damp 2, 11, 12: upper lounge, master bedroom and dressing room under the roof service room's wet floor | A waterproofing membrane under the service room floor turned 1' up the walls, tested with 48 hours of standing water before tiling; the same in every bath |
 | Damp 3 to 10, 13: the rooms under the porch, studio and roof terraces | A membrane over every terrace slab with a screed sloped 1:100 to the outlets and coved up the parapets; plus, where the room has a west or north wall, a damp-proof course at the plinth and a 3' sloped apron outside |
-| Damp 14: thinnai: eave splash and timber pillars at floor level | The pebble splash bed from F2, and the pillars on granite bases with a DPC sheet under the timber |
+| Damp 14: thinnai: eave splash and timber pillars at floor level | Cleared in F2 by the pebble splash bed; the spec adds granite bases with a DPC sheet under the pillars |
 
 These construction details (membranes, DPC, apron, root barrier) are written into `plan.js` as a `SPEC`; the damp
 simulation counts a cause as handled when its detail is in the spec, and the maintenance calendar keeps the upkeep
