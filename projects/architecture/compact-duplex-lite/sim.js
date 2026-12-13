@@ -245,7 +245,8 @@ const STACK = new Set(P.OPEN.flatMap(([a, b]) => isVoid(a) && !isVoid(b) ? [b] :
 export function openGroups() {
   const link = new Map(P.ROOMS.filter(indoor).map(r => [r.id, new Set([r.id])]));
   const join = (a, b) => { if (!link.has(a) || !link.has(b) || a === b) return; const m = new Set([...link.get(a), ...link.get(b)]); for (const id of m) link.set(id, m); };
-  for (const d of P.DOORS.filter(d => d.type === 'arch' || d.type === 'opening')) { const [a, b] = P.doorRooms(d); join(a, b); }
+  // a jali ventilator over a door lets air through with the door shut
+  for (const d of P.DOORS.filter(d => d.type === 'arch' || d.type === 'opening' || d.vent)) { const [a, b] = P.doorRooms(d); join(a, b); }
   for (const L of P.LEVELS) for (const v of P.wallIntervals(L.id)) if (v.t <= 0 && v.plus && v.minus) join(v.plus, v.minus);
   return link;
 }
@@ -264,7 +265,7 @@ export function airSim() {
   }
   for (const [id, a] of Object.entries(rooms)) {
     const r = P.roomById[id];
-    if (r.floor === 'wet' && !a.own) issues.push({ sim: 'air', room: id, level: r.level, title: `${r.name} has no window to the outside`, why: 'Steam and smell stay in; the ceiling and the grout grow mould.', fix: 'An exhaust fan ducted to the outside wall, on its own switch with the light.' });
+    if (r.floor === 'wet' && !a.own && !P.FURNITURE.some(f => f.t === 'exhaustFan' && f.room === id)) issues.push({ sim: 'air', room: id, level: r.level, title: `${r.name} has no window to the outside`, why: 'Steam and smell stay in; the ceiling and the grout grow mould.', fix: 'An exhaust fan ducted to the outside wall, on its own switch with the light.' });
     if (!lived(id)) continue;
     if (!a.openings && !a.stack) issues.push({ sim: 'air', room: id, level: r.level, title: `${r.name} has no window or door to the outside`, why: 'It only gets air through the next room.', fix: 'Keep its door and the next room\'s windows open, a ceiling fan, or a ventilator high on a shared wall.' });
     else if (a.faces.length === 1 && !a.stack && a.score.summer < 2 && a.score.ne < 2) issues.push({ sim: 'air', room: id, level: r.level, title: `${r.name} has windows on one side only (${a.faces[0].toLowerCase()})`, why: 'Air can come in but has no way out, so the room stays warm on still evenings.', fix: 'A ventilator high on an inner wall, or a jali above the door, so air crosses the room.' });
@@ -275,6 +276,7 @@ export function airSim() {
 }
 
 /* ---------------------------------------------------------------- water --- */
+const boosted = level => !!P.PLUMBING?.booster?.levels.includes(level);
 export function waterSim() {
   const A = ASSUME, issues = [], notes = [], day = A.people * A.lpcd;
   const tankDays = A.tankL / day, refillH = A.tankL / A.pumpLph, sumpDays = A.sumpL / day;
@@ -286,17 +288,19 @@ export function waterSim() {
   const stand = P.FURNITURE.find(f => f.t === 'tankStand'), base = stand ? ffl(stand.level) + (stand.lift || 0) + (stand.leg || 0) : 0;
   const showers = P.FURNITURE.filter(f => f.t === 'shower').map(f => {
     const room = P.ROOMS.find(r => r.level === f.level && r.rects.some(([x0, y0, x1, y1]) => f.x >= x0 && f.x <= x1 && f.y >= y0 && f.y <= y1));
-    const lift = (f.lift || 0) + ffl(f.level) + A.showerHead, bar = (base + 0.5 - lift) * FT2M * 0.0981;
-    return { f, room: room?.id, bar, far: room?.annex || Math.hypot(f.x - (stand?.x ?? 0), f.y - (stand?.y ?? 0)) > 60 };
+    const lift = (f.lift || 0) + ffl(f.level) + A.showerHead, gravity = (base + 0.5 - lift) * FT2M * 0.0981;
+    const bar = boosted(f.level) ? Math.max(gravity, P.PLUMBING.booster.bar) : gravity;
+    return { f, room: room?.id, bar, gravity, far: room?.annex || Math.hypot(f.x - (stand?.x ?? 0), f.y - (stand?.y ?? 0)) > 60 };
   });
   for (const s of showers) {
     if (s.far) continue;   // the outbuilding and far baths are on their own line
     if (s.bar < A.minBar) issues.push({ sim: 'water', room: s.room, level: s.f.level, at: [s.f.x, s.f.y], title: `${nm(s.room)}: only about ${s.bar.toFixed(2)} bar at the shower`, why: `The tanks stand only ${((base - (s.f.lift || 0) - ffl(s.f.level) - A.showerHead) * FT2M).toFixed(1)} m above the shower rose; under ${A.minBar} bar the shower is weak and an instant water heater may not switch on.`, fix: 'A small pressure pump (booster) on the upper-floor line, or raise the tank stand by 3 to 4 feet.' });
   }
+  if (P.PLUMBING?.booster) notes.push(`A booster pump holds about ${P.PLUMBING.booster.bar} bar on the ${P.PLUMBING.booster.levels.map(l => ['ground-floor', 'first-floor', 'roof'][l]).join(' and ')} lines; by gravity alone the upstairs showers would get ${showers.filter(s => !s.far && s.f.level > 0).reduce((m, s) => Math.min(m, s.gravity), Infinity).toFixed(2)} bar.`);
   const minUp = showers.filter(s => !s.far && s.f.level > 0).reduce((m, s) => Math.min(m, s.bar), Infinity);
   const minDown = showers.filter(s => !s.far && s.f.level === 0).reduce((m, s) => Math.min(m, s.bar), Infinity);
   if (Number.isFinite(minUp) && minUp >= A.minBar && minUp < 0.7) issues.push({ sim: 'water', room: showers.find(s => s.bar === minUp)?.room, level: 1, title: `Upstairs showers get about ${minUp.toFixed(2)} bar, just enough`, why: 'A rain shower or a thermostatic mixer wants more, and the pressure drops further when two run at once.', fix: 'Leave room for a booster pump by the tanks, and use plain mixers upstairs.' });
-  notes.push(`Gravity pressure from the tanks: ${Number.isFinite(minDown) ? minDown.toFixed(2) : '–'} bar at the ground-floor showers, ${Number.isFinite(minUp) ? minUp.toFixed(2) : '–'} bar upstairs.`);
+  notes.push(`Pressure at the showers: ${Number.isFinite(minDown) ? minDown.toFixed(2) : '–'} bar at the ground-floor showers, ${Number.isFinite(minUp) ? minUp.toFixed(2) : '–'} bar upstairs.`);
   // hot water: the solar heater against the household's use, and the cold water wasted before it runs hot
   const hot = A.people * A.hotLpp;
   if (hot > A.heaterL * 0.9) issues.push({ sim: 'water', room: 'service_room', level: 2, title: `The solar heater is tight for ${A.people} people`, why: `About ${hot} L of hot water a day against a ${A.heaterL} L heater, and less on cloudy monsoon days.`, fix: 'Keep the geysers in the baths as backup; a 300 L heater when it is replaced.' });
@@ -304,10 +308,12 @@ export function waterSim() {
   if (heater) {
     const hx = heater.x, hy = heater.y, hz = ffl(heater.level) + (heater.lift || 0);
     const far = showers.filter(s => !s.far).map(s => ({ ...s, run: (Math.abs(s.f.x - hx) + Math.abs(s.f.y - hy) + (hz - ffl(s.f.level))) * FT2M })).filter(s => s.run > 15);
-    for (const s of far) issues.push({ sim: 'water', room: s.room, level: s.f.level, at: [s.f.x, s.f.y], title: `${nm(s.room)} waits for solar hot water`, why: `About ${Math.round(s.run)} m of pipe from the heater on the roof, so about ${(s.run * A.pipeLpm).toFixed(1)} L of cold water runs out before it turns hot, every time.`, fix: 'Insulate the hot pipe; use this bath\'s geyser for quick washes, or a return loop with a small timer pump.' });
+    const loop = P.PLUMBING?.hotLoop;
+    if (loop && far.length) notes.push(`The hot-water loop (pump on a timer, ${loop.timer.join(' and ')}) keeps hot water near every bath, so about ${loop.leftInPipe} L runs cold first instead of up to ${Math.max(...far.map(s => s.run * A.pipeLpm)).toFixed(1)} L at the farthest bath.`);
+    if (!loop) for (const s of far) issues.push({ sim: 'water', room: s.room, level: s.f.level, at: [s.f.x, s.f.y], title: `${nm(s.room)} waits for solar hot water`, why: `About ${Math.round(s.run)} m of pipe from the heater on the roof, so about ${(s.run * A.pipeLpm).toFixed(1)} L of cold water runs out before it turns hot, every time.`, fix: 'Insulate the hot pipe; use this bath\'s geyser for quick washes, or a return loop with a small timer pump.' });
   }
   // the outside tap on the roof
-  const roofTap = base - ffl(2) - 3, rb = roofTap * FT2M * 0.0981;
+  const roofTap = base - ffl(2) - 3, rb = boosted(2) ? Math.max(roofTap * FT2M * 0.0981, P.PLUMBING.booster.bar) : roofTap * FT2M * 0.0981;
   if (rb < A.minBar) issues.push({ sim: 'water', room: 'service_room', level: 2, title: `The washing tap in the roof service room gets about ${rb.toFixed(2)} bar`, why: 'It is only a few feet below the tanks, so a washing machine there would fill very slowly.', fix: 'Fine for a bucket and the washing stone; put a washing machine on the ground floor (the wash area) instead.' });
   return { issues, notes, day, tankDays, refillH, showers };
 }
@@ -506,6 +512,14 @@ export const FIXES = [
   fx('F2', 'rain', 'thinnai', 'The tiled eave dripped only 6" beyond the thinnai\'s edge, onto the plinth', 'A pebble splash bed along the drip line'),
   fx('F2', 'rain', 'yard', 'An hour of heavy rain overflowed the 10,000 L sump in about 16 minutes, with no recharge pit', 'First-flush valve and filter chamber before the sump, a recharge well for its overflow, last overflow to the street drain'),
   fx('F2', 'damp', 'thinnai', 'Thinnai Verandah: medium damp risk from the eave drip and the timber pillars\' feet', 'The pebble splash bed takes the drip; the pillars stand on granite bases with a DPC sheet under the timber (F4 spec)'),
+  fx('F3', 'air', 'utility', 'Utility had no window to the outside', 'A wall exhaust fan ducted over the wash area to the back wall, on the light switch'),
+  fx('F3', 'air', 'bed3_bed', 'Bedroom 3 had windows on the west only', 'A jali ventilator over its door to the family hall, so air crosses to the courtyard'),
+  fx('F3', 'air', 'worker_room', 'Worker Room had windows on one side only', 'A jali ventilator over the door to the worker kitchen pairs its west window with the kitchen\'s north one'),
+  fx('F3', 'air', 'worker_kitchen', 'Worker Kitchen had windows on one side only', 'The same jali ventilator'),
+  fx('F3', 'air', 'game', 'Game & Theatre had windows on the west only', 'A jali ventilator over its door to the upper lounge, which draws air up the courtyard opening'),
+  fx('F3', 'water', 'master_bath', 'Upstairs showers got about 0.51 bar, just enough', 'A booster pump by the tanks holds about 1.5 bar on the first-floor and roof lines'),
+  fx('F3', 'water', 'common_bath', 'Common Bath, Suite 2 Bath and Bedroom 3 Bath ran 4.5 to 6.4 L of cold water before the solar hot water arrived (3 issues)', 'An insulated hot-water return loop past every bath, its small pump on a timer for the morning and evening'),
+  fx('F3', 'water', 'service_room', 'The roof service room\'s washing tap got about 0.27 bar', 'On the booster line'),
 ];
 // how many of the first round's 46 issues each entry stands for
 export const fixedCount = f => +(/\((\d+) issues\)/.exec(f.was)?.[1] ?? 1);

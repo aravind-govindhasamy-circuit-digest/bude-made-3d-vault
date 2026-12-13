@@ -800,6 +800,15 @@ const F = {
     if (foot) tall(g, 0.36, 0.5, 0.9, 0, 0, 0.3, M.metal);
     if (head) tall(g, 0.6, 0.5, 0.6, 0, h - 0.6, 0, M.metal);
   },
+  exhaustFan(g, { y0 = 8 }) {                           // wall exhaust fan: square grille, back on the wall at z = 0
+    box(g, 1.2, 1.2, 0.2, 0, y0, 0.1, M.cabinet);
+    cyl(g, 0.45, 0.45, 0.04, 0, y0 + 0.6, 0.21, M.screen, 20).rotation.x = Math.PI / 2;
+  },
+  pump(g, { vessel = false }) {                         // small pump on a plinth, with a pressure vessel for a booster
+    box(g, 1.8, 0.3, 1.0, 0, 0, 0, M.stepSide);
+    add(g, cached('pumpCyl', () => new THREE.CylinderGeometry(0.35, 0.35, 1.1, 16).rotateZ(Math.PI / 2)), M.metal, 0, 0.7, 0);
+    if (vessel) cyl(g, 0.45, 0.45, 1.4, 1.4, 0, 0, M.carBody, 18);
+  },
   spout(g) {                                            // rain-water spout thrown out over the parapet
     tall(g, 0.35, 0.3, 1.8, 0, 0.15, 0.9, M.metal);
   },
@@ -1591,6 +1600,7 @@ class Viewer {
       if (d.type === 'shutter') { piece(...at((sp.s + sp.e) / 2), H ? d.w : 0.12, H ? 0.12 : d.w, 0, DOOR_H, M.door); continue; }
       const [tx, tz] = at((sp.s + sp.e) / 2);                       // threshold across the wall
       const th = add(g, UNIT_BOX, M.threshold, tx, L.ffl - 0.01, tz); th.scale.set(H ? d.w : t, 0.03, H ? t : d.w); th.castShadow = false;
+      if (d.vent) piece(tx, tz, H ? d.w : t + 0.06, H ? t + 0.06 : d.w, DOOR_H + 0.4, 1.6, M.jali);   // jali ventilator over the door
       if (d.type === 'slide') {
         const pw = d.w / 2 + 0.25;
         for (const [off, s] of [[-0.12, sp.s + pw / 2], [0.12, sp.s + pw / 2 + 0.55]]) {

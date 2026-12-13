@@ -420,7 +420,7 @@ export const DOORS = [
   { level: 0, x: 17.5, y: 21.125, w: 2.75, type: 'single', into: 'bed2_wardrobe', hinge: 'a' },
   { level: 0, x: 14.125, y: 10.4, w: 3, type: 'single', into: 'bed2_bed', hinge: 'b' },
   { level: 0, x: 9.775, y: 14.6, w: 3, type: 'single', into: 'bed2_bath', hinge: 'a' },       // parents' bath: 3' door
-  { level: 0, x: 21.6, y: 13.75, w: 2.75, type: 'single', into: 'bed3_bed', hinge: 'a', name: 'Bedroom 3 door' },   // family hall → bedroom 3
+  { level: 0, x: 21.6, y: 13.75, w: 2.75, type: 'single', into: 'bed3_bed', hinge: 'a', name: 'Bedroom 3 door', vent: true },   // family hall → bedroom 3
   { level: 0, x: 41.25, y: 16.1, w: 3, type: 'single', into: 'guest_lobby', hinge: 'a' },    // family hall → guest lobby
   { level: 0, x: 53.0, y: 8.5, w: 2.5, type: 'single', into: 'common_bath', hinge: 'a' },
   { level: 0, x: 49.6, y: 8.5, w: 2, type: 'single', into: 'linen', hinge: 'a' },
@@ -432,7 +432,7 @@ export const DOORS = [
   { level: 0, x: 12, y: 101, w: 9, type: 'shutter', name: 'Garage shutter' },
   { level: 0, x: -8, y: 101, w: 3, type: 'single', into: 'annex_store', hinge: 'a' },
   { level: 0, x: 0, y: 82, w: 3, type: 'single', into: 'worker_room', hinge: 'a', name: 'Worker room door' },
-  { level: 0, x: 3, y: 88, w: 2.75, type: 'single', into: 'worker_kitchen', hinge: 'a' },
+  { level: 0, x: 3, y: 88, w: 2.75, type: 'single', into: 'worker_kitchen', hinge: 'a', vent: true },
   { level: 0, x: -10, y: 92, w: 2.5, type: 'single', into: 'worker_bath', hinge: 'b' },
   // ── Sump corner ──
   { level: 0, x: 68, y: 105.6, w: 3, type: 'single', into: 'gate_store', hinge: 'b', name: 'Shop door' },
@@ -449,7 +449,7 @@ export const DOORS = [
   { level: 1, x: 41.25, y: 16.1, w: 3, type: 'single', into: 'terrace_rear', hinge: 'b', name: 'Lounge terrace door' },   // opens out
   { level: 1, x: 49.4, y: 18.5, w: 4.5, type: 'double', into: 'studio', name: 'Studio terrace doors' },
   { level: 1, x: 30.5, y: 37.5, w: 4.5, type: 'double', into: 'lounge', name: 'Balcony doors' },
-  { level: 1, x: 33.0, y: 13.75, w: 2.75, type: 'single', into: 'game', hinge: 'b', name: 'Game room door' },
+  { level: 1, x: 33.0, y: 13.75, w: 2.75, type: 'single', into: 'game', hinge: 'b', name: 'Game room door', vent: true },
   { level: 1, x: 41.25, y: 5.2, w: 2.5, type: 'single', into: 'ladies_bath', hinge: 'a', name: 'Ladies\' bath door' },
   { level: 1, x: 41.25, y: 9.0, w: 2.5, type: 'single', into: 'mens_bath', hinge: 'b', name: 'Men\'s bath door' },
   // ── Roof ──
@@ -632,6 +632,7 @@ export const FURNITURE = [
 
   // Utility (under the men's bath)
   { level: 0, t: 'washer', x: 36.4, y: 12.5, rot: 180 }, { level: 0, t: 'washer', x: 38.6, y: 12.5, dryer: true, rot: 180 },
+  { level: 0, t: 'exhaustFan', x: 36, y: 7.2, y0: 8, room: 'utility' },   // fix plan F3: ducted over the wash area to the back wall
   { level: 0, t: 'counter', x: 36.25, y: 9.0, len: 2.5, sink: [0], rot: 90 },
   { level: 0, t: 'counter', x: 40.25, y: 3.6, len: 4, sink: [0], rot: 270 },        // wash area: laundry and garden sink on the store wall
 
@@ -843,6 +844,9 @@ export const FURNITURE = [
   { level: 2, t: 'ladder', x: 19.9, y: 6.2, h: WALL_H + 3.6, rot: 90 },          // up the service room's east wall
   // Service room: washing stone and tank under the west window, rainy-day drying lines, storage racks
   { level: 2, t: 'washArea', x: 9.75, y: 3.0 },
+  // fix plan F3: booster pump for the upper floor and roof lines, and the hot-water loop's timer pump by the heater
+  { level: 2, t: 'pump', x: 17.4, y: 2.2, vessel: true },
+  { level: 2, lift: WALL_H + 0.6, t: 'pump', x: 15.5, y: 8.4 },
   { level: 2, t: 'dryingLines', x: 9.75, y: 13.0, w: 12 },
   { level: 2, t: 'racks', x: 7.0, y: 20.125, len: 8, rot: 180 },
   { level: 2, t: 'dryingLines', x: 35.0, y: 30.5, w: 10 },
@@ -1336,4 +1340,14 @@ export const RWH = {
   firstFlush: true, filter: { x: 80.5, y: 92.5 },
   recharge: [{ x: 81, y: 88, d: 4, depth: 10 }],
   overflow: 'street drain at the gate',
+};
+
+// ═══════════════════════ PLUMBING (fix plan F3) ═══════════════════════
+// The roof tanks feed the ground floor by gravity. The first floor and the roof service room run through a small
+// booster pump that holds about 1.5 bar, because the tanks stand only a few feet above those showers. Hot water from
+// the solar heater runs round an insulated return loop past every bath, with a small pump on a timer for the morning
+// and evening, so the baths far from the heater don't run cold water first; the geysers stay as backup.
+export const PLUMBING = {
+  booster: { levels: [1, 2], bar: 1.5 },
+  hotLoop: { timer: ['5:30–8:30 am', '6–9 pm'], leftInPipe: 0.5 },   // litres that still run cold at a bath on the loop
 };
