@@ -489,3 +489,17 @@ dialog::backdrop { background: rgba(0, 0, 0, .55); }
   .scalebar { left: var(--gap); bottom: 70px; }
   .compass { bottom: 70px; }
 }
+
+/* Simulate panel */
+#sim-sun { display: grid; gap: 6px; margin-top: 10px; }
+.slide { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.slide output { justify-self: end; font-weight: 500; color: var(--muted); }
+.slide input { grid-column: 1 / -1; width: 100%; }
+.sim-now { list-style: none; display: grid; gap: 3px; margin-top: 6px; font-size: 12px; }
+.sim-now li { display: flex; justify-content: space-between; gap: 8px; }
+.sim-h { font-size: 12.5px; margin-top: 12px; }
+.sim-issues { display: grid; gap: 8px; margin-top: 6px; padding-left: 18px; font-size: 11.5px; line-height: 1.45; color: var(--ink-2); max-height: 340px; overflow: auto; }
+.sim-issues li { cursor: pointer; }
+.sim-issues li b { color: var(--ink); font-weight: 600; }
+.sim-issues em { display: block; font-style: normal; color: var(--muted); margin-top: 2px; }
+.sim-now i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }

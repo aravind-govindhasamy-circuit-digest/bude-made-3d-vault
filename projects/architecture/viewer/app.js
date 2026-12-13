@@ -20,6 +20,7 @@ const META = PLANS.find(p => p.id === query.get('plan')) || PLANS[0];
 if (META.href) { location.replace(META.href); await new Promise(() => {}); }   // the homestead has its own viewer
 // ponytail: switching plans reloads the page; in-place teardown only if reload speed ever matters
 const P = await import(`../${META.id}/plan.js`);
+const S = P.SIM ? await import(`../${META.id}/sim.js`) : null;   // simulations (the Simulate panel), only for plans that have them
 
 const { FFL, WALL_H, DOOR_H, SLAB, RAIL_H, PARAPET_H, COLUMN, LEVELS, SITE, roomById } = P;
 const [CX, CY] = SITE.center;
@@ -370,6 +371,10 @@ function tall(g, w, h, d, x, y0, z, mat, geo = UNIT_BOX) {
   CUTS[cutLevel].push({ m, y0, y1: y0 + h });
   return m;
 }
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const fmtHour = h => `${((Math.floor(h) + 11) % 12) + 1}:${h % 1 ? '30' : '00'} ${h < 12 ? 'am' : 'pm'}`;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Flat quad at height h with world-aligned UVs (tile = feet per texture repeat).
 function flatQuad(x0, y0, x1, y1, h, tile = 1) {
@@ -787,6 +792,15 @@ const F = {
     for (const sz of [-1, 1]) box(g, w + 1, 0.6, 0.35, 0, h, sz * (d / 2 - 0.3), M.woodDark);
     for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 11) box(g, 0.25, 0.45, d + 1, x, h + 0.6, 0, M.woodMid);
   },
+  downpipe(g, { h, foot, head }) {                      // 110 mm rain-water pipe, one storey of it; a shoe at the foot, an outlet at the roof
+    tall(g, 0.18, h, 0.18, 0, 0, 0, M.metal, UNIT_CYL);
+    for (let y = 2; y < h - 0.5; y += 6) tall(g, 0.5, 0.15, 0.5, 0, y, 0, M.metal);   // clamps
+    if (foot) tall(g, 0.36, 0.5, 0.9, 0, 0, 0.3, M.metal);
+    if (head) tall(g, 0.6, 0.5, 0.6, 0, h - 0.6, 0, M.metal);
+  },
+  spout(g) {                                            // rain-water spout thrown out over the parapet
+    tall(g, 0.35, 0.3, 1.8, 0, 0.15, 0.9, M.metal);
+  },
   rwh(g) {                                              // rain-water filter drum on the downpipe
     cyl(g, 1.1, 1.1, 2.4, 0, 0, 0, M.tank, 24);
     cyl(g, 0.16, 0.16, 3.4, 0.7, 0, 0.7, M.metal, 10);
@@ -938,6 +952,146 @@ const F = {
   stones(g, { len = 8 }) {                              // stepping-stone path along local x
     for (let x = -len / 2 + 0.8, i = 0; x < len / 2; x += 1.6, i++) cyl(g, 0.6, 0.6, 0.08, x, 0.02, i % 2 ? 0.25 : -0.25, M.stepTop, 14);
   },
+  // ---- service yards and covered ways ----
+  yardWall(g, { len, h = 6.5 }) {                       // plastered yard wall along local x, coping on top
+    tall(g, len, h, 0.75, 0, 0, 0, M.walls).userData.cad = M.cadWalls;
+    tall(g, len + 0.2, 0.2, 1.0, 0, h, 0, M.stepSide);
+  },
+  jaliWall(g, { len, h = 7, base = 2 }) {               // terracotta jali on a plastered base along local x, planter in front (+z)
+    tall(g, len, base, 0.6, 0, 0, 0, M.walls).userData.cad = M.cadWalls;
+    tall(g, len, h - base, 0.18, 0, base, 0, M.jaliBox, BOX6);
+    for (const s of [-1, 1]) tall(g, 0.6, h + 0.2, 0.6, s * (len / 2 - 0.3), 0, 0, M.wallSide);
+    tall(g, len, 0.2, 0.8, 0, h, 0, M.stepSide);
+    const p = new THREE.Group(); p.position.z = 1.0; g.add(p); F.planter(p, { len: len - 1.4, d: 1.2 });
+  },
+  // Clay-tile lean-to: wall plate along the back (-z) at h, falls `drop` to a beam on steel posts along the front (+z).
+  leanTo(g, { w, d, h = 8, drop = 1.2 }) {
+    const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3;
+    for (let i = 0; i < n; i++) tall(g, 0.15, h - drop, 0.15, -w / 2 + 0.2 + i * (w - 0.4) / (n - 1), 0, zf, M.door, UNIT_CYL);
+    tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, M.door);
+    tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, M.door);
+    const slope = Math.hypot(d, drop), mat = M.tile.clone();
+    mat.map = M.tile.map.clone(); mat.map.rotation = Math.PI / 2; mat.map.repeat.set(w / 4, slope / 4);
+    const r = tall(g, w + 0.6, 0.2, slope + 0.4, 0, h - drop / 2 - 0.1, 0, mat);
+    r.rotation.x = Math.atan2(drop, d);
+  },
+  coveredWalk(g, { len, w = 4.5 }) { F.leanTo(g, { w: len, d: w, h: 8.5, drop: 1 }); },   // walk along local x, house wall at -z
+  // ---- kitchen side ----
+  gasCage(g) {                                          // two LPG cylinders in a meshed MS cage on a slab, pipe up the wall (-z)
+    box(g, 2.8, 0.3, 1.8, 0, 0, 0, M.stepTop);
+    for (const x of [-0.65, 0.65]) { cyl(g, 0.5, 0.5, 2.6, x, 0.3, 0, M.caparison, 16); cyl(g, 0.3, 0.5, 0.5, x, 2.9, 0, M.caparison, 16); }
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.08, 4.2, 0.08, sx * 1.35, 0.3, sz * 0.85, M.metal);
+    for (const [w, d, x, z] of [[2.7, 0.02, 0, 0.85], [2.7, 0.02, 0, -0.85], [0.02, 1.7, 1.35, 0], [0.02, 1.7, -1.35, 0]]) box(g, w, 4.1, d, x, 0.35, z, M.mesh);
+    box(g, 2.8, 0.08, 1.8, 0, 4.5, 0, M.metal);
+    cyl(g, 0.05, 0.05, 5, 0, 3.2, -0.9, M.metal, 8);
+  },
+  grindStone(g) {                                       // aatukal: a granite block with a hollow, the rolling stone in it
+    box(g, 2, 1.1, 2, 0, 0, 0, M.granite);
+    cyl(g, 0.45, 0.45, 1.3, 0, 1.1, 0, M.stone, 14);
+  },
+  vesselRack(g, { w = 3, d = 1.2 }) {                    // steel rack, four shelves, plates standing on edge
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.06, 5, 0.06, sx * (w / 2 - 0.05), 0, sz * (d / 2 - 0.05), M.metal);
+    for (const y of [0.6, 1.9, 3.2, 4.5]) {
+      box(g, w, 0.04, d, 0, y, 0, M.metal);
+      for (let x = -w / 2 + 0.4; x < w / 2 - 0.2; x += 0.45) cyl(g, 0.4, 0.4, 0.04, x, y + 0.42, 0, M.metal, 16).rotation.z = Math.PI / 2;
+    }
+  },
+  adupu(g) {                                            // firewood stove for big vessels: brick block, two fire mouths, chimney
+    box(g, 3, 2.1, 2.2, 0, 0, 0, M.plinth);
+    for (const x of [-0.75, 0.75]) { box(g, 0.8, 0.8, 0.05, x, 0.3, 1.11, M.screen); cyl(g, 0.55, 0.55, 0.06, x, 2.1, 0, M.screen, 16); }
+    tall(g, 0.6, 7, 0.6, 1.2, 2.1, -0.8, M.plinth);
+    cyl(g, 0.5, 0.5, 0.15, 1.2, 9.1, -0.8, M.metal, 12);
+  },
+  dryPlatform(g, { w = 8, d = 5, h = 1.5 }) {            // raised plastered platform for drying vadam, chillies and grain
+    box(g, w, h, d, 0, 0, 0, M.stepTop);
+    box(g, w * 0.6, 0.03, d * 0.5, -w * 0.12, h, 0, M.rug);
+  },
+  compostBin(g) {                                       // two-bay brick compost bin with timber lids
+    box(g, 5, 2.5, 2.5, 0, 0, 0, M.plinth);
+    box(g, 0.2, 2.5, 2.5, 0, 0, 0, M.stepSide);
+    for (const x of [-1.25, 1.25]) box(g, 2.3, 0.15, 2.4, x, 2.5, 0, M.woodMid);
+  },
+  // ---- household items (10 years lived in): wall-hung pieces have their back at z = -depth / 2 ----
+  ceilingFan(g) {                                       // downrod from the ceiling, motor, three blades
+    const y = WALL_H - 1.7;
+    tall(g, 0.05, 1.5, 0.05, 0, y + 0.2, 0, M.metal, UNIT_CYL);
+    tall(g, 0.4, 0.35, 0.4, 0, y, 0, M.woodLight, UNIT_CYL);
+    for (let i = 0; i < 3; i++) { const a = i * 2 * Math.PI / 3; tall(g, 2.3, 0.04, 0.45, Math.cos(a) * 1.45, y + 0.12, -Math.sin(a) * 1.45, M.woodLight).rotation.y = a; }
+  },
+  acIndoor(g, { y0 = 7.3 }) {                           // split AC indoor unit high on the wall
+    tall(g, 2.8, 0.95, 0.7, 0, y0, 0, M.porcelain);
+    tall(g, 2.4, 0.06, 0.05, 0, y0 + 0.12, 0.35, M.screen);
+  },
+  acOutdoor(g, { bracket = false }) {                    // condenser on a stand, or on wall brackets upstairs
+    const y0 = bracket ? 1.0 : 0.4;
+    for (const x of [-0.9, 0.9]) box(g, 0.12, bracket ? 0.12 : y0, 1.0, x, bracket ? y0 - 0.12 : 0, 0, M.metal);
+    rbox(g, 2.6, 1.9, 1.0, 0.05, 0, y0, 0, M.porcelain);
+    add(g, cached('acGrille', () => new THREE.CylinderGeometry(0.62, 0.62, 0.04, 24).rotateX(Math.PI / 2)), M.screen, -0.35, y0 + 0.95, 0.51);
+  },
+  almirah(g, { w = 3, d = 1.8 }) {                      // steel almirah
+    tall(g, w, 6.5, d, 0, 0, 0, M.metal);
+    tall(g, 0.03, 6.1, 0.03, 0, 0.2, d / 2 + 0.01, M.screen);
+  },
+  wetGrinder(g) { box(g, 1.1, 0.35, 1.0, 0, 0, 0, M.porcelain); cyl(g, 0.42, 0.38, 0.8, 0, 0.35, 0, M.metal, 18); },
+  mixie(g) { box(g, 0.6, 0.55, 0.6, 0, 0, 0, M.porcelain); cyl(g, 0.22, 0.18, 0.6, 0, 0.55, 0, M.glass, 14); },
+  roPurifier(g, { y0 = 4.6 }) { tall(g, 1.1, 1.6, 0.5, 0, y0, 0, M.porcelain); cyl(g, 0.04, 0.04, 0.3, 0.3, y0 - 0.3, 0.2, M.metal, 8); },
+  riceDrum(g) { cyl(g, 0.8, 0.8, 2.2, 0, 0, 0, M.metal, 20); cyl(g, 0.82, 0.82, 0.1, 0, 2.2, 0, M.brass, 20); },
+  chestFreezer(g) { rbox(g, 3.6, 2.8, 2.2, 0.08, 0, 0, 0, M.porcelain); box(g, 3.2, 0.05, 0.08, 0, 2.6, 1.1, M.screen); },
+  wallClock(g, { y0 = 6.6 }) { add(g, cached('clock', () => new THREE.CylinderGeometry(0.5, 0.5, 0.08, 24).rotateX(Math.PI / 2)), M.porcelain, 0, y0, 0); },
+  inverter(g) { box(g, 1.3, 0.9, 0.8, 0, 0, 0, M.screen); box(g, 1.2, 1.5, 0.6, 0, 0.9, 0, M.porcelain); },
+  bucket(g) {
+    cyl(g, 0.48, 0.38, 1.0, 0, 0, 0, M.play, 18);
+    cyl(g, 0.4, 0.4, 0.02, 0, 0.92, 0, M.water, 18);
+    cyl(g, 0.2, 0.18, 0.4, 0.8, 0, 0, M.play, 12);
+  },
+  geyser(g, { y0 = 6.2 }) { tall(g, 0.55, 1.7, 0.55, 0, y0, 0, M.porcelain, UNIT_CYL); },
+  twoWheeler(g) {                                       // scooter, front to +z
+    const wheel = cached('scooterWheel', () => new THREE.CylinderGeometry(0.75, 0.75, 0.35, 18).rotateZ(Math.PI / 2));
+    for (const z of [-1.9, 1.9]) add(g, wheel, M.tyre, 0, 0.75, z);
+    rbox(g, 1.8, 1.4, 3.6, 0.3, 0, 0.9, -0.4, M.carBody);
+    box(g, 1.2, 0.3, 1.8, 0, 2.3, -0.8, M.fabricDark);
+    box(g, 0.5, 2.4, 0.5, 0, 0.9, 1.6, M.carBody);
+    box(g, 2.2, 0.12, 0.15, 0, 3.4, 1.6, M.metal);
+  },
+  cycle(g) {                                            // bicycle, front to +z
+    const wheel = cached('cycleWheel', () => new THREE.TorusGeometry(1.1, 0.06, 6, 24).rotateY(Math.PI / 2));
+    for (const z of [-1.7, 1.7]) add(g, wheel, M.tyre, 0, 1.1, z);
+    box(g, 0.1, 0.1, 3.0, 0, 2.0, 0, M.carBody);
+    box(g, 0.1, 1.3, 0.1, 0, 1.1, -0.6, M.carBody);
+    box(g, 0.4, 0.12, 0.8, 0, 2.5, -0.6, M.fabricDark);
+    box(g, 1.6, 0.08, 0.1, 0, 3.0, 1.5, M.metal);
+  },
+  dthDish(g) {
+    cyl(g, 0.06, 0.06, 2.2, 0, 0, 0, M.metal, 8);
+    const d = add(g, cached('dish', () => new THREE.SphereGeometry(1.2, 20, 8, 0, Math.PI * 2, 0, 0.6)), M.porcelain, 0, 2.4, 0);
+    d.rotation.x = Math.PI / 2 + 0.6; d.scale.set(1, 0.35, 1);
+  },
+  curtain(g, { w, sill = 2.5, head = 7 }) {             // rod over the window, two panels drawn back to its sides
+    const bottom = Math.max(0.3, sill - 0.6), top = head + 0.35;
+    tall(g, w + 1.6, 0.06, 0.06, 0, top, -0.05, M.metal);
+    for (const k of [-1, 1]) tall(g, 0.7, top - bottom, 0.15, k * (w / 2 + 0.3), bottom, 0, M.linenGrey);
+  },
+  // ---- clutter that piles up over 10 years ----
+  plasticChair(g) {
+    box(g, 1.5, 0.12, 1.5, 0, 1.45, 0, M.play);
+    box(g, 1.5, 1.4, 0.1, 0, 1.55, -0.7, M.play);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.1, 1.45, 0.1, sx * 0.65, 0, sz * 0.65, M.play);
+  },
+  plasticChairs(g) { for (let i = 0; i < 5; i++) { const c = new THREE.Group(); c.position.y = i * 0.28; g.add(c); F.plasticChair(c); } },
+  newspapers(g) { for (let i = 0; i < 6; i++) box(g, 1.4, 0.08, 1.0, (i % 2) * 0.06, i * 0.08, (i % 3) * 0.04, M.linenGrey).rotation.y = i * 0.07; },
+  schoolBag(g) { rbox(g, 1.1, 1.4, 0.55, 0.15, 0, 0, 0, M.peacockBlue); rbox(g, 0.9, 0.6, 0.2, 0.08, 0, 0.3, 0.35, M.peacockBlue); },
+  suitcase(g) { rbox(g, 2.4, 0.8, 1.6, 0.1, 0, 0, 0, M.fabricDark); rbox(g, 1.9, 0.6, 1.3, 0.1, 0.1, 0.8, 0, M.caparison); },
+  shoePile(g) { for (let i = 0; i < 7; i++) rbox(g, 0.9, 0.35, 0.35, 0.12, (i % 4) * 0.5 - 0.75, 0, Math.floor(i / 4) * 0.55 - 0.25, i % 2 ? M.fabricDark : M.woodMid).rotation.y = i * 0.6; },
+  boxes(g) { for (const [x, y, z, w] of [[0, 0, 0, 1.8], [1.9, 0, 0.1, 1.5], [0.2, 1.8, 0, 1.6], [1.8, 1.5, 0.2, 1.2]]) box(g, w, w, w * 0.9, x - 0.9, y, z, M.woodLight); },
+  clothesPile(g) { for (let i = 0; i < 4; i++) rbox(g, 1.5 - i * 0.2, 0.18, 1.0 - i * 0.1, 0.08, i * 0.05, i * 0.17, 0, i % 2 ? M.fabric : M.linen).rotation.y = i * 0.4; },
+  airCooler(g) { rbox(g, 2, 3.4, 1.4, 0.1, 0, 0.3, 0, M.porcelain); box(g, 1.6, 1.4, 0.05, 0, 1.9, 0.71, M.screen); for (const x of [-0.8, 0.8]) cyl(g, 0.15, 0.15, 0.3, x, 0, 0.5, M.tyre, 10); },
+  boiler(g) {                                           // wood-fired water boiler: drum on a brick firebox, flue, tap at the front
+    box(g, 2.2, 1.6, 2.2, 0, 0, 0, M.plinth);
+    box(g, 0.8, 0.7, 0.05, 0, 0.3, 1.11, M.screen);
+    cyl(g, 0.85, 0.85, 2.6, 0, 1.6, 0, M.brass, 18);
+    cyl(g, 0.15, 0.15, 5, 0, 4.2, 0, M.metal, 10);
+    cyl(g, 0.06, 0.06, 0.5, 0, 2.2, 0.95, M.metal, 8).rotation.x = Math.PI / 2;
+  },
 };
 
 /* ============================================================ the viewer == */
@@ -965,6 +1119,21 @@ const lineDrawn = o => { for (let p = o.parent; p; p = p.parent) if (p.userData.
 // A house is ~3k small meshes (chair legs, fronds, door arcs) and each one is a draw call. Once built, fold every
 // mesh that never changes on its own into one mesh per layer group + material. Meshes the viewer trims (wall cut),
 // picks (floors, walls) or tints (hover overlays) stay separate.
+// Ageing materials, made once: translucent so the wall or floor reads through; damp fades out upward.
+let _ageMats;
+function AGE_MATS() {
+  if (_ageMats) return _ageMats;
+  const decal = (hex, opacity, o = {}) => std(hex, 0.95, 0, { transparent: true, opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, ...o });
+  const fade = canvasTexture(4, 64, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.55, 'rgba(255,255,255,0.7)'); gr.addColorStop(1, 'rgba(255,255,255,1)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }, false);
+  return (_ageMats = {
+    damp: decal(0x5b4a32, 0.6, { map: fade }), streak: decal(0x3c3a30, 0.32, { map: fade }), rust: decal(0x8a4a1c, 0.42, { map: fade }),
+    moss: decal(0x45612a, 0.85), wear: decal(0xe6d9c8, 0.3), termite: decal(0x2a2015, 0.7),
+  });
+}
+
 function mergeStatic(layer, apart) {
   layer.updateMatrixWorld(true);
   const inv = layer.matrixWorld.clone().invert(), bins = new Map();
@@ -1031,7 +1200,7 @@ class Viewer {
     this.view = 'plan3d';
     this.selected = null;
     this.hovered = null;
-    this.layers = { labels: true, furniture: true, openings: true, dims: true, vastu: false, site: true, roof: false };
+    this.layers = { labels: true, furniture: true, household: true, openings: true, dims: true, vastu: false, site: true, roof: false };
     this.floorMeshes = [];
     this.wallMeshes = [];
     this.overlays = new Map();
@@ -1045,6 +1214,8 @@ class Viewer {
     this.setMode(MODE_OF[q.get('floor')] || 'g', true);
     this.setView(VIEWS[q.get('view')] ? q.get('view') : 'plan3d', true);
     if (roomById[q.get('room')]) this.select(q.get('room'));
+    if (q.get('years') === '10' && P.AGEING) this.setTenYears(true);
+    if (S && q.get('sim')) this.setSim(q.get('sim'));
     this.loop();
   }
 
@@ -1097,20 +1268,143 @@ class Viewer {
       const root = this.group(`level-${L.id}`);
       const sub = (name, lines = false) => { const g = this.group(name, root); g.userData.lines = lines; return g; };
       return { ...L, root, floors: sub('floors'), walls: sub('walls'), openings: sub('openings', true), arch: sub('arch', true),
-        stairs: sub('stairs', true), furniture: sub('furniture', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps') };
+        stairs: sub('stairs', true), furniture: sub('furniture', true), household: sub('household', true), aged: sub('aged', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps'), sim: sub('sim') };
     });
     this.buildSite();
     for (const L of this.levels) {
       cutLevel = L.id;
-      this.buildFloors(L); this.buildWalls(L); this.buildOpenings(L); this.buildFurniture(L); this.buildLabels(L); this.buildLamps(L);
+      this.buildFloors(L); this.buildWalls(L); this.buildOpenings(L); this.buildFurniture(L); this.buildAgeing(L); this.buildLabels(L); this.buildLamps(L);
       this.buildStairs(L);
     }
     cutLevel = 0;
     this.buildConcrete(); this.buildDims(); this.buildVastu();
     if (SITE.roof) this.buildRoof();
     const apart = new Set([...CUTS.flat().map(c => c.m), ...this.floorMeshes, ...this.wallMeshes]);
-    for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture, L.art])])
+    for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture, L.household, L.aged, L.art])])
       mergeStatic(g, apart);
+  }
+
+  /* ---------------------------------------------------------- ageing --- */
+  // The marks ten years leave (plan.js AGEING): damp bands, drip streaks, moss, worn floor, termite rings. They go in the
+  // level's `aged` group, shown with the "10 years later" switch; wall marks are trimmed by the wall cut like walls.
+  buildAgeing(L) {
+    const marks = (P.AGEING || []).filter(m => m.level === L.id);
+    if (!marks.length) return;
+    const A = AGE_MATS(), G = new THREE.Group(); G.position.y = L.ffl; L.aged.add(G);
+    const strip = (m, a, b, y0, y1, mat) => {          // a decal on the wall face, just proud of it
+      const off = m.side * ((m.t || 0.7) / 2 + 0.03), mid = (a + b) / 2, len = b - a;
+      return m.axis === 'h' ? tall(G, len, y1 - y0, 0.02, wx(mid), y0, wz(m.c + off), mat) : tall(G, 0.02, y1 - y0, len, wx(m.c + off), y0, wz(mid), mat);
+    };
+    for (const m of marks) {
+      if (m.kind === 'wear') { ellipse(G, m.rx, m.ry, 0.01, wx(m.x), 0.045, wz(m.y), A.wear).castShadow = false; continue; }
+      if (m.kind === 'termite') { cyl(G, 0.3, 0.36, 0.6, wx(m.x), 0.9, wz(m.y), A.termite, 14).castShadow = false; continue; }
+      if (m.kind === 'moss') {
+        const mid = (m.a + m.b) / 2, len = m.b - m.a;
+        (m.axis === 'h' ? tall(G, len, 0.04, 0.7, wx(mid), m.top + 0.02, wz(m.c), A.moss) : tall(G, 0.7, 0.04, len, wx(m.c), m.top + 0.02, wz(mid), A.moss)).castShadow = false;
+        continue;
+      }
+      const mat = A[m.kind];
+      if (!m.drips) { strip(m, m.a, m.b, m.y0, m.y1, mat).castShadow = false; continue; }
+      for (let u = m.a + 0.5, i = 0; u < m.b - 0.4; u += 2.3, i++) {   // drips of varied length hanging from the top
+        const len = (m.y1 - m.y0) * (0.45 + 0.55 * ((i * 0.618) % 1));
+        strip(m, u, u + 0.6, m.y1 - len, m.y1, mat).castShadow = false;
+      }
+    }
+  }
+
+  /* ------------------------------------------------------- simulate --- */
+  // The Simulate panel (plans whose plan.js sets SIM, numbers from their sim.js): a coloured wash over each room's
+  // floor for the chosen simulation, a red marker at every problem spot, the sun put where it stands at the chosen month
+  // and hour, and the list of issues found, each with its fix. Click an issue to go to its room.
+  setSim(id) {
+    if (!S) return;
+    const was = this.sim;
+    this.sim = S.SIMS.some(s => s.id === id) ? id : null;
+    this.simRes ??= S.runAll();
+    document.querySelectorAll('#sim-pick button').forEach(b => b.classList.toggle('on', b.dataset.sim === (this.sim || 'off')));
+    const hr = document.getElementById('sim-hour');
+    document.getElementById('sim-sun').hidden = !['heat', 'day'].includes(this.sim);
+    document.getElementById('sim-month-l').hidden = this.sim !== 'heat';
+    [hr.min, hr.max] = this.sim === 'day' ? [5, 23] : [6, 18];
+    if (Number(hr.value) > Number(hr.max)) hr.value = hr.max;
+    hr.dispatchEvent(new Event('sync'));
+    if (this.sim === 'heat' && was !== 'heat') { this.lightBefore = this.light; this.setLight('sun'); }
+    if (was === 'heat' && this.sim !== 'heat') this.setLight(this.lightBefore || 'studio');
+    this.drawSim();
+  }
+
+  drawSim() {
+    for (const L of this.levels) for (const m of [...L.sim.children]) { if (!m.userData.pin) m.geometry.dispose(); m.material.dispose(); m.removeFromParent(); }
+    const out = document.getElementById('sim-out'), id = this.sim;
+    this.dirty = true;
+    if (!id) { out.innerHTML = ''; return; }
+    const R = this.simRes[id], month = Number(document.getElementById('sim-month').value), hour = Number(document.getElementById('sim-hour').value);
+    const wash = (room, color, opacity) => {
+      const r = roomById[room]; if (!r) return;
+      const L = this.levels[r.level];
+      for (const [x0, y0, x1, y1] of r.rects) {
+        const m = new THREE.Mesh(flatQuad(x0, y0, x1, y1, L.ffl + 0.12), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }));
+        m.renderOrder = 3; m.userData.keep = true; L.sim.add(m);
+      }
+    };
+    const mix = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), Math.max(0, Math.min(1, t)));
+    let head = '';
+    if (id === 'heat') {
+      const sun = S.sunPosition(month, hour), v = sun.vec, gains = S.roomGains(month, hour);
+      this.sun.position.set(v[1] * 125, Math.max(v[2], 0.02) * 125, v[0] * 125);
+      this.sun.intensity = sun.alt > 0 ? LIGHTS.sun.sun : 0.2;
+      this.shadows = true;
+      for (const [room, W] of Object.entries(gains)) if (W > 20) wash(room, mix(0xffd56b, 0xd7301f, W / 1500), 0.25 + 0.4 * Math.min(1, W / 1500));
+      const top = Object.entries(gains).filter(([, W]) => W > 20).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const dirs = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+      head = `<p class="note">${MONTHS[month - 1]}, ${fmtHour(hour)} (sun time): the sun is ${sun.alt > 0 ? `${Math.round(sun.alt)}° up in the ${dirs[Math.round(sun.az / 45) % 8]}` : 'down'}.</p>`
+        + (top.length ? `<ul class="sim-now">${top.map(([r, W]) => `<li><span>${esc(roomById[r].name)}</span><b>${Math.round(W)} W</b></li>`).join('')}</ul>` : '<p class="note">No direct sun through any window now.</p>');
+    } else if (id === 'air') {
+      for (const [room, a] of Object.entries(R.rooms)) wash(room, [0xd7301f, 0xf0a030, 0x2e9e5b][a.score.summer], 0.35);
+      head = '<p class="note">Summer and south-west monsoon wind: green, air crosses the room; amber, some air; red, still.</p>';
+    } else if (id === 'rain') {
+      for (const r of R.rows) for (const room of r.roofs) wash(room, 0x2b7bd6, 0.3);
+      head = `<p class="note">Blue: roofs that drain to the downpipes (${P.DOWNPIPES.length} outlets).</p>`;
+    } else if (id === 'day') {
+      const max = Math.max(...Object.values(R.footfall)), at = S.whereAt(R, hour * 60), seen = {};
+      for (const [room, n] of Object.entries(R.footfall)) wash(room, mix(0xfff0b3, 0xd7301f, n / max), 0.2 + 0.45 * n / max);
+      for (const p of at.filter(p => p.room)) {
+        const r = roomById[p.room], L = this.levels[r.level], [cx, cy] = P.roomCentroid(r), k = seen[p.room] = (seen[p.room] || 0) + 1;
+        const m = new THREE.Mesh(cached('simPerson', () => new THREE.SphereGeometry(0.9, 16, 12)), new THREE.MeshBasicMaterial({ color: p.color }));
+        m.position.set(wx(cx + (k - 1) * 2.2 - 1), L.ffl + 3, wz(cy)); m.userData.keep = m.userData.pin = true; m.renderOrder = 4; L.sim.add(m);
+      }
+      head = `<p class="note">${fmtHour(hour)}: where everyone is. The wash shows how often each room is walked through in a day.</p>`
+        + `<ul class="sim-now">${at.map(p => `<li><span><i style="background:#${p.color.toString(16).padStart(6, '0')}"></i>${esc(p.name)}</span><b>${p.room ? esc(roomById[p.room].name) : 'out'}</b></li>`).join('')}</ul>`;
+    } else if (id === 'damp') {
+      for (const r of R.rows) wash(r.id, { high: 0xd7301f, medium: 0xf0a030, low: 0xf4d35e }[r.band], 0.35);
+      head = '<p class="note">Where damp and wear show first by year 10: red high, amber medium, yellow low.</p>';
+    } else if (id === 'water') {
+      for (const s of R.showers.filter(s => s.room && !s.far)) wash(s.room, s.bar < 0.5 ? 0xd7301f : s.bar < 0.7 ? 0xf0a030 : 0x2e9e5b, 0.35);
+      head = '<p class="note">Baths by shower pressure from the roof tanks: green 0.7 bar and over, amber 0.5 to 0.7, red under 0.5.</p>';
+    }
+    for (const i of R.issues.filter(i => i.at)) {
+      const L = this.levels[i.level ?? 0];
+      const m = new THREE.Mesh(cached('simPin', () => new THREE.CylinderGeometry(0.7, 0.7, 0.3, 20)), new THREE.MeshBasicMaterial({ color: 0xd7301f }));
+      m.position.set(wx(i.at[0]), L.ffl + 0.3, wz(i.at[1])); m.userData.keep = m.userData.pin = true; m.renderOrder = 4; L.sim.add(m);
+    }
+    out.innerHTML = head + R.notes.map(n => `<p class="note">${esc(n)}</p>`).join('')
+      + `<h3 class="sim-h">${R.issues.length ? `${R.issues.length} issue${R.issues.length > 1 ? 's' : ''} found` : 'No issues found'}</h3>`
+      + `<ol class="sim-issues">${R.issues.map(i => `<li data-room="${esc(i.room || '')}"><b>${esc(i.title)}</b> ${esc(i.why || '')}<em>Fix: ${esc(i.fix || '')}</em></li>`).join('')}</ol>`;
+  }
+
+  setTenYears(on) {
+    this.tenYears = on;
+    document.getElementById('tenyears').checked = on;
+    // faded paint and doors, algae on the tanks, dust on the panels: lerp shared materials toward their aged colour
+    const tints = [[M.door, 0x9a9488, 0.45], [M.dado?.[0], 0xb9c2c8, 0.4], [M.tank, 0x3d5a2c, 0.45], [M.pv, 0xc9bfa6, 0.5], [M.walls, 0xb5ab98, 0.15], [M.wallSide, 0xb5ab98, 0.15]];
+    for (const [mat, hex, k] of tints) {
+      if (!mat?.color) continue;
+      mat.userData.c0 ??= mat.color.getHex();
+      mat.color.setHex(mat.userData.c0);
+      if (on) mat.color.lerp(new THREE.Color(hex), k);
+    }
+    this.applyLevels();
+    this.shadows = this.dirty = true;
   }
 
   /* ------------------------------------------------------------- site --- */
@@ -1140,6 +1434,11 @@ class Viewer {
     // paving and lawns (pavers sit just above the lawn where they meet)
     const ground = (x0, y0, x1, y1, key, h = 0.02) => { add(site, flatQuad(x0, y0, x1, y1, h, FINISH[key].ft), finishMat(key, 0.9)).castShadow = false; };
     for (const r of SITE.paving) ground(...r);
+    // drain runs, drawn on the ground: dark for the soil line to the septic, grey for kitchen water to the garden
+    for (const d of SITE.drains || []) {
+      const geo = stripGeo(d.pts.map(([x, y]) => [wx(x), wz(y)]), 0.4, 0.05); geo.computeVertexNormals();
+      add(site, geo, d.kind === 'grey' ? M.granite : M.screen).castShadow = false;
+    }
     if (P.PLOT) this.buildCompound();
     this.buildPlanting();
   }
@@ -1386,14 +1685,14 @@ class Viewer {
 
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
-    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'carport', 'ladder']), wallArt = new Set(['mural', 'relief']);
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout']), wallArt = new Set(['mural', 'relief']);
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
       if (f.lift >= WALL_H) g.traverse(m => m.isMesh && CUTS[L.id].push({ m, y0: 0, y1: f.lift, whole: true }));   // on a roof: above any plan cut
       g.position.set(wx(f.x), L.ffl + (f.lift || 0), wz(f.y));
       g.rotation.y = (f.rot || 0) * DEG;
-      (architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture).add(g);
+      (f.lived ? L.household : f.aged ? L.aged : architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture).add(g);
     }
   }
 
@@ -1430,16 +1729,35 @@ class Viewer {
     if (!ots) return;
     const [sx0, sy0, sx1, sy1] = ots.rects[0], gh = L2.ffl + 1.5;
     if (ots.funnel) this.buildFunnel(L2, ots.rects[0], ots.funnel);
-    const curb = ots.funnel   // a funnel gets its curb on all four sides, outside the opening, and its grill in the neck
+    if (ots.cap) this.buildCap(L2, ots.rects[0], ots.cap);
+    const curb = ots.funnel || ots.cap   // a funnel or cap gets its curb on all four sides, outside the opening
       ? [[sx0 - 0.5, sy0 - 0.5, sx1 + 0.5, sy0], [sx0 - 0.5, sy1, sx1 + 0.5, sy1 + 0.5], [sx0 - 0.5, sy0, sx0, sy1], [sx1, sy0, sx1 + 0.5, sy1]]
       : [[sx1 - 0.25, sy0, sx1 + 0.25, sy1 + 0.25], [sx0, sy1 - 0.25, sx1, sy1 + 0.25]];
     for (const [x0, y0, x1, y1] of curb) {
       const m = add(L2.arch, UNIT_BOX, M.walls, wx((x0 + x1) / 2), L2.ffl - 0.02, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, 1.52, y1 - y0);
       m.userData.cad = M.cadWalls;
     }
-    if (ots.funnel) return;
+    if (ots.funnel || ots.cap) return;
     for (let x = sx0 + 1; x < sx1 - 0.5; x += 1) add(L2.arch, UNIT_BOX, M.door, wx(x), gh, wz((sy0 + sy1) / 2)).scale.set(0.08, 0.08, sy1 - sy0);
     for (let y = sy0 + 1; y < sy1 - 0.5; y += 1) add(L2.arch, UNIT_BOX, M.door, wx((sx0 + sx1) / 2), gh, wz(y)).scale.set(sx1 - sx0, 0.08, 0.08);
+  }
+
+  // Raised skylight over a roof opening (room.cap): a clear cap on four posts `rise` above the 18" curb, `overhang` past
+  // it on every side, its sides open behind insect mesh so hot air still leaves; rain driven at up to atan(overhang / rise)
+  // from the vertical stays out.
+  buildCap(L, [x0, y0, x1, y1], { rise, overhang }) {
+    const curbTop = L.ffl + 1.5, top = curbTop + rise, e = 0.5, g = L.arch;
+    const X0 = x0 - e, Y0 = y0 - e, X1 = x1 + e, Y1 = y1 + e, cx = wx((x0 + x1) / 2), cz = wz((y0 + y1) / 2);
+    for (const [x, y] of [[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]]) add(g, UNIT_BOX, M.door, wx(x), curbTop, wz(y)).scale.set(0.3, rise, 0.3);
+    const frame = add(g, UNIT_BOX, M.door, cx, top, cz); frame.scale.set(X1 - X0 + 2 * overhang, 0.25, Y1 - Y0 + 2 * overhang);
+    frame.userData.cad = M.cadBlack;
+    const glass = add(g, UNIT_BOX, M.glass, cx, top + 0.25, cz); glass.scale.set(X1 - X0 + 2 * overhang - 0.4, 0.06, Y1 - Y0 + 2 * overhang - 0.4);
+    glass.castShadow = false;
+    for (const [x, y, sx, sz] of [[cx, wz(Y0), X1 - X0, 0.05], [cx, wz(Y1), X1 - X0, 0.05], [wx(X0), cz, 0.05, Y1 - Y0], [wx(X1), cz, 0.05, Y1 - Y0]]) {
+      const m = add(g, UNIT_BOX, M.mesh, x, curbTop, y); m.scale.set(sx, rise, sz); m.castShadow = false;
+    }
+    for (let x = x0 + 1; x < x1 - 0.5; x += 1) add(g, UNIT_BOX, M.door, wx(x), curbTop - 0.1, cz).scale.set(0.08, 0.08, y1 - y0);   // safety grid
+    for (let y = y0 + 1; y < y1 - 0.5; y += 1) add(g, UNIT_BOX, M.door, cx, curbTop - 0.1, wz(y)).scale.set(x1 - x0, 0.08, 0.08);
   }
 
   // Rain funnel in a roof opening (room.funnel): the four sides of the opening fall `drop` to a centred square `neck`,
@@ -1656,6 +1974,8 @@ class Viewer {
       L.labels.visible = this.layers.labels && (whole || stack || L.id === active);
       L.labels.traverse(o => { if (o.material) { o.material.depthTest = !flatView; o.renderOrder = flatView ? 8 : 2; } });
       L.furniture.visible = this.layers.furniture;
+      L.household.visible = this.layers.furniture && this.layers.household;
+      L.aged.visible = !!this.tenYears;
       L.art.visible = this.layers.furniture && cut >= WALL_H;   // wall art only where the walls stand full height, never over a cut
       L.openings.visible = this.layers.openings;
       L.lamps.visible = !this.cadOn;
@@ -1938,6 +2258,15 @@ class Viewer {
     const $ = id => document.getElementById(id);
     // which house: title, picker (keys [ and ] step through the plans), and the controls this house needs
     document.title = `${META.name} · Plan`;
+    // keep the share and canonical tags on the plan being shown
+    const setTag = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
+    const tagBase = document.querySelector('link[rel="canonical"]')?.href.split('?')[0];
+    if (tagBase) {
+      setTag('link[rel="canonical"]', 'href', `${tagBase}?plan=${META.id}`);
+      setTag('meta[property="og:url"]', 'content', `${tagBase}?plan=${META.id}`);
+    }
+    setTag('meta[property="og:title"]', 'content', `${META.name} · Interactive 3D House Plan | Bude Made 3D Vault`);
+    setTag('meta[name="twitter:title"]', 'content', `${META.name} · Interactive 3D House Plan | Bude Made 3D Vault`);
     $('tb-eyebrow').textContent = META.eyebrow;
     $('tb-title').textContent = META.name;
     $('stage').setAttribute('aria-label', `3D floor plan of the ${META.name}`);
@@ -1952,6 +2281,19 @@ class Viewer {
     $('floor-switch').innerHTML = LEVELS.map(L => `<button data-floor="${L.id}">${L.short}</button>`).join('') + '<button data-floor="all">Stack</button>';
     $('floor-switch').title = `Keys ${LEVELS.map(L => L.key.toUpperCase()).join(' / ')} / E`;
     $('roof-tog').hidden = !SITE.roof;
+    $('household-tog').hidden = !P.FURNITURE.some(f => f.lived);
+    $('tenyears-tog').hidden = !P.AGEING;
+    $('tenyears').addEventListener('change', e => this.setTenYears(e.target.checked));
+    $('sim-sec').hidden = !S;
+    if (S) {
+      $('sim-pick').innerHTML = '<button data-sim="off" class="on">Off</button>' + S.SIMS.map(s => `<button data-sim="${s.id}" title="${s.name}">${s.name.split(' ')[0]}</button>`).join('');
+      $('sim-pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.setSim(b.dataset.sim); });
+      const showSun = () => { $('sim-month-v').textContent = MONTHS[$('sim-month').value - 1].slice(0, 3); $('sim-hour-v').textContent = fmtHour(Number($('sim-hour').value)); };
+      for (const k of ['sim-month', 'sim-hour']) $(k).addEventListener('input', () => { showSun(); if (this.sim === 'heat' || this.sim === 'day') this.drawSim(); });
+      $('sim-hour').addEventListener('sync', showSun);
+      showSun();
+      $('sim-out').addEventListener('click', e => { const li = e.target.closest('li[data-room]'); const r = li?.dataset.room; if (r && roomById[r]) { this.select(r); this.focusRoom(r); } });
+    }
     document.querySelector('#views [data-view="site"]').hidden = !VIEWS.site;
 
     const total = LEVELS.reduce((s, L) => s + P.carpet(L.id), 0), lv = LEVELS.slice(0, 2);

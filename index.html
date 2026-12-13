@@ -3,8 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bude Made 3D Vault | 3D Printing, CAD & Real-Time Lab</title>
-  <meta name="description" content="Personal repository and real-time interactive laboratory for 3D printing (STL/3MF), CAD (Fusion 360 & OpenSCAD), and 3D experiments.">
+  <title>Bude Made 3D Vault | Interactive 3D House Plans, Farm Plans &amp; 3D Print Bed Viewer</title>
+  <!-- SEO: set the real site address with `npm run seo:url -- <url>` (scripts/set-site-url.mjs) -->
+  <meta name="description" content="Open-source 3D vault: interactive Three.js house plans for Tamil Nadu homes, farm and homestead master plans, OpenSCAD CAD, and a print bed viewer that measures STL, 3MF, GLB and OBJ files in millimetres.">
+  <meta name="keywords" content="3D house plans, Three.js, WebGL, interactive 3D floor plan, Indian house plans, Tamil Nadu architecture, Vastu, 3D printing, OpenSCAD, STL viewer, 3MF viewer, Fusion 360, Bambu Studio, OrcaSlicer, build plate">
+  <meta name="author" content="Aravind Govindhasamy">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#07090e">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://SITE-URL.example/">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:site_name" content="Bude Made 3D Vault">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Bude Made 3D Vault | Interactive 3D House Plans, Farm Plans &amp; 3D Print Bed Viewer">
+  <meta property="og:description" content="Open-source 3D vault: interactive Three.js house plans for Tamil Nadu homes, farm and homestead master plans, OpenSCAD CAD, and a print bed viewer that measures STL, 3MF, GLB and OBJ files in millimetres.">
+  <meta property="og:url" content="https://SITE-URL.example/">
+  <meta property="og:image" content="https://SITE-URL.example/assets/og/vault-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bude Made 3D Vault: interactive 3D house plans and print bed viewer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bude Made 3D Vault | Interactive 3D House Plans, Farm Plans &amp; 3D Print Bed Viewer">
+  <meta name="twitter:description" content="Open-source 3D vault: interactive Three.js house plans for Tamil Nadu homes, farm and homestead master plans, OpenSCAD CAD, and a print bed viewer that measures STL, 3MF, GLB and OBJ files in millimetres.">
+  <meta name="twitter:image" content="https://SITE-URL.example/assets/og/vault-card.png">
+  <meta name="twitter:image:alt" content="Bude Made 3D Vault: interactive 3D house plans and print bed viewer">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://SITE-URL.example/#website",
+        "name": "Bude Made 3D Vault",
+        "url": "https://SITE-URL.example/",
+        "inLanguage": "en-IN",
+        "author": {
+          "@type": "Person",
+          "name": "Aravind Govindhasamy"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https://SITE-URL.example/#vault",
+        "name": "Bude Made 3D Vault",
+        "url": "https://SITE-URL.example/",
+        "description": "Open-source 3D vault: interactive Three.js house plans for Tamil Nadu homes, farm and homestead master plans, OpenSCAD CAD, and a print bed viewer that measures STL, 3MF, GLB and OBJ files in millimetres.",
+        "isPartOf": {
+          "@id": "https://SITE-URL.example/#website"
+        },
+        "about": [
+          "3D printing",
+          "CAD",
+          "Architecture",
+          "3D visualisation"
+        ],
+        "hasPart": [
+          {
+            "@type": "CreativeWork",
+            "name": "Compact Duplex Lite",
+            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-lite",
+            "description": "Interactive 3D plan of a 4-bedroom courtyard duplex for a Tamil Nadu plot: central courtyard, oonjal hall, south-east kitchen, inside stair, skylit reading nook, Chettinad blue-and-white finish, walk mode and 1:100 STL export."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Compact Duplex Villa",
+            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-villa",
+            "description": "Interactive 3D plan of a 2,958 sq.ft carpet courtyard duplex with every room sized to its furniture and NBC 2016 minimums: central OTS courtyard, lotus pond, Vastu grid and room schedule."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Duplex Villa",
+            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=duplex-villa",
+            "description": "Interactive 3D plan of an H-shaped concrete duplex on a 33-cent walled rural plot in Tamil Nadu: grand suites, home theatre, games lounge, site plan, plan checks and a 10-year budget roadmap."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Tropical Courtyard Villa",
+            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=tropical-courtyard-villa",
+            "description": "Interactive 3D plan of an east-facing single-storey Kerala vernacular villa: hip roof, thinnai verandah, central hall, pooja room, Vastu grid, OpenSCAD source and 3D printable STL."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "70-Cent Integrated Homestead",
+            "url": "https://SITE-URL.example/projects/architecture/integrated-homestead-70cents/"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "5-Acre Salem–Dharmapuri Farm",
+            "url": "https://SITE-URL.example/projects/architecture/salem-dharmapuri-farm-5acres/"
+          }
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Print Bed Viewer",
+        "url": "https://SITE-URL.example/",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (web browser with WebGL)",
+        "browserRequirements": "Requires JavaScript and WebGL",
+        "featureList": [
+          "Drag and drop STL, 3MF, GLB, GLTF and OBJ files",
+          "Live X × Y × Z millimetre bounding box",
+          "256 × 256 mm build plate check",
+          "Wireframe mode and triangle count"
+        ],
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Person",
+          "name": "Aravind Govindhasamy"
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -100,6 +215,7 @@
             <div class="drop-box">
               <div class="drop-icon-row">
                 <span class="format-pill">.STL</span>
+                <span class="format-pill">.3MF</span>
                 <span class="format-pill">.GLB</span>
                 <span class="format-pill">.GLTF</span>
                 <span class="format-pill">.OBJ</span>
@@ -159,7 +275,7 @@
             <span>•</span>
             <span><strong>Scroll</strong> to Zoom</span>
             <span>•</span>
-            <span><strong>Drop .STL / .GLB</strong> to Inspect in mm</span>
+            <span><strong>Drop .STL / .3MF / .GLB</strong> to Inspect in mm</span>
           </div>
         </div>
       </section>
@@ -229,8 +345,8 @@
           <div class="guide-step">
             <div class="step-num">3</div>
             <div class="step-text">
-              <h4>Print Bed Inspection (.STL / .GLB)</h4>
-              <p>Drag any <code>.stl</code> or <code>.glb</code> file directly into the main viewport to inspect dimensions in millimeters against the 256&times;256 mm build plate.</p>
+              <h4>Print Bed Inspection (.STL / .3MF / .GLB)</h4>
+              <p>Drag any <code>.stl</code>, <code>.3mf</code>, <code>.glb</code> or <code>.obj</code> file directly into the main viewport to inspect dimensions in millimeters against the 256&times;256 mm build plate.</p>
             </div>
           </div>
 

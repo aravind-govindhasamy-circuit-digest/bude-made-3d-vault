@@ -2,14 +2,14 @@
 
 The [Compact Duplex Villa](../compact-duplex-villa/) with ten changes. Everything else is the same as the compact:
 
-- the plot, outbuildings, outside bath and sump corner;
+- the plot, outbuildings and sump corner (the outside bath moved in beside the house in the 10-year round);
 - the H plan, the structure grid and the Vastu fixes;
 - every other room and its size.
 
 The room-by-room sizing reasons are in [the compact's README](../compact-duplex-villa/README.md).
 
-1. **Bedroom 3** stands in the rear court where the lotus pond was. Its door is in the suite 2 wardrobe, so bedrooms 2
-   and 3 share one lobby.
+1. **Bedroom 3** stands in the rear court where the lotus pond was. It has its own door off the family hall, so the
+   parents' dressing lobby is private again.
 2. The **parents' bath** (suite 2) is step-free: a walk-in seat shower and grab bars instead of the tub.
 3. A **courtyard (nadumuttam) open to the sky** sits at the centre of the family hall. The guest bedroom is now the
    **oonjal hall**, one hall with the family hall, and the pooja is in the north-east corner of the house, off it. The dining opens into
@@ -43,9 +43,9 @@ node projects/architecture/compact-duplex-lite/check-plan.mjs
 - **Bedroom:** 9'-6" × 13'-1½" plus a 5'-6" wardrobe bay (158 sq.ft). It holds a queen bed head-to-south, a study
   desk under the west window and a wardrobe.
 - **Bath:** attached, 5'-0" × 6'-4½" (32 sq.ft), with shower, WC and basin. It touches no kitchen room or the pooja.
-- **Access:** the door opens from the suite 2 wardrobe, past the bed head, not straight off the family hall. Bedrooms 2
-  and 3 share that lobby: family hall → wardrobe → bedroom 2, its bath or bedroom 3. The wardrobes there are now 14'
-  long (from 17') to leave the door.
+- **Access:** its own 2'-9" door off the family hall, in the wall the hall shares with the bedroom, clear of the column
+  and the bed's swing. The suite 2 wardrobe lobby serves bedroom 2 alone again, so its wardrobes are back to one 17' run
+  (10-year plan, fix 3).
 - **Vastu:** the west zone (Varuna), which suits a children's room or a study.
 - **Upstairs:** the game & theatre room now stands on its walls (change 6).
 
@@ -66,11 +66,11 @@ node projects/architecture/compact-duplex-lite/check-plan.mjs
     floor, an uruli and plants.
   - Upstairs it rises through the upper lounge as a void with a 3'-6" MS bar railing on all four sides. There is no
     glass anywhere round it.
-  - **Rain funnel in the roof:** the opening's four clay-tiled sides fall 3' from 8' × 8' to a 4' × 4' neck at the
-    centre, with a drip lip, so rain and all the run-off fall in one column, 2' clear of the railing on every side. An
-    MS safety grid crosses the neck, and an 18" curb round the top keeps the terrace's own water out (it goes to the
-    rain-water filter).
-  - On the ground floor the column lands on the uruli and a 5' × 5' granite-kerbed bed of pebbles with its floor drain.
+  - **Raised skylight in the roof** (10-year plan, fix 1): a clear toughened-glass cap on four posts, 1'-6" above the
+    18" roof curb and overhanging the 8' × 8' opening by 2' on every side, so rain driven at up to 45° stays out. The
+    sides between curb and cap stay open, closed only with stainless insect mesh, so hot air still rises out of the
+    house; an MS safety grid spans the opening under the glass. The terrace's own water goes to the rain-water filter.
+  - On the ground floor the uruli and the pebble bed stay, and the kerbed bed keeps its floor drain for washing down.
   - It replaces the roof skylight over the lounge.
 - **Family hall:** 401 sq.ft, wrapped round the courtyard, with the TV corner at the front where the old pooja and the
   reading alcove were.
@@ -96,7 +96,7 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
     the cook faces east. The sink is at the north end (north-east) under a north window.
   - The fridge stands in the south-west corner. A 9'-6" breakfast counter runs along the dining side, open above, with
     a 3'-6" walk-through beside it.
-  - A service door opens onto the outside wash, and the porch terrace is above, so there is no bath over the kitchen.
+  - A service door opens onto the thinnai's front end, with steps down to the kitchen yard, and the porch terrace is above, so there is no bath over the kitchen.
 - **Dining:** 18'-10½" × 8'-0" (151 sq.ft), between the stair and the kitchen. It has a table for six, the breakfast
   counter into the kitchen, a 7'-4" opening into the family hall's TV corner, a south window onto the thinnai and a
   hand-wash basin on the stair wall.
@@ -223,7 +223,7 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
 - **On its roof:** the two 2,000 L water tanks (south-west, Vastu), the solar water heater and 8 solar panels (about
   4 kW). A steel cat ladder climbs to them from the terrace up the service room's east wall.
 - **Open terrace:** the rest of the crossbar's roof is one clean rectangle (738 sq.ft), with sun-drying lines, the
-  rain-water filter and the courtyard's rain funnel behind its curb. It runs on into the terrace garden and the
+  rain-water filter and the courtyard's skylight behind its curb, with a grating beside it to stand on while you wash the glass. It runs on into the terrace garden and the
   yoga deck.
 - **In the viewer:** the tanks and panels stand above the plan cut, so the roof plan shows the service room inside.
   They show in the Street and Back views.
@@ -270,29 +270,157 @@ corridor. The suite keeps its place in the south-west.
 - **No bedroom lobby:** its 26 sq.ft joins the family hall (401 sq.ft in all). The stair and the suite 2 wardrobe door
   open straight off the hall, and the dining reaches the stair through its 7'-4" opening.
 
-### 13. A big main door, a plain thinnai and an outside wash
+### 13. A big main door, a plain thinnai and a kitchen yard
 
 - **Main door:** a 5'-0" double door, up from 3'-6", with 2'-6" leaves. It stays 7' high.
   - The arch behind it, on to the family hall, grows from 3' to 4', so a sofa or a fridge that clears the door also clears
     the arch. The lamp and the kolam panel moved with the door's centre.
-- **Thinnai:** a plain raised floor, 35'-6" long, with only its timber pillars. No chairs and no benches; the wooden
+- **Thinnai:** a plain raised floor along the whole south side, 46' long, with only its timber pillars. No chairs and no benches; the wooden
   backrests between the pillars are gone.
-- **Outside wash:** the kitchen end of the thinnai, 10'-6" × 4'-7½" (49 sq.ft), on an anti-skid floor that falls to a drain. It is open,
-  under the tiled eave, and the service door opens straight onto it.
-  - **Dish wash:** a 4'-7" stone counter with two deep sinks, on the wall between the dining window and the service door.
-    One pillar moved 1'-5" to keep a 3' way past it.
-  - **Cleaning place:** a low kerbed trough with a tap and a drain past the door, for mops, buckets and big vessels. The
-    thinnai's steps go down from here to the forecourt.
+- **Kitchen yard** (10-year plan, fix 2): the dish wash moved off the thinnai to an open yard on the ground beside it,
+  8'-7" × 16' (138 sq.ft) at the kitchen's south-east end. Steps go down to it from the thinnai by the service door.
+  - **Dish wash:** a 4'-7" stone counter with two deep sinks on the yard's south wall, under a tiled lean-to.
+  - **Cleaning place:** a low kerbed trough with a tap and a drain beside it, for mops, buckets and big vessels.
+  - **Screen:** a jali wall on a plastered base runs across the yard's whole front, with a planter on top, so nothing
+    shows from the gate or the car shed; a 6'-6" wall closes the south side.
 - **Budget:** not re-priced for these. The door, the counter and the plumbing are small against the thinnai line.
+
+### 14. Outer utilities: the kitchen side and the bath side (10-year plan, M2)
+
+The plan for the work outside the walls is in [PLAN-10-YEARS.md](PLAN-10-YEARS.md). The kitchen and the toilets end up at
+opposite corners, with the whole house between them.
+
+- **Kitchen side (south, Agni):** the kitchen yard (dish wash, cleaning trough, grinding stone, vessel rack, LPG
+  cylinders in a meshed cage against the thinnai plinth) and behind it the **kitchen garden**, 12' × 26': a firewood
+  adupu with its chimney for big vessels, a drying platform for vadam, chillies and grain in the winter sun, herb beds,
+  curry leaf, a drumstick tree shading the yard and a two-bay compost bin.
+- **Kitchen water:** the kitchen sink, the dish wash and the trough drain through a **grease trap** to a **banana pit**
+  in the garden. It never joins the soil line.
+- **Bath side (north-west, Vayu):** a **laundry court** behind the wash area, the store and the common bath, reached by
+  a new **laundry door** from the wash area (the window there became the door; the laundry sink moved to the store
+  wall). It has the washing stone and its tank and a bucket rack under a tiled lean-to on the house wall, clothes lines
+  in the afternoon sun, a wood-fired **boiler** as backup to the roof solar heater, and low walls on the garden side.
+- **Outside bath:** moved in from the plot's far north-west corner to just behind the house, between the laundry court
+  and the septic tank, with its door onto the court. It keeps its size and fittings.
+- **Drains:** every bath drains into one line along the back wall to the septic tank, with an inspection chamber at
+  each bend and junction. The viewer draws it on the ground: dark for the soil line, grey for kitchen water.
+- **North-east kept clear:** the washing place, its tank and the drying line left the sump-corner yard; the wash store
+  is now the tool store.
+
+### 15. Furnished as a home 10 years lived in (10-year plan, M3)
+
+Every room carries the everyday things a family adds over the years, on the **Household items** layer (left panel,
+Layers), so the clean plan is one click away:
+
+- **Every room people use:** ceiling fans (none in the kitchen, where they blow out the flame), curtains on the windows
+  of the bedrooms, halls, lounge, studio and game room, wall clocks.
+- **Bedrooms:** split ACs over the bed heads, with the outdoor units on the back and north walls, never on the front;
+  a steel almirah beside the wardrobe.
+- **Kitchen and store:** wet grinder and mixie on the breakfast counter, RO purifier over the sink, rice drum, chest
+  freezer in the store.
+- **Utility and baths:** inverter and battery for power cuts; a bucket and mug at every shower and a geyser on the wall
+  for winter mornings, when the roof solar heater falls short.
+- **Outside:** a scooter and a cycle under the car shed, a DTH dish on the service room roof, pots on the balcony.
+
+The rule check makes sure each of these is where it belongs and that nothing that stands on the floor is in a door's
+swing.
+
+### 16. Ten years later (10-year plan, M4)
+
+Tick **10 years later** under Layers in the viewer (or open it with `&years=10` in the address) to see the house as it
+will look after a decade, with every mark tied to a cause and a fix in `plan.js` (`AGEING`):
+
+- **Clutter:** stacked plastic chairs in the guest lobby, newspapers and school bags, suitcases on the wardrobe and the
+  almirah, shoes at the main door, boxes in the garage and store, a chair back on the thinnai, extra drying lines on the
+  porch terrace, an air cooler in the worker room, more pots at the portico.
+- **Damp** at the foot of every west and north ground-floor wall (the monsoon side, with little sun to dry it).
+- **Streaks** under the outer walls of the upstairs baths and the roof service room, and below every terrace parapet.
+- **Moss** on the north-facing parapet tops.
+- **Rust** running down from the windows on the west and south faces.
+- **Worn floor** at every door people use daily, most at the main door.
+- **Termite marks** where the thinnai's timber pillars meet their granite bases.
+- **Faded paint:** the doors and the blue dado fade, the walls dull, the water tanks grow algae and the solar panels
+  gather dust.
+
+The rule check makes sure each mark sits where its rule says (damp only on west and north faces, moss only on north
+parapets, wear only at doors and so on) and carries its cause and fix.
+
+### 17. Simulations: sun, rain, airflow and water (10-year plan, M5)
+
+Pick **Simulate** in the viewer's left panel (or open it with `&sim=heat`, `rain`, `air` or `water`). Each simulation
+washes the rooms in colour, puts a red marker on each problem spot and lists the issues it found, each with its fix;
+click an issue to go to its room. The numbers come from `sim.js`, rules of thumb with every assumption in its `ASSUME`
+block, for spotting problems, not for engineering sign-off.
+
+- **Sun and heat:** the real sun for Salem (11.66° N) at any month and hour, moved in the 3D view, and the direct
+  sun coming in through each window, cut by its sunshade, the tiled eave or the floor above. **Found:** the west
+  windows heat the master bedroom (about 2.4 kW of direct sun at 4:30 pm in April), bedroom 2 (1.7 kW), the game room
+  and bedroom 3; the 1'-9" sunshades stop the noon sun but not the low afternoon sun. The lounge's and the studio's
+  south windows onto the open terraces have no sunshade.
+- **Rain and drainage:** 236 m² of roof and terrace, now drained by downpipes on the back and side walls (drawn in the
+  model) to the rain-water line. **Found:** in a 100 mm/hr storm the outlets keep up, but one hour of it brings about
+  19,000 L, more than the 10,000 L sump, and no recharge pit is drawn; the tiled eave drips only 6" past the thinnai's
+  edge, so the edge and the plinth stay wet; the porch terrace can only throw its water onto the tiled roof; the balcony's
+  pipe is hidden in the wall; the windows onto the open terraces and the stair's high window take the monsoon rain on
+  their glass. The skylight's cap keeps out rain up to 53° from vertical.
+- **Airflow:** a breeze score per room for the summer (south-west) and north-east monsoon winds, counting open-plan
+  neighbours and the courtyard drawing air up. **Found:** the whole living side gets a cross breeze; bedroom 3 and the
+  game room have windows on the west only, so air comes in with no way out; the utility has no outside window.
+- **Water and plumbing:** 6 people at 135 L a day (NBC) is 810 L; the roof tanks last about 5 days and the pump fills
+  them in about 2 hours. **Found:** the tanks on the service room roof give 0.84 bar to the ground-floor showers but
+  only about 0.5 bar upstairs, just enough; the common bath, suite 2's bath and bedroom 3's bath are 16 to 23 m of pipe
+  from the solar heater, so 4.5 to 6.4 L of cold water runs out each time before it turns hot; the roof service room's
+  tap gets under 0.3 bar.
+
+### 18. A day in the life, damp risk, the issue list and upkeep (10-year plan, M6)
+
+Two more simulations in the **Simulate** panel (`&sim=day`, `&sim=damp`):
+
+- **Day in the life:** a weekday for six, 5 am to 11 pm: the grandparents in suite 2, the parents upstairs (the mother
+  works from the studio), two school children sharing bedroom 3. Each walks the shortest way through the doors and
+  the stair; move the hour slider to see where everyone is, and the wash shows how often each room is walked through.
+  **Found:** the daughter waits for bedroom 3's bath three times a day (10 to 15 minutes); the mother climbs or comes
+  down a flight 10 times a day between the studio and the kitchen, the wash area and the laundry court; the family
+  hall is crossed 62 times a day, so its TV corner is a walkway. The grandparents never need the stair; the dinner
+  table seats all six; at most three baths run at once (7 am), about 24 L a minute.
+- **Damp and ageing:** each room's risk of damp and wear by year 10, from the rules (a bath or the service room over
+  a dry room, an open terrace or the roof garden overhead, the west and north walls, the eave's drip line, timber at
+  the floor). **Found:** high for the work studio under the terrace garden (about year 4), the upper lounge under
+  the service room, and the kitchen, store, guest lobby, linen store and common bath under the open terraces with a
+  west or north wall too; medium for the upstairs toilets, the master bedroom and dressing room under the service
+  room, the dining, the game room and the thinnai.
+
+Every issue from all six simulations, each with its fix, is in [`ISSUES.md`](ISSUES.md), written by
+`npm run sim:issues` (the rule check fails if it falls out of date).
+
+## Maintenance calendar
+
+The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
+
+| Task | When |
+| --- | --- |
+| Clean the two roof tanks and the sump | Every 6 months (April and October) |
+| Clear the roof outlets, the dome gratings, the downpipe shoes and the rain-water filter | May, before the south-west monsoon, and September, before the north-east monsoon |
+| Check the first-flush valve and the recharge pit's filter bed | Every September |
+| Wash the courtyard skylight and check its insect mesh | Every 3 months, and after the monsoon |
+| Empty the grease trap | Every month |
+| Empty the septic tank | Every 2 to 3 years |
+| Termite check of the timber pillars, door frames and the wardrobe backs; oil the pillar feet | Every year, after the monsoon (December) |
+| Re-coat the terrace and roof-garden waterproofing | Every 8 to 10 years; check the parapet joints every summer |
+| Repaint the outside walls | Every 5 to 6 years |
+| Repaint the grilles, railings and gate | Every 3 years |
+| Wash the solar panels; descale the solar water heater | Panels every month in the dry season; heater every year if the water is hard |
+| Service the ACs and clean the ceiling fans | Every March, before summer |
+| Clean the bath floor traps and re-grout where the joints have opened | Every 6 months |
+| Top up and test the inverter battery | Every 3 months |
 
 ## Trade-offs to know
 
-- **The wash shows from the front.** It stands at the end of the thinnai facing the forecourt, so dishes and buckets can
-  be seen from the car shed. Hard rain can blow in under the eave.
+- **The kitchen yard is a few steps down.** Vessels go down from the thinnai to wash, which is easy for most but
+  harder with a heavy pot.
 - **An open thinnai edge.** With the backrests gone, nothing stands along the 2' drop to the garden. That is how a
   traditional thinnai is, but small children need watching.
-- **Bedrooms and the stair open off the family hall.** With no lobby between, the suite 2 wardrobe door is the only
-  screen for bedrooms 2 and 3, and anyone going upstairs crosses the end of the hall.
+- **Bedrooms and the stair open off the family hall.** With no lobby between, the bedroom doors open straight off the hall, and anyone going upstairs crosses the end of the hall.
 - **A smaller formal living.** It loses 77 sq.ft to give the pooja the north-east corner: fine for five guests, tight for
   a large gathering, which can spill into the family hall.
 - **A side view from the doorway.** The wide door and arch overlap by 1'-3", so an open main door shows part of the corner
@@ -306,20 +434,13 @@ corridor. The suite keeps its place in the south-west.
   the common bath stay for day guests.
 - **The TV is seen at an angle.** From the breakfast counter and the dining side of the kitchen the cook sees it across
   the dining; from the hob (which faces east, for Vastu) it is behind her.
-- **Rain in the courtyard.** The funnel keeps straight rain in the centre, but the neck is 19' above the courtyard floor
-  and 8' above the lounge floor, so wind drifts it. Rain slanting more than about 6° leaves the 8' courtyard and wets
-  the family hall; more than about 14° wets the lounge floor. So those floors fall gently to the void, and books and
-  sofas stay back from it. The lounge can't be closed off, so it can't be air-conditioned and it takes dust and
-  mosquitoes from the courtyard.
-- **Less sky.** The neck lets in 16 sq.ft of open sky against the opening's 64, so the courtyard and the rooms round it
-  are dimmer at midday; the tiled sides don't reflect much light down.
-- **Bedroom 3 through the parents' dressing lobby.** Whoever sleeps in bedroom 3 passes bedroom 2's wardrobes and
-  twin basins, which now stand in that lobby; both
-  doors off it close.
+- **The upper lounge stays open to the courtyard.** The skylight keeps rain out, but the lounge can't be closed off, so
+  it can't be air-conditioned, and the glass needs washing a few times a year.
 - **One smaller kitchen.** It is 148 sq.ft, against 220 sq.ft for the old open and closed kitchens together. The dining
   is 151 sq.ft (down from 207) and seats six.
 - **The studio terrace is the hall to the toilets upstairs:** from the lounge you cross it to the work studio or the
-  toilets, and the handwash is in the open. In rain that walk is uncovered. The game room now opens off the lounge.
+  toilets, and the handwash is in the open. A tiled covered walk now runs past both toilet doors and the handwash to the studio, so
+  that walk stays dry (10-year plan, fix 4). The game room now opens off the lounge.
 - **A bigger house.** Built-up is 4,726 sq.ft, 7% under the duplex, and carpet 4,286 sq.ft, 8% under. The compact's brief
   asked for 25% under; the rule check now asks for 5%, because the built-in porch, the roof service room and the long
   studio add floor.
@@ -351,7 +472,7 @@ Rooms that changed against the compact (sq.ft):
 | Kitchen (south-east, one room) | 18'-9" × 7'-10½" · 148 | open 106 + closed 72 |
 | Dining | 18'-10½" × 8'-0" · 151 | 207 |
 | Store · Utility · Wash Area | 47 · 36 · 37 | 37 · 46 · — |
-| Outside Wash (open, not in the carpet area) | 49 | — |
+| Kitchen Yard (open, on the ground, not in the carpet area) | 138 | — |
 | Common Bath · Linen Store | 42 · 26 | 35 · 35 |
 | Bedroom Lobby · Upper Lobby | — · — (now part of the family hall and the lounge) | 73 · 73 |
 | Master Bedroom · Dressing · Bath | 227 · 74 · 73 | 162 · 97 · 108 |
@@ -376,7 +497,7 @@ Rooms that changed against the compact (sq.ft):
 | Kerala clay-tile roof round the ground floor (≈ 650 sq.ft) | — | 2.3–3.3 |
 | Car shed: four steel posts, tiled roof, criss-cross pavers | — | 1.3–2.0 |
 | Solar PV, after subsidy (5 kW compact, 4 kW lite) | 2.3–2.8 | 1.7–2.1 |
-| OTS works → courtyard: priced with glass walls, not yet re-priced for the rain funnel and bar railing; waterproofing, drain | 0.8–1.5 | 3.7–5.4 |
+| OTS works → courtyard: priced with glass walls, not yet re-priced for the raised skylight and bar railing; waterproofing, drain | 0.8–1.5 | 3.7–5.4 |
 | Parents' bath: tub out, seat and grab bars in | — | −0.3 to −0.8 |
 | Site works (the compact's, minus the pond) | 47.5–67 | 46.5–65.5 |
 | **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.74–2.15 Cr** |
@@ -433,7 +554,9 @@ still prices the layout before the courtyard round: the guest bedroom, the skyli
   highest in the south-west.
 - **Bedroom 3** is in the west, good for children or study. Its bed sleeps head-to-south, like every bed in the house.
 - **Tulsi maadam** is outdoors in the east.
-- **Outside bath:** in the plot's north-west, the Vastu-preferred place for a toilet.
+- **Outside bath:** in the plot's north-west, the Vastu-preferred place for a toilet, now beside the house.
+- **Outer utilities:** fire (kitchen yard, adupu, cylinders) in the south-east and south; water out, toilets and
+  laundry in the north-west; nothing wet left in the north-east.
 - **North-east upstairs:** the front of the long work studio, under a light deck, with wide north and east windows. The
   south-west stays the tallest part of the house.
 
@@ -459,9 +582,9 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Courtyard](assets/images/compact-duplex-lite-detail-courtyard.png) | ![Oonjal hall](assets/images/compact-duplex-lite-detail-oonjal-hall.png) |
 | **Paintings: fresco, Tanjore, elephant procession** | **Kitchen: breakfast counter open to the dining** |
 | ![Paintings](assets/images/compact-duplex-lite-detail-paintings-family.png) | ![Kitchen and dining](assets/images/compact-duplex-lite-detail-kitchen.png) |
-| **Inside stair on the south side** | **Outside bath, plot north-west** |
+| **Inside stair on the south side** | **Outside bath (old picture, from before it moved in beside the house)** |
 | ![Stair](assets/images/compact-duplex-lite-detail-stair.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
-| **Through the main door: the lamp and the kolam panel, the arch to the right** | **Outside wash: dish counter and cleaning trough, the plain thinnai beyond** |
+| **Through the main door: the lamp and the kolam panel, the arch to the right** | **Old picture: the dish wash on the thinnai, now moved to the kitchen yard** |
 | ![Foyer](assets/images/compact-duplex-lite-detail-foyer.png) | ![Outside wash](assets/images/compact-duplex-lite-detail-outside-wash.png) |
 | **Master suite: bedroom, dressing room, bath, the stair open to the lounge** | **Master bedroom: the thinnai under the west window** |
 | ![Master suite](assets/images/compact-duplex-lite-detail-master-suite.png) | ![Window seat](assets/images/compact-duplex-lite-detail-window-seat.png) |
@@ -473,7 +596,7 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Balcony](assets/images/compact-duplex-lite-detail-balcony.png) | ![Bedroom 3](assets/images/compact-duplex-lite-detail-bedroom3.png) |
 | **Step-free parents' bath** | **Service room on the roof** |
 | ![Parents' bath](assets/images/compact-duplex-lite-detail-parents-bath.png) | ![Service room](assets/images/compact-duplex-lite-detail-service-room.png) |
-| **Floors lifted apart** | **Rain funnel in the roof, seen from the terrace** |
+| **Floors lifted apart** | **Courtyard opening in the roof (old picture: the rain funnel, now a raised skylight)** |
 | ![Exploded stack](assets/images/compact-duplex-lite-all-iso.png) | ![Rain funnel](assets/images/compact-duplex-lite-detail-rain-funnel.png) |
 
 ## Walk through, 3D model, 3D print
@@ -502,14 +625,14 @@ Three buttons at the top right of the viewer:
 | --- | --- |
 | `compact-duplex-lite-1to100-ground.stl`: plinth, steps, elephants, the tiled roof and the ground floor | 212 × 180 × 40 |
 | `compact-duplex-lite-1to100-first.stl` | 178 × 143 × 40 |
-| `compact-duplex-lite-1to100-terrace.stl`: stair cabin, service room with the tanks and solar on top, pergola, rain funnel | 180 × 145 × 67 |
+| `compact-duplex-lite-1to100-terrace.stl`: stair cabin, service room with the tanks and solar on top, pergola, courtyard skylight | 180 × 145 × 67 |
 
 Printing notes:
 
 - **Size:** each floor fits a 220 mm printer bed; the ground floor, with its tiled eave, only just. For 1:50, scale to
   200% in the slicer; each floor is then about 420 mm long and needs a large printer or a print shop.
-- **What prints:** doors and windows come out as open holes, and the courtyard as an open well under the rain funnel,
-  which hangs about 6 mm below the terrace print and drops into the first floor's void. Glass, the garden, the
+- **What prints:** doors and windows come out as open holes, and the courtyard as an open well under the skylight's
+  cap, which stands on posts above the terrace print. Glass, the garden, the
   palms, the car shed and the compound wall are left out.
 - **Supports:** the tiled eave and the first floor's edge beams over the portico hang free, so turn on supports.
 - **Fine parts:** chair legs and thin bars are under 1 mm at 1:100, and the slicer drops what it can't print.
@@ -523,7 +646,7 @@ Printing notes:
 - **Bedrooms:**
   - three bedrooms (two on the ground floor), the master across bedroom 2 and its wardrobe, in the south-west;
   - the master's dressing room joins the lounge, the bedroom and the bath, with the basins in it and no upper lobby;
-  - bedroom 3 opens off the suite 2 wardrobe only and fits a queen bed with clearances;
+  - bedroom 3 has its own door off the family hall, not through the parents' dressing lobby, and fits a queen bed with clearances;
   - every bed sleeps head-to-south.
 - **Parents' bath:** no tub, a shower seat, at least two grab bars, and a door of at least 900 mm.
 - **Kitchen:**
@@ -535,11 +658,12 @@ Printing notes:
 - **Courtyard and halls:**
   - the courtyard is at the centre (Brahmasthan), wrapped by the family hall with no wall between;
   - the first-floor void and the roof opening stack exactly on it, with no glass: a bar railing of guard height on every
-    edge of the void, and a funnel in the roof whose centred neck is at most half the opening, over a kerbed rain bed;
+    edge of the void, and a raised skylight whose cap overhangs at least as far as it rises (rain at 45° stays out), with open sides big enough to vent, over a centred cleaning drain;
+  - every door onto the studio terrace and its handwash are under the covered walk, and no planter blocks it;
   - the oonjal hall opens to the family hall by an opening at least 8' wide and holds the oonjal;
   - the pooja opens off the oonjal hall only, in the north-east, with its altar on the east wall;
   - the main door is at least 5' wide and its arch to the family hall at least 4', off the door's centre line;
-  - the thinnai holds only its pillars, and the service door opens onto the outside wash with its dish counter and
+  - the thinnai holds only its pillars, and the service door opens onto the thinnai; the kitchen yard lies south of it on the ground, with a jali across its front, a lean-to over the dish counter and
     cleaning trough.
 - **Stair:**
   - it is inside the house, in the south zone, stacked on all three floors, and no outside stair is left;
@@ -551,9 +675,14 @@ Printing notes:
 - **Common toilets:** the men's and ladies' baths each open off the studio terrace only, the men's has a urinal, and
   a shared handwash stands on the terrace. The ground-floor common bath is reached from the family hall through the
   guest lobby.
-- **Outside bath:** it is in the plot's north-west beside the septic tank, as in the duplex, and clears the NBC bath
-  minimum.
-- **Daylight:** every habitable room and the kitchen have windows, rooflights or the courtyard's funnel neck of at least 1/10
+- **Outside bath:** it is in the plot's north-west, within 4' of the house and 15' of the septic tank, and clears the NBC
+  bath minimum.
+- **Outer utilities:** the dish wash, trough, gas cage, grinding stone, vessel rack, adupu, drying platform and compost
+  bin all stand south of the house; the washing place, the boiler and the clothes lines stand north-west, behind it;
+  nothing for washing or drying stands in front; the laundry door leads from the wash area out the back; kitchen drains
+  stay on the kitchen side and run from the grease trap to the banana pit, more than 15 m from the septic tank; the soil
+  line stays behind the house, ends at the septic tank and has an inspection chamber at every bend.
+- **Daylight:** every habitable room and the kitchen have windows, rooflights or the courtyard's skylight of at least 1/10
   of the floor.
 - **Outdoors:** the tulsi maadam stands outdoors in the east, and there is no pond.
 - **Chettinad finish:**
@@ -562,9 +691,21 @@ Printing notes:
   - a kolam lies at the main door;
   - the elephant pair stands on the ground at the entrance and faces the street;
   - the front and back walls each carry a peacock and an elephant relief.
+- **Household items:** a fan in every room people use (none over the hob or the courtyard), an AC in every bedroom with
+  its outdoor unit outside the walls and off the front, almirahs, the kitchen and store appliances, a bucket and geyser
+  at every shower, a scooter and cycle under the car shed, curtains on every bedroom window, and nothing on the floor in
+  a door's swing.
+- **Simulations:** the sun stands where it should at noon in March, June, September and December, and in the east in the
+  morning and the west in the afternoon; every roof and open terrace drains to an outlet that doesn't come down the
+  street face and no outlet is overloaded in a 100 mm/hr storm; the water uses add up to 135 L a person; the tanks hold
+  over three days; every issue a simulation finds names a real room and carries its cause and fix.
+- **Day in the life and damp:** every member of the family gets from each activity to the next, the day has no gaps,
+  the grandparents never climb the stair, the dinner table seats everyone, the studio under the terrace garden shows
+  as high damp risk, the maintenance calendar covers the tanks, the septic tank, the terrace waterproofing, the
+  outside paint and termites, and `ISSUES.md` matches the simulations.
 - **Room list and sizes:**
   - the room list is the duplex's, minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the wash
-    area, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room;
+    area, the kitchen yard, the kitchen garden, the laundry court, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room;
   - only the rooms this brief enlarged may be bigger than in the duplex;
   - the house is still at least 5% smaller than the duplex.
 
@@ -577,5 +718,8 @@ The check prints the schedule side by side with the compact.
 | `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-lite`](../viewer/?plan=compact-duplex-lite) |
 | `plan.js` | Plot, rooms, doors, windows, furniture and art, the dog-legged stair, the Chettinad `THEME`, derived geometry and the viewer's `SITE` block |
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
+| `sim.js` | Sun and heat, rain and drainage, airflow, water, day-in-the-life and damp simulations, their assumptions and the maintenance calendar (the viewer's Simulate panel) |
+| `sim-report.mjs` | Writes `ISSUES.md` from the simulations (`npm run sim:issues`) |
+| `ISSUES.md` | Every issue the simulations found, with its fix, and the maintenance calendar |
 | `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
 | `assets/images/` | The renders above |
