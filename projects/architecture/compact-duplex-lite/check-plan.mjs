@@ -366,6 +366,40 @@ for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < 
   for (const d of drains.filter(d => d.kind === 'soil' && d.pts.length > 3)) for (const p of d.pts.slice(1, -2)) assert.ok(chambers.some(c => near(p, c)), `no inspection chamber at the bend ${p}`);
   assert.ok(Math.hypot(pit.x - septic.x, pit.y - septic.y) > 50, 'the banana pit is too close to the septic tank'); }
 
+// 17. A house 10 years lived in (10-year plan, M3): everyday household items, all flagged `lived`, where a family puts them;
+// none stands in a door's swing.
+{ const H = P.FURNITURE.filter(f => f.lived), inRoom = (f, id) => { const r = roomById[id]; return f.level === r.level && r.rects.some(([a, b, c, d]) => f.x > a && f.x < c && f.y > b && f.y < d); };
+  const has = (t, id) => H.some(f => f.t === t && inRoom(f, id));
+  for (const id of ['hall', 'family', 'dining', 'bed2_bed', 'bed3_bed', 'master_bed', 'lounge', 'studio', 'game']) assert.ok(has('ceilingFan', id), `no ceiling fan in ${id}`);
+  assert.ok(!H.some(f => f.t === 'ceilingFan' && (inRoom(f, 'kitchen') || inRoom(f, 'courtyard') || inRoom(f, 'ots'))), 'a ceiling fan over the hob or the courtyard');
+  for (const id of ['bed2_bed', 'bed3_bed', 'master_bed']) assert.ok(has('acIndoor', id), `no AC in ${id}`);
+  const indoor = H.filter(f => f.t === 'acIndoor'), outdoor = H.filter(f => f.t === 'acOutdoor');
+  assert.equal(outdoor.length, indoor.length, 'every AC indoor unit needs its outdoor unit');
+  for (const f of outdoor) {
+    assert.ok(!P.ROOMS.some(r => !r.outdoor && inRoom(f, r.id)), `an AC outdoor unit at ${f.x},${f.y} is inside a room`);
+    assert.ok(f.y < P.BLOCK[3] - 1, `an AC outdoor unit at ${f.x},${f.y} is on the front of the house`);
+  }
+  for (const id of ['bed2_bed', 'bed3_bed']) assert.ok(has('almirah', id), `no almirah in ${id}`);
+  for (const t of ['wetGrinder', 'mixie', 'roPurifier', 'riceDrum']) assert.ok(has(t, 'kitchen'), `no ${t} in the kitchen`);
+  assert.ok(has('chestFreezer', 'store') && has('inverter', 'utility'), 'no freezer in the store or inverter in the utility');
+  for (const id of baths.filter(id => P.FURNITURE.some(f => f.t === 'shower' && inRoom(f, id))))
+    assert.ok(has('bucket', id) && (has('geyser', id) || id === 'worker_bath'), `${id} has no bucket or geyser`);
+  const shed = P.FURNITURE.find(f => f.t === 'carport'), under = f => Math.abs(f.x - shed.x) < shed.w / 2 && Math.abs(f.y - shed.y) < shed.d / 2;
+  assert.ok(H.some(f => f.t === 'twoWheeler' && under(f)) && H.some(f => f.t === 'cycle' && under(f)), 'no scooter and cycle under the car shed');
+  for (const w of P.WINDOWS) { const sp = P.openingSpan(w); for (const id of [sp?.iv.plus, sp?.iv.minus].filter(id => ['bed2_bed', 'bed3_bed', 'master_bed'].includes(id)))
+    assert.ok(H.some(f => f.t === 'curtain' && f.room === id && f.level === (w.level ?? 0) && Math.hypot(f.x - w.x, f.y - w.y) < 1), `a ${id} window at ${w.x},${w.y} has no curtain`); }
+  // floor-standing items stay out of every door's swing (a square of the leaf's width on the side it opens to)
+  const floorItems = H.filter(f => ['almirah', 'riceDrum', 'chestFreezer', 'inverter', 'bucket', 'twoWheeler', 'cycle', 'acOutdoor', 'plant'].includes(f.t) && !f.lift);
+  for (const d of P.DOORS.filter(d => d.type === 'single' || d.type === 'double')) {
+    const sp = P.openingSpan(d); if (!sp || !d.into) continue;
+    const k = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'double' ? d.w / 2 : d.w;
+    const [lo, hi] = [sp.c, sp.c + k * leaf].sort((a, b) => a - b);
+    for (const f of floorItems.filter(f => f.level === (d.level ?? 0))) {
+      const [u, v] = sp.axis === 'h' ? [f.x, f.y] : [f.y, f.x];
+      assert.ok(!(u > sp.s && u < sp.e && v > lo && v < hi), `${f.t} at ${f.x},${f.y} stands in the swing of ${d.name || 'a door'} at ${d.x},${d.y}`);
+    }
+  } }
+
 // 15. Lite: the duplex rooms minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the south-east
 // kitchen, the guest lobby, the ground-floor courtyard, the oonjal hall and the roof service room; every duplex room no
 // bigger than in the duplex; each room big enough to work.

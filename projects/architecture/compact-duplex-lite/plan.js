@@ -1160,3 +1160,56 @@ export const SITE = (() => {
     lamps: ['hall', 'family', 'dining', 'kitchen', 'foyer', 'sitout', 'oonjal', 'pooja', 'bed2_bed', 'bed3_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
   };
 })();
+
+// ═══════════════════════ A HOUSE 10 YEARS LIVED IN (10-year plan, M3) ═══════════════════════
+// Everyday household items, each flagged `lived` so the viewer can show or hide them as one layer ("Household items").
+// Wall-hung pieces sit with their back on the wall face: centre = wall line + 0.375 + depth / 2.
+const LIVED_ROOMS = ['bed2_bed', 'bed3_bed', 'master_bed', 'studio', 'hall', 'lounge', 'dining', 'game'];   // rooms that get curtains
+export const HOUSEHOLD = (() => {
+  const L0 = o => ({ level: 0, lived: true, ...o }), L1 = o => ({ level: 1, lived: true, ...o }), out = o => ({ level: 0, lift: -FFL, lived: true, ...o });
+  const items = [
+    // ceiling fans: every room people sit or sleep in (none in the kitchen, where they blow out the flame)
+    ...[[46.4, 40.2], [26.25, 31.5], [37.1, 21.5], [9.75, 33.25], [7, 6.2], [24.5, 7], [49.4, 13.5], [-3.5, 88]].map(([x, y]) => L0({ t: 'ceilingFan', x, y })),
+    ...[[9, 6.2], [30.4, 31.5], [37.1, 21.5], [49.4, 25.4], [49.4, 38.2], [27.6, 7.5]].map(([x, y]) => L1({ t: 'ceilingFan', x, y })),
+    // split ACs added over the years: indoor units over the bed heads, outdoor units on the back and north walls
+    L0({ t: 'acIndoor', x: 0.75, y: 6.2, rot: 90 }), L0({ t: 'acIndoor', x: 20.25, y: 7.6, rot: 90 }),
+    L1({ t: 'acIndoor', x: 0.75, y: 6.2, rot: 90 }), L1({ t: 'acIndoor', x: 56.75, y: 32.2, rot: 270 }), L1({ t: 'acIndoor', x: 34.25, y: 9.6, rot: 270 }),
+    out({ t: 'acOutdoor', x: 11, y: -1.1, rot: 180 }), out({ t: 'acOutdoor', x: 26.6, y: -1.1, rot: 180 }),
+    L1({ t: 'acOutdoor', x: 13.4, y: -1, rot: 180, bracket: true }), L1({ t: 'acOutdoor', x: 27, y: -1, rot: 180, bracket: true }),
+    L1({ t: 'acOutdoor', x: 58.5, y: 32.2, rot: 90, bracket: true }),
+    // bedrooms: a steel almirah beside the wardrobe
+    L0({ t: 'almirah', x: 9.1, y: 11.33, rot: 180 }), L0({ t: 'almirah', x: 33.4, y: 12.45, rot: 180 }),
+    // kitchen and store: wet grinder and mixie on the breakfast counter, RO purifier over the sink, rice drum, a chest freezer
+    L0({ t: 'wetGrinder', x: 12.8, y: 38.75, lift: 2.94 }), L0({ t: 'mixie', x: 11.3, y: 38.9, lift: 2.94 }),
+    L0({ t: 'roPurifier', x: 2, y: 45.35, rot: 180 }), L0({ t: 'riceDrum', x: 18.6, y: 38.7 }),
+    L0({ t: 'chestFreezer', x: 43, y: 4, rot: 90 }),
+    L0({ t: 'wallClock', x: 46.5, y: 32.7 }), L0({ t: 'wallClock', x: 18.5, y: 37.95 }),
+    // inverter and battery for power cuts, in the utility
+    L0({ t: 'inverter', x: 40.5, y: 8.3, rot: 270 }),
+    // baths: a bucket and mug at every shower, a geyser on the wall (the roof solar heater does not cover winter mornings)
+    ...[[5.4, 16.6], [33.3, 1.4], [55.6, 1.2], [37.9, 12.9], [-12.9, 83.4]].map(([x, y]) => L0({ t: 'bucket', x, y })),
+    out({ t: 'bucket', x: 66.6, y: -9.6, lift: 0 }),
+    ...[[4.9, 17], [36.6, 1.3]].map(([x, y]) => L1({ t: 'bucket', x, y })),
+    L0({ t: 'geyser', x: 0.95, y: 19.8, rot: 90 }), L0({ t: 'geyser', x: 34.05, y: 2.6, rot: 270 }), L0({ t: 'geyser', x: 55, y: 0.95 }),
+    L0({ t: 'geyser', x: 66.6, y: -10.05 }),
+    L1({ t: 'geyser', x: 4.9, y: 20.175, rot: 180 }), L1({ t: 'geyser', x: 36.6, y: 0.95 }),
+    // outside: a scooter and a cycle under the car shed, a DTH dish on the service room roof, pots on the balcony
+    out({ t: 'twoWheeler', x: 6.6, y: 58 }), out({ t: 'cycle', x: 13.6, y: 58 }),
+    { level: 2, lift: 10.6, lived: true, t: 'dthDish', x: 1.6, y: 9.5, rot: 270 },
+    L1({ t: 'plant', x: 20.4, y: 38.4, s: 0.9 }), L1({ t: 'plant', x: 40.3, y: 38.4, s: 0.9 }),
+  ];
+  // curtains on every window of the rooms people live in, on the room side of the wall
+  for (const w of WINDOWS) {
+    const sp = openingSpan(w);
+    if (!sp) continue;
+    for (const side of ['plus', 'minus']) {
+      if (!LIVED_ROOMS.includes(sp.iv[side])) continue;
+      const k = side === 'plus' ? 1 : -1, d = 0.5 * k;
+      items.push(sp.axis === 'h'
+        ? { level: lvl(w), lived: true, t: 'curtain', x: w.x, y: sp.c + d, w: w.w, sill: w.sill ?? 2.5, head: w.head ?? 7, rot: k > 0 ? 0 : 180, room: sp.iv[side] }
+        : { level: lvl(w), lived: true, t: 'curtain', x: sp.c + d, y: w.y, w: w.w, sill: w.sill ?? 2.5, head: w.head ?? 7, rot: k > 0 ? 90 : 270, room: sp.iv[side] });
+    }
+  }
+  return items;
+})();
+FURNITURE.push(...HOUSEHOLD);

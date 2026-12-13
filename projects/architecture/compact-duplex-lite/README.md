@@ -307,6 +307,24 @@ opposite corners, with the whole house between them.
 - **North-east kept clear:** the washing place, its tank and the drying line left the sump-corner yard; the wash store
   is now the tool store.
 
+### 15. Furnished as a home 10 years lived in (10-year plan, M3)
+
+Every room carries the everyday things a family adds over the years, on the **Household items** layer (left panel,
+Layers), so the clean plan is one click away:
+
+- **Every room people use:** ceiling fans (none in the kitchen, where they blow out the flame), curtains on the windows
+  of the bedrooms, halls, lounge, studio and game room, wall clocks.
+- **Bedrooms:** split ACs over the bed heads, with the outdoor units on the back and north walls, never on the front;
+  a steel almirah beside the wardrobe.
+- **Kitchen and store:** wet grinder and mixie on the breakfast counter, RO purifier over the sink, rice drum, chest
+  freezer in the store.
+- **Utility and baths:** inverter and battery for power cuts; a bucket and mug at every shower and a geyser on the wall
+  for winter mornings, when the roof solar heater falls short.
+- **Outside:** a scooter and a cycle under the car shed, a DTH dish on the service room roof, pots on the balcony.
+
+The rule check makes sure each of these is where it belongs and that nothing that stands on the floor is in a door's
+swing.
+
 ## Trade-offs to know
 
 - **The kitchen yard is a few steps down.** Vessels go down from the thinnai to wash, which is easy for most but
@@ -584,6 +602,10 @@ Printing notes:
   - a kolam lies at the main door;
   - the elephant pair stands on the ground at the entrance and faces the street;
   - the front and back walls each carry a peacock and an elephant relief.
+- **Household items:** a fan in every room people use (none over the hob or the courtyard), an AC in every bedroom with
+  its outdoor unit outside the walls and off the front, almirahs, the kitchen and store appliances, a bucket and geyser
+  at every shower, a scooter and cycle under the car shed, curtains on every bedroom window, and nothing on the floor in
+  a door's swing.
 - **Room list and sizes:**
   - the room list is the duplex's, minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the wash
     area, the kitchen yard, the kitchen garden, the laundry court, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room;

@@ -953,7 +953,7 @@ const F = {
   // Clay-tile lean-to: wall plate along the back (-z) at h, falls `drop` to a beam on steel posts along the front (+z).
   leanTo(g, { w, d, h = 8, drop = 1.2 }) {
     const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3;
-    for (let i = 0; i < n; i++) tall(g, 0.25, h - drop, 0.25, -w / 2 + 0.2 + i * (w - 0.4) / (n - 1), 0, zf, M.door, UNIT_CYL);
+    for (let i = 0; i < n; i++) tall(g, 0.15, h - drop, 0.15, -w / 2 + 0.2 + i * (w - 0.4) / (n - 1), 0, zf, M.door, UNIT_CYL);
     tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, M.door);
     tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, M.door);
     const slope = Math.hypot(d, drop), mat = M.tile.clone();
@@ -996,6 +996,66 @@ const F = {
     box(g, 5, 2.5, 2.5, 0, 0, 0, M.plinth);
     box(g, 0.2, 2.5, 2.5, 0, 0, 0, M.stepSide);
     for (const x of [-1.25, 1.25]) box(g, 2.3, 0.15, 2.4, x, 2.5, 0, M.woodMid);
+  },
+  // ---- household items (10 years lived in): wall-hung pieces have their back at z = -depth / 2 ----
+  ceilingFan(g) {                                       // downrod from the ceiling, motor, three blades
+    const y = WALL_H - 1.7;
+    tall(g, 0.05, 1.5, 0.05, 0, y + 0.2, 0, M.metal, UNIT_CYL);
+    tall(g, 0.4, 0.35, 0.4, 0, y, 0, M.woodLight, UNIT_CYL);
+    for (let i = 0; i < 3; i++) { const a = i * 2 * Math.PI / 3; tall(g, 2.3, 0.04, 0.45, Math.cos(a) * 1.45, y + 0.12, -Math.sin(a) * 1.45, M.woodLight).rotation.y = a; }
+  },
+  acIndoor(g, { y0 = 7.3 }) {                           // split AC indoor unit high on the wall
+    tall(g, 2.8, 0.95, 0.7, 0, y0, 0, M.porcelain);
+    tall(g, 2.4, 0.06, 0.05, 0, y0 + 0.12, 0.35, M.screen);
+  },
+  acOutdoor(g, { bracket = false }) {                    // condenser on a stand, or on wall brackets upstairs
+    const y0 = bracket ? 1.0 : 0.4;
+    for (const x of [-0.9, 0.9]) box(g, 0.12, bracket ? 0.12 : y0, 1.0, x, bracket ? y0 - 0.12 : 0, 0, M.metal);
+    rbox(g, 2.6, 1.9, 1.0, 0.05, 0, y0, 0, M.porcelain);
+    add(g, cached('acGrille', () => new THREE.CylinderGeometry(0.62, 0.62, 0.04, 24).rotateX(Math.PI / 2)), M.screen, -0.35, y0 + 0.95, 0.51);
+  },
+  almirah(g, { w = 3, d = 1.8 }) {                      // steel almirah
+    tall(g, w, 6.5, d, 0, 0, 0, M.metal);
+    tall(g, 0.03, 6.1, 0.03, 0, 0.2, d / 2 + 0.01, M.screen);
+  },
+  wetGrinder(g) { box(g, 1.1, 0.35, 1.0, 0, 0, 0, M.porcelain); cyl(g, 0.42, 0.38, 0.8, 0, 0.35, 0, M.metal, 18); },
+  mixie(g) { box(g, 0.6, 0.55, 0.6, 0, 0, 0, M.porcelain); cyl(g, 0.22, 0.18, 0.6, 0, 0.55, 0, M.glass, 14); },
+  roPurifier(g, { y0 = 4.6 }) { tall(g, 1.1, 1.6, 0.5, 0, y0, 0, M.porcelain); cyl(g, 0.04, 0.04, 0.3, 0.3, y0 - 0.3, 0.2, M.metal, 8); },
+  riceDrum(g) { cyl(g, 0.8, 0.8, 2.2, 0, 0, 0, M.metal, 20); cyl(g, 0.82, 0.82, 0.1, 0, 2.2, 0, M.brass, 20); },
+  chestFreezer(g) { rbox(g, 3.6, 2.8, 2.2, 0.08, 0, 0, 0, M.porcelain); box(g, 3.2, 0.05, 0.08, 0, 2.6, 1.1, M.screen); },
+  wallClock(g, { y0 = 6.6 }) { add(g, cached('clock', () => new THREE.CylinderGeometry(0.5, 0.5, 0.08, 24).rotateX(Math.PI / 2)), M.porcelain, 0, y0, 0); },
+  inverter(g) { box(g, 1.3, 0.9, 0.8, 0, 0, 0, M.screen); box(g, 1.2, 1.5, 0.6, 0, 0.9, 0, M.porcelain); },
+  bucket(g) {
+    cyl(g, 0.48, 0.38, 1.0, 0, 0, 0, M.play, 18);
+    cyl(g, 0.4, 0.4, 0.02, 0, 0.92, 0, M.water, 18);
+    cyl(g, 0.2, 0.18, 0.4, 0.8, 0, 0, M.play, 12);
+  },
+  geyser(g, { y0 = 6.2 }) { tall(g, 0.55, 1.7, 0.55, 0, y0, 0, M.porcelain, UNIT_CYL); },
+  twoWheeler(g) {                                       // scooter, front to +z
+    const wheel = cached('scooterWheel', () => new THREE.CylinderGeometry(0.75, 0.75, 0.35, 18).rotateZ(Math.PI / 2));
+    for (const z of [-1.9, 1.9]) add(g, wheel, M.tyre, 0, 0.75, z);
+    rbox(g, 1.8, 1.4, 3.6, 0.3, 0, 0.9, -0.4, M.carBody);
+    box(g, 1.2, 0.3, 1.8, 0, 2.3, -0.8, M.fabricDark);
+    box(g, 0.5, 2.4, 0.5, 0, 0.9, 1.6, M.carBody);
+    box(g, 2.2, 0.12, 0.15, 0, 3.4, 1.6, M.metal);
+  },
+  cycle(g) {                                            // bicycle, front to +z
+    const wheel = cached('cycleWheel', () => new THREE.TorusGeometry(1.1, 0.06, 6, 24).rotateY(Math.PI / 2));
+    for (const z of [-1.7, 1.7]) add(g, wheel, M.tyre, 0, 1.1, z);
+    box(g, 0.1, 0.1, 3.0, 0, 2.0, 0, M.carBody);
+    box(g, 0.1, 1.3, 0.1, 0, 1.1, -0.6, M.carBody);
+    box(g, 0.4, 0.12, 0.8, 0, 2.5, -0.6, M.fabricDark);
+    box(g, 1.6, 0.08, 0.1, 0, 3.0, 1.5, M.metal);
+  },
+  dthDish(g) {
+    cyl(g, 0.06, 0.06, 2.2, 0, 0, 0, M.metal, 8);
+    const d = add(g, cached('dish', () => new THREE.SphereGeometry(1.2, 20, 8, 0, Math.PI * 2, 0, 0.6)), M.porcelain, 0, 2.4, 0);
+    d.rotation.x = Math.PI / 2 + 0.6; d.scale.set(1, 0.35, 1);
+  },
+  curtain(g, { w, sill = 2.5, head = 7 }) {             // rod over the window, two panels drawn back to its sides
+    const bottom = Math.max(0.3, sill - 0.6), top = head + 0.35;
+    tall(g, w + 1.6, 0.06, 0.06, 0, top, -0.05, M.metal);
+    for (const k of [-1, 1]) tall(g, 0.7, top - bottom, 0.15, k * (w / 2 + 0.3), bottom, 0, M.linenGrey);
   },
   boiler(g) {                                           // wood-fired water boiler: drum on a brick firebox, flue, tap at the front
     box(g, 2.2, 1.6, 2.2, 0, 0, 0, M.plinth);
@@ -1097,7 +1157,7 @@ class Viewer {
     this.view = 'plan3d';
     this.selected = null;
     this.hovered = null;
-    this.layers = { labels: true, furniture: true, openings: true, dims: true, vastu: false, site: true, roof: false };
+    this.layers = { labels: true, furniture: true, household: true, openings: true, dims: true, vastu: false, site: true, roof: false };
     this.floorMeshes = [];
     this.wallMeshes = [];
     this.overlays = new Map();
@@ -1163,7 +1223,7 @@ class Viewer {
       const root = this.group(`level-${L.id}`);
       const sub = (name, lines = false) => { const g = this.group(name, root); g.userData.lines = lines; return g; };
       return { ...L, root, floors: sub('floors'), walls: sub('walls'), openings: sub('openings', true), arch: sub('arch', true),
-        stairs: sub('stairs', true), furniture: sub('furniture', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps') };
+        stairs: sub('stairs', true), furniture: sub('furniture', true), household: sub('household', true), aged: sub('aged', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps') };
     });
     this.buildSite();
     for (const L of this.levels) {
@@ -1175,7 +1235,7 @@ class Viewer {
     this.buildConcrete(); this.buildDims(); this.buildVastu();
     if (SITE.roof) this.buildRoof();
     const apart = new Set([...CUTS.flat().map(c => c.m), ...this.floorMeshes, ...this.wallMeshes]);
-    for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture, L.art])])
+    for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture, L.household, L.aged, L.art])])
       mergeStatic(g, apart);
   }
 
@@ -1464,7 +1524,7 @@ class Viewer {
       if (f.lift >= WALL_H) g.traverse(m => m.isMesh && CUTS[L.id].push({ m, y0: 0, y1: f.lift, whole: true }));   // on a roof: above any plan cut
       g.position.set(wx(f.x), L.ffl + (f.lift || 0), wz(f.y));
       g.rotation.y = (f.rot || 0) * DEG;
-      (architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture).add(g);
+      (f.lived ? L.household : f.aged ? L.aged : architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture).add(g);
     }
   }
 
@@ -1746,6 +1806,8 @@ class Viewer {
       L.labels.visible = this.layers.labels && (whole || stack || L.id === active);
       L.labels.traverse(o => { if (o.material) { o.material.depthTest = !flatView; o.renderOrder = flatView ? 8 : 2; } });
       L.furniture.visible = this.layers.furniture;
+      L.household.visible = this.layers.furniture && this.layers.household;
+      L.aged.visible = this.layers.furniture && this.layers.household && !!this.tenYears;
       L.art.visible = this.layers.furniture && cut >= WALL_H;   // wall art only where the walls stand full height, never over a cut
       L.openings.visible = this.layers.openings;
       L.lamps.visible = !this.cadOn;
@@ -2051,6 +2113,7 @@ class Viewer {
     $('floor-switch').innerHTML = LEVELS.map(L => `<button data-floor="${L.id}">${L.short}</button>`).join('') + '<button data-floor="all">Stack</button>';
     $('floor-switch').title = `Keys ${LEVELS.map(L => L.key.toUpperCase()).join(' / ')} / E`;
     $('roof-tog').hidden = !SITE.roof;
+    $('household-tog').hidden = !P.FURNITURE.some(f => f.lived);
     document.querySelector('#views [data-view="site"]').hidden = !VIEWS.site;
 
     const total = LEVELS.reduce((s, L) => s + P.carpet(L.id), 0), lv = LEVELS.slice(0, 2);
