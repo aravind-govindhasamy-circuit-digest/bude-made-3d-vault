@@ -1322,7 +1322,12 @@ class Viewer {
     this.sim = S.SIMS.some(s => s.id === id) ? id : null;
     this.simRes ??= S.runAll();
     document.querySelectorAll('#sim-pick button').forEach(b => b.classList.toggle('on', b.dataset.sim === (this.sim || 'off')));
-    document.getElementById('sim-sun').hidden = this.sim !== 'heat';
+    const hr = document.getElementById('sim-hour');
+    document.getElementById('sim-sun').hidden = !['heat', 'day'].includes(this.sim);
+    document.getElementById('sim-month-l').hidden = this.sim !== 'heat';
+    [hr.min, hr.max] = this.sim === 'day' ? [5, 23] : [6, 18];
+    if (Number(hr.value) > Number(hr.max)) hr.value = hr.max;
+    hr.dispatchEvent(new Event('sync'));
     if (this.sim === 'heat' && was !== 'heat') { this.lightBefore = this.light; this.setLight('sun'); }
     if (was === 'heat' && this.sim !== 'heat') this.setLight(this.lightBefore || 'studio');
     this.drawSim();
@@ -1360,6 +1365,19 @@ class Viewer {
     } else if (id === 'rain') {
       for (const r of R.rows) for (const room of r.roofs) wash(room, 0x2b7bd6, 0.3);
       head = `<p class="note">Blue: roofs that drain to the downpipes (${P.DOWNPIPES.length} outlets).</p>`;
+    } else if (id === 'day') {
+      const max = Math.max(...Object.values(R.footfall)), at = S.whereAt(R, hour * 60), seen = {};
+      for (const [room, n] of Object.entries(R.footfall)) wash(room, mix(0xfff0b3, 0xd7301f, n / max), 0.2 + 0.45 * n / max);
+      for (const p of at.filter(p => p.room)) {
+        const r = roomById[p.room], L = this.levels[r.level], [cx, cy] = P.roomCentroid(r), k = seen[p.room] = (seen[p.room] || 0) + 1;
+        const m = new THREE.Mesh(cached('simPerson', () => new THREE.SphereGeometry(0.9, 16, 12)), new THREE.MeshBasicMaterial({ color: p.color }));
+        m.position.set(wx(cx + (k - 1) * 2.2 - 1), L.ffl + 3, wz(cy)); m.userData.keep = m.userData.pin = true; m.renderOrder = 4; L.sim.add(m);
+      }
+      head = `<p class="note">${fmtHour(hour)}: where everyone is. The wash shows how often each room is walked through in a day.</p>`
+        + `<ul class="sim-now">${at.map(p => `<li><span><i style="background:#${p.color.toString(16).padStart(6, '0')}"></i>${esc(p.name)}</span><b>${p.room ? esc(roomById[p.room].name) : 'out'}</b></li>`).join('')}</ul>`;
+    } else if (id === 'damp') {
+      for (const r of R.rows) wash(r.id, { high: 0xd7301f, medium: 0xf0a030, low: 0xf4d35e }[r.band], 0.35);
+      head = '<p class="note">Where damp and wear show first by year 10: red high, amber medium, yellow low.</p>';
     } else if (id === 'water') {
       for (const s of R.showers.filter(s => s.room && !s.far)) wash(s.room, s.bar < 0.5 ? 0xd7301f : s.bar < 0.7 ? 0xf0a030 : 0x2e9e5b, 0.35);
       head = '<p class="note">Baths by shower pressure from the roof tanks: green 0.7 bar and over, amber 0.5 to 0.7, red under 0.5.</p>';
@@ -2271,7 +2289,8 @@ class Viewer {
       $('sim-pick').innerHTML = '<button data-sim="off" class="on">Off</button>' + S.SIMS.map(s => `<button data-sim="${s.id}" title="${s.name}">${s.name.split(' ')[0]}</button>`).join('');
       $('sim-pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.setSim(b.dataset.sim); });
       const showSun = () => { $('sim-month-v').textContent = MONTHS[$('sim-month').value - 1].slice(0, 3); $('sim-hour-v').textContent = fmtHour(Number($('sim-hour').value)); };
-      for (const k of ['sim-month', 'sim-hour']) $(k).addEventListener('input', () => { showSun(); if (this.sim === 'heat') this.drawSim(); });
+      for (const k of ['sim-month', 'sim-hour']) $(k).addEventListener('input', () => { showSun(); if (this.sim === 'heat' || this.sim === 'day') this.drawSim(); });
+      $('sim-hour').addEventListener('sync', showSun);
       showSun();
       $('sim-out').addEventListener('click', e => { const li = e.target.closest('li[data-room]'); const r = li?.dataset.room; if (r && roomById[r]) { this.select(r); this.focusRoom(r); } });
     }

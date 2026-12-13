@@ -202,7 +202,7 @@ export function rainSim() {
   }
   // wind-driven rain on windows with nothing over them that face a monsoon wind
   const windward = w => ASSUME.winds.some(wd => Math.sin(rad(wd.from)) * w.n[0] + Math.cos(rad(wd.from)) * w.n[1] > 0.35);
-  for (const w of WINDOWS_OUT.filter(w => w.cover.kind === 'none' && windward(w))) issues.push({ sim: 'rain', room: w.room, level: w.level, at: [w.o.x, w.o.y], title: `${nm(w.room)}: the ${w.face.toLowerCase()} window takes the monsoon rain on its glass`, why: `Nothing over it${w.other ? `, onto the ${nm(w.other).toLowerCase()}` : ''}, and it faces a monsoon wind, so water runs down the frame into the sill.`, fix: 'Add a sunshade with a drip groove, slope the sill outwards with a throating under it.' });
+  for (const w of WINDOWS_OUT.filter(w => w.cover.kind === 'none' && windward(w))) issues.push({ sim: 'rain', room: w.room, level: w.level, at: [w.o.x, w.o.y], title: `${nm(w.room)}: the ${w.face.toLowerCase()} window takes the monsoon rain on its glass`, why: `Nothing shelters it${w.other ? ` (it opens onto the ${nm(w.other).toLowerCase()})` : ''} and it faces a monsoon wind, so water runs down the frame into the sill.`, fix: 'Add a sunshade with a drip groove, slope the sill outwards with a throating under it.' });
   // the courtyard skylight
   const sky = P.ROOMS.find(r => r.cap);
   if (sky) {
@@ -295,12 +295,227 @@ export function waterSim() {
   return { issues, notes, day, tankDays, refillH, showers };
 }
 
+/* --------------------------------------------------------- day in the life --- */
+// A weekday for a family of six, 5 am to 11 pm (10-year plan, M6): grandparents in the step-free suite 2, the parents
+// in the master suite upstairs (the mother works from the studio), two school children sharing bedroom 3. Each person
+// walks the shortest way through the doors, arches and the stair from one activity to the next. Out: footfall per room,
+// stair climbs and walking per person, bath queues, the kitchen and dining at their busiest, baths running at once.
+export const FAMILY = [
+  { id: 'thatha', name: 'Grandfather', color: 0x6a4c93, day: [
+    ['5:30', 'bed2_bath', 20, 'wash'], ['5:50', 'pooja', 15, 'prayer'], ['6:05', 'sitout', 85, 'newspaper'], ['7:30', 'bed2_bath', 30, 'bath'],
+    ['8:00', 'dining', 30, 'breakfast'], ['8:30', 'hall', 120, 'TV and visitors'], ['10:30', 'kitchen_garden', 60, 'garden'], ['11:30', 'oonjal', 60, 'swing'],
+    ['12:30', 'dining', 30, 'lunch'], ['13:00', 'bed2_bed', 90, 'nap'], ['14:30', 'family', 120, 'TV'], ['16:30', 'sitout', 90, 'tea and neighbours'],
+    ['18:00', 'pooja', 15, 'prayer'], ['18:15', 'family', 120, 'TV'], ['20:15', 'dining', 30, 'dinner'], ['20:45', 'family', 60, 'TV'],
+    ['21:45', 'bed2_bath', 15, 'wash'], ['22:00', 'bed2_bed', 60, 'sleep']] },
+  { id: 'paati', name: 'Grandmother', color: 0xc8553d, day: [
+    ['5:00', 'bed2_bath', 15, 'wash'], ['5:15', 'sitout', 15, 'kolam'], ['5:30', 'pooja', 20, 'prayer'], ['5:50', 'kitchen', 70, 'coffee and breakfast'],
+    ['7:00', 'bed2_bath', 20, 'bath'], ['7:20', 'kitchen', 40, 'breakfast'], ['8:00', 'dining', 30, 'breakfast'], ['8:30', 'kitchen', 90, 'lunch'],
+    ['10:00', 'out_wash', 30, 'vessels'], ['10:30', 'oonjal', 120, 'rest'], ['12:30', 'dining', 30, 'lunch'], ['13:00', 'bed2_bed', 90, 'nap'],
+    ['14:30', 'kitchen_garden', 30, 'herbs'], ['15:00', 'kitchen', 30, 'tea'], ['15:30', 'family', 150, 'TV'], ['18:00', 'pooja', 20, 'lamp'],
+    ['18:20', 'kitchen', 115, 'dinner'], ['20:15', 'dining', 30, 'dinner'], ['20:45', 'family', 60, 'TV'], ['21:45', 'bed2_bed', 75, 'sleep']] },
+  { id: 'appa', name: 'Father', color: 0x2a6f97, day: [
+    ['5:45', 'master_bath', 20, 'wash'], ['6:05', 'roof_ne', 45, 'yoga'], ['6:50', 'master_bath', 25, 'bath'], ['7:15', 'master_wardrobe', 10, 'dress'],
+    ['7:25', 'pooja', 5, 'prayer'], ['7:30', 'dining', 20, 'breakfast'], ['7:50', 'sitout', 5, 'shoes'], ['7:55', null, 635, 'at work'],
+    ['18:30', 'sitout', 5, 'shoes'], ['18:35', 'master_bath', 15, 'wash'], ['18:50', 'family', 85, 'family time'], ['20:15', 'dining', 30, 'dinner'],
+    ['20:45', 'studio', 60, 'email'], ['21:45', 'game', 45, 'film'], ['22:30', 'master_bed', 30, 'sleep']] },
+  { id: 'amma', name: 'Mother', color: 0x2e9e5b, day: [
+    ['5:30', 'master_bath', 15, 'wash'], ['5:45', 'kitchen', 75, 'breakfast and lunch boxes'], ['7:00', 'bed3_bed', 15, 'wake the children'], ['7:15', 'kitchen', 30, 'lunch boxes'],
+    ['7:45', 'master_bath', 20, 'bath'], ['8:05', 'dining', 25, 'breakfast'], ['8:30', 'wash', 45, 'washing machine'], ['9:15', 'laundry_court', 25, 'hang the clothes'],
+    ['9:40', 'studio', 180, 'work'], ['12:40', 'dining', 30, 'lunch'], ['13:10', 'kitchen', 30, 'clear up'], ['13:40', 'studio', 180, 'work'],
+    ['16:40', 'kitchen', 20, 'snacks'], ['17:00', 'laundry_court', 20, 'bring the clothes in'], ['17:20', 'master_wardrobe', 20, 'fold'], ['17:40', 'family', 40, 'homework'],
+    ['18:20', 'kitchen', 115, 'dinner'], ['20:15', 'dining', 30, 'dinner'], ['20:45', 'kitchen', 20, 'clean up'], ['21:05', 'out_wash', 20, 'vessels'],
+    ['21:25', 'family', 50, 'TV'], ['22:15', 'master_bath', 15, 'wash'], ['22:30', 'master_bed', 30, 'sleep']] },
+  { id: 'son', name: 'Son (12)', color: 0xe09f3e, day: [
+    ['6:30', 'bed3_bath', 20, 'bath'], ['6:50', 'bed3_bed', 25, 'dress and pack'], ['7:15', 'dining', 20, 'breakfast'], ['7:35', 'sitout', 5, 'shoes'],
+    ['7:40', null, 500, 'at school'], ['16:00', 'sitout', 5, 'shoes'], ['16:05', 'bed3_bath', 15, 'wash'], ['16:20', 'dining', 20, 'snack'],
+    ['16:40', 'play_area', 60, 'play'], ['17:40', 'bed3_bed', 90, 'homework'], ['19:10', 'game', 65, 'games'], ['20:15', 'dining', 30, 'dinner'],
+    ['20:45', 'family', 45, 'TV'], ['21:30', 'bed3_bath', 10, 'wash'], ['21:40', 'bed3_bed', 80, 'sleep']] },
+  { id: 'daughter', name: 'Daughter (15)', color: 0xd1495b, day: [
+    ['6:40', 'bed3_bath', 25, 'bath'], ['7:05', 'bed3_bed', 20, 'dress and pack'], ['7:25', 'dining', 15, 'breakfast'], ['7:40', 'sitout', 5, 'shoes'],
+    ['7:45', null, 495, 'at school'], ['16:00', 'sitout', 5, 'shoes'], ['16:05', 'bed3_bath', 15, 'wash'], ['16:20', 'dining', 20, 'snack'],
+    ['16:40', 'lounge', 60, 'music'], ['17:40', 'bed3_bed', 90, 'study'], ['19:10', 'family', 65, 'TV'], ['20:15', 'dining', 30, 'dinner'],
+    ['20:45', 'game', 45, 'film'], ['21:30', 'bed3_bath', 10, 'wash'], ['21:40', 'bed3_bed', 80, 'sleep']] },
+];
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+export const clock = m => `${((Math.floor(m / 60) + 11) % 12) + 1}:${String(Math.round(m % 60)).padStart(2, '0')} ${m < 720 ? 'am' : 'pm'}`;
+
+// Walking graph: rooms joined through doors, arches, open edges and the stair, plus the ground outside the house (the
+// doors out, the steps, and every garden, court and yard joined by walking round the plot).
+export function walkGraph() {
+  const G = new Map(), c = id => P.roomCentroid(P.roomById[id]), lv = id => P.roomById[id].level;
+  const edge = (a, b, w) => { if (!P.roomById[a] || !P.roomById[b] || a === b) return; const d = w ?? Math.hypot(c(a)[0] - c(b)[0], c(a)[1] - c(b)[1]) + Math.abs(lv(a) - lv(b)) * 20; for (const [x, y] of [[a, b], [b, a]]) { if (!G.has(x)) G.set(x, new Map()); G.get(x).set(y, Math.min(d, G.get(x).get(y) ?? Infinity)); } };
+  for (const r of P.ROOMS) for (const o of P.access(r.id)) edge(r.id, o);
+  const inside = (x, y, L) => P.ROOMS.find(r => r.level === L && r.rects.some(([x0, y0, x1, y1]) => x > x0 && x < x1 && y > y0 && y < y1));
+  for (const d of P.DOORS) {                       // a door out to the open ground lands in the court or garden there
+    const sp = P.openingSpan(d); if (!sp || (sp.iv.plus && sp.iv.minus)) continue;
+    const room = sp.iv.plus || sp.iv.minus, k = sp.iv.plus ? -1 : 1, [x, y] = sp.axis === 'h' ? [d.x, sp.c + k * 1.2] : [sp.c + k * 1.2, d.y], out = inside(x, y, d.level ?? 0);
+    if (out) edge(room, out.id);
+  }
+  for (const [x0, y0, x1, y1, dx, dy] of P.SITE.steps || []) {
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, a = inside(mx - dx * 1.2, my - dy * 1.2, 0), b = inside(mx + dx * 1.2, my + dy * 1.2, 0);
+    if (a && b) edge(a.id, b.id);
+  }
+  const ground = P.ROOMS.filter(r => r.level === 0 && r.outdoor && r.id !== 'courtyard');
+  for (const a of ground) for (const b of ground) if (a.id < b.id) edge(a.id, b.id, Math.hypot(c(a.id)[0] - c(b.id)[0], c(a.id)[1] - c(b.id)[1]) * 1.3);
+  return G;
+}
+function route(G, from, to) {                      // Dijkstra over the walking graph: [rooms], feet
+  const dist = new Map([[from, 0]]), prev = new Map(), todo = new Set([from]);
+  while (todo.size) {
+    let u = null; for (const x of todo) if (u === null || dist.get(x) < dist.get(u)) u = x;
+    todo.delete(u); if (u === to) break;
+    for (const [v, w] of G.get(u) || []) { const d = dist.get(u) + w; if (d < (dist.get(v) ?? Infinity)) { dist.set(v, d); prev.set(v, u); todo.add(v); } }
+  }
+  if (!dist.has(to)) return null;
+  const path = [to]; while (path[0] !== from) path.unshift(prev.get(path[0]));
+  return { path, ft: dist.get(to) };
+}
+
+export function dayInLife() {
+  const G = walkGraph(), issues = [], notes = [], footfall = {}, minutesIn = {}, people = [], baths = {};
+  const stairEdge = (a, b) => [a, b].sort().join() === ['stair_upper', 'stairs'].sort().join() || [a, b].sort().join() === ['stair_roof', 'stair_upper'].sort().join();
+  for (const f of FAMILY) {
+    let at = f.day.at(-1)[1], walk = 0, flights = 0;   // the day starts where the night ended
+    const steps = [], lost = [];
+    for (const [t, room, dur, act] of f.day) {
+      const t0 = mins(t);
+      if (room && at && room !== at) {
+        const r = route(G, at, room);
+        if (!r) lost.push(`${at} → ${room}`);
+        else { walk += r.ft; for (let i = 1; i < r.path.length; i++) { footfall[r.path[i]] = (footfall[r.path[i]] || 0) + 1; if (stairEdge(r.path[i - 1], r.path[i])) flights++; } }
+      }
+      steps.push({ t0, t1: t0 + dur, room, act });
+      if (room) {
+        minutesIn[room] = (minutesIn[room] || 0) + dur;
+        if (P.roomById[room].floor === 'wet' && /bath$/.test(room)) (baths[room] ||= []).push({ who: f.name, t0, t1: t0 + dur, act });
+        at = room;
+      } else at = 'sitout';                          // leaves by the front and comes back the same way
+    }
+    for (const l of lost) issues.push({ sim: 'day', room: l.split(' → ')[1], level: 0, title: `${f.name} can't get from one room to the next (${l})`, why: 'No door, arch or stair joins them in the plan.', fix: 'Check the doors on that route.' });
+    people.push({ id: f.id, name: f.name, color: f.color, steps, walkFt: walk, flights });
+  }
+  // bath queues: a person waits until the one before is done
+  const waits = [];
+  for (const [bath, slots] of Object.entries(baths)) {
+    slots.sort((a, b) => a.t0 - b.t0);
+    let free = 0;
+    for (const s of slots) { if (s.t0 < free) waits.push({ bath, who: s.who, at: s.t0, wait: free - s.t0 }); free = Math.max(free, s.t0) + (s.t1 - s.t0); }
+  }
+  const byBath = {};
+  for (const w of waits.filter(w => w.wait >= 5)) (byBath[w.bath + '|' + w.who] ||= []).push(w);
+  for (const ws of Object.values(byBath)) {
+    const { bath, who } = ws[0], list = ws.map(w => `${w.wait} min at ${clock(w.at)}`).join(', ');
+    issues.push({ sim: 'day', room: bath, level: P.roomById[bath].level, title: `${who} waits for ${nm(bath)} ${ws.length > 1 ? `${ws.length} times a day` : 'in the morning'} (${list})`, why: `${baths[bath].map(s => s.who).filter((v, i, a) => a.indexOf(v) === i).join(' and ')} share it and keep the same hours: before school, after school and at bedtime.`, fix: bath === 'bed3_bath' ? 'Stagger the morning alarms by 25 minutes, or let one child use the common bath off the guest lobby (it has a geyser too).' : 'Stagger the morning, or use the common bath.' });
+  }
+  // how many at once, minute by minute
+  const busy = room => { let max = 0, when = 0; for (let m = 300; m < 1380; m++) { const n = people.filter(p => p.steps.some(s => s.room === room && m >= s.t0 && m < s.t1)).length; if (n > max) [max, when] = [n, m]; } return { max, when }; };
+  const kit = busy('kitchen'), din = busy('dining');
+  const table = P.FURNITURE.find(f => f.t === 'diningTable'), seats = table ? 6 + 2 : 0;   // three a side and one at each end, as drawn
+  notes.push(`Kitchen at its busiest: ${kit.max} people at ${clock(kit.when)}. Dining: ${din.max} at ${clock(din.when)}, ${seats} seats.`);
+  if (din.max > seats) issues.push({ sim: 'day', room: 'dining', level: 0, title: `Dinner needs ${din.max} seats and the table has ${seats}`, why: 'Everyone eats together at night.', fix: 'A bigger table, or the breakfast counter as extra seats.' });
+  // baths running at once in the morning (water: from the routines, not the NBC average)
+  const bathing = people.flatMap(p => p.steps.filter(s => s.act === 'bath'));
+  let peak = 0, peakAt = 0; for (let m = 300; m < 600; m++) { const n = bathing.filter(s => m >= s.t0 && m < s.t1).length; if (n > peak) [peak, peakAt] = [n, m]; }
+  notes.push(`Most baths running at once: ${peak} at ${clock(peakAt)}, about ${peak * 8} L a minute off the roof tanks.`);
+  // stairs and walking
+  for (const p of people) {
+    const f = FAMILY.find(x => x.id === p.id), lives = P.roomById[f.day.at(-1)[1]];
+    if (lives.level === 0 && p.flights && /Grand/.test(p.name)) issues.push({ sim: 'day', room: 'stairs', level: 0, title: `${p.name} has to climb the stair ${p.flights} times`, why: 'The grandparents\' day should stay on the ground floor.', fix: 'Move what they need downstairs.' });
+    if (p.flights >= 8) issues.push({ sim: 'day', room: 'stairs', level: 0, title: `${p.name} climbs or comes down a flight ${p.flights} times a day`, why: `Between the ${[...new Set(p.steps.filter(s => s.room && P.roomById[s.room].level > 0).map(s => nm(s.room).toLowerCase()))].slice(0, 3).join(', ')} upstairs and the kitchen, the wash area and the laundry court below.`, fix: 'Keep the day\'s things on one floor where you can: a second laundry basket upstairs, a small fridge in the studio, an intercom between the studio and the kitchen.' });
+  }
+  const walked = people.map(p => `${p.name} ${Math.round(p.walkFt * FT2M)} m${p.flights ? `, ${p.flights} flights` : ''}`).join('; ');
+  notes.push(`Walking inside the plot in a day: ${walked}.`);
+  const top = Object.entries(footfall).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  notes.push(`Busiest rooms to walk through: ${top.map(([id, n]) => `${nm(id)} (${n})`).join(', ')}.`);
+  const hub = top[0];
+  if (hub && hub[1] >= 40 && /family|hall/.test(hub[0])) issues.push({ sim: 'day', room: hub[0], level: 0, title: `${nm(hub[0])} is walked through ${hub[1]} times a day`, why: 'It is the hub between the bedrooms, the kitchen, the stair and the front door, so whoever is watching TV is crossed all day; the floor there wears first.', fix: 'Keep the walk line between the doors free of furniture and rugs, and give that strip a hard-wearing floor.' });
+  return { people, footfall, minutesIn, waits, issues, notes, kitchen: kit, dining: din, peakBaths: peak };
+}
+// where each person is at a minute of the day (null when out)
+export function whereAt(day, m) {
+  return day.people.map(p => { const s = p.steps.find(s => m >= s.t0 && m < s.t1) || [...p.steps].reverse().find(s => s.t0 <= m) || p.steps.at(-1); return { id: p.id, name: p.name, color: p.color, room: s.room, act: s.act }; });
+}
+
+/* ---------------------------------------------------------- damp and ageing --- */
+// Where problems show first by year 10 (10-year plan, M6), room by room, from the rules: wet over dry, an open terrace
+// or a roof garden overhead, the weather faces, splash zones and timber at floor level (plan.js AGEING), each with
+// roughly when it shows and the step that heads it off.
+export function dampSim() {
+  const risk = {}, add = (id, pts, why, fix, year) => {
+    if (!P.roomById[id]) return;
+    const r = (risk[id] ||= { score: 0, reasons: [] });
+    if (r.reasons.some(x => x.why === why)) return;          // one cause counts once per room, however many walls it marks
+    r.score += pts; r.reasons.push({ why, fix, year, pts });
+  };
+  const inner = m => { const v = P.wallIntervals(m.level).find(v => v.axis === m.axis && Math.abs(v.c - m.c) < 0.01 && v.a < m.b - 0.01 && v.b > m.a + 0.01); return v && (m.side < 0 ? v.plus : v.minus); };
+  for (const r of P.ROOMS.filter(r => r.level > 0)) {
+    const below = P.roomsBelow(r.id).map(id => P.roomById[id]).filter(b => indoor(b));
+    if (r.floor === 'wet' && !r.outdoor) for (const b of below.filter(b => b.floor !== 'wet')) add(b.id, 2, `${r.name} stands over it: a failed floor trap or tile joint shows as a damp patch on this ceiling`, 'Waterproof the bath floor with a membrane turned 1\' up the walls, test it with 48 hours of standing water before tiling, and keep the floor traps cleaned.', 5);
+    if (r.outdoor && !r.void) for (const b of below) add(b.id, r.floor === 'lawn' ? 3 : 2, `It sits under the ${r.name.toLowerCase()}, open to the sky${r.floor === 'lawn' ? ' with soil and roots on it' : ''}: when that waterproofing ages, the leak shows on this ceiling`, r.floor === 'lawn' ? 'Root-barrier membrane and a drainage mat under the planters, outlets kept clear; check the ceiling below after each monsoon.' : 'Re-coat the terrace waterproofing every 8 to 10 years, keep the outlets clear, and fix cracks at the parapet joint each summer.', r.floor === 'lawn' ? 4 : 7);
+  }
+  for (const m of P.AGEING) {
+    if (m.kind === 'damp' && inner(m)) add(inner(m), 1, 'Its west or north wall gets the monsoon rain and little sun to dry it: damp rises at the foot', 'A damp-proof course at the plinth, a 3\' sloped apron outside, and breathable lime or silicate paint on the lower wall.', 6);
+    if (m.kind === 'streak' && m.room && indoor(P.roomById[m.room])) add(m.room, 0.5, 'Water runs down its outer wall from the bath or the parapet above and leaves dark streaks', 'Drip grooves under every sunshade and coping; repaint the outside with an elastomeric paint every 5 to 6 years.', 4);
+  }
+  add('thinnai', 1, 'The tiled eave drips just past its edge, so the edge and the plinth stay wet', 'A pebble bed along the drip line, or a gutter on the eave.', 3);
+  if (P.FURNITURE.some(f => f.t === 'keralaColumn')) add('thinnai', 1, 'Its timber pillars stand on stone at floor level, where termites and splash get at the foot', 'Pillars on granite bases with a copper or DPC sheet under the timber, a yearly termite check, oil the foot every year.', 5);
+  const rows = Object.entries(risk).map(([id, r]) => ({ id, ...r, level: P.roomById[id].level, band: r.score >= 3 ? 'high' : r.score >= 1.5 ? 'medium' : 'low', year: Math.min(...r.reasons.map(x => x.year)) })).sort((a, b) => b.score - a.score);
+  const issues = rows.filter(r => r.band !== 'low').map(r => {
+    const top = [...r.reasons].sort((a, b) => b.pts - a.pts || a.year - b.year)[0], n = r.reasons.length;
+    return { sim: 'damp', room: r.id, level: r.level, title: `${nm(r.id)}: ${r.band} damp risk, likely to show by about year ${top.year}`, why: top.why + (n > 1 ? ` (and ${n - 1} more cause${n > 2 ? 's' : ''})` : '') + '.', fix: top.fix };
+  });
+  return { rows, issues, notes: [`${rows.length} rooms carry some ageing risk; ${rows.filter(r => r.band === 'high').length} high, ${rows.filter(r => r.band === 'medium').length} medium. Turn on "10 years later" to see the marks.`] };
+}
+
+/* ------------------------------------------------------ maintenance calendar --- */
+// The upkeep that heads off the issues above (10-year plan, M6). when = months, or how often.
+export const MAINTENANCE = [
+  { task: 'Clean the two roof tanks and the sump', when: 'Every 6 months (April and October)', why: 'Silt and algae in drinking water' },
+  { task: 'Clear the roof outlets, the dome gratings, the downpipe shoes and the rain-water filter', when: 'May, before the south-west monsoon, and September, before the north-east monsoon', why: 'A blocked outlet ponds the terrace and leaks through the slab' },
+  { task: 'Check the first-flush valve and the recharge pit\'s filter bed', when: 'Every September', why: 'Keeps the first, dirty rain out of the sump' },
+  { task: 'Wash the courtyard skylight and check its insect mesh', when: 'Every 3 months, and after the monsoon', why: 'Dust cuts the light; torn mesh lets in mosquitoes and birds' },
+  { task: 'Empty the grease trap', when: 'Every month', why: 'Grease that gets past it chokes the banana pit' },
+  { task: 'Empty the septic tank', when: 'Every 2 to 3 years', why: 'A full tank overflows into the soak pit and smells' },
+  { task: 'Termite check of the timber pillars, door frames and the wardrobe backs; oil the pillar feet', when: 'Every year, after the monsoon (December)', why: 'Termites start at the foot of timber that touches the floor' },
+  { task: 'Re-coat the terrace and roof-garden waterproofing', when: 'Every 8 to 10 years; check the parapet joints every summer', why: 'Ceiling damp under the terraces and baths' },
+  { task: 'Repaint the outside walls', when: 'Every 5 to 6 years', why: 'Streaks, moss on the north parapets, damp at the foot of the west and north walls' },
+  { task: 'Repaint the grilles, railings and gate', when: 'Every 3 years', why: 'Rust runs down from the west and south windows' },
+  { task: 'Wash the solar panels; descale the solar water heater', when: 'Panels every month in the dry season; heater every year if the water is hard', why: 'Dust cuts the power; scale cuts the hot water' },
+  { task: 'Service the ACs and clean the ceiling fans', when: 'Every March, before summer', why: 'Dust and a blocked drain line cost cooling and drip on the wall' },
+  { task: 'Clean the bath floor traps and re-grout where the joints have opened', when: 'Every 6 months', why: 'Water through a joint shows on the ceiling below' },
+  { task: 'Top up and test the inverter battery', when: 'Every 3 months', why: 'A dry battery fails in the first power cut' },
+];
+
+/* ------------------------------------------------------------- issue list --- */
+// ISSUES.md, written next to this plan by sim-report.mjs from the simulations above (and checked by check-plan.mjs, so
+// it can't fall out of date).
+export function issuesMarkdown(R = runAll()) {
+  const L = ['# Compact Duplex Lite: issues found by the simulations', '',
+    'Generated by `sim-report.mjs` from `sim.js` (`npm run sim:issues`); do not edit by hand. Rules of thumb for spotting',
+    'everyday problems before they are built, not engineering sign-off. Every assumption is in `ASSUME` in `sim.js`.', ''];
+  let total = 0;
+  for (const s of SIMS) {
+    const r = R[s.id]; total += r.issues.length;
+    L.push(`## ${s.name} (${r.issues.length})`, '');
+    for (const n of r.notes) L.push(`- ${n}`);
+    if (r.notes.length) L.push('');
+    r.issues.forEach((i, k) => L.push(`${k + 1}. **${i.title}.** ${i.why} *Fix:* ${i.fix}`));
+    if (!r.issues.length) L.push('No issues found.');
+    L.push('');
+  }
+  L.splice(5, 0, `${total} issues in ${SIMS.length} simulations. Open the viewer's Simulate panel to see each one on the model.`, '');
+  L.push('## Maintenance calendar', '', '| Task | When | Heads off |', '| --- | --- | --- |', ...MAINTENANCE.map(m => `| ${m.task} | ${m.when} | ${m.why} |`), '');
+  return L.join('\n');
+}
+
 /* ---------------------------------------------------------- everything --- */
 export const SIMS = [
   { id: 'heat', name: 'Sun and heat', run: heatSim },
   { id: 'rain', name: 'Rain and drainage', run: rainSim },
   { id: 'air', name: 'Airflow', run: airSim },
   { id: 'water', name: 'Water and plumbing', run: waterSim },
+  { id: 'day', name: 'Day in the life', run: dayInLife },
+  { id: 'damp', name: 'Damp and ageing', run: dampSim },
 ];
 export function runAll() {
   const out = {};

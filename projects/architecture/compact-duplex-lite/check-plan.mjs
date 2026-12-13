@@ -482,8 +482,8 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
 { const [, fy0, , fy1] = P.clearRect(roomById.foyer);          // room to step in and turn
   assert.ok(fy1 - fy0 >= 3.5, 'the foyer is too shallow to step in and turn'); }
 
-// 19. Simulations (10-year plan, M5): the sun model gives known sun positions, every roof drains to an outlet off the
-// street face, the sums add up, and every issue carries a cause and a fix.
+// 19. Simulations (10-year plan, M5 and M6): the sun model gives known sun positions, every roof drains to an outlet off
+// the street face, the sums add up, the family's day runs without gaps, and every issue carries a cause and a fix.
 {
   const S = await import('./sim.js');
   const lat = S.ASSUME.site.lat, noon = m => S.sunPosition(m, 12);
@@ -510,6 +510,20 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
     assert.ok(i.title && i.why?.length > 20 && i.fix?.length > 20, `${k} issue without a cause or a fix: ${i.title}`);
     assert.ok(!i.room || roomById[i.room], `${k} issue names an unknown room ${i.room}`);
   }
+  // day in the life: everyone gets everywhere, the grandparents never climb, the dinner table seats everyone
+  for (const i of R.day.issues) assert.ok(!/can't get from/.test(i.title), i.title);
+  for (const p of R.day.people.filter(p => /Grand/.test(p.name))) assert.equal(p.flights, 0, `${p.name} climbs the stair`);
+  assert.ok(R.day.people.length === 6 && R.day.dining.max <= 8, 'the day-in-the-life family or the dinner seats are off');
+  for (const f of S.FAMILY) for (let k = 1; k < f.day.length; k++) {
+    const t = x => { const [h, m] = x[0].split(':').map(Number); return h * 60 + m; };
+    assert.equal(t(f.day[k]), t(f.day[k - 1]) + f.day[k - 1][2], `${f.name}'s day has a gap or an overlap at ${f.day[k][0]}`);
+  }
+  // damp risk: only where a rule puts it; the maintenance calendar covers the plan's long-run list
+  assert.ok(R.damp.rows.some(r => r.id === 'studio' && r.band === 'high'), 'the studio under the terrace garden should be high damp risk');
+  for (const k of ['tank', 'septic', 'waterproofing', 'Repaint the outside', 'Termite']) assert.ok(S.MAINTENANCE.some(m => m.task.includes(k)), `maintenance calendar misses ${k}`);
+  // ISSUES.md is generated from the simulations: it must match them
+  const { readFileSync } = await import('node:fs');
+  assert.equal(readFileSync(new URL('./ISSUES.md', import.meta.url), 'utf8'), S.issuesMarkdown(R), 'ISSUES.md is out of date: run npm run sim:issues');
   console.log(`✓ simulations: ${Object.entries(R).map(([k, r]) => `${k} ${r.issues.length}`).join(', ')} issues`);
 }
 

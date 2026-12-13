@@ -372,6 +372,48 @@ block, for spotting problems, not for engineering sign-off.
   from the solar heater, so 4.5 to 6.4 L of cold water runs out each time before it turns hot; the roof service room's
   tap gets under 0.3 bar.
 
+### 18. A day in the life, damp risk, the issue list and upkeep (10-year plan, M6)
+
+Two more simulations in the **Simulate** panel (`&sim=day`, `&sim=damp`):
+
+- **Day in the life:** a weekday for six, 5 am to 11 pm: the grandparents in suite 2, the parents upstairs (the mother
+  works from the studio), two school children sharing bedroom 3. Each walks the shortest way through the doors and
+  the stair; move the hour slider to see where everyone is, and the wash shows how often each room is walked through.
+  **Found:** the daughter waits for bedroom 3's bath three times a day (10 to 15 minutes); the mother climbs or comes
+  down a flight 10 times a day between the studio and the kitchen, the wash area and the laundry court; the family
+  hall is crossed 62 times a day, so its TV corner is a walkway. The grandparents never need the stair; the dinner
+  table seats all six; at most three baths run at once (7 am), about 24 L a minute.
+- **Damp and ageing:** each room's risk of damp and wear by year 10, from the rules (a bath or the service room over
+  a dry room, an open terrace or the roof garden overhead, the west and north walls, the eave's drip line, timber at
+  the floor). **Found:** high for the work studio under the terrace garden (about year 4), the upper lounge under
+  the service room, and the kitchen, store, guest lobby, linen store and common bath under the open terraces with a
+  west or north wall too; medium for the upstairs toilets, the master bedroom and dressing room under the service
+  room, the dining, the game room and the thinnai.
+
+Every issue from all six simulations, each with its fix, is in [`ISSUES.md`](ISSUES.md), written by
+`npm run sim:issues` (the rule check fails if it falls out of date).
+
+## Maintenance calendar
+
+The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
+
+| Task | When |
+| --- | --- |
+| Clean the two roof tanks and the sump | Every 6 months (April and October) |
+| Clear the roof outlets, the dome gratings, the downpipe shoes and the rain-water filter | May, before the south-west monsoon, and September, before the north-east monsoon |
+| Check the first-flush valve and the recharge pit's filter bed | Every September |
+| Wash the courtyard skylight and check its insect mesh | Every 3 months, and after the monsoon |
+| Empty the grease trap | Every month |
+| Empty the septic tank | Every 2 to 3 years |
+| Termite check of the timber pillars, door frames and the wardrobe backs; oil the pillar feet | Every year, after the monsoon (December) |
+| Re-coat the terrace and roof-garden waterproofing | Every 8 to 10 years; check the parapet joints every summer |
+| Repaint the outside walls | Every 5 to 6 years |
+| Repaint the grilles, railings and gate | Every 3 years |
+| Wash the solar panels; descale the solar water heater | Panels every month in the dry season; heater every year if the water is hard |
+| Service the ACs and clean the ceiling fans | Every March, before summer |
+| Clean the bath floor traps and re-grout where the joints have opened | Every 6 months |
+| Top up and test the inverter battery | Every 3 months |
+
 ## Trade-offs to know
 
 - **The kitchen yard is a few steps down.** Vessels go down from the thinnai to wash, which is easy for most but
@@ -657,6 +699,10 @@ Printing notes:
   morning and the west in the afternoon; every roof and open terrace drains to an outlet that doesn't come down the
   street face and no outlet is overloaded in a 100 mm/hr storm; the water uses add up to 135 L a person; the tanks hold
   over three days; every issue a simulation finds names a real room and carries its cause and fix.
+- **Day in the life and damp:** every member of the family gets from each activity to the next, the day has no gaps,
+  the grandparents never climb the stair, the dinner table seats everyone, the studio under the terrace garden shows
+  as high damp risk, the maintenance calendar covers the tanks, the septic tank, the terrace waterproofing, the
+  outside paint and termites, and `ISSUES.md` matches the simulations.
 - **Room list and sizes:**
   - the room list is the duplex's, minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the wash
     area, the kitchen yard, the kitchen garden, the laundry court, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room;
@@ -672,6 +718,8 @@ The check prints the schedule side by side with the compact.
 | `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-lite`](../viewer/?plan=compact-duplex-lite) |
 | `plan.js` | Plot, rooms, doors, windows, furniture and art, the dog-legged stair, the Chettinad `THEME`, derived geometry and the viewer's `SITE` block |
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
-| `sim.js` | Sun and heat, rain and drainage, airflow and water simulations, with their assumptions (the viewer's Simulate panel) |
+| `sim.js` | Sun and heat, rain and drainage, airflow, water, day-in-the-life and damp simulations, their assumptions and the maintenance calendar (the viewer's Simulate panel) |
+| `sim-report.mjs` | Writes `ISSUES.md` from the simulations (`npm run sim:issues`) |
+| `ISSUES.md` | Every issue the simulations found, with its fix, and the maintenance calendar |
 | `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
 | `assets/images/` | The renders above |

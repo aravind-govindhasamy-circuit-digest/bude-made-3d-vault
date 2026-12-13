@@ -152,4 +152,6 @@ regular problems are written down, each with a fix.
 | **M5** | Sun and heat, rain and drainage, airflow, and water load simulations with their issue lists | viewer simulation panel |
 | **M6** | Day-in-the-life movement run, ageing and damp risk map, `ISSUES.md`, maintenance calendar | viewer + docs |
 
+All six are built (README sections 14 to 18, the Simulate panel in the viewer, [`ISSUES.md`](ISSUES.md)).
+
 Not in scope: re-pricing the budget (review item 5) and approvals; both need a local engineer.
