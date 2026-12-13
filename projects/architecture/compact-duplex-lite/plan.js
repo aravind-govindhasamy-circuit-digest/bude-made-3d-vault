@@ -25,6 +25,9 @@
 // basins out in the dressing lobby. The foyer became a shallow entry with its arch to the family hall offset from the door. The
 // bedroom lobby went into the family hall. Then the main door grew to 5' and its arch to 4', so furniture goes in
 // easily; the thinnai went plain, with an outside wash at its kitchen end.
+// Then the 10-year round (PLAN-10-YEARS.md): the roof funnel became a raised glass skylight with open, meshed sides; the
+// outside wash left the thinnai for a walled kitchen yard on the south side, behind a jali; bedroom 3 got its own door
+// off the family hall; a covered walk crosses the studio terrace to the upstairs toilets and the studio.
 // Read by viewer/app.js (the shared 3D viewer) and check-plan.mjs (rule checks).
 //
 // The duplex villa's brief (../duplex-villa) on the same plot, with every room kept and
@@ -98,11 +101,10 @@ export const ROOMS = [
   // ═══════════════════════════ GROUND FLOOR ═══════════════════════════════
   // ---- Arrival -------------------------------------------------------------
   { id: 'thinnai', name: 'Thinnai Verandah', local: 'திண்ணை', level: 0, group: 'Arrival', outdoor: true, floor: 'oxide',
-    noAccess: true,   // no door of its own: it runs on from the outside wash with no wall between
-    rects: [[-5, 0, 0, 35.5]], label: [-2.4, 18], labelRot: 90,
+    rects: [[-5, 0, 0, 46]], label: [-2.4, 18], labelRot: 90,
     notes: ['A plain raised verandah along the left (south) side: no chairs, no benches, you sit on the floor',
       'Kerala clay-tile roof on timber pillars; the same tiled eave turns the corner and runs along the whole front',
-      'Runs on into the outside wash at its kitchen end'] },
+      'The kitchen\'s service door opens onto its front end; steps down from there into the kitchen yard on the south'] },
   { id: 'sitout', name: 'Sit-out & Portico', local: 'முகப்பு', level: 0, group: 'Arrival', outdoor: true, floor: 'athangudi',
     rects: [[19.5, 37.5, 41.25, 46]], label: [24.6, 44.4], labelW: 6,
     notes: ['The whole front court, roofed by the balcony and the tiled eave: seating at the south end, three timber pillars',
@@ -131,7 +133,7 @@ export const ROOMS = [
     rects: [[25, 17.5, 33, 25.5]], label: [29.0, 24.5], labelW: 5,
     notes: ['Open to the sky at the centre of the house (Brahmasthan, which Vastu keeps open)',
       'Pebbles, an uruli and plants; a timber pillar at each corner, open to the family hall all round',
-      'Rain falls down the centre from the roof funnel and lands in the uruli and the kerbed drain bed round it; no glass anywhere'] },
+      'Under a raised glass skylight with open, meshed sides: dry all year, hot air still leaves through the sides; a kerbed cleaning drain round the uruli'] },
   { id: 'oonjal', name: 'Oonjal Hall', local: 'ஊஞ்சல்', level: 0, group: 'Living', floor: 'oxide',
     rects: [[41.25, 18.5, 57.5, 32.25]], label: [49.4, 30.6], labelW: 6,
     notes: ['Where the guest bedroom was: the oonjal (swing) faces the courtyard through a 9\' opening in the family hall',
@@ -154,11 +156,12 @@ export const ROOMS = [
     notes: ['South-east corner of the house (Agni): the hob in the kitchen\'s own south-east corner, the cook faces east',
       'Breakfast counter open to the dining: from it the family-hall TV shows across the dining; sink under the north window',
       'Service door onto the outside wash; porch terrace above — never a bathroom'] },
-  { id: 'out_wash', name: 'Outside Wash', local: 'பாத்திரம் கழுவும் இடம்', level: 0, group: 'Kitchen', outdoor: true, floor: 'wet',
-    rects: [[-5, 35.5, 0, 46]], label: [-2.9, 42.2], labelRot: 90, labelScale: 0.7,
-    notes: ['Open, under the tiled eave, at the kitchen end of the thinnai, on an anti-skid floor that falls to a drain',
-      'Dish wash: a stone counter with two deep sinks, on the wall beside the service door',
-      'Cleaning place: a low kerbed trough with a tap, for mops, buckets and big vessels; steps down to the forecourt'] },  { id: 'store', name: 'Store', local: 'களஞ்சியம்', level: 0, group: 'Kitchen', floor: 'oxide',
+  { id: 'out_wash', name: 'Kitchen Yard', local: 'பாத்திரம் கழுவும் இடம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'wet',
+    rects: [[-14, 30, -5.4, 46]], label: [-9.4, 33.6], labelRot: 90, labelScale: 0.7,
+    notes: ['A walled yard on the south side, two steps down from the thinnai at the kitchen\'s service door',
+      'Dish wash and cleaning trough against the south wall under a tiled lean-to; anti-skid floor falling to a drain',
+      'A full-height terracotta jali and a planter close its front (east) side: from the gate it reads as a screen, not dishes'] },
+  { id: 'store', name: 'Store', local: 'களஞ்சியம்', level: 0, group: 'Kitchen', floor: 'oxide',
     rects: [[41.25, 0, 47.75, 8.5]], label: [44.5, 6.8], labelScale: 0.55,
     notes: ['Household and bulk-grain store: racks and a row of grain sacks',
       'Door from the guest lobby; the day-to-day pantry is under the stair landing',
@@ -185,8 +188,8 @@ export const ROOMS = [
     notes: [...SUITE_NOTES.bed.slice(0, 2), 'Ground-floor suite for parents: no stairs to climb, step-free bath'] },
   { id: 'bed2_wardrobe', name: 'Suite 2 Wardrobe', level: 0, group: 'Suite 2', floor: 'oxide',
     rects: [[14.125, 0, 19.5, 21.125], [9.775, 12.625, 14.125, 21.125]], label: [15.7, 8.6], labelRot: 90, labelScale: 0.8,
-    notes: ['Dressing lobby shared by bedrooms 2 and 3: 14\' of full-height wardrobes with a 2\'-9" aisle, the twin basins in its wide end',
-      'Door from the family hall, then bedroom 2, its bath and bedroom 3; full-length mirror'] },
+    notes: ['Parents\' dressing lobby: 17\' of full-height wardrobes with a 3\' aisle, the twin basins in its wide end',
+      'Door from the family hall, then bedroom 2 and its bath; private now that bedroom 3 has its own door'] },
   { id: 'bed2_bath', name: 'Suite 2 Bath', local: 'குளியலறை', level: 0, group: 'Suite 2', floor: 'wet',
     rects: [[0, 12.625, 9.775, 21.125]], label: [4.9, 13.45], labelScale: 0.55, labelW: 7,
     notes: ['Parents\' bath: the tub and wet zone are one step-free walk-in shower with a fold-down seat',
@@ -197,7 +200,7 @@ export const ROOMS = [
   { id: 'bed3_bed', name: 'Bedroom 3', local: 'படுக்கையறை', level: 0, group: 'Bedroom 3', floor: 'oxide', bedroom: true,
     rects: [[19.5, 0, 29.5, 13.75], [29.5, 7, 35, 13.75]], label: [25.6, 12.3], labelW: 5.6,
     notes: ['Third bedroom, built in the rear court where the lotus pond was',
-      'Queen bed head-to-south, study desk under the west window, wardrobe; door from the suite 2 wardrobe (the lobby it shares with bedroom 2)',
+      'Queen bed head-to-south, study desk under the west window, wardrobe; its own door off the family hall, behind the courtyard',
       'West (Varuna) zone: good for a children\'s room or study; attached bath'] },
   { id: 'bed3_bath', name: 'Bedroom 3 Bath', local: 'குளியலறை', level: 0, group: 'Bedroom 3', floor: 'wet',
     rects: [[29.5, 0, 35, 7]], label: [30.95, 1.4], labelScale: 0.45, labelW: 2.3,
@@ -302,7 +305,7 @@ export const ROOMS = [
       'Above the family hall and the foyer'] },
   { id: 'ots', name: 'Courtyard Void', local: 'நடு முற்றம்', level: 1, group: 'Circulation', outdoor: true, void: true, floor: 'pebble',
     rects: [[25, 17.5, 33, 25.5]], floorRects: [], label: [29.0, 21.5], labelW: 5,
-    notes: ['The ground-floor courtyard open on up to the roof funnel', 'Rain falls through its centre, 2\' clear of the railing on every side; bar railing, no glass'] },
+    notes: ['The ground-floor courtyard open on up to the roof skylight', 'Bar railing, no glass; daylight from the full 8\' × 8\' of sky'] },
 
   // ---- Work, leisure + terraces --------------------------------------------
   { id: 'studio', name: 'Work Studio', level: 1, group: 'Work & Leisure', floor: 'oxide',
@@ -350,12 +353,13 @@ export const ROOMS = [
   { id: 'roof_utility', name: 'Open Terrace', level: 2, group: 'Utilities', outdoor: true, floor: 'roof',
     rects: [[19.5, 0, 41.25, 17.5], [19.5, 17.5, 25, 25.5], [33, 17.5, 41.25, 25.5], [19.5, 25.5, 41.25, 37.5]], label: [30.4, 9.4],
     notes: ['One clean rectangle over the crossbar: drying lines in the sun, the rain-water harvesting filter',
-      'The courtyard\'s rain funnel opens through it, behind a curb that keeps the terrace\'s own water out',
+      'The courtyard\'s skylight stands in it on a curb that keeps the terrace\'s own water out; a walkway grating beside it for cleaning',
       'Off the service room; runs on into the terrace garden and the yoga deck'] },
-  { id: 'ots_sky', name: 'Courtyard Funnel', level: 2, group: 'Utilities', outdoor: true, void: true, floor: 'roof',
-    rects: [[25, 17.5, 33, 25.5]], floorRects: [], label: [29.0, 21.5], labelW: 5, funnel: { neck: 4, drop: 3 },
-    notes: ['Clay-tiled sides fall from the 8\' opening to a 4\' × 4\' neck, 3\' down: rain leaves in one column at the centre, no glass',
-      'MS safety grid across the neck; 18" curb round the top'] },
+  { id: 'ots_sky', name: 'Courtyard Skylight', level: 2, group: 'Utilities', outdoor: true, void: true, floor: 'roof',
+    rects: [[25, 17.5, 33, 25.5]], floorRects: [], label: [29.0, 21.5], labelW: 5, cap: { rise: 1.5, overhang: 2 },
+    notes: ['A clear polycarbonate cap on four posts, 1\'-6" above the 18" curb and 2\' past it on every side: rain driven at up to 45° stays out',
+      'The sides stay open behind stainless insect mesh and a bird guard, so hot air still rises out of the house',
+      'MS safety grid across the opening; reach it from the cat ladder and clean it from the grating beside it'] },
   { id: 'roof_garden', name: 'Terrace Garden', level: 2, group: 'Terrace', outdoor: true, floor: 'lawn',
     rects: [[41.25, 18.5, 57.5, 32.25]], label: [42.7, 25.4], labelRot: 90, labelScale: 0.7,
     notes: ['Light synthetic turf and planters over the work studio',
@@ -398,11 +402,11 @@ export const DOORS = [
   { level: 0, x: 15.5, y: 27.0, w: 3, type: 'arch' },                   // family hall → stair foot
   { level: 0, x: 19.5, y: 33.25, w: 7.3, type: 'opening' },             // dining ↔ family hall's TV corner
   { level: 0, x: 11, y: 37.5, w: 13, type: 'opening' },                 // dining ↔ kitchen, over the breakfast counter
-  { level: 0, x: 0, y: 42.1, w: 2.75, type: 'single', into: 'kitchen', hinge: 'b', name: 'Service door' },   // onto the outside wash
+  { level: 0, x: 0, y: 42.1, w: 2.75, type: 'single', into: 'kitchen', hinge: 'b', name: 'Service door' },   // onto the thinnai, steps down to the kitchen yard
   { level: 0, x: 17.5, y: 21.125, w: 2.75, type: 'single', into: 'bed2_wardrobe', hinge: 'a' },
   { level: 0, x: 14.125, y: 10.4, w: 3, type: 'single', into: 'bed2_bed', hinge: 'b' },
   { level: 0, x: 9.775, y: 14.6, w: 3, type: 'single', into: 'bed2_bath', hinge: 'a' },       // parents' bath: 3' door
-  { level: 0, x: 19.5, y: 11.9, w: 2.5, type: 'single', into: 'bed3_bed', hinge: 'b' },      // suite 2 wardrobe → bedroom 3
+  { level: 0, x: 21.6, y: 13.75, w: 2.75, type: 'single', into: 'bed3_bed', hinge: 'a', name: 'Bedroom 3 door' },   // family hall → bedroom 3
   { level: 0, x: 41.25, y: 16.1, w: 3, type: 'single', into: 'guest_lobby', hinge: 'a' },    // family hall → guest lobby
   { level: 0, x: 53.0, y: 8.5, w: 2.5, type: 'single', into: 'common_bath', hinge: 'a' },
   { level: 0, x: 49.6, y: 8.5, w: 2, type: 'single', into: 'linen', hinge: 'a' },
@@ -576,7 +580,7 @@ export const FURNITURE = [
   { level: 0, t: 'coffeeTable', x: 27.4, y: 33.5, w: 3.6, d: 1.6, rot: 90 },
   { level: 0, t: 'rug', x: 27.0, y: 33.5, w: 7, d: 6 },
   ...[[25, 17.5], [33, 17.5], [25, 25.5], [33, 25.5]].map(([x, y]) => ({ level: 0, t: 'keralaColumn', x, y })),
-  { level: 0, t: 'uruli', x: 29.0, y: 21.5 }, { level: 0, t: 'rainBed', x: 29.0, y: 21.5, w: 5 },
+  { level: 0, t: 'uruli', x: 29.0, y: 21.5 }, { level: 0, t: 'rainBed', x: 29.0, y: 21.5, w: 5 },   // cleaning drain round the uruli
   { level: 0, t: 'plant', x: 25.75, y: 21.5, s: 0.9 }, { level: 0, t: 'plant', x: 32.25, y: 21.5, s: 0.9 },   // outside the kerb
   { level: 0, t: 'bookshelf', x: 29.0, y: 14.45, w: 6 },
   { level: 0, t: 'plant', x: 40.4, y: 27.9, s: 0.9 },
@@ -627,7 +631,7 @@ export const FURNITURE = [
   ...SUITE(0).filter(f => !['wardrobe', 'armchair', 'mirror'].includes(f.t) && !(f.t === 'partition' && f.x === 9.775)), ...BATH_PARENTS,
   { level: 0, t: 'mirror', x: 14.45, y: 6, w: 2.5, rot: 90 },
   { level: 0, t: 'windowSeat', x: 10.75, y: 1.375, w: 5.5 },        // thinnai under the west window, inside the room
-  { level: 0, t: 'wardrobe', x: 18.125, y: 5.6, len: 10, rot: 270 }, { level: 0, t: 'wardrobe', x: 18.125, y: 15.5, len: 4.2, rot: 270 },   // gap for bedroom 3's door
+  { level: 0, t: 'wardrobe', x: 18.125, y: 9.1, len: 17, rot: 270 },   // one run again: bedroom 3 has its own door
   { level: 0, t: 'bed', x: 23.2, y: 7.6, w: 5, l: 6.75, rot: 90 },
   { level: 0, t: 'rug', x: 25.6, y: 7.6, w: 5, d: 6 },
   { level: 0, t: 'desk', x: 25.6, y: 1.475, w: 3.6 },
@@ -643,9 +647,13 @@ export const FURNITURE = [
 
   // Thinnai: pillars only (up to the underside of the tiled roof); the floor stays plain
   ...[0.6, 9, 17.6, 25.8, 32.2, 40.6, 45.4].map(y => ({ level: 0, t: 'keralaColumn', x: -4.4, y, h: 8.9 })),
-  // Outside wash: dish counter between the dining window and the service door, cleaning trough past the door
-  { level: 0, t: 'dishSink', x: -1.375, y: 38, len: 4.6, rot: 270 },
-  { level: 0, t: 'cleanTrough', x: -1.675, y: 44.8, rot: 270 },
+  // Kitchen yard (south side, two steps down from the thinnai): dish wash and cleaning trough on the south wall under a
+  // tiled lean-to, a jali and planter across its front so the gate never sees it
+  yard({ t: 'yardWall', x: -14, y: 38, len: 16, rot: 90 }),
+  yard({ t: 'jaliWall', x: -9.7, y: 45.75, len: 8.6 }),
+  yard({ t: 'leanTo', x: -11.75, y: 39.5, w: 13, d: 4.5, rot: 90 }),
+  yard({ t: 'dishSink', x: -12.85, y: 42.4, len: 4.6, rot: 90 }),
+  yard({ t: 'cleanTrough', x: -12.65, y: 37.6, rot: 90 }),
 
   // Car shed on the forecourt pad: four slim steel posts, a tiled roof, criss-cross pavers under it (SITE.paving)
   yard({ t: 'carport', x: 9.8, y: 63, w: 11.5, d: 19 }),
@@ -781,8 +789,10 @@ export const FURNITURE = [
   { level: 1, t: 'sofa', x: 49.4, y: 34.4, w: 6.5 },
   { level: 1, t: 'coffeeTable', x: 49.4, y: 38.2, w: 3.4, d: 1.6 },
   { level: 1, t: 'armchair', x: 46.4, y: 41.6, rot: 160 }, { level: 1, t: 'armchair', x: 52.4, y: 41.6, rot: 200 },
-  { level: 1, t: 'planterBed', x: 52.0, y: 4.25, len: 7, d: 3 }, { level: 1, t: 'planterBed', x: 49.5, y: 12.5, len: 11, d: 3 },
-  { level: 1, t: 'planterBed', x: 46.0, y: 2.0, len: 4.5, d: 2.5 },
+  { level: 1, t: 'planterBed', x: 52.0, y: 4.25, len: 7, d: 3 }, { level: 1, t: 'planterBed', x: 50.5, y: 12.5, len: 9, d: 3 },
+  // Covered walk: from the lounge door past both toilet doors and the shared handwash, then across to the studio doors
+  { level: 1, t: 'coveredWalk', x: 43.5, y: 9.25, len: 18, w: 4.5, rot: 90 },
+  { level: 1, t: 'coveredWalk', x: 49.5, y: 16.4, len: 7.5, w: 4.2, rot: 180 },
   { level: 1, t: 'planter', x: 56.4, y: 9.0, len: 16, rot: 270 },
 
   // ══ Roof terrace ══
@@ -1081,7 +1091,8 @@ export const SITE = (() => {
     // three steps down [x0, y0, x1, y1, dx, dy]: portico, thinnai front, worker room door, shop / wash store / dog room
     // onto the yard, outside bath (north-west)
     steps: [[31, 46.375, 38, 47.375, 0, 1], [-5.4, 46.375, -0.375, 47.375, 0, 1], [-1.75, 80.625, 1.75, 81.625, 0, -1],
-      ...[[104.1, 107.1], [95.5, 98], [86.5, 89.5]].map(([a, b]) => [66.625, a, 67.625, b, -1, 0]), [72.625, -25.8, 73.625, -23.3, -1, 0]],
+      ...[[104.1, 107.1], [95.5, 98], [86.5, 89.5]].map(([a, b]) => [66.625, a, 67.625, b, -1, 0]), [72.625, -25.8, 73.625, -23.3, -1, 0],
+      [-6.4, 39.4, -5.4, 43.4, -1, 0]],                                    // thinnai → kitchen yard, by the service door
     ramps: [[12.375, 101, 9.6, 90]],                                      // [x, y, width, deg]: garage → forecourt
     // the forecourt pad in front of the kitchen (where the porch ramp was) runs on to the garage; criss-cross pavers
     // under the car shed
@@ -1090,7 +1101,7 @@ export const SITE = (() => {
       ...[[X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [58.3, -0.4, X1 - 0.4, Y1 - 0.4], [X0 + 0.4, -0.4, -5.4, 81], [38, 46.4, 58.3, Y1 - 0.4]].map(r => [...r, 'lawn'])],
     palms: [[-14, -12, 30, 0.10], [-14.5, 54, 28, -0.08], [10, -25, 31, -0.1], [60, -25.5, 29, 0.06], [-14.5, 70, 27, 0.12]],   // [x, y, height, lean]
     shrubs,
-    floors: { thinnai: [[-5.4, 0, 0, 35.5]], out_wash: [[-5.4, 35.5, 0, 46.375]] },                         // floor finish carried out to the plinth edge
+    floors: { thinnai: [[-5.4, 0, 0, 46.375]] },                         // floor finish carried out to the plinth edge
     // Kerala clay-tile roof round the ground floor: it springs from the wall line under the first-floor slab and falls
     // 5'-6" out at 22½° — over the thinnai on the south, round the corner and along the whole front over the portico
     // steps and the elephants, with short hip returns onto the back and north walls

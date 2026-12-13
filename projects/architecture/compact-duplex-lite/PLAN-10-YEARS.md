@@ -16,7 +16,7 @@ Plan coordinates as in `plan.js`: X runs south → north (0 to 57.5 for the hous
 
 ### 1.1 Courtyard: a raised skylight with open, meshed sides (replaces the tiled rain funnel)
 
-- **What:** a clear polycarbonate or toughened-glass cap on four posts, raised 2'-6" above the roof curb, overhanging the
+- **What:** a clear polycarbonate or toughened-glass cap on four posts, raised 1'-6" above the roof curb, overhanging the
   8' × 8' opening by 2' on every side. The gap between curb and cap is open all round, closed only with stainless
   insect mesh and a bird guard.
 - **Why:** rain is kept out by the cap and its overhang, not by a funnel neck 19' up. Hot air still leaves through the
@@ -25,7 +25,7 @@ Plan coordinates as in `plan.js`: X runs south → north (0 to 57.5 for the hous
 - **Ground floor:** the courtyard becomes a dry indoor court: pebble bed, uruli and plants stay; the kerbed drain bed
   shrinks to a cleaning drain. The lounge and family hall floors no longer need to fall to the void.
 - **Upkeep:** the cat ladder on the service room reaches the roof; a walkway grating beside the cap lets you wash it.
-  The rule check gets a new rule: cap overhang ≥ 1.5 × the gap height (keeps driven rain out at about 33°).
+  The rule check gets a new rule: cap overhang ≥ the gap height (keeps rain driven at up to 45° out), and the open sides must be at least half the opening's area so hot air can leave.
 - **Trade-off:** the lounge still can't be closed off for air-conditioning; I'll say so in the README.
 
 ### 1.2 Dish wash moved round to the south side, behind a jali

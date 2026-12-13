@@ -52,6 +52,9 @@ assert.ok(!ROOMS.some(r => r.id === 'upper_lobby'), 'the upper lobby is back');
 assert.equal(divisions('bed2_bath'), 'SEAT SHOWER,WC');
 assert.equal(divisions('bed2_wardrobe'), 'DRY');
 assert.deepEqual(roomById.bed2_bath.rects, roomById.master_bath.rects, 'the suite 2 bath does not stack on the master bath');
+const footprint = (f, len, dep) => { const q = (f.rot || 0) % 180 === 0; const hx = (q ? len : dep) / 2, hy = (q ? dep : len) / 2; return [f.x - hx, f.y - hy, f.x + hx, f.y + hy]; };
+const within = (p, [a, b, c, d], pad = 0) => p.x > a - pad && p.x < c + pad && p.y > b - pad && p.y < d + pad;
+const SITE_STEPS_TO = x => P.SITE.steps.some(([x0, , x1, , dx]) => dx < 0 && Math.abs(x0 - (x - 1)) < 0.01 && x1 === x);
 const inside = (f, id) => f.level === roomById[id].level && roomById[id].rects.some(([a, b, c, d]) => f.x > a && f.x < c && f.y > b && f.y < d);
 // Window seats, master's and bedroom 2's: inside the room, against the wide west window, nothing out past the wall.
 for (const room of ['master_bed', 'bed2_bed']) {
@@ -99,19 +102,28 @@ const main = P.DOORS.find(d => d.name === 'Main door'), mainSp = P.openingSpan(m
   assert.equal(sp.axis, mainSp.axis, 'the family hall arch does not face the same way as the main door');
   assert.ok(main.w >= 5 && on[0].w >= 4, `main door ${main.w}', its arch ${on[0].w}': too narrow to carry furniture in`);
   assert.ok(sp.e <= main.x || sp.s >= main.x, 'the family hall shows straight through the main door'); }
-// The thinnai is a plain floor, only its pillars stand on it. The outside wash, at its kitchen end, has the service door,
-// a dish counter and a cleaning trough.
+// The thinnai is a plain floor, only its pillars stand on it. The kitchen's service door opens onto its front end, and the
+// kitchen yard lies past it on the south side, on the ground: dish counter and cleaning trough under a lean-to on its
+// south wall, a jali across its whole front so nothing shows from the gate (10-year plan, fix 2).
 for (const f of P.FURNITURE) assert.ok(!inside(f, 'thinnai') || f.t === 'keralaColumn', `the thinnai is not plain: ${f.t}`);
 assert.ok(!P.FURNITURE.some(f => f.t === 'charupadi'), 'a charupadi is back on the thinnai');
-assert.ok(P.doorRooms(P.DOORS.find(d => d.name === 'Service door')).includes('out_wash'), 'the service door does not open onto the outside wash');
-for (const t of ['dishSink', 'cleanTrough']) assert.ok(P.FURNITURE.some(f => f.t === t && inside(f, 'out_wash')), `no ${t} in the outside wash`);
+assert.ok(P.doorRooms(P.DOORS.find(d => d.name === 'Service door')).includes('thinnai'), 'the service door does not open onto the thinnai');
+{ const yardR = roomById.out_wash, [kx0, ky0, kx1, ky1] = yardR.rects[0], tx0 = roomById.thinnai.rects[0][0];
+  assert.ok(yardR.grade && yardR.outdoor && kx1 <= tx0 && ky1 <= P.BLOCK[3], 'the kitchen yard is not on the ground, south of the thinnai, behind the front line');
+  for (const t of ['dishSink', 'cleanTrough']) assert.ok(P.FURNITURE.some(f => f.t === t && inside(f, 'out_wash')), `no ${t} in the kitchen yard`);
+  const jali = P.FURNITURE.find(f => f.t === 'jaliWall' && inside(f, 'out_wash'));
+  assert.ok(jali && !jali.rot && ky1 - jali.y < 0.5 && jali.len >= 0.9 * (kx1 - kx0), 'no jali across the kitchen yard\'s front');
+  const sink = P.FURNITURE.find(f => f.t === 'dishSink'), lean = P.FURNITURE.find(f => f.t === 'leanTo' && inside(f, 'out_wash'));
+  assert.ok(lean && within(sink, footprint(lean, lean.w, lean.d)), 'the dish wash has no roof over it');
+  assert.ok(SITE_STEPS_TO(kx1), 'no steps down from the thinnai into the kitchen yard'); }
 
 // 8. Living: formal living leads nowhere private; the pooja opens off the oonjal hall, in the north-east corner, its altar on
-// the east wall; the oonjal hall is one hall with the family hall (a wide opening on a beam); bedroom 3 shares the suite 2 wardrobe lobby; dining with the kitchen.
+// the east wall; the oonjal hall is one hall with the family hall (a wide opening on a beam); bedroom 3 has its own door off the family hall; dining with the kitchen.
 for (const r of ['stairs', 'bed2_bed', 'bed2_wardrobe', 'family', 'oonjal', 'pooja', 'guest_lobby']) assert.ok(!P.access('hall').includes(r), `formal living opens straight into ${r}`);
 const withoutHall = reach('foyer', new Set(['hall']));
 for (const r of ['master_bed', 'bed2_bed', 'bed3_bed', 'oonjal', 'pooja', 'kitchen', 'studio']) assert.ok(withoutHall.has(r), `${r} is only reachable through the formal living`);
-assert.deepEqual(P.access('bed3_bed').filter(id => !id.startsWith('bed3')), ['bed2_wardrobe'], 'bedroom 3 must open off the suite 2 wardrobe only');
+assert.deepEqual(P.access('bed3_bed').filter(id => !id.startsWith('bed3')), ['family'], 'bedroom 3 must have its own door off the family hall (10-year plan, fix 3)');
+assert.ok(!P.access('bed2_wardrobe').includes('bed3_bed'), 'bedroom 3 still opens off the parents\' dressing lobby');
 assert.deepEqual(P.access('pooja'), ['oonjal'], 'pooja must open off the oonjal hall only');
 assert.equal(P.vastuZone(...P.roomCentroid(roomById.pooja))[0], 'NE', 'the pooja is not in the north-east');
 { const altar = P.FURNITURE.find(f => f.t === 'altar'), [, , , y1] = roomById.pooja.rects[0];
@@ -153,7 +165,7 @@ assert.ok(!ROOMS.some(r => r.id === 'lobby'), 'the bedroom lobby is back');
 assert.ok(P.access('guest_lobby').includes('family') && P.access('common_bath').includes('guest_lobby'), 'the common bath is not reached from the family hall through the guest lobby');
 
 // 9. Courtyard (nadumuttam) at the centre of the house (Brahmasthan): open to the family hall all round on the ground
-// floor, a void through the lounge above it and a funnel in the roof, all on one footprint;
+// floor, a void through the lounge above it and a raised skylight in the roof, all on one footprint;
 // the tulsi maadam stands outdoors in the east.
 { const court = roomById.courtyard, void1 = roomById.ots, sky = roomById.ots_sky;
   assert.ok(court?.outdoor && void1?.void && sky?.void, 'no open-to-sky courtyard');
@@ -161,14 +173,24 @@ assert.ok(P.access('guest_lobby').includes('family') && P.access('common_bath').
   assert.deepEqual(P.vastuZone(...P.roomCentroid(court)), ['C', 'Brahmasthan'], 'the courtyard is not at the centre');
   assert.deepEqual(P.neighbours('courtyard'), ['family'], 'the courtyard is not wrapped by the family hall');
   assert.ok(P.wallIntervals(0).every(v => !(v.plus === 'courtyard' || v.minus === 'courtyard') || v.t === 0), 'a wall stands between the courtyard and the family hall');
-  // No glass round it: a bar railing of guard height on every edge of the void, and a funnel in the roof whose centred
-  // neck leaves the rain's column clear of the railing and inside the kerbed bed that lands it on the courtyard floor.
+  // No glass round it: a bar railing of guard height on every edge of the void. In the roof a raised skylight (10-year plan,
+  // fix 1): its cap overhangs the curb at least as far as it stands above it, so rain driven at 45° stays out, and its
+  // open sides let the hot air out; the kerbed cleaning drain sits at the centre below it.
   assert.ok(P.GLASS.length === 0 && P.RAIL_H * 0.3048 >= 1.0, 'the courtyard void must have no glass and a 1 m guard');
   assert.ok(P.wallIntervals(1).filter(v => v.plus === 'ots' || v.minus === 'ots').every(v => P.RAILS.some(r => r.bars && r.level === 1 && r.axis === v.axis && r.c === v.c && r.a <= v.a && r.b >= v.b)), 'an edge of the courtyard void has no bar railing');
-  const [x0, y0, x1, y1] = sky.rects[0], { neck, drop } = sky.funnel;
-  assert.ok(neck <= (x1 - x0) / 2 && drop > P.SLAB, 'the funnel neck does not gather the rain to the centre, below the slab');
+  const [x0, y0, x1, y1] = sky.rects[0], cap = sky.cap;
+  assert.ok(cap && !sky.funnel, 'the courtyard has no raised skylight');
+  assert.ok(cap.overhang >= cap.rise * Math.tan(45 * Math.PI / 180), 'driven rain gets under the skylight cap');
+  assert.ok(cap.rise * 4 * (x1 - x0) >= 0.5 * (x1 - x0) * (y1 - y0), 'the skylight\'s open sides are too small to let the hot air out');
   const bed = P.FURNITURE.find(f => f.t === 'rainBed');
-  assert.ok(bed.level === 0 && bed.x === (x0 + x1) / 2 && bed.y === (y0 + y1) / 2 && bed.w >= neck, 'the rain bed does not sit under the funnel neck'); }
+  assert.ok(bed.level === 0 && bed.x === (x0 + x1) / 2 && bed.y === (y0 + y1) / 2, 'the cleaning drain does not sit at the centre of the courtyard'); }
+// Covered walk on the studio terrace (fix 4): every door onto it and the shared handwash lie under its roof.
+{ const walks = P.FURNITURE.filter(f => f.t === 'coveredWalk' && f.level === 1).map(f => footprint(f, f.len, f.w));
+  for (const d of P.DOORS.filter(d => d.level === 1 && P.doorRooms(d).includes('terrace_rear')))
+    assert.ok(walks.some(q => within(d, q, 0.6)), `${d.name || 'a door'} onto the studio terrace has no covered walk`);
+  assert.ok(walks.some(q => within(P.FURNITURE.find(f => f.t === 'basinCounter' && inside(f, 'terrace_rear')), q)), 'the shared handwash is not under the covered walk');
+  for (const f of P.FURNITURE.filter(f => f.level === 1 && /planter/.test(f.t) && inside(f, 'terrace_rear')))
+    assert.ok(!walks.some(q => { const p = footprint(f, f.len, f.d || 1.4); return p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]; }), `a planter at ${f.x},${f.y} blocks the covered walk`); }
 { const tulsi = P.FURNITURE.find(f => f.t === 'tulsi');
   assert.ok(tulsi && tulsi.level === 0 && tulsi.lift === -P.FFL && ['E', 'NE'].includes(P.vastuZone(tulsi.x, tulsi.y)[0]), 'the tulsi maadam is not outdoors in the east'); }
 
@@ -363,9 +385,9 @@ assert.ok(P.STAIR.treads + 1 <= 15, 'too many risers in one flight');
 assert.ok(P.STAIR.tread >= 0.25 * M, `stair treads ${(12 * P.STAIR.tread).toFixed(2)}" deep`);
 assert.ok(P.STAIR.riser <= 0.19 * M, `stair risers ${(12 * P.STAIR.riser).toFixed(2)}" high`);
 // Daylight: window and rooflight area at least 1/10 of the floor in every habitable room and kitchen (the courtyard's
-// funnel neck counts for the rooms round it).
+// skylight counts for the rooms round it).
 const rooflight = id => P.FURNITURE.filter(f => f.t === 'skylight' && inside({ ...f, level: f.level - 1 }, id)).reduce((s, f) => s + f.w * f.d, 0)
-  + (P.neighbours(id).some(n => ['courtyard', 'ots'].includes(n)) ? roomById.ots_sky.funnel.neck ** 2 : 0);   // the sky comes through the funnel neck
+  + (P.neighbours(id).some(n => ['courtyard', 'ots'].includes(n)) ? roomById.ots_sky.rects.reduce((s, [a, b, c, d]) => s + (c - a) * (d - b), 0) : 0);   // the whole opening, under clear glass
 for (const id of ['bed2_bed', 'bed3_bed', 'oonjal', 'master_bed', 'hall', 'family', 'dining', 'studio', 'game', 'lounge', 'kitchen']) {
   const glass = P.roomWindows(id).reduce((s, w) => s + w.w * (w.head - w.sill), 0) + rooflight(id);
   assert.ok(glass >= P.roomArea(roomById[id]) / 10, `${id}: ${glass.toFixed(1)} sq.ft of window for ${P.roomArea(roomById[id]).toFixed(0)} sq.ft of floor`);

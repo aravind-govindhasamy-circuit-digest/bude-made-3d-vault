@@ -938,6 +938,30 @@ const F = {
   stones(g, { len = 8 }) {                              // stepping-stone path along local x
     for (let x = -len / 2 + 0.8, i = 0; x < len / 2; x += 1.6, i++) cyl(g, 0.6, 0.6, 0.08, x, 0.02, i % 2 ? 0.25 : -0.25, M.stepTop, 14);
   },
+  // ---- service yards and covered ways ----
+  yardWall(g, { len, h = 6.5 }) {                       // plastered yard wall along local x, coping on top
+    tall(g, len, h, 0.75, 0, 0, 0, M.walls).userData.cad = M.cadWalls;
+    tall(g, len + 0.2, 0.2, 1.0, 0, h, 0, M.stepSide);
+  },
+  jaliWall(g, { len, h = 7, base = 2 }) {               // terracotta jali on a plastered base along local x, planter in front (+z)
+    tall(g, len, base, 0.6, 0, 0, 0, M.walls).userData.cad = M.cadWalls;
+    tall(g, len, h - base, 0.18, 0, base, 0, M.jaliBox, BOX6);
+    for (const s of [-1, 1]) tall(g, 0.6, h + 0.2, 0.6, s * (len / 2 - 0.3), 0, 0, M.wallSide);
+    tall(g, len, 0.2, 0.8, 0, h, 0, M.stepSide);
+    const p = new THREE.Group(); p.position.z = 1.0; g.add(p); F.planter(p, { len: len - 1.4, d: 1.2 });
+  },
+  // Clay-tile lean-to: wall plate along the back (-z) at h, falls `drop` to a beam on steel posts along the front (+z).
+  leanTo(g, { w, d, h = 8, drop = 1.2 }) {
+    const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3;
+    for (let i = 0; i < n; i++) tall(g, 0.25, h - drop, 0.25, -w / 2 + 0.2 + i * (w - 0.4) / (n - 1), 0, zf, M.door, UNIT_CYL);
+    tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, M.door);
+    tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, M.door);
+    const slope = Math.hypot(d, drop), mat = M.tile.clone();
+    mat.map = M.tile.map.clone(); mat.map.rotation = Math.PI / 2; mat.map.repeat.set(w / 4, slope / 4);
+    const r = tall(g, w + 0.6, 0.2, slope + 0.4, 0, h - drop / 2 - 0.1, 0, mat);
+    r.rotation.x = Math.atan2(drop, d);
+  },
+  coveredWalk(g, { len, w = 4.5 }) { F.leanTo(g, { w: len, d: w, h: 8.5, drop: 1 }); },   // walk along local x, house wall at -z
 };
 
 /* ============================================================ the viewer == */
@@ -1386,7 +1410,7 @@ class Viewer {
 
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
-    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'carport', 'ladder']), wallArt = new Set(['mural', 'relief']);
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk']), wallArt = new Set(['mural', 'relief']);
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
@@ -1430,16 +1454,35 @@ class Viewer {
     if (!ots) return;
     const [sx0, sy0, sx1, sy1] = ots.rects[0], gh = L2.ffl + 1.5;
     if (ots.funnel) this.buildFunnel(L2, ots.rects[0], ots.funnel);
-    const curb = ots.funnel   // a funnel gets its curb on all four sides, outside the opening, and its grill in the neck
+    if (ots.cap) this.buildCap(L2, ots.rects[0], ots.cap);
+    const curb = ots.funnel || ots.cap   // a funnel or cap gets its curb on all four sides, outside the opening
       ? [[sx0 - 0.5, sy0 - 0.5, sx1 + 0.5, sy0], [sx0 - 0.5, sy1, sx1 + 0.5, sy1 + 0.5], [sx0 - 0.5, sy0, sx0, sy1], [sx1, sy0, sx1 + 0.5, sy1]]
       : [[sx1 - 0.25, sy0, sx1 + 0.25, sy1 + 0.25], [sx0, sy1 - 0.25, sx1, sy1 + 0.25]];
     for (const [x0, y0, x1, y1] of curb) {
       const m = add(L2.arch, UNIT_BOX, M.walls, wx((x0 + x1) / 2), L2.ffl - 0.02, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, 1.52, y1 - y0);
       m.userData.cad = M.cadWalls;
     }
-    if (ots.funnel) return;
+    if (ots.funnel || ots.cap) return;
     for (let x = sx0 + 1; x < sx1 - 0.5; x += 1) add(L2.arch, UNIT_BOX, M.door, wx(x), gh, wz((sy0 + sy1) / 2)).scale.set(0.08, 0.08, sy1 - sy0);
     for (let y = sy0 + 1; y < sy1 - 0.5; y += 1) add(L2.arch, UNIT_BOX, M.door, wx((sx0 + sx1) / 2), gh, wz(y)).scale.set(sx1 - sx0, 0.08, 0.08);
+  }
+
+  // Raised skylight over a roof opening (room.cap): a clear cap on four posts `rise` above the 18" curb, `overhang` past
+  // it on every side, its sides open behind insect mesh so hot air still leaves; rain driven at up to atan(overhang / rise)
+  // from the vertical stays out.
+  buildCap(L, [x0, y0, x1, y1], { rise, overhang }) {
+    const curbTop = L.ffl + 1.5, top = curbTop + rise, e = 0.5, g = L.arch;
+    const X0 = x0 - e, Y0 = y0 - e, X1 = x1 + e, Y1 = y1 + e, cx = wx((x0 + x1) / 2), cz = wz((y0 + y1) / 2);
+    for (const [x, y] of [[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]]) add(g, UNIT_BOX, M.door, wx(x), curbTop, wz(y)).scale.set(0.3, rise, 0.3);
+    const frame = add(g, UNIT_BOX, M.door, cx, top, cz); frame.scale.set(X1 - X0 + 2 * overhang, 0.25, Y1 - Y0 + 2 * overhang);
+    frame.userData.cad = M.cadBlack;
+    const glass = add(g, UNIT_BOX, M.glass, cx, top + 0.25, cz); glass.scale.set(X1 - X0 + 2 * overhang - 0.4, 0.06, Y1 - Y0 + 2 * overhang - 0.4);
+    glass.castShadow = false;
+    for (const [x, y, sx, sz] of [[cx, wz(Y0), X1 - X0, 0.05], [cx, wz(Y1), X1 - X0, 0.05], [wx(X0), cz, 0.05, Y1 - Y0], [wx(X1), cz, 0.05, Y1 - Y0]]) {
+      const m = add(g, UNIT_BOX, M.mesh, x, curbTop, y); m.scale.set(sx, rise, sz); m.castShadow = false;
+    }
+    for (let x = x0 + 1; x < x1 - 0.5; x += 1) add(g, UNIT_BOX, M.door, wx(x), curbTop - 0.1, cz).scale.set(0.08, 0.08, y1 - y0);   // safety grid
+    for (let y = y0 + 1; y < y1 - 0.5; y += 1) add(g, UNIT_BOX, M.door, cx, curbTop - 0.1, wz(y)).scale.set(x1 - x0, 0.08, 0.08);
   }
 
   // Rain funnel in a roof opening (room.funnel): the four sides of the opening fall `drop` to a centred square `neck`,
