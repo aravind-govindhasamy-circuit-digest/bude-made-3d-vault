@@ -587,7 +587,7 @@ export function issuesMarkdown(R = runAll()) {
     L.push('');
   }
   const fixed = FIXES.reduce((a, f) => a + fixedCount(f), 0);
-  L.splice(5, 0, `${total} open issues in ${SIMS.length} simulations${fixed ? `, and ${fixed} fixed in the first round (listed below, from [FIX-PLAN.md](FIX-PLAN.md))` : ''}. Open the viewer's Simulate panel to see each open one on the model.`, '');
+  L.splice(5, 0, `${total} open issue${total === 1 ? '' : 's'} in ${SIMS.length} simulations${fixed ? `, and ${fixed} fixed in the first round (listed below, from [FIX-PLAN.md](FIX-PLAN.md))` : ''}. Open the viewer's Simulate panel to see each open one on the model.`, '');
   if (fixed) {
     L.push(`## Fixed in the first round (${fixed})`, '');
     for (const ms of [...new Set(FIXES.map(f => f.ms))]) {
