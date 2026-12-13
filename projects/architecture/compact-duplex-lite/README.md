@@ -2,7 +2,7 @@
 
 The [Compact Duplex Villa](../compact-duplex-villa/) with ten changes. Everything else is the same as the compact:
 
-- the plot, outbuildings, outside bath and sump corner;
+- the plot, outbuildings and sump corner (the outside bath moved in beside the house in the 10-year round);
 - the H plan, the structure grid and the Vastu fixes;
 - every other room and its size.
 
@@ -285,6 +285,28 @@ corridor. The suite keeps its place in the south-west.
     shows from the gate or the car shed; a 6'-6" wall closes the south side.
 - **Budget:** not re-priced for these. The door, the counter and the plumbing are small against the thinnai line.
 
+### 14. Outer utilities: the kitchen side and the bath side (10-year plan, M2)
+
+The plan for the work outside the walls is in [PLAN-10-YEARS.md](PLAN-10-YEARS.md). The kitchen and the toilets end up at
+opposite corners, with the whole house between them.
+
+- **Kitchen side (south, Agni):** the kitchen yard (dish wash, cleaning trough, grinding stone, vessel rack, LPG
+  cylinders in a meshed cage against the thinnai plinth) and behind it the **kitchen garden**, 12' × 26': a firewood
+  adupu with its chimney for big vessels, a drying platform for vadam, chillies and grain in the winter sun, herb beds,
+  curry leaf, a drumstick tree shading the yard and a two-bay compost bin.
+- **Kitchen water:** the kitchen sink, the dish wash and the trough drain through a **grease trap** to a **banana pit**
+  in the garden. It never joins the soil line.
+- **Bath side (north-west, Vayu):** a **laundry court** behind the wash area, the store and the common bath, reached by
+  a new **laundry door** from the wash area (the window there became the door; the laundry sink moved to the store
+  wall). It has the washing stone and its tank and a bucket rack under a tiled lean-to on the house wall, clothes lines
+  in the afternoon sun, a wood-fired **boiler** as backup to the roof solar heater, and low walls on the garden side.
+- **Outside bath:** moved in from the plot's far north-west corner to just behind the house, between the laundry court
+  and the septic tank, with its door onto the court. It keeps its size and fittings.
+- **Drains:** every bath drains into one line along the back wall to the septic tank, with an inspection chamber at
+  each bend and junction. The viewer draws it on the ground: dark for the soil line, grey for kitchen water.
+- **North-east kept clear:** the washing place, its tank and the drying line left the sump-corner yard; the wash store
+  is now the tool store.
+
 ## Trade-offs to know
 
 - **The kitchen yard is a few steps down.** Vessels go down from the thinnai to wash, which is easy for most but
@@ -425,7 +447,9 @@ still prices the layout before the courtyard round: the guest bedroom, the skyli
   highest in the south-west.
 - **Bedroom 3** is in the west, good for children or study. Its bed sleeps head-to-south, like every bed in the house.
 - **Tulsi maadam** is outdoors in the east.
-- **Outside bath:** in the plot's north-west, the Vastu-preferred place for a toilet.
+- **Outside bath:** in the plot's north-west, the Vastu-preferred place for a toilet, now beside the house.
+- **Outer utilities:** fire (kitchen yard, adupu, cylinders) in the south-east and south; water out, toilets and
+  laundry in the north-west; nothing wet left in the north-east.
 - **North-east upstairs:** the front of the long work studio, under a light deck, with wide north and east windows. The
   south-west stays the tallest part of the house.
 
@@ -451,7 +475,7 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Courtyard](assets/images/compact-duplex-lite-detail-courtyard.png) | ![Oonjal hall](assets/images/compact-duplex-lite-detail-oonjal-hall.png) |
 | **Paintings: fresco, Tanjore, elephant procession** | **Kitchen: breakfast counter open to the dining** |
 | ![Paintings](assets/images/compact-duplex-lite-detail-paintings-family.png) | ![Kitchen and dining](assets/images/compact-duplex-lite-detail-kitchen.png) |
-| **Inside stair on the south side** | **Outside bath, plot north-west** |
+| **Inside stair on the south side** | **Outside bath (old picture, from before it moved in beside the house)** |
 | ![Stair](assets/images/compact-duplex-lite-detail-stair.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
 | **Through the main door: the lamp and the kolam panel, the arch to the right** | **Old picture: the dish wash on the thinnai, now moved to the kitchen yard** |
 | ![Foyer](assets/images/compact-duplex-lite-detail-foyer.png) | ![Outside wash](assets/images/compact-duplex-lite-detail-outside-wash.png) |
@@ -544,8 +568,13 @@ Printing notes:
 - **Common toilets:** the men's and ladies' baths each open off the studio terrace only, the men's has a urinal, and
   a shared handwash stands on the terrace. The ground-floor common bath is reached from the family hall through the
   guest lobby.
-- **Outside bath:** it is in the plot's north-west beside the septic tank, as in the duplex, and clears the NBC bath
-  minimum.
+- **Outside bath:** it is in the plot's north-west, within 4' of the house and 15' of the septic tank, and clears the NBC
+  bath minimum.
+- **Outer utilities:** the dish wash, trough, gas cage, grinding stone, vessel rack, adupu, drying platform and compost
+  bin all stand south of the house; the washing place, the boiler and the clothes lines stand north-west, behind it;
+  nothing for washing or drying stands in front; the laundry door leads from the wash area out the back; kitchen drains
+  stay on the kitchen side and run from the grease trap to the banana pit, more than 15 m from the septic tank; the soil
+  line stays behind the house, ends at the septic tank and has an inspection chamber at every bend.
 - **Daylight:** every habitable room and the kitchen have windows, rooflights or the courtyard's skylight of at least 1/10
   of the floor.
 - **Outdoors:** the tulsi maadam stands outdoors in the east, and there is no pond.
@@ -557,7 +586,7 @@ Printing notes:
   - the front and back walls each carry a peacock and an elephant relief.
 - **Room list and sizes:**
   - the room list is the duplex's, minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the wash
-    area, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room;
+    area, the kitchen yard, the kitchen garden, the laundry court, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room;
   - only the rooms this brief enlarged may be bigger than in the duplex;
   - the house is still at least 5% smaller than the duplex.
 

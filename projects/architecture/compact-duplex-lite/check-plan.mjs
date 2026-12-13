@@ -91,7 +91,7 @@ for (const id of ['garage', 'worker_room', 'gate_store', 'wash_store', 'dog_shel
 const houseRoom = id => !roomById[id].annex;
 const outside = d => P.doorRooms(d).length < 2 || P.doorRooms(d).some(id => roomById[id].outdoor);
 const outDoors = P.DOORS.filter(d => d.level === 0 && outside(d) && P.doorRooms(d).every(houseRoom)).map(d => d.name);
-assert.deepEqual(outDoors.sort(), ['Main door', 'Service door'], `outside doors: ${outDoors}`);
+assert.deepEqual(outDoors.sort(), ['Laundry door', 'Main door', 'Service door'], `outside doors: ${outDoors}`);
 assert.ok(P.roomArea(roomById.foyer) <= 80, `foyer is ${P.roomArea(roomById.foyer)} sq.ft — not small`);
 const main = P.DOORS.find(d => d.name === 'Main door'), mainSp = P.openingSpan(main);
 // Furniture goes in easily: a 5' door and a 4' arch on to the family hall. The arch stays off the door's centre line, so
@@ -291,15 +291,14 @@ const uw = Math.max(...unit.map(r => r[2])) - Math.min(...unit.map(r => r[0])), 
 assert.ok(Math.abs(uw - ud) < 0.5, 'motor room + wash store do not make one square unit');
 assert.ok(P.neighbours('gate_store').includes('motor_room') && P.neighbours('motor_room').includes('dog_shelter') && P.neighbours('wash_store').includes('dog_shelter'), 'the block is not shop → motor room + wash store → dog room');
 assert.ok(roomById.yard.outdoor && roomById.yard.grade, 'the yard must be open ground');
-const wash = P.FURNITURE.find(f => f.t === 'washArea');
-assert.ok(wash && roomById.yard.rects.some(([a, b, c, d]) => wash.x > a && wash.x < c && wash.y > b && wash.y < d), 'no washing place with a water tank in the yard');
+assert.ok(!P.FURNITURE.some(f => f.level === 0 && ['washArea', 'dryingLines'].includes(f.t) && f.y > P.BLOCK[3]), 'washing or drying still stands in front of the house');
 assert.ok(P.FURNITURE.filter(f => f.t === 'banana').length >= 5, 'too few banana trees');
 const corner = [X1 - 8, Y1 - 16, X1, Y1];
 for (const r of ROOMS.filter(r => r.level === 0 && !r.outdoor)) for (const q of r.rects) assert.ok(overlap(q, corner) < 1e-9, `${r.id} builds over the north-east corner`);
 const bore = P.FURNITURE.find(f => f.t === 'cover' && f.pipe);
 assert.equal(P.vastuZone(bore.x, bore.y, P.PLOT)[0], 'NE', 'borewell is not in the north-east');
 assert.ok(!P.neighbours('dog_shelter').includes('play_area'), 'dog shelter touches the play area');
-for (const t of ['sandpit', 'slide', 'swing', 'seesaw', 'dogBed', 'pumpSet', 'washArea', 'banana']) assert.ok(P.FURNITURE.some(f => f.t === t), `no ${t} in the sump corner`);
+for (const t of ['sandpit', 'slide', 'swing', 'seesaw', 'dogBed', 'pumpSet', 'banana']) assert.ok(P.FURNITURE.some(f => f.t === t), `no ${t} in the sump corner`);
 assert.ok(roomById.play_area.outdoor && roomById.play_area.grade, 'play area must be an open garden on the ground');
 const roofKit = new Set(P.FURNITURE.filter(f => f.level === 2).map(f => f.t));
 for (const t of ['tankStand', 'solarRow', 'solarHeater', 'pergola', 'dryingLines']) assert.ok(roofKit.has(t), `roof has no ${t}`);
@@ -341,10 +340,36 @@ for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < 
   for (const art of ['peacock', 'elephant']) assert.ok(ART.some(f => f.t === 'relief' && f.art === art && on(f)), `no ${art} relief on the ${side} wall`);
 
 
+// 16. Outer utilities (10-year plan, M2): the kitchen side in the south (Agni), the bath side in the north-west (Vayu),
+// with the whole house between them; kitchen water through a grease trap to the garden, never into the soil line.
+{ const items = t => P.FURNITURE.filter(f => f.t === t && f.level === 0);
+  const one = t => { const f = items(t); assert.ok(f.length, `no ${t} outside`); return f; };
+  const south = f => f.x < P.BLOCK[0], northWest = f => f.y < P.BLOCK[1] && f.x > (P.BLOCK[0] + P.BLOCK[2]) / 2;
+  for (const t of ['dishSink', 'cleanTrough', 'gasCage', 'grindStone', 'vesselRack', 'adupu', 'dryPlatform', 'compostBin'])
+    for (const f of one(t)) assert.ok(south(f), `${t} is not on the kitchen side (south)`);
+  for (const t of ['washArea', 'boiler']) for (const f of one(t)) assert.ok(northWest(f), `${t} is not on the bath side (north-west)`);
+  assert.ok(items('dryingLines').every(northWest), 'clothes lines are not on the bath side');
+  for (const r of ['kitchen_garden', 'out_wash']) assert.ok(south({ x: P.roomCentroid(roomById[r])[0] }), `${r} is not on the south side`);
+  assert.ok(northWest(Object.fromEntries(['x', 'y'].map((k, i) => [k, P.roomCentroid(roomById.laundry_court)[i]]))), 'the laundry court is not north-west');
+  assert.ok(P.doorRooms(P.DOORS.find(d => d.name === 'Laundry door')).includes('wash') && P.openingSpan(P.DOORS.find(d => d.name === 'Laundry door')).c === P.BLOCK[1], 'the laundry door does not lead from the wash area out to the back');
+  const ob = roomById.out_bath.rects[0], gapX = Math.max(ob[0] - P.BLOCK[2], 0), gapY = Math.max(P.BLOCK[1] - ob[3], 0);
+  assert.ok(Math.hypot(gapX, gapY) <= 4, 'the outside bath is not beside the house');
+  assert.ok(P.access('out_bath').includes('laundry_court') || P.doorRooms(P.DOORS.find(d => d.name === 'Outside bath door')).length === 1, 'the outside bath has no door');
+  const trap = P.FURNITURE.find(f => f.grease), pit = P.FURNITURE.find(f => f.pit), septic = P.FURNITURE.find(f => f.septic);
+  assert.ok(trap && south(trap) && pit && south(pit), 'no grease trap and banana pit on the kitchen side');
+  const drains = P.SITE.drains, near = ([x, y], f, r = 1.6) => Math.abs(x - f.x) <= Math.max(r, (f.w || 0) / 2 + 0.6) && Math.abs(y - f.y) <= Math.max(r, (f.d || 0) / 2 + 0.6);
+  assert.ok(drains.filter(d => d.kind === 'grey').every(d => d.pts.every(([x]) => x <= P.BLOCK[0])), 'a kitchen drain runs outside the kitchen side');
+  assert.ok(drains.filter(d => d.kind === 'soil').every(d => d.pts.every(([, y]) => y < P.BLOCK[1])), 'a soil drain leaves the back of the house');
+  assert.ok(drains.some(d => d.kind === 'grey' && near(d.pts[0], trap) && near(d.pts.at(-1), pit)), 'kitchen water does not run from the grease trap to the banana pit');
+  assert.ok(drains.some(d => d.kind === 'soil' && near(d.pts.at(-1), septic, 6)), 'the soil line does not end at the septic tank');
+  const chambers = P.FURNITURE.filter(f => f.chamber);
+  for (const d of drains.filter(d => d.kind === 'soil' && d.pts.length > 3)) for (const p of d.pts.slice(1, -2)) assert.ok(chambers.some(c => near(p, c)), `no inspection chamber at the bend ${p}`);
+  assert.ok(Math.hypot(pit.x - septic.x, pit.y - septic.y) > 50, 'the banana pit is too close to the septic tank'); }
+
 // 15. Lite: the duplex rooms minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the south-east
 // kitchen, the guest lobby, the ground-floor courtyard, the oonjal hall and the roof service room; every duplex room no
 // bigger than in the duplex; each room big enough to work.
-const added = ['out_wash', 'bed3_bed', 'bed3_bath', 'wash', 'mens_bath', 'ladies_bath', 'kitchen', 'guest_lobby', 'courtyard', 'oonjal', 'service_room'];
+const added = ['out_wash', 'kitchen_garden', 'laundry_court', 'bed3_bed', 'bed3_bath', 'wash', 'mens_bath', 'ladies_bath', 'kitchen', 'guest_lobby', 'courtyard', 'oonjal', 'service_room'];
 const removed = ['porch', 'open_kitchen', 'closed_kitchen', 'roof_solar', 'upper_lobby', 'lobby'];
 const houseIds = M => M.ROOMS.filter(r => !r.annex).map(r => r.id).sort();
 assert.deepEqual(houseIds(P), [...houseIds(D).filter(id => !removed.includes(id)), ...added].sort(), 'the lite house = the duplex rooms − the porch, the two kitchens and the solar deck + bedroom 3, the wash area, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room');
@@ -353,7 +378,7 @@ assert.deepEqual(houseIds(P), [...houseIds(D).filter(id => !removed.includes(id)
 const grown = ['family', 'lounge', 'balcony', 'sitout', 'roof_utility', 'studio', 'master_bed', 'bed2_wardrobe', 'pooja'];
 for (const r of house.filter(r => !added.includes(r.id) && !grown.includes(r.id))) assert.ok(P.roomArea(r) <= D.roomArea(D.roomById[r.id]) + 1e-6, `${r.id} is bigger than in the duplex`);
 const site = M => M.ROOMS.filter(r => r.annex).map(r => JSON.stringify([r.id, r.rects])).sort();
-assert.deepEqual(site(P), site(D), 'outbuildings, the outside bath and the sump corner must stay as in the duplex');
+assert.deepEqual(site(P).filter(r => !r.includes('"out_bath"')), site(D).filter(r => !r.includes('"out_bath"')), 'outbuildings and the sump corner must stay as in the duplex');
 assert.deepEqual([P.PLOT, P.GATE], [D.PLOT, D.GATE], 'plot and gate must stay as in the duplex');
 const builtUp = M => M.ROOMS.filter(r => !r.annex && !r.outdoor).reduce((s, r) => s + r.rects.reduce((a, [x0, y0, x1, y1]) => a + (x1 - x0) * (y1 - y0), 0), 0);
 const carpetAll = M => M.LEVELS.reduce((s, L) => s + M.carpet(L.id), 0);

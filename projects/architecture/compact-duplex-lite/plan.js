@@ -160,7 +160,20 @@ export const ROOMS = [
     rects: [[-14, 30, -5.4, 46]], label: [-9.4, 33.6], labelRot: 90, labelScale: 0.7,
     notes: ['A walled yard on the south side, two steps down from the thinnai at the kitchen\'s service door',
       'Dish wash and cleaning trough against the south wall under a tiled lean-to; anti-skid floor falling to a drain',
-      'A full-height terracotta jali and a planter close its front (east) side: from the gate it reads as a screen, not dishes'] },
+      'A full-height terracotta jali and a planter close its front (east) side: from the gate it reads as a screen, not dishes',
+      'LPG cylinders in a meshed cage against the thinnai plinth, piped to the hob; grinding stone by the trough; grease trap before the garden'] },
+  { id: 'kitchen_garden', name: 'Kitchen Garden', local: 'வீட்டுத் தோட்டம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'lawn',
+    rects: [[-17.6, 4, -5.4, 30]], label: [-11.5, 16.8], labelRot: 90, labelScale: 0.7,
+    notes: ['The kitchen side of the plot (south, Agni): the whole south strip behind the kitchen yard, open to it',
+      'Firewood adupu for big vessels at the far end, its chimney above head height; drying platform for vadam, chillies and grain in the winter sun',
+      'Herb beds, curry leaf and a drumstick tree that shades the yard; a two-bay compost bin',
+      'Kitchen and dish water only: through the grease trap to a banana pit, never into the septic line'] },
+  { id: 'laundry_court', name: 'Laundry Court', local: 'துணி துவைக்கும் இடம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'paver',
+    rects: [[35, -12, 59.6, -0.375]], label: [53, -11], labelScale: 0.7,
+    notes: ['The bath side of the plot (north-west, Vayu): behind the wash area, the store and the common bath, out to the outside bath and the septic tank',
+      'A door from the wash area; washing stone with its tank and a bucket rack under a tiled lean-to on the house wall',
+      'Clothes lines in the afternoon sun; a wood-fired water boiler as backup to the roof solar heater',
+      'Low walls on the garden side with a gap for the path; every bath drain runs along here in one line with inspection chambers to the septic'] },
   { id: 'store', name: 'Store', local: 'களஞ்சியம்', level: 0, group: 'Kitchen', floor: 'oxide',
     rects: [[41.25, 0, 47.75, 8.5]], label: [44.5, 6.8], labelScale: 0.55,
     notes: ['Household and bulk-grain store: racks and a row of grain sacks',
@@ -172,7 +185,7 @@ export const ROOMS = [
       'The men\'s bath stands on it upstairs (wet over wet)'] },
   { id: 'wash', name: 'Wash Area', level: 0, group: 'Kitchen', floor: 'wet',
     rects: [[35, 0, 41.25, 7]], label: [38.1, 4.6], labelScale: 0.55,
-    notes: ['Laundry and garden sink under the window onto the back garden; arch to the utility',
+    notes: ['Laundry and garden sink on the store wall; a door onto the laundry court; arch to the utility',
       'The ladies\' bath stands on it upstairs (wet over wet)'] },
 
   // ---- Service -------------------------------------------------------------
@@ -235,10 +248,10 @@ export const ROOMS = [
     rects: [[3, 82, 12, 94]], label: [7.5, 87.6], labelW: 6.6,
     notes: ['Counter with sink and two-burner hob; the cook faces east', 'South-east (Agni) corner of the plot'] },
   { id: 'out_bath', name: 'Outside Bath', local: 'குளியலறை', level: 0, group: 'Outbuilding', annex: 'bath', floor: 'wet',
-    rects: [[74, -29, 83, -20]], label: [76.6, -27.3], labelScale: 0.5, labelW: 4.4,
-    notes: ['North-west corner of the plot — the Vastu-preferred place for a toilet',
-      'Beside the septic tank (short drain); 20\' from the kitchen with the garden between',
-      'WC, shower and basin for garden work and visitors; door on the south side'] },
+    rects: [[60, -11, 69, -2]], label: [62.6, -9.3], labelScale: 0.5, labelW: 4.4,
+    notes: ['North-west of the plot, the Vastu-preferred place for a toilet; moved in from the far corner to just behind the house (10-year plan)',
+      'Between the laundry court and the septic tank: a short drain, and no long walk across the garden at night',
+      'WC, shower and basin for garden work and visitors; door on the south side onto the laundry court'] },
   { id: 'worker_bath', name: 'Worker Bath', local: 'குளியலறை', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'wet',
     rects: [[-16, 82, -10, 94]], label: [-12.6, 88.6], labelRot: 90, labelScale: 0.6,
     notes: ['WC, basin and shower; also serves the garden and drivers'] },
@@ -246,7 +259,8 @@ export const ROOMS = [
   // ---- Sump corner (front, north-east of the plot) ---------------------------
   // Three square units in a row going into the plot: the shop (the only one on the compound wall), then one unit
   // split into the motor room (entered from the shop) and a wash store, then the dog room. Three outside doors,
-  // all on the south side, onto the open yard. (No toilet here: the outside bath is in the plot's north-west.)
+  // all on the south side, onto the open yard. (No toilet here: the outside bath is in the plot's north-west.) The washing place
+  // moved to the laundry court on the bath side, so this north-east yard stays open and dry (10-year plan).
   { id: 'gate_store', name: 'Shop · Street Window', local: 'கடை', level: 0, group: 'Sump Corner', annex: 'sump', floor: 'tile',
     rects: [[68, 101.125, 77, 110]], label: [71.4, 106.6], labelScale: 0.5, labelW: 5.2,
     notes: ['Square room, the only one attached to the compound wall',
@@ -257,10 +271,10 @@ export const ROOMS = [
     notes: ['Entered from the shop only — no door of its own to the outside',
       'Sump and borewell pumps, pressure tank and starter panel',
       'Sump right outside its north wall, louvred vent above it'] },
-  { id: 'wash_store', name: 'Wash Store', level: 0, group: 'Sump Corner', annex: 'sump', floor: 'tile',
+  { id: 'wash_store', name: 'Tool Store', level: 0, group: 'Sump Corner', annex: 'sump', floor: 'tile',
     rects: [[68, 92.375, 72.5, 101.125]], label: [69.4, 96.75], labelRot: 90, labelScale: 0.45, labelW: 5,
     notes: ['Shares one square unit with the motor room; door on the south side onto the yard',
-      'Buckets, detergent and garden tools, a step from the washing place',
+      'Garden tools, hose and seed store; the buckets and detergent moved with the washing place to the laundry court',
       'Took the place of the outside bath, which moved out of the north-east (Vastu)'] },
   { id: 'dog_shelter', name: 'Dog Room', local: 'நாய் கூண்டு', level: 0, group: 'Sump Corner', annex: 'sump', floor: 'wet',
     rects: [[68, 83.5, 77, 92.375]], label: [71, 85.6], labelScale: 0.5, labelW: 4.4,
@@ -270,7 +284,7 @@ export const ROOMS = [
   { id: 'yard', name: 'Open Yard', local: 'திறந்த வெளி', level: 0, group: 'Sump Corner', annex: 'sump', outdoor: true, grade: true, floor: 'paver',
     rects: [[46, 74, 77, 83.5], [46, 83.5, 68, 95], [52, 95, 68, 110]], label: [59.6, 101.6], labelScale: 0.9,
     notes: ['Open space in front of the three doors, joined to the gate apron',
-      'Clothes-washing place: washing stone, small water tank and tap; drying line',
+      'Kept open and dry: the clothes-washing place moved to the laundry court on the bath side (Vastu: a clear north-east)',
       'Banana trees screen it from the front walkway and drink the washing water'] },
   { id: 'play_area', name: "Children's Play Area", local: 'விளையாட்டு இடம்', level: 0, group: 'Sump Corner', annex: 'sump', outdoor: true, grade: true, floor: 'soft',
     rects: [[46, 58, 84, 72]], label: [65, 69.7], labelScale: 0.8,
@@ -423,8 +437,9 @@ export const DOORS = [
   // ── Sump corner ──
   { level: 0, x: 68, y: 105.6, w: 3, type: 'single', into: 'gate_store', hinge: 'b', name: 'Shop door' },
   { level: 0, x: 74.75, y: 101.125, w: 2.5, type: 'single', into: 'motor_room', hinge: 'a', name: 'Motor room door (from the shop)' },
-  { level: 0, x: 68, y: 96.75, w: 2.5, type: 'single', into: 'wash_store', hinge: 'b', name: 'Wash store door' },
-  { level: 0, x: 74, y: -24.55, w: 2.5, type: 'single', into: 'out_bath', hinge: 'a', name: 'Outside bath door' },
+  { level: 0, x: 68, y: 96.75, w: 2.5, type: 'single', into: 'wash_store', hinge: 'b', name: 'Tool store door' },
+  { level: 0, x: 60, y: -6.55, w: 2.5, type: 'single', into: 'out_bath', hinge: 'a', name: 'Outside bath door' },
+  { level: 0, x: 37, y: 0, w: 3, type: 'single', into: 'wash', hinge: 'a', name: 'Laundry door' },
   { level: 0, x: 68, y: 88, w: 3, type: 'grille', into: 'dog_shelter', hinge: 'b', name: 'Dog room gate' },
   // ── First floor ──
   { level: 1, x: 17.5, y: 21.125, w: 2.75, type: 'single', into: 'master_wardrobe', hinge: 'a' }, // lounge → dressing room
@@ -465,7 +480,6 @@ export const WINDOWS = [
   { level: 0, x: 57.5, y: 4.25, w: 2, sill: 5, head: 7 },       // common bath ventilator
   { level: 0, x: 57.5, y: 14, w: 4.5, sill: 3, head: 7 },       // guest lobby, north, over the desk
   { level: 0, x: 44.5, y: 0, w: 2.5, sill: 4, head: 7 },        // store
-  { level: 0, x: 38.1, y: 0, w: 2.5, sill: 4, head: 7 },        // wash area (where the service door was)
   // ── Outbuilding ──
   { level: 0, x: 2, y: 108, w: 4, sill: 5, head: 7 },           // garage
   { level: 0, x: -16, y: 101, w: 2, sill: 5.5, head: 7 },       // store
@@ -475,7 +489,7 @@ export const WINDOWS = [
   { level: 0, x: 72.5, y: 110, w: 4, sill: 3, head: 6.5, hatch: true },  // shop: open counter window onto the road
   { level: 0, x: 77, y: 96.75, w: 2, sill: 6, head: 7.5 },      // motor room vent over the sump
   { level: 0, x: 68, y: 99.9, w: 1.4, sill: 6, head: 7.5 },     // wash store ventilator
-  { level: 0, x: 83, y: -24.55, w: 2, sill: 5.5, head: 7 },     // outside bath ventilator
+  { level: 0, x: 69, y: -6.55, w: 2, sill: 5.5, head: 7 },      // outside bath ventilator
   { level: 0, x: 68, y: 91.4, w: 1.4, sill: 1.5, head: 6, grille: true },   // dog room: grille openings on three sides
   { level: 0, x: 77, y: 88, w: 3, sill: 1.5, head: 6, grille: true },
   { level: 0, x: 72.5, y: 83.5, w: 3, sill: 1.5, head: 6, grille: true },
@@ -512,13 +526,15 @@ export const TAGS = [
   { level: 1, room: 'stair_upper', text: 'UP · DN', x: 13.3, y: 25.05 },
   { level: 2, room: 'stair_roof', text: 'DN', x: 13.3, y: 25.05 },
   { level: 0, text: 'MAIN GATE', x: 44, y: 112.4, ground: true },
-  { level: 0, text: 'BACK GARDEN', x: 38, y: -13, ground: true },
+  { level: 0, text: 'BACK GARDEN', x: 30, y: -17, ground: true },
+  { level: 0, text: 'GREASE TRAP', x: -9.4, y: 29.2, small: true, ground: true },
+  { level: 0, text: 'BANANA PIT', x: -11.8, y: 17.4, small: true, ground: true },
+  { level: 0, text: 'BOILER', x: 50.6, y: -3.6, small: true, ground: true },
   { level: 0, text: 'FORECOURT', x: 26, y: 70, ground: true },
   { level: 0, text: 'CAR SHED', x: 9.8, y: 74.4, small: true, ground: true },
   { level: 0, text: 'BOREWELL (NE)', x: 81, y: 102.6, small: true, ground: true },
   { level: 0, text: 'SUMP 10,000 L', x: 80.5, y: 93.2, small: true, ground: true },
   { level: 0, text: 'STREET WINDOW', x: 72.5, y: 112.4, small: true, ground: true },
-  { level: 0, text: 'WASHING PLACE · TANK', x: 60.5, y: 83.2, small: true, ground: true },
   { level: 0, text: 'SEPTIC TANK (NW)', x: 76, y: -8.6, small: true, ground: true },
   { level: 0, text: 'SOAK PIT', x: 64, y: -21.8, small: true, ground: true },
   { level: 2, room: 'roof_utility', text: 'LADDER TO TANKS + SOLAR', x: 22.6, y: 6.2, small: true },
@@ -617,7 +633,7 @@ export const FURNITURE = [
   // Utility (under the men's bath)
   { level: 0, t: 'washer', x: 36.4, y: 12.5, rot: 180 }, { level: 0, t: 'washer', x: 38.6, y: 12.5, dryer: true, rot: 180 },
   { level: 0, t: 'counter', x: 36.25, y: 9.0, len: 2.5, sink: [0], rot: 90 },
-  { level: 0, t: 'counter', x: 38.1, y: 1.375, len: 4, sink: [0] },               // wash area: laundry and garden sink
+  { level: 0, t: 'counter', x: 40.25, y: 3.6, len: 4, sink: [0], rot: 270 },        // wash area: laundry and garden sink on the store wall
 
   // Guest lobby with a wardrobe and a study desk at the north window, linen store, common bath
   { level: 0, t: 'wardrobe', x: 50.0, y: 17.25, len: 6, rot: 180 },
@@ -640,10 +656,10 @@ export const FURNITURE = [
   { level: 0, t: 'wc', x: 33.45, y: 5.3, rot: 270 },
   { level: 0, t: 'basinCounter', x: 30.9, y: 5.9, w: 2.2, rot: 180 },
 
-  // Outside bath (plot north-west)
-  { level: 0, t: 'shower', x: 80.6, y: -26.85, w: 4, d: 3.4, glass: ['front'] },
-  { level: 0, t: 'wc', x: 81.6, y: -22.35, rot: 270 },
-  { level: 0, t: 'basinCounter', x: 76.6, y: -21.25, w: 2.4, rot: 180 },
+  // Outside bath (plot north-west, just behind the house)
+  { level: 0, t: 'shower', x: 66.6, y: -8.85, w: 4, d: 3.4, glass: ['front'] },
+  { level: 0, t: 'wc', x: 67.6, y: -4.35, rot: 270 },
+  { level: 0, t: 'basinCounter', x: 62.6, y: -3.25, w: 2.4, rot: 180 },
 
   // Thinnai: pillars only (up to the underside of the tiled roof); the floor stays plain
   ...[0.6, 9, 17.6, 25.8, 32.2, 40.6, 45.4].map(y => ({ level: 0, t: 'keralaColumn', x: -4.4, y, h: 8.9 })),
@@ -654,6 +670,30 @@ export const FURNITURE = [
   yard({ t: 'leanTo', x: -11.75, y: 39.5, w: 13, d: 4.5, rot: 90 }),
   yard({ t: 'dishSink', x: -12.85, y: 42.4, len: 4.6, rot: 90 }),
   yard({ t: 'cleanTrough', x: -12.65, y: 37.6, rot: 90 }),
+  // Kitchen side (south, Agni): gas cage, grinding stone and vessel rack in the yard; the garden behind it
+  yard({ t: 'gasCage', x: -6.9, y: 35.8, rot: 270 }),
+  yard({ t: 'grindStone', x: -12.3, y: 34.4 }),
+  yard({ t: 'vesselRack', x: -10.4, y: 44.9, w: 3, rot: 180 }),
+  yard({ t: 'cover', x: -9.4, y: 31.4, w: 2, d: 2, grease: true }),
+  yard({ t: 'adupu', x: -15.4, y: 27.2, rot: 90 }),
+  yard({ t: 'dryPlatform', x: -11, y: 12, w: 8, d: 5 }),
+  yard({ t: 'compostBin', x: -16.2, y: 6.8, rot: 90 }),
+  yard({ t: 'planterBed', x: -16.6, y: 16, len: 8, d: 1.6, rot: 90 }),
+  yard({ t: 'cover', x: -11.8, y: 20, w: 3, d: 3, round: true, pit: true }),
+  ...[[-13.8, 21.6], [-9.8, 21.8], [-11.8, 18]].map(([x, y], i) => yard({ t: 'banana', x, y, h: 7 + i * 0.6 })),
+  yard({ t: 'tree', x: -7.6, y: 24, h: 10, r: 3 }),                                // drumstick, shading the yard
+  yard({ t: 'tree', x: -8, y: 6.5, h: 5, r: 1.8 }),                                // curry leaf
+  yard({ t: 'stones', x: -9.6, y: 26.6, len: 5, rot: 90 }),
+  // Bath side (north-west, Vayu): washing place under a lean-to on the house wall, lines, boiler, low walls
+  yard({ t: 'leanTo', x: 42.5, y: -2.6, w: 13, d: 5, h: 10.5, drop: 1.5, rot: 180 }),
+  yard({ t: 'washArea', x: 42.5, y: -3.4, rot: 180 }),
+  yard({ t: 'racks', x: 36.8, y: -3.6, len: 4, rot: 90 }),
+  yard({ t: 'dryingLines', x: 53, y: -7.5, w: 10 }),
+  yard({ t: 'boiler', x: 50.6, y: -1.6, rot: 180 }),
+  yard({ t: 'yardWall', x: 40.25, y: -12, len: 10.5, h: 4.5 }),
+  yard({ t: 'yardWall', x: 54.55, y: -12, len: 10.1, h: 4.5 }),
+  // inspection chambers on the one bath drain line to the septic tank
+  ...[[12, -1.8], [24, -1.8], [33, -1.8], [47.3, -1.8], [58.5, -1], [70.2, -1], [70.2, -8]].map(([x, y]) => yard({ t: 'cover', x, y, w: 1.5, d: 1.5, chamber: true })),
 
   // Car shed on the forecourt pad: four slim steel posts, a tiled roof, criss-cross pavers under it (SITE.paving)
   yard({ t: 'carport', x: 9.8, y: 63, w: 11.5, d: 19 }),
@@ -705,8 +745,6 @@ export const FURNITURE = [
   { level: 0, t: 'shelves', x: 71.65, y: 96.75, len: 7.6, rot: 270, d: 1.2 },
   { level: 0, t: 'dogBed', x: 75.1, y: 88, rot: 270 },
   { level: 0, t: 'bowl', x: 70, y: 85 },
-  yard({ t: 'washArea', x: 60.5, y: 78.5, rot: 270 }),
-  yard({ t: 'dryingLines', x: 51, y: 88, w: 9, rot: 90 }),
   ...[[45.2, 76], [45.2, 80.6], [45.2, 85.2], [45.2, 89.8], [45.2, 94.4], [55.2, 75.6], [54.2, 81], [79.5, 73.4], [83, 75]]
     .map(([x, y], i) => yard({ t: 'banana', x, y, h: 7.5 + (i % 3) * 0.7 })),
   yard({ t: 'sandpit', x: 51.5, y: 65, w: 7, d: 6 }),
@@ -717,7 +755,7 @@ export const FURNITURE = [
   yard({ t: 'tree', x: 47.6, y: 59.6, h: 5.5, r: 2.6 }), yard({ t: 'tree', x: 82.4, y: 70.2, h: 5.5, r: 2.6 }),
 
   // Back garden + site services
-  ...[[-4, -18], [12, -14], [26, -21], [50, -19], [64, -14]].map(([x, y]) => yard({ t: 'tree', x, y })),
+  ...[[-4, -18], [12, -14], [26, -21], [50, -19], [66, -21]].map(([x, y]) => yard({ t: 'tree', x, y })),
   yard({ t: 'planterBed', x: 35.5, y: -24.5, len: 24, d: 4 }),
   yard({ t: 'cover', x: 81, y: 105, w: 2, d: 2, pipe: true }), yard({ t: 'cover', x: 80.5, y: 97, w: 6, d: 5 }),
   yard({ t: 'cover', x: 76, y: -13, w: 10, d: 6, septic: true }), yard({ t: 'cover', x: 64, y: -25, w: 4, d: 4, round: true }),
@@ -1087,11 +1125,11 @@ export const SITE = (() => {
     // the outbuilding, the sump-corner block and the outside bath
     plinths: [[-0.375, -0.375, 19.875, 46.375], [19.875, 13.375, 40.875, 37.5], [19.875, 37.5, 40.875, 46.375], [40.875, -0.375, 57.875, 46.375],
       [-5.4, -0.375, -0.375, 46.375], [19.875, -0.375, 40.875, 13.375], [-16.375, 81.625, 12.375, 108.375], [67.625, 83.125, 77.375, 110.375],
-      [73.625, -29.375, 83.375, -19.625]],
+      [59.625, -11.375, 69.375, -1.625]],
     // three steps down [x0, y0, x1, y1, dx, dy]: portico, thinnai front, worker room door, shop / wash store / dog room
     // onto the yard, outside bath (north-west)
     steps: [[31, 46.375, 38, 47.375, 0, 1], [-5.4, 46.375, -0.375, 47.375, 0, 1], [-1.75, 80.625, 1.75, 81.625, 0, -1],
-      ...[[104.1, 107.1], [95.5, 98], [86.5, 89.5]].map(([a, b]) => [66.625, a, 67.625, b, -1, 0]), [72.625, -25.8, 73.625, -23.3, -1, 0],
+      ...[[104.1, 107.1], [95.5, 98], [86.5, 89.5]].map(([a, b]) => [66.625, a, 67.625, b, -1, 0]), [58.625, -7.8, 59.625, -5.3, -1, 0], [35.5, -1.375, 38.5, -0.375, 0, -1],
       [-6.4, 39.4, -5.4, 43.4, -1, 0]],                                    // thinnai → kitchen yard, by the service door
     ramps: [[12.375, 101, 9.6, 90]],                                      // [x, y, width, deg]: garage → forecourt
     // the forecourt pad in front of the kitchen (where the porch ramp was) runs on to the garage; criss-cross pavers
@@ -1101,7 +1139,15 @@ export const SITE = (() => {
       ...[[X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [58.3, -0.4, X1 - 0.4, Y1 - 0.4], [X0 + 0.4, -0.4, -5.4, 81], [38, 46.4, 58.3, Y1 - 0.4]].map(r => [...r, 'lawn'])],
     palms: [[-14, -12, 30, 0.10], [-14.5, 54, 28, -0.08], [10, -25, 31, -0.1], [60, -25.5, 29, 0.06], [-14.5, 70, 27, 0.12]],   // [x, y, height, lean]
     shrubs,
-    floors: { thinnai: [[-5.4, 0, 0, 46.375]] },                         // floor finish carried out to the plinth edge
+    floors: { thinnai: [[-5.4, 0, 0, 46.375]] },
+    // drains on the ground plan [kind, points]: soil = every bath to the septic tank along the back wall; grey = the
+    // kitchen and the dish wash through the grease trap to the banana pit (never joins the soil line)
+    drains: [
+      { kind: 'soil', pts: [[12, -1.8], [58.5, -1.8], [58.5, -1], [70.2, -1], [70.2, -10.5], [71, -11.5]] },
+      { kind: 'soil', pts: [[2, -1.8], [12, -1.8]] }, { kind: 'soil', pts: [[67.6, -4.35], [70.2, -4.35]] },
+      { kind: 'grey', pts: [[0, 38.5], [-9.4, 38.5], [-9.4, 32.4]] },
+      { kind: 'grey', pts: [[-11.9, 42.4], [-10.4, 42.4], [-9.4, 38.5]] }, { kind: 'grey', pts: [[-11.35, 37.6], [-9.4, 37.6]] },
+      { kind: 'grey', pts: [[-9.4, 30.4], [-9.4, 26], [-11.8, 21.5]] }],                         // floor finish carried out to the plinth edge
     // Kerala clay-tile roof round the ground floor: it springs from the wall line under the first-floor slab and falls
     // 5'-6" out at 22½° — over the thinnai on the south, round the corner and along the whole front over the portico
     // steps and the elephants, with short hip returns onto the back and north walls
@@ -1110,7 +1156,7 @@ export const SITE = (() => {
     dims: [[-5.4, -6, -0.375, -6, 5.025, 5.6], [-0.375, -6, 19.875, -6, 20.25, 5.6], [19.875, -6, 40.875, -6, 21, 5.6],
       [40.875, -6, 57.875, -6, 17, 5.6], [75, -0.375, 75, 46.375, 46.75, 17.1]],   // [ax, ay, bx, by, length, extension]
     north: [76, 52.5],
-    frame: { whole: [-9, -6, 64, 53], plan: [-10, -7.5, 70, 57.5] },     // camera framing: street view, plan views
+    frame: { whole: [-9, -6, 64, 53], plan: [-19, -14, 72, 57.5] },     // camera framing: street view, plan views
     lamps: ['hall', 'family', 'dining', 'kitchen', 'foyer', 'sitout', 'oonjal', 'pooja', 'bed2_bed', 'bed3_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
   };
 })();

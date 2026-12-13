@@ -962,6 +962,48 @@ const F = {
     r.rotation.x = Math.atan2(drop, d);
   },
   coveredWalk(g, { len, w = 4.5 }) { F.leanTo(g, { w: len, d: w, h: 8.5, drop: 1 }); },   // walk along local x, house wall at -z
+  // ---- kitchen side ----
+  gasCage(g) {                                          // two LPG cylinders in a meshed MS cage on a slab, pipe up the wall (-z)
+    box(g, 2.8, 0.3, 1.8, 0, 0, 0, M.stepTop);
+    for (const x of [-0.65, 0.65]) { cyl(g, 0.5, 0.5, 2.6, x, 0.3, 0, M.caparison, 16); cyl(g, 0.3, 0.5, 0.5, x, 2.9, 0, M.caparison, 16); }
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.08, 4.2, 0.08, sx * 1.35, 0.3, sz * 0.85, M.metal);
+    for (const [w, d, x, z] of [[2.7, 0.02, 0, 0.85], [2.7, 0.02, 0, -0.85], [0.02, 1.7, 1.35, 0], [0.02, 1.7, -1.35, 0]]) box(g, w, 4.1, d, x, 0.35, z, M.mesh);
+    box(g, 2.8, 0.08, 1.8, 0, 4.5, 0, M.metal);
+    cyl(g, 0.05, 0.05, 5, 0, 3.2, -0.9, M.metal, 8);
+  },
+  grindStone(g) {                                       // aatukal: a granite block with a hollow, the rolling stone in it
+    box(g, 2, 1.1, 2, 0, 0, 0, M.granite);
+    cyl(g, 0.45, 0.45, 1.3, 0, 1.1, 0, M.stone, 14);
+  },
+  vesselRack(g, { w = 3, d = 1.2 }) {                    // steel rack, four shelves, plates standing on edge
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.06, 5, 0.06, sx * (w / 2 - 0.05), 0, sz * (d / 2 - 0.05), M.metal);
+    for (const y of [0.6, 1.9, 3.2, 4.5]) {
+      box(g, w, 0.04, d, 0, y, 0, M.metal);
+      for (let x = -w / 2 + 0.4; x < w / 2 - 0.2; x += 0.45) cyl(g, 0.4, 0.4, 0.04, x, y + 0.42, 0, M.metal, 16).rotation.z = Math.PI / 2;
+    }
+  },
+  adupu(g) {                                            // firewood stove for big vessels: brick block, two fire mouths, chimney
+    box(g, 3, 2.1, 2.2, 0, 0, 0, M.plinth);
+    for (const x of [-0.75, 0.75]) { box(g, 0.8, 0.8, 0.05, x, 0.3, 1.11, M.screen); cyl(g, 0.55, 0.55, 0.06, x, 2.1, 0, M.screen, 16); }
+    tall(g, 0.6, 7, 0.6, 1.2, 2.1, -0.8, M.plinth);
+    cyl(g, 0.5, 0.5, 0.15, 1.2, 9.1, -0.8, M.metal, 12);
+  },
+  dryPlatform(g, { w = 8, d = 5, h = 1.5 }) {            // raised plastered platform for drying vadam, chillies and grain
+    box(g, w, h, d, 0, 0, 0, M.stepTop);
+    box(g, w * 0.6, 0.03, d * 0.5, -w * 0.12, h, 0, M.rug);
+  },
+  compostBin(g) {                                       // two-bay brick compost bin with timber lids
+    box(g, 5, 2.5, 2.5, 0, 0, 0, M.plinth);
+    box(g, 0.2, 2.5, 2.5, 0, 0, 0, M.stepSide);
+    for (const x of [-1.25, 1.25]) box(g, 2.3, 0.15, 2.4, x, 2.5, 0, M.woodMid);
+  },
+  boiler(g) {                                           // wood-fired water boiler: drum on a brick firebox, flue, tap at the front
+    box(g, 2.2, 1.6, 2.2, 0, 0, 0, M.plinth);
+    box(g, 0.8, 0.7, 0.05, 0, 0.3, 1.11, M.screen);
+    cyl(g, 0.85, 0.85, 2.6, 0, 1.6, 0, M.brass, 18);
+    cyl(g, 0.15, 0.15, 5, 0, 4.2, 0, M.metal, 10);
+    cyl(g, 0.06, 0.06, 0.5, 0, 2.2, 0.95, M.metal, 8).rotation.x = Math.PI / 2;
+  },
 };
 
 /* ============================================================ the viewer == */
@@ -1164,6 +1206,11 @@ class Viewer {
     // paving and lawns (pavers sit just above the lawn where they meet)
     const ground = (x0, y0, x1, y1, key, h = 0.02) => { add(site, flatQuad(x0, y0, x1, y1, h, FINISH[key].ft), finishMat(key, 0.9)).castShadow = false; };
     for (const r of SITE.paving) ground(...r);
+    // drain runs, drawn on the ground: dark for the soil line to the septic, grey for kitchen water to the garden
+    for (const d of SITE.drains || []) {
+      const geo = stripGeo(d.pts.map(([x, y]) => [wx(x), wz(y)]), 0.4, 0.05); geo.computeVertexNormals();
+      add(site, geo, d.kind === 'grey' ? M.granite : M.screen).castShadow = false;
+    }
     if (P.PLOT) this.buildCompound();
     this.buildPlanting();
   }
