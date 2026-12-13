@@ -1292,3 +1292,30 @@ export const AGEING = (() => {
   for (const f of FURNITURE.filter(f => f.t === 'keralaColumn')) marks.push({ kind: 'termite', level: lvl(f), x: f.x, y: f.y, ...why('termite') });
   return marks;
 })();
+
+// ═══════════════════════ RAIN-WATER DOWNPIPES (10-year plan, M5) ═══════════════════════
+// Every roof and open terrace drains to a 110 mm downpipe on a back or side wall, never the street face, down to the
+// rain-water line at the foot of the wall (filter, then the sump). [x, y] is the pipe's centre, just off the wall face;
+// top = height of its roof outlet above ground; serves = the roofs that fall to it. A spout throws water clear instead
+// of a pipe; concealed = buried in the wall. sim.js checks these against a 100 mm/hr storm.
+export const SIM = true;                       // the viewer loads ./sim.js and shows the Simulate panel
+const ROOF2 = FFL + 2 * (WALL_H + SLAB), TOPS = ROOF2 + 10.6;   // roof terrace floor; the service room's and stair cabin's roof
+export const DOWNPIPES = [
+  { id: 'DP1', x: 8, y: -0.625, top: TOPS, serves: ['service_room', 'stair_roof'], note: 'service room and stair cabin roof, down the back wall' },
+  { id: 'DP1b', x: 16, y: -0.625, top: TOPS, serves: ['service_room', 'stair_roof'], note: 'service room roof, its second outlet' },
+  { id: 'DP2', x: 22, y: -0.625, top: ROOF2, serves: ['roof_utility', 'ots_sky'], note: 'roof terrace, back wall, south end' },
+  { id: 'DP3', x: 33.5, y: -0.625, top: ROOF2, serves: ['roof_utility', 'ots_sky'], note: 'roof terrace, back wall, north end' },
+  { id: 'DP4', x: 58.125, y: 22, top: ROOF2, serves: ['roof_garden', 'roof_ne'], note: 'roof garden, north wall' },
+  { id: 'DP5', x: 58.125, y: 36, top: ROOF2, serves: ['roof_garden', 'roof_ne'], note: 'yoga deck end, north wall' },
+  { id: 'DP6', x: 50, y: -0.625, top: FFL + WALL_H + SLAB, serves: ['terrace_rear'], note: 'studio terrace, back wall, into the laundry court' },
+  { id: 'SP1', x: -0.375, y: 37, top: FFL + WALL_H + SLAB, serves: ['terrace_porch'], spout: true, note: 'porch terrace: a spout over the parapet onto the tiled roof' },
+  { id: 'DP7', x: 40.9, y: 37.9, top: FFL + WALL_H + SLAB, serves: ['balcony'], concealed: true, note: 'balcony: in the corner of the sit-out wall' },
+];
+// drawn as one piece per storey, so each floor shows its own length and the wall cut trims it
+for (const p of DOWNPIPES.filter(p => !p.concealed)) {
+  if (p.spout) { FURNITURE.push({ level: 1, t: 'spout', x: p.x, y: p.y, rot: p.x < 1 ? 270 : p.y < 1 ? 180 : p.x > 57 ? 90 : 0 }); continue; }
+  for (const L of LEVELS) {
+    const base = L.id === 0 ? 0 : L.ffl, next = LEVELS[L.id + 1]?.ffl ?? Infinity, h = Math.min(next, p.top) - base;
+    if (h > 0.2) FURNITURE.push({ level: L.id, t: 'downpipe', x: p.x, y: p.y, lift: L.id === 0 ? -FFL : 0, h, foot: L.id === 0, head: p.top <= next });
+  }
+}

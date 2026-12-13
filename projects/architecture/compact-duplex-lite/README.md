@@ -345,6 +345,33 @@ will look after a decade, with every mark tied to a cause and a fix in `plan.js`
 The rule check makes sure each mark sits where its rule says (damp only on west and north faces, moss only on north
 parapets, wear only at doors and so on) and carries its cause and fix.
 
+### 17. Simulations: sun, rain, airflow and water (10-year plan, M5)
+
+Pick **Simulate** in the viewer's left panel (or open it with `&sim=heat`, `rain`, `air` or `water`). Each simulation
+washes the rooms in colour, puts a red marker on each problem spot and lists the issues it found, each with its fix;
+click an issue to go to its room. The numbers come from `sim.js`, rules of thumb with every assumption in its `ASSUME`
+block, for spotting problems, not for engineering sign-off.
+
+- **Sun and heat:** the real sun for Salem (11.66° N) at any month and hour, moved in the 3D view, and the direct
+  sun coming in through each window, cut by its sunshade, the tiled eave or the floor above. **Found:** the west
+  windows heat the master bedroom (about 2.4 kW of direct sun at 4:30 pm in April), bedroom 2 (1.7 kW), the game room
+  and bedroom 3; the 1'-9" sunshades stop the noon sun but not the low afternoon sun. The lounge's and the studio's
+  south windows onto the open terraces have no sunshade.
+- **Rain and drainage:** 236 m² of roof and terrace, now drained by downpipes on the back and side walls (drawn in the
+  model) to the rain-water line. **Found:** in a 100 mm/hr storm the outlets keep up, but one hour of it brings about
+  19,000 L, more than the 10,000 L sump, and no recharge pit is drawn; the tiled eave drips only 6" past the thinnai's
+  edge, so the edge and the plinth stay wet; the porch terrace can only throw its water onto the tiled roof; the balcony's
+  pipe is hidden in the wall; the windows onto the open terraces and the stair's high window take the monsoon rain on
+  their glass. The skylight's cap keeps out rain up to 53° from vertical.
+- **Airflow:** a breeze score per room for the summer (south-west) and north-east monsoon winds, counting open-plan
+  neighbours and the courtyard drawing air up. **Found:** the whole living side gets a cross breeze; bedroom 3 and the
+  game room have windows on the west only, so air comes in with no way out; the utility has no outside window.
+- **Water and plumbing:** 6 people at 135 L a day (NBC) is 810 L; the roof tanks last about 5 days and the pump fills
+  them in about 2 hours. **Found:** the tanks on the service room roof give 0.84 bar to the ground-floor showers but
+  only about 0.5 bar upstairs, just enough; the common bath, suite 2's bath and bedroom 3's bath are 16 to 23 m of pipe
+  from the solar heater, so 4.5 to 6.4 L of cold water runs out each time before it turns hot; the roof service room's
+  tap gets under 0.3 bar.
+
 ## Trade-offs to know
 
 - **The kitchen yard is a few steps down.** Vessels go down from the thinnai to wash, which is easy for most but
@@ -626,6 +653,10 @@ Printing notes:
   its outdoor unit outside the walls and off the front, almirahs, the kitchen and store appliances, a bucket and geyser
   at every shower, a scooter and cycle under the car shed, curtains on every bedroom window, and nothing on the floor in
   a door's swing.
+- **Simulations:** the sun stands where it should at noon in March, June, September and December, and in the east in the
+  morning and the west in the afternoon; every roof and open terrace drains to an outlet that doesn't come down the
+  street face and no outlet is overloaded in a 100 mm/hr storm; the water uses add up to 135 L a person; the tanks hold
+  over three days; every issue a simulation finds names a real room and carries its cause and fix.
 - **Room list and sizes:**
   - the room list is the duplex's, minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the wash
     area, the kitchen yard, the kitchen garden, the laundry court, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room;
@@ -641,5 +672,6 @@ The check prints the schedule side by side with the compact.
 | `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-lite`](../viewer/?plan=compact-duplex-lite) |
 | `plan.js` | Plot, rooms, doors, windows, furniture and art, the dog-legged stair, the Chettinad `THEME`, derived geometry and the viewer's `SITE` block |
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
+| `sim.js` | Sun and heat, rain and drainage, airflow and water simulations, with their assumptions (the viewer's Simulate panel) |
 | `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
 | `assets/images/` | The renders above |

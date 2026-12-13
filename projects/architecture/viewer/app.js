@@ -20,6 +20,7 @@ const META = PLANS.find(p => p.id === query.get('plan')) || PLANS[0];
 if (META.href) { location.replace(META.href); await new Promise(() => {}); }   // the homestead has its own viewer
 // ponytail: switching plans reloads the page; in-place teardown only if reload speed ever matters
 const P = await import(`../${META.id}/plan.js`);
+const S = P.SIM ? await import(`../${META.id}/sim.js`) : null;   // simulations (the Simulate panel), only for plans that have them
 
 const { FFL, WALL_H, DOOR_H, SLAB, RAIL_H, PARAPET_H, COLUMN, LEVELS, SITE, roomById } = P;
 const [CX, CY] = SITE.center;
@@ -370,6 +371,10 @@ function tall(g, w, h, d, x, y0, z, mat, geo = UNIT_BOX) {
   CUTS[cutLevel].push({ m, y0, y1: y0 + h });
   return m;
 }
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const fmtHour = h => `${((Math.floor(h) + 11) % 12) + 1}:${h % 1 ? '30' : '00'} ${h < 12 ? 'am' : 'pm'}`;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Flat quad at height h with world-aligned UVs (tile = feet per texture repeat).
 function flatQuad(x0, y0, x1, y1, h, tile = 1) {
@@ -787,6 +792,15 @@ const F = {
     for (const sz of [-1, 1]) box(g, w + 1, 0.6, 0.35, 0, h, sz * (d / 2 - 0.3), M.woodDark);
     for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 11) box(g, 0.25, 0.45, d + 1, x, h + 0.6, 0, M.woodMid);
   },
+  downpipe(g, { h, foot, head }) {                      // 110 mm rain-water pipe, one storey of it; a shoe at the foot, an outlet at the roof
+    tall(g, 0.18, h, 0.18, 0, 0, 0, M.metal, UNIT_CYL);
+    for (let y = 2; y < h - 0.5; y += 6) tall(g, 0.5, 0.15, 0.5, 0, y, 0, M.metal);   // clamps
+    if (foot) tall(g, 0.36, 0.5, 0.9, 0, 0, 0.3, M.metal);
+    if (head) tall(g, 0.6, 0.5, 0.6, 0, h - 0.6, 0, M.metal);
+  },
+  spout(g) {                                            // rain-water spout thrown out over the parapet
+    tall(g, 0.35, 0.3, 1.8, 0, 0.15, 0.9, M.metal);
+  },
   rwh(g) {                                              // rain-water filter drum on the downpipe
     cyl(g, 1.1, 1.1, 2.4, 0, 0, 0, M.tank, 24);
     cyl(g, 0.16, 0.16, 3.4, 0.7, 0, 0.7, M.metal, 10);
@@ -1201,6 +1215,7 @@ class Viewer {
     this.setView(VIEWS[q.get('view')] ? q.get('view') : 'plan3d', true);
     if (roomById[q.get('room')]) this.select(q.get('room'));
     if (q.get('years') === '10' && P.AGEING) this.setTenYears(true);
+    if (S && q.get('sim')) this.setSim(q.get('sim'));
     this.loop();
   }
 
@@ -1253,7 +1268,7 @@ class Viewer {
       const root = this.group(`level-${L.id}`);
       const sub = (name, lines = false) => { const g = this.group(name, root); g.userData.lines = lines; return g; };
       return { ...L, root, floors: sub('floors'), walls: sub('walls'), openings: sub('openings', true), arch: sub('arch', true),
-        stairs: sub('stairs', true), furniture: sub('furniture', true), household: sub('household', true), aged: sub('aged', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps') };
+        stairs: sub('stairs', true), furniture: sub('furniture', true), household: sub('household', true), aged: sub('aged', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps'), sim: sub('sim') };
     });
     this.buildSite();
     for (const L of this.levels) {
@@ -1295,6 +1310,68 @@ class Viewer {
         strip(m, u, u + 0.6, m.y1 - len, m.y1, mat).castShadow = false;
       }
     }
+  }
+
+  /* ------------------------------------------------------- simulate --- */
+  // The Simulate panel (plans whose plan.js sets SIM, numbers from their sim.js): a coloured wash over each room's
+  // floor for the chosen simulation, a red marker at every problem spot, the sun put where it stands at the chosen month
+  // and hour, and the list of issues found, each with its fix. Click an issue to go to its room.
+  setSim(id) {
+    if (!S) return;
+    const was = this.sim;
+    this.sim = S.SIMS.some(s => s.id === id) ? id : null;
+    this.simRes ??= S.runAll();
+    document.querySelectorAll('#sim-pick button').forEach(b => b.classList.toggle('on', b.dataset.sim === (this.sim || 'off')));
+    document.getElementById('sim-sun').hidden = this.sim !== 'heat';
+    if (this.sim === 'heat' && was !== 'heat') { this.lightBefore = this.light; this.setLight('sun'); }
+    if (was === 'heat' && this.sim !== 'heat') this.setLight(this.lightBefore || 'studio');
+    this.drawSim();
+  }
+
+  drawSim() {
+    for (const L of this.levels) for (const m of [...L.sim.children]) { if (!m.userData.pin) m.geometry.dispose(); m.material.dispose(); m.removeFromParent(); }
+    const out = document.getElementById('sim-out'), id = this.sim;
+    this.dirty = true;
+    if (!id) { out.innerHTML = ''; return; }
+    const R = this.simRes[id], month = Number(document.getElementById('sim-month').value), hour = Number(document.getElementById('sim-hour').value);
+    const wash = (room, color, opacity) => {
+      const r = roomById[room]; if (!r) return;
+      const L = this.levels[r.level];
+      for (const [x0, y0, x1, y1] of r.rects) {
+        const m = new THREE.Mesh(flatQuad(x0, y0, x1, y1, L.ffl + 0.12), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false }));
+        m.renderOrder = 3; m.userData.keep = true; L.sim.add(m);
+      }
+    };
+    const mix = (a, b, t) => new THREE.Color(a).lerp(new THREE.Color(b), Math.max(0, Math.min(1, t)));
+    let head = '';
+    if (id === 'heat') {
+      const sun = S.sunPosition(month, hour), v = sun.vec, gains = S.roomGains(month, hour);
+      this.sun.position.set(v[1] * 125, Math.max(v[2], 0.02) * 125, v[0] * 125);
+      this.sun.intensity = sun.alt > 0 ? LIGHTS.sun.sun : 0.2;
+      this.shadows = true;
+      for (const [room, W] of Object.entries(gains)) if (W > 20) wash(room, mix(0xffd56b, 0xd7301f, W / 1500), 0.25 + 0.4 * Math.min(1, W / 1500));
+      const top = Object.entries(gains).filter(([, W]) => W > 20).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const dirs = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+      head = `<p class="note">${MONTHS[month - 1]}, ${fmtHour(hour)} (sun time): the sun is ${sun.alt > 0 ? `${Math.round(sun.alt)}° up in the ${dirs[Math.round(sun.az / 45) % 8]}` : 'down'}.</p>`
+        + (top.length ? `<ul class="sim-now">${top.map(([r, W]) => `<li><span>${esc(roomById[r].name)}</span><b>${Math.round(W)} W</b></li>`).join('')}</ul>` : '<p class="note">No direct sun through any window now.</p>');
+    } else if (id === 'air') {
+      for (const [room, a] of Object.entries(R.rooms)) wash(room, [0xd7301f, 0xf0a030, 0x2e9e5b][a.score.summer], 0.35);
+      head = '<p class="note">Summer and south-west monsoon wind: green, air crosses the room; amber, some air; red, still.</p>';
+    } else if (id === 'rain') {
+      for (const r of R.rows) for (const room of r.roofs) wash(room, 0x2b7bd6, 0.3);
+      head = `<p class="note">Blue: roofs that drain to the downpipes (${P.DOWNPIPES.length} outlets).</p>`;
+    } else if (id === 'water') {
+      for (const s of R.showers.filter(s => s.room && !s.far)) wash(s.room, s.bar < 0.5 ? 0xd7301f : s.bar < 0.7 ? 0xf0a030 : 0x2e9e5b, 0.35);
+      head = '<p class="note">Baths by shower pressure from the roof tanks: green 0.7 bar and over, amber 0.5 to 0.7, red under 0.5.</p>';
+    }
+    for (const i of R.issues.filter(i => i.at)) {
+      const L = this.levels[i.level ?? 0];
+      const m = new THREE.Mesh(cached('simPin', () => new THREE.CylinderGeometry(0.7, 0.7, 0.3, 20)), new THREE.MeshBasicMaterial({ color: 0xd7301f }));
+      m.position.set(wx(i.at[0]), L.ffl + 0.3, wz(i.at[1])); m.userData.keep = m.userData.pin = true; m.renderOrder = 4; L.sim.add(m);
+    }
+    out.innerHTML = head + R.notes.map(n => `<p class="note">${esc(n)}</p>`).join('')
+      + `<h3 class="sim-h">${R.issues.length ? `${R.issues.length} issue${R.issues.length > 1 ? 's' : ''} found` : 'No issues found'}</h3>`
+      + `<ol class="sim-issues">${R.issues.map(i => `<li data-room="${esc(i.room || '')}"><b>${esc(i.title)}</b> ${esc(i.why || '')}<em>Fix: ${esc(i.fix || '')}</em></li>`).join('')}</ol>`;
   }
 
   setTenYears(on) {
@@ -1590,7 +1667,7 @@ class Viewer {
 
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
-    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk']), wallArt = new Set(['mural', 'relief']);
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout']), wallArt = new Set(['mural', 'relief']);
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
@@ -2189,6 +2266,15 @@ class Viewer {
     $('household-tog').hidden = !P.FURNITURE.some(f => f.lived);
     $('tenyears-tog').hidden = !P.AGEING;
     $('tenyears').addEventListener('change', e => this.setTenYears(e.target.checked));
+    $('sim-sec').hidden = !S;
+    if (S) {
+      $('sim-pick').innerHTML = '<button data-sim="off" class="on">Off</button>' + S.SIMS.map(s => `<button data-sim="${s.id}" title="${s.name}">${s.name.split(' ')[0]}</button>`).join('');
+      $('sim-pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.setSim(b.dataset.sim); });
+      const showSun = () => { $('sim-month-v').textContent = MONTHS[$('sim-month').value - 1].slice(0, 3); $('sim-hour-v').textContent = fmtHour(Number($('sim-hour').value)); };
+      for (const k of ['sim-month', 'sim-hour']) $(k).addEventListener('input', () => { showSun(); if (this.sim === 'heat') this.drawSim(); });
+      showSun();
+      $('sim-out').addEventListener('click', e => { const li = e.target.closest('li[data-room]'); const r = li?.dataset.room; if (r && roomById[r]) { this.select(r); this.focusRoom(r); } });
+    }
     document.querySelector('#views [data-view="site"]').hidden = !VIEWS.site;
 
     const total = LEVELS.reduce((s, L) => s + P.carpet(L.id), 0), lv = LEVELS.slice(0, 2);

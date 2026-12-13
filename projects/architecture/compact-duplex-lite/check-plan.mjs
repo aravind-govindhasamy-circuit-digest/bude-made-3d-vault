@@ -482,6 +482,37 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
 { const [, fy0, , fy1] = P.clearRect(roomById.foyer);          // room to step in and turn
   assert.ok(fy1 - fy0 >= 3.5, 'the foyer is too shallow to step in and turn'); }
 
+// 19. Simulations (10-year plan, M5): the sun model gives known sun positions, every roof drains to an outlet off the
+// street face, the sums add up, and every issue carries a cause and a fix.
+{
+  const S = await import('./sim.js');
+  const lat = S.ASSUME.site.lat, noon = m => S.sunPosition(m, 12);
+  assert.ok(Math.abs(noon(3).alt - (90 - lat - 2)) < 3 && Math.abs(noon(9).alt - (90 - lat + 2)) < 3, 'equinox noon sun not at 90° − latitude');
+  assert.ok(Math.abs(noon(12).alt - (90 - lat - 23.3)) < 2 && noon(12).az === 180, 'December noon sun not low in the south');
+  assert.ok(noon(6).az < 1 || noon(6).az > 359, 'June noon sun at this latitude should stand in the north');
+  assert.ok(S.sunPosition(4, 8).az < 110 && S.sunPosition(4, 16).az > 250, 'morning sun not in the east or afternoon sun not in the west');
+  assert.ok(S.WINDOWS_OUT.length >= 40, 'too few outer windows found for the sun model');
+  const ws = S.WINDOWS_OUT.filter(w => w.face === 'West' && w.cover.kind === 'sunshade');
+  assert.ok(ws.every(w => S.sunlit(w, S.sunPosition(4, 12).vec) === 0), 'a west window sees the noon sun');
+  const R = S.runAll(), cats = S.catchments();
+  for (const c of cats) assert.ok(P.DOWNPIPES.some(p => p.serves.includes(c.id)), `roof ${c.id} has no rain-water outlet`);
+  for (const p of P.DOWNPIPES) {
+    for (const id of p.serves) assert.ok(cats.some(c => c.id === id), `${p.id} serves ${id}, which is not a roof`);
+    assert.ok(p.y < P.BLOCK[3] - 1 || p.concealed, `${p.id} comes down the street face`);
+  }
+  assert.ok(Math.abs(R.rain.roofM2 - cats.reduce((s, c) => s + c.m2, 0)) < 1e-6 && R.rain.roofM2 > 150, 'roof area off');
+  assert.ok(R.rain.rows.every(r => r.each <= S.ASSUME.pipeLps), 'a downpipe is overloaded in the design storm');
+  assert.equal(Object.values(S.ASSUME.use).reduce((a, b) => a + b, 0), S.ASSUME.lpcd, 'the water uses do not add up to 135 L');
+  assert.ok(R.water.tankDays > 3, 'the roof tanks hold under three days of water');
+  assert.ok(R.water.showers.filter(s => !s.far).every(s => s.bar > 0.3), 'a shower in the house gets under 0.3 bar');
+  for (const [id, a] of Object.entries(R.air.rooms)) for (const v of Object.values(a.score)) assert.ok([0, 1, 2].includes(v), `airflow score off for ${id}`);
+  for (const [k, r] of Object.entries(R)) for (const i of r.issues) {
+    assert.ok(i.title && i.why?.length > 20 && i.fix?.length > 20, `${k} issue without a cause or a fix: ${i.title}`);
+    assert.ok(!i.room || roomById[i.room], `${k} issue names an unknown room ${i.room}`);
+  }
+  console.log(`✓ simulations: ${Object.entries(R).map(([k, r]) => `${k} ${r.issues.length}`).join(', ')} issues`);
+}
+
 // ---- schedule ----
 const size = (M, r) => { const s = M.roomSize(r); return `${M.ftIn(s.w)} × ${M.ftIn(s.d)}`; };
 const change = (a, b) => Math.abs(a - b) < 0.5 ? 'same' : `${a > b ? '+' : '−'}${D.sqft(Math.abs(a - b))}`;

@@ -173,6 +173,15 @@
         <button data-light="night">Night</button>
       </div>
     </section>
+    <section id="sim-sec" hidden>
+      <h2>Simulate</h2>
+      <div class="seg" id="sim-pick"></div>
+      <div id="sim-sun" hidden>
+        <label class="slide">Month <output id="sim-month-v"></output><input type="range" id="sim-month" min="1" max="12" step="1" value="4" aria-label="Month"></label>
+        <label class="slide">Hour <output id="sim-hour-v"></output><input type="range" id="sim-hour" min="6" max="18" step="0.5" value="16" aria-label="Hour of the day"></label>
+      </div>
+      <div id="sim-out"></div>
+    </section>
     <section class="legend">
       <h2>Legend</h2>
       <ul>
