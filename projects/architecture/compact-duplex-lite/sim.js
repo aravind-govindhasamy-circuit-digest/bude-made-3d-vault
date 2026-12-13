@@ -14,6 +14,9 @@ export const ASSUME = {
   // glazing), an open grille all of it
   shgcGlass: 0.75, shgcGrille: 1,
   hotGain: 450,             // W of direct sun through the windows of one room at the hottest hour that marks it as hot
+  // an outside bamboo chick blind (or louvred blind) lets about a quarter of the sun's heat through when it is down;
+  // the family is taken to lower it on afternoons from March to June (an assumption about habit, not the building)
+  blindFactor: 0.25, blindMonths: [3, 4, 5, 6], blindFrom: 13,
   // rain: the plan's design burst (PLAN-10-YEARS.md); about 950 mm a year (approximate long-term average for Salem,
   // most of it in the north-east monsoon, October–December); 80% of what falls on a roof reaches the pipe
   stormMmHr: 100, annualMm: 950, runoff: 0.8,
@@ -72,6 +75,7 @@ function underSkirt(sp, level) {
 }
 // what shades an opening from above, as an overhang `d` feet out at `h` feet above its floor; enclosed = in a courtyard
 function coverOf(o, sp, other, level) {
+  if (o.shade) return { kind: 'sunshade', d: o.shade.d, h: o.head + 0.15, fins: o.shade.fins || 0, blind: !!o.shade.blind };
   if (!other) return o.head <= 8.5 ? { kind: 'sunshade', d: 1.75, h: o.head + 0.15 } : { kind: 'none', d: 0 };
   if (other.void || other.id === 'courtyard') return { kind: 'courtyard', enclosed: true };
   if (P.roomsAbove(other.id).length) {
@@ -109,18 +113,25 @@ export function sunlit(win, vec) {
   if (dot <= 0 || vec[2] <= 0 || win.cover.enclosed) return 0;
   if (!win.cover.d) return 1;
   const shadow = win.cover.h - win.cover.d * vec[2] / dot;          // the overhang's shadow line on the wall
-  return clamp((Math.min(win.head, shadow) - win.sill) / (win.head - win.sill));
+  const tall = clamp((Math.min(win.head, shadow) - win.sill) / (win.head - win.sill));
+  if (!win.cover.fins) return tall;
+  // side fins: the sun's sideways angle along the wall throws one fin's shadow across part of the width
+  const side = Math.abs(vec[0] * win.n[1] - vec[1] * win.n[0]) / dot;
+  return tall * clamp(1 - win.cover.fins * side / win.w);
 }
+// is the outside blind down at this month and hour?
+export const blindDown = (win, month, hour) => !!win.cover.blind && ASSUME.blindMonths.includes(month) && hour >= ASSUME.blindFrom;
 // direct solar heat (W) through one window
-export function windowGain(win, sun) {
+export function windowGain(win, sun, month, hour) {
   const dot = sun.vec[0] * win.n[0] + sun.vec[1] * win.n[1];
   if (dot <= 0) return 0;
-  return beam(sun.alt) * dot * sunlit(win, sun.vec) * win.area * FT2M2 * (win.grille ? ASSUME.shgcGrille : ASSUME.shgcGlass);
+  const blind = month != null && blindDown(win, month, hour) ? ASSUME.blindFactor : 1;
+  return beam(sun.alt) * dot * sunlit(win, sun.vec) * win.area * FT2M2 * (win.grille ? ASSUME.shgcGrille : ASSUME.shgcGlass) * blind;
 }
 // W of direct sun into each room at one month and hour
 export function roomGains(month, hour) {
   const sun = sunPosition(month, hour), out = {};
-  for (const w of WINDOWS_OUT) out[w.room] = (out[w.room] || 0) + windowGain(w, sun);
+  for (const w of WINDOWS_OUT) out[w.room] = (out[w.room] || 0) + windowGain(w, sun, month, hour);
   return out;
 }
 // kWh of direct sun into each room over one day
@@ -141,7 +152,7 @@ export function heatSim() {
   for (const [id, r] of Object.entries(rooms)) { r.aprKWh = apr[id] || 0; r.decKWh = dec[id] || 0; }
   for (const [id, r] of Object.entries(rooms).sort((a, b) => b[1].peak - a[1].peak)) {
     if (!lived(id) || r.peak < ASSUME.hotGain) continue;
-    const sun = sunPosition(4, r.hour), worst = WINDOWS_OUT.filter(w => w.room === id).map(w => ({ w, W: windowGain(w, sun) })).sort((a, b) => b.W - a.W)[0];
+    const sun = sunPosition(4, r.hour), worst = WINDOWS_OUT.filter(w => w.room === id).map(w => ({ w, W: windowGain(w, sun, 4, r.hour) })).sort((a, b) => b.W - a.W)[0];
     issues.push({ sim: 'heat', room: id, level: P.roomById[id].level, at: worst && [worst.w.o.x, worst.w.o.y],
       title: `${nm(id)} takes about ${Math.round(r.peak / 10) * 10} W of direct sun on April afternoons (${hh(r.hour)})`,
       why: worst ? `Mostly through its ${worst.w.w}' ${worst.w.face.toLowerCase()} window, ${coverText(worst.w.cover)}.` : '',
@@ -160,7 +171,7 @@ export function heatSim() {
   return { rooms, issues, notes };
 }
 const hh = h => `${Math.floor(h) > 12 ? Math.floor(h) - 12 : Math.floor(h)}${h % 1 ? ':30' : ''} ${h >= 12 ? 'pm' : 'am'}`;
-const coverText = c => c.kind === 'none' ? 'with no sunshade' : c.kind === 'sunshade' ? `under a ${c.d}' sunshade` : c.kind === 'courtyard' ? 'onto the courtyard' : `under the ${c.kind} (${c.d.toFixed(1)}' deep)`;
+const coverText = c => c.kind === 'none' ? 'with no sunshade' : c.kind === 'sunshade' ? `under a ${c.d}' sunshade${c.fins ? ' with fins' : ''}${c.blind ? ' and an outside blind' : ''}` : c.kind === 'courtyard' ? 'onto the courtyard' : `under the ${c.kind} (${c.d.toFixed(1)}' deep)`;
 
 /* ----------------------------------------------------------------- rain --- */
 // Roofs that collect rain: every roof-terrace space, the cabin roofs over the indoor rooms up there, and every open
@@ -469,6 +480,27 @@ export function dampSim() {
 
 /* ------------------------------------------------------ maintenance calendar --- */
 // The upkeep that heads off the issues above (10-year plan, M6). when = months, or how often.
+/* --------------------------------------------------------------- fixes --- */
+// What the first round of simulations found and how FIX-PLAN.md fixed it. `was` is the old issue as it read; the check
+// in check-plan.mjs makes sure none of these comes back.
+const fx = (ms, sim, room, was, fix) => ({ ms, sim, room, was, fix });
+export const FIXES = [
+  fx('F1', 'heat', 'master_bed', 'Master Bedroom took about 2,390 W of sun on April afternoons, mostly through the west windows', 'Sunshades deepened to 2\'-6" with side fins, outside chick blinds; the bedside window made a high window and the sitting-corner window 3\' (was 4\')'),
+  fx('F1', 'heat', 'bed2_bed', 'Bedroom 2 took about 1,710 W through its west windows', '2\'-6" sunshades with side fins and outside chick blinds'),
+  fx('F1', 'heat', 'game', 'Game & Theatre took about 790 W through its west windows', '2\'-6" sunshades with side fins and outside chick blinds'),
+  fx('F1', 'heat', 'bed3_bed', 'Bedroom 3 took about 690 W through its west window', '2\'-6" sunshade with side fins and an outside chick blind'),
+  fx('F1', 'heat', 'lounge', 'Upper Lounge: south window onto the porch terrace with no sunshade', '1\'-9" sunshade with a drip groove'),
+  fx('F1', 'heat', 'studio', 'Work Studio: south window onto the balcony with no sunshade', '1\'-9" sunshade with a drip groove'),
+  fx('F1', 'rain', 'wash_store', 'Tool Store: south window open to the monsoon rain', '1\'-9" sunshade with a drip groove'),
+  fx('F1', 'rain', 'dog_shelter', 'Dog Room: south and west grille openings open to the monsoon rain (2 issues)', '1\'-9" sunshades with drip grooves'),
+  fx('F1', 'rain', 'stair_upper', 'Stairwell: the high south window open to the monsoon rain', '1\'-9" sunshade just above it'),
+  fx('F1', 'rain', 'lounge', 'Upper Lounge: three windows onto the porch terrace and balcony open to the monsoon rain (3 issues)', '1\'-9" sunshades with drip grooves'),
+  fx('F1', 'rain', 'studio', 'Work Studio: south window onto the balcony open to the monsoon rain', 'Covered by its new sunshade'),
+  fx('F1', 'rain', 'mens_bath', 'Men\'s Bath: north ventilator onto the studio terrace open to the monsoon rain', '1\'-9" sunshade with a drip groove'),
+];
+// how many of the first round's 46 issues each entry stands for
+export const fixedCount = f => +(/\((\d+) issues\)/.exec(f.was)?.[1] ?? 1);
+
 export const MAINTENANCE = [
   { task: 'Clean the two roof tanks and the sump', when: 'Every 6 months (April and October)', why: 'Silt and algae in drinking water' },
   { task: 'Clear the roof outlets, the dome gratings, the downpipe shoes and the rain-water filter', when: 'May, before the south-west monsoon, and September, before the north-east monsoon', why: 'A blocked outlet ponds the terrace and leaks through the slab' },
@@ -503,7 +535,16 @@ export function issuesMarkdown(R = runAll()) {
     if (!r.issues.length) L.push('No issues found.');
     L.push('');
   }
-  L.splice(5, 0, `${total} issues in ${SIMS.length} simulations. Open the viewer's Simulate panel to see each one on the model.`, '');
+  const fixed = FIXES.reduce((a, f) => a + fixedCount(f), 0);
+  L.splice(5, 0, `${total} open issues in ${SIMS.length} simulations${fixed ? `, and ${fixed} fixed in the first round (listed below, from [FIX-PLAN.md](FIX-PLAN.md))` : ''}. Open the viewer's Simulate panel to see each open one on the model.`, '');
+  if (fixed) {
+    L.push(`## Fixed in the first round (${fixed})`, '');
+    for (const ms of [...new Set(FIXES.map(f => f.ms))]) {
+      L.push(`### ${ms}`, '');
+      for (const f of FIXES.filter(f => f.ms === ms)) L.push(`- ~~${f.was}.~~ ${f.fix}.`);
+      L.push('');
+    }
+  }
   L.push('## Maintenance calendar', '', '| Task | When | Heads off |', '| --- | --- | --- |', ...MAINTENANCE.map(m => `| ${m.task} | ${m.when} | ${m.why} |`), '');
   return L.join('\n');
 }

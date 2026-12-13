@@ -460,8 +460,8 @@ export const DOORS = [
 // Windows on outer walls. sill / head: height above that level's floor.
 export const WINDOWS = [
   // ── Ground floor ──
-  { level: 0, x: 5.6, y: 0, w: 3, sill: 2.5, head: 7 },         // bedroom 2, west, beside the bed
-  { level: 0, x: 10.75, y: 0, w: 5.5, sill: 1.5, head: 7 },     // bedroom 2, west, over the thinnai seat
+  { level: 0, x: 5.6, y: 0, w: 3, sill: 2.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },         // bedroom 2, west, beside the bed
+  { level: 0, x: 10.75, y: 0, w: 5.5, sill: 1.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },     // bedroom 2, west, over the thinnai seat
   { level: 0, x: 0, y: 11.1, w: 2, sill: 3, head: 7 },          // bedroom 2, south
   { level: 0, x: 0, y: 17.6, w: 2.5, sill: 5, head: 7 },        // suite 2 bath, by the tub
   { level: 0, x: 15.4, y: 0, w: 1.5, sill: 5, head: 7 },        // suite 2 wardrobe, over the aisle
@@ -469,7 +469,7 @@ export const WINDOWS = [
   { level: 0, x: 0, y: 33.25, w: 4, sill: 2.5, head: 7 },       // dining, south onto the thinnai
   { level: 0, x: 9.75, y: 46, w: 5, sill: 3.5, head: 7 },       // kitchen, east, over the counter
   { level: 0, x: 19.5, y: 44, w: 2.5, sill: 3.5, head: 7 },     // kitchen, north, over the sink
-  { level: 0, x: 24.5, y: 0, w: 4, sill: 2.5, head: 7 },        // bedroom 3, west onto the back garden
+  { level: 0, x: 24.5, y: 0, w: 4, sill: 2.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },        // bedroom 3, west onto the back garden
   { level: 0, x: 33.3, y: 0, w: 2, sill: 5, head: 7 },          // bedroom 3 bath
   { level: 0, x: 26.25, y: 37.5, w: 5.5, sill: 1.5, head: 8 },  // family TV corner → sit-out: wide, jali shutters
   { level: 0, x: 48.4, y: 46, w: 4.5, sill: 2, head: 7.5 },       // formal living, east
@@ -488,29 +488,29 @@ export const WINDOWS = [
   { level: 0, x: -16, y: 88, w: 2, sill: 5, head: 7 },          // worker bath
   { level: 0, x: 72.5, y: 110, w: 4, sill: 3, head: 6.5, hatch: true },  // shop: open counter window onto the road
   { level: 0, x: 77, y: 96.75, w: 2, sill: 6, head: 7.5 },      // motor room vent over the sump
-  { level: 0, x: 68, y: 99.9, w: 1.4, sill: 6, head: 7.5 },     // wash store ventilator
+  { level: 0, x: 68, y: 99.9, w: 1.4, sill: 6, head: 7.5, shade: { d: 1.75 } },     // wash store ventilator
   { level: 0, x: 69, y: -6.55, w: 2, sill: 5.5, head: 7 },      // outside bath ventilator
-  { level: 0, x: 68, y: 91.4, w: 1.4, sill: 1.5, head: 6, grille: true },   // dog room: grille openings on three sides
+  { level: 0, x: 68, y: 91.4, w: 1.4, sill: 1.5, head: 6, grille: true, shade: { d: 1.75 } },   // dog room: grille openings on three sides
   { level: 0, x: 77, y: 88, w: 3, sill: 1.5, head: 6, grille: true },
-  { level: 0, x: 72.5, y: 83.5, w: 3, sill: 1.5, head: 6, grille: true },
+  { level: 0, x: 72.5, y: 83.5, w: 3, sill: 1.5, head: 6, grille: true, shade: { d: 1.75 } },
   // ── First floor ──
-  { level: 1, x: 5.6, y: 0, w: 3, sill: 2.5, head: 7 },         // master bedroom, west, beside the bed
-  { level: 1, x: 10.75, y: 0, w: 5.5, sill: 1.5, head: 7 },     // master bedroom, west, over the thinnai seat
+  { level: 1, x: 5.6, y: 0, w: 3, sill: 5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },           // master bedroom, west, beside the bed: a high window (less afternoon sun, privacy at the bed)
+  { level: 1, x: 10.75, y: 0, w: 5.5, sill: 1.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },     // master bedroom, west, over the thinnai seat
   { level: 1, x: 0, y: 11.1, w: 2, sill: 3, head: 7 },          // master bedroom, south
   { level: 1, x: 0, y: 17.6, w: 2.5, sill: 5, head: 7 },        // master bath, by the tub
-  { level: 1, x: 15.75, y: 0, w: 4, sill: 2.5, head: 7 },       // master bedroom, west, at the sitting corner
-  { level: 1, x: 0, y: 25.05, w: 3, sill: 6.5, head: 9.5 },     // stair, south, at the mid landing
-  { level: 1, x: 19.5, y: 32.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → porch terrace
-  { level: 1, x: 17.5, y: 29, w: 2.75, sill: 2.5, head: 7 },    // lounge by the stair → porch terrace, where its door was
-  { level: 1, x: 24.5, y: 37.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → balcony
+  { level: 1, x: 15.75, y: 0, w: 3, sill: 2.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },       // master bedroom, west, at the sitting corner (3', was 4': less west glass)
+  { level: 1, x: 0, y: 25.05, w: 3, sill: 6.5, head: 9.5, shade: { d: 1.75 } },     // stair, south, at the mid landing
+  { level: 1, x: 19.5, y: 32.5, w: 3.5, sill: 2.5, head: 7, shade: { d: 1.75 } },   // lounge → porch terrace
+  { level: 1, x: 17.5, y: 29, w: 2.75, sill: 2.5, head: 7, shade: { d: 1.75 } },    // lounge by the stair → porch terrace, where its door was
+  { level: 1, x: 24.5, y: 37.5, w: 3.5, sill: 2.5, head: 7, shade: { d: 1.75 } },   // lounge → balcony
   { level: 1, x: 57.5, y: 25.4, w: 5, sill: 2.5, head: 7 },     // work studio, north, over the desk
   { level: 1, x: 57.5, y: 39, w: 5, sill: 2.5, head: 7 },       // work studio, north, at the sitting area
   { level: 1, x: 49.4, y: 46, w: 8, sill: 2.5, head: 7 },       // work studio, east, the front
-  { level: 1, x: 41.25, y: 41.75, w: 3, sill: 2.5, head: 7 },   // work studio → balcony
-  { level: 1, x: 21.4, y: 0, w: 2.8, sill: 3, head: 7 },        // game room, west, either side of the screen wall
-  { level: 1, x: 32.85, y: 0, w: 2.5, sill: 3, head: 7 },
+  { level: 1, x: 41.25, y: 41.75, w: 3, sill: 2.5, head: 7, shade: { d: 1.75 } },   // work studio → balcony
+  { level: 1, x: 21.4, y: 0, w: 2.8, sill: 3, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },        // game room, west, either side of the screen wall
+  { level: 1, x: 32.85, y: 0, w: 2.5, sill: 3, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },
   { level: 1, x: 39.75, y: 0, w: 2, sill: 5, head: 7 },         // ladies' bath ventilator
-  { level: 1, x: 41.25, y: 12.6, w: 1.6, sill: 5.5, head: 7 },  // men's bath ventilator, over the terrace handwash
+  { level: 1, x: 41.25, y: 12.6, w: 1.6, sill: 5.5, head: 7, shade: { d: 1.75 } },  // men's bath ventilator, over the terrace handwash
   // ── Roof: the service room's jali windows ──
   ...[[0, 5.5], [0, 16.5], [4.5, 0], [10, 0]].map(([x, y]) => ({ level: 2, x, y, w: 4, sill: 3, head: 7, grille: true })),
 ];

@@ -521,6 +521,13 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   // damp risk: only where a rule puts it; the maintenance calendar covers the plan's long-run list
   assert.ok(R.damp.rows.some(r => r.id === 'studio' && r.band === 'high'), 'the studio under the terrace garden should be high damp risk');
   for (const k of ['tank', 'septic', 'waterproofing', 'Repaint the outside', 'Termite']) assert.ok(S.MAINTENANCE.some(m => m.task.includes(k)), `maintenance calendar misses ${k}`);
+  // nothing fixed in the first round (FIX-PLAN.md) comes back
+  for (const f of S.FIXES) {
+    assert.ok(P.roomById[f.room] && S.SIMS.some(x => x.id === f.sim), `fix record names an unknown room or sim: ${f.room}`);
+    const back = R[f.sim].issues.filter(i => i.room === f.room);
+    assert.equal(back.length, 0, `fixed issue is back: ${f.was} -> ${back.map(i => i.title).join('; ')}`);
+  }
+  assert.ok(P.WINDOWS.filter(w => w.shade).every(w => w.shade.d >= 1.5 && w.shade.d <= 3), 'window sunshades are 1\'-6" to 3\' deep');
   // ISSUES.md is generated from the simulations: it must match them
   const { readFileSync } = await import('node:fs');
   assert.equal(readFileSync(new URL('./ISSUES.md', import.meta.url), 'utf8'), S.issuesMarkdown(R), 'ISSUES.md is out of date: run npm run sim:issues');

@@ -1626,11 +1626,24 @@ class Viewer {
           piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, M.door);
         }
       }
-      // concrete sunshade (chajja) over windows that face open air
-      const out = !sp.iv.plus ? 1 : !sp.iv.minus ? -1 : 0, deep = 1.75, off = sp.iv.t / 2 + deep / 2;
-      if (out && w.head <= 8.5) {
-        const [cx, cz] = H ? [wx(mid), wz(sp.c + out * off)] : [wx(sp.c + out * off), wz(mid)];
+      // concrete sunshade (chajja) over windows that face open air, or the plan's own `shade` on a window (its depth,
+      // side fins and a rolled outside chick blind), which may face an open terrace or yard
+      const inside = id => { const r = id && roomById[id]; return !!r && !r.outdoor && !r.void; };
+      const out = !sp.iv.plus ? 1 : !sp.iv.minus ? -1 : w.shade ? (inside(sp.iv.plus) ? -1 : 1) : 0;
+      const deep = w.shade?.d ?? 1.75, off = sp.iv.t / 2 + deep / 2;
+      if (out && (w.shade || w.head <= 8.5)) {
+        const at = d => H ? [wx(mid), wz(sp.c + out * d)] : [wx(sp.c + out * d), wz(mid)];
+        const [cx, cz] = at(off);
         piece(cx, cz, H ? w.w + 1 : deep, H ? deep : w.w + 1, w.head + 0.15, 0.3, M.wallSide);
+        const fins = w.shade?.fins;
+        if (fins) for (const e of [sp.s - 0.4, sp.e + 0.4]) {
+          const c = sp.c + out * (sp.iv.t / 2 + fins / 2), [fx, fz] = H ? [wx(e), wz(c)] : [wx(c), wz(e)];
+          piece(fx, fz, H ? 0.25 : fins, H ? fins : 0.25, w.sill - 0.3, w.head + 0.15 - (w.sill - 0.3), M.wallSide);
+        }
+        if (w.shade?.blind) {                      // the chick blind, rolled up under the sunshade
+          const [bx, bz] = at(sp.iv.t / 2 + 0.35);
+          piece(bx, bz, H ? w.w : 0.3, H ? 0.3 : w.w, w.head - 0.2, 0.3, M.woodLight);
+        }
       }
     }
   }
