@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+import { ThreeMFLoader } from 'three/addons/loaders/3MFLoader.js';
 
 // --- State & Config ---
 const state = {
@@ -157,12 +158,12 @@ const catalogItems = [
     id: 'tool-drop',
     title: 'Custom STL / 3MF Dropzone',
     category: 'printing',
-    format: '.STL / .GLB / .OBJ',
+    format: '.STL / .3MF / .GLB / .OBJ',
     polys: 'Live Load',
     date: 'Ready',
     tags: ['Importer', 'Print Bed', 'mm Bounding Box'],
     printSpecs: 'Measures X/Y/Z Dimensions',
-    desc: 'Drop any .stl or .glb from collections/3d-printing into the stage to measure print bed fit and dimensions.',
+    desc: 'Drop any .stl, .3mf, .glb or .obj into the stage to measure print bed fit and dimensions.',
     sceneKey: 'drop'
   }
 ];
@@ -581,7 +582,7 @@ function loadScene(sceneKey) {
   } else if (sceneKey === 'nebula') {
     currentObject = createNebulaScene();
   } else if (sceneKey === 'drop') {
-    showToast('Drag & drop any .stl, .glb, or .obj into the viewport!');
+    showToast('Drag & drop any .stl, .3mf, .glb, or .obj into the viewport!');
     currentObject = createEnclosureScene();
   }
 
@@ -598,7 +599,7 @@ function loadScene(sceneKey) {
   });
 }
 
-// --- Drag & Drop 3D File Handler (.STL, .GLB, .OBJ) ---
+// --- Drag & Drop 3D File Handler (.STL, .3MF, .GLB, .OBJ) ---
 function setupDragAndDrop() {
   const dropOverlay = document.getElementById('drop-overlay');
 
@@ -651,6 +652,32 @@ function handleIncomingFile(file) {
         console.error(err);
       }
     };
+  } else if (ext === '3mf') {
+    // 3MF is a zipped XML package from Bambu Studio, OrcaSlicer, PrusaSlicer,
+    // Cura and Fusion 360. Like STL it is Z-up and usually in millimetres.
+    reader.readAsArrayBuffer(file);
+    reader.onload = (e) => {
+      try {
+        const loader = new ThreeMFLoader();
+        const group = loader.parse(e.target.result);
+        let meshCount = 0;
+        group.traverse((child) => {
+          if (child.isMesh) {
+            meshCount++;
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach((m) => { if (m) m.wireframe = state.isWireframe; });
+          }
+        });
+        if (meshCount === 0) {
+          showToast('No printable meshes found in this 3MF', true);
+          return;
+        }
+        setCustomMesh(group, file.name, true);
+      } catch (err) {
+        showToast('Error parsing 3MF file', true);
+        console.error(err);
+      }
+    };
   } else if (ext === 'glb' || ext === 'gltf') {
     reader.readAsArrayBuffer(file);
     reader.onload = (e) => {
@@ -675,18 +702,18 @@ function handleIncomingFile(file) {
       }
     };
   } else {
-    showToast(`Format .${ext} not supported. Use .STL, .GLB, or .OBJ`, true);
+    showToast(`Format .${ext} not supported. Use .STL, .3MF, .GLB, or .OBJ`, true);
   }
 }
 
-function setCustomMesh(object, filename, isStl = false) {
+function setCustomMesh(object, filename, isZUp = false) {
   while (stageGroup.children.length > 0) {
     stageGroup.remove(stageGroup.children[0]);
   }
   animationCallback = null;
 
-  // STL orientation adjust: STL CAD files are usually Z-up
-  if (isStl) {
+  // STL and 3MF are Z-up CAD formats; the stage is Y-up
+  if (isZUp) {
     object.rotation.x = -Math.PI / 2;
   }
 
