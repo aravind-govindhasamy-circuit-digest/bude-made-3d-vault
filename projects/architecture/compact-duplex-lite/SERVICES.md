@@ -192,7 +192,9 @@ Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 21,650 W, afte
 
 Whole house: connected 73,250 W, maximum demand about 43,950 W after diversity. Apply to TNEB for a 3-phase service of about 44 kW.
 
-Inverter-backed circuits draw about 2,358 W with LED lights and BLDC fans all on, inside an assumed 5 kVA hybrid inverter.
+Inverter-backed circuits draw about 2,358 W with LED lights and BLDC fans all on, inside an assumed 10 kVA hybrid inverter.
+
+Solar: 8.4 kWp in two strings (4 kW on the service room roof and 4.4 kW on the terrace canopy), net-metered. It makes about 38 kWh on an average day (assumed 4.5 kWh per kWp), about 1,140 kWh a month; daytime use comes from the panels first and the surplus is exported. The sanctioned load above stays the same. The 10 kWh battery runs the backed-up circuits for about 3.8 hours with all of them on at once, much longer at night with only lights, fans and Wi-Fi.
 
 ### Earthing
 
@@ -216,8 +218,9 @@ Inverter-backed circuits draw about 2,358 W with LED lights and BLDC fans all on
 | Air conditioners, 4 mm² | 4 mm² | 89 m |
 | Geysers, pumps, EV charger | 10 mm² | 16 m |
 | Geysers, pumps, EV charger | 2.5 mm² | 208 m |
-| Solar DC and inverter backup | 6 mm² | 40 m |
-| Earthing | 8 SWG | 75 m |
+| Solar DC and inverter backup | 35 mm² | 1 m |
+| Solar DC and inverter backup | 6 mm² | 54 m |
+| Earthing | 8 SWG | 81 m |
 | Lightning protection, 25 × 3 mm copper tape | 25 mm² | 52 m |
 | Data, TV, CCTV (low voltage) | — | 439 m |
 
@@ -277,6 +280,7 @@ All 106 fittings together draw about 1,355 W. Circuits are still sized at 60 W a
 - **Maker workshop** (the old store room, off the garage): A01 Lights and fans, A04 Inverter-backed sockets, A05 6 A sockets, A07 6 A sockets, A09 16 A sockets, all on the annex DB. The bench has a 16 A point for the soldering station and tools and a twin 6 A board; the 3D printer is on the inverter so a print survives a power cut; the dust extractor has its own 16 A point; an exhaust fan by the high window.
 - **Smart home:** smart switch modules (Zigbee, with a manual fallback) behind every switch board; Home Assistant on a Jetson home server in the store, working without the internet. Smart modules behind all 42 switch boards; scenes: "Good night" (everything off but the night lights, gate shut, doors locked), "Leaving" (lights, ACs and geysers off, cameras armed), "Movie" (family hall dimmed), "Wake up" (geysers on 30 minutes before the alarm). A smart lock with a keypad and fingerprint on the main door, 6 motion lights on the outer walls (G07, A03), an automatic sliding gate on its own circuit, and the video doorbell and cameras on the same server. The server, router and Wi-Fi are on the inverter. Small ESP32 nodes do the jobs below (tank levels, leak alarms, garden watering) and report to it over Wi-Fi.
 - **Water smarts:** a tank controller in the motor room (A07) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. 14 leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Two smart tap timers run 54 m of drip line: the kitchen garden at dawn and the front hedge and shrubs in the evening, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (G31) drips it under neem, mango, jamun, guava, sapota, golden shower through 27 m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.
+- **Rooftop solar:** a raised steel canopy over the open terrace carries 8 more panels (550 W each), tilted about 10° south, and shades the terrace below it. With the roof array that makes 8.4 kWp on a 10 kVA 3-phase hybrid inverter, a 10 kWh LFP battery beside it in the utility, and a net meter at the gate. The canopy frame is bonded to E3.
 
 ## Assumptions
 
@@ -287,7 +291,7 @@ All 106 fittings together draw about 1,355 W. Circuits are still sized at 60 W a
 - Electrical design loads per point (NBC/IS 732): light 60 W, fan 60 W, 6 A socket 100 W, 16 A socket 1000 W, AC 1800 W, geyser 2000 W.
 - Lighting circuits: at most 10 points and 800 W; 6 A sockets at most 8; 16 A sockets at most 2 (kitchen 3 on a 20 A, 4 mm² circuit); every AC and geyser on its own circuit.
 - 3-phase 415 V, 4-wire from the street pole at the gate (TNEB); sanctioned load to be applied for from the demand below.
-- Hybrid inverter assumed 5 kVA: the plan draws the unit but not its size.
+- Hybrid inverter assumed 10 kVA: the plan draws the unit but not its size.
 - Light points: one per ~100 sq ft indoors, along each room's long side; bollards outdoors. Switch boards sit beside each room's main door.
 
 ## What was missing to live there
@@ -297,7 +301,7 @@ All 106 fittings together draw about 1,355 W. Circuits are still sized at 60 W a
 - **Earthing** — now in this model: four chemical earth pits for the boards and the solar; test each below 1 ohm for the main DB.
 - **LPG line from the cage to the hob** — now in this model: exposed copper with valves at the cage and above the counter.
 - **Data, TV and CCTV cabling** — now in this model: fibre in, Cat6 to Wi-Fi, desks, TVs and cameras, coax from the dish.
-- **Inverter and solar backup wiring** — now in this model: assumed 5 kVA hybrid inverter; lights, fans, router and Wi-Fi stay on in a power cut.
+- **Inverter and solar backup wiring** — now in this model: assumed 10 kVA 3-phase hybrid inverter with a 10 kWh battery; lights, fans, router and Wi-Fi stay on in a power cut.
 - **Rain-water lines to the harvesting filter** — now in this model: every downpipe to the filter, sump and recharge well.
 - **Borewell water treatment** — now in this model: a treatment skid after the pump: sand filter, iron filter and softener; size it after a water test.
 - **Corporation water connection** — now in this model: a 20 mm line from the street to the sump with a meter box at the boundary, capped until the supply comes.
@@ -320,7 +324,7 @@ None of these can be drawn. Rules differ by town, so check each with the local b
 - [ ] Building plan approval from the local body (corporation, municipality or panchayat, or DTCP) before work starts
 - [ ] Structural stability certificate from the structural engineer
 - [ ] Temporary construction power, then the permanent 3-phase service connection from TNEB, with the wiring test report signed by a licensed electrical contractor
-- [ ] Net-metering approval from TNEB for the 4 kW rooftop solar
+- [ ] Net-metering approval from TNEB for the 8.4 kWp rooftop solar (both arrays), and a bi-directional meter
 - [ ] Septic tank and soak pit to IS 2470, with the local body's sanitation clearance (or a sewer connection where one runs past)
 - [ ] Corporation water connection when available, and any borewell registration the local body asks for
 - [ ] Completion or occupancy certificate from the local body after the final inspection

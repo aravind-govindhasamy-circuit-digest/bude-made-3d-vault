@@ -697,7 +697,13 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   assert.ok(greyEnds.every(([x, y, h]) => h < 0 && !edible.some(r => r.rects.some(q => x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]))), 'greywater must stay below ground and out of the kitchen garden');
   assert.ok(V.GREY_TREES.length >= 3 && V.FIXTURES.filter(f => f.t === 'washer' && f.level === 0).every(f => V.RUNS.some(r => r.sys === 'reuse' && r.pts.some(p => Math.abs(p[1] - 0.6) < 0.01))), 'the washers are not diverted to the trees');
   assert.ok(V.CIRCUITS.some(c => /Greywater pump/.test(c.desc)), 'the greywater pump is not wired');
-  console.log('✓ additions: workshop, smart home, water smarts');
+  // 4 solar: the canopy over the open terrace, a second DC string and a battery on the inverter, bonded to E3, net-metered
+  const cnp = fIn('solarCanopy')[0];
+  assert.ok(cnp && cnp.level === 2 && P.roomById.roof_utility.rects.some(([a, b, c, d]) => cnp.x - cnp.w / 2 >= a && cnp.x + cnp.w / 2 <= c && cnp.y - cnp.d / 2 >= b && cnp.y + cnp.d / 2 <= d), 'the solar canopy is not over the open terrace');
+  assert.ok(!P.FURNITURE.some(f => f.level === 2 && f.t === 'rwh' && Math.abs(f.x - cnp.x) < cnp.w / 2 + 1.2 && Math.abs(f.y - cnp.y) < cnp.d / 2 + 1.2 - 0.5), 'the canopy stands on the rain-water filter');
+  assert.ok(V.NODES.filter(n => n.kind === 'pv').length === 2 && V.RUNS.filter(r => r.sys === 'dc' && /PV DC/.test(r.label)).length === 2 && V.NODES.some(n => n.kind === 'battery') && fIn('batteryBank', 'utility').length, 'the solar canopy, its string or the battery is missing');
+  assert.ok(V.RUNS.some(r => r.sys === 'earth' && /canopy/.test(r.label)) && V.APPROVALS.some(a => /Net-metering.*kWp/.test(a)) && V.ASSUME.inverterVA >= 8000, 'the canopy is not earthed, or net metering and the inverter are not sized for both arrays');
+  console.log('✓ additions: workshop, smart home, water smarts, solar');
 }
 
 // ---- schedule ----

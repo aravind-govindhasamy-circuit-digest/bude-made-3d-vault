@@ -48,7 +48,8 @@ export const ASSUME = {
   diversity: 0.6,             // after-diversity maximum demand for a house (everything is never on at once)
   boardH: 4.25, s6H: 1, ceilingIn: 0.35,      // switch boards 4'-3" up, beside the door; cables 4" into the slab soffit
   smart: 'smart switch modules (Zigbee, with a manual fallback) behind every switch board; Home Assistant on a Jetson home server in the store, working without the internet',
-  inverterVA: 5000,           // assumed: a 5 kVA hybrid solar inverter with a lithium battery, on the plan's 4 kW roof array
+  inverterVA: 10000,          // assumed: a 10 kVA 3-phase hybrid inverter for both arrays (item 4; was 5 kVA for the roof array alone)
+  solar: { roofKw: 4.0, canopyPanels: 8, panelW: 550, batteryKWh: 10, yieldPerKw: 4.5, usable: 0.9 },   // assumed: yield in kWh per kWp a day, a Tamil Nadu average
   earthSpacing: 19.7,         // ft (6 m): pits at least twice a 3 m electrode's length apart (IS 3043)
 };
 const A = ASSUME;
@@ -726,6 +727,13 @@ function buildWiring() {
   run('dc', [[inv.x + 0.4, inv.y + 0.4, FFL + 3.5], [inv.x + 0.4, inv.y + 0.4, LEVELS[0].ffl + WALL_H - A.ceilingIn], [inv.x + 0.4, DB.MDB.y, LEVELS[0].ffl + WALL_H - A.ceilingIn], [DB.MDB.x + 0.6, DB.MDB.y, LEVELS[0].ffl + WALL_H - A.ceilingIn], [DB.MDB.x + 0.6, DB.MDB.y, DB.MDB.h]], 6, 'Inverter in and out, 6 mm²: grid feed and the backed-up (essential) bus');
   node('inverter', 'dc', inv.x, inv.y, FFL + 3, `Hybrid solar inverter with battery (assumed ${A.inverterVA / 1000} kVA; plan.js shows the unit)`);
   node('pv', 'dc', 9.4, 14.1, TOPS + 1.2, 'PV array, 8 panels ≈ 4 kW (plan.js), DC junction box');
+  // item 4: the terrace canopy's 8 panels, a second string to the same inverter, and the battery beside it
+  const cnp = FURNITURE.find(f => f.t === 'solarCanopy'), bat = FURNITURE.find(f => f.t === 'batteryBank'), ch = ROOF2 + (cnp.h || 8.5) + 0.1, py = cnp.y;
+  const px = cnp.x + cnp.w / 2 - 0.3;
+  run('dc', [[cnp.x, py, ch], [px, py, ch], [px, py, ROOF2 + 0.6], [px, 2.8, ROOF2 + 0.6], [40.6, 2.8, ROOF2 + 0.6], [40.6, 2.8, FFL + 7], [40.6, inv.y, FFL + 7], [40.6, inv.y, FFL + 3.6], [inv.x + 0.4, inv.y, FFL + 3.6]], 6, 'PV DC string 2, 2 × 6 mm² solar cable, canopy to the inverter (DC isolator and SPD at both ends)');
+  node('pv', 'dc', cnp.x, py, ch, `PV canopy over the open terrace, ${A.solar.canopyPanels} × ${A.solar.panelW} W ≈ ${round(A.solar.canopyPanels * A.solar.panelW / 1000, 1)} kW, DC junction box`);
+  run('dc', [[inv.x + 0.4, inv.y - 0.4, FFL + 2.5], [inv.x + 0.4, bat.y, FFL + 2.5], [bat.x, bat.y, FFL + 2.5]], 35, 'Battery cable, 35 mm², inverter to the battery (fused)');
+  node('battery', 'dc', bat.x, bat.y, FFL + 0.1, `Lithium (LFP) battery, ${A.solar.batteryKWh} kWh, wall-mounted beside the inverter (assumed)`);
 
   /* ── earthing: two pits for the main DB, one for the solar and surge protection, one for the annex ── */
   curTag = 'Earthing';
@@ -735,6 +743,8 @@ function buildWiring() {
   for (const e of pits.filter(e => e.for === 'MDB')) run('earth', [[e.x, e.y, 0.3], [e.x, e.y, eb], [e.x, DB.MDB.y, eb], [DB.MDB.x - 0.3, DB.MDB.y, eb], [DB.MDB.x - 0.3, DB.MDB.y, DB.MDB.h]], 8, `${e.id} to the main DB earth bar (8 SWG copper)`);
   const e3 = pits[2], e4 = pits[3];
   run('earth', [[e3.x, e3.y, 0.3], [e3.x, e3.y, eb], [e3.x, -0.6, eb], [e3.x, -0.6, TOPS + 1.2], [9.4, -0.6, TOPS + 1.2], [9.4, 13, TOPS + 1.2]], 8, 'E3 to the PV frame (8 SWG copper)');
+  { const c = FURNITURE.find(f => f.t === 'solarCanopy'), x = c.x - c.w / 2 + 0.3;
+    run('earth', [[x, 0.7, ROOF2 + 0.3], [x, -0.6, ROOF2 + 0.3], [x, -0.6, FFL + 3]], 8, 'Solar canopy frame bonded to E3'); }
   run('earth', [[e3.x, -0.6, FFL + 3], [41.6, -0.6, FFL + 3], [41.6, inv.y, FFL + 3], [inv.x + 0.5, inv.y, FFL + 3]], 8, 'E3 to the inverter and its surge protector');
   run('earth', [[e4.x, e4.y, 0.3], [e4.x, e4.y, eb], [e4.x, DB.ADB.y, eb], [DB.ADB.x + 0.3, DB.ADB.y, eb], [DB.ADB.x + 0.3, DB.ADB.y, DB.ADB.h]], 8, 'E4 to the annex DB earth bar');
   run('earth', [[DB.MB.x + 0.3, DB.MB.y, DB.MB.h], [DB.MB.x + 0.3, DB.MB.y, eb], [DB.MB.x + 0.3, 104.3, eb], [e4.x, 104.3, eb], [e4.x, DB.ADB.y, eb]], 8, 'Meter board earth, bonded to E4');
@@ -827,6 +837,7 @@ function buildWater() {
   return trees;
 }
 export const GREY_TREES = [];
+const solarKw = () => round(A.solar.roofKw + A.solar.canopyPanels * A.solar.panelW / 1000, 1);
 export const EARTH = [], LV_TV = [], STACK_LIST = [], AC_LINES = [];
 
 buildPlumbing();
@@ -876,7 +887,7 @@ export const MISSING = [
   { what: 'Earthing', status: 'modelled', note: 'four chemical earth pits for the boards and the solar; test each below 1 ohm for the main DB' },
   { what: 'LPG line from the cage to the hob', status: 'modelled', note: 'exposed copper with valves at the cage and above the counter' },
   { what: 'Data, TV and CCTV cabling', status: 'modelled', note: 'fibre in, Cat6 to Wi-Fi, desks, TVs and cameras, coax from the dish' },
-  { what: 'Inverter and solar backup wiring', status: 'modelled', note: 'assumed 5 kVA hybrid inverter; lights, fans, router and Wi-Fi stay on in a power cut' },
+  { what: 'Inverter and solar backup wiring', status: 'modelled', note: `assumed ${A.inverterVA / 1000} kVA 3-phase hybrid inverter with a ${A.solar.batteryKWh} kWh battery; lights, fans, router and Wi-Fi stay on in a power cut` },
   { what: 'Rain-water lines to the harvesting filter', status: 'modelled', note: 'every downpipe to the filter, sump and recharge well' },
   { what: 'Borewell water treatment', status: 'modelled', note: 'a treatment skid after the pump: sand filter, iron filter and softener; size it after a water test' },
   { what: 'Corporation water connection', status: 'modelled', note: 'a 20 mm line from the street to the sump with a meter box at the boundary, capped until the supply comes' },
@@ -899,7 +910,7 @@ export const APPROVALS = [
   'Building plan approval from the local body (corporation, municipality or panchayat, or DTCP) before work starts',
   'Structural stability certificate from the structural engineer',
   'Temporary construction power, then the permanent 3-phase service connection from TNEB, with the wiring test report signed by a licensed electrical contractor',
-  'Net-metering approval from TNEB for the 4 kW rooftop solar',
+  `Net-metering approval from TNEB for the ${solarKw()} kWp rooftop solar (both arrays), and a bi-directional meter`,
   'Septic tank and soak pit to IS 2470, with the local body\'s sanitation clearance (or a sewer connection where one runs past)',
   'Corporation water connection when available, and any borewell registration the local body asks for',
   'Completion or occupancy certificate from the local body after the final inspection',
@@ -939,6 +950,8 @@ export function servicesMarkdown() {
   const backup = CIRCUITS.filter(c => c.backup).reduce((s, c) => s + c.real, 0);
   L.push(`Whole house: connected ${fmt(all)} W, maximum demand about ${fmt(Math.round(all * A.diversity))} W after diversity. Apply to TNEB for a 3-phase service of about ${Math.ceil(all * A.diversity / 1000)} kW.`, '');
   L.push(`Inverter-backed circuits draw about ${fmt(backup)} W with LED lights and BLDC fans all on, inside an assumed ${A.inverterVA / 1000} kVA hybrid inverter.`, '');
+  { const S = A.solar, kw = solarKw(), day = round(kw * S.yieldPerKw, 0), hrs = round(S.batteryKWh * S.usable / (backup / 1000), 1);
+    L.push(`Solar: ${kw} kWp in two strings (${S.roofKw} kW on the service room roof and ${round(S.canopyPanels * S.panelW / 1000, 1)} kW on the terrace canopy), net-metered. It makes about ${day} kWh on an average day (assumed ${S.yieldPerKw} kWh per kWp), about ${fmt(day * 30)} kWh a month; daytime use comes from the panels first and the surplus is exported. The sanctioned load above stays the same. The ${S.batteryKWh} kWh battery runs the backed-up circuits for about ${hrs} hours with all of them on at once, much longer at night with only lights, fans and Wi-Fi.`, ''); }
   L.push('### Earthing', '');
   for (const e of EARTH) L.push(`- **${e.id}** at (${e.x}, ${e.y}): ${e.for === 'MDB' ? 'main DB' : e.for === 'PV' ? 'solar array, inverter and surge protectors' : e.for === 'LPS' ? 'lightning protection, bonded to E1' : 'annex DB'}`);
   L.push('', '### Cable lengths', '', '| System | Size | Length |', '|---|---|---|');
@@ -980,6 +993,8 @@ export function servicesMarkdown() {
   { const lk = NODES.filter(n => n.kind === 'leak'), m = sys => schedule().filter(s => s.sys === sys).reduce((a, s) => a + s.m, 0);
     const gp = CIRCUITS.find(c => /Greywater pump/.test(c.desc)), tc = CIRCUITS.find(c => c.points.some(id => POINTS.find(p => p.id === id)?.label === 'tankController'));
     L.push(`- **Water smarts:** a tank controller in the motor room (${tc?.id}) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. ${lk.length} leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Two smart tap timers run ${round(m('drip'), 0)} m of drip line: the kitchen garden at dawn and the front hedge and shrubs in the evening, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (${gp?.id}) drips it under ${GREY_TREES.map(t => t.name.toLowerCase()).join(', ')} through ${round(m('reuse'), 0)} m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.`); }
+  { const S = A.solar;
+    L.push(`- **Rooftop solar:** a raised steel canopy over the open terrace carries ${S.canopyPanels} more panels (${S.panelW} W each), tilted about 10° south, and shades the terrace below it. With the roof array that makes ${solarKw()} kWp on a ${A.inverterVA / 1000} kVA 3-phase hybrid inverter, a ${S.batteryKWh} kWh LFP battery beside it in the utility, and a net meter at the gate. The canopy frame is bonded to E3.`); }
   L.push('', '## Assumptions', '');
   L.push(`- Pipes: ${A.pipe}.`);
   L.push('- Supply branches run in wall chases 7\' above each floor and drop to each tap; drains run in the plinth fill on the ground floor and in a sunken slab upstairs.');

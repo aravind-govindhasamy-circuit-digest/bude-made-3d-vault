@@ -911,6 +911,8 @@ export const FURNITURE = [
   { level: 2, t: 'racks', x: 7.0, y: 20.125, len: 8, rot: 180 },
   { level: 2, t: 'dryingLines', x: 35.0, y: 30.5, w: 10 },
   { level: 2, t: 'rwh', x: 39.4, y: 15.6 },
+  // item 4: a raised solar canopy over the open terrace (8 more panels, tilted south) that also shades it
+  { level: 2, t: 'solarCanopy', x: 30.3, y: 7.7, w: 15.6, d: 14.6, nx: 2, nz: 4, rot: 180, room: 'roof_utility' },
   { level: 2, t: 'pergola', x: 49.4, y: 25.4, w: 11, d: 8 },
   { level: 2, t: 'sofa', x: 49.4, y: 22.9, w: 6.5 },
   { level: 2, t: 'armchair', x: 46.4, y: 27.6, rot: 135 }, { level: 2, t: 'armchair', x: 52.4, y: 27.6, rot: 225 },
@@ -1259,6 +1261,7 @@ export const HOUSEHOLD = (() => {
     L0({ t: 'wallClock', x: 46.5, y: 32.7 }), L0({ t: 'wallClock', x: 18.5, y: 37.95 }),
     // inverter and battery for power cuts, in the utility
     L0({ t: 'inverter', x: 40.5, y: 8.3, rot: 270 }),
+    L0({ t: 'batteryBank', x: 40.7, y: 10.5, rot: 270 }),
     // baths: a bucket and mug at every shower, a geyser on the wall (the roof solar heater does not cover winter mornings)
     ...[[5.4, 16.6], [33.3, 1.4], [55.6, 1.2], [37.9, 12.9], [-12.9, 83.4]].map(([x, y]) => L0({ t: 'bucket', x, y })),
     out({ t: 'bucket', x: 66.6, y: -9.6, lift: 0 }),

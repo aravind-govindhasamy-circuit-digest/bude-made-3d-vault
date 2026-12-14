@@ -535,6 +535,18 @@ jobs.
   trees (neem, mango, jamun, guava, sapota and the golden shower), never on the kitchen garden. Turn the valve to the
   sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.
 
+### 26. Rooftop solar, battery and net metering
+
+- **Panels:** a raised steel canopy (8'-6" clear) over the open terrace carries 8 more 550 W panels, tilted about 10°
+  south. With the 8 panels on the service room roof that makes about 8.4 kWp, and the canopy shades the terrace too.
+- **Inverter and battery:** one 10 kVA 3-phase hybrid inverter in the utility takes both strings, with a 10 kWh LFP
+  battery on the wall beside it. The backed-up circuits run about 4 hours with everything on, much longer at night.
+- **Net metering:** a bi-directional meter at the gate. About 38 kWh on an average day (assumed 4.5 kWh per kWp);
+  daytime use comes from the panels and the surplus is exported. The approval is on the checklist in
+  [SERVICES.md](SERVICES.md). The canopy frame is bonded to the solar earth pit (E3).
+- **To confirm:** panel wattage, the inverter and battery size, and TNEB's current net-metering rules. The budget isn't
+  re-priced for this.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
@@ -895,10 +907,10 @@ and soak pit; every downpipe to the rain-water filter, sump and recharge well; t
 **Wiring:** a meter board at the gate, a main DB on the ground floor, a first-floor DB and an annex DB for the garage
 block; 60 circuits on 3-phase, balanced per board, each within its breaker (lighting at most 10 points and 800 W, its
 own circuit for every AC, geyser, pump and the EV charger); a switch board at each room's door and about 225 points
-in all; 4 earth pits for the boards and the solar; a 5 kVA hybrid inverter with the roof array, keeping lights, fans and Wi-Fi on in a power cut;
+in all; 4 earth pits for the boards and the solar; a 10 kVA hybrid inverter with both solar arrays and a 10 kWh battery, keeping lights, fans and Wi-Fi on in a power cut;
 fibre, Cat6, CCTV and dish cabling.
 
-**Assumptions to confirm:** a 3-phase TNEB supply; a 5 kVA inverter; ACs at 1.8 kW and geysers at 2 kW each; the
+**Assumptions to confirm:** a 3-phase TNEB supply; a 10 kVA inverter and a 10 kWh battery; ACs at 1.8 kW and geysers at 2 kW each; the
 worker block's own small septic tank and soak pit in the lawn south of it (the plan had none). Connected load is about
 69 kW, demand about 42 kW after diversity.
 

@@ -1541,7 +1541,7 @@ class Viewer {
       db: [G.db, 0x222222], meter: [G.db, 0x222222], chamber: [G.chamber, 0x6b3a1e], gully: [G.gully, 0xb08a4a], trap: [G.trap, 0xb08a4a], cowl: [G.cowl, 0x8c8c8c],
       valve: [G.valve, null], earthPit: [G.pit, 0x2e7d32], outlet: [G.outlet, 0x14a38f], tap: [G.tap, 0x1f6fe0], hub: [G.board, 0x5c6bc0], inverter: [G.db, 0xc9a800],
       testJoint: [G.joint, 0x8d6e63],
-      sensor: [G.joint, 0x00897b], mvalve: [G.valve, 0x00897b], leak: [G.trap, 0x00bcd4], timer: [G.valve, 0x43a047], diverter: [G.valve, 0x9c7c38],
+      battery: [G.db, 0xc9a800], sensor: [G.joint, 0x00897b], mvalve: [G.valve, 0x00897b], leak: [G.trap, 0x00bcd4], timer: [G.valve, 0x43a047], diverter: [G.valve, 0x9c7c38],
     };
     for (const n of SV.NODES) {
       const look = nodeLook[n.kind];
