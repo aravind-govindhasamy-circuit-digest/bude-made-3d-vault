@@ -684,37 +684,34 @@ Rooms that changed against the compact (sq.ft):
 | Service Room · Open Terrace (roof) | 410 · 738 | — · 302 (utility deck) |
 | Solar Deck (roof) | — (on the service room's roof) | 528 |
 
-## Budget (rough estimate, same method as the compact, ±15%)
+## Budget (re-priced Dec 2026, rough, low to high)
 
-| ₹ lakh | Compact | **Lite** |
-| --- | --- | --- |
-| House: built-up × rate, standard finish (₹2,400–2,750 per sq.ft) | 79–90 | **113–130** |
-| House: built-up × rate, as drawn (₹3,050–3,450 per sq.ft) | 100–113 | **144–163** |
-| Porch, sit-out and portico, thinnai (the lite has no porch) | 10–12 | 6–7 |
-| Kerala clay-tile roof round the ground floor (≈ 650 sq.ft) | — | 2.3–3.3 |
-| Car shed: four steel posts, tiled roof, criss-cross pavers | — | 1.3–2.0 |
-| Solar PV, after subsidy (5 kW compact, 4 kW lite) | 2.3–2.8 | 1.7–2.1 |
-| OTS works → courtyard: priced with glass walls, not yet re-priced for the raised skylight and bar railing; waterproofing, drain | 0.8–1.5 | 3.7–5.4 |
-| Parents' bath: tub out, seat and grab bars in | — | −0.3 to −0.8 |
-| Site works (the compact's, minus the pond) | 47.5–67 | 46.5–65.5 |
-| **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.74–2.15 Cr** |
-| **Total, as drawn** | ₹1.61–1.96 Cr | **₹2.05–2.48 Cr** |
+| ₹ lakh | Low–high |
+| --- | --- |
+| House, 4,726 sq.ft at ₹2,700–3,400, with the thinnai, sit-out, balcony, courtyard, tiled roof and car shed | 143–182 |
+| Chettinad finish: Athangudi tiles, ten wall paintings, reliefs and the elephant pair | 4–8 |
+| Fixes from the issue list (shades, recharge well, vents, booster, hot-water loop) | 3.6–6.6 |
+| Outbuildings: garage, workshop, worker unit, outside bath, shop and sump corner | 21–28 |
+| Water and drainage, with treatment and water automation | 9.5–15 |
+| Electrical beyond the house rate: 3-phase, cables, lightning, AC piping, grills | 7.4–12.4 |
+| Solar 8.4 kWp, hybrid inverter and 10 kWh battery, after the ₹1 L subsidy | 6.7–9.9 |
+| Smart home and security | 2.2–3.8 |
+| Compound wall, garden and outdoor | 15–23 |
+| The other additions: workshop, parents' comfort, storage, terrace, repair access | 3.8–7.2 |
+| Interiors and furniture | 21–36 |
+| Appliances (7 ACs included) and daily items | 9.9–17.3 |
+| Approvals, design and soil test | 3.5–6.5 |
+| **All in** | **₹2.51–3.55 Cr** |
+| **With a 10% contingency** | **₹2.76–3.91 Cr** |
 
-**About ₹33–40 lakh more than the compact at a standard finish (₹40–48 L as drawn).** The inside stair, the stair
-cabin, the service room, the kitchen and the dining are in the house rate. The courtyard round, with the service room,
-the tiled roof and the car shed, adds about ₹16–21 L to the previous lite.
+Without interiors, furniture and appliances, the build is about ₹2.20–3.02 Cr. A standard finish (₹2,153–2,573 per
+sq.ft) instead of the finish as drawn takes about ₹26–39 L off the house line. Land, loan interest, the TNEB deposit
+and price rises during the build are left out.
 
-**Chettinad finish, extra:** about ₹4–8 L, not in the totals above. That covers:
+The line items, which rates are sourced and which are assumed, and the phase-wise plan are in
+[BUDGET-PLAN.md](BUDGET-PLAN.md).
 
-- Athangudi tiles for the sit-out, the formal living's entry end and the pooja;
-- an artist for the ten wall paintings;
-- the six cast-and-painted reliefs and the elephant pair.
-
-Red oxide costs about the same as the vitrified tile it replaces.
-
-A fuller phase-wise plan, with separate budgets for each floor, the shop, the worker unit, the compound, plumbing,
-electricity, interiors and garden at three levels (Low, Medium, Premium), is in [BUDGET-PLAN.md](BUDGET-PLAN.md). It
-still prices the layout before the courtyard round: the guest bedroom, the skylight and 4,135 sq.ft built-up.
+**Against the compact**, this plan:
 
 - **Adds cost:**
   - bedroom 3 and its bath;
@@ -729,9 +726,7 @@ still prices the layout before the courtyard round: the guest bedroom, the skyli
   - the open porch, and the compact's stair box inside the family hall;
   - the pond;
   - the thinnai's concrete canopy;
-  - the tub;
-  - two solar panels.
-- **Against the duplex:** it is still about ₹6–9 L cheaper at a standard finish, with one more bedroom.
+  - the tub.
 
 ## Vastu
 
@@ -973,5 +968,5 @@ them as a checklist.
 | `SERVICES.md` | Pipe and cable schedule, circuits and loads, earth pits and what's still missing |
 | `ISSUES.md` | The issues still open, everything fixed in the first round, and the maintenance calendar |
 | `FIX-PLAN.md` | The plan that fixed the first round's 46 issues, in four milestones, with the design choices |
-| `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
+| `BUDGET-PLAN.md` | Line-item budget, low to high, with the phase-wise plan |
 | `assets/images/` | The renders above |
