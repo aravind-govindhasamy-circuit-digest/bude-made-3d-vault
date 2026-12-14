@@ -827,24 +827,28 @@ fitting or a new appliance moves its pipes and cables too.
 
 **Plumbing:** borewell to the sump, a 32 mm rising main to the roof tanks; a gravity header for the ground floor and a
 boosted header (1.5 bar) for the first floor; hot water from the solar heater with a timed return loop, and a geyser in
-series in each bath; 43 fittings, each with its supply and drain; 6 soil stacks, each vented above its roof; waste
+series in each bath; 44 fittings, each with its supply and drain; 6 soil stacks, each vented above its roof; waste
 through gully traps; the kitchen's grey water to the grease trap; inspection chambers at every bend to the septic tank
 and soak pit; every downpipe to the rain-water filter, sump and recharge well; the LPG line from the cage to the hob.
 
 **Wiring:** a meter board at the gate, a main DB on the ground floor, a first-floor DB and an annex DB for the garage
-block; 59 circuits on 3-phase, balanced per board, each within its breaker (lighting at most 10 points and 800 W, its
+block; 60 circuits on 3-phase, balanced per board, each within its breaker (lighting at most 10 points and 800 W, its
 own circuit for every AC, geyser, pump and the EV charger); a switch board at each room's door and about 225 points
-in all; 4 earth pits; a 5 kVA hybrid inverter with the roof array, keeping lights, fans and Wi-Fi on in a power cut;
+in all; 4 earth pits for the boards and the solar; a 5 kVA hybrid inverter with the roof array, keeping lights, fans and Wi-Fi on in a power cut;
 fibre, Cat6, CCTV and dish cabling.
 
 **Assumptions to confirm:** a 3-phase TNEB supply; a 5 kVA inverter; ACs at 1.8 kW and geysers at 2 kW each; the
 worker block's own small septic tank and soak pit in the lawn south of it (the plan had none). Connected load is about
-66 kW, demand about 40 kW after diversity.
+69 kW, demand about 42 kW after diversity.
 
-**Still missing for living in it** (also in `SERVICES.md`): borewell water treatment, a municipal water connection,
-AC drain and refrigerant lines, mosquito mesh and grills, hot water at the worker's bath, the light fittings and any
-false ceiling, the kitchen chimney's duct, lightning protection, a kitchen fire blanket and bedroom smoke detectors, and
-the approvals (plan approval, the 3-phase service, septic permission, completion certificate).
+**Fit-out for living in it:** what the first services review found missing is now in the model too: a water
+treatment skid after the borewell pump and a capped corporation water line to the sump; every AC's copper pair and
+condensate drain; insect mesh and an MS grill on every glazed window and child gates on the stair; a 3 L instant geyser
+in the worker's bath; a surface LED fitting at every light point (so no false ceiling is needed); the kitchen chimney
+and its duct out through the front wall; lightning protection (an air terminal on the service room roof, two down
+conductors, two earth pits); smoke detectors in every bedroom and a kitchen fire blanket. The approvals (plan approval,
+the 3-phase service, net metering, septic clearance, completion certificate) can't be drawn, so `SERVICES.md` keeps
+them as a checklist.
 
 ## Files
 

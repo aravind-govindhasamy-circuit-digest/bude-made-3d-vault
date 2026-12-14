@@ -591,7 +591,7 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   const inAny = (l, x, y) => P.ROOMS.some(r => r.level === l && r.rects.some(([a, b, c, d]) => x >= a - 0.8 && x <= c + 0.8 && y >= b - 0.8 && y <= d + 0.8));
   for (const s of V.SEGMENTS) {
     const h = s.a[2];
-    if (Math.abs(h - s.b[2]) > 1e-6 || h < 0.5) continue;
+    if (Math.abs(h - s.b[2]) > 1e-6 || h < 0.5 || Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]) < 1.5) continue;   // a short jog to a wall-hung unit is fine
     const l = h < P.LEVELS[1].ffl ? 0 : h < P.LEVELS[2].ffl ? 1 : 2;
     for (const t of [0, 0.5, 1]) assert.ok(inAny(l, s.a[0] + (s.b[0] - s.a[0]) * t, s.a[1] + (s.b[1] - s.a[1]) * t), `${s.label}: runs inside a building, or buried`);
   }
@@ -619,6 +619,25 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   const mp = V.EARTH.filter(e => e.for === 'MDB');
   assert.ok(mp.length >= 2, 'the main DB has at least two earth pits');
   for (let i = 0; i < mp.length; i++) for (let j = i + 1; j < mp.length; j++) assert.ok(Math.hypot(mp[i].x - mp[j].x, mp[i].y - mp[j].y) >= V.ASSUME.earthSpacing, `${mp[i].id}–${mp[j].id} are 6 m apart`);
+  // fit-out for living in it: each item the first review found missing is now in the model
+  const has = (sys, re) => V.RUNS.some(r => r.sys === sys && (!re || re.test(r.label)));
+  assert.ok(V.NODES.some(n => n.kind === 'treat') && has('rising', /treatment/), 'the borewell water goes through a treatment skid before the tanks');
+  assert.ok(has('city') && V.NODES.some(n => n.sys === 'city' && n.kind === 'valve'), 'a capped corporation water line with a meter reaches the sump');
+  const acIn = P.FURNITURE.filter(f => f.t === 'acIndoor' && !f.aged);
+  assert.equal(V.AC_LINES.length, acIn.length, 'every AC indoor unit has its refrigerant pair and a condensate drain');
+  for (const a of V.AC_LINES) assert.ok(a.refM > 0 && a.drainM > 0, `${a.room} AC is piped`);
+  const acEnds = V.RUNS.filter(r => r.sys === 'acDrain').map(r => r.pts.at(-1));
+  for (const e of acEnds) { const r = V.roomAt(e[2] > P.LEVELS[1].ffl ? 1 : 0, e[0], e[1]); assert.ok(!r || r.outdoor, 'AC drains end outside, never inside a room'); }
+  assert.ok(P.FITOUT?.insectMesh && P.FITOUT?.windowGrills, 'every glazed window gets insect mesh and a safety grill');
+  assert.equal(P.FURNITURE.filter(f => f.t === 'stairGate').length, 2, 'child gates at the foot and the head of the stair');
+  assert.ok(V.FIXTURES.some(f => f.room === 'worker_bath' && f.heater), "the worker's bath has a water heater");
+  assert.ok(V.COLD_ONLY.every(f => ['dining', 'terrace_rear'].includes(f.room)), 'only the dining and rear terrace basins are cold only');
+  assert.ok(V.POINTS.filter(p => p.kind === 'light').every(p => V.FITTINGS[p.fitting]), 'every light point has a fitting');
+  assert.ok(P.FURNITURE.some(f => f.t === 'chimney') && has('duct') && (() => { const e = V.RUNS.find(r => r.sys === 'duct').pts.at(-1); return !V.roomAt(0, e[0], e[1]); })(), 'the kitchen chimney is ducted outside');
+  for (const r of P.ROOMS.filter(r => /_bed$/.test(r.id) || r.id === 'worker_room')) assert.ok(P.FURNITURE.some(f => f.t === 'smokeDetector' && f.level === r.level && f.room === r.id), `${r.name} has a smoke detector`);
+  assert.ok(P.FURNITURE.some(f => f.t === 'fireBlanket' && f.room === 'kitchen') && P.FURNITURE.some(f => f.t === 'fireExtinguisher' && f.room === 'kitchen'), 'the kitchen has a fire blanket and an extinguisher');
+  assert.ok(V.NODES.some(n => n.kind === 'lpsMast') && V.RUNS.filter(r => r.sys === 'lps' && /Down conductor/.test(r.label)).length >= 2 && V.EARTH.filter(e => e.for === 'LPS').length >= 2, 'lightning protection: an air terminal, two down conductors, two earth pits');
+  assert.ok(V.APPROVALS.length >= 5, 'the approvals checklist is in SERVICES.md');
   // SERVICES.md is generated from services.js: it must match
   assert.equal(readFileSync(new URL('./SERVICES.md', import.meta.url), 'utf8'), V.servicesMarkdown(), 'SERVICES.md is out of date: run npm run services');
   console.log(`✓ services: ${V.FIXTURES.length} wet fittings piped, ${V.STACK_LIST.length} soil stacks vented, ${V.CIRCUITS.length} circuits within their breakers, ${V.EARTH.length} earth pits`);

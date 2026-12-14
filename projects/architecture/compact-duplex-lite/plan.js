@@ -1266,6 +1266,17 @@ export const HOUSEHOLD = (() => {
     // outside: municipal bins and a letter box inside the gate, a hose reel at the garden tap, garden tools
     out({ t: 'garbageBins', x: 33.0, y: 108.5, rot: 180 }), out({ t: 'letterBox', x: 35.0, y: 108.9, rot: 180 }),
     out({ t: 'hoseReel', x: -6.4, y: 28.6, rot: 270 }), out({ t: 'gardenTools', x: -16.9, y: 11.5, rot: 90 }),
+    // ── fit-out for living in it (SERVICES.md "What was missing") ──
+    // a 3 L instant geyser over the worker's shower, a smoke detector in every bedroom, a fire blanket by the kitchen
+    // extinguisher, the kitchen chimney over the hob (its duct runs out through the front wall: services.js), and
+    // lockable child gates at the foot and the head of the stair
+    L0({ t: 'geyser', x: -12.95, y: 82.45, instant: true, kw: 3, room: 'worker_bath' }),
+    L0({ t: 'smokeDetector', x: 3.0, y: 9.5, room: 'bed2_bed' }), L0({ t: 'smokeDetector', x: 22.0, y: 11.0, room: 'bed3_bed' }),
+    L1({ t: 'smokeDetector', x: 3.0, y: 9.5, room: 'master_bed' }), L0({ t: 'smokeDetector', x: 0.0, y: 91.0, room: 'worker_room' }),
+    L0({ t: 'fireBlanket', x: 19.05, y: 39.2, rot: 270, room: 'kitchen' }),
+    L0({ t: 'chimney', x: 3.0, y: 45.45, rot: 180, room: 'kitchen' }),
+    L0({ t: 'stairGate', x: 11.6, y: (25.2875 + 28.75) / 2, w: 28.75 - 25.2875, rot: 90, room: 'stairs' }),
+    L1({ t: 'stairGate', x: 11.6, y: (21.375 + 24.8375) / 2, w: 24.8375 - 21.375, rot: 90, room: 'stair_upper' }),
   ];
   // curtains on every window of the rooms people live in, on the room side of the wall
   for (const w of WINDOWS) {
@@ -1369,6 +1380,9 @@ export const AGEING = (() => {
 // of a pipe; concealed = buried in the wall; chase = in an open chase with a removable cover. sim.js checks these against a
 // 100 mm/hr storm.
 export const SIM = true;                       // the viewer loads ./sim.js and shows the Simulate panel
+// Fit-out the viewer draws on every glazed window: a stainless insect-mesh shutter outside the glass and an MS safety
+// grill inside it (12 mm square bars at 4" centres), as most Indian homes have them.
+export const FITOUT = { insectMesh: true, windowGrills: true, grillGap: 1 / 3 };
 export const SERVICES = true;                  // the viewer loads ./services.js and shows the Services panel (plumbing and wiring)
 const ROOF2 = FFL + 2 * (WALL_H + SLAB), TOPS = ROOF2 + 10.6;   // roof terrace floor; the service room's and stair cabin's roof
 export const DOWNPIPES = [

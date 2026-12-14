@@ -1090,6 +1090,15 @@ const F = {
   trashBins(g) { for (const [x, m] of [[-0.8, M.leaf], [0, M.play], [0.8, M.screen]]) rbox(g, 0.7, 1.4, 0.9, 0.08, x, 0, 0, m); },
   waterCan(g) { box(g, 1.1, 2.4, 1.1, 0, 0, 0, M.porcelain); cyl(g, 0.45, 0.45, 1.3, 0, 2.4, 0, M.water, 16); },
   fireExtinguisher(g, { y0 = 3.5 }) { tall(g, 0.4, 1.4, 0.4, 0, y0, 0, M.play, UNIT_CYL); },
+  fireBlanket(g, { y0 = 4.2 }) { box(g, 0.9, 1.1, 0.2, 0, y0, 0.1, M.play); box(g, 0.5, 0.12, 0.05, 0, y0 - 0.15, 0.22, M.porcelain); },   // red pouch on the wall, pull tapes below
+  chimney(g, { y0 = 6.3 }) {                            // kitchen chimney: a hood over the hob and its duct cover up to the ceiling
+    tall(g, 3.0, 0.5, 1.6, 0, y0, 0.8, M.metal);
+    tall(g, 1.0, WALL_H - y0 - 0.5, 0.8, 0, y0 + 0.5, 0.4, M.metal);
+  },
+  stairGate(g, { w = 3.5 }) {                           // lockable child gate across the stair: a frame and close bars, 3' high
+    for (const y of [0.15, 2.9]) box(g, w, 0.1, 0.1, 0, y, 0, M.metal);
+    for (let x = -w / 2 + 0.05; x <= w / 2 - 0.04; x += 0.25) box(g, 0.05, 2.85, 0.05, x, 0.15, 0, M.metal);
+  },
   tableSet(g) { cyl(g, 0.45, 0.4, 0.4, -0.8, 0, 0, M.metal, 16); cyl(g, 0.22, 0.2, 0.9, 0.3, 0, 0, M.glass, 12); for (const x of [0.75, 1.05]) cyl(g, 0.12, 0.1, 0.4, x, 0, 0.3, M.glass, 10); },
   bedsideTable(g) { rbox(g, 1.5, 1.8, 1.4, 0.05, 0, 0, 0, M.woodDark); cyl(g, 0.12, 0.18, 0.7, 0, 1.8, 0, M.brass, 12); cyl(g, 0.35, 0.45, 0.55, 0, 2.5, 0, M.linen, 16); },
   laundryBasket(g) { cyl(g, 0.6, 0.5, 1.8, 0, 0, 0, M.woodLight, 14); },
@@ -1400,18 +1409,24 @@ class Viewer {
       trap: new THREE.CylinderGeometry(0.3, 0.3, 0.05, 12), cowl: new THREE.ConeGeometry(0.3, 0.6, 10).translate(0, 0.3, 0), valve: new THREE.SphereGeometry(0.2, 8, 6),
       pit: new THREE.CylinderGeometry(0.55, 0.55, 0.3, 12), rod: new THREE.CylinderGeometry(0.05, 0.05, 4, 6).translate(0, -2, 0), outlet: new THREE.CylinderGeometry(0.35, 0.35, 0.12, 12),
       tap: new THREE.SphereGeometry(0.22, 8, 6),
+      panel: new THREE.BoxGeometry(1, 0.08, 1), batten: new THREE.BoxGeometry(4, 0.1, 0.25), pillar: new THREE.BoxGeometry(0.6, 0.6, 0.6),
+      joint: new THREE.BoxGeometry(0.35, 0.5, 0.2), mast: new THREE.CylinderGeometry(0.06, 0.08, 1, 8).translate(0, 0.5, 0), tip: new THREE.ConeGeometry(0.3, 0.8, 10).translate(0, 0.4, 0),
     };
     const wireColor = k => ({ light: 0xff8a00, fan: 0xff8a00, exhaust: 0xff8a00, s6: 0x2a9d5c, ups: 0xc9a800, kitchen: 0x7b2cbf, fridge: 0x7b2cbf, dish: 0x7b2cbf, washer: 0x7b2cbf, s16: 0x7b2cbf, ac: 0x0aa5e8, geyser: 0xd81b60, pump: 0xd81b60, pumpSmall: 0xd81b60, ev: 0xd81b60, board: 0xf5f5f5 })[k] ?? 0x888888;
     for (const p of SV.POINTS) {
       const q = [p.x, p.y, p.h], l = lv(p.h), c = wireColor(p.kind);
       if (p.kind === 'board') mark(l, 'wire', G.board, q, 0x333333);
-      else if (p.kind === 'light') mark(l, 'wire', p.bollard ? G.bollard : G.light, p.bollard ? [p.x, p.y, p.h] : q, c);
+      else if (p.kind === 'light') {      // the fitting's own shape (SV.FITTINGS): disc, panel, batten, bollard or pillar light
+        const sh = SV.FITTINGS?.[p.fitting]?.shape, geo = sh === 'panel' ? G.panel : sh === 'batten' ? G.batten : sh === 'pillar' ? G.pillar : sh === 'bollard' || p.bollard ? G.bollard : G.light;
+        mark(l, 'wire', geo, q, c);
+      }
       else if (p.kind === 'fan') mark(l, 'wire', G.fan, q, c);
       else mark(l, 'wire', G.socket, q, c);
     }
     const nodeLook = {
       db: [G.db, 0x222222], meter: [G.db, 0x222222], chamber: [G.chamber, 0x6b3a1e], gully: [G.gully, 0xb08a4a], trap: [G.trap, 0xb08a4a], cowl: [G.cowl, 0x8c8c8c],
       valve: [G.valve, null], earthPit: [G.pit, 0x2e7d32], outlet: [G.outlet, 0x14a38f], tap: [G.tap, 0x1f6fe0], hub: [G.board, 0x5c6bc0], inverter: [G.db, 0xc9a800],
+      testJoint: [G.joint, 0x8d6e63],
     };
     for (const n of SV.NODES) {
       const look = nodeLook[n.kind];
@@ -1419,6 +1434,10 @@ class Viewer {
       const grp = SV.SYS[n.sys].group === 'plumbing' ? 'plumb' : 'wire';
       mark(n.level, grp, look[0], [n.x, n.y, n.h + (n.kind === 'chamber' || n.kind === 'gully' ? 0.13 : 0)], look[1] ?? SV.SYS[n.sys].color);
       if (n.kind === 'earthPit') mark(n.level, grp, G.rod, [n.x, n.y, n.h], 0x2e7d32);
+    }
+    for (const n of SV.NODES.filter(n => n.kind === 'lpsMast')) {      // the lightning air terminal: a mast and its tip, on the roof
+      mark(n.level, 'wire', G.mast.clone().scale(1, n.mast, 1), [n.x, n.y, n.h], 0x8d6e63);
+      mark(n.level, 'wire', G.tip, [n.x, n.y, n.h + n.mast], 0xb0b0b0);
     }
     // equipment as plain shapes, for the Alone view (the house's own tanks and pumps hide with it)
     const eq = (level, geo, q, color) => mark(level, 'equip', geo, q, color);
@@ -1428,6 +1447,7 @@ class Viewer {
       if (n.kind === 'pump') eq(lv(n.h), new THREE.BoxGeometry(1.2, 0.9, 0.8).translate(0, 0.45, 0), [n.x, n.y, n.h], SV.SYS[n.sys].color);
       if (['sump', 'septic'].includes(n.kind)) eq(0, new THREE.BoxGeometry(n.w || 4, 3, n.d || 4).translate(0, -1.5, 0), [n.x, n.y, 0.01], n.kind === 'sump' ? 0x0b2f7a : 0x6b3a1e);
       if (['soak', 'recharge', 'bore', 'pit', 'grease', 'filter'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
+      if (n.kind === 'treat') for (const [dx, c] of [[-1.3, 0x1f4e9e], [0, 0x2e6fd0], [1.3, 0x9aa7b8]]) eq(0, new THREE.CylinderGeometry(0.5, 0.5, 4.2, 14).translate(0, 2.1, 0), [n.x + dx, n.y + 1.0, n.h], c);
       if (n.kind === 'pv') eq(lv(n.h), new THREE.BoxGeometry(13.2, 0.15, 8).translate(0, 0.1, 0), [n.x, n.y, n.h], 0x1d2a44);
       if (n.kind === 'dish') eq(lv(n.h), new THREE.SphereGeometry(0.9, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2.4).rotateZ(-Math.PI / 2), [n.x, n.y, n.h], 0xcccccc);
     }
@@ -1808,6 +1828,18 @@ class Viewer {
         for (let s = sp.s + 0.25; s < sp.e - 0.1; s += 0.4) piece(...(H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)]), 0.08, 0.08, w.sill, w.head - w.sill, M.metal);
       } else {
         piece(x, z, H ? w.w : 0.08, H ? 0.08 : w.w, w.sill, w.head - w.sill, M.glass);
+        // fit-out (plan FITOUT): insect mesh outside the glass, an MS safety grill inside it
+        const room = id => { const r = id && roomById[id]; return !!r && !r.outdoor && !r.void; };
+        const inS = room(sp.iv.plus) ? 1 : room(sp.iv.minus) ? -1 : 0;
+        if (inS && P.FITOUT?.insectMesh) {
+          const c = sp.c - inS * (sp.iv.t / 2 + 0.06);
+          piece(...(H ? [x, wz(c)] : [wx(c), z]), H ? w.w : 0.04, H ? 0.04 : w.w, w.sill, w.head - w.sill, M.mesh);
+        }
+        if (inS && P.FITOUT?.windowGrills) {
+          const c = sp.c + inS * (sp.iv.t / 2 - 0.1), gap = P.FITOUT.grillGap ?? 1 / 3;
+          for (let s = sp.s + gap / 2; s < sp.e - 0.05; s += gap) piece(...(H ? [wx(s), wz(c)] : [wx(c), wz(s)]), 0.05, 0.05, w.sill, w.head - w.sill, M.metal);
+          for (const hh of [w.sill + 0.05, w.head - 0.1, (w.sill + w.head) / 2]) piece(...(H ? [x, wz(c)] : [wx(c), z]), H ? w.w : 0.05, H ? 0.05 : w.w, hh, 0.05, M.metal);
+        }
         for (const s of [sp.s + 0.06, sp.e - 0.06]) {
           const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
           piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, M.door);

@@ -12,13 +12,13 @@ A coordinated layout for planning and costing, following common Indian practice 
 |---|---|---|
 | Cold water (CPVC) | 32 mm | 40 m |
 | Cold water (CPVC) | 25 mm | 62 m |
-| Cold water (CPVC) | 15 mm | 180 m |
+| Cold water (CPVC) | 15 mm | 186 m |
 | Cold water, boosted 1.5 bar | 25 mm | 19 m |
 | Cold water, boosted 1.5 bar | 20 mm | 3 m |
 | Cold water, boosted 1.5 bar | 15 mm | 31 m |
 | Hot water (CPVC, insulated) | 25 mm | 20 m |
 | Hot water (CPVC, insulated) | 20 mm | 18 m |
-| Hot water (CPVC, insulated) | 15 mm | 37 m |
+| Hot water (CPVC, insulated) | 15 mm | 43 m |
 | Hot-water return loop | 15 mm | 39 m |
 | Borewell, sump and rising main | 40 mm | 3 m |
 | Borewell, sump and rising main | 32 mm | 71 m |
@@ -32,6 +32,10 @@ A coordinated layout for planning and costing, following common Indian practice 
 | Rain water to harvesting | 160 mm | 67 m |
 | Rain water to harvesting | 110 mm | 100 m |
 | LPG line (copper, exposed) | 12 mm | 7 m |
+| Corporation water line (capped until connected) | 20 mm | 13 m |
+| AC refrigerant lines (insulated copper pair) | 12 mm | 55 m |
+| AC condensate drains, 20 mm PVC | 20 mm | 46 m |
+| Kitchen chimney duct, 150 mm | 150 mm | 1 m |
 
 ### Fittings and what feeds them
 
@@ -59,9 +63,9 @@ A coordinated layout for planning and costing, following common Indian practice 
 | Kitchen yard | cleanTrough | Kitchen Yard | 15 mm outdoor main | — | 50 mm waste |
 | Laundry court | washArea | Laundry Court | 15 mm outdoor main | — | 75 mm waste (floor trap) |
 | Worker bath and kitchen | counter | Worker Kitchen | 15 mm outdoor main | — | 40 mm waste |
-| Worker bath and kitchen | shower | Worker Bath | 15 mm outdoor main | — | 75 mm waste (floor trap) |
+| Worker bath and kitchen | shower | Worker Bath | 15 mm outdoor main | 15 mm from the geyser | 75 mm waste (floor trap) |
 | Worker bath and kitchen | wc | Worker Bath | 15 mm outdoor main | — | 110 mm soil |
-| Worker bath and kitchen | basinCounter | Worker Bath | 15 mm outdoor main | — | 40 mm waste |
+| Worker bath and kitchen | basinCounter | Worker Bath | 15 mm outdoor main | 15 mm from the geyser | 40 mm waste |
 | Master bath | wc | Master Bath | 15 mm boosted | — | 110 mm soil |
 | Master bath | tub | Master Bath | 15 mm boosted | 15 mm from the geyser | 40 mm waste |
 | Master bath | shower | Master Bath | 15 mm boosted | 15 mm from the geyser | 75 mm waste (floor trap) |
@@ -80,6 +84,7 @@ A coordinated layout for planning and costing, following common Indian practice 
 | Master bath | geyser | Master Bath | 15 mm boosted | solar line in | — |
 | Ladies' and men's baths | geyser | Ladies' Bath | 15 mm boosted | solar line in | — |
 | Kitchen and dining basin | dishwasher | Kitchen | 15 mm gravity | — | 40 mm waste |
+| Worker bath and kitchen | geyser | Worker Bath | 15 mm outdoor main | cold in, electric | — |
 
 ### Stacks and vents
 
@@ -159,24 +164,25 @@ Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 17,190 W, afte
 
 ### Annex DB (garage)
 
-Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 15,520 W, after diversity about 9,312 W. Phases: R 7,200 W, Y 4,200 W, B 4,120 W.
+Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 18,520 W, after diversity about 11,112 W. Phases: R 7,200 W, Y 5,620 W, B 5,700 W.
 
 | Circuit | Phase | What it feeds | Points | Load | Breaker | Cable | Backup |
 |---|---|---|---|---|---|---|---|
-| A01 | B | Lights and fans: Car Garage, Store Room, Worker Room, Worker Kitchen, Worker Bath | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
-| A02 | Y | Lights and fans: Shop · Street Window, Motor Room, Tool Store, Dog Room, Open Yard, Children's Play Area | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
-| A03 | B | Lights and fans: gate pillars | 2 | 120 W (0.5 A) | 10 A MCB | 1.5 mm² | inverter |
-| A04 | B | 6 A sockets: Car Garage, Store Room, Worker Room, Worker Kitchen | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| A05 | Y | 6 A sockets: Worker Bath, Shop · Street Window, Motor Room, Tool Store, Dog Room | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| A06 | Y | Kitchen counter 16 A: induction | 1 | 1,000 W (4.3 A) | 20 A MCB | 4 mm² | — |
-| A07 | Y | AC, Worker Room | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
-| A08 | B | Sump pump to the roof tanks | 1 | 1,100 W (4.8 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
-| A09 | B | Borewell submersible pump (via starter in the motor room) | 1 | 1,500 W (6.5 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
-| A10 | R | EV charger, 7.2 kW | 1 | 7,200 W (31.3 A) | RCBO 32 A, 30 mA, type A | 10 mm² | — |
+| A01 | Y | Lights and fans: Car Garage, Store Room, Worker Room, Worker Kitchen, Worker Bath | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
+| A02 | B | Lights and fans: Shop · Street Window, Motor Room, Tool Store, Dog Room, Open Yard, Children's Play Area | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
+| A03 | Y | Lights and fans: gate pillars | 2 | 120 W (0.5 A) | 10 A MCB | 1.5 mm² | inverter |
+| A04 | Y | 6 A sockets: Car Garage, Store Room, Worker Room, Worker Kitchen | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| A05 | B | 6 A sockets: Worker Bath, Shop · Street Window, Motor Room, Tool Store, Dog Room | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| A06 | B | Kitchen counter 16 A: induction | 1 | 1,000 W (4.3 A) | 20 A MCB | 4 mm² | — |
+| A07 | B | AC, Worker Room | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
+| A08 | Y | Geyser, Worker Bath | 1 | 3,000 W (13 A) | 16 A MCB | 2.5 mm² | — |
+| A09 | Y | Sump pump to the roof tanks | 1 | 1,100 W (4.8 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
+| A10 | B | Borewell submersible pump (via starter in the motor room) | 1 | 1,500 W (6.5 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
+| A11 | R | EV charger, 7.2 kW | 1 | 7,200 W (31.3 A) | RCBO 32 A, 30 mA, type A | 10 mm² | — |
 
-Whole house: connected 66,410 W, maximum demand about 39,846 W after diversity. Apply to TNEB for a 3-phase service of about 40 kW.
+Whole house: connected 69,410 W, maximum demand about 41,646 W after diversity. Apply to TNEB for a 3-phase service of about 42 kW.
 
-Inverter-backed circuits draw about 2,098 W with LED lights and BLDC fans all on, inside an assumed 5 kVA hybrid inverter.
+Inverter-backed circuits draw about 2,193 W with LED lights and BLDC fans all on, inside an assumed 5 kVA hybrid inverter.
 
 ### Earthing
 
@@ -184,6 +190,8 @@ Inverter-backed circuits draw about 2,098 W with LED lights and BLDC fans all on
 - **E2** at (-8, 28): main DB
 - **E3** at (14, -6): solar array, inverter and surge protectors
 - **E4** at (14, 90): annex DB
+- **E5** at (-6, 19.5): lightning protection, bonded to E1
+- **E6** at (64, 30): lightning protection, bonded to E1
 
 ### Cable lengths
 
@@ -197,40 +205,106 @@ Inverter-backed circuits draw about 2,098 W with LED lights and BLDC fans all on
 | 16 A power, kitchen, washers | 2.5 mm² | 85 m |
 | Air conditioners, 4 mm² | 4 mm² | 89 m |
 | Geysers, pumps, EV charger | 10 mm² | 16 m |
-| Geysers, pumps, EV charger | 2.5 mm² | 172 m |
+| Geysers, pumps, EV charger | 2.5 mm² | 187 m |
 | Solar DC and inverter backup | 6 mm² | 40 m |
 | Earthing | 8 SWG | 75 m |
+| Lightning protection, 25 × 3 mm copper tape | 25 mm² | 52 m |
 | Data, TV, CCTV (low voltage) | — | 417 m |
+
+## Fit-out
+
+### Water treatment and corporation water
+
+- Treatment: pressure sand filter, iron-removal filter and a water softener on the rising main, after the pump (sizes after a water test); the RO at the kitchen sink stays for drinking.
+- Corporation water: a 20 mm line from the street at the gate to the sump, with a meter box at the boundary, capped until the supply comes.
+
+### Air conditioners
+
+| Room | Outdoor unit | Refrigerant pair | Drain | Drains to |
+|---|---|---|---|---|
+| Work Studio | wall bracket at (58.5, 32.2) | 2.1 m | 6.3 m, 20 mm | garden bed |
+| Worker Room | ground stand at (-4, 80.9) | 6 m | 4.6 m, 20 mm | garden bed |
+| Bedroom 3 | ground stand at (26.6, -1.1) | 7.4 m | 5.7 m, 20 mm | garden bed |
+| Bedroom 2 | ground stand at (11, -1.1) | 8.2 m | 5.2 m, 20 mm | garden bed |
+| Game & Theatre | wall bracket at (27, -1) | 7 m | 9 m, 20 mm | garden bed |
+| Master Bedroom | wall bracket at (13.4, -1) | 7.6 m | 8 m, 20 mm | garden bed |
+| Formal Living | ground stand at (58.6, 26) | 16.2 m (over 15 m: extra gas charge, or move the outdoor unit closer) | 7.4 m, 20 mm | garden bed |
+
+Copper pairs are insulated and run in a PVC sleeve through the wall, sloping out; each drain falls all the way to its outlet.
+
+### Light fittings
+
+| Fitting | Count | Each | Total |
+|---|---|---|---|
+| LED surface downlight, 15 W, warm white | 34 | 15 W | 510 W |
+| LED garden bollard, 7 W, IP65 | 23 | 7 W | 161 W |
+| LED ceiling light, IP44, 12 W | 16 | 12 W | 192 W |
+| LED batten, 4 ft, 20 W | 9 | 20 W | 180 W |
+| LED surface panel, 1 × 1 ft, 18 W, cool white | 7 | 18 W | 126 W |
+| LED surface light, 12 W | 5 | 12 W | 60 W |
+| LED ceiling light, IP54, 12 W | 4 | 12 W | 48 W |
+| LED gate pillar light, 9 W, IP65 | 2 | 9 W | 18 W |
+
+All 100 fittings together draw about 1,295 W. Circuits are still sized at 60 W a point, so any fitting can be swapped later.
+
+### Windows, stair and safety
+
+- **Windows:** all 45 glazed windows (571 sq ft) get a stainless steel insect-mesh shutter outside the glass and an MS safety grill inside it, 12 mm square bars at 4" centres.
+- **Stair:** grille railings on every flight (plan.js), with lockable child gates at the foot and at the first-floor head.
+- **Fire:** smoke detectors in Kitchen, Family Hall, Upper Lounge, Bedroom 2, Bedroom 3, Master Bedroom, Worker Room; an LPG detector in the kitchen; a fire blanket and an extinguisher by the kitchen door, another extinguisher at the upstairs landing.
+- **Kitchen chimney:** a hood over the hob, its 150 mm duct up under the slab and out through the front wall with a cowl and a back-draught flap.
+- **Worker's bath:** a 3 kW, 3 L instant geyser over the shower, fed cold from the outdoor main, hot to the shower and the basin.
+
+### Lightning protection
+
+- An ESE air terminal on a 2 m mast on the service room roof, above the tanks, the solar heater and the panels.
+- Two down conductors of 25 × 3 mm copper tape, one down the south face and one across the roof terrace and down the north face, each with a test joint 1.5 m up.
+- Two earth pits of their own (E5, E6), bonded to the main earth so the house has one earthing system (IS/IEC 62305).
 
 ## Assumptions
 
 - Pipes: CPVC (SDR 11) for cold and hot supply, uPVC SWR for soil, waste and vents, uPVC for rain, HDPE for the buried rising main.
 - Supply branches run in wall chases 7' above each floor and drop to each tap; drains run in the plinth fill on the ground floor and in a sunken slab upstairs.
 - Two-pipe drainage: soil and waste stacks are separate on the outer wall; waste enters the sewer through a gully trap, soil through an inspection chamber.
-- Every bath geyser sits in series on the solar line as backup; the outside bath has an electric geyser only.
+- Every bath geyser sits in series on the solar line as backup; the outside bath and the worker's bath have electric geysers only.
 - Electrical design loads per point (NBC/IS 732): light 60 W, fan 60 W, 6 A socket 100 W, 16 A socket 1000 W, AC 1800 W, geyser 2000 W.
 - Lighting circuits: at most 10 points and 800 W; 6 A sockets at most 8; 16 A sockets at most 2 (kitchen 3 on a 20 A, 4 mm² circuit); every AC and geyser on its own circuit.
 - 3-phase 415 V, 4-wire from the street pole at the gate (TNEB); sanctioned load to be applied for from the demand below.
 - Hybrid inverter assumed 5 kVA: the plan draws the unit but not its size.
 - Light points: one per ~100 sq ft indoors, along each room's long side; bollards outdoors. Switch boards sit beside each room's main door.
 
-## Still missing to live there
+## What was missing to live there
 
 - **Plumbing: supply, hot water, drains, vents** — now in this model: every fitting has its pipes in this model (cold, boosted, hot, soil, waste, vents).
 - **Wiring: boards, circuits, cables, switches, sockets, lights** — now in this model: every room and appliance, with loads and breakers.
-- **Earthing** — now in this model: four chemical earth pits; test each below 1 ohm for the main DB.
+- **Earthing** — now in this model: four chemical earth pits for the boards and the solar; test each below 1 ohm for the main DB.
 - **LPG line from the cage to the hob** — now in this model: exposed copper with valves at the cage and above the counter.
 - **Data, TV and CCTV cabling** — now in this model: fibre in, Cat6 to Wi-Fi, desks, TVs and cameras, coax from the dish.
 - **Inverter and solar backup wiring** — now in this model: assumed 5 kVA hybrid inverter; lights, fans, router and Wi-Fi stay on in a power cut.
 - **Rain-water lines to the harvesting filter** — now in this model: every downpipe to the filter, sump and recharge well.
+- **Borewell water treatment** — now in this model: a treatment skid after the pump: sand filter, iron filter and softener; size it after a water test.
+- **Corporation water connection** — now in this model: a 20 mm line from the street to the sump with a meter box at the boundary, capped until the supply comes.
+- **AC drain pipes and copper refrigerant lines** — now in this model: every indoor unit piped to its outdoor unit, with a 20 mm drain to the garden.
+- **Mosquito mesh and window grills** — now in this model: every glazed window: stainless insect mesh outside the glass, an MS grill inside it.
+- **Stair safety** — now in this model: the stair already has grille railings; lockable child gates added at its foot and its head.
+- **Hot water at the worker's bath** — now in this model: a 3 L instant geyser over the shower, on its own circuit.
+- **Light fittings** — now in this model: a surface-mounted LED fitting at every light point, so no false ceiling is needed.
+- **Kitchen chimney and its duct** — now in this model: a hood over the hob and a 150 mm duct out through the front wall with a cowl.
+- **Lightning protection** — now in this model: an ESE air terminal on the service room roof, two down conductors and two earth pits bonded to the main earth.
+- **Fire safety** — now in this model: smoke detectors in every bedroom, the kitchen and the halls, a fire blanket and extinguishers.
 - **Septic for the worker block** — assumed here: the plan had none; a small septic tank and soak pit are assumed in the lawn south of the block.
-- **Kitchen chimney and its duct outlet** — assumed here: a socket for it over the hob; the chimney and a 6" duct through the front wall still need drawing.
-- **Hot water at the worker's bath, the dining basin and the rear terrace basin** — still open: these have cold water only; a 3 L instant geyser in the worker's bath is worth adding.
-- **Borewell water treatment (iron filter or softener) and an RO for the whole house or at taps** — still open: Salem borewell water is often hard; test it before choosing.
-- **Municipal water connection** — still open: the plan runs on the borewell alone; add a corporation line into the sump if one is available.
-- **AC drain pipes and copper refrigerant lines** — still open: each indoor unit needs a 20 mm drain to a gully or the garden.
-- **Mosquito mesh, window grills and safety grills on the stair** — still open: not in the plan.
-- **False ceilings and the light fittings themselves** — still open: the model gives the points; fittings and any false ceiling are still to choose.
-- **Lightning protection** — still open: optional on a two-storey house; worth it with a roof array and tanks on top.
-- **Fire safety: extinguishers are in; a fire blanket in the kitchen and a smoke detector in each bedroom** — still open.
-- **Approvals: building plan approval, TNEB 3-phase service, water and sewer (or septic) permission, completion certificate** — still open: none of these are drawings.
+- **False ceilings** — optional: not needed with surface fittings; add gypsum in the formal living or the family hall only if wanted.
+- **Approvals and connections** — checklist: not drawings: see the checklist below.
+
+## Approvals and connections checklist
+
+None of these can be drawn. Rules differ by town, so check each with the local body.
+
+- [ ] Building plan approval from the local body (corporation, municipality or panchayat, or DTCP) before work starts
+- [ ] Structural stability certificate from the structural engineer
+- [ ] Temporary construction power, then the permanent 3-phase service connection from TNEB, with the wiring test report signed by a licensed electrical contractor
+- [ ] Net-metering approval from TNEB for the 4 kW rooftop solar
+- [ ] Septic tank and soak pit to IS 2470, with the local body's sanitation clearance (or a sewer connection where one runs past)
+- [ ] Corporation water connection when available, and any borewell registration the local body asks for
+- [ ] Completion or occupancy certificate from the local body after the final inspection
+- [ ] Property tax assessment, door number and address change for the electricity and water bills

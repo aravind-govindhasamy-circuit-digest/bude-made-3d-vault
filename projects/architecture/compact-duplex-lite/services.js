@@ -31,6 +31,11 @@ export const ASSUME = {
   tank: { x: 5.6, y: 4.2, base: TOPS + 1.5, height: 5.2 },  // the two 2,000 L tanks on the service room roof (plan.js)
   annexSeptic: { x: -12, y: 72, w: 6, d: 4 },  // the plan shows no septic for the worker block: assumed here, in the lawn
   annexSoak: { x: -12, y: 62, d: 4 },
+  treatment: 'pressure sand filter, iron-removal filter and a water softener on the rising main, after the pump (sizes after a water test); the RO at the kitchen sink stays for drinking',
+  city: { x: 48, size: 20 },  // corporation water: a 20 mm line from the street at the gate to the sump, capped until it comes
+  acHeights: { ref: 7.3, drain: 6.7, groundUnit: 2.0, bracketUnit: 2.2 },   // above each floor; outdoor units' service valves
+  lpsMast: { x: 18, y: 19.5, h: 6.6 },  // an ESE air terminal on a 2 m mast on the service room roof (IS/IEC 62305, NBC Part 8)
+
   // ── electrical ──
   supply: '3-phase 415 V, 4-wire from the street pole at the gate (TNEB); sanctioned load to be applied for from the demand below',
   // design load per point (NBC 2016 Part 8 / IS 732 practice): what sizes the circuit, not what the LEDs actually draw
@@ -59,6 +64,10 @@ export const SYS = {
   vent:    { group: 'plumbing', name: 'Vent stacks', color: 0x8c8c8c },
   rain:    { group: 'plumbing', name: 'Rain water to harvesting', color: 0x14a38f },
   gas:     { group: 'plumbing', name: 'LPG line (copper, exposed)', color: 0xf0b400 },
+  city:    { group: 'plumbing', name: 'Corporation water line (capped until connected)', color: 0x6f9be8 },
+  acRef:   { group: 'plumbing', name: 'AC refrigerant lines (insulated copper pair)', color: 0xb87333 },
+  acDrain: { group: 'plumbing', name: 'AC condensate drains, 20 mm PVC', color: 0x7fd3ff },
+  duct:    { group: 'plumbing', name: 'Kitchen chimney duct, 150 mm', color: 0x9e9e9e },
   mains:   { group: 'wiring', name: 'Mains and sub-mains (armoured)', color: 0x111111 },
   light:   { group: 'wiring', name: 'Lighting and fans, 1.5 mm²', color: 0xff8a00 },
   s6:      { group: 'wiring', name: '6 A sockets, 2.5 mm²', color: 0x2a9d5c },
@@ -67,6 +76,7 @@ export const SYS = {
   heavy:   { group: 'wiring', name: 'Geysers, pumps, EV charger', color: 0xd81b60 },
   dc:      { group: 'wiring', name: 'Solar DC and inverter backup', color: 0xc9a800 },
   earth:   { group: 'wiring', name: 'Earthing', color: 0x2e7d32 },
+  lps:     { group: 'wiring', name: 'Lightning protection, 25 × 3 mm copper tape', color: 0x8d6e63 },
   data:    { group: 'wiring', name: 'Data, TV, CCTV (low voltage)', color: 0x5c6bc0 },
 };
 
@@ -194,11 +204,19 @@ function buildPlumbing() {
   curTag = 'Sump to pump (suction)';
   node('sump', 'rising', SUMP.x, SUMP.y, -3, '10,000 L sump (plan.js)', { w: SUMP.w, d: SUMP.d });
   run('rising', [[SUMP.x - 1.5, SUMP.y - 1, -4], [SUMP.x - 1.5, SUMP.y - 1, -1.2], [PUMPSET.x + 0.6, PUMPSET.y, -1.2], [PUMPSET.x + 0.6, PUMPSET.y, 2.6]], 40);
+  curTag = 'Pump to the water treatment skid';
+  const TR = { x: PUMPSET.x - 4, y: PUMPSET.y };
+  run('rising', [[PUMPSET.x - 0.6, PUMPSET.y, 2.6], [PUMPSET.x - 0.6, PUMPSET.y, 4.5], [TR.x + 1.2, TR.y, 4.5], [TR.x + 1.2, TR.y, 1.0]], A.risingMain);
+  node('treat', 'rising', TR.x, TR.y, 0, 'Water treatment skid: pressure sand filter, iron-removal filter and softener (size after a water test)');
   curTag = 'Rising main to the roof tanks';
-  const rm = run('rising', [[PUMPSET.x - 0.6, PUMPSET.y, 2.6], [PUMPSET.x - 0.6, PUMPSET.y, -1.5], [62, PUMPSET.y, -1.5], [62, 49, -1.5], [-3.5, 49, -1.5],
+  const rm = run('rising', [[TR.x - 1.2, TR.y, 1.0], [TR.x - 1.2, TR.y, -1.5], [62, PUMPSET.y, -1.5], [62, 49, -1.5], [-3.5, 49, -1.5],
     [-3.5, 4.2, -1.5], [-0.6, 4.2, -1.5], [-0.6, 4.2, tankTop], [T.x, T.y, tankTop]], A.risingMain);
   node('valve', 'rising', -0.6, 4.2, 3, 'Non-return valve and gate valve at the foot of the rising main');
   node('tank', 'cold', T.x, T.y, T.base, 'Two 2,000 L roof tanks with float switch (plan.js)');
+  curTag = 'Corporation water line';
+  const cx = A.city.x, inlet = SUMP.y + SUMP.d / 2 - 0.5;
+  run('city', [[cx, 110, -1.0], [cx, 101, -1.0], [SUMP.x - 1.5, 101, -1.0], [SUMP.x - 1.5, inlet, -1.0], [SUMP.x - 1.5, inlet, -0.4]], A.city.size, 'Corporation water, street to the sump (capped at the boundary until connected)');
+  node('valve', 'city', cx, 109.4, -0.4, 'Corporation water meter and stop valve at the boundary, in a meter box');
 
   /* ── gravity header on the roof terrace, boosted header, hot header ── */
   curTag = 'Gravity header (roof)';
@@ -391,7 +409,67 @@ function buildPlumbing() {
   run('gas', [[GASCAGE.x, GASCAGE.y, 1.2], [GASCAGE.x, GASCAGE.y, 3.0], [GASCAGE.x, 45.3, 3.0], [-0.4, 45.3, 3.0], [-0.4, 45.3, gh], [hx, 45.3, gh], [hx, 45.3, FFL + 3.1]], A.gas);
   node('valve', 'gas', hx, 45.3, gh, 'LPG appliance valve above the counter (IS 6044: exposed, never concealed)');
   node('valve', 'gas', GASCAGE.x, GASCAGE.y, 3.0, 'Cylinder regulator and isolation valve in the gas cage');
+
+  /* ── kitchen chimney: the hood over the hob (plan.js), its 150 mm duct up under the slab and out through the front wall ── */
+  curTag = 'Kitchen chimney duct';
+  const ch = FURNITURE.find(f => f.t === 'chimney');
+  if (ch) {
+    const [bx, by] = backDir(ch.rot), dx = ch.x - bx * 0.4, dy = ch.y - by * 0.4, top = FFL + WALL_H - 0.8;
+    run('duct', [[dx, dy, FFL + 6.8], [dx, dy, top], [dx, dy + by * 1.25, top]], 150, 'Chimney duct, hood to the outside wall');
+    node('cowl', 'duct', dx, dy + by * 1.25, top, 'Chimney outlet: cowl with a back-draught flap, through the front wall');
+  }
+
+  /* ── air conditioners: each indoor unit's copper pair and condensate drain, out through the nearest outside wall ── */
+  curTag = 'AC lines';
+  const ins = FURNITURE.filter(f => f.t === 'acIndoor' && !f.aged), outs = FURNITURE.filter(f => f.t === 'acOutdoor' && !f.aged);
+  const free = (l, x, y) => { const r = roomAt(l, x, y); return !r || r.outdoor; };
+  const exitsOf = (f) => {        // points 0.6' outside each outer side of the indoor unit's room part, nearest the unit
+    const r = roomAt(f.level, f.x, f.y), q = r.rects.find(q => inRect(f.x, f.y, q, 0.01)), [x0, y0, x1, y1] = q, out = [];
+    const cy = Math.min(Math.max(f.y, y0 + 0.5), y1 - 0.5), cx = Math.min(Math.max(f.x, x0 + 0.5), x1 - 0.5);
+    for (const [x, y, ox, oy] of [[x0, cy, -1, 0], [x1, cy, 1, 0], [cx, y0, 0, -1], [cx, y1, 0, 1]])
+      if (free(f.level, x + ox * 1.0, y + oy * 1.0)) out.push({ x: x + ox * 0.6, y: y + oy * 0.6, ox, oy, r });
+    return out;
+  };
+  const faceOf = (u) => {         // where the outdoor unit's lines meet the wall behind it, 0.6' off the wall
+    const [dx, dy] = backDir(u.rot), l = u.bracket ? u.level : 0;
+    for (let t = 0.1; t < 4; t += 0.05) {
+      const x = u.x + dx * t, y = u.y + dy * t, r = roomAt(l, x, y);
+      if (r && !r.outdoor) {
+        const q = r.rects.find(q => inRect(x, y, q, 0.06));
+        const edge = dx > 0 ? q[0] : dx < 0 ? q[2] : dy > 0 ? q[1] : q[3];
+        return dx ? { x: edge - dx * 0.6, y: u.y } : { x: u.x, y: edge - dy * 0.6 };
+      }
+    }
+    return { x: u.x, y: u.y };
+  };
+  const man = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+  const pairs = [];
+  for (const f of ins) for (const u of outs) {
+    if ((u.bracket ? u.level : 0) !== f.level) continue;
+    const w = faceOf(u);
+    for (const e of exitsOf(f)) pairs.push({ f, u, e, w, cost: man(f, e) + man(e, w) });
+  }
+  pairs.sort((a, b) => a.cost - b.cost);
+  const usedI = new Set(), usedU = new Set();
+  for (const p of pairs) {
+    if (usedI.has(p.f) || usedU.has(p.u)) continue;
+    usedI.add(p.f); usedU.add(p.u);
+    const { f, u, e, w } = p, fl = LEVELS[f.level].ffl + (f.level === 0 ? FFL : 0), hR = fl + A.acHeights.ref, hD = fl + A.acHeights.drain;
+    const hU = u.bracket ? LEVELS[u.level].ffl + A.acHeights.bracketUnit : A.acHeights.groundUnit;
+    const inside = (h) => ortho([f.x, f.y], [e.x, e.y], h, e.ox !== 0);          // along the wall to the exit, then through it
+    const corner = free(f.level, w.x, e.y) ? [w.x, e.y] : [e.x, w.y];            // round the outside of the house, never through it
+    const outside = (h) => [[e.x, e.y, h], [corner[0], corner[1], h], [w.x, w.y, h]];
+    const name = roomById[e.r.id]?.name || e.r.id;
+    const ref = run('acRef', [...inside(hR), ...outside(hR).slice(1), [w.x, w.y, hU], [u.x, u.y, hU]], 12, `${name} AC: refrigerant pair to the outdoor unit`);
+    // condensate: through the same sleeve, then down the outside wall to the garden, or to the terrace's floor drain
+    const r0 = roomAt(f.level, e.x, e.y), onTerrace = f.level > 0 && r0 && r0.outdoor;
+    const end = onTerrace ? LEVELS[f.level].ffl + 0.2 : 0.3;
+    const drn = run('acDrain', [...inside(hD), [e.x, e.y, end]], 20, `${name} AC: condensate drain`);
+    node('trap', 'acDrain', e.x, e.y, end, `${name} AC condensate ${onTerrace ? 'to the terrace floor drain' : 'to the garden bed'}`);
+    AC_LINES.push({ room: name, level: f.level, indoor: [f.x, f.y], outdoor: [u.x, u.y], bracket: !!u.bracket, refM: Math.round(runLen(ref) * 0.3048 * 10) / 10, drainM: Math.round(runLen(drn) * 0.3048 * 10) / 10, to: onTerrace ? 'terrace floor drain' : 'garden bed' });
+  }
 }
+const runLen = p => p.slice(1).reduce((s, b, i) => s + len3(p[i], b), 0);
 
 /* ============================================================ WIRING === */
 const DB = {
@@ -420,6 +498,23 @@ function route(db, p, r) {
   return [[B.x, B.y, B.h], [B.x, B.y, hc], ...ortho([B.x, B.y], [p.x, p.y], hc).slice(1), [p.x, p.y, p.h]];
 }
 
+// the light fitting each point gets: surface-mounted LED (no false ceiling needed), IP-rated in baths and outside
+export const FITTINGS = {
+  downlight: { name: 'LED surface downlight, 15 W, warm white', w: 15, shape: 'disc' },
+  panel:     { name: 'LED surface panel, 1 × 1 ft, 18 W, cool white', w: 18, shape: 'panel' },
+  batten:    { name: 'LED batten, 4 ft, 20 W', w: 20, shape: 'batten' },
+  bath:      { name: 'LED ceiling light, IP44, 12 W', w: 12, shape: 'disc' },
+  porch:     { name: 'LED ceiling light, IP54, 12 W', w: 12, shape: 'disc' },
+  stair:     { name: 'LED surface light, 12 W', w: 12, shape: 'disc' },
+  bollard:   { name: 'LED garden bollard, 7 W, IP65', w: 7, shape: 'bollard' },
+  pillar:    { name: 'LED gate pillar light, 9 W, IP65', w: 9, shape: 'pillar' },
+};
+const fittingFor = (r, cov) => !r ? 'pillar' : !cov ? 'bollard' : r.outdoor ? 'porch'
+  : r.floor === 'wet' || /bath|wc|toilet/.test(r.id) ? 'bath'
+  : /kitchen|studio|study/.test(r.id) ? 'panel'
+  : /store|utility|garage|wash|linen|laundry|pantry|motor|service/.test(r.id) ? 'batten'
+  : r.stair || /stair|lobby|passage|corridor/.test(r.id) ? 'stair' : 'downlight';
+
 // light points over a room: one per ~100 sq ft indoors (one per ~200 outdoors, as bollards), along each part's long axis
 function lightPoints(r) {
   const out = [], cov = covered(r), dens = cov ? 100 : 200;
@@ -432,7 +527,7 @@ function lightPoints(r) {
       out.push(alongX ? [x0 + (x1 - x0) * t, (y0 + y1) / 2] : [(x0 + x1) / 2, y0 + (y1 - y0) * t]);
     }
   });
-  return out.map(([x, y]) => ({ x, y, h: cov ? ceilOf(r) - 0.15 : floorOf(r) + 3, bollard: !cov }));
+  return out.map(([x, y]) => ({ x, y, h: cov ? ceilOf(r) - 0.15 : floorOf(r) + 3, bollard: !cov, fitting: fittingFor(r, cov) }));
 }
 
 // the switch board beside a room's main door, on the room's side of the wall
@@ -506,23 +601,24 @@ function buildWiring() {
       const h = s.h == null ? (r ? ceilOf(r) - 0.6 : 9) : fl + s.h + (f.t === 'pump' ? Math.max(0, f.lift || 0) : 0);
       const k = s.k, db = f.t === 'evCharger' || f.t === 'pumpSet' ? 'ADB' : dbFor(r, f.level);
       const back = k === 'ac' || k === 'geyser' || k === 'exhaust' ? 0 : 0.7;
-      pt({ kind: k, level: f.level, room: r?.id || null, x: f.x + bx * back, y: f.y + by * back, h, db, n: s.n || 1, label: f.t, under: !r && f.level === 0 });
+      pt({ kind: k, level: f.level, room: r?.id || null, x: f.x + bx * back, y: f.y + by * back, h, db, n: s.n || 1, label: f.instant ? 'instant geyser' : f.t, under: !r && f.level === 0, kw: f.kw });
     }
   }
   // the borewell's submersible pump and the gate lights, from the annex board
   pt({ kind: 'pump', level: 0, room: null, x: BORE.x, y: BORE.y, h: 1, db: 'ADB', label: 'borewell', under: true });
-  for (const x of [35.4, 52.6]) pt({ kind: 'light', level: 0, room: null, x, y: 109.6, h: 6.2, db: 'ADB', gate: true, under: true });
+  for (const x of [35.4, 52.6]) pt({ kind: 'light', level: 0, room: null, x, y: 109.6, h: 6.2, db: 'ADB', gate: true, under: true, fitting: 'pillar' });
 
   /* ── group the points into circuits, board by board ── */
   const rate = (kind) => ({ light: 'light', fan: 'light', exhaust: 'light', s6: 's6', ups: 's6', kitchen: 'kitchen', fridge: 's16', dish: 's16', washer: 's16', s16: 's16', ac: 'ac', geyser: 'geyser', pump: 'pump', pumpSmall: 'pump', ev: 'ev' })[kind];
   const wattOf = (p) => {
     if (p.kind === 'board') return p.sockets * A.design.s6;
+    if (p.kw) return p.kw * 1000;
     if (p.kind === 'pump') return p.label === 'borewell' ? A.design.borewell : A.design.pump;
     if (p.kind === 'pumpSmall') return p.label === 'pump' && p.h > 30 ? A.design.loopPump : A.design.booster;
     const d = { light: A.design.light, fan: A.design.fan, exhaust: A.design.exhaust, s6: A.design.s6, ups: A.design.s6, kitchen: A.design.s16, fridge: A.design.s16, dish: A.design.s16, washer: A.design.s16, s16: A.design.s16, ac: A.design.ac, geyser: A.design.geyser, ev: A.design.ev }[p.kind];
     return d * (p.n || 1);
   };
-  const realOf = p => p.kind === 'light' ? A.real.light : p.kind === 'fan' ? A.real.fan : p.kind === 'exhaust' ? A.real.exhaust : p.kind === 'board' ? p.sockets * A.real.s6 : A.real.s6 * (p.n || 1);
+  const realOf = p => p.kind === 'light' ? FITTINGS[p.fitting]?.w ?? A.real.light : p.kind === 'fan' ? A.real.fan : p.kind === 'exhaust' ? A.real.exhaust : p.kind === 'board' ? p.sockets * A.real.s6 : A.real.s6 * (p.n || 1);
   for (const p of P_) { p.w = wattOf(p); POINTS.push(p); }
   const roomName = id => roomById[id]?.name || (id ? id : 'outside');
   const add = (db, kind, pts, desc, extra = {}) => {
@@ -628,6 +724,18 @@ function buildWiring() {
   run('earth', [[DB.MB.x + 0.3, DB.MB.y, DB.MB.h], [DB.MB.x + 0.3, DB.MB.y, eb], [DB.MB.x + 0.3, 104.3, eb], [e4.x, 104.3, eb], [e4.x, DB.ADB.y, eb]], 8, 'Meter board earth, bonded to E4');
   EARTH.push(...pits);
 
+  /* ── lightning protection: an ESE air terminal on the service room roof, two down conductors to their own pits ── */
+  curTag = 'Lightning protection';
+  const M = A.lpsMast, R = ROOF2 + 0.3, T = TOPS + 0.2;
+  node('lpsMast', 'lps', M.x, M.y, TOPS, 'ESE air terminal on a 2 m mast, covering the house and the roof tanks and panels', { mast: M.h });
+  const lps = [{ id: 'E5', x: -6, y: M.y, for: 'LPS' }, { id: 'E6', x: 64, y: 30, for: 'LPS' }];
+  run('lps', [[M.x, M.y, T], [-0.6, M.y, T], [-0.6, M.y, 0.3], [-0.6, M.y, eb], [lps[0].x, M.y, eb], [lps[0].x, M.y, 0.3]], 25, 'Down conductor 1: service room roof, down the south face to E5');
+  run('lps', [[M.x, M.y, T], [M.x, 28.5, T], [19.8, 28.5, T], [19.8, 28.5, R], [19.8, 30, R], [58.1, 30, R], [58.1, 30, 0.3], [58.1, 30, eb], [lps[1].x, 30, eb], [lps[1].x, 30, 0.3]], 25, 'Down conductor 2: across the roof terrace, down the north face to E6');
+  for (const [x, y] of [[-0.6, M.y], [58.1, 30]]) node('testJoint', 'lps', x, y, 4.5, 'Test joint on the down conductor, 1.5 m up');
+  for (const e of lps) node('earthPit', 'lps', e.x, e.y, 0, `${e.id}: lightning earth pit, 3 m electrode`, { pit: e.id, for: e.for });
+  run('lps', [[lps[0].x, M.y, eb], [lps[0].x, 8, eb], [pits[0].x, 8, eb]], 25, 'E5 bonded to the main earth, E1 (IS/IEC 62305: one earthing system)');
+  EARTH.push(...lps);
+
   /* ── low voltage: fibre in from the gate, Cat6 to Wi-Fi, desks, TVs and cameras, coax from the dish ── */
   curTag = 'Low voltage';
   const hub = { x: 32.7, y: 34.9, h: FFL + 1.8, level: 0 };
@@ -661,7 +769,7 @@ function buildWiring() {
   }
   node('dish', 'data', dish.x, dish.y, dish.h, 'DTH dish (plan.js)');
 }
-export const EARTH = [], LV_TV = [], STACK_LIST = [];
+export const EARTH = [], LV_TV = [], STACK_LIST = [], AC_LINES = [];
 
 buildPlumbing();
 buildWiring();
@@ -706,23 +814,39 @@ export const dbLoad = db => {
 export const MISSING = [
   { what: 'Plumbing: supply, hot water, drains, vents', status: 'modelled', note: 'every fitting has its pipes in this model (cold, boosted, hot, soil, waste, vents)' },
   { what: 'Wiring: boards, circuits, cables, switches, sockets, lights', status: 'modelled', note: 'every room and appliance, with loads and breakers' },
-  { what: 'Earthing', status: 'modelled', note: 'four chemical earth pits; test each below 1 ohm for the main DB' },
+  { what: 'Earthing', status: 'modelled', note: 'four chemical earth pits for the boards and the solar; test each below 1 ohm for the main DB' },
   { what: 'LPG line from the cage to the hob', status: 'modelled', note: 'exposed copper with valves at the cage and above the counter' },
   { what: 'Data, TV and CCTV cabling', status: 'modelled', note: 'fibre in, Cat6 to Wi-Fi, desks, TVs and cameras, coax from the dish' },
   { what: 'Inverter and solar backup wiring', status: 'modelled', note: 'assumed 5 kVA hybrid inverter; lights, fans, router and Wi-Fi stay on in a power cut' },
   { what: 'Rain-water lines to the harvesting filter', status: 'modelled', note: 'every downpipe to the filter, sump and recharge well' },
+  { what: 'Borewell water treatment', status: 'modelled', note: 'a treatment skid after the pump: sand filter, iron filter and softener; size it after a water test' },
+  { what: 'Corporation water connection', status: 'modelled', note: 'a 20 mm line from the street to the sump with a meter box at the boundary, capped until the supply comes' },
+  { what: 'AC drain pipes and copper refrigerant lines', status: 'modelled', note: 'every indoor unit piped to its outdoor unit, with a 20 mm drain to the garden' },
+  { what: 'Mosquito mesh and window grills', status: 'modelled', note: 'every glazed window: stainless insect mesh outside the glass, an MS grill inside it' },
+  { what: 'Stair safety', status: 'modelled', note: 'the stair already has grille railings; lockable child gates added at its foot and its head' },
+  { what: "Hot water at the worker's bath", status: 'modelled', note: 'a 3 L instant geyser over the shower, on its own circuit' },
+  { what: 'Light fittings', status: 'modelled', note: 'a surface-mounted LED fitting at every light point, so no false ceiling is needed' },
+  { what: 'Kitchen chimney and its duct', status: 'modelled', note: 'a hood over the hob and a 150 mm duct out through the front wall with a cowl' },
+  { what: 'Lightning protection', status: 'modelled', note: 'an ESE air terminal on the service room roof, two down conductors and two earth pits bonded to the main earth' },
+  { what: 'Fire safety', status: 'modelled', note: 'smoke detectors in every bedroom, the kitchen and the halls, a fire blanket and extinguishers' },
   { what: 'Septic for the worker block', status: 'assumed', note: 'the plan had none; a small septic tank and soak pit are assumed in the lawn south of the block' },
-  { what: 'Kitchen chimney and its duct outlet', status: 'assumed', note: 'a socket for it over the hob; the chimney and a 6" duct through the front wall still need drawing' },
-  { what: "Hot water at the worker's bath, the dining basin and the rear terrace basin", status: 'open', note: 'these have cold water only; a 3 L instant geyser in the worker\'s bath is worth adding' },
-  { what: 'Borewell water treatment (iron filter or softener) and an RO for the whole house or at taps', status: 'open', note: 'Salem borewell water is often hard; test it before choosing' },
-  { what: 'Municipal water connection', status: 'open', note: 'the plan runs on the borewell alone; add a corporation line into the sump if one is available' },
-  { what: 'AC drain pipes and copper refrigerant lines', status: 'open', note: 'each indoor unit needs a 20 mm drain to a gully or the garden' },
-  { what: 'Mosquito mesh, window grills and safety grills on the stair', status: 'open', note: 'not in the plan' },
-  { what: 'False ceilings and the light fittings themselves', status: 'open', note: 'the model gives the points; fittings and any false ceiling are still to choose' },
-  { what: 'Lightning protection', status: 'open', note: 'optional on a two-storey house; worth it with a roof array and tanks on top' },
-  { what: 'Fire safety: extinguishers are in; a fire blanket in the kitchen and a smoke detector in each bedroom', status: 'open', note: '' },
-  { what: 'Approvals: building plan approval, TNEB 3-phase service, water and sewer (or septic) permission, completion certificate', status: 'open', note: 'none of these are drawings' },
+  { what: 'False ceilings', status: 'optional', note: 'not needed with surface fittings; add gypsum in the formal living or the family hall only if wanted' },
+  { what: 'Approvals and connections', status: 'checklist', note: 'not drawings: see the checklist below' },
 ];
+
+// Approvals and connections the family needs before moving in: none of these can be drawn. Rules differ by town, so
+// check each with the local body.
+export const APPROVALS = [
+  'Building plan approval from the local body (corporation, municipality or panchayat, or DTCP) before work starts',
+  'Structural stability certificate from the structural engineer',
+  'Temporary construction power, then the permanent 3-phase service connection from TNEB, with the wiring test report signed by a licensed electrical contractor',
+  'Net-metering approval from TNEB for the 4 kW rooftop solar',
+  'Septic tank and soak pit to IS 2470, with the local body\'s sanitation clearance (or a sewer connection where one runs past)',
+  'Corporation water connection when available, and any borewell registration the local body asks for',
+  'Completion or occupancy certificate from the local body after the final inspection',
+  'Property tax assessment, door number and address change for the electricity and water bills',
+];
+
 
 const fmt = n => n.toLocaleString('en-IN');
 export function servicesMarkdown() {
@@ -757,21 +881,53 @@ export function servicesMarkdown() {
   L.push(`Whole house: connected ${fmt(all)} W, maximum demand about ${fmt(Math.round(all * A.diversity))} W after diversity. Apply to TNEB for a 3-phase service of about ${Math.ceil(all * A.diversity / 1000)} kW.`, '');
   L.push(`Inverter-backed circuits draw about ${fmt(backup)} W with LED lights and BLDC fans all on, inside an assumed ${A.inverterVA / 1000} kVA hybrid inverter.`, '');
   L.push('### Earthing', '');
-  for (const e of EARTH) L.push(`- **${e.id}** at (${e.x}, ${e.y}): ${e.for === 'MDB' ? 'main DB' : e.for === 'PV' ? 'solar array, inverter and surge protectors' : 'annex DB'}`);
+  for (const e of EARTH) L.push(`- **${e.id}** at (${e.x}, ${e.y}): ${e.for === 'MDB' ? 'main DB' : e.for === 'PV' ? 'solar array, inverter and surge protectors' : e.for === 'LPS' ? 'lightning protection, bonded to E1' : 'annex DB'}`);
   L.push('', '### Cable lengths', '', '| System | Size | Length |', '|---|---|---|');
   for (const s of schedule().filter(s => SYS[s.sys].group === 'wiring')) L.push(`| ${SYS[s.sys].name} | ${s.size ? `${s.size} mm²${s.sys === 'earth' ? ' (8 SWG)' : ''}` : '—'} | ${s.m} m |`.replace('8 mm² (8 SWG)', '8 SWG'));
+  L.push('', '## Fit-out', '');
+  L.push('### Water treatment and corporation water', '');
+  L.push(`- Treatment: ${A.treatment}.`);
+  L.push(`- Corporation water: a ${A.city.size} mm line from the street at the gate to the sump, with a meter box at the boundary, capped until the supply comes.`, '');
+  L.push('### Air conditioners', '');
+  L.push('| Room | Outdoor unit | Refrigerant pair | Drain | Drains to |', '|---|---|---|---|---|');
+  for (const a of AC_LINES) L.push(`| ${a.room} | ${a.bracket ? 'wall bracket' : 'ground stand'} at (${a.outdoor.join(', ')}) | ${a.refM} m${a.refM > 15 ? ' (over 15 m: extra gas charge, or move the outdoor unit closer)' : ''} | ${a.drainM} m, 20 mm | ${a.to} |`);
+  L.push('', 'Copper pairs are insulated and run in a PVC sleeve through the wall, sloping out; each drain falls all the way to its outlet.', '');
+  L.push('### Light fittings', '');
+  const fc = {};
+  for (const p of POINTS.filter(p => p.kind === 'light')) fc[p.fitting] = (fc[p.fitting] || 0) + 1;
+  L.push('| Fitting | Count | Each | Total |', '|---|---|---|---|');
+  let fw = 0;
+  for (const [k, n] of Object.entries(fc).sort((a, b) => b[1] - a[1])) { fw += n * FITTINGS[k].w; L.push(`| ${FITTINGS[k].name} | ${n} | ${FITTINGS[k].w} W | ${fmt(n * FITTINGS[k].w)} W |`); }
+  L.push('', `All ${Object.values(fc).reduce((a, b) => a + b, 0)} fittings together draw about ${fmt(fw)} W. Circuits are still sized at ${A.design.light} W a point, so any fitting can be swapped later.`, '');
+  const glazed = P.WINDOWS.filter(w => !w.grille && !w.hatch && (() => { const sp = P.openingSpan(w); return sp && [sp.iv.plus, sp.iv.minus].some(id => id && roomById[id] && !roomById[id].outdoor && !roomById[id].void); })());
+  const area = glazed.reduce((s, w) => s + w.w * (w.head - w.sill), 0);
+  L.push('### Windows, stair and safety', '');
+  L.push(`- **Windows:** all ${glazed.length} glazed windows (${fmt(Math.round(area))} sq ft) get a stainless steel insect-mesh shutter outside the glass and an MS safety grill inside it, 12 mm square bars at 4" centres.`);
+  L.push('- **Stair:** grille railings on every flight (plan.js), with lockable child gates at the foot and at the first-floor head.');
+  const smoke = FURNITURE.filter(f => f.t === 'smokeDetector').map(f => roomById[f.room]?.name || f.room);
+  L.push(`- **Fire:** smoke detectors in ${smoke.join(', ')}; an LPG detector in the kitchen; a fire blanket and an extinguisher by the kitchen door, another extinguisher at the upstairs landing.`);
+  L.push("- **Kitchen chimney:** a hood over the hob, its 150 mm duct up under the slab and out through the front wall with a cowl and a back-draught flap.");
+  const geo = FURNITURE.find(f => f.t === 'geyser' && f.instant);
+  if (geo) L.push(`- **Worker's bath:** a ${geo.kw} kW, 3 L instant geyser over the shower, fed cold from the outdoor main, hot to the shower and the basin.`);
+  L.push('', '### Lightning protection', '');
+  L.push(`- An ESE air terminal on a ${Math.round(A.lpsMast.h * 0.3048)} m mast on the service room roof, above the tanks, the solar heater and the panels.`);
+  L.push('- Two down conductors of 25 × 3 mm copper tape, one down the south face and one across the roof terrace and down the north face, each with a test joint 1.5 m up.');
+  L.push('- Two earth pits of their own (E5, E6), bonded to the main earth so the house has one earthing system (IS/IEC 62305).');
   L.push('', '## Assumptions', '');
   L.push(`- Pipes: ${A.pipe}.`);
   L.push('- Supply branches run in wall chases 7\' above each floor and drop to each tap; drains run in the plinth fill on the ground floor and in a sunken slab upstairs.');
   L.push('- Two-pipe drainage: soil and waste stacks are separate on the outer wall; waste enters the sewer through a gully trap, soil through an inspection chamber.');
-  L.push('- Every bath geyser sits in series on the solar line as backup; the outside bath has an electric geyser only.');
+  L.push('- Every bath geyser sits in series on the solar line as backup; the outside bath and the worker\'s bath have electric geysers only.');
   L.push(`- Electrical design loads per point (NBC/IS 732): light ${A.design.light} W, fan ${A.design.fan} W, 6 A socket ${A.design.s6} W, 16 A socket ${A.design.s16} W, AC ${A.design.ac} W, geyser ${A.design.geyser} W.`);
   L.push(`- Lighting circuits: at most ${A.maxLightPts} points and ${A.maxLightW} W; 6 A sockets at most ${A.maxS6}; 16 A sockets at most ${A.maxS16} (kitchen ${A.kitchenS16} on a 20 A, 4 mm² circuit); every AC and geyser on its own circuit.`);
   L.push(`- ${A.supply}.`);
   L.push(`- Hybrid inverter assumed ${A.inverterVA / 1000} kVA: the plan draws the unit but not its size.`);
   L.push('- Light points: one per ~100 sq ft indoors, along each room\'s long side; bollards outdoors. Switch boards sit beside each room\'s main door.', '');
-  L.push('## Still missing to live there', '');
-  for (const m of MISSING) L.push(`- **${m.what}** — ${m.status === 'modelled' ? 'now in this model' : m.status === 'assumed' ? 'assumed here' : 'still open'}${m.note ? `: ${m.note}` : ''}.`);
+  L.push('## What was missing to live there', '');
+  const tag = { modelled: 'now in this model', assumed: 'assumed here', optional: 'optional', checklist: 'checklist', open: 'still open' };
+  for (const m of MISSING) L.push(`- **${m.what}** — ${tag[m.status]}${m.note ? `: ${m.note}` : ''}.`);
+  L.push('', '## Approvals and connections checklist', '', 'None of these can be drawn. Rules differ by town, so check each with the local body.', '');
+  for (const a of APPROVALS) L.push(`- [ ] ${a}`);
   L.push('');
   return L.join('\n');
 }
