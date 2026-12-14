@@ -233,10 +233,12 @@ export const ROOMS = [
   // ---- Outbuilding (front, south-east corner of the plot) -------------------
   { id: 'garage', name: 'Car Garage', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'paver',
     rects: [[-8, 94, 12, 108]], label: [2, 106.4], labelScale: 0.8,
-    notes: ['One car, opens onto the forecourt with a rolling shutter', 'Ramp down to the drive', 'Door to the store room'] },
-  { id: 'annex_store', name: 'Store Room', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'tile',
+    notes: ['One car, opens onto the forecourt with a rolling shutter', 'Ramp down to the drive', 'Door to the workshop', 'Grain, household boxes, the bicycle and garden tools on its side walls'] },
+  { id: 'annex_store', name: 'Maker Workshop', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'tile',
     rects: [[-16, 94, -8, 108]], label: [-12, 101], labelRot: 90, labelScale: 0.7,
-    notes: ['Farm and household store: tools, grain, garden kit', 'Entered from the garage'] },
+    notes: ['Was the store room: a workbench with a tool wall, a 3D printer, a soldering station with a fume extractor, a dust extractor and parts shelves',
+      'Entered from the garage: lift the shutter for big jobs; an exhaust fan by the high window clears fumes and dust',
+      'Away from the bedrooms, on its own board (the annex DB); the printer stays on through a power cut'] },
   { id: 'worker_room', name: 'Worker Room', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'tile',
     rects: [[-10, 82, 3, 94]], label: [-3.2, 91.6], labelScale: 0.8,
     notes: ['Own door to the forecourt, away from the house entrance',
@@ -765,8 +767,17 @@ export const FURNITURE = [
 
   // Outbuilding: garage, store, worker unit
   { level: 0, t: 'car', x: 2, y: 101, rot: 270 },
-  { level: 0, t: 'racks', x: -15.1, y: 101, len: 12.8, rot: 90 },
-  { level: 0, t: 'sacks', x: -11.4, y: 96.4 },
+  // Garage side walls: what the store room held, on racks along the back wall (the car's doors still open)
+  { level: 0, t: 'racks', x: -2.5, y: 107.25, len: 8, rot: 180 },
+  { level: 0, t: 'sacks', x: 3.6, y: 106.9 },
+  // item 1: Maker workshop in the old store room, off the garage
+  { level: 0, t: 'workbench', x: -12.3, y: 106.5, w: 6.8, d: 2.2, rot: 180, room: 'annex_store' },
+  { level: 0, t: 'toolWall', x: -12.3, y: 107.6, w: 6, rot: 180, room: 'annex_store' },
+  { level: 0, t: 'printer3d', x: -14.5, y: 103.6, rot: 90, room: 'annex_store' },
+  { level: 0, t: 'racks', x: -12, y: 95.2, len: 6.4, rot: 0, room: 'annex_store' },
+  { level: 0, t: 'dustExtractor', x: -9.2, y: 104.9, room: 'annex_store' },
+  { level: 0, t: 'exhaustFan', x: -15.6, y: 98.2, rot: 90, room: 'annex_store' },
+  { level: 0, t: 'fireExtinguisher', x: -8.6, y: 96.2, rot: 270, room: 'annex_store' },
   { level: 0, t: 'bed', x: -6.45, y: 86, w: 3.5, l: 6.5, rot: 90 },
   { level: 0, t: 'shelves', x: -2.6, y: 93.2, len: 4, rot: 180, d: 1.2 },
   { level: 0, t: 'armchair', x: 0.6, y: 90.2, rot: 240 },
@@ -1343,7 +1354,7 @@ export const AGED = [
   { level: 0, aged: true, t: 'schoolBag', x: 28.3, y: 1.0 }, { level: 0, aged: true, t: 'schoolBag', x: 12.1, y: 36.7, rot: 30 },
   { level: 0, aged: true, t: 'suitcase', x: 32.1, y: 8.25, lift: 7.5 }, { level: 0, aged: true, t: 'suitcase', x: 9.1, y: 11.33, lift: 6.5, rot: 180 },
   { level: 0, aged: true, t: 'shoePile', x: 32.0, y: 38.5 },
-  { level: 0, aged: true, t: 'boxes', x: -6.6, y: 95.6 }, { level: 0, aged: true, t: 'boxes', x: -14.6, y: 106.2, rot: 90 },
+  { level: 0, aged: true, t: 'boxes', x: -6.6, y: 95.6 }, { level: 0, aged: true, t: 'boxes', x: 9.6, y: 106.5, rot: 90 },
   { level: 1, aged: true, t: 'clothesPile', x: 15.2, y: 2, lift: 1.3 },
   { level: 0, aged: true, t: 'airCooler', x: 2.2, y: 92.9, rot: 180 },
   { level: 0, aged: true, t: 'plasticChair', x: -2.4, y: 30.5, rot: 90 },          // the thinnai keeps a chair after all

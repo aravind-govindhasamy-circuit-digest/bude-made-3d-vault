@@ -1219,6 +1219,77 @@ const F = {
     cyl(g, 0.15, 0.15, 5, 0, 4.2, 0, M.metal, 10);
     cyl(g, 0.06, 0.06, 0.5, 0, 2.2, 0.95, M.metal, 8).rotation.x = Math.PI / 2;
   },
+  // ---- the eight additions (README 23-30): workshop, smart home, water, solar, parents, storage, terrace, access ----
+  workbench(g, { w = 6.5, d = 2.2 }) {                  // hardwood bench with a lower shelf; soldering station, fume extractor, vice
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.25, 3, 0.25, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.2), M.woodDark);
+    box(g, w, 0.18, d, 0, 2.9, 0, M.woodMid); box(g, w - 0.3, 0.08, d - 0.3, 0, 0.6, 0, M.woodMid);
+    box(g, 0.9, 0.35, 0.7, -w / 2 + 0.9, 3.08, 0.2, M.screen); cyl(g, 0.05, 0.05, 0.8, -w / 2 + 1.5, 3.08, 0.3, M.metal, 8);   // soldering station + iron stand
+    box(g, 0.7, 0.8, 0.35, -w / 2 + 2.3, 3.08, -0.5, M.cabinet); cyl(g, 0.25, 0.25, 0.04, -w / 2 + 2.3, 3.5, -0.31, M.screen, 16).rotation.x = Math.PI / 2;   // fume extractor
+    box(g, 0.5, 0.45, 0.6, w / 2 - 0.6, 3.08, 0.5, M.metal);                                                                  // bench vice
+    box(g, 1.3, 0.06, 0.9, 0.4, 3.08, 0.2, M.screen);                                                                        // laptop
+  },
+  toolWall(g, { w = 6 }) {                              // pegboard over the bench with hand tools on hooks, back on the wall at z = 0
+    box(g, w, 2.6, 0.06, 0, 3.7, 0.03, M.woodLight);
+    for (let i = 0; i < 9; i++) box(g, 0.12, 0.5 + (i % 3) * 0.25, 0.08, -w / 2 + 0.5 + i * (w - 1) / 8, 4.6 + (i % 2) * 0.7, 0.12, i % 3 ? M.metal : M.woodDark);
+    for (let i = 0; i < 5; i++) cyl(g, 0.16, 0.16, 0.12, -w / 2 + 0.8 + i * (w - 1.6) / 4, 5.9, 0.1, M.play, 12);            // parts bins
+  },
+  printer3d(g) {                                        // 3D printer in a clear enclosure on a cabinet (filament below)
+    rbox(g, 2.2, 2.6, 2.0, 0.05, 0, 0, 0, M.cabinet);
+    box(g, 1.7, 0.25, 1.6, 0, 2.6, 0, M.screen); box(g, 1.7, 1.6, 1.6, 0, 2.85, 0, M.glass);
+    box(g, 1.2, 0.08, 1.2, 0, 3.0, 0, M.metal); box(g, 0.12, 1.3, 0.12, -0.7, 2.85, -0.6, M.metal); box(g, 0.12, 1.3, 0.12, 0.7, 2.85, -0.6, M.metal);
+  },
+  dustExtractor(g) {                                    // drum-type dust extractor on castors with its hose
+    cyl(g, 0.7, 0.7, 2.2, 0, 0.25, 0, M.play, 18); cyl(g, 0.72, 0.72, 0.5, 0, 2.45, 0, M.screen, 18);
+    add(g, cached('hose', () => new THREE.TorusGeometry(0.6, 0.1, 6, 16, Math.PI * 1.4)), M.screen, 0.6, 1.6, 0.4).rotation.set(0, 0, Math.PI / 2);
+  },
+  homeServer(g, { y0 = 3.6 }) {                         // wall cabinet: Jetson home server, Zigbee/ESP32 gateway, PoE switch, small UPS
+    box(g, 1.8, 2.2, 0.9, 0, y0, 0.45, M.screen);
+    for (let i = 0; i < 4; i++) box(g, 1.4, 0.04, 0.02, 0, y0 + 0.4 + i * 0.4, 0.91, M.metal);
+    for (let i = 0; i < 3; i++) cyl(g, 0.04, 0.04, 0.03, -0.6 + i * 0.15, y0 + 1.95, 0.91, M.linen, 8).rotation.x = Math.PI / 2;
+  },
+  smartLock(g, { y0 = 3.2 }) { box(g, 0.28, 0.7, 0.14, 0, y0, 0.07, M.screen); box(g, 0.2, 0.05, 0.2, 0, y0 + 0.25, 0.16, M.metal); },
+  motionLight(g, { y0 = 8.2 }) {                        // wall light with a PIR sensor
+    box(g, 0.5, 0.4, 0.25, 0, y0, 0.12, M.cabinet);
+    for (const sx of [-1, 1]) cyl(g, 0.18, 0.2, 0.35, sx * 0.25, y0 - 0.2, 0.35, M.linen, 12).rotation.x = Math.PI / 3;
+    add(g, cached('pir', () => new THREE.SphereGeometry(0.1, 8, 6)), M.porcelain, 0, y0 - 0.05, 0.3);
+  },
+  gateMotor(g) { box(g, 1.4, 0.3, 1.0, 0, 0, 0, M.stepSide); rbox(g, 1.0, 1.1, 0.7, 0.08, 0, 0.3, 0, M.cabinet); },   // sliding-gate motor on its plinth
+  tankController(g, { y0 = 4.3 }) { box(g, 0.8, 1.0, 0.3, 0, y0, 0.15, M.cabinet); box(g, 0.5, 0.25, 0.02, 0, y0 + 0.6, 0.31, M.screen); },
+  solarCanopy(g, { w, d, h = 8.5, nx = 3, nz = 4 }) {   // raised steel frame over the open terrace, panels tilted south (local -x)
+    for (const sx of [-1, 1]) for (const sz of [-1, 0, 1]) box(g, 0.3, h, 0.3, sx * (w / 2 - 0.3), 0, sz * (d / 2 - 0.3), M.metal);
+    for (const sz of [-1, 0, 1]) box(g, w, 0.35, 0.25, 0, h, sz * (d / 2 - 0.3), M.metal);
+    const pw = w / nx - 0.15, pd = d / nz - 0.12;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+      const m = box(g, pw, 0.12, pd, -w / 2 + (i + 0.5) * w / nx, h + 0.5, -d / 2 + (j + 0.5) * d / nz, M.pv);
+      m.rotation.z = -0.17;
+    }
+  },
+  batteryBank(g) { for (const x of [-0.55, 0.55]) rbox(g, 1.0, 3.6, 0.9, 0.06, x, 0, 0, M.cabinet); box(g, 2.0, 0.08, 0.02, 0, 3.0, 0.46, M.screen); },
+  callButton(g, { y0 = 2.6 }) { box(g, 0.35, 0.35, 0.08, 0, y0, 0.04, M.cabinet); cyl(g, 0.11, 0.11, 0.05, 0, y0 + 0.17, 0.1, M.fabricDark, 12).rotation.x = Math.PI / 2; },
+  chime(g, { y0 = 7 }) { cyl(g, 0.3, 0.3, 0.15, 0, y0, 0.08, M.cabinet, 16).rotation.x = Math.PI / 2; },
+  nightLight(g, { y0 = 0.9 }) { box(g, 0.45, 0.25, 0.05, 0, y0, 0.03, M.linen); },   // low amber step light with a motion sensor
+  loft(g, { len, d = 2, y0 = 7.75, h = 1.8 }) {          // loft cupboard over a wardrobe, up to the ceiling
+    tall(g, len, h, d, 0, y0, 0, M.cabinet);
+    for (let i = 1; i < Math.round(len / 1.8); i++) tall(g, 0.04, h - 0.1, 0.04, -len / 2 + i * len / Math.round(len / 1.8), y0 + 0.05, d / 2 + 0.01, M.linenGrey);
+  },
+  cupboard(g, { w = 3, d = 2, h = 6.5 }) {              // closed cupboard (under the stair), doors on its front
+    tall(g, w, h, d, 0, 0, 0, M.cabinet);
+    tall(g, 0.04, h - 0.3, 0.04, 0, 0.15, d / 2 + 0.01, M.linenGrey);
+    for (const sx of [-1, 1]) box(g, 0.05, 0.4, 0.05, sx * 0.15, h / 2, d / 2 + 0.04, M.metal);
+  },
+  bikeStand(g) { for (const x of [-0.6, 0.6]) box(g, 0.1, 0.1, 1.2, x, 1.8, 0, M.metal); box(g, 1.4, 0.15, 0.1, 0, 1.75, -0.6, M.metal); },
+  growBag(g, { s = 1 }) {                               // fabric grow bag with a plant
+    cyl(g, 0.9 * s, 0.85 * s, 1.1 * s, 0, 0, 0, M.screen, 14);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (const [x, y, z, r] of [[0, 1.6, 0, 0.6], [0.35, 2.0, 0.2, 0.45], [-0.3, 1.9, -0.25, 0.4]]) add(g, ico, M.leaf, x * s, y * s, z * s).scale.setScalar(r * s);
+  },
+  teaCart(g) {                                          // tea trolley: kettle, flask and cups on two shelves
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.08, 2.6, 0.08, sx * 0.9, 0, sz * 0.55, M.metal);
+    for (const y of [0.5, 2.5]) box(g, 1.9, 0.08, 1.2, 0, y, 0, M.woodMid);
+    cyl(g, 0.3, 0.35, 0.6, -0.4, 2.58, 0, M.metal, 14); cyl(g, 0.15, 0.15, 0.6, 0.15, 2.58, 0.1, M.screen, 12);
+    for (let i = 0; i < 3; i++) cyl(g, 0.1, 0.08, 0.2, 0.5 + i * 0.22, 2.58, -0.25, M.porcelain, 10);
+  },
+  accessPanel(g, { y0 = 3, w = 1 }) { box(g, w, w, 0.05, 0, y0, 0.03, M.linenGrey); box(g, 0.15, 0.05, 0.05, w / 2 - 0.15, y0 + w / 2, 0.07, M.metal); },
 };
 
 /* ============================================================ the viewer == */

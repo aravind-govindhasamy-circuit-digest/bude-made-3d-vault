@@ -556,6 +556,8 @@ const APPL = {
   printer: [{ k: 's6', h: 1.5 }], airPurifier: [{ k: 's6', h: 1 }], smartSpeaker: [{ k: 'ups', h: 3.5 }], doorPhone: [{ k: 'ups', h: 4.5 }],
   evCharger: [{ k: 'ev', h: 4 }], pumpSet: [{ k: 'pump', h: 2.5 }], speakerTower: [], gameConsole: [], robotVacuum: [{ k: 's6', h: 1, when: f => f.dock }],
   ironBoard: [{ k: 's6', h: 3.5 }], inverter: [], pump: [{ k: 'pumpSmall', h: 1.5 }],
+  // item 1: the workshop bench gets a 16 A point and a twin 6 A board over it; the 3D printer rides on the inverter
+  workbench: [{ k: 's16', h: 3.6 }, { k: 's6', n: 2, h: 3.6 }], printer3d: [{ k: 'ups', h: 1.5 }], dustExtractor: [{ k: 's16', h: 1.5 }],
 };
 
 export const CIRCUITS = [], POINTS = [], ROOM_BOARDS = [];
@@ -913,6 +915,9 @@ export function servicesMarkdown() {
   L.push(`- An ESE air terminal on a ${Math.round(A.lpsMast.h * 0.3048)} m mast on the service room roof, above the tanks, the solar heater and the panels.`);
   L.push('- Two down conductors of 25 × 3 mm copper tape, one down the south face and one across the roof terrace and down the north face, each with a test joint 1.5 m up.');
   L.push('- Two earth pits of their own (E5, E6), bonded to the main earth so the house has one earthing system (IS/IEC 62305).');
+  L.push('', '## Living additions', '');
+  { const ws = CIRCUITS.filter(c => c.points.some(id => POINTS.find(p => p.id === id)?.room === 'annex_store'));
+    L.push(`- **Maker workshop** (the old store room, off the garage): ${ws.map(c => `${c.id} ${c.desc.replace(/: .*/, '')}`).join(', ')}, all on the annex DB. The bench has a 16 A point for the soldering station and tools and a twin 6 A board; the 3D printer is on the inverter so a print survives a power cut; the dust extractor has its own 16 A point; an exhaust fan by the high window.`); }
   L.push('', '## Assumptions', '');
   L.push(`- Pipes: ${A.pipe}.`);
   L.push('- Supply branches run in wall chases 7\' above each floor and drop to each tap; drains run in the plinth fill on the ground floor and in a sunken slab upstairs.');

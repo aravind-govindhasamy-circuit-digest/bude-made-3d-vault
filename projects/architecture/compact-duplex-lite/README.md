@@ -329,7 +329,7 @@ Tick **10 years later** under Layers in the viewer (or open it with `&years=10` 
 will look after a decade, with every mark tied to a cause and a fix in `plan.js` (`AGEING`):
 
 - **Clutter:** stacked plastic chairs in the guest lobby, newspapers and school bags, suitcases on the wardrobe and the
-  almirah, shoes at the main door, boxes in the garage and store, a chair back on the thinnai, extra drying lines on the
+  almirah, shoes at the main door, boxes in the garage, a chair back on the thinnai, extra drying lines on the
   porch terrace, an air cooler in the worker room, more pots at the portico.
 - **Damp** at the foot of every west and north ground-floor wall (the monsoon side, with little sun to dry it).
 - **Streaks** under the outer walls of the upstairs baths and the roof service room, and below every terrace parapet.
@@ -495,6 +495,19 @@ Tall trees stand south and west only (Vastu); the north and north-east keep to l
 - **Palms moved:** the coconut palm by the main soak pit and the one by the worker's soak pit moved a few feet clear.
 - **Not in the sun simulation:** the trees aren't modelled there, so the west blinds and fins still do the work on paper.
   In practice a 20'-plus canopy 20' out shades the ground-floor west windows from mid-afternoon.
+
+### 23. Maker workshop
+
+The old store room off the garage (8' × 14') became the workshop. It's the least disruptive spot: it's already off the
+house, beside the second car's garage, away from the bedrooms, and on the annex board. Lift the garage shutter for big
+jobs.
+
+- **Inside:** a 6'-9" hardwood workbench on the back wall with a soldering station, a fume extractor and a vice, a
+  pegboard tool wall over it, a 3D printer in a clear enclosure on its own cabinet, parts and filament racks, a drum
+  dust extractor, an exhaust fan by the high window and a fire extinguisher by the door.
+- **Power:** a 16 A point and a twin 6 A board over the bench, a 16 A point for the dust extractor, and the printer on
+  the inverter so a long print survives a power cut ([SERVICES.md](SERVICES.md)).
+- **What the store held:** grain sacks and household racks now line the garage's back wall, behind the car.
 
 ## Maintenance calendar
 
