@@ -646,8 +646,8 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
 // ---- garden: every tree, shrub and palm keeps its roots clear of the house, the pits and the buried pipes ----
 {
   const V = await import('./services.js');
-  const pits = V.NODES.filter(n => ['septic', 'soak', 'recharge', 'sump', 'bore', 'filter', 'grease', 'pit', 'earthPit', 'chamber', 'gully', 'treat'].includes(n.kind));
-  const buried = V.SEGMENTS.filter(s => Math.max(s.a[2], s.b[2]) < 0.5 && Math.abs(s.a[0] - s.b[0]) + Math.abs(s.a[1] - s.b[1]) > 0.01);
+  const pits = V.NODES.filter(n => ['septic', 'soak', 'recharge', 'sump', 'bore', 'filter', 'grease', 'pit', 'earthPit', 'chamber', 'gully', 'treat', 'greyTank'].includes(n.kind));
+  const buried = V.SEGMENTS.filter(s => !['drip', 'reuse'].includes(s.sys) && Math.max(s.a[2], s.b[2]) < 0.5 && Math.abs(s.a[0] - s.b[0]) + Math.abs(s.a[1] - s.b[1]) > 0.01);
   const dSeg = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
   const dRect = (x, y, [x0, y0, x1, y1]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
   const [X0, Y0, X1, Y1] = P.PLOT;
@@ -686,7 +686,18 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   const main = P.DOORS.find(d => d.name === 'Main door');
   assert.ok(fIn('smartLock').some(f => Math.abs(f.x - main.x) < main.w / 2 && Math.abs(f.y - main.y) < 0.6), 'no smart lock on the main door');
   assert.ok(V.POINTS.filter(p => p.motion).length >= 4 && V.POINTS.find(p => p.label === 'gateMotor')?.circuit, 'motion lights or the gate motor are not wired');
-  console.log('✓ additions: workshop, smart home');
+  // 3 water smarts: a tank controller wired to the pump, leak sensors at every sink, washer and geyser, drip on timers, greywater to trees only
+  const tc = V.POINTS.find(p => p.label === 'tankController');
+  assert.ok(tc?.circuit && tc.room === 'motor_room' && V.RUNS.some(r => r.sys === 'data' && /pump starter/.test(r.label)) && V.NODES.filter(n => n.kind === 'sensor').length >= 2, 'the tank controller is not wired to the pump with level sensors');
+  const wet = V.FIXTURES.filter(f => ['washer', 'dishwasher', 'geyser', 'counter'].includes(f.t) && !f.zone.startsWith('W'));
+  for (const f of wet) assert.ok(V.NODES.some(n => n.kind === 'leak' && n.x === f.x && n.y === f.y), `no leak sensor at the ${f.t} in ${f.room}`);
+  assert.ok(V.NODES.some(n => n.kind === 'mvalve') && V.NODES.filter(n => n.kind === 'timer').length >= 2, 'no shut-off valve or drip timers');
+  const greyEnds = V.RUNS.filter(r => r.sys === 'reuse').map(r => r.pts.at(-1));
+  const edible = P.ROOMS.filter(r => ['kitchen_garden'].includes(r.id));
+  assert.ok(greyEnds.every(([x, y, h]) => h < 0 && !edible.some(r => r.rects.some(q => x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]))), 'greywater must stay below ground and out of the kitchen garden');
+  assert.ok(V.GREY_TREES.length >= 3 && V.FIXTURES.filter(f => f.t === 'washer' && f.level === 0).every(f => V.RUNS.some(r => r.sys === 'reuse' && r.pts.some(p => Math.abs(p[1] - 0.6) < 0.01))), 'the washers are not diverted to the trees');
+  assert.ok(V.CIRCUITS.some(c => /Greywater pump/.test(c.desc)), 'the greywater pump is not wired');
+  console.log('✓ additions: workshop, smart home, water smarts');
 }
 
 // ---- schedule ----

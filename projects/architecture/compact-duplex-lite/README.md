@@ -520,6 +520,21 @@ jobs.
   outer walls (the back corners, the north side, the garage front, the sump-corner yard and the outside bath path), and
   a sliding-gate motor inside the gate on its own circuit from the annex board.
 
+### 25. Water smarts
+
+- **Tank controller:** in the motor room, beside the pump starter. It starts the sump pump when the roof tanks fall to
+  30% and stops it at 95%. A wired probe in the sump stops it before it runs dry, and a solar ESP32 sensor on the roof
+  tanks reports over Wi-Fi.
+- **Leak sensors:** under every sink, washer, the dishwasher, the RO unit and every geyser. Any of them shuts a
+  motorised valve on the roof tank outlet and sends an alert to the home server.
+- **Drip irrigation:** two smart tap timers, no new wiring. Zone 1 waters the kitchen garden beds at dawn from the
+  kitchen-garden tap; zone 2 waters the ixora hedge, the pomegranates and the night jasmine in the evening from the
+  car-wash tap. Both skip a day after rain.
+- **Greywater:** a three-way valve on the washing machines' drain sends wash water to a 200 L tank in the laundry court
+  (with a lint filter, pumped out after each wash, never stored). A small pump drips it below ground under the west
+  trees (neem, mango, jamun, guava, sapota and the golden shower), never on the kitchen garden. Turn the valve to the
+  sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.

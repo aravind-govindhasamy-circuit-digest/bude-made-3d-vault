@@ -784,6 +784,9 @@ export const FURNITURE = [
   { level: 0, t: 'smartLock', x: 38.35, y: 37.7, room: 'sitout' },
   ...[[2, -0.5, 180], [56, -0.5, 180], [58, 30, 90], [12.5, 96.5, 90], [67.5, 90, 270], [59.5, -9.5, 270]].map(([x, y, rot]) => ({ level: 0, t: 'motionLight', x, y, rot, lift: -FFL })),
   yard({ t: 'gateMotor', x: 54.5, y: 108.6 }),
+  // item 3, water smarts: a tank controller beside the pump starter, and a small pump for the greywater tank in the laundry court
+  { level: 0, t: 'tankController', x: 75.5, y: 101.0, rot: 180, room: 'motor_room' },
+  yard({ t: 'greyPump', x: 39.6, y: -9, rot: 270 }),
   { level: 0, t: 'bed', x: -6.45, y: 86, w: 3.5, l: 6.5, rot: 90 },
   { level: 0, t: 'shelves', x: -2.6, y: 93.2, len: 4, rot: 180, d: 1.2 },
   { level: 0, t: 'armchair', x: 0.6, y: 90.2, rot: 240 },

@@ -1290,6 +1290,10 @@ const F = {
     for (let i = 0; i < 3; i++) cyl(g, 0.1, 0.08, 0.2, 0.5 + i * 0.22, 2.58, -0.25, M.porcelain, 10);
   },
   accessPanel(g, { y0 = 3, w = 1 }) { box(g, w, w, 0.05, 0, y0, 0.03, M.linenGrey); box(g, 0.15, 0.05, 0.05, w / 2 - 0.15, y0 + w / 2, 0.07, M.metal); },
+  greyPump(g) {                                         // greywater pump on a plinth, and the buried tank's cover in front of it
+    F.pump(g, {});
+    box(g, 3.2, 0.35, 3.2, 0, 0, 2.1, M.granite).castShadow = false;
+  },
 };
 
 /* ============================================================ the viewer == */
@@ -1537,6 +1541,7 @@ class Viewer {
       db: [G.db, 0x222222], meter: [G.db, 0x222222], chamber: [G.chamber, 0x6b3a1e], gully: [G.gully, 0xb08a4a], trap: [G.trap, 0xb08a4a], cowl: [G.cowl, 0x8c8c8c],
       valve: [G.valve, null], earthPit: [G.pit, 0x2e7d32], outlet: [G.outlet, 0x14a38f], tap: [G.tap, 0x1f6fe0], hub: [G.board, 0x5c6bc0], inverter: [G.db, 0xc9a800],
       testJoint: [G.joint, 0x8d6e63],
+      sensor: [G.joint, 0x00897b], mvalve: [G.valve, 0x00897b], leak: [G.trap, 0x00bcd4], timer: [G.valve, 0x43a047], diverter: [G.valve, 0x9c7c38],
     };
     for (const n of SV.NODES) {
       const look = nodeLook[n.kind];
@@ -1556,7 +1561,7 @@ class Viewer {
       if (n.kind === 'heater') eq(lv(n.h), new THREE.CylinderGeometry(0.8, 0.8, 6, 14).rotateX(Math.PI / 2).translate(0, 0.8, 0), [n.x, n.y, n.h], 0xe02020);
       if (n.kind === 'pump') eq(lv(n.h), new THREE.BoxGeometry(1.2, 0.9, 0.8).translate(0, 0.45, 0), [n.x, n.y, n.h], SV.SYS[n.sys].color);
       if (['sump', 'septic'].includes(n.kind)) eq(0, new THREE.BoxGeometry(n.w || 4, 3, n.d || 4).translate(0, -1.5, 0), [n.x, n.y, 0.01], n.kind === 'sump' ? 0x0b2f7a : 0x6b3a1e);
-      if (['soak', 'recharge', 'bore', 'pit', 'grease', 'filter'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
+      if (['soak', 'recharge', 'bore', 'pit', 'grease', 'filter', 'greyTank'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
       if (n.kind === 'treat') for (const [dx, c] of [[-1.3, 0x1f4e9e], [0, 0x2e6fd0], [1.3, 0x9aa7b8]]) eq(0, new THREE.CylinderGeometry(0.5, 0.5, 4.2, 14).translate(0, 2.1, 0), [n.x + dx, n.y + 1.0, n.h], c);
       if (n.kind === 'pv') eq(lv(n.h), new THREE.BoxGeometry(13.2, 0.15, 8).translate(0, 0.1, 0), [n.x, n.y, n.h], 0x1d2a44);
       if (n.kind === 'dish') eq(lv(n.h), new THREE.SphereGeometry(0.9, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2.4).rotateZ(-Math.PI / 2), [n.x, n.y, n.h], 0xcccccc);

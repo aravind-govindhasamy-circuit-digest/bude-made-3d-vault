@@ -39,7 +39,7 @@ export const ASSUME = {
   // ── electrical ──
   supply: '3-phase 415 V, 4-wire from the street pole at the gate (TNEB); sanctioned load to be applied for from the demand below',
   // design load per point (NBC 2016 Part 8 / IS 732 practice): what sizes the circuit, not what the LEDs actually draw
-  design: { gate: 550, light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1800, geyser: 2000, pump: 1100, booster: 550, loopPump: 120, borewell: 1500, ev: 7200, lv: 0 },
+  design: { gate: 550, light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1800, geyser: 2000, pump: 1100, booster: 550, loopPump: 120, borewell: 1500, ev: 7200, lv: 0, greyPump: 370 },
   real: { light: 12, fan: 32, exhaust: 25, s6: 40 },   // what LED lights, BLDC fans and small plugs really draw, for the backup
   maxLightPts: 10, maxLightW: 800, maxS6: 8, maxS16: 2, kitchenS16: 3,
   cable: { light: 1.5, s6: 2.5, s16: 2.5, kitchen: 4, ac: 4, geyser: 2.5, pump: 2.5, ev: 10 },   // mm² copper, FR-LSH PVC
@@ -69,6 +69,8 @@ export const SYS = {
   acRef:   { group: 'plumbing', name: 'AC refrigerant lines (insulated copper pair)', color: 0xb87333 },
   acDrain: { group: 'plumbing', name: 'AC condensate drains, 20 mm PVC', color: 0x7fd3ff },
   duct:    { group: 'plumbing', name: 'Kitchen chimney duct, 150 mm', color: 0x9e9e9e },
+  drip:    { group: 'plumbing', name: 'Drip irrigation, 16 mm LDPE on smart tap timers', color: 0x43a047 },
+  reuse:   { group: 'plumbing', name: 'Greywater reuse: washing machines to the trees', color: 0x9c7c38 },
   mains:   { group: 'wiring', name: 'Mains and sub-mains (armoured)', color: 0x111111 },
   light:   { group: 'wiring', name: 'Lighting and fans, 1.5 mm²', color: 0xff8a00 },
   s6:      { group: 'wiring', name: '6 A sockets, 2.5 mm²', color: 0x2a9d5c },
@@ -559,6 +561,7 @@ const APPL = {
   evCharger: [{ k: 'ev', h: 4 }], pumpSet: [{ k: 'pump', h: 2.5 }], speakerTower: [], gameConsole: [], robotVacuum: [{ k: 's6', h: 1, when: f => f.dock }],
   ironBoard: [{ k: 's6', h: 3.5 }], inverter: [], pump: [{ k: 'pumpSmall', h: 1.5 }],
   // item 1: the workshop bench gets a 16 A point and a twin 6 A board over it; the 3D printer rides on the inverter
+  tankController: [{ k: 's6', h: 4.3, back: 0 }], greyPump: [{ k: 'pumpSmall', h: 1.5 }],
   workbench: [{ k: 's16', h: 3.6 }, { k: 's6', n: 2, h: 3.6 }], printer3d: [{ k: 'ups', h: 1.5 }], dustExtractor: [{ k: 's16', h: 1.5 }],
   // item 2: the home server on the inverter; the sliding-gate motor on its own 16 A circuit from the annex DB
   homeServer: [{ k: 'ups', h: 3.6 }], gateMotor: [{ k: 'gate', h: 1.2 }],
@@ -606,7 +609,7 @@ function buildWiring() {
       if (s.when && !s.when(f)) continue;
       const h = s.h == null ? (r ? ceilOf(r) - 0.6 : 9) : fl + s.h + (f.t === 'pump' ? Math.max(0, f.lift || 0) : 0);
       const k = s.k, db = f.t === 'evCharger' || f.t === 'pumpSet' || f.t === 'gateMotor' ? 'ADB' : dbFor(r, f.level);
-      const back = k === 'ac' || k === 'geyser' || k === 'exhaust' ? 0 : 0.7;
+      const back = s.back ?? (k === 'ac' || k === 'geyser' || k === 'exhaust' ? 0 : 0.7);
       pt({ kind: k, level: f.level, room: r?.id || null, x: f.x + bx * back, y: f.y + by * back, h, db, n: s.n || 1, label: f.instant ? 'instant geyser' : f.t, under: !r && f.level === 0, kw: f.kw });
     }
   }
@@ -625,6 +628,7 @@ function buildWiring() {
     if (p.kind === 'board') return p.sockets * A.design.s6;
     if (p.kw) return p.kw * 1000;
     if (p.kind === 'pump') return p.label === 'borewell' ? A.design.borewell : A.design.pump;
+    if (p.kind === 'pumpSmall' && p.label === 'greyPump') return A.design.greyPump;
     if (p.kind === 'pumpSmall') return p.label === 'pump' && p.h > 30 ? A.design.loopPump : A.design.booster;
     const d = { gate: A.design.gate, light: A.design.light, fan: A.design.fan, exhaust: A.design.exhaust, s6: A.design.s6, ups: A.design.s6, kitchen: A.design.s16, fridge: A.design.s16, dish: A.design.s16, washer: A.design.s16, s16: A.design.s16, ac: A.design.ac, geyser: A.design.geyser, ev: A.design.ev }[p.kind];
     return d * (p.n || 1);
@@ -677,7 +681,7 @@ function buildWiring() {
     for (let i = 0; i < s16.length; i += A.maxS16) add(db, 's16', s16.slice(i, i + A.maxS16), `16 A sockets: ${s16.slice(i, i + A.maxS16).map(p => `${p.label}, ${roomName(p.room)}`).join('; ')}`);
     for (const p of mine.filter(p => p.kind === 'ac')) add(db, 'ac', [p], `AC, ${roomName(p.room)}`);
     for (const p of mine.filter(p => p.kind === 'geyser')) add(db, 'geyser', [p], `Geyser, ${roomName(p.room)}`);
-    for (const p of mine.filter(p => p.kind === 'pump' || p.kind === 'pumpSmall')) add(db, 'pump', [p], p.label === 'borewell' ? 'Borewell submersible pump (via starter in the motor room)' : p.label === 'pumpSet' ? 'Sump pump to the roof tanks' : p.h > 30 ? 'Hot-loop pump (timer)' : 'Booster pump, roof');
+    for (const p of mine.filter(p => p.kind === 'pump' || p.kind === 'pumpSmall')) add(db, 'pump', [p], p.label === 'borewell' ? 'Borewell submersible pump (via starter in the motor room)' : p.label === 'pumpSet' ? 'Sump pump to the roof tanks (started by the tank controller)' : p.label === 'greyPump' ? 'Greywater pump, laundry court (float switch)' : p.h > 30 ? 'Hot-loop pump (timer)' : 'Booster pump, roof');
     for (const p of mine.filter(p => p.kind === 'ev')) add(db, 'ev', [p], 'EV charger, 7.2 kW');
     for (const p of mine.filter(p => p.kind === 'gate')) add(db, 's16', [p], 'Sliding-gate motor (with a battery backup board)');
   }
@@ -782,9 +786,51 @@ function buildWiring() {
   }
   node('dish', 'data', dish.x, dish.y, dish.h, 'DTH dish (plan.js)');
 }
+/* ======================================================= WATER SMARTS === */
+// Item 3: tank levels run the pump, leak sensors shut the roof supply, drip lines water the garden on timers, and the
+// washing machines' water goes to the west trees instead of the sewer.
+function buildWater() {
+  const T = A.tank;
+  curTag = 'Tank controller';
+  node('sensor', 'cold', T.x, T.y, T.base + T.height + 0.2, 'Roof tank level sensor: ultrasonic, on an ESP32 with a small solar cell, Wi-Fi to the tank controller');
+  node('sensor', 'rising', 78.4, 97, 0.3, 'Sump level probe: stops the pump before it runs dry');
+  run('data', [[78.4, 97, 0.3], [78.4, 97, -0.6], [76.6, 97, -0.6], [76.6, 97, 4.6], [76.6, 100.8, 4.6], [75.5, 100.8, 4.6]], 0, 'Sump level probe to the tank controller');
+  run('data', [[75.5, 100.8, 4.6], [75.5, 96, 4.6], [75, 96, 4.6], [75, 96, 3.2]], 0, 'Tank controller to the sump pump starter');
+  node('mvalve', 'cold', T.x, 2.5, T.base + 0.2, 'Motorised ball valve on the roof tank outlet: a leak alarm shuts the house supply');
+  curTag = 'Leak sensors';
+  for (const f of FIXTURES.filter(f => (f.t === 'counter' || ['washer', 'dishwasher', 'roPurifier', 'geyser'].includes(f.t)) && !f.zone?.startsWith('W')))
+    node('leak', 'cold', f.x, f.y, f.floor + 0.05, `Leak sensor under the ${f.t === 'counter' ? 'sink' : f.t}, ${f.room.replace(/_/g, ' ')}`, { room: f.room, level: f.level });
+  // drip zone 1: the kitchen garden beds, from the kitchen-garden tap
+  const dh = 0.05;
+  curTag = 'Drip zone 1, kitchen garden';
+  node('timer', 'drip', -8, 17, 2.0, 'Smart tap timer, zone 1 (battery, Wi-Fi): kitchen garden at dawn');
+  run('drip', [[-8, 17, 2.0], [-8, 17, dh], [-8, 6, dh], [-15.5, 6, dh], [-15.5, 4, dh]], 16, 'Drip header, kitchen garden');
+  for (const x of [-10.5, -13, -15.5]) run('drip', [[x, 6, dh], [x, 28, dh]], 16, 'Drip lateral, herb and vegetable bed');
+  // drip zone 2: the front path hedge, pomegranates and night jasmine, from the car-wash tap
+  curTag = 'Drip zone 2, front garden';
+  node('timer', 'drip', 20, 82.6, 2.0, 'Smart tap timer, zone 2 (battery, Wi-Fi): front hedge and shrubs in the evening');
+  run('drip', [[20, 82.6, 2.0], [20, 82.6, dh], [38.4, 82.6, dh]], 16, 'Drip header, front garden');
+  run('drip', [[38.4, 57, dh], [38.4, 94, dh]], 16, 'Drip lateral along the ixora hedge');
+  for (const t of P.PLANTING.filter(t => t.x > 38 && t.x < 60 && t.y > 55 && t.y < 95)) run('drip', [[38.4, t.y, dh], [t.x, t.y, dh]], 16, `Drip to the ${t.name.toLowerCase()}`);
+  // greywater: a three-way valve on the washers' drain sends wash water to a small tank, and a pump drips it under the west trees
+  curTag = 'Greywater reuse';
+  node('diverter', 'reuse', 37.5, -0.6, 1, 'Three-way diverter valve on the washers\' drain: garden or sewer (sewer when bleach or nappies are washed)');
+  run('reuse', [[37.5, 0.6, 1], [37.5, -0.6, 1], [37.5, -0.6, -0.8], [37.5, -7.5, -0.8]], 40, 'Washing machines to the greywater tank');
+  node('greyTank', 'reuse', 37.5, -9, -0.5, '200 L greywater tank with a lint filter: pumped out after each wash, never stored', { d: 3 });
+  node('pump', 'reuse', 39.6, -9, 0.3, 'Greywater pump with a float switch (plan.js)');
+  const lc = FIXTURES.find(f => f.zone === 'LC' && f.drain);
+  run('waste', [[38.6, -7.5, -0.6], [38.6, -2.6, -0.6], [lc.x, -2.6, -0.6]], 75, 'Greywater tank overflow to the laundry court gully');
+  run('reuse', [[37.5, -10.5, -0.4], [37.5, -16, -0.4], [-10, -16, -0.4]], 25, 'Greywater main, subsurface');
+  run('reuse', [[37.5, -16, -0.4], [52, -16, -0.4]], 25, 'Greywater main, subsurface');
+  const trees = P.PLANTING.filter(t => t.form !== 'bush' && t.y < -15 && t.x > -12 && t.x < 54);
+  for (const t of trees) if (t.y < -18) run('reuse', [[t.x, -16, -0.4], [t.x, t.y + 3, -0.4]], 16, `Subsurface drip ring, ${t.name.toLowerCase()}`);
+  return trees;
+}
+export const GREY_TREES = [];
 export const EARTH = [], LV_TV = [], STACK_LIST = [], AC_LINES = [];
 
 buildPlumbing();
+GREY_TREES.push(...buildWater());
 buildWiring();
 
 /* ------------------------------------------------------------- output --- */
@@ -931,6 +977,9 @@ export function servicesMarkdown() {
     L.push(`- **Maker workshop** (the old store room, off the garage): ${ws.map(c => `${c.id} ${c.desc.replace(/: .*/, '')}`).join(', ')}, all on the annex DB. The bench has a 16 A point for the soldering station and tools and a twin 6 A board; the 3D printer is on the inverter so a print survives a power cut; the dust extractor has its own 16 A point; an exhaust fan by the high window.`); }
   { const sw = ROOM_BOARDS.length, ml = POINTS.filter(p => p.motion), mc = [...new Set(ml.map(p => p.circuit.id))];
     L.push(`- **Smart home:** ${A.smart}. Smart modules behind all ${sw} switch boards; scenes: "Good night" (everything off but the night lights, gate shut, doors locked), "Leaving" (lights, ACs and geysers off, cameras armed), "Movie" (family hall dimmed), "Wake up" (geysers on 30 minutes before the alarm). A smart lock with a keypad and fingerprint on the main door, ${ml.length} motion lights on the outer walls (${mc.join(', ')}), an automatic sliding gate on its own circuit, and the video doorbell and cameras on the same server. The server, router and Wi-Fi are on the inverter. Small ESP32 nodes do the jobs below (tank levels, leak alarms, garden watering) and report to it over Wi-Fi.`); }
+  { const lk = NODES.filter(n => n.kind === 'leak'), m = sys => schedule().filter(s => s.sys === sys).reduce((a, s) => a + s.m, 0);
+    const gp = CIRCUITS.find(c => /Greywater pump/.test(c.desc)), tc = CIRCUITS.find(c => c.points.some(id => POINTS.find(p => p.id === id)?.label === 'tankController'));
+    L.push(`- **Water smarts:** a tank controller in the motor room (${tc?.id}) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. ${lk.length} leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Two smart tap timers run ${round(m('drip'), 0)} m of drip line: the kitchen garden at dawn and the front hedge and shrubs in the evening, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (${gp?.id}) drips it under ${GREY_TREES.map(t => t.name.toLowerCase()).join(', ')} through ${round(m('reuse'), 0)} m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.`); }
   L.push('', '## Assumptions', '');
   L.push(`- Pipes: ${A.pipe}.`);
   L.push('- Supply branches run in wall chases 7\' above each floor and drop to each tap; drains run in the plinth fill on the ground floor and in a sunken slab upstairs.');
