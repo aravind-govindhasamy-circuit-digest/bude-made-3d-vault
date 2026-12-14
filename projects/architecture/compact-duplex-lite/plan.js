@@ -1369,6 +1369,7 @@ export const AGEING = (() => {
 // of a pipe; concealed = buried in the wall; chase = in an open chase with a removable cover. sim.js checks these against a
 // 100 mm/hr storm.
 export const SIM = true;                       // the viewer loads ./sim.js and shows the Simulate panel
+export const SERVICES = true;                  // the viewer loads ./services.js and shows the Services panel (plumbing and wiring)
 const ROOF2 = FFL + 2 * (WALL_H + SLAB), TOPS = ROOF2 + 10.6;   // roof terrace floor; the service room's and stair cabin's roof
 export const DOWNPIPES = [
   { id: 'DP1', x: 8, y: -0.625, top: TOPS, serves: ['service_room', 'stair_roof'], note: 'service room and stair cabin roof, down the back wall' },

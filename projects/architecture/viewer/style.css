@@ -503,3 +503,11 @@ dialog::backdrop { background: rgba(0, 0, 0, .55); }
 .sim-issues li b { color: var(--ink); font-weight: 600; }
 .sim-issues em { display: block; font-style: normal; color: var(--muted); margin-top: 2px; }
 .sim-now i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+/* Services panel: plumbing and wiring models */
+#svc-alone-l { margin-top: 10px; }
+.svc-legend { list-style: none; display: grid; gap: 4px; margin-top: 8px; font-size: 11.5px; color: var(--ink-2); }
+.svc-legend li { display: flex; align-items: center; gap: 8px; }
+.svc-legend i { display: inline-block; width: 22px; height: 4px; border-radius: 2px; flex: none; }
+.svc-sum { margin-top: 8px; font-size: 11.5px; line-height: 1.45; color: var(--ink-2); }
+.svc-sum a { color: var(--ink); }

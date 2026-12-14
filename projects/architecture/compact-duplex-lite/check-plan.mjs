@@ -561,6 +561,69 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   console.log(`✓ simulations: ${Object.entries(R).map(([k, r]) => `${k} ${r.issues.length}`).join(', ')} issues`);
 }
 
+// ---- services: plumbing and wiring (services.js) ----
+{
+  const V = await import('./services.js');
+  const { readFileSync } = await import('node:fs');
+  // every wet fitting in the plan sits in a zone, has a supply, and drains where it should
+  const wet = P.FURNITURE.filter(f => V.WET_TYPES.includes(f.t) && !f.aged && !(f.t === 'counter' && !f.sink?.length) && !(f.t === 'vanity' && !f.basins));
+  assert.ok(V.FIXTURES.length >= wet.length, `every wet fitting is in the services model (${V.FIXTURES.length} of ${wet.length})`);
+  const near = (p, q, d = 0.05) => Math.hypot(p[0] - q[0], p[1] - q[1]) < d && Math.abs(p[2] - q[2]) < d;
+  const ends = sys => V.RUNS.filter(r => sys.includes(r.sys)).map(r => r.pts.at(-1));
+  for (const f of V.FIXTURES) {
+    assert.ok(f.zone, `${f.t} in ${f.room} belongs to a plumbing zone`);
+    const tap = [f.tx, f.ty, f.floor + f.tap];
+    if (f.cold) assert.ok(ends(['cold', 'boosted', 'hot']).some(e => near(e, tap)), `${f.t} in ${f.room} has a supply pipe to its tap`);
+    if (f.hot) assert.ok(ends(['hot']).some(e => near([e[0], e[1], 0], [f.tx, f.ty, 0])), `${f.t} in ${f.room} has hot water`);
+    if (f.drain) assert.ok(V.RUNS.some(r => (r.sys === f.drain || r.sys === 'waste') && [[f.x, f.y], [(f.x + f.tx) / 2, (f.y + f.ty) / 2]].some(([x, y]) => Math.hypot(r.pts[0][0] - x, r.pts[0][1] - y) < 0.05)), `${f.t} in ${f.room} has a drain`);
+  }
+  // soil stacks: each one vented above its roof, each one's way to the sewer ends at a chamber or a septic tank
+  const pits = V.NODES.filter(n => ['chamber', 'septic'].includes(n.kind));
+  for (const s of V.STACK_LIST) {
+    assert.ok(s.ventTop >= s.roof.h + (s.roof.use === 'terrace' ? 6.5 : 3.3) - 0.01, `${s.zone} vent ends ${s.roof.use === 'terrace' ? '2 m over the terrace' : '1 m over the roof'}`);
+    assert.ok(pits.some(n => Math.hypot(n.x - s.out[0], n.y - s.out[1]) < 1.5 || (n.kind === 'septic' && Math.hypot(n.x - s.out[0], n.y - s.out[1]) < 6)), `${s.zone} soil stack reaches a chamber or a septic tank`);
+  }
+  assert.ok(V.NODES.some(n => n.kind === 'septic' && !n.assumed) && V.NODES.some(n => n.kind === 'soak'), 'the drain main ends in the septic tank and its soak pit');
+  // no pipe or cable cuts a diagonal, except the plan's own drain lines
+  const diag = V.SEGMENTS.filter(s => [0, 1, 2].filter(i => Math.abs(s.a[i] - s.b[i]) > 1e-6).length > 1 && !/plan\.js|grey line/.test(s.label));
+  assert.equal(diag.length, 0, `runs are square: ${diag.map(s => s.label).join('; ')}`);
+  // no run above ground floats outside the building it serves
+  const inAny = (l, x, y) => P.ROOMS.some(r => r.level === l && r.rects.some(([a, b, c, d]) => x >= a - 0.8 && x <= c + 0.8 && y >= b - 0.8 && y <= d + 0.8));
+  for (const s of V.SEGMENTS) {
+    const h = s.a[2];
+    if (Math.abs(h - s.b[2]) > 1e-6 || h < 0.5) continue;
+    const l = h < P.LEVELS[1].ffl ? 0 : h < P.LEVELS[2].ffl ? 1 : 2;
+    for (const t of [0, 0.5, 1]) assert.ok(inAny(l, s.a[0] + (s.b[0] - s.a[0]) * t, s.a[1] + (s.b[1] - s.a[1]) * t), `${s.label}: runs inside a building, or buried`);
+  }
+  // wiring: loads within breakers, cables carry their breaker, the IS 732 limits per circuit
+  for (const c of V.CIRCUITS) {
+    assert.ok(c.amps <= c.mcb, `${c.id} ${c.desc}: ${c.amps} A on a ${c.mcb} A breaker`);
+    assert.ok(V.ASSUME.cableA[c.cable] >= c.mcb, `${c.id}: ${c.cable} mm² carries ${c.mcb} A`);
+    if (c.kind === 'light') assert.ok(c.points.length <= V.ASSUME.maxLightPts && c.load <= V.ASSUME.maxLightW, `${c.id}: lighting circuit within 10 points and 800 W`);
+    if (c.kind === 's6') assert.ok(c.n <= V.ASSUME.maxS6, `${c.id}: at most ${V.ASSUME.maxS6} sockets`);
+    if (c.kind === 's16') assert.ok(c.n <= V.ASSUME.maxS16, `${c.id}: at most 2 power sockets`);
+    if (['ac', 'geyser', 'ev', 'pump'].includes(c.kind)) assert.equal(c.points.length, 1, `${c.id}: ${c.kind} on its own circuit`);
+  }
+  const acs = P.FURNITURE.filter(f => f.t === 'acIndoor').length, geysers = P.FURNITURE.filter(f => f.t === 'geyser' && !f.aged).length;
+  assert.equal(V.CIRCUITS.filter(c => c.kind === 'ac').length, acs, 'every AC has its own circuit');
+  assert.equal(V.CIRCUITS.filter(c => c.kind === 'geyser').length, geysers, 'every geyser has its own circuit');
+  for (const r of P.ROOMS.filter(r => !r.outdoor && !r.void)) {
+    assert.ok(V.POINTS.some(p => p.kind === 'light' && p.room === r.id && p.level === r.level), `${r.name} has a light point`);
+    assert.ok(V.ROOM_BOARDS.some(b => b.room === r.id && b.level === r.level), `${r.name} has a switch board`);
+  }
+  for (const db of ['MDB', 'SDB', 'ADB']) {
+    const ph = Object.values(V.PHASES[db]), avg = ph.reduce((a, b) => a + b, 0) / 3;
+    assert.ok(Math.max(...ph) - Math.min(...ph) <= Math.max(0.3 * avg, V.ASSUME.design.ev), `${db}: phases balanced (${ph.join(' / ')} W)`);
+  }
+  // earthing: two pits or more for the main DB, far enough apart
+  const mp = V.EARTH.filter(e => e.for === 'MDB');
+  assert.ok(mp.length >= 2, 'the main DB has at least two earth pits');
+  for (let i = 0; i < mp.length; i++) for (let j = i + 1; j < mp.length; j++) assert.ok(Math.hypot(mp[i].x - mp[j].x, mp[i].y - mp[j].y) >= V.ASSUME.earthSpacing, `${mp[i].id}–${mp[j].id} are 6 m apart`);
+  // SERVICES.md is generated from services.js: it must match
+  assert.equal(readFileSync(new URL('./SERVICES.md', import.meta.url), 'utf8'), V.servicesMarkdown(), 'SERVICES.md is out of date: run npm run services');
+  console.log(`✓ services: ${V.FIXTURES.length} wet fittings piped, ${V.STACK_LIST.length} soil stacks vented, ${V.CIRCUITS.length} circuits within their breakers, ${V.EARTH.length} earth pits`);
+}
+
 // ---- schedule ----
 const size = (M, r) => { const s = M.roomSize(r); return `${M.ftIn(s.w)} × ${M.ftIn(s.d)}`; };
 const change = (a, b) => Math.abs(a - b) < 0.5 ? 'same' : `${a > b ? '+' : '−'}${D.sqft(Math.abs(a - b))}`;

@@ -24,7 +24,7 @@
 
 | Project | Type | Size | Highlights | Open |
 | :--- | :--- | :--- | :--- | :--- |
-| [Compact Duplex Lite](projects/architecture/compact-duplex-lite/) | Courtyard duplex | 4 bedrooms | Central courtyard, oonjal hall, south-east kitchen, inside stair, Chettinad finish, [budget plan](projects/architecture/compact-duplex-lite/BUDGET-PLAN.md) | `viewer/?plan=compact-duplex-lite` |
+| [Compact Duplex Lite](projects/architecture/compact-duplex-lite/) | Courtyard duplex | 4 bedrooms | Central courtyard, oonjal hall, south-east kitchen, inside stair, Chettinad finish, [budget plan](projects/architecture/compact-duplex-lite/BUDGET-PLAN.md), [plumbing and wiring model](projects/architecture/compact-duplex-lite/SERVICES.md) | `viewer/?plan=compact-duplex-lite` |
 | [Compact Duplex Villa](projects/architecture/compact-duplex-villa/) | Courtyard duplex | 2,958 sq.ft carpet | Every room sized to its furniture and NBC 2016, OTS courtyard, lotus pond | `viewer/?plan=compact-duplex-villa` |
 | [Duplex Villa](projects/architecture/duplex-villa/) | H-shaped duplex | 33-cent plot | Grand suites, home theatre, games lounge, [10-year budget roadmap](projects/architecture/duplex-villa/budget-and-10year-investment-plan.md) | `viewer/?plan=duplex-villa` |
 | [Tropical Courtyard Villa](projects/architecture/tropical-courtyard-villa/) | Kerala villa, single storey | 4,053 sq.ft carpet | Hip roof, thinnai verandah, OpenSCAD source, printable STL | `viewer/?plan=tropical-courtyard-villa` |

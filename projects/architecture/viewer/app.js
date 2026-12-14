@@ -21,6 +21,7 @@ if (META.href) { location.replace(META.href); await new Promise(() => {}); }   /
 // ponytail: switching plans reloads the page; in-place teardown only if reload speed ever matters
 const P = await import(`../${META.id}/plan.js`);
 const S = P.SIM ? await import(`../${META.id}/sim.js`) : null;   // simulations (the Simulate panel), only for plans that have them
+const SV = P.SERVICES ? await import(`../${META.id}/services.js`) : null;   // plumbing and wiring models (the Services panel)
 
 const { FFL, WALL_H, DOOR_H, SLAB, RAIL_H, PARAPET_H, COLUMN, LEVELS, SITE, roomById } = P;
 const [CX, CY] = SITE.center;
@@ -1279,6 +1280,7 @@ class Viewer {
     this.selected = null;
     this.hovered = null;
     this.layers = { labels: true, furniture: true, household: true, openings: true, dims: true, vastu: false, site: true, roof: false };
+    this.svc = { show: 'off', alone: false };
     this.floorMeshes = [];
     this.wallMeshes = [];
     this.overlays = new Map();
@@ -1294,6 +1296,7 @@ class Viewer {
     if (roomById[q.get('room')]) this.select(q.get('room'));
     if (q.get('years') === '10' && P.AGEING) this.setTenYears(true);
     if (S && q.get('sim')) this.setSim(q.get('sim'));
+    if (SV && q.get('services')) this.setServices(q.get('services'), q.get('alone') === '1');
     this.loop();
   }
 
@@ -1346,7 +1349,8 @@ class Viewer {
       const root = this.group(`level-${L.id}`);
       const sub = (name, lines = false) => { const g = this.group(name, root); g.userData.lines = lines; return g; };
       return { ...L, root, floors: sub('floors'), walls: sub('walls'), openings: sub('openings', true), arch: sub('arch', true),
-        stairs: sub('stairs', true), furniture: sub('furniture', true), household: sub('household', true), aged: sub('aged', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps'), sim: sub('sim') };
+        stairs: sub('stairs', true), furniture: sub('furniture', true), household: sub('household', true), aged: sub('aged', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps'), sim: sub('sim'),
+        plumb: sub('plumbing'), wire: sub('wiring'), equip: sub('equipment') };
     });
     this.buildSite();
     for (const L of this.levels) {
@@ -1357,9 +1361,112 @@ class Viewer {
     cutLevel = 0;
     this.buildConcrete(); this.buildDims(); this.buildVastu();
     if (SITE.roof) this.buildRoof();
+    if (SV) this.buildServices();
     const apart = new Set([...CUTS.flat().map(c => c.m), ...this.floorMeshes, ...this.wallMeshes]);
     for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture, L.household, L.aged, L.art])])
       mergeStatic(g, apart);
+  }
+
+  /* -------------------------------------------------------- services --- */
+  // Plumbing and wiring from the plan's services.js, drawn as their own models: every pipe and cable a coloured tube,
+  // merged into one mesh per storey and system, with the fittings, boards, points and chambers as small marks. They keep
+  // their colours in the CAD view (userData.keep), and the Services panel shows them over the house or alone.
+  buildServices() {
+    const UP = new THREE.Vector3(0, 1, 0), lv = h => h < LEVELS[1].ffl ? 0 : h < LEVELS[2].ffl ? 1 : 2;
+    const mats = {}, mat = (key, color) => (mats[key] ??= std(color, 0.55));
+    const radius = s => SV.SYS[s.sys].group === 'plumbing' ? Math.max(0.05, s.size / 304.8 / 2) : s.sys === 'mains' ? 0.08 : s.sys === 'data' ? 0.028 : s.sys === 'earth' ? 0.04 : 0.034;
+    const P3 = q => new THREE.Vector3(wx(q[0]), q[2], wz(q[1]));
+    const tube = (a, b, r) => {
+      const A = P3(a), d = P3(b).sub(A), L = d.length();
+      const g = new THREE.CylinderGeometry(r, r, L, 7, 1, true).translate(0, L / 2, 0);
+      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.normalize())); g.translate(A.x, A.y, A.z);
+      return g;
+    };
+    const ball = (q, r) => new THREE.SphereGeometry(r, 7, 5).translate(...P3(q).toArray());
+    const bins = new Map();     // level|sys → geometries
+    const put = (level, key, g) => { const k = `${level}|${key}`; if (!bins.has(k)) bins.set(k, []); bins.get(k).push(g); };
+    for (const s of SV.SEGMENTS) put(s.level, s.sys, tube(s.a, s.b, radius(s)));
+    for (const r of SV.RUNS) {        // elbows where a pipe turns, so the joints read as fittings
+      if (SV.SYS[r.sys].group !== 'plumbing') continue;
+      const rr = Math.max(0.05, r.size / 304.8 / 2) * 1.15;
+      for (let i = 1; i < r.pts.length - 1; i++) put(lv(r.pts[i][2]), r.sys, ball(r.pts[i], rr));
+    }
+    // marks: what a fitter would mark on the walls and the ground
+    const mark = (level, key, geo, q, color) => { const g = geo.clone().translate(...P3(q).toArray()); put(level, `${key}#${color}`, g); };
+    const G = {
+      board: new THREE.BoxGeometry(0.55, 0.4, 0.1), socket: new THREE.BoxGeometry(0.3, 0.26, 0.1), light: new THREE.CylinderGeometry(0.32, 0.32, 0.08, 14),
+      bollard: new THREE.CylinderGeometry(0.15, 0.15, 3, 10).translate(0, -1.5, 0), fan: new THREE.TorusGeometry(0.42, 0.06, 6, 18).rotateX(Math.PI / 2),
+      db: new THREE.BoxGeometry(1.4, 2.0, 0.45), chamber: new THREE.BoxGeometry(1.5, 0.25, 1.5), gully: new THREE.BoxGeometry(0.9, 0.25, 0.9),
+      trap: new THREE.CylinderGeometry(0.3, 0.3, 0.05, 12), cowl: new THREE.ConeGeometry(0.3, 0.6, 10).translate(0, 0.3, 0), valve: new THREE.SphereGeometry(0.2, 8, 6),
+      pit: new THREE.CylinderGeometry(0.55, 0.55, 0.3, 12), rod: new THREE.CylinderGeometry(0.05, 0.05, 4, 6).translate(0, -2, 0), outlet: new THREE.CylinderGeometry(0.35, 0.35, 0.12, 12),
+      tap: new THREE.SphereGeometry(0.22, 8, 6),
+    };
+    const wireColor = k => ({ light: 0xff8a00, fan: 0xff8a00, exhaust: 0xff8a00, s6: 0x2a9d5c, ups: 0xc9a800, kitchen: 0x7b2cbf, fridge: 0x7b2cbf, dish: 0x7b2cbf, washer: 0x7b2cbf, s16: 0x7b2cbf, ac: 0x0aa5e8, geyser: 0xd81b60, pump: 0xd81b60, pumpSmall: 0xd81b60, ev: 0xd81b60, board: 0xf5f5f5 })[k] ?? 0x888888;
+    for (const p of SV.POINTS) {
+      const q = [p.x, p.y, p.h], l = lv(p.h), c = wireColor(p.kind);
+      if (p.kind === 'board') mark(l, 'wire', G.board, q, 0x333333);
+      else if (p.kind === 'light') mark(l, 'wire', p.bollard ? G.bollard : G.light, p.bollard ? [p.x, p.y, p.h] : q, c);
+      else if (p.kind === 'fan') mark(l, 'wire', G.fan, q, c);
+      else mark(l, 'wire', G.socket, q, c);
+    }
+    const nodeLook = {
+      db: [G.db, 0x222222], meter: [G.db, 0x222222], chamber: [G.chamber, 0x6b3a1e], gully: [G.gully, 0xb08a4a], trap: [G.trap, 0xb08a4a], cowl: [G.cowl, 0x8c8c8c],
+      valve: [G.valve, null], earthPit: [G.pit, 0x2e7d32], outlet: [G.outlet, 0x14a38f], tap: [G.tap, 0x1f6fe0], hub: [G.board, 0x5c6bc0], inverter: [G.db, 0xc9a800],
+    };
+    for (const n of SV.NODES) {
+      const look = nodeLook[n.kind];
+      if (!look) continue;
+      const grp = SV.SYS[n.sys].group === 'plumbing' ? 'plumb' : 'wire';
+      mark(n.level, grp, look[0], [n.x, n.y, n.h + (n.kind === 'chamber' || n.kind === 'gully' ? 0.13 : 0)], look[1] ?? SV.SYS[n.sys].color);
+      if (n.kind === 'earthPit') mark(n.level, grp, G.rod, [n.x, n.y, n.h], 0x2e7d32);
+    }
+    // equipment as plain shapes, for the Alone view (the house's own tanks and pumps hide with it)
+    const eq = (level, geo, q, color) => mark(level, 'equip', geo, q, color);
+    for (const n of SV.NODES) {
+      if (n.kind === 'tank') eq(lv(n.h), new THREE.CylinderGeometry(1.7, 1.7, SV.ASSUME.tank.height, 18).translate(0, SV.ASSUME.tank.height / 2, 0), [n.x, n.y, n.h], 0x3a3a3a);
+      if (n.kind === 'heater') eq(lv(n.h), new THREE.CylinderGeometry(0.8, 0.8, 6, 14).rotateX(Math.PI / 2).translate(0, 0.8, 0), [n.x, n.y, n.h], 0xe02020);
+      if (n.kind === 'pump') eq(lv(n.h), new THREE.BoxGeometry(1.2, 0.9, 0.8).translate(0, 0.45, 0), [n.x, n.y, n.h], SV.SYS[n.sys].color);
+      if (['sump', 'septic'].includes(n.kind)) eq(0, new THREE.BoxGeometry(n.w || 4, 3, n.d || 4).translate(0, -1.5, 0), [n.x, n.y, 0.01], n.kind === 'sump' ? 0x0b2f7a : 0x6b3a1e);
+      if (['soak', 'recharge', 'bore', 'pit', 'grease', 'filter'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
+      if (n.kind === 'pv') eq(lv(n.h), new THREE.BoxGeometry(13.2, 0.15, 8).translate(0, 0.1, 0), [n.x, n.y, n.h], 0x1d2a44);
+      if (n.kind === 'dish') eq(lv(n.h), new THREE.SphereGeometry(0.9, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2.4).rotateZ(-Math.PI / 2), [n.x, n.y, n.h], 0xcccccc);
+    }
+    for (const [k, geos] of bins) {
+      const [level, key] = k.split('|'), [sys, color] = key.split('#');
+      const L = this.levels[+level], grp = color ? (sys === 'equip' ? L.equip : sys === 'plumb' ? L.plumb : L.wire) : SV.SYS[sys].group === 'plumbing' ? L.plumb : L.wire;
+      const g = mergeGeometries(geos, false); geos.forEach(x => x.dispose());
+      const m = new THREE.Mesh(g, color ? mat(`n${color}`, +color) : mat(sys, SV.SYS[sys].color));
+      m.userData.keep = true; m.castShadow = false; m.receiveShadow = false;
+      grp.add(m);
+    }
+    for (const L of this.levels) L.plumb.visible = L.wire.visible = L.equip.visible = false;
+  }
+
+  // Services panel: Off, Plumbing, Wiring or Both, over the house or alone; the legend and a summary of the schedules.
+  setServices(show, alone = this.svc.alone) {
+    if (!SV) return;
+    this.svc.show = ['plumbing', 'wiring', 'both'].includes(show) ? show : 'off';
+    this.svc.alone = !!alone;
+    document.querySelectorAll('#svc-pick button').forEach(b => b.classList.toggle('on', b.dataset.svc === this.svc.show));
+    document.getElementById('svc-alone').checked = this.svc.alone;
+    const on = this.svc.show !== 'off', groups = this.svc.show === 'both' ? ['plumbing', 'wiring'] : [this.svc.show];
+    // buried runs sit under the ground plane: drop it while the services show
+    if (this.ground) this.ground.position.y = on ? -6 : -0.01;
+    const out = document.getElementById('svc-out');
+    if (!on) out.innerHTML = '';
+    else {
+      const used = new Set(SV.SEGMENTS.map(s => s.sys));
+      const legend = Object.entries(SV.SYS).filter(([k, v]) => groups.includes(v.group) && used.has(k))
+        .map(([, v]) => `<li><i style="background:#${v.color.toString(16).padStart(6, '0')}"></i>${v.name}</li>`).join('');
+      const sch = SV.schedule(), m = g => sch.filter(s => SV.SYS[s.sys].group === g).reduce((t, s) => t + s.m, 0);
+      const ld = ['MDB', 'SDB', 'ADB'].map(SV.dbLoad), con = ld.reduce((t, x) => t + x.connected, 0);
+      const lines = [];
+      if (groups.includes('plumbing')) lines.push(`<b>Plumbing:</b> ${SV.FIXTURES.length} fittings, ${SV.STACK_LIST.length} soil stacks with vents, about ${m('plumbing')} m of pipe.`);
+      if (groups.includes('wiring')) lines.push(`<b>Wiring:</b> ${SV.CIRCUITS.length} circuits on 3 boards, ${SV.POINTS.filter(p => p.kind === 'light').length} light points, connected ${(con / 1000).toFixed(1)} kW, about ${(con * SV.ASSUME.diversity / 1000).toFixed(0)} kW demand.`);
+      lines.push(`Buried runs show best with Alone or in the CAD view. Full schedules: <a href="../${META.id}/SERVICES.md" target="_blank" rel="noopener">SERVICES.md</a>.`);
+      out.innerHTML = `<ul class="svc-legend">${legend}</ul><p class="svc-sum">${lines.join('<br>')}</p>`;
+    }
+    this.applyLevels();
   }
 
   /* ---------------------------------------------------------- ageing --- */
@@ -2072,9 +2179,17 @@ class Viewer {
       L.art.visible = this.layers.furniture && cut >= WALL_H;   // wall art only where the walls stand full height, never over a cut
       L.openings.visible = this.layers.openings;
       L.lamps.visible = !this.cadOn;
+      const sv = this.svc.show, on = sv !== 'off', alone = on && this.svc.alone;
+      L.plumb.visible = sv === 'plumbing' || sv === 'both';
+      L.wire.visible = sv === 'wiring' || sv === 'both';
+      L.equip.visible = alone;
+      L.floors.visible = L.walls.visible = L.arch.visible = L.stairs.visible = L.sim.visible = true;
+      if (alone) for (const k of ['floors', 'walls', 'openings', 'arch', 'stairs', 'furniture', 'household', 'aged', 'art', 'lamps', 'sim']) L[k].visible = false;
     }
-    this.g.site.visible = this.layers.site && !this.cadOn;
-    this.g.roof.visible = roof;
+    const svAlone = this.svc.show !== 'off' && this.svc.alone;
+    this.g.site.visible = this.layers.site && !this.cadOn && !svAlone;
+    this.g.base.visible = !svAlone;
+    this.g.roof.visible = roof && !svAlone;
     this.g.dims.visible = this.layers.dims;
     this.g.vastu.visible = this.layers.vastu && !whole;
     this.g.vastu.position.y = active > 0 ? LEVELS[active].ffl - FFL : 0;
@@ -2386,6 +2501,11 @@ class Viewer {
       $('sim-hour').addEventListener('sync', showSun);
       showSun();
       $('sim-out').addEventListener('click', e => { const li = e.target.closest('li[data-room]'); const r = li?.dataset.room; if (r && roomById[r]) { this.select(r); this.focusRoom(r); } });
+    }
+    $('svc-sec').hidden = !SV;
+    if (SV) {
+      $('svc-pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.setServices(b.dataset.svc); });
+      $('svc-alone').addEventListener('change', e => this.setServices(this.svc.show === 'off' ? 'both' : this.svc.show, e.target.checked));
     }
     document.querySelector('#views [data-view="site"]').hidden = !VIEWS.site;
 

@@ -808,6 +808,44 @@ Printing notes:
 
 The check prints the schedule side by side with the compact.
 
+## Plumbing and wiring
+
+The house's services are a separate 3D model, drawn like a services CAD layout: every pipe and cable as a coloured run
+on its own layer, sized, with its tanks, pumps, boards and pits. `services.js` builds it from `plan.js`, so a moved
+fitting or a new appliance moves its pipes and cables too.
+
+**How to view it:**
+
+- open the viewer and pick **Services → Plumbing, Wiring or Both** in the side panel; tick **Alone** to hide the house
+  and see only the services, or leave it off to see them inside the walls;
+- or open [`viewer/?plan=compact-duplex-lite&services=plumbing&alone=1`](../viewer/?plan=compact-duplex-lite&services=plumbing&alone=1),
+  [`&services=wiring&alone=1`](../viewer/?plan=compact-duplex-lite&services=wiring&alone=1) or
+  [`&services=both`](../viewer/?plan=compact-duplex-lite&services=both);
+- the CAD view and the level buttons work with it, so one floor's services can be seen at a time;
+- [`SERVICES.md`](SERVICES.md) has the pipe and cable schedule (metres by size), every fitting and what feeds it,
+  every circuit with its load, breaker and cable, the board loads, the earth pits and what's still missing.
+
+**Plumbing:** borewell to the sump, a 32 mm rising main to the roof tanks; a gravity header for the ground floor and a
+boosted header (1.5 bar) for the first floor; hot water from the solar heater with a timed return loop, and a geyser in
+series in each bath; 43 fittings, each with its supply and drain; 6 soil stacks, each vented above its roof; waste
+through gully traps; the kitchen's grey water to the grease trap; inspection chambers at every bend to the septic tank
+and soak pit; every downpipe to the rain-water filter, sump and recharge well; the LPG line from the cage to the hob.
+
+**Wiring:** a meter board at the gate, a main DB on the ground floor, a first-floor DB and an annex DB for the garage
+block; 59 circuits on 3-phase, balanced per board, each within its breaker (lighting at most 10 points and 800 W, its
+own circuit for every AC, geyser, pump and the EV charger); a switch board at each room's door and about 225 points
+in all; 4 earth pits; a 5 kVA hybrid inverter with the roof array, keeping lights, fans and Wi-Fi on in a power cut;
+fibre, Cat6, CCTV and dish cabling.
+
+**Assumptions to confirm:** a 3-phase TNEB supply; a 5 kVA inverter; ACs at 1.8 kW and geysers at 2 kW each; the
+worker block's own small septic tank and soak pit in the lawn south of it (the plan had none). Connected load is about
+66 kW, demand about 40 kW after diversity.
+
+**Still missing for living in it** (also in `SERVICES.md`): borewell water treatment, a municipal water connection,
+AC drain and refrigerant lines, mosquito mesh and grills, hot water at the worker's bath, the light fittings and any
+false ceiling, the kitchen chimney's duct, lightning protection, a kitchen fire blanket and bedroom smoke detectors, and
+the approvals (plan approval, the 3-phase service, septic permission, completion certificate).
+
 ## Files
 
 | File | |
@@ -817,6 +855,9 @@ The check prints the schedule side by side with the compact.
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
 | `sim.js` | Sun and heat, rain and drainage, airflow, water, day-in-the-life and damp simulations, their assumptions and the maintenance calendar (the viewer's Simulate panel) |
 | `sim-report.mjs` | Writes `ISSUES.md` from the simulations (`npm run sim:issues`) |
+| `services.js` | The plumbing and wiring model: pipes, cables, fittings, boards, circuits and loads (the viewer's Services panel) |
+| `services-report.mjs` | Writes `SERVICES.md` from the services model (`npm run services`) |
+| `SERVICES.md` | Pipe and cable schedule, circuits and loads, earth pits and what's still missing |
 | `ISSUES.md` | The issues still open, everything fixed in the first round, and the maintenance calendar |
 | `FIX-PLAN.md` | The plan that fixed the first round's 46 issues, in four milestones, with the design choices |
 | `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
