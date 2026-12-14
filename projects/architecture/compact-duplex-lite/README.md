@@ -74,7 +74,7 @@ node projects/architecture/compact-duplex-lite/check-plan.mjs
   - It replaces the roof skylight over the lounge.
 - **Family hall:** 401 sq.ft, wrapped round the courtyard, with the TV corner at the front where the old pooja and the
   reading alcove were.
-  - The TV stands on the foyer wall, facing the dining. The sofa faces it with its back to the dining.
+  - The TV stands on the wall it shares with the formal living's entry end, facing the dining. The sofa faces it with its back to the dining.
   - The dining opens into the TV corner through a 7'-4" opening, and the kitchen's wall to the dining is now a 13'
     opening over a breakfast counter.
   - From the breakfast counter the cook sees the TV across the dining, at an angle. The rule check traces that line
@@ -167,7 +167,7 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
   and the balcony are teak, as in Chettinad houses.
 - **Floors:**
   - red oxide in every living room, bedroom, the kitchen, dining, lobbies, the stair and the upper lounge and studio;
-  - Athangudi tiles (blue rounds, red-oxide flowers on lime white) in the sit-out, the foyer and the pooja;
+  - Athangudi tiles (blue rounds, red-oxide flowers on lime white) in the sit-out, the formal living's entry end and the pooja;
   - pebbles in the courtyard;
   - pale blue anti-skid tiles in the baths and the service room.
 - **Kolam on the floor:** at the main door, on a red-oxide round, and in front of the pooja door.
@@ -175,7 +175,7 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
 
   | Where | Painting |
   | --- | --- |
-  | Foyer, behind the lamp | Kolam panel, white on red oxide |
+  | Formal living's entry end, behind the lamp | Kolam panel, white on red oxide |
   | Formal living, above the sofa | Tanjore-style: gold arch, gems, a brass lamp on a lotus |
   | Family hall, south wall · oonjal hall, behind the swing | Chettinad fresco: blue scalloped border, medallion, vines |
   | Dining, on the stair wall | An elephant procession |
@@ -248,7 +248,8 @@ corridor. The suite keeps its place in the south-west.
   plumbing lines stay in place.
 - **No upper lobby:** its 25 sq.ft joins the lounge (452 sq.ft), and a 6' arch opens the stair landing into it.
 - **Structure:** two walls have no wall under them and sit on short beams between columns, none over 9': bedroom |
-  dressing room, and the service room's east wall over the lounge by the stair. The bath wall stands on the suite 2
+  dressing room, the service room's east wall over the lounge by the stair, and (since section 20) the lounge | studio
+  wall over the formal living's open entry end. The bath wall stands on the suite 2
   bath's wall below.
 
 ### 12. Entrance foyer, pooja and formal living
@@ -257,14 +258,11 @@ corridor. The suite keeps its place in the south-west.
   - Its door opens from the oonjal hall, so guests in the formal living never pass it.
   - The altar is on the east wall, straight ahead of the door, so you face east to pray. A north window gives it light.
   - No bath is beside it or above it; the work studio is above.
-- **Entrance foyer:** a shallow entry, 7'-9" × 5'-10½" (46 sq.ft). The main door is in the fourth section of the east
-  wall, facing the steps.
-  - The door now opens onto a brass lamp under the kolam panel on the wall ahead. The old jali screen is gone.
-  - The arch to the family hall is set to the right of the lamp, so the doorway looks at the lamp, not into the hall.
-  - A 4' opening on the right leads to the formal living.
+- **Entrance foyer:** a shallow entry of 46 sq.ft at this stage. Section 20 later folds it into the formal living and
+  moves the main door to the edge of the front court.
 - **Formal living:** 9'-7½" × 13'-1½" (126 sq.ft), down from 203, with a sofa set for five. The 8' sofa stands on the
   pooja's wall with the Tanjore painting above it, and the east window faces the sofa's side between the two peacock
-  reliefs outside. It is still a dead end, off the foyer only.
+  reliefs outside. Since section 20 it is also the room you enter, 172 sq.ft with its entry end.
 - **Family hall:** the TV corner gets its full width back, with the wide jali window onto the sit-out, and the hall
   gains the space behind the foyer. The TV is 3'-11" and still shows from the kitchen's breakfast counter.
 - **No bedroom lobby:** its 26 sq.ft joins the family hall (401 sq.ft in all). The stair and the suite 2 wardrobe door
@@ -425,6 +423,34 @@ a hot-water loop rather than leaving the far baths on their geysers; the upstair
 drain at the terrace's wet wall. The "10 years later" view still shows the wear a house gets without the spec. The
 budget is not re-priced for these.
 
+### 20. Main door at the edge, the formal living as the entrance, a modern home kit
+
+- **Main door:** moved 2'-3" north, to the north corner of the front court, beside the formal living's wall (centre
+  38' from the south wall, was 35'-9"). It is still the 5' double door, facing east down the portico steps.
+- **No foyer:** its 46 sq.ft joins the formal living, so the door opens straight into the room you receive guests in.
+  The formal living is 172 sq.ft with this entry end, against 126 before.
+  - The lamp under the kolam panel moved to the wall ahead of the new door, so it is still the first thing you see.
+  - The 4' arch to the family hall moved to the west end of that wall, off the door's line.
+  - The 4' opening between the old foyer and the formal living is gone: the wall above is now carried by a 5'-3" beam.
+  - On the court, the kolam moved with the door and the shoe cabinet moved to the wall south of it.
+- **TV in the formal living:** a 4'-5" TV unit with a soundbar on the court-side wall, facing the sofa about 7' away,
+  clear of the window onto the court. The two armchairs moved to the ends of the rug, facing each other.
+- **Modern home kit** (in the Household items layer):
+  - a video doorbell beside the main door, with its door phone screen inside;
+  - a smart speaker on the formal living's console and an air purifier by the sofa;
+  - ceiling Wi-Fi access points in the family hall and the upper lounge;
+  - a robot vacuum and its dock in the family hall, by the bookshelf;
+  - smoke detectors in the kitchen, the family hall and the upper lounge, and an LPG detector low on the kitchen wall
+    by the hob;
+  - a dishwasher under the counter beside the sink, and a microwave oven on the counter;
+  - four CCTV cameras on the corners of the house, front and back;
+  - an EV charger in the car shed.
+  These sit on top of what was already there: ceiling fans, split ACs, the inverter, the RO purifier, the washing
+  machines and dryer, the geysers and the roof solar heater and panels. The budget is not re-priced for them.
+- **What the simulations say:** heat, rain, air, water and damp are unchanged (0 issues each); the family hall is still
+  the one item left by design. The formal living is now crossed 15 times a day (it was 1, and the foyer took 16), and
+  each person walks 0 to 45 ft more a day in the model, which measures room centre to room centre.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
@@ -459,8 +485,11 @@ The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
 - **Bedrooms and the stair open off the family hall.** With no lobby between, the bedroom doors open straight off the hall, and anyone going upstairs crosses the end of the hall.
 - **A smaller formal living.** It loses 77 sq.ft to give the pooja the north-east corner: fine for five guests, tight for
   a large gathering, which can spill into the family hall.
-- **A side view from the doorway.** The wide door and arch overlap by 1'-3", so an open main door shows part of the corner
-  of the family hall by the oonjal hall, past the lamp. The TV corner stays out of sight.
+- **You walk in through the guest room.** The main door opens straight into the formal living, so family coming home,
+  school bags and deliveries pass the guests' sitting area (15 crossings a day in the day-in-life sim, against 1 when
+  it was a dead end off the foyer). The walk line keeps to its entry end, past the lamp, clear of the sofa set.
+- **A side view from the doorway.** The door and the family hall arch overlap by 1'-10", so an open main door shows a
+  slice of the family hall past the lamp. The TV corner stays out of sight.
 
 - **Less wardrobe in the master suite.** 9'-7" of full-height wardrobes against 17' before. Lofts above them make up
   some of it.
@@ -503,8 +532,8 @@ Rooms that changed against the compact (sq.ft):
 | Suite 2 Bath | 73, seat shower, no tub, basins outside | 108, 4 divisions |
 | Family Hall (round the courtyard) | 401 | 251 |
 | Pooja | 71, in the north-east corner | 37 |
-| Formal Living | 126 | 203 |
-| Sit-out & Portico · Foyer | 171 · 46 | 110 · 49 |
+| Formal Living (with its entry end, the old foyer) | 172 | 203 + foyer 49 |
+| Sit-out & Portico | 171 | 110 |
 | Kitchen (south-east, one room) | 18'-9" × 7'-10½" · 148 | open 106 + closed 72 |
 | Dining | 18'-10½" × 8'-0" · 151 | 207 |
 | Store · Utility · Wash Area | 47 · 36 · 37 | 37 · 46 · — |
@@ -545,7 +574,7 @@ the tiled roof and the car shed, adds about ₹16–21 L to the previous lite.
 
 **Chettinad finish, extra:** about ₹4–8 L, not in the totals above. That covers:
 
-- Athangudi tiles for the sit-out, foyer and pooja;
+- Athangudi tiles for the sit-out, the formal living's entry end and the pooja;
 - an artist for the ten wall paintings;
 - the six cast-and-painted reliefs and the elephant pair.
 
@@ -589,6 +618,9 @@ still prices the layout before the courtyard round: the guest bedroom, the skyli
 - **Heavy south-west on the roof.** The stair cabin and the service room, with the tanks on top, make the house
   highest in the south-west.
 - **Bedroom 3** is in the west, good for children or study. Its bed sleeps head-to-south, like every bed in the house.
+- **Main door on the east,** in the north corner of the front court. It spans the 3rd and 4th of the nine sections of
+  the east wall counted from the north-east (Jayanta and Mahendra), both counted as good, and opens straight into the
+  formal living. A strict reading prefers a door wholly in one section; the old centred door sat wholly in the 4th.
 - **Tulsi maadam** is outdoors in the east.
 - **Outside bath:** in the plot's north-west, the Vastu-preferred place for a toilet, now beside the house.
 - **Outer utilities:** fire (kitchen yard, adupu, cylinders) in the south-east and south; water out, toilets and
@@ -612,7 +644,7 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Street](assets/images/compact-duplex-lite-day-street.png) | ![Back](assets/images/compact-duplex-lite-day-back.png) |
 | **Sit-out and portico: Athangudi floor, kolam, pillars, elephants at the steps** | **Peacock reliefs and the Tanjore painting** |
 | ![Entrance](assets/images/compact-duplex-lite-detail-entrance.png) | ![Peacocks](assets/images/compact-duplex-lite-detail-paintings-living.png) |
-| **Pooja in the north-east corner, the foyer and the formal living** | **The long work studio** |
+| **Pooja in the north-east corner, the foyer and the formal living (before section 20)** | **The long work studio** |
 | ![Pooja](assets/images/compact-duplex-lite-detail-pooja.png) | ![Work studio](assets/images/compact-duplex-lite-detail-work-studio.png) |
 | **Courtyard in the family hall, the TV corner open to the dining** | **Oonjal hall** |
 | ![Courtyard](assets/images/compact-duplex-lite-detail-courtyard.png) | ![Oonjal hall](assets/images/compact-duplex-lite-detail-oonjal-hall.png) |
@@ -620,7 +652,7 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Paintings](assets/images/compact-duplex-lite-detail-paintings-family.png) | ![Kitchen and dining](assets/images/compact-duplex-lite-detail-kitchen.png) |
 | **Inside stair on the south side** | **Outside bath (old picture, from before it moved in beside the house)** |
 | ![Stair](assets/images/compact-duplex-lite-detail-stair.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
-| **Through the main door: the lamp and the kolam panel, the arch to the right** | **Old picture: the dish wash on the thinnai, now moved to the kitchen yard** |
+| **Old picture: through the centred main door, before it moved to the edge** | **Old picture: the dish wash on the thinnai, now moved to the kitchen yard** |
 | ![Foyer](assets/images/compact-duplex-lite-detail-foyer.png) | ![Outside wash](assets/images/compact-duplex-lite-detail-outside-wash.png) |
 | **Master suite: bedroom, dressing room, bath, the stair open to the lounge** | **Master bedroom: the thinnai under the west window** |
 | ![Master suite](assets/images/compact-duplex-lite-detail-master-suite.png) | ![Window seat](assets/images/compact-duplex-lite-detail-window-seat.png) |
@@ -698,7 +730,11 @@ Printing notes:
   - every door onto the studio terrace and its handwash are under the covered walk, and no planter blocks it;
   - the oonjal hall opens to the family hall by an opening at least 8' wide and holds the oonjal;
   - the pooja opens off the oonjal hall only, in the north-east, with its altar on the east wall;
-  - the main door is at least 5' wide and its arch to the family hall at least 4', off the door's centre line;
+  - the main door sits at the north corner of the front court, within the 3rd and 4th sections of the east wall, and opens
+    straight into the formal living, which opens only onto the front court and the family hall; there is no foyer;
+  - the main door is at least 5' wide and its arch to the family hall at least 4', off the door's centre line, with the
+    lamp in line with the door and room to step in before it;
+  - the formal living has a TV facing its sofa;
   - the thinnai holds only its pillars, and the service door opens onto the thinnai; the kitchen yard lies south of it on the ground, with a jali across its front, a lean-to over the dish counter and
     cleaning trough.
 - **Stair:**

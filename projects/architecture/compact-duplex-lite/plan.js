@@ -25,6 +25,8 @@
 // basins out in the dressing lobby. The foyer became a shallow entry with its arch to the family hall offset from the door. The
 // bedroom lobby went into the family hall. Then the main door grew to 5' and its arch to 4', so furniture goes in
 // easily; the thinnai went plain, with an outside wash at its kitchen end.
+// Then the entrance moved to the edge: the main door went to the north corner of the front court, beside the formal
+// living's wall, and the foyer became part of the formal living, so you walk straight into the guest room.
 // Then the 10-year round (PLAN-10-YEARS.md): the roof funnel became a raised glass skylight with open, meshed sides; the
 // outside wash left the thinnai for a walled kitchen yard on the south side, behind a jali; bedroom 3 got its own door
 // off the family hall; a covered walk crosses the studio terrace to the upstairs toilets and the studio.
@@ -110,24 +112,19 @@ export const ROOMS = [
     notes: ['The whole front court, roofed by the balcony and the tiled eave: seating at the south end, three timber pillars',
       'Steps down to the front walk, a pair of elephant statues on either side under the tiled eave',
       'Footwear stays here: shoe cabinet beside the main door; the car stands in the car shed on the forecourt'] },
-  { id: 'foyer', name: 'Entrance Foyer', level: 0, group: 'Arrival', floor: 'athangudi',
-    rects: [[33, 31, 41.25, 37.5]], label: [38.6, 35.6], labelW: 4.2,
-    notes: ['The only front door. It opens onto a lamp under a kolam panel on the wall ahead',
-      'A 5\' double door, wide enough to carry furniture in, with a 4\' arch on to the family hall to the right of the lamp',
-      'A 4\' opening on the right into the formal living'] },
 
   // ---- Living --------------------------------------------------------------
   { id: 'hall', name: 'Formal Living', local: 'வரவேற்பறை', level: 0, group: 'Living', floor: 'oxide',
-    rects: [[41.25, 32.25, 51.5, 46]], label: [46.4, 35.4], labelScale: 0.95,
-    notes: ['Guest living off the foyer only, through a 4\' opening',
-      'A dead end by design: no door to the family hall, stairs, pooja or bedrooms',
-      'Sofa set for five; windows east and onto the front court'] },
+    rects: [[41.25, 32.25, 51.5, 46], [33, 31, 41.25, 37.5]], label: [46.4, 35.4], labelScale: 0.95,
+    notes: ['The room you enter: the main door, in the north corner of the front court, opens straight into it',
+      'The old foyer is now its entry end: a lamp under a kolam panel ahead of the door, a 4\' arch on to the family hall beside it',
+      'TV wall on the court side facing the sofa set; smart speaker, air purifier, video door phone; windows east and onto the court'] },
   // Family hall: a ring round the open-to-sky courtyard, and the TV corner at the front, open to the dining.
   { id: 'family', name: 'Family Hall', local: 'கூடம்', level: 0, group: 'Living', floor: 'oxide',
     rects: [[19.5, 25.5, 33, 37.5], [15.5, 21.125, 19.5, 29], [33, 25.5, 41.25, 31], [19.5, 13.75, 41.25, 17.5], [19.5, 17.5, 25, 25.5], [33, 17.5, 41.25, 25.5]],
     label: [29.0, 27.3], labelW: 7,
     notes: ['The heart of the house, wrapped round the courtyard (nadumuttam) at the centre',
-      'TV on the foyer wall, facing the dining: seen from the kitchen\'s breakfast counter across the dining',
+      'TV on the formal living\'s wall, facing the dining: seen from the kitchen\'s breakfast counter across the dining',
       'A 9\' opening to the oonjal hall; the stair, the suite 2 wardrobe and the guest lobby open straight off it'] },
   { id: 'courtyard', name: 'Courtyard', local: 'நடு முற்றம்', level: 0, group: 'Living', outdoor: true, floor: 'pebble',
     rects: [[25, 17.5, 33, 25.5]], label: [29.0, 24.5], labelW: 5,
@@ -316,7 +313,7 @@ export const ROOMS = [
     rects: [[19.5, 25.5, 41.25, 37.5], [19.5, 13.75, 41.25, 17.5], [19.5, 17.5, 25, 25.5], [33, 17.5, 41.25, 25.5], [15.5, 21.125, 19.5, 29]], label: [29.0, 27.3],
     notes: ['Family lounge and library wrapped round the courtyard void, open to it behind a 3\'-6" MS bar railing, no glass',
       'The stair opens straight into it, no lobby; doors to the master suite, the game room, the balcony and the studio terrace',
-      'Above the family hall and the foyer'] },
+      'Above the family hall and the formal living\'s entry end'] },
   { id: 'ots', name: 'Courtyard Void', local: 'நடு முற்றம்', level: 1, group: 'Circulation', outdoor: true, void: true, floor: 'pebble',
     rects: [[25, 17.5, 33, 25.5]], floorRects: [], label: [29.0, 21.5], labelW: 5,
     notes: ['The ground-floor courtyard open on up to the roof skylight', 'Bar railing, no glass; daylight from the full 8\' × 8\' of sky'] },
@@ -388,6 +385,7 @@ export const ROOMS = [
 export const BEAMS = [
   { level: 1, axis: 'h', c: 12.625, a: 14.125, b: 19.5 },    // bedroom | dressing room, over suite 2's wardrobe
   { level: 2, axis: 'v', c: 19.5, a: 21.125, b: 29 },        // service room's east wall, over the lounge by the stair
+  { level: 1, axis: 'v', c: 41.25, a: 32.25, b: 37.5 },      // lounge | studio wall, over the formal living's open entry end (old foyer wall)
 ];
 // Room pairs with no masonry wall between them (open plan, glass, open terrace).
 export const OPEN = [['courtyard', 'family'], ['ots', 'lounge']];
@@ -408,9 +406,8 @@ export const EXTRA_COLUMNS = [[14.125, 21.125]];   // on the master bath's back 
 // into: room the leaf swings into. hinge: 'a' = low-coordinate jamb, 'b' = high.
 export const DOORS = [
   // ── Ground floor: only two doors lead outside — the main door and the service door ──
-  { level: 0, x: 35.75, y: 37.5, w: 5, type: 'double', into: 'foyer', name: 'Main door' },
-  { level: 0, x: 39, y: 31, w: 4, type: 'arch' },                       // foyer → family hall, to the right of the lamp
-  { level: 0, x: 41.25, y: 34.875, w: 4, type: 'arch' },                // foyer → formal living
+  { level: 0, x: 38, y: 37.5, w: 5, type: 'double', into: 'hall', name: 'Main door' },   // north corner of the front court
+  { level: 0, x: 35.375, y: 31, w: 4, type: 'arch' },                   // formal living's entry end → family hall, left of the lamp
   { level: 0, x: 41.25, y: 23.75, w: 9, type: 'opening' },              // family hall ↔ oonjal hall: one hall on a beam
   { level: 0, x: 54.5, y: 32.25, w: 3, type: 'double', into: 'pooja' }, // oonjal hall → pooja, facing the altar
   { level: 0, x: 15.5, y: 27.0, w: 3, type: 'arch' },                   // family hall → stair foot
@@ -577,19 +574,20 @@ export const FURNITURE = [
   { level: 0, t: 'armchair', x: 21.9, y: 41.6, rot: 160 }, { level: 0, t: 'armchair', x: 27.1, y: 41.6, rot: 200 },
   { level: 0, t: 'roundTable', x: 24.5, y: 39.6, r: 0.9, h: 1.6 },
   { level: 0, t: 'plant', x: 20.4, y: 45.3, s: 0.9 }, { level: 0, t: 'plant', x: 40.4, y: 45.3, s: 0.9 },
-  { level: 0, t: 'shoeCabinet', x: 39.7, y: 38.6, w: 2.8 },
-  { level: 0, t: 'nilavilakku', x: 35.75, y: 32.0 },                    // foyer: the first thing through the door
+  { level: 0, t: 'shoeCabinet', x: 33.9, y: 38.6, w: 2.8 },
+  { level: 0, t: 'nilavilakku', x: 39.4, y: 32.0 },                     // entry end of the formal living: the first thing through the door
 
   // Formal living
   { level: 0, t: 'sofa', x: 49.7, y: 39.5, w: 8, rot: 270 },            // on the pooja's wall, facing the room
-  { level: 0, t: 'armchair', x: 43.2, y: 38.8, rot: 90 }, { level: 0, t: 'armchair', x: 43.2, y: 42.0, rot: 90 },
+  { level: 0, t: 'tvUnit', x: 42.3, y: 40.0, w: 4.4, rot: 90, soundbar: true },   // TV wall on the court side, facing the sofa
+  { level: 0, t: 'armchair', x: 46.3, y: 36.0, rot: 0 }, { level: 0, t: 'armchair', x: 46.3, y: 44.4, rot: 180 },
   { level: 0, t: 'roundTable', x: 46.3, y: 40.2, r: 1.3, h: 1.3 },
   { level: 0, t: 'rug', x: 46.4, y: 40.2, w: 9, d: 8 },
   { level: 0, t: 'console', x: 46.5, y: 33.1, w: 4 },
   { level: 0, t: 'uruli', x: 49.9, y: 44.6 },
   { level: 0, t: 'plant', x: 42.6, y: 44.6, s: 1.0 },
 
-  // Family hall: TV corner at the front, the TV on the foyer wall facing the dining and the kitchen counter beyond it,
+  // Family hall: TV corner at the front, the TV on the formal living's wall facing the dining and the kitchen counter beyond it,
   // the sofa's back to the dining; the ring round the courtyard: timber pillars at its corners, an uruli, a bookshelf
   { level: 0, t: 'tvUnit', x: 31.95, y: 33.5, w: 3.9, rot: 270 },
   { level: 0, t: 'sofa', x: 23.2, y: 33.5, w: 5.5, rot: 90 },
@@ -706,12 +704,12 @@ export const FURNITURE = [
 
   // ── Chettinad art ──
   // Kolam on the floor: at the main door, and in front of the pooja door
-  { level: 0, t: 'kolam', x: 35.75, y: 40.2, r: 1.5 },
+  { level: 0, t: 'kolam', x: 38.0, y: 40.2, r: 1.5 },
   { level: 0, t: 'kolam', x: 54.5, y: 30.4, r: 1.0 },
   // A pair of elephant statues on pedestals either side of the portico steps, under the tiled eave, facing the gate
   yard({ t: 'elephant', x: 29.4, y: 48.5 }), yard({ t: 'elephant', x: 39.6, y: 48.5 }),
   // Paintings (mural: w × h at y0 above the floor, back on the wall face; rot = the way it faces)
-  { level: 0, t: 'mural', art: 'kolam', x: 35.75, y: 31.3, w: 2.4, h: 2.4, y0: 4.0 },                // foyer, ahead of the main door, over the lamp
+  { level: 0, t: 'mural', art: 'kolam', x: 39.4, y: 31.3, w: 2.4, h: 2.4, y0: 4.0 },                 // entry end, ahead of the main door, over the lamp
   { level: 0, t: 'mural', art: 'tanjore', x: 51.2, y: 39.5, w: 3.2, h: 3.6, y0: 3.6, rot: 270 },                // formal living, above the sofa
   { level: 0, t: 'mural', art: 'chettinad', x: 19.8, y: 17.4, w: 5, h: 3.2, y0: 4.2, rot: 90 },         // family hall, south wall
   { level: 0, t: 'mural', art: 'chettinad', x: 47.4, y: 18.8, w: 4, h: 2.6, y0: 4.2 },                 // oonjal hall, behind the swing
@@ -1168,7 +1166,7 @@ export const SITE = (() => {
       [40.875, -6, 57.875, -6, 17, 5.6], [75, -0.375, 75, 46.375, 46.75, 17.1]],   // [ax, ay, bx, by, length, extension]
     north: [76, 52.5],
     frame: { whole: [-9, -6, 64, 53], plan: [-19, -14, 72, 57.5] },     // camera framing: street view, plan views
-    lamps: ['hall', 'family', 'dining', 'kitchen', 'foyer', 'sitout', 'oonjal', 'pooja', 'bed2_bed', 'bed3_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
+    lamps: ['hall', 'family', 'dining', 'kitchen', 'sitout', 'oonjal', 'pooja', 'bed2_bed', 'bed3_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
   };
 })();
 
@@ -1208,6 +1206,17 @@ export const HOUSEHOLD = (() => {
     out({ t: 'twoWheeler', x: 6.6, y: 58 }), out({ t: 'cycle', x: 13.6, y: 58 }),
     { level: 2, lift: 10.6, lived: true, t: 'dthDish', x: 1.6, y: 9.5, rot: 270 },
     L1({ t: 'plant', x: 20.4, y: 38.4, s: 0.9 }), L1({ t: 'plant', x: 40.3, y: 38.4, s: 0.9 }),
+    // modern home kit: a video doorbell at the main door with its screen inside, Wi-Fi on the ceilings, a robot vacuum,
+    // smoke detectors and an LPG detector, a dishwasher and a microwave in the kitchen, CCTV on the corners, an EV charger
+    L0({ t: 'videoDoorbell', x: 35.0, y: 37.95, room: 'sitout' }), L0({ t: 'doorPhone', x: 34.6, y: 37.075, rot: 180, room: 'hall' }),
+    L0({ t: 'smartSpeaker', x: 47.7, y: 33.1, lift: 2.72, room: 'hall' }), L0({ t: 'airPurifier', x: 50.6, y: 33.4, room: 'hall' }),
+    L0({ t: 'wifiAP', x: 36.5, y: 15.6, room: 'family' }), L1({ t: 'wifiAP', x: 36.0, y: 31.5, room: 'lounge' }),
+    L0({ t: 'robotVacuum', dock: true, x: 33.6, y: 14.15, room: 'family' }), L0({ t: 'robotVacuum', x: 35.6, y: 15.4, room: 'family' }),
+    L0({ t: 'smokeDetector', x: 9.75, y: 41.5, room: 'kitchen' }), L0({ t: 'smokeDetector', x: 28.0, y: 29.5, room: 'family' }),
+    L1({ t: 'smokeDetector', x: 26.0, y: 29.5, room: 'lounge' }), L0({ t: 'gasDetector', x: 0.44, y: 43.0, rot: 90, room: 'kitchen' }),
+    L0({ t: 'dishwasher', x: 13.6, y: 43.7, rot: 180, room: 'kitchen' }), L0({ t: 'microwave', x: 8.6, y: 44.9, rot: 180, lift: 2.94, room: 'kitchen' }),
+    ...[[1.0, 46.5, 0], [56.5, 46.5, 0], [1.0, -0.5, 180], [56.5, -0.5, 180]].map(([x, y, rot]) => L0({ t: 'cctv', x, y, rot })),
+    out({ t: 'evCharger', x: 15.0, y: 66, rot: 270 }),
   ];
   // curtains on every window of the rooms people live in, on the room side of the wall
   for (const w of WINDOWS) {
@@ -1233,7 +1242,7 @@ export const AGED = [
   { level: 0, aged: true, t: 'newspapers', x: 21.2, y: 36.7 },
   { level: 0, aged: true, t: 'schoolBag', x: 28.3, y: 1.0 }, { level: 0, aged: true, t: 'schoolBag', x: 12.1, y: 36.7, rot: 30 },
   { level: 0, aged: true, t: 'suitcase', x: 32.1, y: 8.25, lift: 7.5 }, { level: 0, aged: true, t: 'suitcase', x: 9.1, y: 11.33, lift: 6.5, rot: 180 },
-  { level: 0, aged: true, t: 'shoePile', x: 38.6, y: 38.5 },
+  { level: 0, aged: true, t: 'shoePile', x: 32.0, y: 38.5 },
   { level: 0, aged: true, t: 'boxes', x: -6.6, y: 95.6 }, { level: 0, aged: true, t: 'boxes', x: -14.6, y: 106.2, rot: 90 },
   { level: 1, aged: true, t: 'clothesPile', x: 15.2, y: 2, lift: 1.3 },
   { level: 0, aged: true, t: 'airCooler', x: 2.2, y: 92.9, rot: 180 },

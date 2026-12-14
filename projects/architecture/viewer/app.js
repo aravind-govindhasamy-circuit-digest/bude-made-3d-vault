@@ -535,9 +535,10 @@ const F = {
     const a = box(g, w, 0.025, d, 0, 0.005, 0, M.rugBorder), b = box(g, w - 0.5, 0.03, d - 0.5, 0, 0.005, 0, M.rug);
     for (const m of [a, b]) { m.castShadow = false; m.userData.rug = true; }
   },
-  tvUnit(g, { w = 7 }) {
+  tvUnit(g, { w = 7, soundbar = false }) {
     rbox(g, w, 1.5, 1.5, 0.05, 0, 0.2, 0, M.woodDark);
     tall(g, w * 0.72, 2.9, 0.12, 0, 3.0, -0.62, M.screen);
+    if (soundbar) rbox(g, w * 0.6, 0.25, 0.35, 0.05, 0, 1.72, -0.1, M.screen);
   },
   wardrobe(g, { len, d = 2, h = 7.5 }) {
     tall(g, len, h, d, 0, 0, 0, M.woodDark);
@@ -1050,6 +1051,22 @@ const F = {
   chestFreezer(g) { rbox(g, 3.6, 2.8, 2.2, 0.08, 0, 0, 0, M.porcelain); box(g, 3.2, 0.05, 0.08, 0, 2.6, 1.1, M.screen); },
   wallClock(g, { y0 = 6.6 }) { add(g, cached('clock', () => new THREE.CylinderGeometry(0.5, 0.5, 0.08, 24).rotateX(Math.PI / 2)), M.porcelain, 0, y0, 0); },
   inverter(g) { box(g, 1.3, 0.9, 0.8, 0, 0, 0, M.screen); box(g, 1.2, 1.5, 0.6, 0, 0.9, 0, M.porcelain); },
+  // ---- modern home kit: smart and safety devices (wall-hung pieces have their back at z = -depth / 2) ----
+  videoDoorbell(g, { y0 = 4.5 }) { tall(g, 0.25, 0.55, 0.12, 0, y0, 0, M.screen); cyl(g, 0.06, 0.06, 0.02, 0, y0 + 0.4, 0.06, M.glass, 12); },
+  doorPhone(g, { y0 = 4.5 }) { tall(g, 0.75, 0.55, 0.1, 0, y0, 0, M.porcelain); tall(g, 0.6, 0.4, 0.02, 0, y0 + 0.08, 0.05, M.screen); },
+  smartSpeaker(g) { cyl(g, 0.22, 0.22, 0.5, 0, 0, 0, M.fabricDark, 18); cyl(g, 0.23, 0.23, 0.04, 0, 0.5, 0, M.screen, 18); },
+  airPurifier(g) { rbox(g, 1.0, 2.0, 1.0, 0.15, 0, 0, 0, M.porcelain); cyl(g, 0.35, 0.35, 0.03, 0, 2.0, 0, M.screen, 18); },
+  wifiAP(g) { cyl(g, 0.35, 0.4, 0.12, 0, WALL_H - 0.12, 0, M.porcelain, 20); },
+  smokeDetector(g) { cyl(g, 0.22, 0.25, 0.15, 0, WALL_H - 0.15, 0, M.porcelain, 16); },
+  gasDetector(g, { y0 = 1.0 }) { tall(g, 0.4, 0.55, 0.12, 0, y0, 0, M.porcelain); },
+  robotVacuum(g, { dock = false }) {
+    if (dock) { rbox(g, 1.0, 0.35, 0.3, 0.05, 0, 0, 0, M.screen); return; }
+    cyl(g, 0.55, 0.55, 0.3, 0, 0, 0, M.screen, 24); cyl(g, 0.15, 0.15, 0.06, 0, 0.3, -0.2, M.metal, 12);
+  },
+  dishwasher(g) { box(g, 1.95, 2.55, 0.08, 0, 0.15, 0, M.metal); box(g, 1.4, 0.06, 0.08, 0, 2.45, 0.06, M.screen); },
+  microwave(g) { rbox(g, 1.7, 1.0, 1.3, 0.04, 0, 0, 0, M.metal); box(g, 1.1, 0.7, 0.02, -0.2, 0.15, 0.66, M.screen); },
+  cctv(g, { y0 = 9 }) { box(g, 0.2, 0.3, 0.2, 0, y0, -0.15, M.porcelain); box(g, 0.28, 0.28, 0.6, 0, y0 - 0.3, 0.2, M.porcelain); box(g, 0.2, 0.2, 0.02, 0, y0 - 0.26, 0.51, M.screen); },
+  evCharger(g) { rbox(g, 0.9, 4.2, 0.6, 0.08, 0, 0, 0, M.porcelain); box(g, 0.5, 0.35, 0.02, 0, 3.2, 0.31, M.screen); cyl(g, 0.12, 0.12, 0.15, 0, 2.3, 0.35, M.screen, 10); },
   bucket(g) {
     cyl(g, 0.48, 0.38, 1.0, 0, 0, 0, M.play, 18);
     cyl(g, 0.4, 0.4, 0.02, 0, 0.92, 0, M.water, 18);

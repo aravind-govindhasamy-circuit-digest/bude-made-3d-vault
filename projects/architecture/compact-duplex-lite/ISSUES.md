@@ -23,7 +23,7 @@ No issues found.
 
 ## Airflow (0)
 
-- Cross breeze in the summer wind: Entrance Foyer, Formal Living, Family Hall, Oonjal Hall, Dining, Kitchen, Bedroom 2, Bedroom 3, Worker Room, Worker Kitchen, Shop · Street Window, Master Bedroom, Upper Lounge, Work Studio, Game & Theatre. A rule of thumb from which way each opening faces, not a CFD model.
+- Cross breeze in the summer wind: Formal Living, Family Hall, Oonjal Hall, Dining, Kitchen, Bedroom 2, Bedroom 3, Worker Room, Worker Kitchen, Shop · Street Window, Master Bedroom, Upper Lounge, Work Studio, Game & Theatre. A rule of thumb from which way each opening faces, not a CFD model.
 
 No issues found.
 
@@ -42,7 +42,7 @@ No issues found.
 
 - Kitchen at its busiest: 2 people at 5:50 am. Dining: 6 at 8:15 pm, 8 seats.
 - Most baths running at once: 2 at 7:00 am, about 16 L a minute off the roof tanks.
-- Walking inside the plot in a day: Grandfather 241 m; Grandmother 265 m; Father 300 m, 6 flights; Mother 344 m, 6 flights; Son (12) 185 m, 2 flights; Daughter (15) 186 m, 4 flights.
+- Walking inside the plot in a day: Grandfather 252 m; Grandmother 272 m; Father 307 m, 6 flights; Mother 344 m, 6 flights; Son (12) 199 m, 2 flights; Daughter (15) 193 m, 4 flights.
 - Busiest rooms to walk through: Family Hall (57), Dining (33), Upper Lounge (20), Stairwell (18).
 
 1. **Family Hall is walked through 57 times a day.** It is the hub between the bedrooms, the kitchen, the stair and the front door, so whoever is watching TV is crossed all day; the floor there wears first. *Fix:* Keep the walk line between the doors free of furniture and rugs, and give that strip a hard-wearing floor. *Left by design:* the courtyard hall is meant to be the hub of the house. Its walk lines are kept clear of furniture and rugs, and the red-oxide floor is re-polished along them when it dulls (in the maintenance calendar).

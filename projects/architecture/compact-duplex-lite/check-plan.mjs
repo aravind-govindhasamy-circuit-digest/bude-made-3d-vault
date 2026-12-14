@@ -71,7 +71,7 @@ for (const [bed, wr, bath] of [['master_bed', 'master_wardrobe', 'master_bath'],
   assert.ok(P.access(wr).includes(bath), `${wr} has no door to ${bath}`);
 }
 
-// 6. Reachability: the house from the foyer (the open ground joins the house's outdoor ground-floor spaces); the
+// 6. Reachability: the house from the formal living (the room the main door opens into) (the open ground joins the house's outdoor ground-floor spaces); the
 // outbuilding from its own outside doors.
 const garden = house.filter(r => r.level === 0 && r.outdoor).map(r => r.id);
 const next = id => garden.includes(id) ? [...P.access(id), ...garden] : P.access(id);
@@ -80,24 +80,32 @@ const reach = (from, skip = new Set()) => {
   while (queue.length) for (const n of next(queue.shift())) if (!seen.has(n) && !skip.has(n)) { seen.add(n); queue.push(n); }
   return seen;
 };
-const all = reach('foyer');
-for (const r of house.filter(r => !r.void && !r.noAccess)) assert.ok(all.has(r.id), `${r.id} cannot be reached from the foyer`);
+const all = reach('hall');
+for (const r of house.filter(r => !r.void && !r.noAccess)) assert.ok(all.has(r.id), `${r.id} cannot be reached from the formal living`);
 const annexIn = new Set([...reach('garage'), ...reach('worker_room')]);
 for (const r of ROOMS.filter(r => r.annex === 'outbuilding')) assert.ok(annexIn.has(r.id), `${r.id} cannot be reached in the outbuilding`);
 const outDoorOf = id => P.DOORS.find(d => { const rs = P.doorRooms(d); return rs.includes(id) && (rs.length === 1 || rs.some(r => r !== id && roomById[r].outdoor)); });
 for (const id of ['garage', 'worker_room', 'gate_store', 'wash_store', 'dog_shelter', 'out_bath']) assert.ok(outDoorOf(id), `${id} has no outside door`);
 
-// 7. Entrance: two outside doors to the house only, a small foyer with one door, and no view in from the doorway.
+// 7. Entrance: the outside doors to the house only; the main door, at the edge of the front court, opens straight into the
+// formal living (no separate foyer), and no view into the family hall from the doorway.
 const houseRoom = id => !roomById[id].annex;
 const outside = d => P.doorRooms(d).length < 2 || P.doorRooms(d).some(id => roomById[id].outdoor);
 const outDoors = P.DOORS.filter(d => d.level === 0 && outside(d) && P.doorRooms(d).every(houseRoom)).map(d => d.name);
 assert.deepEqual(outDoors.sort(), ['Laundry door', 'Main door', 'Service door'], `outside doors: ${outDoors}`);
-assert.ok(P.roomArea(roomById.foyer) <= 80, `foyer is ${P.roomArea(roomById.foyer)} sq.ft — not small`);
 const main = P.DOORS.find(d => d.name === 'Main door'), mainSp = P.openingSpan(main);
+assert.ok(!roomById.foyer, 'the foyer is back: the main door should open straight into the formal living');
+assert.deepEqual(P.doorRooms(main).sort(), ['hall', 'sitout'], 'the main door does not lead from the front court into the formal living');
+{ const [, , x1] = P.COURTS.front;   // at the edge: the door's far jamb within 1' of the court's north corner
+  assert.ok(x1 - mainSp.e <= 1, `the main door is not at the edge of the front court (${(x1 - mainSp.e).toFixed(2)}' from its corner)`);
+  // Vastu: the east face in nine padas counted from the north-east; the door stays within padas 3 (Jayanta) and 4 (Mahendra)
+  const pada = x => Math.floor((P.BLOCK[2] - x) / (P.BLOCK[2] / 9)) + 1;
+  assert.ok([pada(mainSp.s), pada(mainSp.e)].every(n => n === 3 || n === 4), `the main door left padas 3-4 (${pada(mainSp.e)}-${pada(mainSp.s)})`); }
 // Furniture goes in easily: a 5' door and a 4' arch on to the family hall. The arch stays off the door's centre line, so
-// the doorway looks at the lamp on the foyer's wall.
-{ const on = P.DOORS.filter(d => d !== main && P.doorRooms(d).includes('foyer') && P.doorRooms(d).includes('family'));
-  assert.equal(on.length, 1, 'the foyer must have one way on to the family hall');
+// the doorway looks at the lamp on the wall ahead.
+{ const on = P.DOORS.filter(d => d !== main && P.doorRooms(d).includes('hall') && P.doorRooms(d).includes('family'));
+  assert.equal(on.length, 1, 'the formal living must have one way on to the family hall');
+  assert.ok(P.FURNITURE.some(f => f.t === 'nilavilakku' && inside(f, 'hall') && Math.abs(f.x - main.x) < main.w / 2), 'no lamp in line with the main door');
   const sp = P.openingSpan(on[0]);
   assert.equal(sp.axis, mainSp.axis, 'the family hall arch does not face the same way as the main door');
   assert.ok(main.w >= 5 && on[0].w >= 4, `main door ${main.w}', its arch ${on[0].w}': too narrow to carry furniture in`);
@@ -119,8 +127,11 @@ assert.ok(P.doorRooms(P.DOORS.find(d => d.name === 'Service door')).includes('th
 
 // 8. Living: formal living leads nowhere private; the pooja opens off the oonjal hall, in the north-east corner, its altar on
 // the east wall; the oonjal hall is one hall with the family hall (a wide opening on a beam); bedroom 3 has its own door off the family hall; dining with the kitchen.
-for (const r of ['stairs', 'bed2_bed', 'bed2_wardrobe', 'family', 'oonjal', 'pooja', 'guest_lobby']) assert.ok(!P.access('hall').includes(r), `formal living opens straight into ${r}`);
-const withoutHall = reach('foyer', new Set(['hall']));
+for (const r of ['stairs', 'bed2_bed', 'bed2_wardrobe', 'oonjal', 'pooja', 'guest_lobby']) assert.ok(!P.access('hall').includes(r), `formal living opens straight into ${r}`);
+assert.deepEqual(P.access('hall').filter(r => r !== 'sitout'), ['family'], 'the formal living should open only onto the front court and the family hall');
+{ const tv = P.FURNITURE.find(f => f.t === 'tvUnit' && inside(f, 'hall')), sofa = P.FURNITURE.find(f => f.t === 'sofa' && inside(f, 'hall'));
+  assert.ok(tv && sofa && tv.rot === (sofa.rot + 180) % 360 && Math.abs(tv.y - sofa.y) < 1.5, 'no TV in the formal living facing its sofa'); }
+const withoutHall = reach('family', new Set(['hall']));
 for (const r of ['master_bed', 'bed2_bed', 'bed3_bed', 'oonjal', 'pooja', 'kitchen', 'studio']) assert.ok(withoutHall.has(r), `${r} is only reachable through the formal living`);
 assert.deepEqual(P.access('bed3_bed').filter(id => !id.startsWith('bed3')), ['family'], 'bedroom 3 must have its own door off the family hall (10-year plan, fix 3)');
 assert.ok(!P.access('bed2_wardrobe').includes('bed3_bed'), 'bedroom 3 still opens off the parents\' dressing lobby');
@@ -419,7 +430,7 @@ for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < 
 // kitchen, the guest lobby, the ground-floor courtyard, the oonjal hall and the roof service room; every duplex room no
 // bigger than in the duplex; each room big enough to work.
 const added = ['out_wash', 'kitchen_garden', 'laundry_court', 'bed3_bed', 'bed3_bath', 'wash', 'mens_bath', 'ladies_bath', 'kitchen', 'guest_lobby', 'courtyard', 'oonjal', 'service_room'];
-const removed = ['porch', 'open_kitchen', 'closed_kitchen', 'roof_solar', 'upper_lobby', 'lobby'];
+const removed = ['porch', 'open_kitchen', 'closed_kitchen', 'roof_solar', 'upper_lobby', 'lobby', 'foyer'];   // the foyer went into the formal living
 const houseIds = M => M.ROOMS.filter(r => !r.annex).map(r => r.id).sort();
 assert.deepEqual(houseIds(P), [...houseIds(D).filter(id => !removed.includes(id)), ...added].sort(), 'the lite house = the duplex rooms − the porch, the two kitchens and the solar deck + bedroom 3, the wash area, the common toilets, the kitchen, the guest lobby, the courtyard, the oonjal hall and the service room');
 // Grown on purpose: the family hall and lounge took the compact's stair and the TV corner, the balcony the game room's
@@ -479,8 +490,8 @@ assert.ok(clear('dining').w >= table.len + 2 * 2.5 && clear('dining').d >= table
 const counterRun = 2, aisle = 3.5;                              // galley: counters both sides, 3'-6" work aisle
 assert.ok(clear('kitchen').d >= 2 * counterRun + aisle, 'kitchen galley aisle under 3\'-6"');
 assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'-6"');
-{ const [, fy0, , fy1] = P.clearRect(roomById.foyer);          // room to step in and turn
-  assert.ok(fy1 - fy0 >= 3.5, 'the foyer is too shallow to step in and turn'); }
+{ const lamp = P.FURNITURE.find(f => f.t === 'nilavilakku' && inside(f, 'hall'));   // room to step in and turn before the lamp
+  assert.ok(main.y - lamp.y >= 3.5, 'the entry end of the formal living is too shallow to step in and turn'); }
 
 // 19. Simulations (10-year plan, M5 and M6): the sun model gives known sun positions, every roof drains to an outlet off
 // the street face, the sums add up, the family's day runs without gaps, and every issue carries a cause and a fix.
