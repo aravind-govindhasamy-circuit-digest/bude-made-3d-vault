@@ -710,7 +710,17 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   assert.ok(['bed2_bed', 'bed2_bath'].every(r => fIn('callButton').some(f => f.room === r)) && V.RUNS.filter(r => r.sys === 'data' && /call (button|chime)/.test(r.label)).length >= 4, 'no cabled call buttons by the parents\' bed and WC, with chimes');
   const bench = fIn('bench').find(f => f.y < 0 && f.x < 10), shade = P.PLANTING.find(t => t.cls !== 'S' && bench && Math.hypot(t.x - bench.x, t.y - bench.y) < 8);
   assert.ok(bench && shade && P.SITE.steps.some(([a, b, c, d, dx, dy]) => dy === -1 && c <= 0 && a >= -5), 'no shaded bench in the west garden with steps down to it from the thinnai');
-  console.log('✓ additions: workshop, smart home, water smarts, solar, parents\' comfort');
+  // 6 storage: shoes and a bench by the carport steps, a loft on every wardrobe, a cupboard under the upper flight, bikes and tools off the car's path
+  const steps = P.SITE.steps.find(([a, b, c, d]) => a === -5.4 && b === 46.375);
+  for (const t of ['shoeCabinet', 'bench']) assert.ok(fIn(t).some(f => f.y > 46.375 && f.y < 48.5 && f.x > steps[2] && f.x - steps[2] < 15), `no ${t} by the steps from the carport`);
+  for (const w of P.FURNITURE.filter(f => f.t === 'wardrobe' && !f.aged)) assert.ok(fIn('loft').some(l => l.level === w.level && l.x === w.x && l.y === w.y && l.len === w.len), `no loft over the wardrobe at ${w.x},${w.y}`);
+  { const c = fIn('cupboard', 'stairs')[0], fl = P.stairPlan(0).flights.find(f => f.h0 > 0);
+    assert.ok(c && c.x - c.d / 2 >= fl.rect[0] && c.x + c.d / 2 <= fl.rect[2] && c.y - c.w / 2 >= fl.rect[1] - 0.3 && c.y + c.w / 2 <= fl.rect[3] + 0.3, 'no cupboard under the upper flight');
+    const under = fl.h0 + (c.x - c.d / 2 - fl.rect[0]) / P.STAIR.tread * P.STAIR.riser - 0.6;
+    assert.ok(c.h <= under + 0.1, `the under-stair cupboard (${c.h}') is taller than the flight above it (${under.toFixed(1)}')`); }
+  const shut = P.DOORS.find(d => d.name === 'Garage shutter');
+  for (const t of ['bikeStand', 'gardenTools']) assert.ok(fIn(t, 'garage').some(f => Math.abs(f.y - shut.y) > shut.w / 2 + 0.5), `no ${t} in the garage clear of the car`);
+  console.log('✓ additions: workshop, smart home, water smarts, solar, parents\' comfort, storage');
 }
 
 // ---- schedule ----

@@ -647,7 +647,7 @@ export const FURNITURE = [
   { level: 0, t: 'rug', x: 54.5, y: 40.6, w: 3.6, d: 3.6 },
 
   // Stair foot: pantry racks under the top landing
-  { level: 0, t: 'racks', x: 13.3, y: 22.125, len: 3.8 },
+  { level: 0, t: 'racks', x: 14.3, y: 22.125, len: 2.4 },   // shortened in item 6 so the under-stair cupboard opens
 
   // Dining (where the car porch was): table for six, basin on the stair wall
   { level: 0, t: 'diningTable', x: 6.6, y: 33.25, len: 6.5, wid: 3 },
@@ -795,6 +795,14 @@ export const FURNITURE = [
   { level: 0, t: 'chime', x: 15.55, y: 27.5, rot: 90 }, { level: 1, t: 'chime', x: 15.55, y: 27.5, rot: 90 },
   yard({ t: 'stones', x: -2.6, y: -8, len: 12, rot: 90 }),
   yard({ t: 'bench', x: 1.2, y: -16.8, w: 5 }),
+  // item 6, storage: a shoe cabinet and a bench under the kitchen window by the steps from the carport, lofts over every
+  // wardrobe, a pull-out cupboard under the upper flight, and a bike stand and garden-tool rack in the garage
+  yard({ t: 'shoeCabinet', x: 11.3, y: 47.0, w: 1.8, d: 1.2 }), yard({ t: 'bench', x: 8.8, y: 47.1, w: 3 }),
+  ...[[0, 50.0, 17.25, 6, 180], [0, 18.125, 9.1, 17, 270], [0, 32.1, 8.25, 4.5, 0], [1, 18.25, 16, 6, 270], [1, 12.8, 13.875, 3.6, 0]]
+    .map(([level, x, y, len, rot]) => ({ level, t: 'loft', x, y, len, rot })),
+  { level: 0, t: 'cupboard', x: 8.9, y: 23.0, w: 3.2, d: 4.8, h: 6.5, rot: 90, room: 'stairs' },
+  { level: 0, t: 'bikeStand', x: 4, y: 94.6, rot: 0 }, { level: 0, t: 'cycle', x: 4, y: 95.3, rot: 90 },
+  { level: 0, t: 'gardenTools', x: 9.3, y: 94.4, rot: 0 },
   { level: 0, t: 'bed', x: -6.45, y: 86, w: 3.5, l: 6.5, rot: 90 },
   { level: 0, t: 'shelves', x: -2.6, y: 93.2, len: 4, rot: 180, d: 1.2 },
   { level: 0, t: 'armchair', x: 0.6, y: 90.2, rot: 240 },

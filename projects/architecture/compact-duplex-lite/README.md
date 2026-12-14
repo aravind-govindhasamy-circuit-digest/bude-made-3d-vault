@@ -557,6 +557,15 @@ jobs.
 - **Shady bench:** a 5' bench under the mango in the west garden, in the house's shadow in the morning and under the
   tree in the afternoon. Steps go down from the thinnai's back end, then a stepping-stone path.
 
+### 28. Storage
+
+- **Shoes by the car:** a shoe cabinet and a bench under the kitchen window, by the steps up from the carport, so
+  shoes come off before the thinnai. The cabinet by the main door stays.
+- **Lofts:** a loft cupboard over every wardrobe, up to the ceiling, for suitcases and seasonal things.
+- **Under the stair:** a 6'-6" pull-out cupboard under the upper flight, opening at the stair foot. The pantry rack
+  there is shortened to clear it.
+- **Garage:** a bike stand with a cycle and a garden-tool rack on the back wall, clear of the car and the shutter.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
