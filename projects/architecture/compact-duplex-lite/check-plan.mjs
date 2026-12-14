@@ -720,7 +720,13 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
     assert.ok(c.h <= under + 0.1, `the under-stair cupboard (${c.h}') is taller than the flight above it (${under.toFixed(1)}')`); }
   const shut = P.DOORS.find(d => d.name === 'Garage shutter');
   for (const t of ['bikeStand', 'gardenTools']) assert.ok(fIn(t, 'garage').some(f => Math.abs(f.y - shut.y) > shut.w / 2 + 0.5), `no ${t} in the garage clear of the car`);
-  console.log('✓ additions: workshop, smart home, water smarts, solar, parents\' comfort, storage');
+  // 7 terrace: the tea corner under the canopy with a socket, grow bags in the sun on a drip line, the pergola seating kept
+  const inCanopy = f => Math.abs(f.x - cnp.x) < cnp.w / 2 && Math.abs(f.y - cnp.y) < cnp.d / 2;
+  assert.ok(['roundTable', 'teaCart'].every(t => fIn(t, 'roof_utility').some(inCanopy)) && fIn('armchair', 'roof_utility').filter(inCanopy).length >= 2 && V.POINTS.some(p => p.label === 'teaCart' && p.circuit), 'no tea corner under the solar canopy with a socket');
+  const bags = fIn('growBag', 'roof_utility');
+  assert.ok(bags.length >= 5 && !bags.some(inCanopy) && bags.every(b => V.SEGMENTS.some(s => s.sys === 'drip' && s.level === 2 && Math.abs(s.a[1] - b.y) < 0.5 && b.x >= Math.min(s.a[0], s.b[0]) - 0.5 && b.x <= Math.max(s.a[0], s.b[0]) + 0.5)), 'the grow bags are shaded or not on a drip line');
+  assert.ok(fIn('pergola', 'roof_garden').length && fIn('sofa', 'roof_garden').length, 'the pergola seating is gone');
+  console.log('✓ additions: workshop, smart home, water smarts, solar, parents\' comfort, storage, terrace');
 }
 
 // ---- schedule ----

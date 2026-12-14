@@ -929,6 +929,11 @@ export const FURNITURE = [
   { level: 2, t: 'rwh', x: 39.4, y: 15.6 },
   // item 4: a raised solar canopy over the open terrace (8 more panels, tilted south) that also shades it
   { level: 2, t: 'solarCanopy', x: 30.3, y: 7.7, w: 15.6, d: 14.6, nx: 2, nz: 4, rot: 180, room: 'roof_utility' },
+  // item 7, terrace life: a tea corner in the canopy's shade, and a row of grow bags in the sun along the east parapet
+  { level: 2, t: 'roundTable', x: 27, y: 9, r: 1.3 },
+  { level: 2, t: 'armchair', x: 24.8, y: 9, rot: 90 }, { level: 2, t: 'armchair', x: 29.2, y: 9, rot: 270 },
+  { level: 2, t: 'teaCart', x: 27, y: 11.8 },
+  ...[21, 23, 25, 27, 29, 31, 33].map((x, i) => ({ level: 2, t: 'growBag', x, y: 36.5, s: i % 2 ? 0.85 : 1 })),
   { level: 2, t: 'pergola', x: 49.4, y: 25.4, w: 11, d: 8 },
   { level: 2, t: 'sofa', x: 49.4, y: 22.9, w: 6.5 },
   { level: 2, t: 'armchair', x: 46.4, y: 27.6, rot: 135 }, { level: 2, t: 'armchair', x: 52.4, y: 27.6, rot: 225 },

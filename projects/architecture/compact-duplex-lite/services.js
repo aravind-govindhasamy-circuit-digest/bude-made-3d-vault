@@ -563,7 +563,7 @@ const APPL = {
   evCharger: [{ k: 'ev', h: 4 }], pumpSet: [{ k: 'pump', h: 2.5 }], speakerTower: [], gameConsole: [], robotVacuum: [{ k: 's6', h: 1, when: f => f.dock }],
   ironBoard: [{ k: 's6', h: 3.5 }], inverter: [], pump: [{ k: 'pumpSmall', h: 1.5 }],
   // item 1: the workshop bench gets a 16 A point and a twin 6 A board over it; the 3D printer rides on the inverter
-  tankController: [{ k: 's6', h: 4.3, back: 0 }], greyPump: [{ k: 'pumpSmall', h: 1.5 }],
+  tankController: [{ k: 's6', h: 4.3, back: 0 }], teaCart: [{ k: 's6', h: 1.5 }], greyPump: [{ k: 'pumpSmall', h: 1.5 }],
   workbench: [{ k: 's16', h: 3.6 }, { k: 's6', n: 2, h: 3.6 }], printer3d: [{ k: 'ups', h: 1.5 }], dustExtractor: [{ k: 's16', h: 1.5 }],
   // item 2: the home server on the inverter; the sliding-gate motor on its own 16 A circuit from the annex DB
   homeServer: [{ k: 'ups', h: 3.6 }], gateMotor: [{ k: 'gate', h: 1.2 }],
@@ -830,6 +830,11 @@ function buildWater() {
   run('drip', [[20, 82.6, 2.0], [20, 82.6, dh], [38.4, 82.6, dh]], 16, 'Drip header, front garden');
   run('drip', [[38.4, 57, dh], [38.4, 94, dh]], 16, 'Drip lateral along the ixora hedge');
   for (const t of P.PLANTING.filter(t => t.x > 38 && t.x < 60 && t.y > 55 && t.y < 95)) run('drip', [[38.4, t.y, dh], [t.x, t.y, dh]], 16, `Drip to the ${t.name.toLowerCase()}`);
+  // drip zone 3: the terrace grow bags, off the boosted header on the terrace floor
+  curTag = 'Drip zone 3, terrace grow bags';
+  const tb = ROOF2 + 0.15, bags = FURNITURE.filter(f => f.t === 'growBag' && f.level === 2);
+  node('timer', 'drip', 20.2, 1.7, ROOF2 + 1.5, 'Smart tap timer, zone 3 (battery, Wi-Fi, with a pressure reducer): terrace grow bags morning and evening');
+  run('drip', [[20.2, 1.7, 24.8], [20.2, 1.7, tb], [20.2, bags[0].y + 0.1, tb], [Math.max(...bags.map(b => b.x)), bags[0].y + 0.1, tb]], 16, 'Drip line to the terrace grow bags (a dripper in each bag)');
   // greywater: a three-way valve on the washers' drain sends wash water to a small tank, and a pump drips it under the west trees
   curTag = 'Greywater reuse';
   node('diverter', 'reuse', 37.5, -0.6, 1, 'Three-way diverter valve on the washers\' drain: garden or sewer (sewer when bleach or nappies are washed)');
@@ -1000,11 +1005,13 @@ export function servicesMarkdown() {
     L.push(`- **Smart home:** ${A.smart}. Smart modules behind all ${sw} switch boards; scenes: "Good night" (everything off but the night lights, gate shut, doors locked), "Leaving" (lights, ACs and geysers off, cameras armed), "Movie" (family hall dimmed), "Wake up" (geysers on 30 minutes before the alarm). A smart lock with a keypad and fingerprint on the main door, ${ml.length} motion lights on the outer walls (${mc.join(', ')}), an automatic sliding gate on its own circuit, and the video doorbell and cameras on the same server. The server, router and Wi-Fi are on the inverter. Small ESP32 nodes do the jobs below (tank levels, leak alarms, garden watering) and report to it over Wi-Fi.`); }
   { const lk = NODES.filter(n => n.kind === 'leak'), m = sys => schedule().filter(s => s.sys === sys).reduce((a, s) => a + s.m, 0);
     const gp = CIRCUITS.find(c => /Greywater pump/.test(c.desc)), tc = CIRCUITS.find(c => c.points.some(id => POINTS.find(p => p.id === id)?.label === 'tankController'));
-    L.push(`- **Water smarts:** a tank controller in the motor room (${tc?.id}) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. ${lk.length} leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Two smart tap timers run ${round(m('drip'), 0)} m of drip line: the kitchen garden at dawn and the front hedge and shrubs in the evening, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (${gp?.id}) drips it under ${GREY_TREES.map(t => t.name.toLowerCase()).join(', ')} through ${round(m('reuse'), 0)} m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.`); }
+    L.push(`- **Water smarts:** a tank controller in the motor room (${tc?.id}) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. ${lk.length} leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Three smart tap timers run ${round(m('drip'), 0)} m of drip line: the kitchen garden at dawn, the front hedge and shrubs in the evening, and the terrace grow bags twice a day, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (${gp?.id}) drips it under ${GREY_TREES.map(t => t.name.toLowerCase()).join(', ')} through ${round(m('reuse'), 0)} m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.`); }
   { const S = A.solar;
     L.push(`- **Rooftop solar:** a raised steel canopy over the open terrace carries ${S.canopyPanels} more panels (${S.panelW} W each), tilted about 10° south, and shades the terrace below it. With the roof array that makes ${solarKw()} kWp on a ${A.inverterVA / 1000} kVA 3-phase hybrid inverter, a ${S.batteryKWh} kWh LFP battery beside it in the utility, and a net meter at the gate. The canopy frame is bonded to E3.`); }
   { const nl = POINTS.filter(p => p.night), cb = FURNITURE.filter(f => f.t === 'callButton');
     L.push(`- **Parents' comfort:** ${nl.length} amber night lights 1' above the floor, each with its own motion sensor, light the way from the parents' bed through the dressing room to their toilet (on ${[...new Set(nl.map(p => p.circuit.id))].join(' and ')}, on the inverter). ${cb.length} call buttons, by the bed and by the WC, are cabled to the home server; a press rings chimes in the family hall and the upper lounge and sends a phone alert. A bench under the mango in the west garden, reached by steps off the thinnai's back end and a stepping-stone path, sits in the house's shadow in the morning and under the mango in the afternoon.`); }
+  { const tc = POINTS.find(p => p.label === 'teaCart');
+    L.push(`- **Terrace:** a tea corner in the solar canopy's shade with a weatherproof 6 A socket for the kettle (${tc?.circuit?.id}), ${FURNITURE.filter(f => f.t === 'growBag').length} grow bags along the east parapet on drip zone 3, and the pergola seating on the terrace garden as before.`); }
   L.push('', '## Assumptions', '');
   L.push(`- Pipes: ${A.pipe}.`);
   L.push('- Supply branches run in wall chases 7\' above each floor and drop to each tap; drains run in the plinth fill on the ground floor and in a sunken slab upstairs.');

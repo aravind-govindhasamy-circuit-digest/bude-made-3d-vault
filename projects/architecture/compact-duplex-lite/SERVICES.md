@@ -36,7 +36,7 @@ A coordinated layout for planning and costing, following common Indian practice 
 | AC refrigerant lines (insulated copper pair) | 12 mm | 55 m |
 | AC condensate drains, 20 mm PVC | 20 mm | 46 m |
 | Kitchen chimney duct, 150 mm | 150 mm | 1 m |
-| Drip irrigation, 16 mm LDPE on smart tap timers | 16 mm | 54 m |
+| Drip irrigation, 16 mm LDPE on smart tap timers | 16 mm | 69 m |
 | Greywater reuse: washing machines to the trees | 40 mm | 3 m |
 | Greywater reuse: washing machines to the trees | 25 mm | 21 m |
 | Greywater reuse: washing machines to the trees | 16 mm | 3 m |
@@ -144,7 +144,7 @@ Incomer: 4-pole 63 A isolator + 4-pole 63 A 30 mA RCCB. Connected load 34,710 W,
 
 ### First-floor DB (upper lounge, above the main DB)
 
-Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 17,190 W, after diversity about 10,314 W. Phases: R 5,690 W, Y 5,740 W, B 5,760 W.
+Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 17,290 W, after diversity about 10,374 W. Phases: R 5,790 W, Y 5,760 W, B 5,740 W.
 
 | Circuit | Phase | What it feeds | Points | Load | Breaker | Cable | Backup |
 |---|---|---|---|---|---|---|---|
@@ -153,13 +153,13 @@ Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 17,190 W, afte
 | F03 | Y | Lights and fans: Work Studio, Game & Theatre | 9 | 540 W (2.3 A) | 10 A MCB | 1.5 mm² | inverter |
 | F04 | B | Lights and fans: Ladies' Bath, Men's Bath, Front Balcony, Porch Terrace, Studio Terrace, Stair Cabin | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
 | F05 | Y | Lights and fans: Service Room, Open Terrace | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
-| F06 | B | Lights and fans: Terrace Garden, Yoga Deck | 2 | 120 W (0.5 A) | 10 A MCB | 1.5 mm² | inverter |
-| F07 | Y | Inverter-backed sockets: wifiAP | 1 | 100 W (0.4 A) | 16 A MCB | 2.5 mm² | inverter |
+| F06 | R | Lights and fans: Terrace Garden, Yoga Deck | 2 | 120 W (0.5 A) | 10 A MCB | 1.5 mm² | inverter |
+| F07 | R | Inverter-backed sockets: wifiAP | 1 | 100 W (0.4 A) | 16 A MCB | 2.5 mm² | inverter |
 | F08 | Y | 6 A sockets: Master Bedroom, Dressing & Walk-in, Master Bath, Stairwell | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
 | F09 | B | 6 A sockets: Upper Lounge, Work Studio, Game & Theatre, Ladies' Bath, Men's Bath | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
 | F10 | Y | 6 A sockets: Stair Cabin, Service Room, Master Bedroom | 7 | 700 W (3 A) | 16 A MCB | 2.5 mm² | — |
-| F11 | R | 6 A sockets: Upper Lounge, Work Studio, Game & Theatre, Master Bedroom | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| F12 | B | 6 A sockets: Work Studio | 1 | 100 W (0.4 A) | 16 A MCB | 2.5 mm² | — |
+| F11 | R | 6 A sockets: Upper Lounge, Work Studio, Game & Theatre, Open Terrace, Master Bedroom | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| F12 | B | 6 A sockets: Master Bedroom, Work Studio | 2 | 200 W (0.9 A) | 16 A MCB | 2.5 mm² | — |
 | F13 | Y | Washing machine, Studio Terrace | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
 | F14 | B | AC, Master Bedroom | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
 | F15 | B | AC, Work Studio | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
@@ -167,7 +167,7 @@ Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 17,190 W, afte
 | F17 | R | Geyser, Master Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
 | F18 | Y | Geyser, Ladies' Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
 | F19 | R | Booster pump, roof | 1 | 550 W (2.4 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
-| F20 | R | Hot-loop pump (timer) | 1 | 120 W (0.5 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
+| F20 | Y | Hot-loop pump (timer) | 1 | 120 W (0.5 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
 
 ### Annex DB (garage)
 
@@ -191,7 +191,7 @@ Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 21,650 W, afte
 | A14 | R | EV charger, 7.2 kW | 1 | 7,200 W (31.3 A) | RCBO 32 A, 30 mA, type A | 10 mm² | — |
 | A15 | B | Sliding-gate motor (with a battery backup board) | 1 | 550 W (2.4 A) | 16 A MCB | 2.5 mm² | — |
 
-Whole house: connected 73,550 W, maximum demand about 44,130 W after diversity. Apply to TNEB for a 3-phase service of about 45 kW.
+Whole house: connected 73,650 W, maximum demand about 44,190 W after diversity. Apply to TNEB for a 3-phase service of about 45 kW.
 
 Inverter-backed circuits draw about 2,365.5 W with LED lights and BLDC fans all on, inside an assumed 10 kVA hybrid inverter.
 
@@ -213,7 +213,7 @@ Solar: 8.4 kWp in two strings (4 kW on the service room roof and 4.4 kW on the t
 | Mains and sub-mains (armoured) | 16 mm² | 36 m |
 | Mains and sub-mains (armoured) | 10 mm² | 15 m |
 | Lighting and fans, 1.5 mm² | 1.5 mm² | 1633 m |
-| 6 A sockets, 2.5 mm² | 2.5 mm² | 944 m |
+| 6 A sockets, 2.5 mm² | 2.5 mm² | 954 m |
 | 16 A power, kitchen, washers | 4 mm² | 72 m |
 | 16 A power, kitchen, washers | 2.5 mm² | 129 m |
 | Air conditioners, 4 mm² | 4 mm² | 89 m |
@@ -281,9 +281,10 @@ All 111 fittings together draw about 1,362.5 W. Circuits are still sized at 60 W
 
 - **Maker workshop** (the old store room, off the garage): A01 Lights and fans, A04 Inverter-backed sockets, A05 6 A sockets, A07 6 A sockets, A09 16 A sockets, all on the annex DB. The bench has a 16 A point for the soldering station and tools and a twin 6 A board; the 3D printer is on the inverter so a print survives a power cut; the dust extractor has its own 16 A point; an exhaust fan by the high window.
 - **Smart home:** smart switch modules (Zigbee, with a manual fallback) behind every switch board; Home Assistant on a Jetson home server in the store, working without the internet. Smart modules behind all 42 switch boards; scenes: "Good night" (everything off but the night lights, gate shut, doors locked), "Leaving" (lights, ACs and geysers off, cameras armed), "Movie" (family hall dimmed), "Wake up" (geysers on 30 minutes before the alarm). A smart lock with a keypad and fingerprint on the main door, 6 motion lights on the outer walls (G08, A03), an automatic sliding gate on its own circuit, and the video doorbell and cameras on the same server. The server, router and Wi-Fi are on the inverter. Small ESP32 nodes do the jobs below (tank levels, leak alarms, garden watering) and report to it over Wi-Fi.
-- **Water smarts:** a tank controller in the motor room (A07) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. 14 leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Two smart tap timers run 54 m of drip line: the kitchen garden at dawn and the front hedge and shrubs in the evening, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (G32) drips it under neem, mango, jamun, guava, sapota, golden shower through 27 m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.
+- **Water smarts:** a tank controller in the motor room (A07) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. 14 leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Three smart tap timers run 69 m of drip line: the kitchen garden at dawn, the front hedge and shrubs in the evening, and the terrace grow bags twice a day, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (G32) drips it under neem, mango, jamun, guava, sapota, golden shower through 27 m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.
 - **Rooftop solar:** a raised steel canopy over the open terrace carries 8 more panels (550 W each), tilted about 10° south, and shades the terrace below it. With the roof array that makes 8.4 kWp on a 10 kVA 3-phase hybrid inverter, a 10 kWh LFP battery beside it in the utility, and a net meter at the gate. The canopy frame is bonded to E3.
 - **Parents' comfort:** 5 amber night lights 1' above the floor, each with its own motion sensor, light the way from the parents' bed through the dressing room to their toilet (on G05 and G06, on the inverter). 2 call buttons, by the bed and by the WC, are cabled to the home server; a press rings chimes in the family hall and the upper lounge and sends a phone alert. A bench under the mango in the west garden, reached by steps off the thinnai's back end and a stepping-stone path, sits in the house's shadow in the morning and under the mango in the afternoon.
+- **Terrace:** a tea corner in the solar canopy's shade with a weatherproof 6 A socket for the kettle (F11), 7 grow bags along the east parapet on drip zone 3, and the pergola seating on the terrace garden as before.
 
 ## Assumptions
 

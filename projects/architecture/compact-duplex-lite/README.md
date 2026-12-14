@@ -566,6 +566,14 @@ jobs.
   there is shortened to clear it.
 - **Garage:** a bike stand with a cycle and a garden-tool rack on the back wall, clear of the car and the shutter.
 
+### 29. Terrace life
+
+- **Pergola:** the terrace garden already had one, with a sofa, two armchairs and planters. It stays as it is.
+- **Tea corner:** a round table, two armchairs and a tea trolley in the solar canopy's shade on the open terrace, with
+  a weatherproof socket for the kettle.
+- **Kitchen garden in grow bags:** seven grow bags in full sun along the east parapet, watered by a drip line on its
+  own smart tap timer (zone 3) off the terrace's boosted water line.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
