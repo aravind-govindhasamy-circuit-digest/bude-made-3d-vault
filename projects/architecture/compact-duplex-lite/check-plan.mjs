@@ -703,7 +703,14 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   assert.ok(!P.FURNITURE.some(f => f.level === 2 && f.t === 'rwh' && Math.abs(f.x - cnp.x) < cnp.w / 2 + 1.2 && Math.abs(f.y - cnp.y) < cnp.d / 2 + 1.2 - 0.5), 'the canopy stands on the rain-water filter');
   assert.ok(V.NODES.filter(n => n.kind === 'pv').length === 2 && V.RUNS.filter(r => r.sys === 'dc' && /PV DC/.test(r.label)).length === 2 && V.NODES.some(n => n.kind === 'battery') && fIn('batteryBank', 'utility').length, 'the solar canopy, its string or the battery is missing');
   assert.ok(V.RUNS.some(r => r.sys === 'earth' && /canopy/.test(r.label)) && V.APPROVALS.some(a => /Net-metering.*kWp/.test(a)) && V.ASSUME.inverterVA >= 8000, 'the canopy is not earthed, or net metering and the inverter are not sized for both arrays');
-  console.log('✓ additions: workshop, smart home, water smarts, solar');
+  // 5 parents' comfort: night lights in each room on the way from their bed to their toilet, call buttons cabled with chimes, a shaded bench reached by steps
+  const night = V.POINTS.filter(p => p.night);
+  for (const r of ['bed2_bed', 'bed2_wardrobe', 'bed2_bath']) assert.ok(night.some(p => p.room === r && p.h - P.FFL < 1.5), `no low night light in ${r}`);
+  assert.ok(night.every(p => p.circuit?.backup), 'the night lights are not on the inverter');
+  assert.ok(['bed2_bed', 'bed2_bath'].every(r => fIn('callButton').some(f => f.room === r)) && V.RUNS.filter(r => r.sys === 'data' && /call (button|chime)/.test(r.label)).length >= 4, 'no cabled call buttons by the parents\' bed and WC, with chimes');
+  const bench = fIn('bench').find(f => f.y < 0 && f.x < 10), shade = P.PLANTING.find(t => t.cls !== 'S' && bench && Math.hypot(t.x - bench.x, t.y - bench.y) < 8);
+  assert.ok(bench && shade && P.SITE.steps.some(([a, b, c, d, dx, dy]) => dy === -1 && c <= 0 && a >= -5), 'no shaded bench in the west garden with steps down to it from the thinnai');
+  console.log('✓ additions: workshop, smart home, water smarts, solar, parents\' comfort');
 }
 
 // ---- schedule ----

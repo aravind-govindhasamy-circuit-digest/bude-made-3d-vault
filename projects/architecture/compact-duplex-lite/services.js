@@ -513,6 +513,7 @@ export const FITTINGS = {
   bollard:   { name: 'LED garden bollard, 7 W, IP65', w: 7, shape: 'bollard' },
   pillar:    { name: 'LED gate pillar light, 9 W, IP65', w: 9, shape: 'pillar' },
   motion:    { name: 'LED wall light with a PIR motion sensor, 10 W, IP65', w: 10, shape: 'disc' },
+  night:     { name: 'Amber LED step light with a PIR sensor, 1.5 W, 1\' above the floor', w: 1.5, shape: 'disc' },
 };
 const fittingFor = (r, cov) => !r ? 'pillar' : !cov ? 'bollard' : r.outdoor ? 'porch'
   : r.floor === 'wet' || /bath|wc|toilet/.test(r.id) ? 'bath'
@@ -621,6 +622,11 @@ function buildWiring() {
   for (const f of FURNITURE.filter(f => f.t === 'motionLight')) {
     const annexSide = f.y > 75;
     pt({ kind: 'light', level: 0, room: null, x: f.x, y: f.y, h: 8.2, db: annexSide ? 'ADB' : 'MDB', motion: true, under: true, fitting: 'motion' });
+  }
+  // item 5: amber night lights on the parents' path to their toilet, on their rooms' own lighting circuits (inverter-backed)
+  for (const f of FURNITURE.filter(f => f.t === 'nightLight')) {
+    const r = roomAt(f.level, f.x, f.y);
+    pt({ kind: 'light', level: f.level, room: r?.id || null, x: f.x, y: f.y, h: floorOf(r) + 0.9, db: dbFor(r, f.level), night: true, fitting: 'night' });
   }
 
   /* ── group the points into circuits, board by board ── */
@@ -786,6 +792,8 @@ function buildWiring() {
     if (f.t === 'cctv') lvTo(f.x, f.y, (f.level === 0 ? FFL + WALL_H - 0.5 : fl + 8), f.level, 'Cat6 (PoE) to a CCTV camera');
     if (f.t === 'videoDoorbell') lvTo(f.x, f.y, fl + 4.5, f.level, 'Cat6 to the video doorbell');
     if (f.t === 'homeServer') lvTo(f.x, f.y, fl + 4.5, f.level, 'Cat6 to the home server (Home Assistant)');
+    if (f.t === 'callButton') lvTo(f.x, f.y, fl + 2.6, f.level, `Alarm cable to the call button, ${r?.name}`);
+    if (f.t === 'chime') lvTo(f.x, f.y, fl + 7, f.level, `Alarm cable to the call chime, ${r?.name}`);
     if (f.t === 'tvUnit' || f.t === 'dthDish') LV_TV.push({ x: f.x, y: f.y, level: f.level, h: f.t === 'dthDish' ? TOPS + 1 : fl + 1.5, room: r?.name, dish: f.t === 'dthDish' });
   }
   const dish = LV_TV.find(t => t.dish);
@@ -995,6 +1003,8 @@ export function servicesMarkdown() {
     L.push(`- **Water smarts:** a tank controller in the motor room (${tc?.id}) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. ${lk.length} leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Two smart tap timers run ${round(m('drip'), 0)} m of drip line: the kitchen garden at dawn and the front hedge and shrubs in the evening, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (${gp?.id}) drips it under ${GREY_TREES.map(t => t.name.toLowerCase()).join(', ')} through ${round(m('reuse'), 0)} m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.`); }
   { const S = A.solar;
     L.push(`- **Rooftop solar:** a raised steel canopy over the open terrace carries ${S.canopyPanels} more panels (${S.panelW} W each), tilted about 10° south, and shades the terrace below it. With the roof array that makes ${solarKw()} kWp on a ${A.inverterVA / 1000} kVA 3-phase hybrid inverter, a ${S.batteryKWh} kWh LFP battery beside it in the utility, and a net meter at the gate. The canopy frame is bonded to E3.`); }
+  { const nl = POINTS.filter(p => p.night), cb = FURNITURE.filter(f => f.t === 'callButton');
+    L.push(`- **Parents' comfort:** ${nl.length} amber night lights 1' above the floor, each with its own motion sensor, light the way from the parents' bed through the dressing room to their toilet (on ${[...new Set(nl.map(p => p.circuit.id))].join(' and ')}, on the inverter). ${cb.length} call buttons, by the bed and by the WC, are cabled to the home server; a press rings chimes in the family hall and the upper lounge and sends a phone alert. A bench under the mango in the west garden, reached by steps off the thinnai's back end and a stepping-stone path, sits in the house's shadow in the morning and under the mango in the afternoon.`); }
   L.push('', '## Assumptions', '');
   L.push(`- Pipes: ${A.pipe}.`);
   L.push('- Supply branches run in wall chases 7\' above each floor and drop to each tap; drains run in the plinth fill on the ground floor and in a sunken slab upstairs.');

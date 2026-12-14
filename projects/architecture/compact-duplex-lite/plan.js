@@ -787,6 +787,14 @@ export const FURNITURE = [
   // item 3, water smarts: a tank controller beside the pump starter, and a small pump for the greywater tank in the laundry court
   { level: 0, t: 'tankController', x: 75.5, y: 101.0, rot: 180, room: 'motor_room' },
   yard({ t: 'greyPump', x: 39.6, y: -9, rot: 270 }),
+  // item 5, parents' comfort: amber night lights low on the wall from their bed to their toilet, call buttons by the bed and
+  // the WC with chimes in the family hall and the upper lounge, and a bench under the mango reached by steps off the thinnai
+  ...[[14.05, 8.8, 270], [9.2, 12.55, 180], [14.2, 11.6, 90], [11.9, 12.7, 0], [9.7, 16.5, 270]].map(([x, y, rot]) => ({ level: 0, t: 'nightLight', x, y, rot })),
+  { level: 0, t: 'callButton', x: 0.05, y: 3.0, rot: 90, room: 'bed2_bed' },
+  { level: 0, t: 'callButton', x: 6.9, y: 21.05, rot: 180, room: 'bed2_bath' },
+  { level: 0, t: 'chime', x: 15.55, y: 27.5, rot: 90 }, { level: 1, t: 'chime', x: 15.55, y: 27.5, rot: 90 },
+  yard({ t: 'stones', x: -2.6, y: -8, len: 12, rot: 90 }),
+  yard({ t: 'bench', x: 1.2, y: -16.8, w: 5 }),
   { level: 0, t: 'bed', x: -6.45, y: 86, w: 3.5, l: 6.5, rot: 90 },
   { level: 0, t: 'shelves', x: -2.6, y: 93.2, len: 4, rot: 180, d: 1.2 },
   { level: 0, t: 'armchair', x: 0.6, y: 90.2, rot: 240 },
@@ -1200,6 +1208,7 @@ export const SITE = (() => {
     // onto the yard, outside bath (north-west)
     steps: [[31, 46.375, 38, 47.375, 0, 1], [-5.4, 46.375, -0.375, 47.375, 0, 1], [-1.75, 80.625, 1.75, 81.625, 0, -1],
       ...[[104.1, 107.1], [95.5, 98], [86.5, 89.5]].map(([a, b]) => [66.625, a, 67.625, b, -1, 0]), [58.625, -7.8, 59.625, -5.3, -1, 0], [35.5, -1.375, 38.5, -0.375, 0, -1],
+      [-4.6, -1.375, -0.6, -0.375, 0, -1],                                  // thinnai's back end → the shady bench under the mango (item 5)
       [-6.4, 39.4, -5.4, 43.4, -1, 0]],                                    // thinnai → kitchen yard, by the service door
     ramps: [[12.375, 101, 9.6, 90]],                                      // [x, y, width, deg]: garage → forecourt
     // the forecourt pad in front of the kitchen (where the porch ramp was) runs on to the garage; criss-cross pavers

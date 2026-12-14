@@ -547,6 +547,16 @@ jobs.
 - **To confirm:** panel wattage, the inverter and battery size, and TNEB's current net-metering rules. The budget isn't
   re-priced for this.
 
+### 27. Parents' comfort
+
+- **Night path:** five amber step lights, 1' above the floor, each with its own motion sensor, from the parents' bed
+  through the dressing room to their toilet. They're on the inverter, so a power cut at night doesn't leave them in the
+  dark.
+- **Call buttons:** one by the bed and one by the WC, cabled to the home server. A press rings chimes in the family
+  hall and the upper lounge and sends a phone alert.
+- **Shady bench:** a 5' bench under the mango in the west garden, in the house's shadow in the morning and under the
+  tree in the afternoon. Steps go down from the thinnai's back end, then a stepping-stone path.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.

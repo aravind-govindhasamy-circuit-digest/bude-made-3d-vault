@@ -105,41 +105,42 @@ A coordinated layout for planning and costing, following common Indian practice 
 
 ### Main DB, ground floor (family hall, on the stair wall)
 
-Incomer: 4-pole 63 A isolator + 4-pole 63 A 30 mA RCCB. Connected load 34,410 W, after diversity about 20,646 W. Phases: R 11,380 W, Y 11,460 W, B 11,570 W.
+Incomer: 4-pole 63 A isolator + 4-pole 63 A 30 mA RCCB. Connected load 34,710 W, after diversity about 20,826 W. Phases: R 11,560 W, Y 11,600 W, B 11,550 W.
 
 | Circuit | Phase | What it feeds | Points | Load | Breaker | Cable | Backup |
 |---|---|---|---|---|---|---|---|
 | G01 | Y | Lights and fans: Thinnai Verandah, Sit-out & Portico, Formal Living | 7 | 420 W (1.8 A) | 10 A MCB | 1.5 mm² | inverter |
 | G02 | R | Lights and fans: Family Hall, Courtyard | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
 | G03 | B | Lights and fans: Oonjal Hall, Pooja Room, Dining, Kitchen, Kitchen Yard | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
-| G04 | R | Lights and fans: Kitchen Garden, Laundry Court, Store, Utility, Wash Area, Staircase | 8 | 480 W (2.1 A) | 10 A MCB | 1.5 mm² | inverter |
-| G05 | R | Lights and fans: Bedroom 2, Suite 2 Wardrobe, Suite 2 Bath, Bedroom 3 | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
-| G06 | Y | Lights and fans: Bedroom 3 Bath, Guest Lobby, Linen Store, Common Bath, Outside Bath | 10 | 600 W (2.6 A) | 10 A MCB | 1.5 mm² | inverter |
-| G07 | Y | Lights and fans: outdoor motion lights | 4 | 240 W (1 A) | 10 A MCB | 1.5 mm² | inverter |
-| G08 | B | Inverter-backed sockets: homeServer, doorPhone, smartSpeaker, wifiAP, router | 5 | 500 W (2.2 A) | 16 A MCB | 2.5 mm² | inverter |
-| G09 | Y | 6 A sockets: Formal Living, Family Hall, Oonjal Hall, Pooja Room | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| G10 | B | 6 A sockets: Dining, Kitchen, Store, Utility, Wash Area | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| G11 | Y | 6 A sockets: Staircase, Bedroom 2, Suite 2 Wardrobe, Suite 2 Bath | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| G12 | B | 6 A sockets: Bedroom 3, Bedroom 3 Bath, Guest Lobby, Linen Store, Common Bath | 7 | 700 W (3 A) | 16 A MCB | 2.5 mm² | — |
-| G13 | B | 6 A sockets: Outside Bath, Formal Living, Family Hall | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| G14 | R | 6 A sockets: Guest Lobby, Bedroom 2, Bedroom 3, Kitchen | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| G15 | Y | 6 A sockets: Formal Living, Family Hall, Kitchen, Bedroom 2, Bedroom 3 | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
-| G16 | R | 6 A sockets: Linen Store | 1 | 100 W (0.4 A) | 16 A MCB | 2.5 mm² | — |
-| G17 | R | Kitchen counter 16 A: wetGrinder, mixie, microwave | 3 | 3,000 W (13 A) | 20 A MCB | 4 mm² | — |
-| G18 | Y | Kitchen counter 16 A: induction, kettle, airFryer | 3 | 3,000 W (13 A) | 20 A MCB | 4 mm² | — |
-| G19 | B | Fridge, Kitchen | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
-| G20 | R | Washing machine, Utility | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
-| G21 | Y | Washing machine, Utility | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
-| G22 | B | Dishwasher, Kitchen | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
-| G23 | R | 16 A sockets: chestFreezer, Store | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
-| G24 | B | AC, Bedroom 2 | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
-| G25 | R | AC, Bedroom 3 | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
-| G26 | Y | AC, Formal Living | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
-| G27 | B | Geyser, Suite 2 Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
-| G28 | B | Geyser, Bedroom 3 Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
-| G29 | R | Geyser, Common Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
-| G30 | Y | Geyser, Outside Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
-| G31 | B | Greywater pump, laundry court (float switch) | 1 | 370 W (1.6 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
+| G04 | Y | Lights and fans: Kitchen Garden, Laundry Court, Store, Utility, Wash Area, Staircase | 8 | 480 W (2.1 A) | 10 A MCB | 1.5 mm² | inverter |
+| G05 | R | Lights and fans: Bedroom 2, Suite 2 Wardrobe | 9 | 540 W (2.3 A) | 10 A MCB | 1.5 mm² | inverter |
+| G06 | B | Lights and fans: Suite 2 Bath, Bedroom 3, Bedroom 3 Bath | 8 | 480 W (2.1 A) | 10 A MCB | 1.5 mm² | inverter |
+| G07 | R | Lights and fans: Guest Lobby, Linen Store, Common Bath, Outside Bath | 8 | 480 W (2.1 A) | 10 A MCB | 1.5 mm² | inverter |
+| G08 | R | Lights and fans: outdoor motion lights | 4 | 240 W (1 A) | 10 A MCB | 1.5 mm² | inverter |
+| G09 | Y | Inverter-backed sockets: homeServer, doorPhone, smartSpeaker, wifiAP, router | 5 | 500 W (2.2 A) | 16 A MCB | 2.5 mm² | inverter |
+| G10 | Y | 6 A sockets: Formal Living, Family Hall, Oonjal Hall, Pooja Room | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| G11 | B | 6 A sockets: Dining, Kitchen, Store, Utility, Wash Area | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| G12 | Y | 6 A sockets: Staircase, Bedroom 2, Suite 2 Wardrobe, Suite 2 Bath | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| G13 | B | 6 A sockets: Bedroom 3, Bedroom 3 Bath, Guest Lobby, Linen Store, Common Bath | 7 | 700 W (3 A) | 16 A MCB | 2.5 mm² | — |
+| G14 | B | 6 A sockets: Outside Bath, Formal Living, Family Hall | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| G15 | R | 6 A sockets: Guest Lobby, Bedroom 2, Bedroom 3, Kitchen | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| G16 | Y | 6 A sockets: Formal Living, Family Hall, Kitchen, Bedroom 2, Bedroom 3 | 8 | 800 W (3.5 A) | 16 A MCB | 2.5 mm² | — |
+| G17 | R | 6 A sockets: Linen Store | 1 | 100 W (0.4 A) | 16 A MCB | 2.5 mm² | — |
+| G18 | R | Kitchen counter 16 A: wetGrinder, mixie, microwave | 3 | 3,000 W (13 A) | 20 A MCB | 4 mm² | — |
+| G19 | Y | Kitchen counter 16 A: induction, kettle, airFryer | 3 | 3,000 W (13 A) | 20 A MCB | 4 mm² | — |
+| G20 | B | Fridge, Kitchen | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
+| G21 | R | Washing machine, Utility | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
+| G22 | Y | Washing machine, Utility | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
+| G23 | B | Dishwasher, Kitchen | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
+| G24 | R | 16 A sockets: chestFreezer, Store | 1 | 1,000 W (4.3 A) | 16 A MCB | 2.5 mm² | — |
+| G25 | B | AC, Bedroom 2 | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
+| G26 | R | AC, Bedroom 3 | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
+| G27 | Y | AC, Formal Living | 1 | 1,800 W (7.8 A) | 20 A MCB | 4 mm² | — |
+| G28 | B | Geyser, Suite 2 Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
+| G29 | B | Geyser, Bedroom 3 Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
+| G30 | R | Geyser, Common Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
+| G31 | Y | Geyser, Outside Bath | 1 | 2,000 W (8.7 A) | 16 A MCB | 2.5 mm² | — |
+| G32 | B | Greywater pump, laundry court (float switch) | 1 | 370 W (1.6 A) | C-curve MCB with a motor starter | 2.5 mm² | — |
 
 ### First-floor DB (upper lounge, above the main DB)
 
@@ -190,9 +191,9 @@ Incomer: 4-pole 40 A MCB + 4-pole 40 A 30 mA RCCB. Connected load 21,650 W, afte
 | A14 | R | EV charger, 7.2 kW | 1 | 7,200 W (31.3 A) | RCBO 32 A, 30 mA, type A | 10 mm² | — |
 | A15 | B | Sliding-gate motor (with a battery backup board) | 1 | 550 W (2.4 A) | 16 A MCB | 2.5 mm² | — |
 
-Whole house: connected 73,250 W, maximum demand about 43,950 W after diversity. Apply to TNEB for a 3-phase service of about 44 kW.
+Whole house: connected 73,550 W, maximum demand about 44,130 W after diversity. Apply to TNEB for a 3-phase service of about 45 kW.
 
-Inverter-backed circuits draw about 2,358 W with LED lights and BLDC fans all on, inside an assumed 10 kVA hybrid inverter.
+Inverter-backed circuits draw about 2,365.5 W with LED lights and BLDC fans all on, inside an assumed 10 kVA hybrid inverter.
 
 Solar: 8.4 kWp in two strings (4 kW on the service room roof and 4.4 kW on the terrace canopy), net-metered. It makes about 38 kWh on an average day (assumed 4.5 kWh per kWp), about 1,140 kWh a month; daytime use comes from the panels first and the surplus is exported. The sanctioned load above stays the same. The 10 kWh battery runs the backed-up circuits for about 3.8 hours with all of them on at once, much longer at night with only lights, fans and Wi-Fi.
 
@@ -211,7 +212,7 @@ Solar: 8.4 kWp in two strings (4 kW on the service room roof and 4.4 kW on the t
 |---|---|---|
 | Mains and sub-mains (armoured) | 16 mm² | 36 m |
 | Mains and sub-mains (armoured) | 10 mm² | 15 m |
-| Lighting and fans, 1.5 mm² | 1.5 mm² | 1590 m |
+| Lighting and fans, 1.5 mm² | 1.5 mm² | 1633 m |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 944 m |
 | 16 A power, kitchen, washers | 4 mm² | 72 m |
 | 16 A power, kitchen, washers | 2.5 mm² | 129 m |
@@ -222,7 +223,7 @@ Solar: 8.4 kWp in two strings (4 kW on the service room roof and 4.4 kW on the t
 | Solar DC and inverter backup | 6 mm² | 54 m |
 | Earthing | 8 SWG | 81 m |
 | Lightning protection, 25 × 3 mm copper tape | 25 mm² | 52 m |
-| Data, TV, CCTV (low voltage) | — | 439 m |
+| Data, TV, CCTV (low voltage) | — | 507 m |
 
 ## Fit-out
 
@@ -256,10 +257,11 @@ Copper pairs are insulated and run in a PVC sleeve through the wall, sloping out
 | LED surface panel, 1 × 1 ft, 18 W, cool white | 7 | 18 W | 126 W |
 | LED wall light with a PIR motion sensor, 10 W, IP65 | 6 | 10 W | 60 W |
 | LED surface light, 12 W | 5 | 12 W | 60 W |
+| Amber LED step light with a PIR sensor, 1.5 W, 1' above the floor | 5 | 1.5 W | 7.5 W |
 | LED ceiling light, IP54, 12 W | 4 | 12 W | 48 W |
 | LED gate pillar light, 9 W, IP65 | 2 | 9 W | 18 W |
 
-All 106 fittings together draw about 1,355 W. Circuits are still sized at 60 W a point, so any fitting can be swapped later.
+All 111 fittings together draw about 1,362.5 W. Circuits are still sized at 60 W a point, so any fitting can be swapped later.
 
 ### Windows, stair and safety
 
@@ -278,9 +280,10 @@ All 106 fittings together draw about 1,355 W. Circuits are still sized at 60 W a
 ## Living additions
 
 - **Maker workshop** (the old store room, off the garage): A01 Lights and fans, A04 Inverter-backed sockets, A05 6 A sockets, A07 6 A sockets, A09 16 A sockets, all on the annex DB. The bench has a 16 A point for the soldering station and tools and a twin 6 A board; the 3D printer is on the inverter so a print survives a power cut; the dust extractor has its own 16 A point; an exhaust fan by the high window.
-- **Smart home:** smart switch modules (Zigbee, with a manual fallback) behind every switch board; Home Assistant on a Jetson home server in the store, working without the internet. Smart modules behind all 42 switch boards; scenes: "Good night" (everything off but the night lights, gate shut, doors locked), "Leaving" (lights, ACs and geysers off, cameras armed), "Movie" (family hall dimmed), "Wake up" (geysers on 30 minutes before the alarm). A smart lock with a keypad and fingerprint on the main door, 6 motion lights on the outer walls (G07, A03), an automatic sliding gate on its own circuit, and the video doorbell and cameras on the same server. The server, router and Wi-Fi are on the inverter. Small ESP32 nodes do the jobs below (tank levels, leak alarms, garden watering) and report to it over Wi-Fi.
-- **Water smarts:** a tank controller in the motor room (A07) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. 14 leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Two smart tap timers run 54 m of drip line: the kitchen garden at dawn and the front hedge and shrubs in the evening, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (G31) drips it under neem, mango, jamun, guava, sapota, golden shower through 27 m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.
+- **Smart home:** smart switch modules (Zigbee, with a manual fallback) behind every switch board; Home Assistant on a Jetson home server in the store, working without the internet. Smart modules behind all 42 switch boards; scenes: "Good night" (everything off but the night lights, gate shut, doors locked), "Leaving" (lights, ACs and geysers off, cameras armed), "Movie" (family hall dimmed), "Wake up" (geysers on 30 minutes before the alarm). A smart lock with a keypad and fingerprint on the main door, 6 motion lights on the outer walls (G08, A03), an automatic sliding gate on its own circuit, and the video doorbell and cameras on the same server. The server, router and Wi-Fi are on the inverter. Small ESP32 nodes do the jobs below (tank levels, leak alarms, garden watering) and report to it over Wi-Fi.
+- **Water smarts:** a tank controller in the motor room (A07) starts the sump pump when the roof tanks fall to 30% and stops it at 95%; a wired probe in the sump stops it before it runs dry, and the roof tanks report by Wi-Fi. 14 leak sensors sit under the sinks, washers, dishwasher, RO unit and geysers; any of them shuts a motorised valve on the roof tank outlet and sends an alert. Two smart tap timers run 54 m of drip line: the kitchen garden at dawn and the front hedge and shrubs in the evening, skipped when it has rained. A three-way valve on the washers' drain sends wash water to a 200 L tank in the laundry court, and a small pump (G32) drips it under neem, mango, jamun, guava, sapota, golden shower through 27 m of buried line. Set the valve to the sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.
 - **Rooftop solar:** a raised steel canopy over the open terrace carries 8 more panels (550 W each), tilted about 10° south, and shades the terrace below it. With the roof array that makes 8.4 kWp on a 10 kVA 3-phase hybrid inverter, a 10 kWh LFP battery beside it in the utility, and a net meter at the gate. The canopy frame is bonded to E3.
+- **Parents' comfort:** 5 amber night lights 1' above the floor, each with its own motion sensor, light the way from the parents' bed through the dressing room to their toilet (on G05 and G06, on the inverter). 2 call buttons, by the bed and by the WC, are cabled to the home server; a press rings chimes in the family hall and the upper lounge and sends a phone alert. A bench under the mango in the west garden, reached by steps off the thinnai's back end and a stepping-stone path, sits in the house's shadow in the morning and under the mango in the afternoon.
 
 ## Assumptions
 
