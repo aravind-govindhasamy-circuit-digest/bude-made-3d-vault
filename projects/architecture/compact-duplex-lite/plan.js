@@ -778,6 +778,12 @@ export const FURNITURE = [
   { level: 0, t: 'dustExtractor', x: -9.2, y: 104.9, room: 'annex_store' },
   { level: 0, t: 'exhaustFan', x: -15.6, y: 98.2, rot: 90, room: 'annex_store' },
   { level: 0, t: 'fireExtinguisher', x: -8.6, y: 96.2, rot: 270, room: 'annex_store' },
+  // item 2: smart home. A wall cabinet in the store holds the home server (a Jetson running Home Assistant, a Zigbee and
+  // ESP32 gateway, a PoE switch); a smart lock on the main door; motion lights on the outer walls; a sliding-gate motor
+  { level: 0, t: 'homeServer', x: 41.65, y: 4.6, rot: 90, room: 'store' },
+  { level: 0, t: 'smartLock', x: 38.35, y: 37.7, room: 'sitout' },
+  ...[[2, -0.5, 180], [56, -0.5, 180], [58, 30, 90], [12.5, 96.5, 90], [67.5, 90, 270], [59.5, -9.5, 270]].map(([x, y, rot]) => ({ level: 0, t: 'motionLight', x, y, rot, lift: -FFL })),
+  yard({ t: 'gateMotor', x: 54.5, y: 108.6 }),
   { level: 0, t: 'bed', x: -6.45, y: 86, w: 3.5, l: 6.5, rot: 90 },
   { level: 0, t: 'shelves', x: -2.6, y: 93.2, len: 4, rot: 180, d: 1.2 },
   { level: 0, t: 'armchair', x: 0.6, y: 90.2, rot: 240 },

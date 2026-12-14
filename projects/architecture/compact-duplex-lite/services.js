@@ -39,7 +39,7 @@ export const ASSUME = {
   // ── electrical ──
   supply: '3-phase 415 V, 4-wire from the street pole at the gate (TNEB); sanctioned load to be applied for from the demand below',
   // design load per point (NBC 2016 Part 8 / IS 732 practice): what sizes the circuit, not what the LEDs actually draw
-  design: { light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1800, geyser: 2000, pump: 1100, booster: 550, loopPump: 120, borewell: 1500, ev: 7200, lv: 0 },
+  design: { gate: 550, light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1800, geyser: 2000, pump: 1100, booster: 550, loopPump: 120, borewell: 1500, ev: 7200, lv: 0 },
   real: { light: 12, fan: 32, exhaust: 25, s6: 40 },   // what LED lights, BLDC fans and small plugs really draw, for the backup
   maxLightPts: 10, maxLightW: 800, maxS6: 8, maxS16: 2, kitchenS16: 3,
   cable: { light: 1.5, s6: 2.5, s16: 2.5, kitchen: 4, ac: 4, geyser: 2.5, pump: 2.5, ev: 10 },   // mm² copper, FR-LSH PVC
@@ -47,6 +47,7 @@ export const ASSUME = {
   cableA: { 1.5: 14, 2.5: 18, 4: 24, 6: 31, 10: 42, 16: 57, 25: 75 },   // A for PVC copper in conduit (maker tables, approx.)
   diversity: 0.6,             // after-diversity maximum demand for a house (everything is never on at once)
   boardH: 4.25, s6H: 1, ceilingIn: 0.35,      // switch boards 4'-3" up, beside the door; cables 4" into the slab soffit
+  smart: 'smart switch modules (Zigbee, with a manual fallback) behind every switch board; Home Assistant on a Jetson home server in the store, working without the internet',
   inverterVA: 5000,           // assumed: a 5 kVA hybrid solar inverter with a lithium battery, on the plan's 4 kW roof array
   earthSpacing: 19.7,         // ft (6 m): pits at least twice a 3 m electrode's length apart (IS 3043)
 };
@@ -508,6 +509,7 @@ export const FITTINGS = {
   stair:     { name: 'LED surface light, 12 W', w: 12, shape: 'disc' },
   bollard:   { name: 'LED garden bollard, 7 W, IP65', w: 7, shape: 'bollard' },
   pillar:    { name: 'LED gate pillar light, 9 W, IP65', w: 9, shape: 'pillar' },
+  motion:    { name: 'LED wall light with a PIR motion sensor, 10 W, IP65', w: 10, shape: 'disc' },
 };
 const fittingFor = (r, cov) => !r ? 'pillar' : !cov ? 'bollard' : r.outdoor ? 'porch'
   : r.floor === 'wet' || /bath|wc|toilet/.test(r.id) ? 'bath'
@@ -558,6 +560,8 @@ const APPL = {
   ironBoard: [{ k: 's6', h: 3.5 }], inverter: [], pump: [{ k: 'pumpSmall', h: 1.5 }],
   // item 1: the workshop bench gets a 16 A point and a twin 6 A board over it; the 3D printer rides on the inverter
   workbench: [{ k: 's16', h: 3.6 }, { k: 's6', n: 2, h: 3.6 }], printer3d: [{ k: 'ups', h: 1.5 }], dustExtractor: [{ k: 's16', h: 1.5 }],
+  // item 2: the home server on the inverter; the sliding-gate motor on its own 16 A circuit from the annex DB
+  homeServer: [{ k: 'ups', h: 3.6 }], gateMotor: [{ k: 'gate', h: 1.2 }],
 };
 
 export const CIRCUITS = [], POINTS = [], ROOM_BOARDS = [];
@@ -601,7 +605,7 @@ function buildWiring() {
     for (const s of spec) {
       if (s.when && !s.when(f)) continue;
       const h = s.h == null ? (r ? ceilOf(r) - 0.6 : 9) : fl + s.h + (f.t === 'pump' ? Math.max(0, f.lift || 0) : 0);
-      const k = s.k, db = f.t === 'evCharger' || f.t === 'pumpSet' ? 'ADB' : dbFor(r, f.level);
+      const k = s.k, db = f.t === 'evCharger' || f.t === 'pumpSet' || f.t === 'gateMotor' ? 'ADB' : dbFor(r, f.level);
       const back = k === 'ac' || k === 'geyser' || k === 'exhaust' ? 0 : 0.7;
       pt({ kind: k, level: f.level, room: r?.id || null, x: f.x + bx * back, y: f.y + by * back, h, db, n: s.n || 1, label: f.instant ? 'instant geyser' : f.t, under: !r && f.level === 0, kw: f.kw });
     }
@@ -609,20 +613,25 @@ function buildWiring() {
   // the borewell's submersible pump and the gate lights, from the annex board
   pt({ kind: 'pump', level: 0, room: null, x: BORE.x, y: BORE.y, h: 1, db: 'ADB', label: 'borewell', under: true });
   for (const x of [35.4, 52.6]) pt({ kind: 'light', level: 0, room: null, x, y: 109.6, h: 6.2, db: 'ADB', gate: true, under: true, fitting: 'pillar' });
+  // item 2: motion lights on the outer walls, on one circuit with the house's board or the annex board by where they are
+  for (const f of FURNITURE.filter(f => f.t === 'motionLight')) {
+    const annexSide = f.y > 75;
+    pt({ kind: 'light', level: 0, room: null, x: f.x, y: f.y, h: 8.2, db: annexSide ? 'ADB' : 'MDB', motion: true, under: true, fitting: 'motion' });
+  }
 
   /* ── group the points into circuits, board by board ── */
-  const rate = (kind) => ({ light: 'light', fan: 'light', exhaust: 'light', s6: 's6', ups: 's6', kitchen: 'kitchen', fridge: 's16', dish: 's16', washer: 's16', s16: 's16', ac: 'ac', geyser: 'geyser', pump: 'pump', pumpSmall: 'pump', ev: 'ev' })[kind];
+  const rate = (kind) => ({ gate: 's16', light: 'light', fan: 'light', exhaust: 'light', s6: 's6', ups: 's6', kitchen: 'kitchen', fridge: 's16', dish: 's16', washer: 's16', s16: 's16', ac: 'ac', geyser: 'geyser', pump: 'pump', pumpSmall: 'pump', ev: 'ev' })[kind];
   const wattOf = (p) => {
     if (p.kind === 'board') return p.sockets * A.design.s6;
     if (p.kw) return p.kw * 1000;
     if (p.kind === 'pump') return p.label === 'borewell' ? A.design.borewell : A.design.pump;
     if (p.kind === 'pumpSmall') return p.label === 'pump' && p.h > 30 ? A.design.loopPump : A.design.booster;
-    const d = { light: A.design.light, fan: A.design.fan, exhaust: A.design.exhaust, s6: A.design.s6, ups: A.design.s6, kitchen: A.design.s16, fridge: A.design.s16, dish: A.design.s16, washer: A.design.s16, s16: A.design.s16, ac: A.design.ac, geyser: A.design.geyser, ev: A.design.ev }[p.kind];
+    const d = { gate: A.design.gate, light: A.design.light, fan: A.design.fan, exhaust: A.design.exhaust, s6: A.design.s6, ups: A.design.s6, kitchen: A.design.s16, fridge: A.design.s16, dish: A.design.s16, washer: A.design.s16, s16: A.design.s16, ac: A.design.ac, geyser: A.design.geyser, ev: A.design.ev }[p.kind];
     return d * (p.n || 1);
   };
   const realOf = p => p.kind === 'light' ? FITTINGS[p.fitting]?.w ?? A.real.light : p.kind === 'fan' ? A.real.fan : p.kind === 'exhaust' ? A.real.exhaust : p.kind === 'board' ? p.sockets * A.real.s6 : A.real.s6 * (p.n || 1);
   for (const p of P_) { p.w = wattOf(p); POINTS.push(p); }
-  const roomName = id => roomById[id]?.name || (id ? id : 'outside');
+  const roomName = id => roomById[id]?.name || (id === 'motion' ? 'outdoor motion lights' : id ? id : 'outside');
   const add = (db, kind, pts, desc, extra = {}) => {
     const k = rate(kind) || kind, load = pts.reduce((s, p) => s + p.w, 0);
     const c = { id: '', db, kind: k, sys: { light: 'light', s6: 's6', s16: 'power', kitchen: 'power', ac: 'ac', geyser: 'heavy', pump: 'heavy', ev: 'heavy' }[k],
@@ -638,7 +647,7 @@ function buildWiring() {
     let cur = [], rooms = [];
     const flush = () => { if (cur.length) add(db, 'light', cur, `Lights and fans: ${[...new Set(rooms)].map(id => id ? roomName(id) : 'gate pillars').join(', ')}`); cur = []; rooms = []; };
     const byRoom = new Map();
-    for (const p of mine.filter(p => ['light', 'fan', 'exhaust'].includes(p.kind))) { const k = p.room || (p.gate ? 'gate' : '?'); byRoom.set(k, [...(byRoom.get(k) || []), p]); }
+    for (const p of mine.filter(p => ['light', 'fan', 'exhaust'].includes(p.kind))) { const k = p.room || (p.gate ? 'gate' : p.motion ? 'motion' : '?'); byRoom.set(k, [...(byRoom.get(k) || []), p]); }
     for (const [room, ps] of byRoom) {
       for (const p of ps) {
         const w = cur.reduce((s, q) => s + q.w, 0);
@@ -670,6 +679,7 @@ function buildWiring() {
     for (const p of mine.filter(p => p.kind === 'geyser')) add(db, 'geyser', [p], `Geyser, ${roomName(p.room)}`);
     for (const p of mine.filter(p => p.kind === 'pump' || p.kind === 'pumpSmall')) add(db, 'pump', [p], p.label === 'borewell' ? 'Borewell submersible pump (via starter in the motor room)' : p.label === 'pumpSet' ? 'Sump pump to the roof tanks' : p.h > 30 ? 'Hot-loop pump (timer)' : 'Booster pump, roof');
     for (const p of mine.filter(p => p.kind === 'ev')) add(db, 'ev', [p], 'EV charger, 7.2 kW');
+    for (const p of mine.filter(p => p.kind === 'gate')) add(db, 's16', [p], 'Sliding-gate motor (with a battery backup board)');
   }
   // numbers, and phases balanced board by board (largest loads first onto the lightest phase)
   PHASES = {};
@@ -761,6 +771,7 @@ function buildWiring() {
     if (f.t === 'tvUnit' && !(f.x === 31.95 && f.y === 33.5)) lvTo(f.x, f.y, fl + 1.5, f.level, `Cat6 to the TV, ${r?.name}`);
     if (f.t === 'cctv') lvTo(f.x, f.y, (f.level === 0 ? FFL + WALL_H - 0.5 : fl + 8), f.level, 'Cat6 (PoE) to a CCTV camera');
     if (f.t === 'videoDoorbell') lvTo(f.x, f.y, fl + 4.5, f.level, 'Cat6 to the video doorbell');
+    if (f.t === 'homeServer') lvTo(f.x, f.y, fl + 4.5, f.level, 'Cat6 to the home server (Home Assistant)');
     if (f.t === 'tvUnit' || f.t === 'dthDish') LV_TV.push({ x: f.x, y: f.y, level: f.level, h: f.t === 'dthDish' ? TOPS + 1 : fl + 1.5, room: r?.name, dish: f.t === 'dthDish' });
   }
   const dish = LV_TV.find(t => t.dish);
@@ -918,6 +929,8 @@ export function servicesMarkdown() {
   L.push('', '## Living additions', '');
   { const ws = CIRCUITS.filter(c => c.points.some(id => POINTS.find(p => p.id === id)?.room === 'annex_store'));
     L.push(`- **Maker workshop** (the old store room, off the garage): ${ws.map(c => `${c.id} ${c.desc.replace(/: .*/, '')}`).join(', ')}, all on the annex DB. The bench has a 16 A point for the soldering station and tools and a twin 6 A board; the 3D printer is on the inverter so a print survives a power cut; the dust extractor has its own 16 A point; an exhaust fan by the high window.`); }
+  { const sw = ROOM_BOARDS.length, ml = POINTS.filter(p => p.motion), mc = [...new Set(ml.map(p => p.circuit.id))];
+    L.push(`- **Smart home:** ${A.smart}. Smart modules behind all ${sw} switch boards; scenes: "Good night" (everything off but the night lights, gate shut, doors locked), "Leaving" (lights, ACs and geysers off, cameras armed), "Movie" (family hall dimmed), "Wake up" (geysers on 30 minutes before the alarm). A smart lock with a keypad and fingerprint on the main door, ${ml.length} motion lights on the outer walls (${mc.join(', ')}), an automatic sliding gate on its own circuit, and the video doorbell and cameras on the same server. The server, router and Wi-Fi are on the inverter. Small ESP32 nodes do the jobs below (tank levels, leak alarms, garden watering) and report to it over Wi-Fi.`); }
   L.push('', '## Assumptions', '');
   L.push(`- Pipes: ${A.pipe}.`);
   L.push('- Supply branches run in wall chases 7\' above each floor and drop to each tap; drains run in the plinth fill on the ground floor and in a sunken slab upstairs.');

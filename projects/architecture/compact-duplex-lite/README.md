@@ -509,6 +509,17 @@ jobs.
   the inverter so a long print survives a power cut ([SERVICES.md](SERVICES.md)).
 - **What the store held:** grain sacks and household racks now line the garage's back wall, behind the car.
 
+### 24. Smart home, run locally
+
+- **Home server:** a wall cabinet in the store, by the inverter, holds a Jetson running Home Assistant, a Zigbee and
+  ESP32 gateway and a PoE switch. It's cabled to the network hub and runs on the inverter, so the house keeps working
+  without the internet or the grid.
+- **Switches and scenes:** smart modules behind every switch board, each still working by hand. Scenes: Good night,
+  Leaving, Movie and Wake up ([SERVICES.md](SERVICES.md) says what each does).
+- **Doors, lights and gate:** a smart lock with a keypad and fingerprint on the main door, six motion lights on the
+  outer walls (the back corners, the north side, the garage front, the sump-corner yard and the outside bath path), and
+  a sliding-gate motor inside the gate on its own circuit from the annex board.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.

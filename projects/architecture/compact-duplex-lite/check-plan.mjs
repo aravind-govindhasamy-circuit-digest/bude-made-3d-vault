@@ -671,6 +671,24 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   console.log(`✓ garden: ${P.PLANTING.filter(t => t.form !== 'bush').length} trees, ${P.PLANTING.filter(t => t.form === 'bush').length} shrubs and ${P.PALMS.length} palms clear of the plinths, pits and buried pipes`);
 }
 
+// ---- living additions (README 23-30) ----
+{
+  const V = await import('./services.js');
+  const fIn = (t, room) => P.FURNITURE.filter(f => f.t === t && !f.aged && (!room || inside(f, room)));
+  const ptsIn = room => V.POINTS.filter(p => p.room === room);
+  // 1 workshop: in the old store room, off the garage, its bench and tools powered from the annex board
+  assert.ok(P.roomById.annex_store.annex && P.DOORS.some(d => P.doorRooms(d).includes('annex_store') && P.doorRooms(d).includes('garage')), 'the workshop is not off the garage');
+  for (const t of ['workbench', 'toolWall', 'printer3d', 'dustExtractor', 'exhaustFan', 'fireExtinguisher']) assert.ok(fIn(t, 'annex_store').length, `the workshop has no ${t}`);
+  assert.ok(ptsIn('annex_store').some(p => p.kind === 's16') && ptsIn('annex_store').some(p => p.kind === 'ups' && p.label === 'printer3d') && ptsIn('annex_store').every(p => p.db === 'ADB'), 'the workshop is not wired from the annex DB with the printer on the inverter');
+  // 2 smart home: a home server on the inverter with a cable to the hub, a smart lock on the main door, motion lights, a gate motor
+  const srv = V.POINTS.find(p => p.label === 'homeServer');
+  assert.ok(srv?.circuit?.backup && V.RUNS.some(r => r.sys === 'data' && /home server/.test(r.label)), 'the home server is not on the inverter and the network');
+  const main = P.DOORS.find(d => d.name === 'Main door');
+  assert.ok(fIn('smartLock').some(f => Math.abs(f.x - main.x) < main.w / 2 && Math.abs(f.y - main.y) < 0.6), 'no smart lock on the main door');
+  assert.ok(V.POINTS.filter(p => p.motion).length >= 4 && V.POINTS.find(p => p.label === 'gateMotor')?.circuit, 'motion lights or the gate motor are not wired');
+  console.log('✓ additions: workshop, smart home');
+}
+
 // ---- schedule ----
 const size = (M, r) => { const s = M.roomSize(r); return `${M.ftIn(s.w)} × ${M.ftIn(s.d)}`; };
 const change = (a, b) => Math.abs(a - b) < 0.5 ? 'same' : `${a > b ? '+' : '−'}${D.sqft(Math.abs(a - b))}`;
