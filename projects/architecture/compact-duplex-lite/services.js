@@ -365,6 +365,7 @@ function buildPlumbing() {
     }
   }
   STACK_LIST.push(...stacks.filter(s => s.kind === 'soil'));
+  for (const s of STACK_LIST) node('cleanout', 'soil', s.x, s.y, 1.2, `Cleaning eye at the foot of the ${ZONES.find(z => z.id === s.zone).name} soil stack`, { zone: s.zone });
   // the laundry court's wash floor: a gully to the nearest chamber
   {
     const lc = FIXTURES.find(f => f.zone === 'LC' && f.drain);
@@ -850,11 +851,26 @@ function buildWater() {
   return trees;
 }
 export const GREY_TREES = [];
+
+/* ======================================================= REPAIR ACCESS === */
+// Item 8: an access panel over each wet zone's stop valve, where its supply comes into the room, and a cleaning eye at
+// the foot of each soil stack. The boards' labels and the service shaft are in plan.js and the report.
+function buildAccess() {
+  curTag = 'Repair access';
+  for (const z of ZONES.filter(z => z.entry)) {
+    const r = z.rooms.map(id => P.roomById[id]).find(r => r && !r.outdoor);
+    if (!r) continue;
+    const q = r.rects.map(([x0, y0, x1, y1]) => [Math.min(Math.max(z.entry[0], x0 + 0.3), x1 - 0.3), Math.min(Math.max(z.entry[1], y0 + 0.3), y1 - 0.3)])
+      .sort((a, b) => Math.hypot(a[0] - z.entry[0], a[1] - z.entry[1]) - Math.hypot(b[0] - z.entry[0], b[1] - z.entry[1]))[0];
+    node('access', 'cold', q[0], q[1], floorOf(r) + A.branchH - 0.5, `Access panel and stop valve, ${r.name} (${z.name})`, { zone: z.id, room: r.id });
+  }
+}
 const solarKw = () => round(A.solar.roofKw + A.solar.canopyPanels * A.solar.panelW / 1000, 1);
 export const EARTH = [], LV_TV = [], STACK_LIST = [], AC_LINES = [];
 
 buildPlumbing();
 GREY_TREES.push(...buildWater());
+buildAccess();
 buildWiring();
 
 /* ------------------------------------------------------------- output --- */
@@ -1022,6 +1038,18 @@ export function servicesMarkdown() {
   L.push(`- ${A.supply}.`);
   L.push(`- Hybrid inverter assumed ${A.inverterVA / 1000} kVA: the plan draws the unit but not its size.`);
   L.push('- Light points: one per ~100 sq ft indoors, along each room\'s long side; bollards outdoors. Switch boards sit beside each room\'s main door.', '');
+  L.push('## Repair access', '');
+  { const ac = NODES.filter(n => n.kind === 'access'), co = NODES.filter(n => n.kind === 'cleanout');
+    L.push(`- **Service shaft:** a plastered riser around the main DB on the ground floor and the first-floor DB above it, with a lockable door on each floor. The sub-main and the Cat6 and TV risers run up inside it, so a new circuit or cable upstairs needs no chasing of a finished wall.`);
+    L.push(`- **Access panels:** ${ac.length}, one over each wet zone's stop valve where its supply enters: ${ac.map(n => n.label.replace(/^Access panel and stop valve, /, '').replace(/ \(.*/, '')).join(', ')}. Each is a 1' square tiled or painted hatch.`);
+    L.push(`- **Cleaning eyes:** ${co.length}, one at the foot of each soil stack, and the inspection chambers below them.`, '');
+    L.push('### Board labels', '', 'Print each card and fix it inside the board\'s door. Circuit, phase, breaker, then what it feeds.', '');
+    for (const id of ['MDB', 'SDB', 'ADB']) {
+      L.push('```', `${id}  ${DB[id].name}`);
+      for (const c of CIRCUITS.filter(c => c.db === id)) { const d = c.desc.replace(/\s+/g, ' '); L.push(`${c.id.padEnd(4)} ${c.phase}  ${(c.device || `${c.mcb} A`).replace(/ MCB$/, '').padEnd(6)}  ${d}${c.backup ? '  [inverter]' : ''}`); }
+      L.push('```', '');
+    }
+  }
   L.push('## What was missing to live there', '');
   const tag = { modelled: 'now in this model', assumed: 'assumed here', optional: 'optional', checklist: 'checklist', open: 'still open' };
   for (const m of MISSING) L.push(`- **${m.what}** — ${tag[m.status]}${m.note ? `: ${m.note}` : ''}.`);

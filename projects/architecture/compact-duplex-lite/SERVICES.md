@@ -298,6 +298,95 @@ All 111 fittings together draw about 1,362.5 W. Circuits are still sized at 60 W
 - Hybrid inverter assumed 10 kVA: the plan draws the unit but not its size.
 - Light points: one per ~100 sq ft indoors, along each room's long side; bollards outdoors. Switch boards sit beside each room's main door.
 
+## Repair access
+
+- **Service shaft:** a plastered riser around the main DB on the ground floor and the first-floor DB above it, with a lockable door on each floor. The sub-main and the Cat6 and TV risers run up inside it, so a new circuit or cable upstairs needs no chasing of a finished wall.
+- **Access panels:** 10, one over each wet zone's stop valve where its supply enters: Suite 2 Bath, Master Bath, Bedroom 3 Bath, Wash Area, Ladies' Bath, Common Bath, Service Room, Kitchen, Outside Bath, Worker Bath. Each is a 1' square tiled or painted hatch.
+- **Cleaning eyes:** 6, one at the foot of each soil stack, and the inspection chambers below them.
+
+### Board labels
+
+Print each card and fix it inside the board's door. Circuit, phase, breaker, then what it feeds.
+
+```
+MDB  Main DB, ground floor (family hall, on the stair wall)
+G01  Y  10 A    Lights and fans: Thinnai Verandah, Sit-out & Portico, Formal Living  [inverter]
+G02  R  10 A    Lights and fans: Family Hall, Courtyard  [inverter]
+G03  B  10 A    Lights and fans: Oonjal Hall, Pooja Room, Dining, Kitchen, Kitchen Yard  [inverter]
+G04  Y  10 A    Lights and fans: Kitchen Garden, Laundry Court, Store, Utility, Wash Area, Staircase  [inverter]
+G05  R  10 A    Lights and fans: Bedroom 2, Suite 2 Wardrobe  [inverter]
+G06  B  10 A    Lights and fans: Suite 2 Bath, Bedroom 3, Bedroom 3 Bath  [inverter]
+G07  R  10 A    Lights and fans: Guest Lobby, Linen Store, Common Bath, Outside Bath  [inverter]
+G08  R  10 A    Lights and fans: outdoor motion lights  [inverter]
+G09  Y  16 A    Inverter-backed sockets: homeServer, doorPhone, smartSpeaker, wifiAP, router  [inverter]
+G10  Y  16 A    6 A sockets: Formal Living, Family Hall, Oonjal Hall, Pooja Room
+G11  B  16 A    6 A sockets: Dining, Kitchen, Store, Utility, Wash Area
+G12  Y  16 A    6 A sockets: Staircase, Bedroom 2, Suite 2 Wardrobe, Suite 2 Bath
+G13  B  16 A    6 A sockets: Bedroom 3, Bedroom 3 Bath, Guest Lobby, Linen Store, Common Bath
+G14  B  16 A    6 A sockets: Outside Bath, Formal Living, Family Hall
+G15  R  16 A    6 A sockets: Guest Lobby, Bedroom 2, Bedroom 3, Kitchen
+G16  Y  16 A    6 A sockets: Formal Living, Family Hall, Kitchen, Bedroom 2, Bedroom 3
+G17  R  16 A    6 A sockets: Linen Store
+G18  R  20 A    Kitchen counter 16 A: wetGrinder, mixie, microwave
+G19  Y  20 A    Kitchen counter 16 A: induction, kettle, airFryer
+G20  B  16 A    Fridge, Kitchen
+G21  R  16 A    Washing machine, Utility
+G22  Y  16 A    Washing machine, Utility
+G23  B  16 A    Dishwasher, Kitchen
+G24  R  16 A    16 A sockets: chestFreezer, Store
+G25  B  20 A    AC, Bedroom 2
+G26  R  20 A    AC, Bedroom 3
+G27  Y  20 A    AC, Formal Living
+G28  B  16 A    Geyser, Suite 2 Bath
+G29  B  16 A    Geyser, Bedroom 3 Bath
+G30  R  16 A    Geyser, Common Bath
+G31  Y  16 A    Geyser, Outside Bath
+G32  B  C-curve MCB with a motor starter  Greywater pump, laundry court (float switch)
+```
+
+```
+SDB  First-floor DB (upper lounge, above the main DB)
+F01  R  10 A    Lights and fans: Master Bedroom, Dressing & Walk-in, Master Bath, Stairwell  [inverter]
+F02  B  10 A    Lights and fans: Upper Lounge  [inverter]
+F03  Y  10 A    Lights and fans: Work Studio, Game & Theatre  [inverter]
+F04  B  10 A    Lights and fans: Ladies' Bath, Men's Bath, Front Balcony, Porch Terrace, Studio Terrace, Stair Cabin  [inverter]
+F05  Y  10 A    Lights and fans: Service Room, Open Terrace  [inverter]
+F06  R  10 A    Lights and fans: Terrace Garden, Yoga Deck  [inverter]
+F07  R  16 A    Inverter-backed sockets: wifiAP  [inverter]
+F08  Y  16 A    6 A sockets: Master Bedroom, Dressing & Walk-in, Master Bath, Stairwell
+F09  B  16 A    6 A sockets: Upper Lounge, Work Studio, Game & Theatre, Ladies' Bath, Men's Bath
+F10  Y  16 A    6 A sockets: Stair Cabin, Service Room, Master Bedroom
+F11  R  16 A    6 A sockets: Upper Lounge, Work Studio, Game & Theatre, Open Terrace, Master Bedroom
+F12  B  16 A    6 A sockets: Master Bedroom, Work Studio
+F13  Y  16 A    Washing machine, Studio Terrace
+F14  B  20 A    AC, Master Bedroom
+F15  B  20 A    AC, Work Studio
+F16  R  20 A    AC, Game & Theatre
+F17  R  16 A    Geyser, Master Bath
+F18  Y  16 A    Geyser, Ladies' Bath
+F19  R  C-curve MCB with a motor starter  Booster pump, roof
+F20  Y  C-curve MCB with a motor starter  Hot-loop pump (timer)
+```
+
+```
+ADB  Annex DB (garage)
+A01  B  10 A    Lights and fans: Car Garage, Maker Workshop, Worker Room, Worker Kitchen  [inverter]
+A02  Y  10 A    Lights and fans: Worker Bath, Shop · Street Window, Motor Room, Tool Store, Dog Room, Open Yard  [inverter]
+A03  B  10 A    Lights and fans: Children's Play Area, gate pillars, outdoor motion lights  [inverter]
+A04  Y  16 A    Inverter-backed sockets: printer3d  [inverter]
+A05  B  16 A    6 A sockets: Car Garage, Maker Workshop, Worker Room, Worker Kitchen
+A06  Y  16 A    6 A sockets: Worker Bath, Shop · Street Window, Motor Room, Tool Store, Dog Room
+A07  Y  16 A    6 A sockets: Maker Workshop, Motor Room
+A08  Y  20 A    Kitchen counter 16 A: induction
+A09  B  16 A    16 A sockets: workbench, Maker Workshop; dustExtractor, Maker Workshop
+A10  B  20 A    AC, Worker Room
+A11  Y  16 A    Geyser, Worker Bath
+A12  B  C-curve MCB with a motor starter  Sump pump to the roof tanks (started by the tank controller)
+A13  Y  C-curve MCB with a motor starter  Borewell submersible pump (via starter in the motor room)
+A14  R  RCBO 32 A, 30 mA, type A  EV charger, 7.2 kW
+A15  B  16 A    Sliding-gate motor (with a battery backup board)
+```
+
 ## What was missing to live there
 
 - **Plumbing: supply, hot water, drains, vents** — now in this model: every fitting has its pipes in this model (cold, boosted, hot, soil, waste, vents).

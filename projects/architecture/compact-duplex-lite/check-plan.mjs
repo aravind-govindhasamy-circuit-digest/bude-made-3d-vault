@@ -726,7 +726,13 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   const bags = fIn('growBag', 'roof_utility');
   assert.ok(bags.length >= 5 && !bags.some(inCanopy) && bags.every(b => V.SEGMENTS.some(s => s.sys === 'drip' && s.level === 2 && Math.abs(s.a[1] - b.y) < 0.5 && b.x >= Math.min(s.a[0], s.b[0]) - 0.5 && b.x <= Math.max(s.a[0], s.b[0]) + 0.5)), 'the grow bags are shaded or not on a drip line');
   assert.ok(fIn('pergola', 'roof_garden').length && fIn('sofa', 'roof_garden').length, 'the pergola seating is gone');
-  console.log('✓ additions: workshop, smart home, water smarts, solar, parents\' comfort, storage, terrace');
+  // 8 repair access: an access panel for every indoor wet zone, a cleaning eye on every soil stack, a shaft round each board, every circuit labelled
+  for (const z of V.ZONES.filter(z => z.entry && z.rooms.some(id => !P.roomById[id].outdoor))) assert.ok(V.NODES.some(n => n.kind === 'access' && n.zone === z.id && z.rooms.includes(n.room)), `no access panel for ${z.name}`);
+  for (const st of V.STACK_LIST) assert.ok(V.NODES.some(n => n.kind === 'cleanout' && n.x === st.x && n.y === st.y), `no cleaning eye on the ${st.zone} soil stack`);
+  for (const [id, lvl] of [['MDB', 0], ['SDB', 1]]) assert.ok(fIn('serviceShaft').some(f => f.level === lvl && Math.abs(f.x - 16.2) < 1 && Math.abs(f.y - 23) < f.w / 2), `no service shaft round the ${id}`);
+  { const { readFileSync } = await import('node:fs'), md = readFileSync(new URL('./SERVICES.md', import.meta.url), 'utf8'), lab = md.slice(md.indexOf('### Board labels'));
+    for (const c of V.CIRCUITS) assert.ok(lab.includes(`\n${c.id.padEnd(4)} ${c.phase}`), `circuit ${c.id} has no board label`); }
+  console.log('✓ additions: workshop, smart home, water smarts, solar, parents\' comfort, storage, terrace, repair access');
 }
 
 // ---- schedule ----

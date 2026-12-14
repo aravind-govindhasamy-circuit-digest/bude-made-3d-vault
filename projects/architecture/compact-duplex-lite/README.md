@@ -574,6 +574,15 @@ jobs.
 - **Kitchen garden in grow bags:** seven grow bags in full sun along the east parapet, watered by a drip line on its
   own smart tap timer (zone 3) off the terrace's boosted water line.
 
+### 30. Repair access
+
+- **Service shaft:** a plastered riser with a lockable door on the ground and first floors, around the two DBs and the
+  cable risers, so new circuits and cables go in without breaking a finished wall.
+- **Labelled boards:** a printable label card for every board, one line per breaker: circuit, phase, rating, what it
+  feeds and whether it's on the inverter ([SERVICES.md](SERVICES.md), "Board labels").
+- **Access panels:** a 1' hatch over each wet room's stop valve where its supply comes in, ten in all, and a cleaning
+  eye at the foot of each soil stack.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
@@ -932,14 +941,14 @@ through gully traps; the kitchen's grey water to the grease trap; inspection cha
 and soak pit; every downpipe to the rain-water filter, sump and recharge well; the LPG line from the cage to the hob.
 
 **Wiring:** a meter board at the gate, a main DB on the ground floor, a first-floor DB and an annex DB for the garage
-block; 60 circuits on 3-phase, balanced per board, each within its breaker (lighting at most 10 points and 800 W, its
-own circuit for every AC, geyser, pump and the EV charger); a switch board at each room's door and about 225 points
+block; 67 circuits on 3-phase, balanced per board, each within its breaker (lighting at most 10 points and 800 W, its
+own circuit for every AC, geyser, pump and the EV charger); a switch board at each room's door and about 250 points
 in all; 4 earth pits for the boards and the solar; a 10 kVA hybrid inverter with both solar arrays and a 10 kWh battery, keeping lights, fans and Wi-Fi on in a power cut;
 fibre, Cat6, CCTV and dish cabling.
 
 **Assumptions to confirm:** a 3-phase TNEB supply; a 10 kVA inverter and a 10 kWh battery; ACs at 1.8 kW and geysers at 2 kW each; the
 worker block's own small septic tank and soak pit in the lawn south of it (the plan had none). Connected load is about
-69 kW, demand about 42 kW after diversity.
+74 kW, demand about 44 kW after diversity.
 
 **Fit-out for living in it:** what the first services review found missing is now in the model too: a water
 treatment skid after the borewell pump and a capped corporation water line to the sump; every AC's copper pair and

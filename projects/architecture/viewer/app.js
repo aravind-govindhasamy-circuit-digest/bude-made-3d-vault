@@ -1290,6 +1290,12 @@ const F = {
     for (let i = 0; i < 3; i++) cyl(g, 0.1, 0.08, 0.2, 0.5 + i * 0.22, 2.58, -0.25, M.porcelain, 10);
   },
   accessPanel(g, { y0 = 3, w = 1 }) { box(g, w, w, 0.05, 0, y0, 0.03, M.linenGrey); box(g, 0.15, 0.05, 0.05, w / 2 - 0.15, y0 + w / 2, 0.07, M.metal); },
+  serviceShaft(g, { w = 2.6, d = 1.4, h = 10 }) {        // plastered riser around the DB and the cable risers, a lockable door on its front
+    tall(g, w, h, d, 0, 0, 0, M.walls);
+    box(g, w - 0.4, h - 1.6, 0.05, 0, 0.3, d / 2 + 0.03, M.woodMid);
+    box(g, 0.05, 0.4, 0.06, w / 2 - 0.45, 3.4, d / 2 + 0.08, M.metal);
+    box(g, 1.0, 0.35, 0.02, 0, h - 2.2, d / 2 + 0.06, M.linen);        // the board's label card
+  },
   greyPump(g) {                                         // greywater pump on a plinth, and the buried tank's cover in front of it
     F.pump(g, {});
     box(g, 3.2, 0.35, 3.2, 0, 0, 2.1, M.granite).castShadow = false;
@@ -1541,7 +1547,7 @@ class Viewer {
       db: [G.db, 0x222222], meter: [G.db, 0x222222], chamber: [G.chamber, 0x6b3a1e], gully: [G.gully, 0xb08a4a], trap: [G.trap, 0xb08a4a], cowl: [G.cowl, 0x8c8c8c],
       valve: [G.valve, null], earthPit: [G.pit, 0x2e7d32], outlet: [G.outlet, 0x14a38f], tap: [G.tap, 0x1f6fe0], hub: [G.board, 0x5c6bc0], inverter: [G.db, 0xc9a800],
       testJoint: [G.joint, 0x8d6e63],
-      battery: [G.db, 0xc9a800], sensor: [G.joint, 0x00897b], mvalve: [G.valve, 0x00897b], leak: [G.trap, 0x00bcd4], timer: [G.valve, 0x43a047], diverter: [G.valve, 0x9c7c38],
+      battery: [G.db, 0xc9a800], access: [G.pillar, 0x795548], cleanout: [G.valve, 0x6b3a1e], sensor: [G.joint, 0x00897b], mvalve: [G.valve, 0x00897b], leak: [G.trap, 0x00bcd4], timer: [G.valve, 0x43a047], diverter: [G.valve, 0x9c7c38],
     };
     for (const n of SV.NODES) {
       const look = nodeLook[n.kind];

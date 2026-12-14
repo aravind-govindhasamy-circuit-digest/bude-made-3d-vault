@@ -803,6 +803,8 @@ export const FURNITURE = [
   { level: 0, t: 'cupboard', x: 8.9, y: 23.0, w: 3.2, d: 4.8, h: 6.5, rot: 90, room: 'stairs' },
   { level: 0, t: 'bikeStand', x: 4, y: 94.6, rot: 0 }, { level: 0, t: 'cycle', x: 4, y: 95.3, rot: 90 },
   { level: 0, t: 'gardenTools', x: 9.3, y: 94.4, rot: 0 },
+  // item 8, repair access: a service shaft on each floor around the boards and the risers, with a lockable door
+  ...[0, 1].map(level => ({ level, t: 'serviceShaft', x: 16.2, y: 23.0, w: 2.6, d: 1.4, rot: 90 })),
   { level: 0, t: 'bed', x: -6.45, y: 86, w: 3.5, l: 6.5, rot: 90 },
   { level: 0, t: 'shelves', x: -2.6, y: 93.2, len: 4, rot: 180, d: 1.2 },
   { level: 0, t: 'armchair', x: 0.6, y: 90.2, rot: 240 },
