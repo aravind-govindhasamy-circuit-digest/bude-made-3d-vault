@@ -393,6 +393,14 @@ for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < 
   for (const id of ['bed2_bed', 'bed3_bed']) assert.ok(has('almirah', id), `no almirah in ${id}`);
   for (const t of ['wetGrinder', 'mixie', 'roPurifier', 'riceDrum']) assert.ok(has(t, 'kitchen'), `no ${t} in the kitchen`);
   assert.ok(has('chestFreezer', 'store') && has('inverter', 'utility'), 'no freezer in the store or inverter in the utility');
+  // a modern kitchen and the daily-use set: every appliance in the kitchen, a bedside table in every bedroom, a towel rail in
+  // every bath with a shower, the puja set in the pooja, a fire extinguisher on each floor people live on
+  for (const t of ['fridge', 'dishwasher', 'microwave', 'induction', 'airFryer', 'coffeeMaker', 'kettle', 'toaster', 'riceCooker', 'wallCabinet', 'spiceRack', 'dishRack', 'trashBins', 'fireExtinguisher', 'smokeDetector', 'gasDetector'])
+    assert.ok(P.FURNITURE.some(f => f.t === t && inRoom(f, 'kitchen')), `the kitchen has no ${t}`);
+  for (const id of ['bed2_bed', 'bed3_bed', 'master_bed']) assert.ok(has('bedsideTable', id), `no bedside table in ${id}`);
+  for (const id of ['bed2_bath', 'bed3_bath', 'master_bath', 'common_bath', 'ladies_bath', 'out_bath']) assert.ok(has('towelRail', id) && has('bathBin', id), `${id} has no towel rail or bin`);
+  assert.ok(has('pujaKit', 'pooja') && has('tableSet', 'dining') && has('waterCan', 'dining'), 'the pooja or the dining table is missing its daily set');
+  for (const L of [0, 1]) assert.ok(H.some(f => f.t === 'fireExtinguisher' && f.level === L), `no fire extinguisher on level ${L}`);
   for (const id of baths.filter(id => P.FURNITURE.some(f => f.t === 'shower' && inRoom(f, id))))
     assert.ok(has('bucket', id) && (has('geyser', id) || id === 'worker_bath'), `${id} has no bucket or geyser`);
   const shed = P.FURNITURE.find(f => f.t === 'carport'), under = f => Math.abs(f.x - shed.x) < shed.w / 2 && Math.abs(f.y - shed.y) < shed.d / 2;
@@ -400,7 +408,7 @@ for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < 
   for (const w of P.WINDOWS) { const sp = P.openingSpan(w); for (const id of [sp?.iv.plus, sp?.iv.minus].filter(id => ['bed2_bed', 'bed3_bed', 'master_bed'].includes(id)))
     assert.ok(H.some(f => f.t === 'curtain' && f.room === id && f.level === (w.level ?? 0) && Math.hypot(f.x - w.x, f.y - w.y) < 1), `a ${id} window at ${w.x},${w.y} has no curtain`); }
   // floor-standing items stay out of every door's swing (a square of the leaf's width on the side it opens to)
-  const floorItems = [...H, ...P.FURNITURE.filter(f => f.aged)].filter(f => ['almirah', 'riceDrum', 'chestFreezer', 'inverter', 'bucket', 'twoWheeler', 'cycle', 'acOutdoor', 'plant', 'plasticChairs', 'plasticChair', 'newspapers', 'schoolBag', 'shoePile', 'boxes', 'airCooler', 'dryingRack'].includes(f.t) && !f.lift);
+  const floorItems = [...H, ...P.FURNITURE.filter(f => f.aged)].filter(f => ['almirah', 'riceDrum', 'chestFreezer', 'inverter', 'bucket', 'twoWheeler', 'cycle', 'acOutdoor', 'plant', 'plasticChairs', 'plasticChair', 'newspapers', 'schoolBag', 'shoePile', 'boxes', 'airCooler', 'dryingRack', 'trashBins', 'waterCan', 'bedsideTable', 'laundryBasket', 'floorLamp', 'sideTable', 'beanBag', 'umbrellaStand', 'pujaKit', 'incenseStand', 'bathBin', 'ironBoard', 'broomSet', 'mopBucket', 'storageDrums', 'gameConsole', 'speakerTower', 'printer', 'garbageBins', 'hoseReel'].includes(f.t) && !f.lift);
   for (const d of P.DOORS.filter(d => d.type === 'single' || d.type === 'double')) {
     const sp = P.openingSpan(d); if (!sp || !d.into) continue;
     const k = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'double' ? d.w / 2 : d.w;

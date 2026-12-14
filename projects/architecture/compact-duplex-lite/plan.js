@@ -1214,9 +1214,54 @@ export const HOUSEHOLD = (() => {
     L0({ t: 'robotVacuum', dock: true, x: 33.6, y: 14.15, room: 'family' }), L0({ t: 'robotVacuum', x: 35.6, y: 15.4, room: 'family' }),
     L0({ t: 'smokeDetector', x: 9.75, y: 41.5, room: 'kitchen' }), L0({ t: 'smokeDetector', x: 28.0, y: 29.5, room: 'family' }),
     L1({ t: 'smokeDetector', x: 26.0, y: 29.5, room: 'lounge' }), L0({ t: 'gasDetector', x: 0.44, y: 43.0, rot: 90, room: 'kitchen' }),
-    L0({ t: 'dishwasher', x: 13.6, y: 43.7, rot: 180, room: 'kitchen' }), L0({ t: 'microwave', x: 8.6, y: 44.9, rot: 180, lift: 2.94, room: 'kitchen' }),
+    L0({ t: 'dishwasher', x: 13.6, y: 43.7, rot: 180, room: 'kitchen' }), L0({ t: 'microwave', x: 5.6, y: 44.9, rot: 180, lift: 2.94, room: 'kitchen' }),
     ...[[1.0, 46.5, 0], [56.5, 46.5, 0], [1.0, -0.5, 180], [56.5, -0.5, 180]].map(([x, y, rot]) => L0({ t: 'cctv', x, y, rot })),
     out({ t: 'evCharger', x: 15.0, y: 66, rot: 270 }),
+    // ── daily-use items, room by room ──
+    // a modern kitchen: wall cabinets, an induction top beside the gas hob, small appliances on the counter, cookware on
+    // the hob, a dish rack at the sink, a spice rack and a utensil rail, segregated bins, a fire extinguisher by the door
+    ...[[5.85, 2.4], [15.85, 6.5]].map(([x, len]) => L0({ t: 'wallCabinet', x, y: 45.075, len, rot: 180, room: 'kitchen' })),
+    L0({ t: 'spiceRack', x: 5.85, y: 45.42, w: 2, rot: 180, room: 'kitchen' }), L0({ t: 'utensilRail', x: 18.2, y: 45.6, w: 1.6, y0: 4.8, rot: 180, room: 'kitchen' }),
+    ...[['pressureCooker', 2.6], ['kadai', 3.5]].map(([t, x]) => L0({ t, x, y: 44.7, lift: 2.96, room: 'kitchen' })),
+    ...[['knifeBlock', 6.9], ['induction', 8.4], ['choppingBoard', 10.0], ['fruitBowl', 11.5], ['kettle', 12.75], ['coffeeMaker', 13.6], ['toaster', 14.5], ['dishRack', 18.2]]
+      .map(([t, x]) => L0({ t, x, y: 44.85, rot: 180, lift: 2.94, room: 'kitchen' })),
+    ...[['airFryer', 5.4], ['riceCooker', 6.8]].map(([t, x]) => L0({ t, x, y: 38.9, lift: 2.94, room: 'kitchen' })),
+    L0({ t: 'trashBins', x: 18.6, y: 42.3, rot: 270, room: 'kitchen' }), L0({ t: 'fireExtinguisher', x: 18.92, y: 40.3, rot: 270, room: 'kitchen' }),
+    // dining: a casserole, a water jug and glasses on the table, the drinking-water dispenser by the handwash
+    L0({ t: 'tableSet', x: 6.6, y: 33.25, lift: 2.46, room: 'dining' }), L0({ t: 'waterCan', x: 17.0, y: 29.9, room: 'dining' }),
+    // formal living's entry: doormats inside and out, a key holder by the door phone, an umbrella stand
+    L0({ t: 'doormat', x: 38.0, y: 36.6, room: 'hall' }), L0({ t: 'doormat', x: 38.0, y: 38.35, room: 'sitout' }),
+    L0({ t: 'keyHolder', x: 33.55, y: 37.065, rot: 180, room: 'hall' }), L0({ t: 'umbrellaStand', x: 33.6, y: 36.5, room: 'hall' }),
+    // family hall: a set-top box and the router on the TV unit, a reading lamp and a side table by the sofa, a bean bag
+    L0({ t: 'setTopBox', x: 31.95, y: 32.2, lift: 1.7, rot: 270, room: 'family' }), L0({ t: 'router', x: 31.95, y: 34.9, lift: 1.7, rot: 270, room: 'family' }),
+    L0({ t: 'floorLamp', x: 22.6, y: 36.7, room: 'family' }), L0({ t: 'sideTable', x: 23.2, y: 29.8, room: 'family' }), L0({ t: 'beanBag', x: 30.0, y: 27.7, room: 'family' }),
+    // pooja: the brass puja plate on its low stool, an incense stand
+    L0({ t: 'pujaKit', x: 53.4, y: 42.6, room: 'pooja' }), L0({ t: 'incenseStand', x: 55.7, y: 42.6, room: 'pooja' }),
+    // bedrooms: bedside tables with lamps, laundry baskets
+    ...[[1.2, 2.0], [1.2, 10.4]].flatMap(([x, y]) => [L0({ t: 'bedsideTable', x, y, rot: 90, room: 'bed2_bed' }), L1({ t: 'bedsideTable', x, y, rot: 90, room: 'master_bed' })]),
+    L0({ t: 'bedsideTable', x: 20.6, y: 4.2, rot: 90, room: 'bed3_bed' }),
+    L0({ t: 'laundryBasket', x: 15.0, y: 1.2, room: 'bed2_wardrobe' }), L0({ t: 'laundryBasket', x: 30.4, y: 13.0, room: 'bed3_bed' }), L1({ t: 'laundryBasket', x: 18.6, y: 11.6, room: 'master_bed' }),
+    // baths: a towel rail and a bin in each
+    L0({ t: 'towelRail', x: 3.5, y: 13.0, room: 'bed2_bath' }), L1({ t: 'towelRail', x: 3.5, y: 13.0, room: 'master_bath' }),
+    L0({ t: 'towelRail', x: 30.6, y: 0.5, room: 'bed3_bath' }), L0({ t: 'towelRail', x: 53.0, y: 0.5, room: 'common_bath' }),
+    L1({ t: 'towelRail', x: 35.375, y: 5.0, rot: 90, room: 'ladies_bath' }), L0({ t: 'towelRail', x: 63.5, y: -10.5, room: 'out_bath' }),
+    ...[[6.2, 13.3, 'bed2_bath'], [34.4, 3.9, 'bed3_bath'], [52.0, 5.7, 'common_bath'], [61.0, -9.8, 'out_bath']].map(([x, y, room]) => L0({ t: 'bathBin', x, y, room })),
+    ...[[6.2, 13.3, 'master_bath'], [38.0, 6.4, 'ladies_bath'], [40.6, 12.9, 'mens_bath']].map(([x, y, room]) => L1({ t: 'bathBin', x, y, room })),
+    // utility, wash, linen and store: first-aid box, broom and mop, the iron board, grain drums
+    L0({ t: 'firstAid', x: 35.4, y: 11.5, rot: 90, room: 'utility' }),
+    L0({ t: 'broomSet', x: 35.4, y: 4.0, rot: 90, room: 'wash' }), L0({ t: 'mopBucket', x: 36.0, y: 5.9, room: 'wash' }),
+    L0({ t: 'ironBoard', x: 51.05, y: 2.5, rot: 270, room: 'linen' }), L0({ t: 'storageDrums', x: 45.1, y: 7.3, room: 'store' }),
+    // upstairs: an extinguisher at the stair, a reading lamp in the lounge, the game room's console and speakers, the
+    // studio's printer and whiteboard, a laundry basket by the upstairs washer
+    L1({ t: 'fireExtinguisher', x: 19.2, y: 21.45, room: 'lounge' }), L1({ t: 'floorLamp', x: 40.6, y: 31.6, room: 'lounge' }),
+    L1({ t: 'gameConsole', x: 27.6, y: 2.3, room: 'game' }), ...[24.6, 30.6].map(x => L1({ t: 'speakerTower', x, y: 1.0, room: 'game' })),
+    L1({ t: 'printer', x: 56.6, y: 29.2, rot: 270, room: 'studio' }), L1({ t: 'whiteboard', x: 54.5, y: 18.93, room: 'studio' }),
+    L1({ t: 'laundryBasket', x: 44.3, y: 0.9, room: 'terrace_rear' }),
+    // worker kitchen: an induction top and a cooker
+    L0({ t: 'induction', x: 6.0, y: 92.9, rot: 180, lift: 2.94, room: 'worker_kitchen' }), L0({ t: 'pressureCooker', x: 8.4, y: 92.9, lift: 2.94, room: 'worker_kitchen' }),
+    // outside: municipal bins and a letter box inside the gate, a hose reel at the garden tap, garden tools
+    out({ t: 'garbageBins', x: 33.0, y: 108.5, rot: 180 }), out({ t: 'letterBox', x: 35.0, y: 108.9, rot: 180 }),
+    out({ t: 'hoseReel', x: -6.4, y: 28.6, rot: 270 }), out({ t: 'gardenTools', x: -16.9, y: 11.5, rot: 90 }),
   ];
   // curtains on every window of the rooms people live in, on the room side of the wall
   for (const w of WINDOWS) {

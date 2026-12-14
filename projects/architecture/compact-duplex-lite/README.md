@@ -451,6 +451,27 @@ budget is not re-priced for these.
   the one item left by design. The formal living is now crossed 15 times a day (it was 1, and the foyer took 16), and
   each person walks 0 to 45 ft more a day in the model, which measures room centre to room centre.
 
+### 21. Every daily-use item, and a modern kitchen
+
+All in the Household items layer, placed clear of every door's swing (the rule check tests each floor-standing one).
+
+- **Kitchen:** wall cabinets over the counter, an induction top beside the gas hob, a microwave oven, an air fryer and a
+  rice cooker on the breakfast counter, a coffee maker, a kettle and a toaster, a knife block, a chopping board and a
+  fruit bowl, a pressure cooker and a kadai on the hob, a dish rack at the sink, a spice rack and a utensil rail on the
+  wall, three segregated bins (wet, dry, recyclable) and a fire extinguisher. These join the fridge, dishwasher,
+  chimney, RO purifier, wet grinder, mixie, rice drum and the smoke and LPG detectors.
+- **Dining:** a casserole, a water jug and glasses on the table, and a 20 L drinking-water dispenser by the handwash.
+- **Entrance and family hall:** doormats inside and out, a key holder, an umbrella stand, a set-top box and Wi-Fi
+  router on the TV unit, a reading lamp, a side table and a bean bag.
+- **Pooja:** the brass puja plate on its low stool and an incense stand.
+- **Bedrooms and baths:** bedside tables with lamps, laundry baskets, a towel rail and a bin in every bath.
+- **Utility, wash, linen and store:** a first-aid box, a broom and mop with its bucket, the ironing board and grain
+  drums.
+- **Upstairs:** a second fire extinguisher at the stair, a reading lamp in the lounge, a games console and speakers in
+  the game room, a printer and a whiteboard in the studio, a laundry basket by the upstairs washer.
+- **Outside:** municipal bins and a letter box inside the gate, a hose reel at the garden tap, garden tools; an
+  induction top and a cooker in the worker's kitchen.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
