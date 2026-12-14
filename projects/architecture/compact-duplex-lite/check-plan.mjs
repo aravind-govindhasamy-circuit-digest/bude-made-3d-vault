@@ -643,6 +643,34 @@ assert.ok(clear('bed2_wardrobe').w >= 2 + 2.5, 'walk-in wardrobe aisle under 2\'
   console.log(`✓ services: ${V.FIXTURES.length} wet fittings piped, ${V.STACK_LIST.length} soil stacks vented, ${V.CIRCUITS.length} circuits within their breakers, ${V.EARTH.length} earth pits`);
 }
 
+// ---- garden: every tree, shrub and palm keeps its roots clear of the house, the pits and the buried pipes ----
+{
+  const V = await import('./services.js');
+  const pits = V.NODES.filter(n => ['septic', 'soak', 'recharge', 'sump', 'bore', 'filter', 'grease', 'pit', 'earthPit', 'chamber', 'gully', 'treat'].includes(n.kind));
+  const buried = V.SEGMENTS.filter(s => Math.max(s.a[2], s.b[2]) < 0.5 && Math.abs(s.a[0] - s.b[0]) + Math.abs(s.a[1] - s.b[1]) > 0.01);
+  const dSeg = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, t = L ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / L)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
+  const dRect = (x, y, [x0, y0, x1, y1]) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
+  const [X0, Y0, X1, Y1] = P.PLOT;
+  const all = [...P.PLANTING, ...P.PALMS.map(([x, y]) => ({ name: 'Coconut palm', cls: 'S', x, y }))];
+  for (const t of all) {
+    const k = P.CLEARANCE[t.cls], at = `${t.name} at ${t.x},${t.y}`;
+    assert.ok(k, `${at} has no root class`);
+    assert.ok(t.x > X0 + 1.5 && t.x < X1 - 1.5 && t.y > Y0 + 1.5 && t.y < Y1 - 1.5, `${at} is outside the compound wall`);
+    const dp = Math.min(...P.SITE.plinths.map(q => dRect(t.x, t.y, q)));
+    assert.ok(dp >= k.plinth, `${at} is ${dp.toFixed(1)}' from a plinth (needs ${k.plinth}')`);
+    for (const n of pits) assert.ok(Math.hypot(t.x - n.x, t.y - n.y) >= k.pit, `${at} is too close to the ${n.kind} at ${n.x},${n.y}`);
+    const pipe = buried.find(s => dSeg(t.x, t.y, s.a, s.b) < k.pipe);
+    assert.ok(!pipe, `${at} is within ${k.pipe}' of a buried pipe (${pipe?.label})`);
+  }
+  // big trees only in the south and west of the plot (Vastu), and they stand off the west wall to shade it
+  for (const t of P.PLANTING.filter(t => t.cls === 'L')) assert.ok(t.y < 0, `${t.name} is a big tree outside the west garden`);
+  assert.ok(P.PLANTING.filter(t => t.cls !== 'S' && t.y < 0 && t.x > -1 && t.x < 58).length >= 4, 'too few shade trees along the west wall');
+  assert.ok(!P.PLANTING.some(t => t.cls !== 'S' && t.x > 38 && t.y > 46), 'only shrubs and small trees in the north-east');
+  for (const t of P.PLANTING) assert.ok(P.FURNITURE.some(f => f.x === t.x && f.y === t.y && (f.t === 'tree' || f.t === 'bush')), `${t.name} at ${t.x},${t.y} is not drawn`);
+  assert.ok(P.HEDGES.every(h => P.FURNITURE.some(f => f.t === 'hedge' && f.x === h.x && f.y === h.y)), 'the front path hedge is not drawn');
+  console.log(`✓ garden: ${P.PLANTING.filter(t => t.form !== 'bush').length} trees, ${P.PLANTING.filter(t => t.form === 'bush').length} shrubs and ${P.PALMS.length} palms clear of the plinths, pits and buried pipes`);
+}
+
 // ---- schedule ----
 const size = (M, r) => { const s = M.roomSize(r); return `${M.ftIn(s.w)} × ${M.ftIn(s.d)}`; };
 const change = (a, b) => Math.abs(a - b) < 0.5 ? 'same' : `${a > b ? '+' : '−'}${D.sqft(Math.abs(a - b))}`;

@@ -567,6 +567,40 @@ const BATH_PARENTS = [
 ];
 const yard = o => ({ level: 0, lift: -FFL, ...o });      // things standing on the ground, not the plinth
 
+// Garden: trees and shrubs that grow well in Tamil Nadu, placed so their roots stay clear of the house and the buried
+// services. Root class: L = big tree (20' from the plinth, 15' from any pit, 10' from a buried pipe), M = medium
+// (10' / 10' / 6'), S = small tree or shrub (5' / 6' / 3'). check-plan holds every tree and palm to its class.
+// Tall trees stand south and west (Vastu), where they also shade the west wall in the afternoon; the north and the
+// north-east keep to low flowering shrubs. Sizes are for trees about ten years old.
+export const CLEARANCE = { L: { plinth: 20, pit: 15, pipe: 10 }, M: { plinth: 10, pit: 10, pipe: 6 }, S: { plinth: 5, pit: 6, pipe: 3 } };
+export const PLANTING = [
+  // west garden: a row of shade and fruit trees across the back of the house
+  { name: 'Neem', local: 'வேம்பு', form: 'neem', cls: 'L', x: -10, y: -22, h: 15, r: 7.5, why: 'evergreen shade on the south-west corner; dry-hardy; leaves keep pests off' },
+  { name: 'Mango', local: 'மா', form: 'mango', cls: 'L', x: 2, y: -22, h: 9, r: 8, why: 'broad low canopy in front of bedroom 2 and the master bedroom above it; fruit in April to June' },
+  { name: 'Jamun', local: 'நாவல்', form: 'round', cls: 'L', x: 17, y: -22, h: 14, r: 6.5, why: 'tall evergreen shade for bedroom 3 and the game room; fruit in June and July' },
+  { name: 'Guava', local: 'கொய்யா', form: 'multi', cls: 'M', x: 30, y: -19, h: 5, r: 4, why: 'small fruit tree by the herb bed; easy to pick' },
+  { name: 'Sapota', local: 'சப்போட்டா', form: 'round', cls: 'M', x: 40, y: -19, h: 6, r: 4.5, why: 'dense evergreen; shades the washing place lean-to' },
+  { name: 'Golden shower', local: 'கொன்றை', form: 'konrai', cls: 'M', x: 52, y: -20, h: 12, r: 5.5, bloom: 'chains', why: 'yellow flower chains in April and May; light shade for the laundry court' },
+  { name: 'Amla', local: 'நெல்லி', form: 'round', cls: 'M', x: 82, y: -24, h: 8, r: 4, why: 'hardy fruit tree in the north-west corner, away from the septic tank' },
+  // kitchen garden: kept on the clear ground between the drains and the earth pits
+  { name: 'Drumstick', local: 'முருங்கை', form: 'moringa', cls: 'S', x: -16, y: 32, h: 12, r: 3.5, why: 'light shade on the outdoor wash yard; leaves and pods for the kitchen' },
+  { name: 'Curry leaf', local: 'கறிவேப்பிலை', form: 'round', cls: 'S', x: -12, y: 0.5, h: 4, r: 1.8, why: 'a step from the kitchen door' },
+  { name: 'Lemon', local: 'எலுமிச்சை', form: 'round', cls: 'S', x: -15, y: 3.5, h: 4, r: 2, bloom: 'fruit', why: 'fruits most of the year in full sun' },
+  // flowering small trees
+  { name: 'Night jasmine', local: 'பவளமல்லி', form: 'round', cls: 'S', x: 42, y: 80, h: 5, r: 2.5, bloom: 'white', why: 'scented flowers for the puja, beside the front path' },
+  { name: 'Night jasmine', local: 'பவளமல்லி', form: 'round', cls: 'S', x: 70, y: 10, h: 5, r: 2.5, bloom: 'white', why: 'low enough for the north lawn' },
+  // play area: two small fruit trees by the sandpit and the swing
+  { name: 'Pomegranate', local: 'மாதுளை', form: 'multi', cls: 'S', x: 47.6, y: 59.6, h: 4.5, r: 2.6, bloom: 'red', why: 'small fruit tree; light shade over the sandpit' },
+  { name: 'Pomegranate', local: 'மாதுளை', form: 'multi', cls: 'S', x: 58, y: 70.5, h: 4.5, r: 2.6, bloom: 'red', why: 'beside the swing, moved clear of a buried pipe' },
+  // flowering shrubs, kept low on the north and east lawns
+  ...[[75, 30], [70, 36], [75, 40], [50, 55], [74, 55]].map(([x, y]) => ({ name: 'Hibiscus', local: 'செம்பருத்தி', form: 'bush', cls: 'S', x, y, r: 1.8, bloom: 'red', why: 'flowers all year; low for the north side' })),
+  ...[[64, 40], [70, 18], [66, 54]].map(([x, y]) => ({ name: 'Crape jasmine', local: 'நந்தியாவட்டை', form: 'bush', cls: 'S', x, y, r: 1.6, bloom: 'white', why: 'white flowers for the puja; needs little water' })),
+];
+// coconut palms, south and west only; two moved off the soak pits (worker septic soak, main soak pit)
+export const PALMS = [[-14, -12, 30, 0.10], [-15, 50, 28, -0.08], [10, -25, 31, -0.1], [56, -26, 29, 0.06], [-15.5, 56.5, 27, 0.12]];
+// clipped hedge on the lawn side of the front stone path, with a gap at the way into the play area
+export const HEDGES = [{ name: 'Ixora hedge', local: 'இட்லிப்பூ', x: 39, y: 59.75, len: 5.5 }, { name: 'Ixora hedge', local: 'இட்லிப்பூ', x: 39, y: 80.75, len: 26.5 }];
+
 export const FURNITURE = [
   // ══ Ground floor ══
   // Sit-out and portico: three timber pillars carry the balcony's front beam, two of them framing the steps
@@ -681,8 +715,6 @@ export const FURNITURE = [
   yard({ t: 'planterBed', x: -16.6, y: 16, len: 8, d: 1.6, rot: 90 }),
   yard({ t: 'cover', x: -11.8, y: 20, w: 3, d: 3, round: true, pit: true }),
   ...[[-13.8, 21.6], [-9.8, 21.8], [-11.8, 18]].map(([x, y], i) => yard({ t: 'banana', x, y, h: 7 + i * 0.6 })),
-  yard({ t: 'tree', x: -7.6, y: 24, h: 10, r: 3 }),                                // drumstick, shading the yard
-  yard({ t: 'tree', x: -8, y: 6.5, h: 5, r: 1.8 }),                                // curry leaf
   yard({ t: 'stones', x: -9.6, y: 26.6, len: 5, rot: 90 }),
   // Bath side (north-west, Vayu): washing place under a lean-to on the house wall, lines, boiler, low walls
   yard({ t: 'leanTo', x: 42.5, y: -2.6, w: 13, d: 5, h: 10.5, drop: 1.5, rot: 180 }),
@@ -701,6 +733,10 @@ export const FURNITURE = [
 
   // Tulsi maadam on the lawn north-east of the entrance (Vastu: north-east), in open sun beyond the tiled eave
   yard({ t: 'tulsi', x: 40.5, y: 54.0 }),
+  // big pots either side of the portico steps, on the ground (jasmine)
+  yard({ t: 'plant', x: 30.3, y: 48.0, s: 1.2 }), yard({ t: 'plant', x: 38.7, y: 48.0, s: 1.2 }),
+  // herb pots by the kitchen garden (mint, tulsi, aloe)
+  ...[-8, -9.4].map(x => yard({ t: 'plant', x, y: 1.4, s: 0.8 })),
 
   // ── Chettinad art ──
   // Kolam on the floor: at the main door, and in front of the pooja door
@@ -752,10 +788,12 @@ export const FURNITURE = [
   yard({ t: 'slide', x: 72, y: 65.5, rot: 180 }),
   yard({ t: 'seesaw', x: 79.5, y: 65, len: 7 }),
   yard({ t: 'bench', x: 49, y: 70.4, w: 4, rot: 180 }),
-  yard({ t: 'tree', x: 47.6, y: 59.6, h: 5.5, r: 2.6 }), yard({ t: 'tree', x: 82.4, y: 70.2, h: 5.5, r: 2.6 }),
 
   // Back garden + site services
-  ...[[-4, -18], [12, -14], [26, -21], [50, -19], [66, -21]].map(([x, y]) => yard({ t: 'tree', x, y })),
+  // garden trees and shrubs (PLANTING) and the hedge along the front path (HEDGES)
+  ...PLANTING.map(p => yard(p.form === 'bush' ? { t: 'bush', x: p.x, y: p.y, r: p.r, bloom: p.bloom, species: p.name }
+    : { t: 'tree', x: p.x, y: p.y, h: p.h, r: p.r, form: p.form, bloom: p.bloom, species: p.name })),
+  ...HEDGES.map(h => yard({ t: 'hedge', x: h.x, y: h.y, len: h.len, rot: 90 })),
   yard({ t: 'planterBed', x: 35.5, y: -24.5, len: 24, d: 4 }),
   yard({ t: 'cover', x: 81, y: 105, w: 2, d: 2, pipe: true }), yard({ t: 'cover', x: 80.5, y: 97, w: 6, d: 5 }),
   // fix plan F2: rain-water harvesting: first-flush and filter chamber before the sump, recharge well for its overflow
@@ -1127,6 +1165,8 @@ export const SITE = (() => {
   for (let y = -24; y < 70; y += 12) shrubs.push([X1 - 2, y, 1.5]);                       // low hedge inside the compound wall
   for (let y = -24; y < 78; y += 12) shrubs.push([X0 + 2, y, 1.5]);
   for (let x = -6; x < 80; x += 12) shrubs.push([x, Y0 + 2, 1.5]);
+  // drop a hedge bush where a tree or palm now stands
+  const kept = shrubs.filter(([x, y]) => ![...PLANTING, ...PALMS.map(([px, py]) => ({ x: px, y: py }))].some(p => Math.hypot(p.x - x, p.y - y) < 3));
   return {
     center: [26.25, 23],                     // plan point at the world origin
     // plinth under the house (left wing, crossbar, right wing, bedroom 3 + store), the sit-out + portico, the thinnai,
@@ -1145,8 +1185,8 @@ export const SITE = (() => {
     paving: [[0.3, 46.4, 19.875, Y1 - 0.4, 'paver', 0.025], [19.875, 46.4, 31, Y1 - 0.4, 'paver', 0.025], [34, 95, GATE.b, Y1 - 0.4, 'paver', 0.025],
       [31, 46.4, 38, Y1 - 0.4, 'stone', 0.03], [3.9, 53.4, 15.7, 72.6, 'crisscross', 0.035], [-7.0, -0.375, -5.4, 46.375, 'pebble', 0.06],
       ...[[X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [58.3, -0.4, X1 - 0.4, Y1 - 0.4], [X0 + 0.4, -0.4, -5.4, 81], [38, 46.4, 58.3, Y1 - 0.4]].map(r => [...r, 'lawn'])],
-    palms: [[-14, -12, 30, 0.10], [-14.5, 54, 28, -0.08], [10, -25, 31, -0.1], [60, -25.5, 29, 0.06], [-14.5, 70, 27, 0.12]],   // [x, y, height, lean]
-    shrubs,
+    palms: PALMS,   // [x, y, height, lean]
+    shrubs: kept,
     floors: { thinnai: [[-5.4, 0, 0, 46.375]] },
     splash: [-7.0, -0.375, -5.4, 46.375],   // fix plan F2: pebble bed under the tiled eave's drip line, beside the thinnai
     // drains on the ground plan [kind, points]: soil = every bath to the septic tank along the back wall; grey = the

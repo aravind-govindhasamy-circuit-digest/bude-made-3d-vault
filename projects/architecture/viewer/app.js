@@ -852,10 +852,49 @@ const F = {
     fig.scale.set(k, k, k * 0.35); fig.position.set(-mid * k * face, y0 + 0.3, 0.14 + back * k * 0.35); g.add(fig);
     if (art === 'elephant') elephantFig(fig, face, M.slate); else peacockFig(fig, face);
   },
-  tree(g, { h = 9, r = 5 }) {                           // mango tree: trunk + broad canopy
-    cyl(g, 0.5, 0.7, h, 0, 0, 0, M.trunk, 10);
-    add(g, cached('shrub', () => new THREE.IcosahedronGeometry(1, 1)), M.leaf, 0, h + r * 0.35, 0).scale.set(r, r * 0.7, r);
+  // Garden tree: trunk + canopy. form picks the shape (round, mango, neem, konrai, multi-stem, moringa); bloom adds
+  // light dots for flowers or fruit, or hanging chains for the golden shower tree.
+  tree(g, { h = 9, r = 5, form = 'round', bloom }) {
+    const blob = cached('shrub', () => new THREE.IcosahedronGeometry(1, 1));
+    const lobes = [];                                   // [x, y, z, sx, sy, sz] canopy pieces
+    if (form === 'multi') {                             // three thin stems from the ground, low wide crown
+      for (let i = 0; i < 3; i++) { const a = i * 2.1, s = cyl(g, 0.18, 0.25, h + 0.6, Math.cos(a) * 0.35, 0, Math.sin(a) * 0.35, M.trunk, 8); s.rotation.set(Math.sin(a) * 0.18, 0, -Math.cos(a) * 0.18); }
+      lobes.push([0, h + r * 0.25, 0, r, r * 0.6, r]);
+    } else if (form === 'moringa') {                    // slim trunk, a few airy tufts
+      cyl(g, 0.3, 0.45, h, 0, 0, 0, M.trunk, 8);
+      for (const [x, y, z, k] of [[0, 0.55, 0, 0.75], [0.9, 0.2, 0.5, 0.5], [-0.8, 0.05, -0.4, 0.55], [0.2, 0.9, -0.7, 0.45]]) lobes.push([x * r, h + y * r * 0.6, z * r, k * r, k * r * 0.55, k * r]);
+    } else {
+      cyl(g, form === 'mango' ? 0.75 : 0.5, form === 'mango' ? 1.0 : 0.7, h, 0, 0, 0, M.trunk, 10);
+      if (form === 'neem') lobes.push([0, h + r * 0.45, 0, r, r * 0.85, r], [r * 0.35, h + r * 1.05, -r * 0.2, r * 0.6, r * 0.5, r * 0.6]);
+      else if (form === 'mango') lobes.push([0, h + r * 0.3, 0, r, r * 0.62, r], [-r * 0.4, h + r * 0.7, r * 0.3, r * 0.6, r * 0.45, r * 0.6]);
+      else if (form === 'konrai') lobes.push([0, h + r * 0.3, 0, r, r * 0.55, r]);
+      else lobes.push([0, h + r * 0.35, 0, r, r * 0.7, r]);
+    }
+    for (const [x, y, z, sx, sy, sz] of lobes) add(g, blob, M.leaf, x, y, z).scale.set(sx, sy, sz);
+    if (!bloom) return;
+    const [x0, y0, z0, sx, sy, sz] = lobes[0];
+    if (bloom === 'chains') {                           // flower chains hanging under the crown's edge
+      const chain = cached('chain', () => new THREE.CylinderGeometry(0.12, 0.04, 1.6, 6));
+      for (let i = 0; i < 18; i++) { const a = i * 2.39996, k = 0.45 + (i % 4) * 0.15; add(g, chain, M.linen, x0 + Math.cos(a) * sx * k, y0 - sy * 0.55, z0 + Math.sin(a) * sz * k).castShadow = false; }
+      return;
+    }
+    const dot = bloom === 'fruit' ? cached('fruitDot', () => new THREE.SphereGeometry(0.2, 6, 5)) : cached('bloomDot', () => new THREE.SphereGeometry(0.16, 6, 5));
+    const n = Math.round(10 + sx * 4);
+    for (let i = 0; i < n; i++) {                       // golden-angle dots over the upper crown
+      const t = (i + 0.5) / n, el = Math.asin(t * 0.95), a = i * 2.39996;
+      add(g, dot, bloom === 'red' ? M.fabricDark : M.linen, x0 + Math.cos(a) * Math.cos(el) * sx * 1.01, y0 + Math.sin(el) * sy * 1.01, z0 + Math.sin(a) * Math.cos(el) * sz * 1.01).castShadow = false;
+    }
   },
+  bush(g, { r = 1.5, bloom }) {                         // flowering shrub on the lawn
+    add(g, cached('shrub', () => new THREE.IcosahedronGeometry(1, 1)), M.leaf, 0, r * 0.7, 0).scale.set(r, r * 0.85, r);
+    if (!bloom) return;
+    const dot = cached('bushDot', () => new THREE.SphereGeometry(0.18, 6, 5));
+    for (let i = 0; i < 12; i++) {
+      const t = (i + 0.5) / 12, el = Math.asin(t * 0.9), a = i * 2.39996;
+      add(g, dot, bloom === 'red' ? M.fabricDark : M.linen, Math.cos(a) * Math.cos(el) * r, r * 0.7 + Math.sin(el) * r * 0.85, Math.sin(a) * Math.cos(el) * r).castShadow = false;
+    }
+  },
+  hedge(g, { len, h = 2.4, d = 1.3 }) { rbox(g, len, h, d, 0.45, 0, 0, 0, M.leaf); },   // clipped hedge, `len` long
   cover(g, { w, d, round = false, pipe = false }) {     // tank / borewell cover flush with the ground
     (round ? cyl(g, w / 2, w / 2, 0.35, 0, 0, 0, M.granite, 24) : box(g, w, 0.35, d, 0, 0, 0, M.granite)).castShadow = false;
     if (pipe) cyl(g, 0.3, 0.3, 1.6, 0, 0.35, 0, M.metal, 12);       // borewell casing

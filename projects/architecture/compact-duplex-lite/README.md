@@ -475,6 +475,27 @@ All in the Household items layer, placed clear of every door's swing (the rule c
 - **Outside:** municipal bins and a letter box inside the gate, a hose reel at the garden tap, garden tools; an
   induction top and a cooker in the worker's kitchen.
 
+### 22. Garden: more trees, shrubs and a hedge
+
+Trees and shrubs that grow well in Tamil Nadu, listed in `PLANTING` in [plan.js](plan.js). Each has a root class, and
+the rule check keeps it that far from the plinths, the septic tank, the soak pits, the sump, the recharge well, the earth
+pits and every buried pipe: big trees 20' / 15' / 10', medium 10' / 10' / 6', small trees and shrubs 5' / 6' / 3'.
+Tall trees stand south and west only (Vastu); the north and north-east keep to low flowering shrubs.
+
+- **West garden, shading the west wall in the afternoon:** neem (வேம்பு) at the south-west corner, mango (மா) in front
+  of bedroom 2 and the master bedroom, jamun (நாவல்) in front of bedroom 3 and the game room, then guava (கொய்யா),
+  sapota (சப்போட்டா) by the washing place and a golden shower tree (கொன்றை) by the laundry court. Amla (நெல்லி) in the
+  north-west corner, well clear of the septic tank.
+- **Kitchen garden:** the drumstick (முருங்கை) and curry leaf (கறிவேப்பிலை) stood over buried pipes and beside earth pits, so
+  they moved to clear ground; a lemon (எலுமிச்சை) and two herb pots join them.
+- **Flowering:** night jasmine (பவளமல்லி) by the front path and on the north lawn; hibiscus (செம்பருத்தி) and crape
+  jasmine (நந்தியாவட்டை) bushes on the north lawn and along the front of the north wing; two pomegranates (மாதுளை) in the
+  play area (one moved off a buried pipe); an ixora hedge on the lawn side of the stone path, with a gap at the way into
+  the play area; big pots either side of the portico steps.
+- **Palms moved:** the coconut palm by the main soak pit and the one by the worker's soak pit moved a few feet clear.
+- **Not in the sun simulation:** the trees aren't modelled there, so the west blinds and fins still do the work on paper.
+  In practice a 20'-plus canopy 20' out shades the ground-floor west windows from mid-afternoon.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
@@ -735,6 +756,7 @@ Printing notes:
 
 [`check-plan.mjs`](check-plan.mjs) runs the compact's rules with these changes:
 
+- **Garden:** every tree, shrub and palm keeps its root class clear of the plinths, pits and buried pipes; big trees only in the west garden; only shrubs and small trees in the north-east;
 - **Bedrooms:**
   - three bedrooms (two on the ground floor), the master across bedroom 2 and its wardrobe, in the south-west;
   - the master's dressing room joins the lounge, the bedroom and the bath, with the basins in it and no upper lobby;
