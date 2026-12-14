@@ -383,12 +383,13 @@ for (const [side, on] of [['front', f => f.y > P.BLOCK[3]], ['back', f => f.y < 
   const has = (t, id) => H.some(f => f.t === t && inRoom(f, id));
   for (const id of ['hall', 'family', 'dining', 'bed2_bed', 'bed3_bed', 'master_bed', 'lounge', 'studio', 'game']) assert.ok(has('ceilingFan', id), `no ceiling fan in ${id}`);
   assert.ok(!H.some(f => f.t === 'ceilingFan' && (inRoom(f, 'kitchen') || inRoom(f, 'courtyard') || inRoom(f, 'ots'))), 'a ceiling fan over the hob or the courtyard');
-  for (const id of ['bed2_bed', 'bed3_bed', 'master_bed']) assert.ok(has('acIndoor', id), `no AC in ${id}`);
+  for (const id of ['bed2_bed', 'bed3_bed', 'master_bed', 'worker_room', 'hall']) assert.ok(has('acIndoor', id), `no AC in ${id}`);
   const indoor = H.filter(f => f.t === 'acIndoor'), outdoor = H.filter(f => f.t === 'acOutdoor');
   assert.equal(outdoor.length, indoor.length, 'every AC indoor unit needs its outdoor unit');
   for (const f of outdoor) {
     assert.ok(!P.ROOMS.some(r => !r.outdoor && inRoom(f, r.id)), `an AC outdoor unit at ${f.x},${f.y} is inside a room`);
-    assert.ok(f.y < P.BLOCK[3] - 1, `an AC outdoor unit at ${f.x},${f.y} is on the front of the house`);
+    const behindOutbuilding = f.rot === 180 && ROOMS.some(r => r.annex === 'outbuilding' && r.rects.some(([a, b, c]) => f.x > a && f.x < c && f.y < b && b - f.y < 2));
+    assert.ok(f.y < P.BLOCK[3] - 1 || behindOutbuilding, `an AC outdoor unit at ${f.x},${f.y} is on the front of the house`);
   }
   for (const id of ['bed2_bed', 'bed3_bed']) assert.ok(has('almirah', id), `no almirah in ${id}`);
   for (const t of ['wetGrinder', 'mixie', 'roPurifier', 'riceDrum']) assert.ok(has(t, 'kitchen'), `no ${t} in the kitchen`);

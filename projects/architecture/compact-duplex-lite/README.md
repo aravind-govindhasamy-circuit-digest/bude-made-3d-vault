@@ -469,6 +469,9 @@ All in the Household items layer, placed clear of every door's swing (the rule c
   drums.
 - **Upstairs:** a second fire extinguisher at the stair, a reading lamp in the lounge, a games console and speakers in
   the game room, a printer and a whiteboard in the studio, a laundry basket by the upstairs washer.
+- **Split ACs:** the three bedrooms already had one. The formal living gets one high on its oonjal-side wall, with the
+  outdoor unit on the north wall between the oonjal hall's windows; the worker's room in the outbuilding gets one over
+  its bed, with the outdoor unit on the outbuilding's back wall, away from the street.
 - **Outside:** municipal bins and a letter box inside the gate, a hose reel at the garden tap, garden tools; an
   induction top and a cooker in the worker's kitchen.
 

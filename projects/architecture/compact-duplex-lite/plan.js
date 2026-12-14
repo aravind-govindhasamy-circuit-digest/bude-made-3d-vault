@@ -1186,6 +1186,10 @@ export const HOUSEHOLD = (() => {
     out({ t: 'acOutdoor', x: 11, y: -1.1, rot: 180 }), out({ t: 'acOutdoor', x: 26.6, y: -1.1, rot: 180 }),
     L1({ t: 'acOutdoor', x: 13.4, y: -1, rot: 180, bracket: true }), L1({ t: 'acOutdoor', x: 27, y: -1, rot: 180, bracket: true }),
     L1({ t: 'acOutdoor', x: 58.5, y: 32.2, rot: 90, bracket: true }),
+    // added later: the formal living (indoor unit high on the oonjal wall, outdoor unit on the north wall between the oonjal
+    // windows, piped through the oonjal ceiling) and the worker's room in the outbuilding (outdoor unit on its back wall)
+    L0({ t: 'acIndoor', x: 49.0, y: 32.85, room: 'hall' }), out({ t: 'acOutdoor', x: 58.6, y: 26.0, rot: 90 }),
+    L0({ t: 'acIndoor', x: -9.4, y: 86.0, rot: 90, room: 'worker_room' }), out({ t: 'acOutdoor', x: -4.0, y: 80.9, rot: 180 }),
     // bedrooms: a steel almirah beside the wardrobe
     L0({ t: 'almirah', x: 9.1, y: 11.33, rot: 180 }), L0({ t: 'almirah', x: 33.4, y: 12.45, rot: 180 }),
     // kitchen and store: wet grinder and mixie on the breakfast counter, RO purifier over the sink, rice drum, a chest freezer
