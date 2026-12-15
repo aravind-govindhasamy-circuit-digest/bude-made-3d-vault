@@ -107,7 +107,7 @@ assert.ok(['shelves', 'cupboard'].every(t => has(t, 'stairs')), 'no storage unde
 // street, tree root clearances, every animal drawn.
 for (const id of ['portico', 'veranda', 'kitchen_yard', 'laundry_court']) assert.ok(roomById[id] && !roomById[id].outer, `${id} is missing`);
 // portico steps: the portico's full width, risers ≤ 190 mm and treads ≥ 250 mm (NBC), as the viewer draws them (3 steps)
-const por = roomById.portico.rects[0], pSteps = P.SITE.steps.find(([x0, y0, x1, y1, dx, dy]) => dy === 1 && y0 === por[3]);
+const por = roomById.portico.rects[0], pSteps = P.SITE.steps.find(([x0, y0, x1, y1, dx, dy]) => dy > 0 && y0 === por[3]);
 assert.ok(pSteps && pSteps[0] <= por[0] && pSteps[2] >= por[2], 'the portico steps do not run its full width');
 assert.ok(m(P.FFL / 4) <= 0.19 && m(pSteps[3] - pSteps[1]) >= 0.25, 'portico steps out of NBC range');
 // the kitchen yard is reached from the side veranda by steps, and the veranda from the sit-out

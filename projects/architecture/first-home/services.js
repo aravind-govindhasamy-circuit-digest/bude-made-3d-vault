@@ -312,7 +312,7 @@ function buildWiring() {
   circuit('S6', 's16', 'power', 'Lounge tea counter (kettle, coffee maker) and the master bath\'s hair-dryer socket', [...sock1('lounge', 's16', [[-2.6, 29.8, 3.9]]), ...sock1('suite_bath', 's16', [[16.6, 11.6, 4.2]])]);
   circuit('S7', 's16', 'power', 'Kitchen appliances: the dishwasher and the microwave', [...sock('kitchen', 's16', [[4.2, 34.1, FFL + 1], [7, 34.1, FFL + 4.8]])]);
   circuit('S2', 's16', 'power', 'Kitchen: 16 A for the fridge, mixie and RO, 6 A by the counter', sock('kitchen', 's16', [[7.6, 27.0, FFL + 1], [8.0, 33.4, FFL + 3.9], [0, 33.4, FFL + 3.9]]));
-  circuit('S3', 's16', 'power', 'Service room: 16 A for the washing machine, 6 A by the sink', sock('service_room', 's16', [[11.6, 6, ROOF + 3.5], [-2.4, 9, ROOF + 1]]));
+  circuit('S3', 's16', 'power', 'Service room: 16 A for the washing machine, 6 A by the sink', sock('service_room', 's16', [[15.6, 9.2, ROOF + 3.5], [-2.4, 9, ROOF + 1]]));
   circuit('S4', 's6', 's6', 'Yard sockets: the wet grinder in the kitchen yard, a weatherproof one in the laundry court',
     [{ kind: 's6', room: 'kitchen_yard', level: 0, x: -8.6, y: 22.2, h: 3.5, ground: true }, { kind: 's6', room: 'laundry_court', level: 0, x: 7.5, y: -1, h: 3.5, ground: true }]);
   circuit('H1', 'geyser', 'heavy', '15 L geyser, Bath 1', [{ kind: 'geyser', room: 'master_bath', level: 0, x: 12.4, y: 5.0, h: FFL + 6.9 }]);

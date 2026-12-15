@@ -53,7 +53,7 @@ export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Bedrooms', 'Master Suite
 const BLUE = 0x1f4f9c;
 export const THEME = {
   colors: {
-    wallSide: 0xf6f3ea, ceiling: 0xf6f3ea, door: BLUE, plinth: BLUE,
+    wallSide: 0xf6f3ea, ceiling: 0xf6f3ea, door: BLUE, plinth: BLUE, stepTop: 0x3a3836,   // black granite treads on the outside steps
     woodDark: 0x5b3a1f, woodMid: 0x8a5a2b, woodLight: 0xc49a6c, cabinet: 0xf3efe6, brass: 0xc9a14a, brassIn: 0xc9a14a,
     leaf: 0x4e7d3c, palmLeaf: 0x6a9a48, trunk: 0x6b4c31, pot: 0xa5532e, soil: 0x6b4a32, tile: 0xb4552f,
   },
@@ -69,14 +69,15 @@ export const STAIR = { rooms: ['stairs', 'stair_upper'], riser: 0.5, treads: 6, 
 export const ROOMS = [
   // ═══════════════════════════ GROUND FLOOR ═══════════════════════════════
   { id: 'sitout', name: 'Sit-out', local: 'முகப்பு', level: 0, group: 'Arrival', outdoor: true, floor: 'athangudi',
-    rects: [[12, 34, 24, 39]], label: [18, 37.4], labelW: 5,
-    notes: ['Under a flat RCC canopy, in front of the living room: footwear stays here', 'Athangudi tiles; it opens onto the portico',
+    rects: [[12, 34, 28, 39]], label: [18, 37.4], labelW: 5,
+    notes: ['Under a flat RCC canopy, in front of the living room: footwear stays here. With the side veranda it runs the whole front of the house as one band on one plinth, under one slab line, with a row of pillars', 'Athangudi tiles; it opens onto the portico',
       'The main door has a grill safety door outside it, so the house can be aired with the grill locked',
       'Two thinnais, one each side of the main door: red-oxide platforms 1\'-6" high and 3\' deep with a sloped backrest on the house wall'] },
   { id: 'portico', name: 'Portico', local: 'போர்டிகோ', level: 0, group: 'Arrival', outdoor: true, floor: 'stone',
     rects: [[10, 39, 26, 46]], label: [18, 42.6], labelW: 5,
     notes: ['16\' × 7\' at plinth level in front of the sit-out, under the same flat RCC canopy on four granite-based pillars',
-      'Three steps down to the forecourt across its full 16\' width: 6" risers, 12" treads',
+      'Its sides line up with the sit-out band and its pillars carry the balcony slab, at the same line as the veranda canopy',
+      'Outside it, in front, three steps down to the forecourt across its full 16\' width: 6" risers, 15" black granite treads, a steel handrail at each end, a granite apron at the foot',
       'The car and the bikes park in the shed on the forecourt, a few steps north'] },
   { id: 'veranda', name: 'Side Veranda', local: 'தாழ்வாரம்', level: 0, group: 'Arrival', outdoor: true, floor: 'oxide',
     rects: [[-8, 0, -3, 34], [-8, 34, 12, 39]], label: [-5.5, 9], labelRot: 90, labelScale: 0.5, labelW: 5,
@@ -175,12 +176,12 @@ export const ROOMS = [
     notes: ['Head-room over the stair (mumty), built as one block with the service room beside it, sharing a wall',
       'The stair arrives on a strip along its north side with a railing over the well; doors into the service room and out onto the terrace, both lockable'] },
   { id: 'service_room', name: 'Service Room', level: 2, group: 'Terrace', floor: 'wet',
-    rects: [[-3, 0, 12, 12]], label: [4.5, 6.6],
-    notes: ['Closed room over the work space, next to the stair room and entered from it: the washing machine, a sink, drying lines for rainy days, storage shelves; the solar inverter and its battery',
+    rects: [[-3, 0, 16, 12]], label: [6.5, 6.6],
+    notes: ['Closed room over the work space and part of the suite bath, extended north to 19\' × 12\', next to the stair room and entered from it: the washing machine, a sink, drying lines for rainy days, storage shelves; the solar inverter and its battery',
       'Its roof carries the 1,500 L water tank and the 200 L solar water heater (south-west, Vastu); steel ladder up from the terrace',
       'Jali windows south and west, so wet clothes dry with the door locked'] },
   { id: 'terrace', name: 'Open Terrace', level: 2, group: 'Terrace', outdoor: true, floor: 'roof',
-    rects: [[12, 0, 28, 12], [11.5, 12, 28, 34], [-3, 26.5, 11.5, 34]], label: [18, 16],
+    rects: [[16, 0, 28, 12], [11.5, 12, 28, 34], [-3, 26.5, 11.5, 34]], label: [18, 16],
     notes: ['Weathering tiles on the roof slab, falling to four rain-water outlets; 3\'-6" parapet all round',
       'About 5 kW of solar panels in three rows tilted south, north of the stair room and service room; the AC outdoor units; drying lines'] },
 ];
@@ -350,6 +351,7 @@ export const WINDOWS = [
   { level: 1, x: -3, y: 19.25, w: 4, sill: 5.5, head: 9 },   // stair, south, over the middle flight
   { level: 2, x: -3, y: 6, w: 4, sill: 3, head: 7, jali: true },  // service room, south
   { level: 2, x: 6, y: 0, w: 4, sill: 3, head: 7, jali: true },   // service room, west
+  { level: 2, x: 16, y: 6, w: 4, sill: 3.5, head: 7, jali: true },   // service room, north, onto the terrace
   { level: 2, x: -3, y: 19.25, w: 4, sill: 4, head: 7 },     // stair room, south
   { level: 2, x: 11.5, y: 17, w: 3, sill: 3.5, head: 7 },    // stair room, north, onto the terrace
   { level: 0, x: 85, y: -14, w: 4, sill: 5, head: 8, jali: true },   // feed store, north, high
@@ -387,8 +389,10 @@ const yard = o => ({ level: 0, lift: -FFL, ...o });
 const OUTSIDE = [
   // portico: four granite-based pillars carrying the canopy over the steps
   ...[10.75, 13.25, 22.75, 25.25].map(x => ({ level: 0, t: 'pillar', x, y: 45.25 })),
+  // steel handrails at both ends of the portico steps, from the top step to the ground (for older people)
+  ...[10.35, 25.65].map(x => yard({ t: 'stepRail', x, y: 46.3, len: 3.6, rise: FFL * 3 / 4 })),
   // side veranda: pillars along its outer edge carrying its canopy (a gap left for the steps down to the kitchen yard)
-  ...[[-7.25, 0.75], [-7.25, 9], [-7.25, 17.25], [-7.25, 31], [-7.25, 38.25], [0.25, 38.25], [9.25, 38.25]].map(([x, y]) => ({ level: 0, t: 'pillar', x, y })),
+  ...[[-7.25, 0.75], [-7.25, 9], [-7.25, 17.25], [-7.25, 31], [-7.25, 38.25], [0.25, 38.25], [9.25, 38.25], [27.6, 38.25]].map(([x, y]) => ({ level: 0, t: 'pillar', x, y })),
   // thinnais either side of the main door, backs to the house wall
   { level: 0, t: 'thinnai', x: 21.25, y: 35.875, w: 5, d: 3 },
   { level: 0, t: 'thinnai', x: 12.125, y: 35.875, w: 4.25, d: 3 },
@@ -618,19 +622,19 @@ export const FURNITURE = [
 
   // ══ Terrace ══
   // service room: the washing machine, a sink, drying lines, shelves; the solar inverter and its battery
-  L2({ t: 'counter', x: 10.625, y: 2.6, len: 3, sink: [0], rot: 270 }),
-  L2({ t: 'washer', x: 10.6, y: 5.6, rot: 270 }),
-  L2({ t: 'dryingLines', x: 4.5, y: 8.5, w: 8 }),
+  L2({ t: 'counter', x: 14.625, y: 2.6, len: 3, sink: [0], rot: 270 }),
+  L2({ t: 'washer', x: 14.6, y: 9.2, rot: 270 }),
+  L2({ t: 'dryingLines', x: 6, y: 8.5, w: 11 }),
   L2({ t: 'racks', x: -1.8, y: 9.2, len: 4, rot: 90 }),
   L2({ t: 'inverter', x: -2.0, y: 2.6, rot: 90 }), L2({ t: 'batteryBank', x: -2.0, y: 4.6, rot: 90 }),
   // on the service room's roof: the 200 L solar water heater beside the tank (the tank is drawn by the services model)
   L2({ t: 'solarHeater', x: 8.4, y: 8.0, rot: 270, lift: WALL_H + 0.6 }),
-  L2({ t: 'ladder', x: 12.45, y: 9.6, h: WALL_H + 1.8, rot: 90 }),
+  L2({ t: 'ladder', x: 16.45, y: 9.6, h: WALL_H + 1.8, rot: 90 }),
   // about 5 kW of panels: three rows tilted south, north of the stair room and the service room
   ...[[17.2, 28.2, 11], [24.4, 22, 11], [24.4, 6, 11]].map(([x, y, len]) => L2({ t: 'solarRow', x, y, len, rot: 270 })),
   // AC outdoor units for the suite, drying lines in the sun
   L2({ t: 'acOutdoor', x: 10.6, y: 28.0, rot: 90 }), L2({ t: 'acOutdoor', x: 10.6, y: 31.6, rot: 90 }),
-  L2({ t: 'dryingLines', x: 16, y: 6, w: 6 }),
+  L2({ t: 'dryingLines', x: 4, y: 30.5, w: 6 }),
   // ground-floor AC outdoor units: on stands by the back wall and on the north wall
   L0({ t: 'acOutdoor', x: 5.0, y: -1.1, rot: 180, lift: -FFL }), L0({ t: 'acOutdoor', x: 28.95, y: 5.0, rot: 90, lift: -FFL }),
   L0({ t: 'acOutdoor', x: 28.95, y: 27.6, rot: 90, lift: -FFL }),
@@ -906,21 +910,21 @@ export const SITE = (() => {
   return {
     center: [14, 19],                        // plan point at the world origin
     // raised floors: the house, the sit-out, the portico, the side veranda, the feed store, the worker's home, the shop and pump room, the kennel
-    plinths: [[-3.375, -0.375, 28.375, 34.375], [12, 34.375, 24, 39], [10, 39, 26, 46], [-8, -0.375, -3.375, 39], [-3.375, 34.375, 12, 39],
+    plinths: [[-3.375, -0.375, 28.375, 34.375], [12, 34.375, 28.375, 39], [10, 39, 26, 46], [-8, -0.375, -3.375, 39], [-3.375, 34.375, 12, 39],
       [70.625, -18.375, 85.375, -9.625], [-18.375, 81.625, -5.625, 103.375], [53.625, 99.625, 69.375, 110.375], [25.625, 102.625, 34.375, 110.375]],
     // steps down [x0, y0, x1, y1, dx, dy]: the portico to the forecourt (full width), the front veranda to the garden path,
     // the side veranda to the kitchen yard and at its back end, the outbuildings
-    steps: [[10, 46, 26, 47, 0, 1], [-6.5, 39, -0.5, 40, 0, 1], [-9, 23.5, -8, 27.5, -1, 0], [-8, -1.375, -3.375, -0.375, 0, -1], [69.625, -15.5, 70.625, -12.5, -1, 0],
+    steps: [[10, 46, 26, 47.25, 0, 1.25], [-6.5, 39, -0.5, 40, 0, 1], [-9, 23.5, -8, 27.5, -1, 0], [-8, -1.375, -3.375, -0.375, 0, -1], [69.625, -15.5, 70.625, -12.5, -1, 0],
       [54.5, 98.625, 57.5, 99.625, 0, -1], [64.5, 98.625, 67.5, 99.625, 0, -1], [28.5, 101.625, 31.5, 102.625, 0, -1], [-5.625, 87, -4.625, 90, 1, 0]],
     ramps: [],
     // pavers: the forecourt in front of the portico, the drive from the gate, the farm track to the sheds and the passage
     // between the paddock and the goat run, a path from the veranda's back steps to the laundry court; lawn for the orchard, the
     // north lawn and the back strip; a pebble strip round the plinth so rain does not splash the walls
     paving: [
-      [10, 46.5, 56, 66.5, 'paver', 0.025], [36, 64, 52, 109.6, 'paver', 0.025], [46, -16, 56, 46.5, 'paver', 0.025], [57, -18, 71, -10, 'paver', 0.025],
+      [9, 49.75, 27, 52.75, 'stone', 0.035], [10, 52.75, 56, 66.5, 'paver', 0.025], [27, 46.5, 56, 52.75, 'paver', 0.025], [36, 64, 52, 109.6, 'paver', 0.025], [46, -16, 56, 46.5, 'paver', 0.025], [57, -18, 71, -10, 'paver', 0.025],
       [-7.6, -11.6, -4.6, -3.4, 'paver', 0.03], [-7.6, -11.6, 1.7, -8.6, 'paver', 0.03], [-6.5, 41.6, -0.5, 46.5, 'paver', 0.03], [-6.5, 46.5, 10, 49.5, 'paver', 0.03],
       [-17.6, 46, 36, 109.6, 'lawn'], [28.4, -12, 46, 46.5, 'lawn'], [-17.6, -29.6, 57, -12, 'lawn'], [52, 90, 84.6, 99.6, 'lawn'],
-      ...[[-3.375, -1.6, 1.7, -0.4], [26.3, -1.6, 29.6, -0.4], [28.4, -0.4, 29.6, 35.6], [26, 34.4, 29.6, 35.6]].map(pebble),
+      ...[[-3.375, -1.6, 1.7, -0.4], [26.3, -1.6, 29.6, -0.4], [28.4, -0.4, 29.6, 40.2], [26, 39, 28.4, 40.2]].map(pebble),
     ],
     palms: PALMS,
     shrubs: [[28.6, 40, 1.4], [28.6, 44, 1.2], [7.4, 40, 1.4], [7.4, 44, 1.2]],
@@ -935,7 +939,7 @@ export const SITE = (() => {
       { kind: 'grey', pts: [[-13.45, 30.4], [-13.45, 34.6], [-9.5, 34.6]] },
       { kind: 'grey', pts: [[10, -4.4], [4, -4.4], [4, -16.5]] },
     ],
-    canopy: [[-8, 34.375, 10, 39], [-8, -0.375, -3.375, 34.375]],   // flat RCC canopy over the veranda (the balcony's slab roofs the sit-out and portico)
+    canopy: [[-8, 34.375, 10, 39], [26, 34.375, 28.375, 39], [-8, -0.375, -3.375, 34.375]],   // flat RCC canopy over the veranda and the north end of the sit-out (the balcony's slab roofs the rest and the portico), one line
     dims: [[-3.375, -6, 28.375, -6, 31.75, 5.6], [33, -0.375, 33, 34.375, 34.75, 3.1]],   // [ax, ay, bx, by, length, extension]
     north: [44, 20],
     frame: { whole: [-12, -14, 36, 50], plan: [-16, -16, 44, 52] },     // camera framing: street view, plan views

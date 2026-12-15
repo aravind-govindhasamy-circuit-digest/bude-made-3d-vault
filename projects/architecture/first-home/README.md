@@ -13,9 +13,11 @@ income: [BUDGET.md](BUDGET.md)
 ## The house
 
 - **Size:** 31' × 34', 1,054 sq.ft built-up on each floor (nothing projects), a 16' × 12' open balcony with a pergola
-  over the portico, and a 390 sq.ft block on the terrace: the stair room and the service room side by side.
-- **Front:** a sit-out with a thinnai each side of the main door, and a portico with three steps across its full 16'
-  width down to the forecourt. A 16' × 19' tiled shed on the forecourt takes the car, two scooters and the cycles.
+  over the portico, and a 438 sq.ft block on the terrace: the stair room and the service room side by side.
+- **Front:** a sit-out with a thinnai each side of the main door that runs, with the side veranda, the whole front of
+  the house as one band on one plinth under one slab line, with a row of pillars; the portico in front of it, and outside
+  the portico three steps across its full 16' width down to the forecourt (6" risers, 15" black granite treads, a steel
+  handrail at each end, a granite apron at the foot). A 16' × 19' tiled shed on the forecourt takes the car, two scooters and the cycles.
 - **Side veranda:** 5' wide at plinth level under an RCC canopy, from the sit-out across the front of the kitchen and
   down the whole south side, with steps at its front end, to the kitchen yard and to the laundry court path at the back.
 - **Rooms:** living and dining as one hall, pooja in the
@@ -34,7 +36,7 @@ income: [BUDGET.md](BUDGET.md)
   front, the grease trap before the banana circle.
 - **Laundry court:** straight behind the house, on its west side: washing stone under a lean-to, a bucket rack,
   clothes lines, low walls; reached by the veranda's back steps.
-- **Terrace:** the stair room and a 14' × 11' service room over the work space as one block, a door between them
+- **Terrace:** the stair room and a 19' × 12' service room over the work space as one block, a door between them
   (washing machine, sink, the solar inverter and battery), the 1,500 L tank and a 200 L solar water heater on its roof, three rows of solar panels.
 - **Fitted:** five inverter ACs, three geysers, furniture and wardrobes, three TVs on units with drawers, shutters and a cabinet over each, five cameras, a video door phone, a smart lock,
   Wi-Fi, smoke and gas detectors. One outside door into the house, the main door with its grill safety door. Grills and mesh on every window.
@@ -59,9 +61,9 @@ every day. The 1 m³ biogas plant runs on the cow's dung and the kitchen waste a
 
 ## Budget and income
 
-All in about ₹128–178 lakh (₹141–196 lakh with a 10% contingency): the G+1 house with its inside stair, additions, services, solar
-and approvals ₹79.5–103.6 lakh, fitting it out ₹15.9–25.6 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
-and bike shed) ₹14.9–24 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
+All in about ₹129–180 lakh (₹142–198 lakh with a 10% contingency): the G+1 house with its inside stair, additions, services, solar
+and approvals ₹81–105.6 lakh, fitting it out ₹15.9–25.6 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
+and bike shed) ₹14.8–23.8 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
 it runs at a small loss (₹0.1–1.3 lakh a year), about what the family's own milk, eggs and vegetables are worth.
 Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is an estimate to check locally.
 

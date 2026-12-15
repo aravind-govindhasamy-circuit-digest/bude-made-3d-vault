@@ -921,6 +921,11 @@ const F = {
     box(g, 4.2, 1.2, 0.2, 0, 0.7, -1.4, M.woodMid);
   },
   bowl(g) { cyl(g, 0.45, 0.35, 0.25, 0, 0, 0, M.metal, 16); cyl(g, 0.38, 0.38, 0.02, 0, 0.22, 0, M.water, 16); },
+  stepRail(g, { len, rise, h = 3 }) {                  // handrail down a flight of outside steps along +z: top post on a step `rise` up, foot post on the ground
+    cyl(g, 0.08, 0.08, h, 0, rise, 0, M.metal, 10); cyl(g, 0.08, 0.08, h, 0, 0, len, M.metal, 10);
+    const bar = box(g, 0.14, 0.14, Math.hypot(len, rise), 0, rise / 2 + h - 0.14, len / 2, M.metal);
+    bar.rotation.x = Math.atan2(rise, len);
+  },
   grabBar(g, { len = 2 }) {                             // stainless grab rail at 2'-9" on two stand-offs (wall behind, -z)
     box(g, len, 0.12, 0.12, 0, 2.75, 0, M.metal);
     for (const s of [-1, 1]) box(g, 0.1, 0.1, 0.25, s * (len / 2 - 0.15), 2.76, -0.12, M.metal);
@@ -2130,7 +2135,7 @@ class Viewer {
 
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
-    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'thinnai', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout']), wallArt = new Set(['mural', 'relief']);
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'thinnai', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout', 'stepRail']), wallArt = new Set(['mural', 'relief']);
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);

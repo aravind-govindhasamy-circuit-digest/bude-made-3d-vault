@@ -39,6 +39,7 @@ export const PARTS = [
       [`Civil, finishes, basic plumbing and wiring, ${sqft(AREAS.house)} sq.ft × ₹2,153–2,573`, rate(AREAS.house, 2153, 2573), 'scaled'],
       [`Sit-out under the RCC canopy (${sqft(AREAS.sitout)} sq.ft × ₹1,400–1,800)`, rate(AREAS.sitout, 1400, 1800), 'assumed'],
       [`Portico: four pillars that carry the balcony above, stone floor, three steps the full 16' width (${sqft(AREAS.portico)} sq.ft × ₹1,400–1,800)`, rate(AREAS.portico, 1400, 1800), 'assumed'],
+      ['Outside steps in front of the portico: black granite treads, a steel handrail at each end, a granite apron at the foot', [0.2, 0.4], 'assumed'],
       [`Balcony over the portico: RCC slab, deck tiles, railing, waterproofing (${sqft(AREAS.balcony)} sq.ft × ₹1,400–1,800)`, rate(AREAS.balcony, 1400, 1800), 'assumed'],
       ['Balcony pergola, planter box and its drip', [0.4, 0.7], 'assumed'],
       ['Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room', [0.3, 0.5], 'assumed'],

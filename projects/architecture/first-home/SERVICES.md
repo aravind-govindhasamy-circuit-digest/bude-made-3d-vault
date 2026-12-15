@@ -90,14 +90,14 @@ In all 54 light points, 9 fan points, 27 6 A and 11 16 A sockets, two earth pits
 | System | Size | Metres |
 | --- | --- | --- |
 | Cold water (CPVC) | 25 mm | 6 |
-| Cold water (CPVC) | 20 mm | 95 |
+| Cold water (CPVC) | 20 mm | 96 |
 | Hot water: the solar heater and the geysers (CPVC) | 15 mm | 40 |
 | Sump and rising main | 32 mm | 6 |
 | Sump and rising main | 25 mm | 63 |
 | Corporation water line | 20 mm | 6 |
 | Soil, WC (uPVC SWR) | 110 mm | 21 |
 | Waste: floor traps, basins, sinks | 75 mm | 9 |
-| Waste: floor traps, basins, sinks | 50 mm | 51 |
+| Waste: floor traps, basins, sinks | 50 mm | 50 |
 | Vent stack | 75 mm | 9 |
 | Rain water to the recharge pit | 110 mm | 73 |
 | Farm water: shed tank, troughs, worker's home, shop | 25 mm | 30 |
@@ -105,7 +105,7 @@ In all 54 light points, 9 fan points, 27 6 A and 11 16 A sockets, two earth pits
 | Biogas line to the kitchen hob | 15 mm | 42 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 16 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1126 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1127 |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 290 |
 | 16 A power, kitchen and washer, 4 mm² | 4 mm² | 303 |
 | AC circuits, 4 mm² | 4 mm² | 56 |

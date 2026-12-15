@@ -107,3 +107,20 @@ extention from the home its a part of the home, please and its can be like in te
   under-stair store replaces them); the kitchen is now 13'4" × 6'10" along the south-east; the side veranda and the
   kitchen yard moved 3' south, so the yard is 6.6' wide (was 8.6') and the kitchen-garden strip is narrower; a few
   trees and one palm moved to keep their root clearance.
+
+## 9. Steps outside the portico, the front as one band, a bigger service room (15 Dec 2026, 12:35)
+
+Aravind's answer: "still, no steps are outside, and why the portco looks as extention , im asking you to set the steps
+and portico in front, outside steps. but the currect steps looks good . the last what you did in the pantry , store room,
+and qst floor all are good, extend the service room , thats what im asking".
+
+- **The front steps** were in the model, but their grey treads sat on grey forecourt paving and nearly disappeared. They
+  now have 15" black granite treads (6" risers, the full 16' width, outside and in front of the portico), a steel
+  handrail at each end, and a cream granite apron at their foot, with the forecourt paving starting after it.
+- **The portico as part of the house:** the sit-out now runs to the north corner, so with the side veranda it is one band
+  across the whole front on one plinth, under one slab line (the balcony slab over the portico and the canopy elsewhere),
+  with a row of pillars along it. The portico stands in front of that band, its sides lined up with it.
+- **Service room:** extended north from 14' × 12' to 19' × 12' (centre-lines; 18'3" × 11'3" inside), over the work space
+  and part of the suite bath. The counter and washing machine moved to its new north wall, a jali window looks onto the
+  terrace, and the ladder to the tank moved with it. The inside stair, the under-stair store and the first floor are as
+  they were.
