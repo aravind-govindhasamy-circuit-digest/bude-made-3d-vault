@@ -23,7 +23,7 @@ shop, the pump room, the kennel and the worker's home keep their steps.
 
 ## 2. The first floor: one grand master suite (1,054 sq.ft over the house, plus a balcony)
 
-The stair is outside and open at the front, beside the portico, and arrives at the balcony (section 10). Everything upstairs belongs to the suite.
+The stair is outside and open at the front, beside the portico, and arrives at the balcony (section 11). Everything upstairs belongs to the suite.
 
 | Room | Size (centre-lines) | Over | What is in it |
 | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ and qst floor all are good, extend the service room , thats what im asking".
   terrace, and the ladder to the tank moved with it. The inside stair, the under-stair store and the first floor are as
   they were.
 
-## 10. The stair outside beside the portico, the front as one rectangle (15 Dec 2026, 12:48)
+## 10. The stair outside beside the portico, the front as one rectangle (15 Dec 2026, 12:48; replaced in section 11)
 
 Aravind's answer: "bro , stair case is outside near by portico." and then "you know the indians how they build right a
 ouside stair with with portico, and make sure the portico and stairs and the home all looks like a rec or sqare no free
@@ -151,3 +151,27 @@ open space please. like what we have now in the left side of potico".
   All in ₹131.3–183.4 lakh, ₹144.4–201.7 lakh with a 10% contingency.
 - **Not yet checked:** the stair passes the lounge's south window at the tea counter on its way to the terrace; the
   window keeps its grill. Not checked in a real browser.
+
+## 11. The inside U moved outside, no front veranda (15 Dec 2026, 13:12)
+
+Aravind's answer on section 10: "i feel in front no need of the side varanda , the steps feels like an extention now,
+bro , no pleasenever go out of the building in the kitchen side for steps. just do like what is inside of the home move
+that to outside thats it. and no zebra kind of steps i want U shaped because if its to vertical old person cant claimb".
+
+- **No front veranda:** the stretch of side veranda across the front of the kitchen is gone. The side veranda now runs
+  only down the south side, with steps at its front end to a garden path that joins the forecourt.
+- **The stair:** the compact U that was inside the house, moved out in front of the kitchen, in the space the front
+  veranda left. It sits beside the portico on its south side, from the kitchen wall's outer face out to the portico's
+  front line: a 13'4" × 11'8" block. Nothing goes past the kitchen-side (south) wall; the house, the sit-out, the stair and
+  the portico now stand on one 31'9" × 46'4" rectangle of plinth, with only the portico steps in front.
+- **How it climbs:** from the portico 9 steps south along the front, a flat 3'6" × 3'6" landing, 4 steps west, a flat
+  3'6" × 4'1" landing on the kitchen wall, 6 steps north along the kitchen wall to a landing beside the balcony, which it
+  steps onto. The same U again, over the first, to the terrace. Short flights, no long straight run, no winders, 6"
+  (150 mm) risers and 12" (305 mm) treads (22 risers a floor), 3'6" wide, handrails on both sides, a lockable grill gate
+  at the foot, lights at the foot and every landing.
+- **Terrace:** a stair room over the stair at the front, opening onto the terrace. The service room stays at the back,
+  over the baths, near the tank and the soil stack, so it is no longer beside the stair room.
+- **Also:** the sit-out now runs from the stair to the north corner; a camera moved to the stair foot. The kitchen's east
+  window now looks out under the stair.
+- **Budget:** the stair at ₹2.4–3.8 lakh (my estimate). All in ₹129.1–180.3 lakh, ₹142–198.3 lakh with a 10% contingency.
+  Not checked in a real browser.

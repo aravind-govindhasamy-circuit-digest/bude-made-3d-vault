@@ -289,9 +289,10 @@ function buildWiring() {
     return pts;
   });
   const sock = (id, kind, list) => list.map(([x, y, h = FFL + A.s6H]) => ({ kind, room: id, level: roomById[id].level, x, y, h }));
-  // the outside stair: a light at its foot and at every landing, on the always-on circuit so it is never dark (L3)
-  const stairLights = [[0, 'stairs', 8.25, 40.75, FFL + 9], [0, 'stairs', -5.75, 42.5, FFL + 5.5 + 7], [1, 'stair_upper', 8.25, 44.25, L1F + 7],
-    [1, 'stair_upper', -5.75, 42.5, L1F + 5.5 + 7], [2, 'stair_top', -5.75, 27.25, ROOF + 7]]
+  // the outside stair: a light at its foot and at every landing, on the always-on circuit so it is never dark (L3); the
+  // stair room's own light (on the terrace) covers its top
+  const stairLights = [[0, 'stairs', 9.1, 44.25, FFL + 9], [0, 'stairs', -1.6, 44.25, FFL + 4.5 + 7], [0, 'stairs', -1.6, 36.1, FFL + 7 + 7],
+    [1, 'stair_upper', 9.1, 41, L1F + 7], [1, 'stair_upper', -1.6, 44.25, L1F + 4.5 + 7], [1, 'stair_upper', -1.6, 36.1, L1F + 7 + 7]]
     .map(([level, room, x, y, h]) => ({ kind: 'light', fitting: 'porch', room, level, x, y, h }));
   circuit('L1', 'light', 'light', 'Lights and fans: living, pooja, dining, kitchen, store room, pantry, sit-out, portico, side veranda',
     [...lightsIn(['living', 'pooja', 'dining', 'kitchen', 'store', 'pantry', 'sitout', 'portico', 'veranda'])]);
@@ -353,7 +354,7 @@ function buildWiring() {
   for (const [x, y] of [[17.2, 26], [24.4, 22], [24.4, 6]]) run('solar', [[x, y, ROOF + 1.2], [x, y, ROOF + 0.3], ...ortho([x, y], [12.4, 6], ROOF + 0.3).slice(1), [12.4, 6, INV[2]], [-2.4, 6, INV[2]], [INV[0], INV[1], INV[2]]], 6, `Solar row at ${x}, ${y} to the inverter (4 mm² DC cable in conduit)`);
   run('solar', [[INV[0], INV[1], INV[2]], [-2.4, 11.6, INV[2]], [7.6, 11.6, INV[2]], [7.6, 11.6, ROOF - 0.4], [7.6, 12, ROOF - 0.4], [7.6, 12, CEIL0 - 0.35], [7.6, DB.y, CEIL0 - 0.35], [DB.x, DB.y, CEIL0 - 0.35], [DB.x, DB.y, DB.h]], 6, 'Inverter to the house DB, 6 mm²');
   // data: Cat6 from a network box by the DB to the cameras, the Wi-Fi points, the TVs and the door phone
-  const DATA = [[-3.6, -0.6, CEIL0 - 0.3, 'Camera, south-west corner'], [28.6, -0.6, CEIL0 - 0.3, 'Camera, north-west corner'], [-3.6, 34.6, CEIL0 - 0.3, 'Camera, south-east corner'],
+  const DATA = [[-3.6, -0.6, CEIL0 - 0.3, 'Camera, south-west corner'], [28.6, -0.6, CEIL0 - 0.3, 'Camera, north-west corner'], [10.6, 34.6, CEIL0 - 0.3, 'Camera by the stair foot, over the sit-out and the portico'],
     [28.6, 34.6, CEIL0 - 0.3, 'Camera, north-east corner over the sit-out'], [14.5, 17.5, CEIL0 - 0.3, 'Wi-Fi point, dining ceiling'], [11.4, 27.4, FFL + 4, 'TV point, living'],
     [19, 34.2, FFL + 4.5, 'Video door phone by the main door'], [7, 30, CEIL1 - 0.3, 'Wi-Fi point, lounge ceiling'], [27.6, 17.75, L1F + 4, 'TV point, master suite'], [5.8, 26.9, L1F + 4, 'TV point, lounge']];
   for (const [x, y, h, what] of DATA) {

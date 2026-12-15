@@ -1,7 +1,7 @@
 // Rule check for the First Home — run: node projects/architecture/first-home/check-plan.mjs
 // Fails loudly if the house breaks the brief (G+1: a master suite upstairs with its walk-in between the bedroom and the
-// bath, a window seat set inside the wall, a balcony; an easy open stair outside beside the portico, the house, the
-// stair and the portico making one rectangle in plan; TV units
+// bath, a window seat set inside the wall, a balcony; the compact U stair outside beside the portico, in front of the
+// kitchen and inside the house's own wall line, the house, the stair and the portico making one rectangle; TV units
 // with storage; the stair room and the service room as one block with solar on the terrace; a fitted house), a room drops below an
 // NBC 2016 minimum, a room cannot be reached, the farm breaks the rules in FARM-PLAN.md section 10 (space per animal,
 // distances from the house, the play area and the borewell, tree root clearances), or the generated SERVICES.md and
@@ -26,24 +26,26 @@ for (const { id: lv, block } of LEVELS) {
 }
 
 // 2. The brief: G+1. Every indoor room of the house inside the house's block, the window seat included (nothing projects
-// from the wall). The stair outside and open, the way it is built beside a portico: south of the portico, level with its
-// front, so the house, the veranda, the sit-out, the stair and the portico fill one rectangle with no notch (only the
-// portico steps stand out in front); its foot off the portico and the veranda, its landing onto the balcony, its top at
-// the stair room's door. On the terrace only the stair room and the service room, side by side as one block.
+// from the wall); the stair room on the terrace only over the stair. The stair outside and open, the way it is built beside
+// a portico: in front of the kitchen, beside the portico and level with its front, never past the house's south (kitchen
+// side) wall, so the house, the sit-out, the stair and the portico fill one rectangle with no notch (only the portico
+// steps stand out in front); its foot off the portico, its landing onto the balcony, its top in the stair room.
 assert.equal(LEVELS.length, 3, 'ground floor, first floor and terrace');
-for (const r of house.filter(r => !r.outdoor)) for (const q of r.rects)
+for (const r of house.filter(r => !r.outdoor && r.id !== 'stair_roof')) for (const q of r.rects)
   assert.ok(Math.abs(overlap(q, BLOCK) - overlap(q, q)) < 1e-9, `${r.id} is outside the house`);
 const por0 = roomById.portico.rects[0], st0 = roomById.stairs.rects[0];
-assert.ok(['stairs', 'stair_upper', 'stair_top'].every(id => roomById[id].outdoor && roomById[id].stair), 'the stair is not outside');
-assert.ok(st0[2] === por0[0] && st0[1] === por0[1] && st0[3] === por0[3] && st0[0] === roomById.veranda.rects[0][0], 'the stair does not sit beside the portico, level with its front, out to the veranda\'s side');
-const front = P.SITE.plinths.slice(0, 5), frontBox = [Math.min(...front.map(q => q[0])), Math.min(...front.map(q => q[1])), Math.max(...front.map(q => q[2])), Math.max(...front.map(q => q[3]))];
+assert.deepEqual(roomById.stair_roof.rects, roomById.stairs.rects, 'the stair room is not over the stair');
+assert.ok(['stairs', 'stair_upper'].every(id => roomById[id].outdoor && roomById[id].stair), 'the stair is not outside');
+assert.ok(st0[2] === por0[0] && st0[3] === por0[3] && st0[0] === BLOCK[0] && st0[1] === BLOCK[3], 'the stair does not sit in front of the kitchen, beside the portico and level with its front');
+const plinth0 = P.SITE.plinths[0], front = P.SITE.plinths.slice(0, 4), frontBox = [Math.min(...front.map(q => q[0])), Math.min(...front.map(q => q[1])), Math.max(...front.map(q => q[2])), Math.max(...front.map(q => q[3]))];
 for (let i = 0; i < front.length; i++) for (let j = i + 1; j < front.length; j++) assert.ok(overlap(front[i], front[j]) < 1e-9, 'front plinths overlap');
 assert.ok(Math.abs(front.reduce((t, q) => t + overlap(q, q), 0) - overlap(frontBox, frontBox)) < 1e-6, 'the house, the stair and the portico do not make one rectangle (a gap in the front)');
-assert.ok(frontBox[3] === por0[3] && frontBox[0] === st0[0], 'the stair or the portico sticks out of the front rectangle');
-assert.ok(P.access('stairs').includes('portico') && P.access('stairs').includes('veranda'), 'the stair foot is not off the portico and the veranda');
-assert.ok(P.access('stair_upper').includes('balcony') && P.access('stair_top').includes('stair_roof'), 'the stair does not reach the balcony and the stair room');
+assert.ok(frontBox[0] === plinth0[0] && frontBox[2] === plinth0[2] && frontBox[3] === por0[3], 'the stair or the portico sticks out past the house\'s side walls');
+const sb = P.stairPlan(0).box;
+assert.ok([0, 1].every(k => P.stairPlan(k).flights.every(f => f.rect[0] >= plinth0[0] - 1e-9 && f.rect[2] <= sb[2] + 1e-9)), 'a flight goes past the kitchen-side wall');
+assert.ok(P.access('stairs').includes('portico') && P.access('stair_upper').includes('balcony') && P.access('stair_roof').includes('terrace'), 'the stair does not join the portico, the balcony and the terrace');
 assert.deepEqual(ROOMS.filter(r => r.level === 2 && !r.outdoor).map(r => r.id).sort(), ['service_room', 'stair_roof'], 'terrace: stair room + service room');
-assert.ok(['service_room', 'terrace', 'stair_top'].every(id => P.access('stair_roof').includes(id)), 'the stair room does not open into the service room, the terrace and the stair');
+assert.ok(P.access('service_room').includes('terrace'), 'the service room does not open onto the terrace');
 assert.equal(B.AREAS.ground, (BLOCK[2] - BLOCK[0]) * (BLOCK[3] - BLOCK[1]), 'the ground-floor rooms fill the house block');
 
 // 3. NBC 2016 (Part 3, residential): one habitable room ≥ 9.5 m², the others ≥ 7.5 m², 2.4 m / 2.1 m wide;
@@ -63,7 +65,7 @@ assert.ok(m(P.STAIR.riser) <= 0.19 && m(P.STAIR.tread) >= 0.25, 'stair riser or 
 assert.ok(m(P.STAIR.riser) <= 0.16 && m(P.STAIR.tread) >= 0.3, 'stair too steep for an older person');
 for (let k = 0; k < 2; k++) {
   const S = P.stairPlan(k), n = f => f.n ?? P.STAIR.treads, on = (v, w) => Math.abs(v - w) < 1e-6;
-  assert.ok(S.flights.length === 2 && S.landings.length === 2, 'the stair is not two straight flights with a landing at the turn and at the top');
+  assert.ok(S.flights.length === 3 && S.landings.length >= 3, 'the stair is not a compact U of three flights with two landings');
   for (const f of S.flights) {
     const [a, b, c, d] = f.rect, len = f.dir[0] ? c - a : d - b, wid = f.dir[0] ? d - b : c - a;
     assert.ok(Math.abs(len / n(f) - P.STAIR.tread) < 1e-6 && m(wid) >= 1.0 && n(f) <= 12, `a flight of ${n(f)} steps, ${len}' long and ${wid}' wide`);
@@ -71,9 +73,10 @@ for (let k = 0; k < 2; k++) {
     for (const e of sides) assert.ok(S.rails.some(([p, q]) => on(p[ax], e) && on(q[ax], e) && Math.min(p[1 - ax], q[1 - ax]) <= lo + 1e-6 && Math.max(p[1 - ax], q[1 - ax]) >= hi - 1e-6),
       `a flight without a handrail on one side (storey ${k})`);
   }
-  for (const l of S.landings) { const [a, b, c, d] = l.rect; assert.ok(m(Math.min(c - a, d - b)) >= 1.0, 'a landing under 1 m'); }
-  const top = S.landings.at(-1), steps = S.flights.reduce((t, f) => t + n(f), 0) + S.landings.length;
-  assert.ok(on(top.h, LEVELS[k + 1].ffl - LEVELS[k].ffl) && on(S.flights[1].h0 + (n(S.flights[1]) + 1) * P.STAIR.riser, top.h) && steps === 22, 'the stair does not climb one storey in 22 risers');
+  for (const l of S.landings.slice(0, 3)) { const [a, b, c, d] = l.rect; assert.ok(m(Math.min(c - a, d - b)) >= 1.0, 'a turning or top landing under 1 m'); }
+  const steps = S.flights.reduce((t, f) => t + n(f) + 1, 0), last = S.flights.at(-1);
+  assert.ok(on(S.landings[2].h, LEVELS[k + 1].ffl - LEVELS[k].ffl) && on(last.h0 + (n(last) + 1) * P.STAIR.riser, S.landings[2].h) && steps === 22, 'the stair does not climb one storey in 22 risers');
+  for (let i = 1; i < S.flights.length; i++) assert.ok(on(S.flights[i].h0, S.landings[i - 1].h), 'a flight does not start from its landing');
 }
 for (let k = 1; k < LEVELS.length; k++) {
   const climb = LEVELS[k].ffl - LEVELS[k - 1].ffl, risers = Math.round(climb / P.STAIR.riser);
@@ -122,9 +125,11 @@ for (const id of ['portico', 'veranda', 'kitchen_yard', 'laundry_court']) assert
 const por = roomById.portico.rects[0], pSteps = P.SITE.steps.find(([x0, y0, x1, y1, dx, dy]) => dy > 0 && y0 === por[3]);
 assert.ok(pSteps && pSteps[0] <= por[0] && pSteps[2] >= por[2], 'the portico steps do not run its full width');
 assert.ok(m(P.FFL / 4) <= 0.19 && m(pSteps[3] - pSteps[1]) >= 0.25, 'portico steps out of NBC range');
-// the kitchen yard is reached from the side veranda by steps, and the veranda from the sit-out
+// the kitchen yard is reached from the side veranda by steps, and the veranda by steps at its front end; no veranda
+// across the front
 assert.ok(P.SITE.steps.some(([x0, y0, x1, y1, dx]) => dx === -1 && x1 === roomById.kitchen_yard.rects[0][2]), 'no steps from the veranda down to the kitchen yard');
-assert.ok(roomById.veranda.rects.some(([a, b, c, d]) => d === roomById.sitout.rects[0][3] && c === roomById.sitout.rects[0][0]), 'the veranda does not meet the sit-out');
+assert.ok(roomById.veranda.rects.every(([a, b, c, d]) => c <= BLOCK[0] && d <= BLOCK[3]), 'the side veranda runs across the front');
+assert.ok(P.SITE.steps.some(([x0, y0, x1, y1, dx, dy]) => dy > 0 && x0 === roomById.veranda.rects[0][0]), 'no steps at the side veranda\'s front end');
 assert.equal(P.FURNITURE.filter(f => f.t === 'thinnai').length, 2, 'two thinnais on the sit-out');
 for (const t of ['carport', 'car', 'twoWheeler']) assert.ok(P.FURNITURE.some(f => f.t === t && f.x > roomById.parking.rects[0][0] && f.x < roomById.parking.rects[0][2]), `no ${t} in the car and bike shed`);
 assert.ok(roomById.laundry_court.rects[0][3] <= BLOCK[1] && overlap(roomById.laundry_court.rects[0], [BLOCK[0], -20, BLOCK[2], BLOCK[1]]) > 0, 'the laundry court is not straight behind the house');

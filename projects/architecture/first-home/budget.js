@@ -43,7 +43,7 @@ export const PARTS = [
       [`Balcony over the portico: RCC slab, deck tiles, railing, waterproofing (${sqft(AREAS.balcony)} sq.ft × ₹1,400–1,800)`, rate(AREAS.balcony, 1400, 1800), 'assumed'],
       ['Balcony pergola, planter box and its drip', [0.4, 0.7], 'assumed'],
       ['Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room', [0.3, 0.5], 'assumed'],
-      ['Open RCC stair outside beside the portico, to the balcony and on to the terrace: four flights of 10 steps and three landings on RCC posts, its share of the front plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight and landing, a garden-tool cupboard under the first landing', [3.0, 4.8], 'assumed'],
+      ['Open RCC stair outside in front of the kitchen beside the portico, to the balcony and on to the terrace: a compact U of three short flights and two landings a floor on RCC posts, its plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight, a wall rail on the kitchen side, a garden-tool cupboard under the first landing (the stair room over it is in the house area)', [2.4, 3.8], 'assumed'],
       ['Store room and pantry where the old inside stair was: steel shelves, a rack and a cupboard, two doors off the dining, two small windows', [0.35, 0.6], 'assumed'],
       ['Master suite finish: wood-look floor in the suite and lounge, false ceiling with cove lights in the suite and the living', [1.5, 2.5], 'assumed'],
       ['Master bath upgrade: bathtub, glass shower screen, vanity with two basins, better fittings', [1.2, 2.2], 'assumed'],
