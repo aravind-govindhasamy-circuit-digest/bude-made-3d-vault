@@ -145,7 +145,7 @@ const M = {
   leaf: std(0x7c7c7c, 0.9, 0, { flatShading: true }), pot: std(0x3c3c3c, 0.8),
   palmLeaf: std(0xa9a9a9, 0.9, 0, { flatShading: true, side: THREE.DoubleSide }), trunk: std(0x7a7a7a, 0.95),
   carBody: std(0xf3f3f3, 0.25, 0.3), carGlass: std(0x1c1c1c, 0.1, 0.5), tyre: std(0x151515, 0.9),
-  door: std(0x2d2d2d, 0.6), pillar: std(0xd6d6d6, 0.8), granite: std(0x555555, 0.7),
+  door: std(0x2d2d2d, 0.6), upvc: std(0xf2f2f2, 0.45), pillar: std(0xd6d6d6, 0.8), granite: std(0x555555, 0.7),
   showerFloor: std(0xa8a8a8, 0.8), carpetDark: std(0x8c8c8c, 1), threshold: std(0xdadada, 0.5),
   ground: std(0xe6e6e6, 1), roofEdge: std(0x242424, 0.8), gable: std(0x2f2f2f, 0.7),
   arc: basic(0x777777, { depthWrite: false, side: THREE.DoubleSide }), outline: basic(0x000000, { depthWrite: false, side: THREE.DoubleSide }), dim: basic(0x3d3d3d, { side: THREE.DoubleSide }),
@@ -536,10 +536,18 @@ const F = {
     const a = box(g, w, 0.025, d, 0, 0.005, 0, M.rugBorder), b = box(g, w - 0.5, 0.03, d - 0.5, 0, 0.005, 0, M.rug);
     for (const m of [a, b]) { m.castShadow = false; m.userData.rug = true; }
   },
-  tvUnit(g, { w = 7, soundbar = false }) {
+  tvUnit(g, { w = 7, soundbar = false, storage = false }) {
     rbox(g, w, 1.5, 1.5, 0.05, 0, 0.2, 0, M.woodDark);
     tall(g, w * 0.72, 2.9, 0.12, 0, 3.0, -0.62, M.screen);
     if (soundbar) rbox(g, w * 0.6, 0.25, 0.35, 0.05, 0, 1.72, -0.1, M.screen);
+    if (storage) {
+      // drawers across the top of the console, shutters below, and a wall cabinet over the screen
+      box(g, w - 0.2, 0.04, 0.04, 0, 1.15, 0.77, M.linenGrey);
+      const n = Math.max(2, Math.round(w / 1.6));
+      for (let i = 1; i < n; i++) tall(g, 0.04, 1.3, 0.04, -w / 2 + i * w / n, 0.3, 0.77, M.linenGrey);
+      tall(g, w, 1.2, 1.2, 0, 6.2, -0.15, M.woodDark);
+      for (let i = 1; i < n; i++) tall(g, 0.04, 1.0, 0.04, -w / 2 + i * w / n, 6.3, 0.47, M.linenGrey);
+    }
   },
   wardrobe(g, { len, d = 2, h = 7.5 }) {
     tall(g, len, h, d, 0, 0, 0, M.woodDark);
@@ -913,6 +921,11 @@ const F = {
     box(g, 4.2, 1.2, 0.2, 0, 0.7, -1.4, M.woodMid);
   },
   bowl(g) { cyl(g, 0.45, 0.35, 0.25, 0, 0, 0, M.metal, 16); cyl(g, 0.38, 0.38, 0.02, 0, 0.22, 0, M.water, 16); },
+  stepRail(g, { len, rise, h = 3 }) {                  // handrail down a flight of outside steps along +z: top post on a step `rise` up, foot post on the ground
+    cyl(g, 0.08, 0.08, h, 0, rise, 0, M.metal, 10); cyl(g, 0.08, 0.08, h, 0, 0, len, M.metal, 10);
+    const bar = box(g, 0.14, 0.14, Math.hypot(len, rise), 0, rise / 2 + h - 0.14, len / 2, M.metal);
+    bar.rotation.x = Math.atan2(rise, len);
+  },
   grabBar(g, { len = 2 }) {                             // stainless grab rail at 2'-9" on two stand-offs (wall behind, -z)
     box(g, len, 0.12, 0.12, 0, 2.75, 0, M.metal);
     for (const s of [-1, 1]) box(g, 0.1, 0.1, 0.25, s * (len / 2 - 0.15), 2.76, -0.12, M.metal);
@@ -927,6 +940,11 @@ const F = {
     for (let x = -w / 2 + 1; x < w / 2 - 0.5; x += 1) box(g, 0.08, 0.08, d, x, 1.05, 0, M.door);
     const hip = cached('skyHip', () => new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1, true).rotateY(Math.PI / 4).translate(0, 0.5, 0));
     const glass = add(g, hip, M.glass, 0, 1.2, 0); glass.scale.set(w + 0.2, 1.4, d + 0.2); glass.castShadow = false;
+  },
+  thinnai(g, { w = 5, d = 3, h = 1.5 }) {               // thinnai on a sit-out: plastered platform, red-oxide top, sloped backrest on the wall (-z)
+    box(g, w, h - 0.12, d, 0, 0, 0, M.stepSide);
+    box(g, w + 0.1, 0.12, d + 0.1, 0, h - 0.12, 0, M.thinnaiTop ||= std(0xb5453a, 0.75));
+    box(g, w, 1.5, 0.35, 0, h, -d / 2 + 0.3, M.stepSide).rotation.x = -0.28;
   },
   windowSeat(g, { w = 5.5, d = 2, h = 1.5 }) {           // thinnai under a window: a plain raised platform, inside the room
     box(g, w, h, d, 0, 0, 0, M.woodMid);
@@ -1300,7 +1318,101 @@ const F = {
     F.pump(g, {});
     box(g, 3.2, 0.35, 3.2, 0, 0, 2.1, M.granite).castShadow = false;
   },
+  // ── farm: animals along local x (head at +x), feet at y = 0; sheds' fittings ──
+  cow(g, { s = 1, calf = false }) {                     // a cow (or a calf at s ≈ 0.6): body, head, horns, legs, tail
+    const k = calf ? 0.6 * s : s, sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14)), mat = M.cowHide;
+    add(g, sph, mat, 0, 3.0 * k, 0).scale.set(2.5 * k, 1.05 * k, 1.05 * k);
+    add(g, sph, mat, 2.7 * k, 3.35 * k, 0).scale.set(0.75 * k, 0.55 * k, 0.45 * k);
+    add(g, sph, M.cowDark, 3.35 * k, 3.15 * k, 0).scale.set(0.3 * k, 0.32 * k, 0.36 * k);       // muzzle
+    if (!calf) for (const z of [-1, 1]) add(g, cached('horn', () => new THREE.ConeGeometry(0.1, 0.7, 8)), M.cowDark, 2.6 * k, 3.95 * k, z * 0.32 * k);
+    for (const x of [-1.7, 1.6]) for (const z of [-0.55, 0.55]) cyl(g, 0.22 * k, 0.18 * k, 2.2 * k, x * k, 0, z * k, mat, 10);
+    cyl(g, 0.05 * k, 0.05 * k, 2 * k, -2.55 * k, 1.4 * k, 0, mat, 6);
+  },
+  goat(g, { s = 1 }) {
+    const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14)), mat = M.goatHide;
+    add(g, sph, mat, 0, 1.75 * s, 0).scale.set(1.25 * s, 0.6 * s, 0.55 * s);
+    add(g, sph, mat, 1.45 * s, 2.25 * s, 0).scale.set(0.45 * s, 0.32 * s, 0.28 * s);
+    for (const z of [-1, 1]) add(g, cached('ear', () => new THREE.BoxGeometry(0.1, 0.45, 0.1)), mat, 1.4 * s, 2.25 * s, z * 0.3 * s).rotation.x = z * 1.2;
+    for (const x of [-0.85, 0.8]) for (const z of [-0.3, 0.3]) cyl(g, 0.1 * s, 0.08 * s, 1.3 * s, x * s, 0, z * s, mat, 8);
+  },
+  hen(g, { s = 1 }) {
+    const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14));
+    add(g, sph, M.henFeather, 0, 0.75 * s, 0).scale.set(0.5 * s, 0.4 * s, 0.35 * s);
+    add(g, sph, M.henFeather, 0.42 * s, 1.15 * s, 0).scale.setScalar(0.2 * s);
+    add(g, sph, M.caparison ?? M.cowDark, 0.48 * s, 1.38 * s, 0).scale.set(0.12 * s, 0.1 * s, 0.04 * s);   // comb
+    for (const z of [-0.12, 0.12]) cyl(g, 0.03 * s, 0.03 * s, 0.4 * s, 0, 0, z * s, M.metal, 6);
+  },
+  dog(g, { s = 1 }) {
+    const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14)), mat = M.dogCoat;
+    add(g, sph, mat, 0, 1.55 * s, 0).scale.set(1.1 * s, 0.45 * s, 0.42 * s);
+    add(g, sph, mat, 1.2 * s, 2.15 * s, 0).scale.set(0.42 * s, 0.36 * s, 0.32 * s);
+    add(g, sph, mat, 1.55 * s, 2.05 * s, 0).scale.set(0.25 * s, 0.16 * s, 0.17 * s);           // snout
+    for (const x of [-0.75, 0.75]) for (const z of [-0.25, 0.25]) cyl(g, 0.1 * s, 0.09 * s, 1.15 * s, x * s, 0, z * s, mat, 8);
+    add(g, cached('dogTail', () => new THREE.CylinderGeometry(0.06, 0.09, 1.0, 6).rotateZ(0.9)), mat, -1.35 * s, 2.1 * s, 0);
+  },
+  manger(g, { len = 6 }) {                              // concrete feed manger along a shed's wall (wall behind, -z)
+    box(g, len, 2.0, 2.2, 0, 0, 0, M.stepSide);
+    box(g, len - 0.4, 0.05, 1.5, 0, 1.96, 0.1, M.soil);
+    tall(g, len, 0.12, 0.12, 0, 3.6, 0.9, M.metal);                                        // tie rail
+  },
+  trough(g, { len = 3 }) {                              // water trough with a float valve
+    box(g, len, 1.6, 1.6, 0, 0, 0, M.stepSide);
+    box(g, len - 0.3, 0.04, 1.3, 0, 1.5, 0, M.water);
+  },
+  biogas(g, { r = 4.2 }) {                              // fixed-dome biogas plant: the dome mound, inlet tank, outlet chamber, gas pipe
+    add(g, cached('dome' + r, () => new THREE.SphereGeometry(r, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2)), M.stepSide, 0, 0, 0).scale.y = 0.35;
+    cyl(g, 1.2, 1.2, 2.6, r + 1.4, 0, 0, M.stepSide, 18); cyl(g, 1.0, 1.0, 0.05, r + 1.4, 2.56, 0, M.soil, 18);   // dung mixing tank
+    box(g, 3, 1.2, 3, -(r + 1.6), 0, 0, M.stepSide); box(g, 2.6, 0.04, 2.6, -(r + 1.6), 1.18, 0, M.soil);            // slurry outlet
+    cyl(g, 0.1, 0.1, 2.4, 0, r * 0.35, 0, M.metal, 8); cyl(g, 0.25, 0.25, 0.3, 0, r * 0.35 + 2.0, 0, M.metal, 10);  // gas outlet and valve
+  },
+  fodder(g, { len = 10, d = 4 }) {                      // a bed of Napier fodder grass in clumps
+    const blade = cached('napier', () => new THREE.ConeGeometry(0.5, 5.5, 5));
+    for (let x = -len / 2 + 0.8; x < len / 2; x += 1.6) for (let z = -d / 2 + 0.8; z < d / 2; z += 1.6)
+      add(g, blade, M.leaf, x + ((x * 7 + z * 3) % 1) * 0.3, 0, z).scale.set(1, 0.85 + ((x + z) % 3) * 0.1, 1);
+  },
+  hayStack(g, { r = 3, h = 6 }) { add(g, cached('hay' + r + h, () => new THREE.ConeGeometry(r, h, 16).translate(0, h / 2, 0)), M.hay, 0, 0, 0); },
+  beeBox(g) { box(g, 1.6, 2.0, 0.15, 0, 0, 0, M.metal); box(g, 1.6, 1.2, 1.4, 0, 2.0, 0, M.woodLight); box(g, 1.8, 0.12, 1.6, 0, 3.2, 0, M.woodMid); },
+  fence(g, { len, h = 4.5 }) {                          // livestock fence along local x: posts, top and bottom rails, mesh between
+    const n = Math.max(1, Math.round(len / 6));
+    for (let i = 0; i <= n; i++) tall(g, 0.25, h, 0.25, -len / 2 + i * len / n, 0, 0, M.woodMid);
+    for (const y of [0.4, h - 0.2]) tall(g, len, 0.12, 0.1, 0, y, 0, M.woodMid);
+    tall(g, len, h - 0.6, 0.02, 0, 0.4, 0, M.mesh);
+  },
+  goatDeck(g, { w = 12, d = 8, h = 3 }) {               // goats' slatted floor on posts, `h` off the ground, a ramp down at the front (+z)
+    for (const sx of [-1, 1]) for (const sz of [-1, 0, 1]) tall(g, 0.3, h, 0.3, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.2), M.woodMid);
+    for (let x = -w / 2 + 0.2; x < w / 2; x += 0.45) box(g, 0.3, 0.12, d, x + 0.15, h - 0.12, 0, M.woodLight);
+    tall(g, w, 2.4, 0.08, 0, h, -d / 2 + 0.04, M.woodMid);                                 // back board against the wall
+    const ramp = box(g, 2.2, 0.12, Math.hypot(h, 4.5), -w / 2 + 1.6, h / 2, d / 2 + 2.2, M.woodMid);
+    ramp.rotation.x = Math.atan2(h, 4.5);
+  },
+  coopDoor(g) {                                         // automatic coop door: a guillotine panel in two rails, the motor box and a light sensor on top
+    for (const s of [-1, 1]) tall(g, 0.08, 2.6, 0.12, s * 0.75, 0, 0.06, M.metal);
+    tall(g, 1.4, 1.3, 0.05, 0, 1.25, 0.08, M.woodLight);
+    box(g, 0.7, 0.45, 0.35, 0, 2.6, 0.12, M.cabinet); box(g, 0.18, 0.08, 0.18, 0.2, 3.05, 0.12, M.screen);
+  },
+  henFeeder(g) {                                        // hanging gravity feeder (hopper over a pan) beside a bucket with nipple drinkers under it
+    tall(g, 0.03, 1.4, 0.03, 0, 1.6, 0, M.metal, UNIT_CYL);
+    tall(g, 0.45, 1.2, 0.45, 0, 0.6, 0, M.cabinet, UNIT_CYL); tall(g, 0.7, 0.12, 0.7, 0, 0.45, 0, M.metal, UNIT_CYL);
+    tall(g, 0.5, 1.1, 0.5, 1.6, 1.3, 0, M.cabinet, UNIT_CYL);
+    for (const a of [0, 2.1, 4.2]) tall(g, 0.03, 0.25, 0.03, 1.6 + 0.35 * Math.cos(a), 1.05, 0.35 * Math.sin(a), M.metal, UNIT_CYL);
+  },
+  mister(g, { len = 10, h = 8 }) {                      // misting line under a shed roof: a pipe along x with nozzles, fed down a post
+    tall(g, len, 0.06, 0.06, 0, h, 0, M.metal); tall(g, 0.06, h, 0.06, -len / 2, 0, 0, M.metal);
+    for (let x = -len / 2 + 1; x < len / 2; x += 2) tall(g, 0.06, 0.15, 0.06, x, h - 0.15, 0, M.porcelain, UNIT_CYL);
+  },
+  coop(g, { w = 7, d = 5 }) {                           // country hens' night coop on legs: board walls, mesh front, nest boxes, sloped roof, ramp
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) tall(g, 0.3, 2, 0.3, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.2), M.woodMid);
+    box(g, w, 0.2, d, 0, 2, 0, M.woodMid);
+    tall(g, w, 4, 0.12, 0, 2.2, -d / 2 + 0.06, M.woodLight);
+    for (const sx of [-1, 1]) tall(g, 0.12, 4, d, sx * (w / 2 - 0.06), 2.2, 0, M.woodLight);
+    tall(g, w, 3.4, 0.03, 0, 2.2, d / 2 - 0.02, M.mesh);
+    box(g, w * 0.6, 1.2, 1.4, w * 0.15, 2.2, -d / 2 - 0.7, M.woodMid);                     // nest boxes on the back
+    const roof = box(g, w + 0.8, 0.15, d + 1.2, 0, 6.6, 0, M.tile); roof.rotation.x = -0.18;
+    const ramp = box(g, 1.2, 0.1, 3.2, -w / 4, 1.0, d / 2 + 1.4, M.woodMid); ramp.rotation.x = 0.68;
+  },
 };
+M.cowHide = std(0xe4e0d8, 0.95); M.cowDark = std(0x3a3a3a, 0.9); M.goatHide = std(0x4a4440, 0.95);
+M.henFeather = std(0x9a6a44, 0.95); M.dogCoat = std(0xb79063, 0.95); M.hay = std(0xc9b26a, 1);
 
 /* ============================================================ the viewer == */
 const VIEWS = {
@@ -1501,7 +1613,7 @@ class Viewer {
   // merged into one mesh per storey and system, with the fittings, boards, points and chambers as small marks. They keep
   // their colours in the CAD view (userData.keep), and the Services panel shows them over the house or alone.
   buildServices() {
-    const UP = new THREE.Vector3(0, 1, 0), lv = h => h < LEVELS[1].ffl ? 0 : h < LEVELS[2].ffl ? 1 : 2;
+    const UP = new THREE.Vector3(0, 1, 0), lv = h => Math.max(0, LEVELS.findLastIndex(L => h >= L.ffl));   // the storey a height falls in
     const mats = {}, mat = (key, color) => (mats[key] ??= std(color, 0.55));
     const radius = s => SV.SYS[s.sys].group === 'plumbing' ? Math.max(0.05, s.size / 304.8 / 2) : s.sys === 'mains' ? 0.08 : s.sys === 'data' ? 0.028 : s.sys === 'earth' ? 0.04 : 0.034;
     const P3 = q => new THREE.Vector3(wx(q[0]), q[2], wz(q[1]));
@@ -1600,10 +1712,10 @@ class Viewer {
       const legend = Object.entries(SV.SYS).filter(([k, v]) => groups.includes(v.group) && used.has(k))
         .map(([, v]) => `<li><i style="background:#${v.color.toString(16).padStart(6, '0')}"></i>${v.name}</li>`).join('');
       const sch = SV.schedule(), m = g => sch.filter(s => SV.SYS[s.sys].group === g).reduce((t, s) => t + s.m, 0);
-      const ld = ['MDB', 'SDB', 'ADB'].map(SV.dbLoad), con = ld.reduce((t, x) => t + x.connected, 0);
+      const dbs = SV.BOARDS ? Object.keys(SV.BOARDS).filter(k => SV.CIRCUITS.some(c => c.db === k)) : ['MDB', 'SDB', 'ADB'], ld = dbs.map(SV.dbLoad), con = ld.reduce((t, x) => t + x.connected, 0);
       const lines = [];
       if (groups.includes('plumbing')) lines.push(`<b>Plumbing:</b> ${SV.FIXTURES.length} fittings, ${SV.STACK_LIST.length} soil stacks with vents, about ${m('plumbing')} m of pipe.`);
-      if (groups.includes('wiring')) lines.push(`<b>Wiring:</b> ${SV.CIRCUITS.length} circuits on 3 boards, ${SV.POINTS.filter(p => p.kind === 'light').length} light points, connected ${(con / 1000).toFixed(1)} kW, about ${(con * SV.ASSUME.diversity / 1000).toFixed(0)} kW demand.`);
+      if (groups.includes('wiring')) lines.push(`<b>Wiring:</b> ${SV.CIRCUITS.length} circuits on ${dbs.length} board${dbs.length > 1 ? 's' : ''}, ${SV.POINTS.filter(p => p.kind === 'light').length} light points, connected ${(con / 1000).toFixed(1)} kW, about ${(con * SV.ASSUME.diversity / 1000).toFixed(0)} kW demand.`);
       lines.push(`Buried runs show best with Alone or in the CAD view. Full schedules: <a href="../${META.id}/SERVICES.md" target="_blank" rel="noopener">SERVICES.md</a>.`);
       out.innerHTML = `<ul class="svc-legend">${legend}</ul><p class="svc-sum">${lines.join('<br>')}</p>`;
     }
@@ -1925,7 +2037,8 @@ class Viewer {
         }
         continue;
       }
-      const side = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'grille' ? M.mesh : M.door;
+      // plan FITOUT.flushDoors: light laminated flush leaves inside, a dark teak leaf where the door says finish: 'teak'
+      const side = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'grille' ? M.mesh : P.FITOUT?.flushDoors ? (d.finish === 'teak' ? M.woodDark : M.woodLight) : M.door;
       const hinges = d.type === 'double' ? [['a', d.w / 2], ['b', d.w / 2]] : [[d.hinge || 'a', d.w]];
       for (const [hg, lw] of hinges) {
         const along = hg === 'a' ? sp.s : sp.e, toward = hg === 'a' ? 1 : -1;
@@ -1963,7 +2076,7 @@ class Viewer {
         }
         for (const s of [sp.s + 0.06, sp.e - 0.06]) {
           const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
-          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, M.door);
+          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, P.FITOUT?.windowFrame === 'upvc' ? M.upvc : M.door);   // jambs: white for uPVC frames
         }
       }
       // concrete sunshade (chajja) over windows that face open air, or the plan's own `shade` on a window (its depth,
@@ -2019,9 +2132,9 @@ class Viewer {
     }
     if (!S.flights.length) return;
     for (const f of S.flights) {
-      const [xa, ya, xb, yb] = f.rect, [dx, dy] = f.dir, len = dx ? xb - xa : yb - ya;
-      for (let k = 0; k < n; k++) {
-        const s0 = k / n * len, s1 = (k + 1) / n * len;
+      const [xa, ya, xb, yb] = f.rect, [dx, dy] = f.dir, len = dx ? xb - xa : yb - ya, nf = f.n ?? n;   // a flight may set its own step count
+      for (let k = 0; k < nf; k++) {
+        const s0 = k / nf * len, s1 = (k + 1) / nf * len;
         step(dx ? (dx > 0 ? [xa + s0, ya, xa + s1, yb] : [xb - s1, ya, xb - s0, yb])
           : (dy > 0 ? [xa, ya + s0, xb, ya + s1] : [xa, yb - s1, xb, yb - s0]), f.h0 + (k + 1) * r);
       }
@@ -2038,7 +2151,7 @@ class Viewer {
 
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
-    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout']), wallArt = new Set(['mural', 'relief']);
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'thinnai', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout', 'stepRail']), wallArt = new Set(['mural', 'relief']);
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
@@ -2062,7 +2175,8 @@ class Viewer {
       if (cut) CUTS[L.id].push({ m, y0: h0, y1: h1 });
       return m;
     };
-    if (SITE.canopy) slab(L0, ...SITE.canopy, WALL_H + 0.4, WALL_H + SLAB - 0.02);   // just under any landing floor that crosses it
+    for (const c of !SITE.canopy ? [] : Array.isArray(SITE.canopy[0]) ? SITE.canopy : [SITE.canopy])   // one rect, or a list of them
+      slab(L0, ...c, WALL_H + 0.4, WALL_H + SLAB - 0.02);   // just under any landing floor that crosses it
     if (SITE.skirt) this.buildSkirt(L0);
     const h = 0.375, overRoom = (L, q) => P.ROOMS.some(o => o.level === L.id - 1 && !o.outdoor && o.rects.some(p =>
       Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 0.01 && Math.min(p[3], q[3]) - Math.max(p[1], q[1]) > 0.01));
@@ -2070,7 +2184,7 @@ class Viewer {
       for (const [x0, y0, x1, y1] of room.rects.filter(q => !overRoom(L, q)))
         for (const [a, b, c, d] of [[x0, y0, x1, y0], [x0, y1, x1, y1], [x0, y0, x0, y1], [x1, y0, x1, y1]])
           slab(L, a - h, b - h, c + h, d + h, -SLAB - 1.25, -SLAB, false);
-    for (const room of P.ROOMS.filter(r => r.level > 1 && !r.outdoor)) for (const [x0, y0, x1, y1] of room.rects)
+    for (const room of P.ROOMS.filter(r => r.level >= (P.ROOF_LEVEL ?? 2) && !r.outdoor)) for (const [x0, y0, x1, y1] of room.rects)   // roof-top rooms get their own roof
       slab(this.levels[room.level], x0 - 1.1, y0 - 1.1, x1 + 1.1, y1 + 1.1, WALL_H, WALL_H + 0.6);
     for (const key of new Set(P.ROOMS.filter(r => r.annex && !r.outdoor).map(r => r.annex))) {   // one roof per outbuilding
       const q = P.ROOMS.filter(r => r.annex === key && !r.outdoor).flatMap(r => r.rects);

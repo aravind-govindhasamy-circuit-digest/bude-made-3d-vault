@@ -29,6 +29,19 @@ const moods = [
 // Curated items for CAD, 3D printing & experiments
 const catalogItems = [
   {
+    id: 'arch-first-home',
+    title: 'First Home',
+    category: 'architecture',
+    format: '3D BIM / HOME PLAN',
+    polys: 'Plan Data',
+    date: 'Project 07',
+    tags: ['Architecture', 'Single Storey', 'First Home', 'Farmhouse', 'Vastu'],
+    printSpecs: '952 sq.ft • 2 Bed • Village Farm',
+    desc: 'A small first home on a working village farm: two bedrooms on one floor with a portico, a kitchen yard and a laundry court, a terrace service room, a cow, goats, hens and a dog, fodder, biogas, a worker\'s home and a farm shop.',
+    sceneKey: 'villa',
+    viewerUrl: 'projects/architecture/viewer/?plan=first-home'
+  },
+  {
     id: 'arch-compact-duplex-lite',
     title: 'Compact Duplex Lite',
     category: 'architecture',
