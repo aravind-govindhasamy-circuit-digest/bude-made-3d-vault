@@ -1501,7 +1501,7 @@ class Viewer {
   // merged into one mesh per storey and system, with the fittings, boards, points and chambers as small marks. They keep
   // their colours in the CAD view (userData.keep), and the Services panel shows them over the house or alone.
   buildServices() {
-    const UP = new THREE.Vector3(0, 1, 0), lv = h => h < LEVELS[1].ffl ? 0 : h < LEVELS[2].ffl ? 1 : 2;
+    const UP = new THREE.Vector3(0, 1, 0), lv = h => Math.max(0, LEVELS.findLastIndex(L => h >= L.ffl));   // the storey a height falls in
     const mats = {}, mat = (key, color) => (mats[key] ??= std(color, 0.55));
     const radius = s => SV.SYS[s.sys].group === 'plumbing' ? Math.max(0.05, s.size / 304.8 / 2) : s.sys === 'mains' ? 0.08 : s.sys === 'data' ? 0.028 : s.sys === 'earth' ? 0.04 : 0.034;
     const P3 = q => new THREE.Vector3(wx(q[0]), q[2], wz(q[1]));
@@ -1600,10 +1600,10 @@ class Viewer {
       const legend = Object.entries(SV.SYS).filter(([k, v]) => groups.includes(v.group) && used.has(k))
         .map(([, v]) => `<li><i style="background:#${v.color.toString(16).padStart(6, '0')}"></i>${v.name}</li>`).join('');
       const sch = SV.schedule(), m = g => sch.filter(s => SV.SYS[s.sys].group === g).reduce((t, s) => t + s.m, 0);
-      const ld = ['MDB', 'SDB', 'ADB'].map(SV.dbLoad), con = ld.reduce((t, x) => t + x.connected, 0);
+      const dbs = SV.BOARDS ? Object.keys(SV.BOARDS).filter(k => SV.CIRCUITS.some(c => c.db === k)) : ['MDB', 'SDB', 'ADB'], ld = dbs.map(SV.dbLoad), con = ld.reduce((t, x) => t + x.connected, 0);
       const lines = [];
       if (groups.includes('plumbing')) lines.push(`<b>Plumbing:</b> ${SV.FIXTURES.length} fittings, ${SV.STACK_LIST.length} soil stacks with vents, about ${m('plumbing')} m of pipe.`);
-      if (groups.includes('wiring')) lines.push(`<b>Wiring:</b> ${SV.CIRCUITS.length} circuits on 3 boards, ${SV.POINTS.filter(p => p.kind === 'light').length} light points, connected ${(con / 1000).toFixed(1)} kW, about ${(con * SV.ASSUME.diversity / 1000).toFixed(0)} kW demand.`);
+      if (groups.includes('wiring')) lines.push(`<b>Wiring:</b> ${SV.CIRCUITS.length} circuits on ${dbs.length} board${dbs.length > 1 ? 's' : ''}, ${SV.POINTS.filter(p => p.kind === 'light').length} light points, connected ${(con / 1000).toFixed(1)} kW, about ${(con * SV.ASSUME.diversity / 1000).toFixed(0)} kW demand.`);
       lines.push(`Buried runs show best with Alone or in the CAD view. Full schedules: <a href="../${META.id}/SERVICES.md" target="_blank" rel="noopener">SERVICES.md</a>.`);
       out.innerHTML = `<ul class="svc-legend">${legend}</ul><p class="svc-sum">${lines.join('<br>')}</p>`;
     }
@@ -2070,7 +2070,7 @@ class Viewer {
       for (const [x0, y0, x1, y1] of room.rects.filter(q => !overRoom(L, q)))
         for (const [a, b, c, d] of [[x0, y0, x1, y0], [x0, y1, x1, y1], [x0, y0, x0, y1], [x1, y0, x1, y1]])
           slab(L, a - h, b - h, c + h, d + h, -SLAB - 1.25, -SLAB, false);
-    for (const room of P.ROOMS.filter(r => r.level > 1 && !r.outdoor)) for (const [x0, y0, x1, y1] of room.rects)
+    for (const room of P.ROOMS.filter(r => r.level >= (P.ROOF_LEVEL ?? 2) && !r.outdoor)) for (const [x0, y0, x1, y1] of room.rects)   // roof-top rooms get their own roof
       slab(this.levels[room.level], x0 - 1.1, y0 - 1.1, x1 + 1.1, y1 + 1.1, WALL_H, WALL_H + 0.6);
     for (const key of new Set(P.ROOMS.filter(r => r.annex && !r.outdoor).map(r => r.annex))) {   // one roof per outbuilding
       const q = P.ROOMS.filter(r => r.annex === key && !r.outdoor).flatMap(r => r.rects);
