@@ -9,6 +9,7 @@ CAD engineering, robotics mechanisms, kinematic linkages, and high-precision ass
 - **Fasteners**: Standardized on ISO metric threads (M2.5, M3, M4, M5) and heat-set brass threaded inserts
 
 ## 🗂️ Upcoming & Active Assemblies
+- **[ESP32 Mini Battle Tank](esp32-mini-tank/)**: tracked desk tank with an ESP32-C3 brain, phone joystick over Wi-Fi and IR battle mode. OpenSCAD parts, STLs and firmware; not yet built or tested.
 - **Robotic Servo Joint (M3 Tap)**: High-torque bracket mount with reinforced gussets.
 - **Cycloidal Gearbox**: Compact zero-backlash speed reducer for robotic articulation.
 - **Linear Rail Carriage**: Belt-driven MGN12H sliding block mount.
