@@ -6,24 +6,24 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹81–105.6 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹83.2–109.1 lakh.
 - **Fitting it out (modular kitchen, appliances, five ACs, furniture, TVs, smart and safety devices):** ₹15.9–25.6 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.1–12.5 lakh.
 - **The worker's home, the shop and pump room, the kennel:** ₹9.3–12.5 lakh.
-- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹14.8–23.8 lakh.
-- **All of it:** ₹129.1–180 lakh, or ₹142–198 lakh with a 10% contingency.
+- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹14.8–23.7 lakh.
+- **All of it:** ₹131.3–183.4 lakh, or ₹144.4–201.7 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 73.2–92.9 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 75.4–96.4 |
 | The house's services | 6.3–9.7 |
 | Fitting out the house | 15.9–25.6 |
 | The farm | 8.1–12.5 |
 | The outbuildings, kept modest | 9.3–12.5 |
-| The site | 14.8–23.8 |
+| The site | 14.8–23.7 |
 | Approvals and design | 1.5–3 |
-| **All in** | **129.1–180** |
-| **With 10% contingency** | **142–198** |
+| **All in** | **131.3–183.4** |
+| **With 10% contingency** | **144.4–201.7** |
 
 ## What the farm earns (estimates)
 
@@ -62,29 +62,29 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 
 ## The house, with its portico, side veranda, kitchen yard and laundry court
 
-Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the landing and the lounge) and the terrace's stair room and service room 438 sq.ft, wall centre-lines: 2,546 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the three baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
+Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lounge and library) and the terrace's stair room and service room 403 sq.ft, wall centre-lines: 2,511 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the three baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
-| Civil, finishes, basic plumbing and wiring, 2,546 sq.ft × ₹2,153–2,573 | 54.8–65.5 | scaled |
+| Civil, finishes, basic plumbing and wiring, 2,511 sq.ft × ₹2,153–2,573 | 54.1–64.6 | scaled |
 | Sit-out under the RCC canopy (80 sq.ft × ₹1,400–1,800) | 1.1–1.4 | assumed |
-| Portico: four pillars that carry the balcony above, stone floor, three steps the full 16' width (112 sq.ft × ₹1,400–1,800) | 1.6–2 | assumed |
+| Portico: four pillars that carry the balcony above, stone floor, three steps the full 18' width (126 sq.ft × ₹1,400–1,800) | 1.8–2.3 | assumed |
 | Outside steps in front of the portico: black granite treads, a steel handrail at each end, a granite apron at the foot | 0.2–0.4 | assumed |
-| Balcony over the portico: RCC slab, deck tiles, railing, waterproofing (192 sq.ft × ₹1,400–1,800) | 2.7–3.5 | assumed |
+| Balcony over the portico: RCC slab, deck tiles, railing, waterproofing (216 sq.ft × ₹1,400–1,800) | 3–3.9 | assumed |
 | Balcony pergola, planter box and its drip | 0.4–0.7 | assumed |
 | Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room | 0.3–0.5 | assumed |
-| Easy stair for older people: steel handrails on the well side and wall-fixed handrails on the wall side on both floors, anti-skid nosings, landing lights on two-way switches, the railing in the stair room | 0.8–1.4 | assumed |
-| Under-stair walk-in store: pantry shelves, two cupboards, its door from the dining (the well is left clear for a home lift later; the lift is not priced) | 0.25–0.45 | assumed |
+| Open RCC stair outside beside the portico, to the balcony and on to the terrace: four flights of 10 steps and three landings on RCC posts, its share of the front plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight and landing, a garden-tool cupboard under the first landing | 3–4.8 | assumed |
+| Store room and pantry where the old inside stair was: steel shelves, a rack and a cupboard, two doors off the dining, two small windows | 0.35–0.6 | assumed |
 | Master suite finish: wood-look floor in the suite and lounge, false ceiling with cove lights in the suite and the living | 1.5–2.5 | assumed |
 | Master bath upgrade: bathtub, glass shower screen, vanity with two basins, better fittings | 1.2–2.2 | assumed |
 | Side veranda: RCC canopy on seven pillars, red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (270 sq.ft × ₹1,400–1,800) | 3.8–4.9 | assumed |
 | Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest | 0.15–0.3 | assumed |
 | Kitchen utility yard: yard wall, jali screen, tiled lean-to, dish sink, cleaning trough, gas cage, grinding stone, wet floor | 1.2–1.8 | assumed |
 | Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines | 1–1.6 | assumed |
-| Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks | 1.3–2.1 | assumed |
+| Grills on every window of both floors, a grill safety door at the main door, a lockable grill gate at the foot of the outside stair, insect mesh, the stair room and terrace locks | 1.4–2.25 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **73.2–92.9** | |
+| **Subtotal** | **75.4–96.4** | |
 
 ## The house's services
 
@@ -174,14 +174,14 @@ Wall, gate, the car and bike shed, paving, water and the play area.
 | Compound wall, 5'-6" with pillars (418 running ft × ₹900–1,400) | 3.8–5.9 | scaled |
 | Main gate, 16' wide for a tractor | 1–1.8 | assumed |
 | Car and bike shed: steel posts, clay-tile roof, for a car, two scooters and cycles (304 sq.ft × ₹500–900) | 1.5–2.7 | assumed |
-| Pavers: forecourt, drive, farm track, passage, the path round the south (2,412 sq.ft × ₹80–130) | 1.9–3.1 | assumed |
+| Pavers: forecourt, drive, farm track, passage, the path round the south (2,320 sq.ft × ₹80–130) | 1.9–3 | assumed |
 | Borewell: drilling, casing, 1.5 HP submersible pump | 1.6–2.6 | assumed |
 | 10,000 L sump, sump pump | 2–2.8 | assumed |
 | House septic tank and soak pit | 1.2–1.8 | assumed |
 | Grease trap, banana circle, soak trench, drain chambers | 0.6–1 | assumed |
 | Play area: sandpit, swing, slide, see-saw, soft floor, bench, hedge | 0.8–1.4 | assumed |
 | Lawn, pebble strips round the plinth | 0.4–0.7 | assumed |
-| **Subtotal** | **14.8–23.8** | |
+| **Subtotal** | **14.8–23.7** | |
 
 ## Approvals and design
 

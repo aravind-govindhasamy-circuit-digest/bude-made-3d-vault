@@ -23,7 +23,7 @@ shop, the pump room, the kennel and the worker's home keep their steps.
 
 ## 2. The first floor: one grand master suite (1,054 sq.ft over the house, plus a balcony)
 
-The stair is inside the house on its south side (section 8). Everything upstairs belongs to the suite.
+The stair is outside and open at the front, beside the portico, and arrives at the balcony (section 10). Everything upstairs belongs to the suite.
 
 | Room | Size (centre-lines) | Over | What is in it |
 | --- | --- | --- | --- |
@@ -32,9 +32,8 @@ The stair is inside the house on its south side (section 8). Everything upstairs
 | Walk-in wardrobe | 8' × 12' | Bedroom 2 | Full-height wardrobes, a dressing table with a mirror; the only way from the bedroom to the bath |
 | Master bath | 8' × 12' | The two ground baths | Double vanity, glass shower, bathtub, WC, geyser and solar hot water; on the same soil stack as the baths below |
 | Work space | 12' × 12' | Bedroom 1 | Desk under the west window, bookshelf, printer, a reading chair; its own door off the lounge |
-| Lounge and library | 17' × 7.5' | Kitchen | Sofa facing a TV unit with storage, a tea and coffee counter with a sink, a kettle and a coffee maker, bookshelves and a reading chair |
-| Stair landing | 5.5' × 14' | Dining | The stair arrives here from the south; doors to the lounge, the bedroom and the work space |
-| Balcony | 16' × 12' | Sit-out and portico | On the portico's roof, facing east (morning sun), open with a pergola: plants, a table, two chairs. Doors from the bedroom and the lounge |
+| Lounge and library | 17' × 7.5' plus 17' × 14.5' | Kitchen, store room, pantry | Entered from the balcony. Sofa facing a TV unit with storage, a tea and coffee counter with a sink, a kettle and a coffee maker; behind the TV unit, bookshelves, a reading chair and a lamp; doors to the bedroom and the work space |
+| Balcony | 18' × 12' | Sit-out and portico | On the portico's roof, facing east (morning sun), open with a pergola: plants, a table, two chairs. Doors from the bedroom and the lounge; the outside stair arrives at its south end |
 
 ## 3. Terrace and services on top
 
@@ -84,7 +83,7 @@ extenstion from the home , its inside and never extent, and the make the TV unit
 - **TV units:** all three (living, master bedroom, lounge) are consoles with drawers and shutters, and a cabinet on the
   wall over each TV.
 
-## 8. The stair on the south side, inside the house (15 Dec 2026, 12:01)
+## 8. The stair on the south side, inside the house (15 Dec 2026, 12:01; replaced in section 10)
 
 Aravind's answer on the tower: "its sucks, need the stairs in the south side. even best practics like a even a old age
 person can go to the staris, L or U shapped , please not a left and right, even the each step is usable, and its not a
@@ -124,3 +123,31 @@ and qst floor all are good, extend the service room , thats what im asking".
   and part of the suite bath. The counter and washing machine moved to its new north wall, a jali window looks onto the
   terrace, and the ladder to the tank moved with it. The inside stair, the under-stair store and the first floor are as
   they were.
+
+## 10. The stair outside beside the portico, the front as one rectangle (15 Dec 2026, 12:48)
+
+Aravind's answer: "bro , stair case is outside near by portico." and then "you know the indians how they build right a
+ouside stair with with portico, and make sure the portico and stairs and the home all looks like a rec or sqare no free
+open space please. like what we have now in the left side of potico".
+
+- **Where:** outside and open, in front of the side veranda, right beside the portico on its south side. The stair block
+  is 18' × 7', the same depth as the portico and level with its front, on the same plinth. The portico is widened to 18'
+  so it runs out to the north corner of the house. With the side veranda and the sit-out, the house, the stair and the
+  portico now stand on one 36' × 46' rectangle of plinth, with no open notch at the front; only the portico steps stand
+  out in front of it.
+- **How it climbs:** the foot is between the portico and the veranda, under cover, behind a lockable grill gate. An easy
+  U: 10 steps south, a flat 4'6" × 7' landing at the south end, 10 steps back north to a landing level with the balcony,
+  which it steps straight onto. To the terrace: 10 steps south again over the first flight, a landing, then 10 steps west
+  along the side veranda to a landing at the stair room's door. Every flight is straight, 3'6" (1.07 m) wide, 12" (305 mm)
+  treads and 6" (150 mm) risers, 22 risers a floor, handrails on both sides of every flight and landing, RCC posts, a
+  light at the foot and at every landing on the always-on circuit, and a garden-tool cupboard under the first landing.
+- **Inside:** the inside stair is gone. Downstairs its space is a store room and a pantry off the dining again;
+  upstairs it is the lounge's library. The lounge is entered from the balcony.
+- **Terrace:** the stair room is now 10' × 17.5' beside the service room, with doors from the stair's top landing, into
+  the service room and out onto the terrace. Drying lines moved inside the service room.
+- **Also moved:** the veranda's front steps and garden path (the stair block stands there now), a jamun tree and a
+  coconut palm to keep their roots clear of the new plinth, the balcony's rain-water pipe to the north corner.
+- **Budget:** the outside stair at ₹3–4.8 lakh, the store room and pantry fittings at ₹0.35–0.6 lakh (both my estimates).
+  All in ₹131.3–183.4 lakh, ₹144.4–201.7 lakh with a 10% contingency.
+- **Not yet checked:** the stair passes the lounge's south window at the tea counter on its way to the terrace; the
+  window keeps its grill. Not checked in a real browser.

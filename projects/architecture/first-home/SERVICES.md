@@ -15,10 +15,10 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 
 | Circuit | What it feeds | Points | Load | Cable | MCB |
 | --- | --- | --- | --- | --- | --- |
-| L1 | Lights and fans: living, pooja, dining, kitchen, stair (with a light at each landing), sit-out, portico, side veranda | 14 | 0.84 kW | 1.5 mm² | 10 A |
+| L1 | Lights and fans: living, pooja, dining, kitchen, store room, pantry, sit-out, portico, side veranda | 13 | 0.78 kW | 1.5 mm² | 10 A |
 | L2 | Lights and fans: both bedrooms and baths, the bath exhaust fan | 8 | 0.48 kW | 1.5 mm² | 10 A |
-| L3 | Kept on when away: a night lamp in the dining, the terrace, the stair room and service room, the yard and laundry lights | 8 | 0.48 kW | 1.5 mm² | 10 A |
-| L4 | Lights and fans, first floor: the master suite, window seat, walk-in, master bath (with its exhaust fan), work space, landing, lounge, stair, balcony | 18 | 1.08 kW | 1.5 mm² | 10 A |
+| L3 | Kept on when away: a night lamp in the dining, the outside stair (its foot and every landing), the terrace, the stair room and service room, the yard and laundry lights | 13 | 0.78 kW | 1.5 mm² | 10 A |
+| L4 | Lights and fans, first floor: the master suite, window seat, walk-in, master bath (with its exhaust fan), work space, lounge and library, balcony | 17 | 1.02 kW | 1.5 mm² | 10 A |
 | S1 | 6 A sockets: living, pooja, dining, bedrooms (two by each bed, a TV point) | 11 | 1.10 kW | 2.5 mm² | 16 A |
 | S5 | 6 A sockets, first floor: both sides of the bed, the TV walls, the desk, the walk-in mirror, the balcony | 9 | 0.90 kW | 2.5 mm² | 16 A |
 | S6 | Lounge tea counter (kettle, coffee maker) and the master bath's hair-dryer socket | 2 | 2.00 kW | 4 mm² | 20 A |
@@ -33,7 +33,7 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 | A2 | 2 t inverter split AC, the living room | 1 | 1.50 kW | 4 mm² | 20 A |
 | A3 | 1.5 t inverter split ACs, the master suite and the work space | 2 | 3.00 kW | 4 mm² | 20 A |
 
-House: connected about 27.6 kW (the five ACs and three geysers fitted), about 16.5 kW after diversity.
+House: connected about 27.8 kW (the five ACs and three geysers fitted), about 16.7 kW after diversity.
 
 ## Farm circuits (farm board in the pump room)
 
@@ -48,7 +48,7 @@ House: connected about 27.6 kW (the five ACs and three geysers fitted), about 16
 | F7 | Farm shop: a light, 16 A for a fridge (milk, curd and eggs), a socket by the counter | 4 | 1.22 kW | 4 mm² | 20 A |
 
 Farm: connected about 5.4 kW, about 3.2 kW after diversity.
-In all 54 light points, 9 fan points, 27 6 A and 11 16 A sockets, two earth pits.
+In all 56 light points, 10 fan points, 27 6 A and 11 16 A sockets, two earth pits.
 
 ## Wet fittings
 
@@ -99,13 +99,13 @@ In all 54 light points, 9 fan points, 27 6 A and 11 16 A sockets, two earth pits
 | Waste: floor traps, basins, sinks | 75 mm | 9 |
 | Waste: floor traps, basins, sinks | 50 mm | 50 |
 | Vent stack | 75 mm | 9 |
-| Rain water to the recharge pit | 110 mm | 73 |
+| Rain water to the recharge pit | 110 mm | 72 |
 | Farm water: shed tank, troughs, worker's home, shop | 25 mm | 30 |
 | Farm water: shed tank, troughs, worker's home, shop | 20 mm | 113 |
 | Biogas line to the kitchen hob | 15 mm | 42 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 16 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1127 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1187 |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 290 |
 | 16 A power, kitchen and washer, 4 mm² | 4 mm² | 303 |
 | AC circuits, 4 mm² | 4 mm² | 56 |

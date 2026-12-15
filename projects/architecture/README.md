@@ -6,7 +6,7 @@ This folder contains all residential, homestead, and architectural building proj
 
 | Project | Type | Footprint / Carpet | Key Highlights | Viewer Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **First Home** | 3-Bedroom G+1 | 1,054 + 1,054 sq.ft built-up + a 438 sq.ft stair room and service room | Master suite with walk-in and window seat, easy U stair inside on the south side, fitted kitchen, rooftop solar, terrace service room, portico, kitchen yard, laundry court, on a village farm with a cow, goats, hens, a dog, biogas, a worker's home and a farm shop | [Open 3D Plan](./viewer/?plan=first-home) |
+| **First Home** | 3-Bedroom G+1 | 1,054 + 1,054 sq.ft built-up + a 403 sq.ft stair room and service room | Master suite with walk-in and window seat, easy open stair outside beside the portico, fitted kitchen, rooftop solar, terrace service room, portico, kitchen yard, laundry court, on a village farm with a cow, goats, hens, a dog, biogas, a worker's home and a farm shop | [Open 3D Plan](./viewer/?plan=first-home) |
 | **Compact Duplex Lite** | 3-Bedroom Villa | 4,066 sq.ft carpet | Central courtyard, oonjal hall, Kerala tiled portico, car shed, roof service room | [Open 3D Plan](./viewer/?plan=compact-duplex-lite) |
 | **Compact Duplex Villa** | Courtyard Duplex | 2,958 sq.ft carpet | Central OTS courtyard, lotus pond, NBC optimized | [Open 3D Plan](./viewer/?plan=compact-duplex-villa) |
 | **Duplex Villa** | Luxury Duplex | 4,651 sq.ft carpet | H-plan, home theatre, games lounge, private suites | [Open 3D Plan](./viewer/?plan=duplex-villa) |
