@@ -2,7 +2,8 @@
 
 A small first home on a working village farm. The house is one storey with two bedrooms, and on the terrace only the
 stair cabin and a closed service room. Around it the whole 33-cent plot is a small farm for a family with children:
-two cows and a calf, six goats, country hens, a dog, a fodder plot, a biogas plant, a kitchen garden and fruit trees,
+one native cow and her calf, three goats, ten country hens, a dog, a fodder plot that grows about half their
+feed, a small biogas plant, a kitchen garden and fruit trees,
 a play area, a worker's home and a farm shop on the street.
 
 **Open it in 3D:** [viewer/?plan=first-home](../viewer/?plan=first-home) · the farm plan: [FARM-PLAN.md](FARM-PLAN.md) ·
@@ -30,31 +31,29 @@ income: [BUDGET.md](BUDGET.md)
 
 | Zone | Where | What |
 | --- | --- | --- |
-| Animal yard | North-west | Cow shed and paddock, feed store, goat shed with a raised deck and a run, hen coop and run |
-| Fodder plot | North | Four Napier beds on drip, fodder trees on the north wall, two bee boxes |
+| Animal yard | North-west | Cow shed and paddock, feed store, goat shed with a raised deck and a run, hen coop and run, all sized for the smaller herd |
+| Fodder plot | North | Four long Napier beds on drip (two more on the north lawn), fodder trees on the north wall, two bee boxes |
 | Kitchen garden | South, by the kitchen | Raised beds, curry leaf, drumstick, lemon, banana circle, compost bin, firewood stove, drying platform |
 | Play area | South-east of the portico | Sandpit, swing, slide, see-saw, a bench, a hedge to the forecourt |
 | Orchard and lawns | East and north of the house | Mango, jamun, sapota, guava, amla, lemon, pomegranate; coconut palms on the south and west walls |
 | Back strip | West, behind the laundry court | The house septic tank, the biogas plant, the vermicompost shed, a neem |
-| Worker's home | South-east, on the south wall | Room, kitchen and bath, its own tank and septic tank |
+| Worker's home | South-east, on the south wall | For a live-in caretaker: room, kitchen and bath, its own tank and septic tank |
 | Shop and pump room | On the street beside the gate | A street window for milk, curd, eggs and vegetables; the pump over the sump; the farm board |
 | Dog kennel | Beside the gate | The dog watches the gate |
 
 The farm's wiring is on its own board, never cut by the house's AWAY switch, because the animals need water and light
-every day. The biogas plant runs on the cows' dung and pipes gas to a second hob in the kitchen.
+every day. The 1 m³ biogas plant runs on the cow's dung and the kitchen waste and pipes gas to a second hob in the kitchen.
 
 ## Budget and income
 
-All in about ₹69–97 lakh (₹76–107 lakh with a 10% contingency): the house with its additions, services and approvals
-₹35.7–46.6 lakh, the farm ₹10.8–16.7 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site ₹13.2–21
-lakh. The farm earns an estimated ₹2–3.9 lakh a year gross; after feed, the vet and a full-time worker it comes to
-about break-even or a small loss, plus the family's own food. Every line is in [BUDGET.md](BUDGET.md), and every
-animal and income figure is an estimate to check locally.
+All in about ₹66–93 lakh (₹73–102 lakh with a 10% contingency): the house with its additions, services and approvals
+₹35.7–46.6 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site ₹13.3–21.1
+lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
+it runs at a small loss (₹0.1–1.3 lakh a year), about what the family's own milk, eggs and vegetables are worth.
+Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is an estimate to check locally.
 
 ## To confirm
 
-- The plot (33 cents) grows only about a tenth of the fodder: lease land nearby, or keep fewer animals?
-- Two cows, six goats and twenty hens; a full-time live-in worker.
 - The worker's home on the south wall by the gate, or beside the sheds.
 - The shop on the street beside the gate; the car on the open forecourt (no garage).
 - The laundry court reached round the south side (no back door); no solar.

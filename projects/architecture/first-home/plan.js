@@ -145,35 +145,35 @@ const FARM_ROOMS = [
       'Sandpit, swing, slide and see-saw on rubber tiles; a hedge on the forecourt side'] },
   // the animal yard in the north-west (Vayavya), behind the fodder plot
   { id: 'cow_shed', name: 'Cow Shed', local: 'மாட்டுக் கொட்டகை', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
-    rects: [[71, -30, 85, -8]], label: [74, -19], labelScale: 0.7,
-    notes: ['Two cows and a calf: 14\' × 22\' under a tiled lean-to, open to the paddock on the south, the compound wall at the back',
+    rects: [[71, -30, 85, -18]], label: [74, -24], labelScale: 0.6,
+    notes: ['One native cow (a local breed) and her calf: 14\' × 12\' under a tiled lean-to, open to the paddock on the south, the compound wall at the back',
       'Long side east–west to keep the sun out; a concrete manger along the north wall, the floor falling to a dung channel, a calf corner by the feed store',
       'Dung goes by barrow to the biogas plant\'s inlet at the paddock fence; the wash water to the paddock\'s soak'] },
   { id: 'paddock', name: 'Paddock', local: 'மாட்டுத் தொழுவம்', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
-    rects: [[57, -30, 71, -8]], label: [64, -14], labelScale: 0.6,
-    notes: ['The cows\' open yard, 14\' × 22\', fenced, with a water trough and a gate to the passage', 'The biogas plant stands just outside its south fence'] },
+    rects: [[57, -30, 71, -18]], label: [64, -21], labelScale: 0.55,
+    notes: ['The cow\'s open yard, 14\' × 12\', fenced, with a water trough and a gate to the passage', 'The biogas plant stands just outside its south fence'] },
   { id: 'feed_store', name: 'Feed Store', local: 'தீவன அறை', group: 'Farm', annex: 'farm', outer: true, floor: 'oxide',
-    rects: [[71, -8, 85, 0]], label: [78, -4.4], labelScale: 0.55,
+    rects: [[71, -18, 85, -10]], label: [78, -14.4], labelScale: 0.55,
     notes: ['Between the cow shed and the goat shed: concentrate and bran in bins, baled straw, the chaff cutter, milk cans',
-      'The 1,000 L shed tank stands on its roof and feeds the troughs and the wash tap'] },
+      'The 500 L shed tank stands on its roof and feeds the troughs and the wash tap'] },
   { id: 'goat_shed', name: 'Goat Shed', local: 'ஆட்டுக் கொட்டகை', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
-    rects: [[71, 0, 85, 14]], label: [73.4, 7], labelScale: 0.6,
-    notes: ['Six does and their kids on a slatted deck 3\' off the ground (dry feet, droppings fall through), a ramp down to the run',
+    rects: [[71, -10, 85, 0]], label: [73.4, -5], labelScale: 0.55,
+    notes: ['Three does and their kids on a slatted deck 3\' off the ground (dry feet, droppings fall through), a ramp down to the run',
       'Under a tiled lean-to, the compound wall at the back'] },
   { id: 'goat_run', name: 'Goat Run', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
-    rects: [[57, 0, 71, 14]], label: [62.5, 2.2], labelScale: 0.55,
-    notes: ['14\' × 14\' fenced run in front of the goat shed with a trough; the goats browse the fodder trees\' cuttings here'] },
+    rects: [[57, -10, 71, 0]], label: [62.5, -8.6], labelScale: 0.5,
+    notes: ['14\' × 10\' fenced run in front of the goat shed with a trough; the goats browse the fodder trees\' cuttings here'] },
   { id: 'hen_run', name: 'Hen Run', local: 'கோழிப் பண்ணை', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
-    rects: [[57, 14, 85, 22]], label: [66, 21], labelScale: 0.55,
-    notes: ['Twenty country hens and a rooster: a raised coop with nest boxes at the north end, the run fenced along the fodder plot',
+    rects: [[57, 0, 85, 6]], label: [66, 5.2], labelScale: 0.45,
+    notes: ['Ten country hens and a rooster: a raised coop with nest boxes at the north end, the run fenced along the fodder plot',
       'Let out into the fodder plot and the orchard in the evening under watch'] },
   { id: 'fodder_plot', name: 'Fodder Plot', local: 'தீவனப் புல்', group: 'Farm', outdoor: true, grade: true, floor: 'lawn',
-    rects: [[57, 24, 85, 90]], label: [70, 56], labelRot: 90, labelScale: 0.8,
-    notes: ['Four beds of CO-5 Napier grass on drip, about 1,200 sq.ft: about a tenth of the animals\' green fodder (FARM-PLAN.md section 4)',
+    rects: [[57, 6, 85, 90]], label: [70, 48], labelRot: 90, labelScale: 0.8,
+    notes: ['Four beds of CO-5 Napier grass on drip, 1,600 sq.ft, and two more on the north lawn: about half the animals\' green fodder (FARM-PLAN.md section 4)',
       'Fodder trees along the north wall (agathi, subabul, gliricidia), cut back for leaf; two bee boxes in the corner'] },
   { id: 'compost_shed', name: 'Compost Shed', local: 'மண்புழு உரம்', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
     rects: [[31, -29, 43, -20]], label: [37, -21.2], labelScale: 0.5,
-    notes: ['Two vermicompost beds under a lean-to on the west wall, fed with the biogas slurry and the goat and hen droppings',
+    notes: ['Two vermicompost beds under a lean-to on the west wall, fed with the biogas slurry, the goat and hen droppings and the garden waste',
       'The compost goes to the fodder beds, the kitchen garden and the trees; the surplus is sold'] },
   // outbuildings, kept modest
   { id: 'worker_room', name: 'Worker\'s Room', group: 'Outbuildings', annex: 'worker', outer: true, floor: 'tile',
@@ -185,7 +185,7 @@ const FARM_ROOMS = [
     rects: [[-12, 95, -6, 103]], label: [-9, 98.6], labelScale: 0.45 },
   { id: 'shop', name: 'Farm Shop', local: 'கடை', group: 'Outbuildings', annex: 'gate', outer: true, floor: 'tile',
     rects: [[54, 100, 63, 110]], label: [58.5, 104.4], labelScale: 0.55,
-    notes: ['On the street beside the gate: a street window sells the farm\'s milk, curd, eggs, vegetables and compost', 'Stocked from the compound side; a milk chiller point'] },
+    notes: ['On the street beside the gate: a street window sells the farm\'s milk, curd, eggs, vegetables and compost', 'Stocked from the compound side; a fridge point for the milk and eggs'] },
   { id: 'pump_room', name: 'Pump Room', local: 'மோட்டார் அறை', group: 'Outbuildings', annex: 'gate', outer: true, floor: 'tile',
     rects: [[63, 100, 69, 110]], label: [66, 106.6], labelScale: 0.45,
     notes: ['The sump pump and the farm board; the 10,000 L sump in front of it, the borewell beside it (water in the north-east)'] },
@@ -214,9 +214,9 @@ export const PLANTING = [
   { name: 'Pomegranate', local: 'மாதுளை', form: 'multi', cls: 'S', x: 38, y: 20, h: 4.5, r: 2.6, bloom: 'red', why: 'small fruit tree on the north lawn' },
   { name: 'Pomegranate', local: 'மாதுளை', form: 'multi', cls: 'S', x: 38, y: 34, h: 4.5, r: 2.6, bloom: 'red', why: 'small fruit tree on the north lawn' },
   // fodder trees on the north wall, cut back to 8' for leaf (mostly for the goats)
-  ...Array.from({ length: 11 }, (_, i) => {
+  ...Array.from({ length: 13 }, (_, i) => {
     const [name, local, form] = FODDER_TREES[i % 3];
-    return { name, local, form, cls: 'S', x: 82.5, y: 27 + i * 6, h: 8, r: 2.4, bloom: name === 'Agathi' ? 'white' : undefined, why: 'fodder tree, pruned for leaf' };
+    return { name, local, form, cls: 'S', x: 82.5, y: 11 + i * 6, h: 8, r: 2.4, bloom: name === 'Agathi' ? 'white' : undefined, why: 'fodder tree, pruned for leaf' };
   }),
 ];
 // coconut palms, south and west only (Vastu: tall trees away from the north-east); kept off the pits
@@ -244,7 +244,7 @@ export const DOORS = [
   { level: 1, x: 4, y: 12, w: 3, type: 'single', into: 'service_room', hinge: 'a', name: 'Service room door' },
   { level: 1, x: 8, y: 13.75, w: 2.75, type: 'single', into: 'stair_roof', hinge: 'a', name: 'Terrace door' },
   // the farm's closed rooms
-  { level: 0, x: 71, y: -4, w: 3.5, type: 'single', into: 'feed_store', hinge: 'a', name: 'Feed store door' },
+  { level: 0, x: 71, y: -14, w: 3.5, type: 'single', into: 'feed_store', hinge: 'a', name: 'Feed store door' },
   { level: 0, x: -6, y: 88.5, w: 3, type: 'single', into: 'worker_room', hinge: 'a', name: 'Worker\'s door' },
   { level: 0, x: -15, y: 95, w: 2.5, type: 'single', into: 'worker_kitchen', hinge: 'a' },
   { level: 0, x: -9, y: 95, w: 2.5, type: 'single', into: 'worker_bath', hinge: 'b' },
@@ -270,7 +270,7 @@ export const WINDOWS = [
   { level: 1, x: 0, y: 6, w: 4, sill: 3, head: 7, jali: true },   // service room, south
   { level: 1, x: 6, y: 0, w: 4, sill: 3, head: 7, jali: true },   // service room, west
   { level: 1, x: 0, y: 20.5, w: 2.5, sill: 4, head: 7 },     // stair cabin, south
-  { level: 0, x: 85, y: -4, w: 4, sill: 5, head: 8, jali: true },   // feed store, north, high
+  { level: 0, x: 85, y: -14, w: 4, sill: 5, head: 8, jali: true },   // feed store, north, high
   { level: 0, x: -6, y: 92.5, w: 3, sill: 3, head: 7 },      // worker's room, north
   { level: 0, x: -12, y: 82, w: 3, sill: 3, head: 7 },       // worker's room, west
   { level: 0, x: -15, y: 103, w: 2.5, sill: 3.5, head: 7 },  // worker's kitchen, east
@@ -283,10 +283,10 @@ export const WINDOWS = [
 export const TAGS = [
   { level: 0, room: 'stairs', text: 'UP', x: 6, y: 14 },
   { level: 1, room: 'stair_roof', text: 'DN', x: 6, y: 13.6 },
-  ...[['MAIN GATE', 44, 112.4], ['FORECOURT', 34, 56], ['ORCHARD', 6, 86], ['NORTH LAWN', 37, 0]].map(([text, x, y]) => ({ level: 0, text, x, y, ground: true })),
+  ...[['MAIN GATE', 44, 112.4], ['FORECOURT', 34, 56], ['ORCHARD', 6, 86], ['NORTH LAWN', 37, 40]].map(([text, x, y]) => ({ level: 0, text, x, y, ground: true })),
   ...[['FARM TRACK', 51, 30], ['RECHARGE PIT', 34, 28], ['GREASE TRAP', -5.2, 38.4], ['BANANA PIT', -12, 33.2], ['SEPTIC TANK', 12, -17.6],
-    ['SOAK PIT', 22, -25.6], ['SOAK TRENCH', 2, -20.6], ['BIOGAS 2 m³', 51, -27.4], ['SUMP 10,000 L', 66, 88.8], ['BOREWELL (NE)', 77.5, 101.6],
-    ['STREET WINDOW', 58.5, 112.4], ['WORKER SEPTIC', -12, 109.4], ['PASSAGE', 64, -4.2]].map(([text, x, y]) => ({ level: 0, text, x, y, small: true, ground: true })),
+    ['SOAK PIT', 22, -25.6], ['SOAK TRENCH', 2, -20.6], ['BIOGAS 1 m³', 51, -26.4], ['SUMP 10,000 L', 66, 88.8], ['BOREWELL (NE)', 77.5, 101.6],
+    ['STREET WINDOW', 58.5, 112.4], ['WORKER SEPTIC', -12, 109.4], ['PASSAGE', 64, -14.2]].map(([text, x, y]) => ({ level: 0, text, x, y, small: true, ground: true })),
 ];
 
 // Where the site's pits, tanks and the biogas plant sit: shared by the fittings below, services.js and the checks.
@@ -294,7 +294,7 @@ export const FARM = {
   septic: { x: 12, y: -22, w: 10, d: 6 }, soak: { x: 22, y: -22, d: 4 },              // the house's, behind the laundry court
   wSeptic: { x: -12, y: 106.5, w: 6, d: 4 }, wSoak: { x: -2, y: 106, d: 4 },          // the worker's, by the street
   sump: { x: 66, y: 93.5, w: 6, d: 5 }, borewell: { x: 74, y: 104 }, pump: [66, 104],
-  biogas: { x: 51, y: -21, r: 4.2 }, grease: { x: -6.2, y: 36.2 }, banana: { x: -12, y: 37 },
+  biogas: { x: 51, y: -21, r: 3.2 }, grease: { x: -6.2, y: 36.2 }, banana: { x: -12, y: 37 },
   trench: { x: 2, y: -18, d: 3 }, recharge: { x: 31, y: 28, d: 3 },
 };
 
@@ -336,44 +336,43 @@ const OUTSIDE = [
   yard({ t: 'slide', x: -3.5, y: 68.5 }),
   yard({ t: 'seesaw', x: 3.5, y: 70.5, len: 7 }),
   yard({ t: 'bench', x: -7.2, y: 63, w: 4, rot: 90 }),
-  // cow shed: lean-to over a stone floor, manger on the back wall, a cow and her calf; the other cow out in the paddock
-  yard({ t: 'leanTo', x: 78, y: -19, w: 22, d: 14, h: 11, drop: 2, rot: 270 }),
-  yard({ t: 'manger', x: 83.6, y: -20, len: 16, rot: 270 }),
-  yard({ t: 'cow', x: 79.6, y: -24.5, rot: 0 }),
-  yard({ t: 'cow', x: 79, y: -11.2, s: 0.6, calf: true, rot: 0 }),
-  yard({ t: 'cow', x: 64, y: -18, rot: 160 }),
+  // cow shed: lean-to over a stone floor, manger on the back wall, the cow and her calf
+  yard({ t: 'leanTo', x: 78, y: -24, w: 12, d: 14, h: 11, drop: 2, rot: 270 }),
+  yard({ t: 'manger', x: 83.6, y: -24, len: 10, rot: 270 }),
+  yard({ t: 'cow', x: 79.6, y: -26.5, rot: 0 }),
+  yard({ t: 'cow', x: 79, y: -20.5, s: 0.6, calf: true, rot: 0 }),
   yard({ t: 'trough', x: 64, y: -28, len: 3 }),
   // fences round the paddock, the goat run and the hen run (gaps at the passage gates)
-  yard({ t: 'fence', x: 57, y: -19, len: 22, rot: 90 }),
-  yard({ t: 'fence', x: 60, y: -8, len: 6 }), yard({ t: 'fence', x: 69, y: -8, len: 4 }),
-  yard({ t: 'fence', x: 57, y: 7, len: 14, rot: 90 }),
-  yard({ t: 'fence', x: 60, y: 0, len: 6 }), yard({ t: 'fence', x: 69, y: 0, len: 4 }),
-  yard({ t: 'fence', x: 71, y: 14, len: 28 }),
-  yard({ t: 'fence', x: 57, y: 16.5, len: 5, rot: 90 }),
-  yard({ t: 'fence', x: 71, y: 22, len: 28 }),
+  yard({ t: 'fence', x: 57, y: -24, len: 12, rot: 90 }),
+  yard({ t: 'fence', x: 60, y: -18, len: 6 }), yard({ t: 'fence', x: 69, y: -18, len: 4 }),
+  yard({ t: 'fence', x: 57, y: -5, len: 10, rot: 90 }),
+  yard({ t: 'fence', x: 60, y: -10, len: 6 }), yard({ t: 'fence', x: 69, y: -10, len: 4 }),
+  yard({ t: 'fence', x: 71, y: 0, len: 28 }),
+  yard({ t: 'fence', x: 57, y: 3, len: 6, rot: 90 }),
+  yard({ t: 'fence', x: 71, y: 6, len: 28 }),
   // goat shed: lean-to over a raised slatted deck, does and kids on the deck and in the run
-  yard({ t: 'leanTo', x: 78, y: 7, w: 14, d: 14, h: 10, drop: 2, rot: 270 }),
-  yard({ t: 'goatDeck', x: 80, y: 7, w: 12, d: 8, rot: 270 }),
-  yard({ t: 'goat', x: 81, y: 4.5, rot: 180, lift: -FFL + 3 }),
-  yard({ t: 'goat', x: 79.5, y: 10, rot: 20, lift: -FFL + 3 }),
-  yard({ t: 'goat', x: 82, y: 8, s: 0.6, lift: -FFL + 3 }),
-  yard({ t: 'goat', x: 63, y: 4.5, rot: 90 }), yard({ t: 'goat', x: 66.5, y: 10, rot: 200 }), yard({ t: 'goat', x: 68.5, y: 5, rot: 320 }),
-  yard({ t: 'goat', x: 64, y: 8.5, s: 0.6, rot: 40 }), yard({ t: 'goat', x: 61, y: 11, s: 0.6, rot: 250 }),
-  yard({ t: 'trough', x: 59.4, y: 7, len: 3, rot: 90 }),
-  // hens: night coop on legs at the back of their run, country hens and a rooster scratching about
-  yard({ t: 'coop', x: 81, y: 18, w: 7, d: 5, rot: 270 }),
-  ...[[61.5, 16.5], [63.5, 19.8], [66, 17.2], [68.6, 19.4], [71.2, 16.4], [73.8, 19.6], [76, 17]].map(([x, y], i) => yard({ t: 'hen', x, y, rot: i * 53 })),
-  yard({ t: 'hen', x: 64.8, y: 15.6, s: 1.25, rot: 120 }),
-  yard({ t: 'trough', x: 59.2, y: 20.6, len: 2 }),
+  yard({ t: 'leanTo', x: 78, y: -5, w: 10, d: 14, h: 10, drop: 2, rot: 270 }),
+  yard({ t: 'goatDeck', x: 80, y: -5, w: 8, d: 8, rot: 270 }),
+  yard({ t: 'goat', x: 81, y: -7, rot: 180, lift: -FFL + 3 }),
+  yard({ t: 'goat', x: 79.5, y: -3, rot: 20, lift: -FFL + 3 }),
+  yard({ t: 'goat', x: 63, y: -5, rot: 90 }),
+  yard({ t: 'goat', x: 66, y: -3, s: 0.6, rot: 200 }), yard({ t: 'goat', x: 61, y: -7.5, s: 0.6, rot: 250 }),
+  yard({ t: 'trough', x: 59.4, y: -5, len: 3, rot: 90 }),
+  // hens: night coop on legs at the north end of their run, country hens and a rooster scratching about
+  yard({ t: 'coop', x: 81, y: 3, w: 5, d: 4, rot: 270 }),
+  ...[[60.5, 1.8], [62.5, 4.4], [64.5, 2.2], [66.8, 4.2], [68.8, 1.9], [70.8, 4.4], [72.8, 2.3], [74.8, 4.3], [76.6, 2.1], [61.6, 3.2]].map(([x, y], i) => yard({ t: 'hen', x, y, rot: i * 53 })),
+  yard({ t: 'hen', x: 65.6, y: 3.3, s: 1.25, rot: 120 }),
+  yard({ t: 'trough', x: 59.2, y: 4.6, len: 2 }),
   // feed store: feed sacks and a rack; a hay stack in the passage
-  { level: 0, t: 'sacks', x: 74, y: -6.6, rot: 90 }, { level: 0, t: 'sacks', x: 74, y: -3.2, rot: 90 },
-  { level: 0, t: 'racks', x: 83.9, y: -4, len: 6, rot: 270 },
-  yard({ t: 'hayStack', x: 60, y: -4, r: 2.6, h: 6 }),
-  // fodder plot: four long beds of fodder grass (Co-5 / super napier), bee boxes at the far end
-  ...[60, 66, 72, 78].map(x => yard({ t: 'fodder', x, y: 57, len: 60, d: 5, rot: 90 })),
+  { level: 0, t: 'sacks', x: 74, y: -16.6, rot: 90 }, { level: 0, t: 'sacks', x: 74, y: -13.2, rot: 90 },
+  { level: 0, t: 'racks', x: 83.9, y: -14, len: 6, rot: 270 },
+  yard({ t: 'hayStack', x: 60, y: -14, r: 2.2, h: 5 }),
+  // fodder: four long Napier beds in the fodder plot and two on the north lawn, bee boxes at the far end
+  ...[60, 66, 72, 78].map(x => yard({ t: 'fodder', x, y: 48.5, len: 80, d: 5, rot: 90 })),
+  yard({ t: 'fodder', x: 32, y: 8, len: 32, d: 4, rot: 90 }), yard({ t: 'fodder', x: 43.5, y: 12, len: 40, d: 4, rot: 90 }),
   yard({ t: 'beeBox', x: 82, y: 94.5 }), yard({ t: 'beeBox', x: 82, y: 98 }),
   // biogas plant on the cow dung, compost shed with two vermicompost beds
-  yard({ t: 'biogas', x: 51, y: -21, r: 4.2, rot: 0 }),
+  yard({ t: 'biogas', x: 51, y: -21, r: 3.2, rot: 0 }),
   yard({ t: 'leanTo', x: 37, y: -26.5, w: 12, d: 5, h: 8.5, drop: 1.2 }),
   yard({ t: 'compostBin', x: 34, y: -27.2 }), yard({ t: 'compostBin', x: 40, y: -27.2 }),
   yard({ t: 'sacks', x: 37, y: -22.5 }),
@@ -688,16 +687,16 @@ export const SITE = (() => {
     center: [14, 19],                        // plan point at the world origin
     // raised floors: the house, the sit-out, the portico, the feed store, the worker's home, the shop and pump room, the kennel
     plinths: [[-0.375, -0.375, 28.375, 34.375], [12, 34.375, 24, 39], [10, 39, 26, 46],
-      [70.625, -8.375, 85.375, 0.375], [-18.375, 81.625, -5.625, 103.375], [53.625, 99.625, 69.375, 110.375], [25.625, 102.625, 34.375, 110.375]],
+      [70.625, -18.375, 85.375, -9.625], [-18.375, 81.625, -5.625, 103.375], [53.625, 99.625, 69.375, 110.375], [25.625, 102.625, 34.375, 110.375]],
     // steps down [x0, y0, x1, y1, dx, dy]: the portico to the forecourt, the service door to the kitchen yard, the outbuildings
-    steps: [[14, 46, 22, 47, 0, 1], [-1.375, 26.4, -0.375, 29.1, -1, 0], [69.625, -5.5, 70.625, -2.5, -1, 0],
+    steps: [[14, 46, 22, 47, 0, 1], [-1.375, 26.4, -0.375, 29.1, -1, 0], [69.625, -15.5, 70.625, -12.5, -1, 0],
       [54.5, 98.625, 57.5, 99.625, 0, -1], [64.5, 98.625, 67.5, 99.625, 0, -1], [28.5, 101.625, 31.5, 102.625, 0, -1], [-5.625, 87, -4.625, 90, 1, 0]],
     ramps: [],
     // pavers: the forecourt in front of the portico, the drive from the gate, the farm track to the sheds and the passage
     // between the paddock and the goat run, a path round the south side to the laundry court; lawn for the orchard, the
     // north lawn and the back strip; a pebble strip round the plinth so rain does not splash the walls
     paving: [
-      [10, 46.5, 56, 64, 'paver', 0.025], [36, 64, 52, 109.6, 'paver', 0.025], [46, -8, 56, 46.5, 'paver', 0.025], [57, -8, 71, 0, 'paver', 0.025],
+      [10, 46.5, 56, 64, 'paver', 0.025], [36, 64, 52, 109.6, 'paver', 0.025], [46, -16, 56, 46.5, 'paver', 0.025], [57, -18, 71, -10, 'paver', 0.025],
       [-4.6, -11.6, -1.6, 18, 'paver', 0.03], [-4.6, -11.6, 1.7, -8.6, 'paver', 0.03],
       [-17.6, 46, 36, 109.6, 'lawn'], [28.4, -12, 46, 46.5, 'lawn'], [-17.6, -29.6, 57, -12, 'lawn'], [52, 90, 84.6, 99.6, 'lawn'],
       ...[[-1.6, -1.6, 1.7, -0.4], [26.3, -1.6, 29.6, -0.4], [28.4, -0.4, 29.6, 35.6], [-1.6, -0.4, -0.4, 18], [-0.4, 34.4, 10, 35.6], [26, 34.4, 29.6, 35.6]].map(pebble),

@@ -70,9 +70,10 @@ for (const id of ['portico', 'kitchen_yard', 'laundry_court']) assert.ok(roomByI
 assert.ok(P.SITE.steps.some(([x0, y0, x1, y1, dx, dy]) => dy === 1 && y0 === roomById.portico.rects[0][3]), 'no steps down from the portico');
 assert.ok(roomById.laundry_court.rects[0][3] <= BLOCK[1] && overlap(roomById.laundry_court.rects[0], [BLOCK[0], -20, BLOCK[2], BLOCK[1]]) > 0, 'the laundry court is not straight behind the house');
 const sq = id => P.roomArea(roomById[id]), coop = P.FURNITURE.find(f => f.t === 'coop');
-const SPACE = { cow_shed: 97, paddock: 183, goat_shed: 108, goat_run: 161 };   // sq.ft needed (FARM-PLAN.md section 3)
+const SPACE = { cow_shed: 59, paddock: 108, goat_shed: 54, goat_run: 81 };   // sq.ft needed (FARM-PLAN.md section 3)
 for (const [id, need] of Object.entries(SPACE)) assert.ok(sq(id) >= need, `${id}: ${sq(id)} sq.ft, needs ${need}`);
-assert.ok(coop && coop.w * coop.d >= 21 * 1.5, 'hen coop too small for 21 birds');
+assert.ok(coop && coop.w * coop.d >= 11 * 1.5, 'hen coop too small for 11 birds');
+assert.equal(P.FURNITURE.filter(f => f.t === 'cow' && !f.calf).length, 1, 'one cow');
 const rectGap = ([a, b, c, d], [e, f, g, h]) => Math.hypot(Math.max(0, e - c, a - g), Math.max(0, f - d, b - h));
 const housePlinth = P.SITE.plinths[0], play = roomById.play_area.rects[0];
 for (const id of ['cow_shed', 'paddock', 'goat_shed', 'goat_run', 'hen_run']) {

@@ -5,6 +5,10 @@ and the laundry court straight back side of the home. Make the whole plot as lik
 children, cow and dog and goat shed which make money and self sufficient. First make a full plan then execute, the
 worker home and shop stay but budgeted. Not same as old please."
 
+Then, on the fodder question: "Keep fewer animals." So the herd below is cut to one native cow and her calf, three does
+and ten hens, the sheds are smaller, and the space they free goes to fodder, so the plot grows about half of what the
+animals eat instead of a tenth.
+
 So the house stays as it is (small, one storey, the service room on the terrace), with three additions, and the whole
 plot around it is redrawn as a small working farm for a family with children. It no longer copies the Compact Duplex
 Lite's outer space. This file is the plan; [plan.js](plan.js), [services.js](services.js) and [budget.js](budget.js)
@@ -37,9 +41,9 @@ x south → north, y west → east; the house is [0, 0, 28, 34].
 | Kitchen garden | South strip [-17.6, -12, -8.6, 46] and [-8.6, -12, -0.4, 18], beside the master bedroom | Kitchen side (Agni); beds, curry leaf, drumstick, lemon, banana pit on the kitchen's grey water, adupu, drying platform, compost bin |
 | Children's play area | [-8, 52, 8, 74], south-east of the portico | Seen from the kitchen window and the portico, far from the animals and off the drive; a hedge on the forecourt side |
 | Fruit trees | South-east orchard and the lawn north of the house | Mango, jamun, sapota, guava, lemon, pomegranate, amla, two bee boxes; coconut palms on the south and west walls |
-| Animal yard | North-west, [57, -30, 85, 22] | Vastu puts the cattle shed in the north-west (Vayavya); the sheds stand 28' or more from the house and downwind of it for the south-west wind of most of the year; the back corner keeps the smell and the flies off the road |
-| Fodder plot | North, [57, 24, 85, 90] | CO-5 Napier in four beds, fodder trees along the north wall; next to the sheds and the farm track |
-| Farm track | [46, -8, 56, 47], off the forecourt | Fodder, straw and feed come in by tempo or tractor straight to the sheds without crossing the garden |
+| Animal yard | North-west, [57, -30, 85, 6] | Vastu puts the cattle shed in the north-west (Vayavya); the sheds stand 28' or more from the house and downwind of it for the south-west wind of most of the year; the back corner keeps the smell and the flies off the road |
+| Fodder plot | North, [57, 6, 85, 90], and two beds on the north lawn | CO-5 Napier in six beds, fodder trees along the north wall; next to the sheds and the farm track |
+| Farm track | [46, -16, 56, 46.5], off the forecourt | Fodder, straw and feed come in by tempo or tractor straight to the sheds without crossing the garden |
 | Worker's home | South-east corner on the south wall, [-18, 82, -6, 103] | By the gate side and the orchard; its own septic tank; watches the gate with the dog |
 | Shop and pump room | On the street north of the gate, [54, 100, 69, 110] | A street window sells the farm's milk, curd, eggs and vegetables; the pump room beside it over the sump |
 | Dog kennel | Beside the gate on the south, [26, 103, 34, 110] | The dog guards the gate by day and runs the compound at night |
@@ -48,39 +52,41 @@ x south → north, y west → east; the house is [0, 0, 28, 34].
 
 ## 3. Animals
 
-Kept small enough for one worker and the family, and for 33 cents.
+Kept small enough for a part-time caretaker and the family, and so the 33 cents can grow about half their fodder.
 
 | Animal | How many | Shelter | Space used (design norm I used) |
 | --- | --- | --- | --- |
-| Cows | 2 crossbred cows, calving about six months apart so there is always milk, and their calf | Cow shed 14' × 22' (308 sq.ft): open front on the paddock, tiled lean-to roof, manger along the north wall, sloped floor to a dung channel, calf corner | 3.5 m² covered and 7 m² open per cow, 2 m² per calf: 97 sq.ft covered and 183 sq.ft open needed; 308 sq.ft each given |
-| Paddock | for the cows | 14' × 22' (308 sq.ft), earth floor, trough, fenced, gate to the track | as above |
-| Goats | 6 does (Kanni or Tellicherry type) and their kids; no buck (a neighbour's buck or AI) | Goat shed 14' × 14' with a slatted deck 3' off the ground and a ramp; run 14' × 14' in front | 1 m² covered per doe and 0.4 m² per kid, 1.5 m² open per doe and 0.6 m² per kid: about 108 sq.ft covered and 161 sq.ft open for 6 does and 10 kids; 196 sq.ft each given |
-| Country hens | 20 hens and a rooster | Raised coop 7' × 5' with nest boxes; run 28' × 8' along the fodder plot | 1.5 sq.ft a bird at night (35 sq.ft for 21), about 10 sq.ft a bird in the run |
+| Cow | 1 native cow (a local Tamil Nadu breed: smaller, hardier and eats less than a crossbred) and her calf | Cow shed 14' × 12' (168 sq.ft): open front on the paddock, tiled lean-to roof, manger along the north wall, sloped floor to a dung channel | 3.5 m² covered and 7 m² open for the cow, 2 m² covered and 3 m² open for the calf: 59 sq.ft covered and 108 sq.ft open needed; 168 sq.ft each given |
+| Paddock | for the cow and calf | 14' × 12' (168 sq.ft), earth floor, trough, fenced, gate to the passage | as above |
+| Goats | 3 does (Kanni or Tellicherry type) and their kids; no buck (a neighbour's buck or AI) | Goat shed 14' × 10' with a slatted deck 3' off the ground and a ramp; run 14' × 10' in front | 1 m² covered per doe and 0.4 m² per kid, 1.5 m² open per doe and 0.6 m² per kid: about 54 sq.ft covered and 81 sq.ft open for 3 does and 5 kids; 140 sq.ft each given |
+| Country hens | 10 hens and a rooster | Raised coop 5' × 4' with nest boxes; run 28' × 6' beside the fodder plot | 1.5 sq.ft a bird at night (17 sq.ft for 11), about 15 sq.ft a bird in the run |
 | Dog | 1 (a desi breed adopted locally) | Kennel 8' × 7' by the gate | — |
 | Bees | 2 boxes of Indian bees | In the orchard | — |
-| Feed store | — | Closed 14' × 8' room between the cow shed and the goat shed: concentrate and bran in bins, straw, the chaff cutter, milk cans; the 1,000 L shed tank on its roof | — |
+| Feed store | — | Closed 14' × 8' room between the cow shed and the goat shed: concentrate and bran in bins, straw, the chaff cutter, milk cans; the 500 L shed tank on its roof | — |
 
 ## 4. Fodder: what the plot can and cannot grow
 
-- **Need:** about 25 kg of green fodder a day for each cow, 10 kg for the calf and about 4 kg for each doe, with
-  kids at half: about 90 kg a day, or 33 tonnes a year, plus dry straw and 2–3 kg of concentrate a day for a cow in milk.
-- **Grown here:** four Napier beds of 60' × 5' (1,200 sq.ft, about 0.011 ha), first cut 75–90 days after planting,
-  then every 45–60 days. At an assumed 200–300 tonnes per hectare a year that is 2–3 tonnes. The fodder trees on the
-  north wall (agathi, subabul, gliricidia) add perhaps 1–2 tonnes of leaf, mostly for the goats.
-- **So:** the plot grows only about a tenth of the fodder. The rest is bought green fodder, paddy straw and
-  concentrate, and it is the farm's biggest running cost. Leasing half an acre to an acre nearby for fodder would
-  change the numbers more than anything else in this plan.
+- **Need:** about 15 kg of green fodder a day for a native cow, about 2 kg a day for her calf averaged over the year
+  (it is sold or weaned young), 4 kg for each doe and about 5 kg a day for the kids: about 33 kg a day, or 12 tonnes
+  a year, plus dry straw and 1–2 kg of concentrate a day while the cow is in milk.
+- **Grown here:** four Napier beds of 80' × 5' in the fodder plot and two of 4' wide on the north lawn, about 1,900
+  sq.ft (0.0175 ha); first cut 75–90 days after planting, then every 45–60 days. At an assumed 200–300 tonnes per
+  hectare a year that is 3.5–5 tonnes. Thirteen fodder trees on the north wall (agathi, subabul, gliricidia) add
+  perhaps 1.5–2.5 tonnes of leaf, mostly for the goats.
+- **So:** the plot grows about 5–7.5 tonnes, roughly half of the green fodder (it was a tenth with the bigger herd).
+  The rest is bought green fodder and paddy straw, with a little concentrate. Leasing land nearby would still close
+  the gap; it is not in this plan.
 
 ## 5. Water, gas and the dung loop
 
 - **Water:** the borewell fills a 10,000 L sump; the pump room lifts it to the house's 1,500 L tank on the service
-  room and to the 1,000 L shed tank on the feed store, which feeds the troughs and a wash tap. Drip lines water the
+  room and to the 500 L shed tank on the feed store, which feeds the troughs and a wash tap. Drip lines water the
   fodder beds, the kitchen garden and the fruit trees. The house's terrace rain goes to its recharge pit, as before.
-- **Daily water (assumed):** cows and shed washing about 250 L, goats and hens about 70 L, the house about 400 L,
-  drip watering 600–1,000 L in the dry months: 1,300–1,700 L a day at the peak.
-- **Biogas:** the dung of two cows, about 40 kg a day, feeds a 2 m³ fixed-dome plant between the paddock and the
-  back garden. That gives roughly 1.5–2 m³ of gas a day, about two to three hours on one burner: most of the daily
-  cooking. A buried gas pipe runs to the kitchen; the LPG cylinders stay as backup.
+- **Daily water (assumed):** the cow and shed washing about 120 L, goats and hens about 35 L, the house about 400 L,
+  drip watering 700–1,100 L in the dry months: 1,250–1,650 L a day at the peak.
+- **Biogas:** one native cow's dung, about 10–12 kg a day, with the kitchen waste, feeds a 1 m³ fixed-dome plant
+  between the paddock and the back garden. That gives roughly 0.4–0.6 m³ of gas a day, about 40–60 minutes on one
+  burner: part of the daily cooking (estimate). A buried gas pipe runs to the kitchen; the LPG stays as the main fuel.
 - **Slurry and compost:** the plant's slurry and the goat and hen droppings go to two vermicompost beds under a
   lean-to; the compost feeds the fodder beds, the kitchen garden and the trees, and the surplus is sold.
 - **Kitchen and dish water** go through the grease trap to the banana pit, as before. Soil water goes to septic tanks
@@ -93,48 +99,53 @@ or six.
 
 | Line | How I worked it out | Gross |
 | --- | --- | --- |
-| Milk | About 10 L a day sold (two cows staggered, minus 2 L for the family), half to the milk society at ₹35–40 a litre and half through the shop at ₹50–60 | 1.1–2.2 |
-| Calves | About two a year; bull calves sold young, heifers kept or sold | 0.1–0.3 |
-| Goats | About 10 kids raised a year from 6 does, sold at 6–8 months for ₹5,000–8,000 each | 0.5–0.8 |
-| Eggs and birds | About 700 eggs a year sold at ₹12–15 after the family's share, cockerels and old hens | 0.1–0.2 |
-| Vermicompost | 1–1.5 tonnes sold at ₹8–12 a kilo | 0.1–0.2 |
+| Milk | A native cow gives about 4–6 L a day in milk and is dry 2–3 months a year; after the family's 1.5–2 L, about 1.5–2 L a day sold through the shop and to neighbours at ₹50–70 | 0.3–0.5 |
+| Calves | About one every 15 months; a bull calf sold young, a heifer kept to replace the cow later | 0.05–0.1 |
+| Goats | About 5 kids raised a year from 3 does, sold at 6–8 months for ₹5,000–8,000 each | 0.25–0.4 |
+| Eggs and birds | About 350 eggs a year sold at ₹12–15 after the family's share, cockerels and old hens | 0.05–0.1 |
+| Vermicompost | 0.4–0.7 tonnes sold at ₹8–12 a kilo | 0.05–0.1 |
 | Coconuts, honey, fruit surplus | 5 palms from year five or six, 2 bee boxes | 0.1–0.2 |
-| **Gross** | | **2.0–3.9** |
+| **Gross** | | **0.8–1.4** |
 
 | Running cost | | ₹ lakh a year |
 | --- | --- | --- |
-| Cow feed: concentrate, bought green fodder and straw | | 1.0–1.5 |
-| Goat and hen feed | | 0.25–0.4 |
-| Vet, vaccines, insurance, AI | | 0.2–0.3 |
-| Electricity for the farm, repairs | | 0.1–0.15 |
-| **Running costs** | | **1.55–2.35** |
-| A full-time live-in worker at ₹12,000–18,000 a month | | 1.45–2.15 |
+| Cow feed: concentrate, straw, and the half of the green fodder the plot does not grow | | 0.3–0.5 |
+| Goat and hen feed | | 0.08–0.15 |
+| Vet, vaccines, insurance, AI | | 0.08–0.12 |
+| Electricity for the farm, repairs | | 0.08–0.12 |
+| **Running costs** | | **0.54–0.89** |
+| A live-in caretaker, part-time on the farm (2–3 hours a day) with the room free, at ₹8,000–10,000 a month | | 0.96–1.2 |
 
-**The honest answer:** before the worker's wage the farm clears somewhere between losing ₹0.3 lakh and making ₹2.3
-lakh a year; with a full-time worker it comes to between losing ₹2.4 lakh and making ₹0.8 lakh, so more likely a small
-loss than a profit. What the family gains for certain is its
-own food: about 2 L of milk a day, eggs, vegetables, fruit, coconuts, honey and most of the cooking gas, worth about
-₹0.8–1.1 lakh a year at shop prices. It will not repay what the farm costs to set up. Three things move it most:
-leasing land for fodder, selling more milk through the shop at retail, and the family doing some of the work.
+**The worker:** with one cow, three goats and ten hens the animals take about 2–3 hours a day (milking twice,
+feeding, cleaning, cutting fodder), so a full-time farm hand is no longer needed. But the house is often empty and the
+animals need someone every day, so someone still lives in the worker's home: a caretaker who does the farm work, keeps
+an eye on the house and the gate, and is free to take other work in the village for the rest of the day, paid a part
+wage with the room free.
+
+**The honest answer:** before the caretaker's wage the farm comes to between losing ₹0.1 lakh and making ₹0.9 lakh a
+year; after it, between losing ₹1.3 lakh and losing ₹0.1 lakh, a small loss. The family's own milk, eggs,
+vegetables, fruit and some of its cooking gas are worth about ₹0.6–0.8 lakh a year at shop prices, so in food the
+farm roughly pays its way. It will not repay what it costs to set up. If the family did the farm work themselves, it
+would clear up to about ₹0.9 lakh a year.
 
 ## 7. Self-sufficiency
 
 | Need | From the farm | Still bought |
 | --- | --- | --- |
-| Milk, curd, ghee | All of it | — |
+| Milk, curd, ghee | Most of the year | Milk for the 2–3 months the cow is dry |
 | Eggs | Most of it | — |
 | Vegetables and greens | Most of the year, from the kitchen garden | Onions, potatoes, out-of-season vegetables |
 | Fruit | Mango, guava, sapota, banana, lemon, pomegranate, coconut in season | The rest |
-| Cooking fuel | Most of it, from biogas | LPG as backup |
+| Cooking fuel | Part of it, from biogas | LPG, still the main fuel |
 | Compost | All of it | — |
 | Water | Borewell and rain recharge | — |
-| Fodder | About a tenth | Most of it (see section 4) |
+| Fodder | About half | The other half, straw and concentrate (see section 4) |
 | Electricity | — | All of it (no solar in this plan, to keep the budget down) |
 
 ## 8. Animals need someone every day
 
 The house was planned to be locked up and empty for long spells. The animals change that: cows are milked twice a day
-and every animal is fed and watered every day. So the worker lives on site, and the farm's wiring is on its own board
+and every animal is fed and watered every day. So the caretaker lives on site, and the farm's wiring is on its own board
 (in the pump room) that the house's AWAY switch does not cut: the shed lights, the pump, the shop and the worker's
 home stay on while the family's house is shut.
 
@@ -145,8 +156,8 @@ home stay on while the family's house is shut.
 2. **Plant (first monsoon):** coconut palms, fruit trees, fodder trees on the north wall, the Napier beds, the kitchen
    garden. Napier needs about three months before the first cut.
 3. **Animals, one kind at a time:** feed store, coop and hens first (cheapest to learn on); then the goat shed and the
-   does; then the cow shed, biogas plant and vermicompost beds, and the first cow once the fodder is growing and the
-   worker is in. The second cow about six months later, so the milk never stops.
+   does; then the cow shed, biogas plant and vermicompost beds, and the cow once the fodder is growing and the
+   caretaker is in.
 4. **Sell:** open the shop when the milk is steady; bee boxes when the trees flower.
 
 ## 10. Rules the checks hold the plan to

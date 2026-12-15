@@ -58,23 +58,23 @@ export const PARTS = [
     note: 'Sheds, feed store, fences, biogas, compost, fodder, water, equipment and the animals themselves (FARM-PLAN.md).',
     lines: [
       [`Cow shed: posts, tiled lean-to, stone floor sloped to a dung channel, manger (${sqft(AREAS.cowShed)} sq.ft × ₹600–900)`, rate(AREAS.cowShed, 600, 900), 'assumed'],
-      ['Paddock: fence, gate, trough', [0.4, 0.7], 'assumed'],
+      ['Paddock: fence, gate, trough', [0.3, 0.5], 'assumed'],
       [`Goat shed: lean-to with a slatted deck and ramp (${sqft(AREAS.goatShed)} sq.ft × ₹500–800)`, rate(AREAS.goatShed, 500, 800), 'assumed'],
-      ['Goat run and hen run fences, gates', [0.3, 0.5], 'assumed'],
-      ['Hen coop on legs with nest boxes', [0.3, 0.5], 'assumed'],
+      ['Goat run and hen run fences, gates', [0.25, 0.4], 'assumed'],
+      ['Hen coop on legs with nest boxes, for 10 birds', [0.2, 0.35], 'assumed'],
       [`Feed store, a closed room (${sqft(AREAS.feed)} sq.ft × ₹1,800–2,300)`, rate(AREAS.feed, 1800, 2300), 'assumed'],
-      [`1,000 L shed tank, troughs with float valves, farm water branch (${m('farm')} m with the worker's line)`, [0.3, 0.5], 'assumed'],
-      ['2 m³ fixed-dome biogas plant', [0.35, 0.5], 'assumed'],
-      ['Compost shed and two vermicompost beds, first worms', [0.3, 0.5], 'assumed'],
-      ['Napier slips and fodder tree saplings, bed preparation', [0.2, 0.35], 'assumed'],
+      [`500 L shed tank, troughs with float valves, farm water branch (${m('farm')} m with the worker's line)`, [0.25, 0.4], 'assumed'],
+      ['1 m³ fixed-dome biogas plant', [0.25, 0.35], 'assumed'],
+      ['Compost shed and two vermicompost beds, first worms', [0.25, 0.4], 'assumed'],
+      ['Napier slips for six beds (about 1,900 sq.ft) and 13 fodder tree saplings, bed preparation', [0.25, 0.4], 'assumed'],
       ['Fruit trees, coconut palms, bananas, kitchen garden beds', [0.5, 0.9], 'assumed'],
-      ['Drip lines for the fodder plot, kitchen garden and trees', [0.4, 0.7], 'assumed'],
-      ['Farm wiring: farm board, its feed from the gate, shed and drive lights, pump starters', [0.6, 1.0], 'assumed'],
-      ['Chaff cutter', [0.2, 0.35], 'assumed'],
-      ['Milk cans, buckets, a milk chiller for the shop', [0.3, 0.5], 'assumed'],
-      ['Two crossbred cows (one in milk, one in calf)', [1.2, 1.8], 'assumed'],
-      ['Six does', [0.5, 0.7], 'assumed'],
-      ['Twenty country hens and a rooster', [0.06, 0.1], 'assumed'],
+      ['Drip lines for the fodder beds, kitchen garden and trees', [0.45, 0.75], 'assumed'],
+      ['Farm wiring: farm board, its feed from the gate, shed and drive lights, pump starters', [0.5, 0.8], 'assumed'],
+      ['A small electric chaff cutter', [0.15, 0.25], 'assumed'],
+      ['Milk cans and buckets, a fridge for the shop', [0.2, 0.35], 'assumed'],
+      ['One native cow (a local breed) in milk, with her calf', [0.5, 0.9], 'assumed'],
+      ['Three does', [0.25, 0.35], 'assumed'],
+      ['Ten country hens and a rooster', [0.03, 0.05], 'assumed'],
       ['Two bee boxes with colonies', [0.06, 0.1], 'assumed'],
     ] },
   { part: 'The outbuildings, kept modest', kind: P_OUT,
@@ -119,20 +119,20 @@ const f = ([a, b]) => `${a}–${b}`;
 
 // What the farm earns and costs to run, ₹ lakh a year once running (FARM-PLAN.md section 6). All of it is an estimate.
 export const INCOME = [
-  ['Milk: about 10 L a day sold, half to the milk society at ₹35–40, half through the shop at ₹50–60', [1.1, 2.2]],
-  ['Calves: about two a year', [0.1, 0.3]],
-  ['Goats: about 10 kids a year sold at 6–8 months for ₹5,000–8,000', [0.5, 0.8]],
-  ['Eggs and birds: about 700 eggs sold at ₹12–15, cockerels and old hens', [0.1, 0.2]],
-  ['Vermicompost: 1–1.5 tonnes at ₹8–12 a kilo', [0.1, 0.2]],
+  ['Milk: a native cow gives about 4–6 L a day in milk and is dry 2–3 months a year; about 1.5–2 L a day sold through the shop and to neighbours at ₹50–70 after the family\'s share', [0.3, 0.5]],
+  ['Calves: about one every 15 months; a bull calf sold young', [0.05, 0.1]],
+  ['Goats: about 5 kids a year from 3 does, sold at 6–8 months for ₹5,000–8,000', [0.25, 0.4]],
+  ['Eggs and birds: about 350 eggs sold at ₹12–15 after the family\'s share, cockerels and old hens', [0.05, 0.1]],
+  ['Vermicompost: 0.4–0.7 tonnes at ₹8–12 a kilo', [0.05, 0.1]],
   ['Coconuts (5 palms, from year five or six), honey, fruit surplus', [0.1, 0.2]],
 ];
 export const RUNNING = [
-  ['Cow feed: concentrate, bought green fodder and straw', [1.0, 1.5]],
-  ['Goat and hen feed', [0.25, 0.4]],
-  ['Vet, vaccines, insurance, AI', [0.2, 0.3]],
-  ['Electricity for the farm, repairs', [0.1, 0.15]],
+  ['Cow feed: concentrate, straw, and the half of the green fodder the plot does not grow', [0.3, 0.5]],
+  ['Goat and hen feed', [0.08, 0.15]],
+  ['Vet, vaccines, insurance, AI', [0.08, 0.12]],
+  ['Electricity for the farm, repairs', [0.08, 0.12]],
 ];
-export const WAGE = [1.45, 2.15];   // a full-time live-in worker at ₹12,000–18,000 a month
+export const WAGE = [0.96, 1.2];   // a live-in caretaker, part-time on the farm with the room free, at ₹8,000–10,000 a month
 const gross = [sum(INCOME, 0), sum(INCOME, 1)], run = [sum(RUNNING, 0), sum(RUNNING, 1)];
 export const NET = { gross, running: run, beforeWage: [L(gross[0] - run[1]), L(gross[1] - run[0])], afterWage: [L(gross[0] - run[1] - WAGE[1]), L(gross[1] - run[0] - WAGE[0])] };
 
@@ -154,8 +154,8 @@ export function budgetMarkdown() {
     '₹ lakh a year, once everything is running (the second year on). Not sourced: my planning figures.', '',
     '| Line | ₹ lakh a year |', '| --- | --- |', ...INCOME.map(([t, v]) => `| ${t} | ${f(v)} |`), `| **Gross** | **${f(gross)}** |`, '',
     '| Running cost | ₹ lakh a year |', '| --- | --- |', ...RUNNING.map(([t, v]) => `| ${t} | ${f(v)} |`), `| **Running costs** | **${f(run)}** |`,
-    `| A full-time live-in worker at ₹12,000–18,000 a month | ${f(WAGE)} |`, '',
-    `Before the worker's wage the farm clears about ₹${sign(NET.beforeWage[0])} to ${sign(NET.beforeWage[1])} lakh a year; with a full-time worker it comes to about ₹${sign(NET.afterWage[0])} to ${sign(NET.afterWage[1])} lakh: more likely a small loss than a profit. The family's own milk, eggs, vegetables, fruit and cooking gas are worth about ₹0.8–1.1 lakh a year more at shop prices. It will not pay back the ₹${f(FARM)} lakh the farm costs to set up; leasing land for fodder, selling more milk at retail through the shop, and the family doing some of the work move it most.`, '',
+    `| A live-in caretaker, part-time on the farm with the room free, at ₹8,000–10,000 a month | ${f(WAGE)} |`, '',
+    `Before the caretaker's wage the farm comes to about ₹${sign(NET.beforeWage[0])} to ${sign(NET.beforeWage[1])} lakh a year; after it, about ₹${sign(NET.afterWage[0])} to ${sign(NET.afterWage[1])} lakh, a small loss. The family's own milk (about 1.5–2 L a day while the cow is in milk), eggs, vegetables, fruit and some cooking gas are worth about ₹0.6–0.8 lakh a year at shop prices, so the farm roughly pays for itself in food. It will not pay back the ₹${f(FARM)} lakh it costs to set up. With fewer animals the plot grows about half of their green fodder, against a tenth before.`, '',
     '## Rates and sources', '', '| Rate | Figure used | Source |', '| --- | --- | --- |', ...RATES.map(r => `| ${r.join(' | ')} |`), '',
   ];
   for (const p of PARTS) out.push(`## ${p.part}`, '', p.note, '', '| Item | ₹ lakh | Rate |', '| --- | --- | --- |',

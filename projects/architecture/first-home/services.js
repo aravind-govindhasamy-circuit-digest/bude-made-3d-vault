@@ -26,10 +26,10 @@ export const ASSUME = {
   branchH: 7,                                 // supply branches in the wall chase at 7' above the floor
   under: FFL - 1.0, buried: -1.5,             // drains in the plinth fill; buried runs outside
   tank: { x: 4, y: 4, base: TOP + 1.0, height: 4.6, litres: 1500 },   // one 1,500 L tank on a 1' stand on the service room roof
-  farmTank: { x: 80, y: -4, base: FFL + WALL_H + 0.6 + 1.0, litres: 1000 },   // on the feed store's roof: troughs and shed taps by gravity
+  farmTank: { x: 80, y: -14, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the feed store's roof: troughs and shed taps by gravity
   workerTank: { x: -9, y: 99, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the worker's home
   supply: 'single-phase 230 V from the street pole at the gate (TNEB); about 8 kW sanctioned covers the house and the farm. Three-phase only if a bigger borewell pump is needed',
-  design: { light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1500, geyser: 2000, pump: 750, bore: 1100, chill: 1000 },
+  design: { light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1500, geyser: 2000, pump: 750, bore: 1100 },
   cable: { light: 1.5, s6: 2.5, s16: 4, ac: 4, geyser: 2.5, pump: 2.5, bore: 4 }, mcb: { light: 10, s6: 16, s16: 20, ac: 20, geyser: 16, pump: 16, bore: 20 },
   diversity: 0.6, boardH: 4.25, s6H: 1, gas: 15,
   away: 'a 2-pole 40 A isolator on the house DB marked AWAY: it cuts every house circuit but L3 (gate light, night lamp, terrace). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day',
@@ -153,14 +153,14 @@ function buildPlumbing() {
   // the farm: a branch off the rising main along the track to the shed tank on the feed store, then by gravity to the
   // troughs and a tap in each shed; the worker's home and the shop off the main along the street side
   const FT = A.farmTank, WT = A.workerTank;
-  run('farm', [[56.5, 42, A.buried], [56.5, -1, A.buried], [70.4, -1, A.buried], [70.4, -1, FT.base - 1], [FT.x, -1, FT.base - 1], [FT.x, FT.y, FT.base - 1], [FT.x, FT.y, FT.base + A.tank.height]], A.rising, 'Rising main branch to the shed tank on the feed store');
+  run('farm', [[56.5, 42, A.buried], [56.5, -14, A.buried], [70.4, -14, A.buried], [70.4, -14, FT.base - 1], [FT.x, -14, FT.base - 1], [FT.x, FT.y, FT.base - 1], [FT.x, FT.y, FT.base + A.tank.height]], A.rising, 'Rising main branch to the shed tank on the feed store');
   node('tank', 'farm', FT.x, FT.y, FT.base, `${FT.litres} L shed tank on the feed store roof, float switch`);
   const troughs = FURNITURE.filter(f => f.t === 'trough');
   for (const t of troughs) {
     run('farm', [[FT.x - 1.8, FT.y, FT.base + 0.3], [70.8, FT.y, FT.base + 0.3], [70.8, FT.y, A.buried], [70.8, t.y, A.buried], [t.x, t.y, A.buried], [t.x, t.y, 1.2]], A.cold, 'Shed tank to a trough (float valve)');
     node('tap', 'farm', t.x, t.y, 1.2, 'Trough float valve');
   }
-  for (const [x, y, what] of [[84.4, -14, 'Cow shed: tap and hose for washing the floor'], [84.4, 10, 'Goat shed tap']]) {
+  for (const [x, y, what] of [[84.4, -24, 'Cow shed: tap and hose for washing the floor'], [84.4, -5, 'Goat shed tap']]) {
     run('farm', [[FT.x, FT.y + 1.8, FT.base + 0.3], [84.4, FT.y + 1.8, FT.base + 0.3], [84.4, FT.y + 1.8, 3], [84.4, y, 3], [x, y, 3]], A.cold, what);
     node('tap', 'farm', x, y, 3, what);
   }
@@ -179,10 +179,10 @@ function buildPlumbing() {
   node('septic', 'soil', WS.x, WS.y, 0, 'Worker\'s septic tank by the street (small, for 2 people)', { w: WS.w, d: WS.d });
   run('soil', [[WS.x + WS.w / 2, WS.y, A.buried], [WK.x - WK.d / 2, WK.y, A.buried]], A.soil, 'Worker\'s septic tank to its soak pit');
   node('soak', 'soil', WK.x, WK.y, 0, 'Worker\'s soak pit', { d: WK.d });
-  // biogas: the plant behind the sheds takes the cows' dung; its gas runs buried along the back and up the kitchen wall
+  // biogas: the plant behind the sheds takes the cow's dung and the kitchen waste; its gas runs buried along the back and up the kitchen wall
   // to a second hob on the kitchen counter (the LPG stays as the back-up)
   const B = F.biogas;
-  node('pit', 'gas', B.x, B.y, 0, '2 m³ fixed-dome biogas plant: the dung of two cows gives about 1.5 to 2 hours of cooking a day', { d: B.r * 2 });
+  node('pit', 'gas', B.x, B.y, 0, '1 m³ fixed-dome biogas plant on the cow\'s dung and the kitchen waste: about 40 to 60 minutes of cooking a day (estimate)', { d: B.r * 2 });
   run('gas', [[B.x, B.y, 0.5], [B.x, B.y, A.buried], [B.x, -13.2, A.buried], [-1.2, -13.2, A.buried], [-1.2, 30.3, A.buried], [-1.2, 30.3, FFL + 3], [0.6, 30.3, FFL + 3], [0.6, 33.4, FFL + 3], [8.8, 33.4, FFL + 3.1]], A.gas, 'Biogas line to the kitchen hob, with a water trap at the low point');
   node('valve', 'gas', -1.2, 30.3, 1, 'Water trap and gas valve outside the kitchen');
   // rain: four outlets on the terrace, downpipes outside the walls, buried to the recharge pit
@@ -273,18 +273,18 @@ function buildWiring() {
   // the farm board: never cut by AWAY
   const fb = (id, kind, sys, name, pts) => circuit(id, kind, sys, name, pts, { db: 'FB', always: true });
   const lightAt = (room, x, y, h = 9, fitting = 'porch') => ({ kind: 'light', fitting, room, level: 0, x, y, h });
-  fb('F1', 'light', 'light', 'Shed lights: cow shed, goat shed, the hen coop, the compost shed', [lightAt('cow_shed', 78, -24, 10), lightAt('cow_shed', 78, -14, 10),
-    lightAt('goat_shed', 78, 7, 9), lightAt('hen_run', 79, 18, 7), lightAt('compost_shed', 37, -26, 8)]);
-  fb('F2', 's16', 'power', 'Feed store: 16 A for the chaff cutter, a light, a 6 A socket', [lightAt('feed_store', 78, -4, FFL + 9.6, 'batten'),
-    { kind: 's16', room: 'feed_store', level: 0, x: 71.6, y: -7.4, h: FFL + 3.5 }, { kind: 's6', room: 'feed_store', level: 0, x: 84.4, y: -1, h: FFL + 1 }]);
+  fb('F1', 'light', 'light', 'Shed lights: cow shed, goat shed, the hen coop, the compost shed', [lightAt('cow_shed', 78, -24, 10),
+    lightAt('goat_shed', 78, -5, 9), lightAt('hen_run', 79, 3, 7), lightAt('compost_shed', 37, -26, 8)]);
+  fb('F2', 's16', 'power', 'Feed store: 16 A for the chaff cutter, a light, a 6 A socket', [lightAt('feed_store', 78, -14, FFL + 9.6, 'batten'),
+    { kind: 's16', room: 'feed_store', level: 0, x: 71.6, y: -17.4, h: FFL + 3.5 }, { kind: 's6', room: 'feed_store', level: 0, x: 84.4, y: -11, h: FFL + 1 }]);
   fb('F3', 'bore', 'heavy', 'Borewell submersible pump, 1.5 HP, with a starter and a dry-run cut-out', [{ kind: 'bore', room: null, level: 0, x: F.borewell.x, y: F.borewell.y, h: 1.2, ground: true }]);
   fb('F4', 'pump', 'heavy', 'Sump pump to the house and shed tanks, with their float switches', [{ kind: 'pump', room: 'pump_room', level: 0, x: PUMP[0], y: PUMP[1], h: FFL + 1.2 }]);
   fb('F5', 'light', 'light', 'Gate pillar light (dusk sensor), drive lights, the kennel and the pump room', [lightAt(null, 35.2, 110.6, 7, 'pillar'),
     lightAt(null, 52.4, 80, 9, 'pillar'), lightAt(null, 52.4, 50, 9, 'pillar'), lightAt('dog_kennel', 30, 106.5, FFL + 7), lightAt('pump_room', 66, 105, FFL + 9.6, 'batten')].map(p => p.room ? p : { ...p, ground: true }));
   fb('F6', 'light', 'light', 'Worker\'s home: lights, a fan, two sockets', [...lightsIn(['worker_room', 'worker_kitchen', 'worker_bath']),
     { kind: 's6', room: 'worker_room', level: 0, x: -17.4, y: 88, h: FFL + 1 }, { kind: 's6', room: 'worker_kitchen', level: 0, x: -17.4, y: 99, h: FFL + 4 }]);
-  fb('F7', 's16', 'power', 'Farm shop: a light, 16 A for the milk chiller, a socket by the counter', [...lightsIn(['shop']),
-    { kind: 'chill', room: 'shop', level: 0, x: 62.4, y: 102, h: FFL + 1 }, { kind: 's6', room: 'shop', level: 0, x: 55.5, y: 109.4, h: FFL + 3.5 }]);
+  fb('F7', 's16', 'power', 'Farm shop: a light, 16 A for a fridge (milk, curd and eggs), a socket by the counter', [...lightsIn(['shop']),
+    { kind: 's16', room: 'shop', level: 0, x: 62.4, y: 102, h: FFL + 1 }, { kind: 's6', room: 'shop', level: 0, x: 55.5, y: 109.4, h: FFL + 3.5 }]);
   // earthing: one pit for the house DB, one for the farm board
   for (const [x, y, what, b] of [[-3, 15, 'Main earth pit (house DB)', DB], [71, 107, 'Farm earth pit (farm board, borewell and pump)', FB]]) {
     node('earthPit', 'earth', x, y, 0, what);
@@ -343,7 +343,7 @@ export function servicesMarkdown() {
     `House: connected about ${(H.connected / 1000).toFixed(1)} kW (the AC and geyser points counted as if fitted), about ${(H.demand / 1000).toFixed(1)} kW after diversity.`, '',
     '## Farm circuits (farm board in the pump room)', '', ...table('FB'), '',
     `Farm: connected about ${(Fm.connected / 1000).toFixed(1)} kW, about ${(Fm.demand / 1000).toFixed(1)} kW after diversity.`,
-    `In all ${POINTS.filter(p => p.kind === 'light').length} light points, ${POINTS.filter(p => p.kind === 'fan').length} fan points, ${POINTS.filter(p => p.kind === 's6').length} 6 A and ${POINTS.filter(p => p.kind === 's16' || p.kind === 'chill').length} 16 A sockets, two earth pits.`, '',
+    `In all ${POINTS.filter(p => p.kind === 'light').length} light points, ${POINTS.filter(p => p.kind === 'fan').length} fan points, ${POINTS.filter(p => p.kind === 's6').length} 6 A and ${POINTS.filter(p => p.kind === 's16').length} 16 A sockets, two earth pits.`, '',
     '## Wet fittings', '', '| Fitting | Where | Cold | Hot | Drain |', '| --- | --- | --- | --- | --- |',
     ...[...FIXTURES, ...FARM_FIXTURES].map(f => `| ${f.t} | ${f.room} | yes | ${f.hot ? 'yes, from the geyser point' : '—'} | ${f.drain ?? '—'} |`), '',
     '## How the water goes round', '',
@@ -351,7 +351,7 @@ export function servicesMarkdown() {
     '- **House out:** both baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.',
     '- **Worker out:** the worker\'s WC, shower, basin and sink drain to a small septic tank of its own by the street.',
     '- **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.',
-    '- **Gas:** the 2 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap outside the kitchen wall. The LPG stays as the back-up.',
+    '- **Gas:** the 1 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap outside the kitchen wall. The LPG stays as the back-up.',
     '- **Rain:** four downpipes take the terrace\'s rain to a recharge pit on the north lawn.', '',
     '## Pipe and cable lengths', '', '| System | Size | Metres |', '| --- | --- | --- |',
     ...[...byGroup('plumbing'), ...byGroup('wiring')].map(s => `| ${SYS[s.sys].name} | ${s.size ? (SYS[s.sys].group === 'plumbing' ? `${s.size} mm` : s.sys === 'data' ? `${s.size} mm conduit` : `${s.size} mm²`) : '—'} | ${s.m} |`), '',

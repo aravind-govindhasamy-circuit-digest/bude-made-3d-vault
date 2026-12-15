@@ -31,16 +31,16 @@ House: connected about 14.7 kW (the AC and geyser points counted as if fitted), 
 
 | Circuit | What it feeds | Points | Load | Cable | MCB |
 | --- | --- | --- | --- | --- | --- |
-| F1 | Shed lights: cow shed, goat shed, the hen coop, the compost shed | 5 | 0.30 kW | 1.5 mm² | 10 A |
+| F1 | Shed lights: cow shed, goat shed, the hen coop, the compost shed | 4 | 0.24 kW | 1.5 mm² | 10 A |
 | F2 | Feed store: 16 A for the chaff cutter, a light, a 6 A socket | 3 | 1.16 kW | 4 mm² | 20 A |
 | F3 | Borewell submersible pump, 1.5 HP, with a starter and a dry-run cut-out | 1 | 1.10 kW | 4 mm² | 20 A |
 | F4 | Sump pump to the house and shed tanks, with their float switches | 1 | 0.75 kW | 2.5 mm² | 16 A |
 | F5 | Gate pillar light (dusk sensor), drive lights, the kennel and the pump room | 5 | 0.30 kW | 1.5 mm² | 10 A |
 | F6 | Worker's home: lights, a fan, two sockets | 6 | 0.44 kW | 1.5 mm² | 10 A |
-| F7 | Farm shop: a light, 16 A for the milk chiller, a socket by the counter | 4 | 1.22 kW | 4 mm² | 20 A |
+| F7 | Farm shop: a light, 16 A for a fridge (milk, curd and eggs), a socket by the counter | 4 | 1.22 kW | 4 mm² | 20 A |
 
-Farm: connected about 5.3 kW, about 3.2 kW after diversity.
-In all 33 light points, 6 fan points, 17 6 A and 7 16 A sockets, two earth pits.
+Farm: connected about 5.2 kW, about 3.1 kW after diversity.
+In all 32 light points, 6 fan points, 17 6 A and 7 16 A sockets, two earth pits.
 
 ## Wet fittings
 
@@ -68,7 +68,7 @@ In all 33 light points, 6 fan points, 17 6 A and 7 16 A sockets, two earth pits.
 - **House out:** both baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.
 - **Worker out:** the worker's WC, shower, basin and sink drain to a small septic tank of its own by the street.
 - **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.
-- **Gas:** the 2 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap outside the kitchen wall. The LPG stays as the back-up.
+- **Gas:** the 1 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap outside the kitchen wall. The LPG stays as the back-up.
 - **Rain:** four downpipes take the terrace's rain to a recharge pit on the north lawn.
 
 ## Pipe and cable lengths
@@ -86,14 +86,14 @@ In all 33 light points, 6 fan points, 17 6 A and 7 16 A sockets, two earth pits.
 | Waste: floor traps, basins, sinks | 50 mm | 34 |
 | Vent stack | 75 mm | 6 |
 | Rain water to the recharge pit | 110 mm | 48 |
-| Farm water: shed tank, troughs, worker's home, shop | 25 mm | 27 |
-| Farm water: shed tank, troughs, worker's home, shop | 20 mm | 120 |
+| Farm water: shed tank, troughs, worker's home, shop | 25 mm | 30 |
+| Farm water: shed tank, troughs, worker's home, shop | 20 mm | 113 |
 | Biogas line to the kitchen hob | 15 mm | 38 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 16 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 742 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 698 |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 138 |
-| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 246 |
+| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 256 |
 | AC points (for later), 4 mm² | 4 mm² | 23 |
 | Geysers and the pump, 2.5 mm² | 4 mm² | 8 |
 | Geysers and the pump, 2.5 mm² | 2.5 mm² | 24 |
@@ -103,7 +103,7 @@ In all 33 light points, 6 fan points, 17 6 A and 7 16 A sockets, two earth pits.
 ## Assumptions
 
 - **Pipes:** CPVC for cold and hot supply, uPVC SWR for soil, waste and vents, uPVC for rain, HDPE for the buried rising main; the biogas line is 15 mm HDPE.
-- **Tanks:** 1500 L on the service room, 1000 L on the feed store, 500 L on the worker's home, all filled from the 10,000 L sump.
+- **Tanks:** 1500 L on the service room, 500 L on the feed store, 500 L on the worker's home, all filled from the 10,000 L sump.
 - **Borewell:** depth and yield are not known until it is drilled; the 1.5 HP pump is a common size for a village borewell, not a design.
 - **Geysers and ACs:** only their points, cables and pipe sleeves are laid; nothing is fitted.
 - **Drip lines** for the fodder plot and the kitchen garden are in the budget but not drawn.
