@@ -1,5 +1,6 @@
 // Rule check for the First Home — run: node projects/architecture/first-home/check-plan.mjs
-// Fails loudly if the house breaks the brief (one storey, a service room on the terrace, bare), a room drops below an
+// Fails loudly if the house breaks the brief (G+1: a master suite upstairs with its walk-in between the bedroom and the
+// bath, a bay window, a balcony; a service room and solar on the terrace; a fitted house), a room drops below an
 // NBC 2016 minimum, a room cannot be reached, the farm breaks the rules in FARM-PLAN.md section 10 (space per animal,
 // distances from the house, the play area and the borewell, tree root clearances), or the generated SERVICES.md and
 // BUDGET.md are stale. Prints the room schedule and the budget.
@@ -14,7 +15,7 @@ const overlap = ([a, b, c, d], [e, f, g, h]) => Math.max(0, Math.min(c, g) - Mat
 const house = ROOMS.filter(r => !r.outer);
 const m2 = r => P.roomArea(r) * 0.09290304, m = ft => ft * 0.3048;
 
-// 1. Per level: no overlaps; the ground floor inside the plot, the terrace inside the house's block.
+// 1. Per level: no overlaps; the ground floor inside the plot, the upper floors inside their blocks.
 for (const { id: lv, block } of LEVELS) {
   const rects = ROOMS.filter(r => r.level === lv).flatMap(r => r.rects.map(q => ({ id: r.id, q })));
   for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++)
@@ -22,16 +23,18 @@ for (const { id: lv, block } of LEVELS) {
   for (const { id, q } of rects) assert.ok(Math.abs(overlap(q, block) - overlap(q, q)) < 1e-9, `${id} sticks out of level ${lv}`);
 }
 
-// 2. The brief: one storey of indoor rooms inside the block, and on the terrace only the stair cabin and a service room.
-assert.equal(LEVELS.length, 2, 'ground floor and terrace only');
-for (const r of house.filter(r => r.level === 0 && !r.outdoor)) for (const q of r.rects)
+// 2. The brief: G+1. The ground and first floor indoor rooms inside the house's block (only the bay window projects, by
+// 3'); on the terrace only the stair cabin and the service room.
+assert.equal(LEVELS.length, 3, 'ground floor, first floor and terrace');
+for (const r of house.filter(r => r.level < 2 && !r.outdoor && r.id !== 'bay')) for (const q of r.rects)
   assert.ok(Math.abs(overlap(q, BLOCK) - overlap(q, q)) < 1e-9, `${r.id} is outside the house`);
-assert.deepEqual(ROOMS.filter(r => r.level === 1 && !r.outdoor).map(r => r.id).sort(), ['service_room', 'stair_roof'], 'terrace: stair cabin + service room');
+assert.ok(roomById.bay.rects.every(q => q[2] - BLOCK[2] <= 3), 'the bay window projects more than 3\'');
+assert.deepEqual(ROOMS.filter(r => r.level === 2 && !r.outdoor).map(r => r.id).sort(), ['service_room', 'stair_roof'], 'terrace: stair cabin + service room');
 assert.equal(B.AREAS.ground, (BLOCK[2] - BLOCK[0]) * (BLOCK[3] - BLOCK[1]), 'the ground-floor rooms fill the house block');
 
 // 3. NBC 2016 (Part 3, residential): one habitable room ≥ 9.5 m², the others ≥ 7.5 m², 2.4 m / 2.1 m wide;
 // kitchen ≥ 5 m², 1.8 m wide; bath with a WC ≥ 2.8 m², 1.2 m wide; room height ≥ 2.75 m.
-const min = { master_bed: [9.5, 2.4], bed2: [7.5, 2.1], living: [7.5, 2.1], dining: [7.5, 2.1], kitchen: [5, 1.8], master_bath: [2.8, 1.2], common_bath: [2.8, 1.2] };
+const min = { master_suite: [9.5, 2.4], master_bed: [9.5, 2.4], bed2: [7.5, 2.1], study: [7.5, 2.1], suite_bath: [2.8, 1.2], living: [7.5, 2.1], dining: [7.5, 2.1], kitchen: [5, 1.8], master_bath: [2.8, 1.2], common_bath: [2.8, 1.2] };
 for (const [id, [area, width]] of Object.entries(min)) {
   const r = roomById[id], { w, d } = P.roomSize(r);
   assert.ok(m2(r) >= area, `${id}: ${m2(r).toFixed(2)} m² is under ${area} m²`);
@@ -40,8 +43,10 @@ for (const [id, [area, width]] of Object.entries(min)) {
 assert.ok(m(P.WALL_H) >= 2.75, 'room height under 2.75 m');
 // stair: riser ≤ 190 mm, tread ≥ 250 mm, and the flights climb one storey
 assert.ok(m(P.STAIR.riser) <= 0.19 && m(P.STAIR.tread) >= 0.25, 'stair riser or tread out of NBC range');
-const climb = LEVELS[1].ffl - LEVELS[0].ffl, risers = Math.round(climb / P.STAIR.riser);
-assert.ok(Math.abs(risers * P.STAIR.riser - climb) < 0.05, `stair: ${risers} risers of ${P.STAIR.riser}' do not make ${climb}'`);
+for (let k = 1; k < LEVELS.length; k++) {
+  const climb = LEVELS[k].ffl - LEVELS[k - 1].ffl, risers = Math.round(climb / P.STAIR.riser);
+  assert.ok(Math.abs(risers * P.STAIR.riser - climb) < 0.05, `stair to ${LEVELS[k].name}: ${risers} risers of ${P.STAIR.riser}' do not make ${climb}'`);
+}
 
 // 4. Every door and window sits on a wall; every indoor room of the house is reached from the main door.
 for (const o of [...P.DOORS, ...P.WINDOWS]) assert.ok(P.openingSpan(o), `opening off any wall at (${o.x}, ${o.y}), level ${o.level ?? 0}`);
@@ -52,17 +57,27 @@ assert.equal(P.DOORS.filter(d => d.level === 0 && P.doorRooms(d).length === 1 &&
 const outside = P.DOORS.filter(d => (d.level ?? 0) === 0 && P.doorRooms(d).some(id => roomById[id].outdoor && !roomById[id].outer));
 assert.equal(outside.length, 1, 'one door to the outside: the main door (the kitchen has no second door)');
 
-// 5. Wet rooms: the two baths share one wall (one stack); no bath beside or above the kitchen or the pooja.
+// 5. Wet rooms: the two ground baths share one wall and the master bath sits over them (one stack); no bath beside or
+// above the kitchen or the pooja.
 assert.ok(P.neighbours('master_bath').includes('common_bath'), 'the baths do not share a wall');
-for (const k of ['kitchen', 'pooja']) for (const b of ['master_bath', 'common_bath', 'service_room']) {
+assert.ok(['master_bath', 'common_bath'].every(b => P.roomsBelow('suite_bath').includes(b)), 'the master bath is not over the ground baths');
+for (const k of ['kitchen', 'pooja']) for (const b of ['master_bath', 'common_bath', 'suite_bath', 'service_room']) {
   assert.ok(!P.neighbours(k).includes(b), `${k} shares a wall with ${b}`);
   assert.ok(!P.roomsBelow(b).includes(k), `${b} sits above ${k}`);
 }
 
-// 6. Bare: inside the house only what is built in.
-const BUILT_IN = new Set(['counter', 'altar', 'shower', 'wc', 'basinCounter', 'doormat']);
-const inHouse = f => house.some(r => !r.outdoor && r.level === (f.level ?? 0) && r.rects.some(([a, b, c, d]) => f.x >= a && f.x <= c && f.y >= b && f.y <= d));
-for (const f of P.FURNITURE.filter(inHouse)) assert.ok(BUILT_IN.has(f.t), `${f.t} is loose furniture in a bare house`);
+// 6. The master suite: the walk-in between the bedroom and the bath (the bath reached only through it), the bay open to
+// the bedroom, the balcony off the bedroom; an AC in every bedroom, the living and the work space; a fitted kitchen;
+// rooftop solar.
+assert.deepEqual(P.access('suite_bath'), ['walkin'], 'the master bath is not reached only through the walk-in');
+assert.ok(['master_suite', 'suite_bath'].every(id => P.access('walkin').includes(id)), 'the walk-in does not join the bedroom and the bath');
+assert.ok(P.access('bay').includes('master_suite') && P.access('balcony').includes('master_suite'), 'the bay or the balcony is not off the master bedroom');
+const inRoom = (f, id) => { const r = roomById[id]; return r.level === (f.level ?? 0) && r.rects.some(([a, b, c, d]) => f.x >= a && f.x <= c && f.y >= b && f.y <= d); };
+const has = (t, id) => P.FURNITURE.some(f => f.t === t && inRoom(f, id));
+for (const id of ['master_bed', 'bed2', 'living', 'master_suite', 'study']) assert.ok(has('acIndoor', id), `no AC in ${id}`);
+for (const t of ['chimney', 'fridge', 'dishwasher', 'microwave', 'roPurifier', 'wallCabinet']) assert.ok(has(t, 'kitchen'), `the kitchen has no ${t}`);
+for (const t of ['bed', 'windowSeat', 'wardrobe', 'tub', 'vanity', 'desk', 'kettle']) assert.ok(['master_suite', 'bay', 'walkin', 'suite_bath', 'study', 'lounge'].some(id => has(t, id)), `the suite has no ${t}`);
+assert.ok(P.FURNITURE.filter(f => f.t === 'solarRow' && f.level === 2).length >= 3, 'fewer than three solar rows on the terrace');
 
 // 7. The farm (FARM-PLAN.md section 10): the house's three additions, space per animal, distances, the shop on the
 // street, tree root clearances, every animal drawn.
@@ -110,9 +125,9 @@ for (const p of trees) {
   for (const sg of buried) assert.ok(segGap(p.x, p.y, sg.a, sg.b) >= c.pipe, `${p.name} at (${p.x}, ${p.y}) is ${segGap(p.x, p.y, sg.a, sg.b).toFixed(1)}' from ${sg.label}, needs ${c.pipe}'`);
 }
 
-// 8. Services: the house's 11 fittings (8 inside, 3 in the yards), the worker's 4; the away switch keeps only L3 in the
+// 8. Services: the house's 16 fittings (8 on the ground floor, 5 upstairs, 3 in the yards), the worker's 4; the away switch keeps only L3 in the
 // house; the farm board is never cut; SERVICES.md current.
-assert.equal(S.FIXTURES.length, 11, 'wet fittings of the house and its yards');
+assert.equal(S.FIXTURES.length, 16, 'wet fittings of the house and its yards');
 assert.ok(S.FIXTURES.every(f => roomById[f.room] && !roomById[f.room].outer), 'a house fitting outside the house');
 assert.equal(S.FARM_FIXTURES.length, 4, 'the worker\'s wet fittings');
 assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).join(), 'L3', 'away switch keeps only L3');
@@ -124,7 +139,7 @@ fresh('./SERVICES.md', S.servicesMarkdown());
 // 9. Budget: parts add up, BUDGET.md current.
 const add = ls => ls.reduce((t, x) => [t[0] + x[0], t[1] + x[1]], [0, 0]).map(v => Math.round(v * 10) / 10);
 for (const p of B.PARTS) assert.deepEqual(add(p.lines.map(l => l[1])), p.total, `${p.part} subtotal`);
-for (const [k, v] of [['house', B.HOUSE], ['farm', B.FARM], ['outbuildings', B.OUTBUILDINGS], ['site', B.SITE]])
+for (const [k, v] of [['house', B.HOUSE], ['fitout', B.FITOUT], ['farm', B.FARM], ['outbuildings', B.OUTBUILDINGS], ['site', B.SITE]])
   assert.deepEqual(add(B.PARTS.filter(p => p.kind === k).map(p => p.total)), v, `${k} total`);
 assert.deepEqual(add(B.PARTS.map(p => p.total)), B.ALL, 'all-in total');
 fresh('./BUDGET.md', B.budgetMarkdown());
@@ -132,5 +147,5 @@ fresh('./BUDGET.md', B.budgetMarkdown());
 // Schedule
 console.log('First Home: rooms (clear size, m²)');
 for (const r of house.filter(r => !r.outdoor)) { const { w, d } = P.roomSize(r); console.log(`  ${r.name.padEnd(16)} ${P.ftIn(w)} × ${P.ftIn(d)}  ${m2(r).toFixed(1)} m²`); }
-console.log(`  built-up ${B.AREAS.ground} sq.ft ground + ${B.AREAS.roof} sq.ft terrace rooms; budget ₹${B.HOUSE.join('–')} lakh (house), ₹${B.ALL.join('–')} lakh all in with the farm`);
+console.log(`  built-up ${B.AREAS.ground} sq.ft ground + ${B.AREAS.first} sq.ft first floor + ${B.AREAS.roof} sq.ft terrace rooms; budget ₹${B.HOUSE.join('–')} lakh (house), ₹${B.ALL.join('–')} lakh all in with the farm`);
 console.log('First Home: all checks pass');

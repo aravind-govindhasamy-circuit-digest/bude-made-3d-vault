@@ -1,16 +1,17 @@
 // =============================================================================
 // FIRST HOME — SERVICES: PLUMBING AND WIRING BASICS AS THEIR OWN 3D MODELS
-// The pipes and cables a builder lays in a small, bare house that is often empty:
+// The pipes and cables of a fitted G+1 farmhouse that is often empty:
 //   plumbing — the borewell and the sump by the gate, the rising main to the tank on the service room's roof, cold supply
-//              to every tap (the kitchen yard and the laundry court included), hot-water lines from a geyser point in each
-//              bath, soil to the septic tank behind the laundry court, kitchen and yard water to a grease trap and the
+//              to every tap (the kitchen yard and the laundry court included), hot water from the solar heater and a geyser in
+//              each bath, soil to the septic tank behind the laundry court, kitchen and yard water to a grease trap and the
 //              banana circle, laundry water to a soak trench, a vent stack, rain to a recharge pit; the farm's own branch
 //              to a tank on the feed store for the troughs and the shed taps, the worker's home with its tank and its own
 //              septic tank, and the biogas line from the plant behind the sheds to the kitchen hob;
 //   wiring   — the meter at the gate, a DB in the house with an "away" isolator that cuts everything but the gate light,
 //              a night lamp and the terrace; a farm board in the pump room for the borewell, the sump pump, the sheds,
 //              the feed store, the worker's home and the shop, which stays on when the family is away (the animals need
-//              it); earth pits, and empty conduits for a camera, Wi-Fi, a TV and an AC in each bedroom later.
+//              it); the ACs, the kitchen, the first-floor suite, 5 kW of rooftop solar, earth pits, and data cables for the
+//              cameras, the Wi-Fi and the TVs.
 // Common Indian practice (NBC 2016, IS 732 wiring, IS 1172 / IS 2065 plumbing, IS 3043 earthing). A coordinated layout
 // for planning and costing, not a stamped drawing. Every assumption sits in ASSUME.
 // Plan +x = North, +y = East. Points are [x, y, h] with h in feet above the ground outside.
@@ -18,7 +19,8 @@
 import * as P from './plan.js';
 
 const { LEVELS, ROOMS, FURNITURE, WALL_H, FFL, roomById } = P;
-const ROOF = LEVELS[1].ffl, CEIL0 = FFL + WALL_H, CEIL1 = ROOF + WALL_H, TOP = CEIL1 + 0.6;   // terrace floor; ceilings; service room roof
+const L1F = LEVELS[1].ffl, ROOF = LEVELS[2].ffl;                                    // first floor; terrace floor
+const CEIL0 = FFL + WALL_H, CEIL1 = L1F + WALL_H, CEIL2 = ROOF + WALL_H, TOP = CEIL2 + 0.6, CEILS = [CEIL0, CEIL1, CEIL2];   // ceilings; service room roof
 
 export const ASSUME = {
   pipe: 'CPVC for cold and hot supply, uPVC SWR for soil, waste and vents, uPVC for rain, HDPE for the buried rising main',
@@ -28,17 +30,19 @@ export const ASSUME = {
   tank: { x: 4, y: 4, base: TOP + 1.0, height: 4.6, litres: 1500 },   // one 1,500 L tank on a 1' stand on the service room roof
   farmTank: { x: 80, y: -14, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the feed store's roof: troughs and shed taps by gravity
   workerTank: { x: -9, y: 99, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the worker's home
-  supply: 'single-phase 230 V from the street pole at the gate (TNEB); about 8 kW sanctioned covers the house and the farm. Three-phase only if a bigger borewell pump is needed',
+  heater: { x: 8.4, y: 8.0, base: TOP, litres: 200 },             // evacuated-tube solar water heater on the service room roof
+  supply: 'three-phase 415 V from the street pole at the gate (TNEB); about 12 kW sanctioned for five ACs, three geysers, the borewell and the farm (my estimate), with the rooftop solar on net metering',
+  solar: '5 kW: nine 550 W panels in three rows on the terrace, tilted to the south; a 5 kW hybrid inverter and a 5 kWh lithium battery in the service room keep the lights, fans, fridge and Wi-Fi on in a power cut (sizes are my estimate)',
   design: { light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1500, geyser: 2000, pump: 750, bore: 1100 },
   cable: { light: 1.5, s6: 2.5, s16: 4, ac: 4, geyser: 2.5, pump: 2.5, bore: 4 }, mcb: { light: 10, s6: 16, s16: 20, ac: 20, geyser: 16, pump: 16, bore: 20 },
   diversity: 0.6, boardH: 4.25, s6H: 1, gas: 15,
-  away: 'a 2-pole 40 A isolator on the house DB marked AWAY: it cuts every house circuit but L3 (gate light, night lamp, terrace). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day',
+  away: 'a 4-pole 63 A isolator on the house DB marked AWAY: it cuts every house circuit but L3 (gate light, night lamp, terrace). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day. The solar inverter sits before the DB, so it keeps exporting to the grid while the house is shut',
 };
 const A = ASSUME;
 
 export const SYS = {
   cold:   { group: 'plumbing', name: 'Cold water (CPVC)', color: 0x1f6fe0 },
-  hot:    { group: 'plumbing', name: 'Hot water from the geyser points (CPVC)', color: 0xe02020 },
+  hot:    { group: 'plumbing', name: 'Hot water: the solar heater and the geysers (CPVC)', color: 0xe02020 },
   rising: { group: 'plumbing', name: 'Sump and rising main', color: 0x0b2f7a },
   city:   { group: 'plumbing', name: 'Corporation water line', color: 0x6f9be8 },
   soil:   { group: 'plumbing', name: 'Soil, WC (uPVC SWR)', color: 0x6b3a1e },
@@ -51,10 +55,11 @@ export const SYS = {
   light:  { group: 'wiring', name: 'Lights and fans, 1.5 mm²', color: 0xff8a00 },
   s6:     { group: 'wiring', name: '6 A sockets, 2.5 mm²', color: 0x2a9d5c },
   power:  { group: 'wiring', name: '16 A power, kitchen and washer, 4 mm²', color: 0x7b2cbf },
-  ac:     { group: 'wiring', name: 'AC points (for later), 4 mm²', color: 0x0aa5e8 },
+  ac:     { group: 'wiring', name: 'AC circuits, 4 mm²', color: 0x0aa5e8 },
+  solar:  { group: 'wiring', name: 'Solar: the panels to the inverter, the inverter to the DB', color: 0xc9a800 },
   heavy:  { group: 'wiring', name: 'Geysers and the pump, 2.5 mm²', color: 0xd81b60 },
   earth:  { group: 'wiring', name: 'Earthing', color: 0x2e7d32 },
-  data:   { group: 'wiring', name: 'Empty conduits: camera, Wi-Fi, TV', color: 0x5c6bc0 },
+  data:   { group: 'wiring', name: 'Data: cameras, Wi-Fi, TVs', color: 0x5c6bc0 },
 };
 
 const EPS = 1e-6, runs = [], nodes = [];
@@ -70,6 +75,8 @@ const WET = {
   wc:           { cold: true, drain: 'soil', tap: 1.3, back: 1.0 },
   shower:       { cold: true, hot: true, drain: 'waste', tap: 3.6, back: 'd', trap: true },
   basinCounter: { cold: true, hot: true, drain: 'waste', tap: 2.9, back: 0.8 },
+  vanity:       { cold: true, hot: true, drain: 'waste', tap: 2.9, back: 0.8 },
+  tub:          { cold: true, hot: true, drain: 'waste', tap: 2.2, back: 1.2, trap: true },
   counter:      { cold: true, drain: 'waste', tap: 3.4, back: 0.9, when: f => f.sink?.length },
   washArea:     { cold: true, drain: 'waste', tap: 2.0, back: 1.0, trap: true, outside: true },
   dishSink:     { cold: true, drain: 'waste', tap: 3.4, back: 0.9, outside: true },
@@ -101,13 +108,40 @@ function buildPlumbing() {
   const h1 = ROOF + 0.3;
   run('cold', [out, [edge[0], edge[1], out[2]], [edge[0], edge[1], h1], [12.6, 6, h1]], A.coldMain, 'Tank to the bath downtake');
   run('cold', [[12.6, 6, h1], [12.6, 27, h1], [5.5, 27, h1], [5.5, 33.2, h1]], A.cold, 'Terrace line to the kitchen downtake');
-  // service room sink, straight off the tank, inside the room
-  const ss = FIXTURES.find(f => f.level === 1);
-  if (ss) run('cold', [[T.x + 2, T.y, T.base + 0.3], [T.x + 2, T.y, CEIL1 - 0.4], [ss.x, T.y, CEIL1 - 0.4], [ss.x, ss.y, CEIL1 - 0.4], [ss.x, ss.y, ss.floor + ss.tap]], A.cold, 'Service room sink');
+  // service room sink, straight off the tank, inside the room; its waste out through the west wall to the stack
+  const ss = FIXTURES.find(f => f.level === 2);
+  if (ss) {
+    run('cold', [[T.x + 2, T.y, T.base + 0.3], [T.x + 2, T.y, CEIL2 - 0.4], [ss.x, T.y, CEIL2 - 0.4], [ss.x, ss.y, CEIL2 - 0.4], [ss.x, ss.y, ss.floor + ss.tap]], A.cold, 'Service room sink');
+    run('waste', [[ss.x, ss.y, ss.floor + 1.5], [ss.x, ss.y, ss.floor + 0.3], [ss.x, -0.6, ss.floor + 0.3], [STACK[0], -0.6, ss.floor + 0.3]], A.waste, 'Service room sink to the stack');
+  }
   // downtakes
   const bathDown = [12.6, 6], kitDown = [5.5, 33.2], BH = FFL + A.branchH;
   run('cold', [[...bathDown, h1], [...bathDown, BH]], A.cold, 'Bath downtake');
   run('cold', [[...kitDown, h1], [...kitDown, BH]], A.cold, 'Kitchen downtake');
+  // the first floor: the master bath off the bath downtake, the lounge's tea sink off the kitchen downtake; hot water from
+  // the geyser on the bath's east wall (fed by the solar heater); waste and soil in the sunken bath floor to the stack
+  const BH1 = L1F + A.branchH, GZ1 = [19.6, 5.0, L1F + 6.6];
+  for (const f of FIXTURES.filter(f => f.level === 1)) {
+    const from = f.room === 'lounge' ? kitDown : bathDown, tapH = f.floor + f.tap;
+    run('cold', [[...from, BH1], ...ortho(from, [f.x, f.y], BH1).slice(1), [f.x, f.y, tapH]], A.cold, `${f.t} cold (${f.room})`);
+    node('tap', 'cold', f.x, f.y, tapH, `${f.t} (${f.room})`);
+    if (f.hot) run('hot', [GZ1, [GZ1[0], GZ1[1], BH1 - 0.3], ...ortho([GZ1[0], GZ1[1]], [f.x, f.y], BH1 - 0.3).slice(1), [f.x, f.y, tapH - 0.2]], A.hot, `${f.t} hot (${f.room})`);
+    if (f.room === 'lounge') {   // down a chase in the kitchen's west wall, under the floor to the grey drain
+      run('waste', [[f.x, f.y, f.floor + 1.5], [f.x, f.y, L1F - 0.6], [0.3, f.y, L1F - 0.6], [0.3, f.y, A.under], [0.3, 34.6, A.under], [0.3, 34.6, A.buried]], A.waste, 'Tea sink to the grey drain');
+      continue;
+    }
+    const sys = f.drain, size = sys === 'soil' ? A.soil : f.trap ? A.trap : A.waste, lo = L1F - 0.6;
+    run(sys, [[f.x, f.y, f.floor + (sys === 'soil' ? 0.3 : 0.1)], [f.x, f.y, lo], [f.x, STACK[1] + 0.6, lo], [STACK[0], STACK[1] + 0.6, lo], [STACK[0], STACK[1], lo]], size, `${f.t} (${f.room}) ${sys}`);
+  }
+  node('trap', 'waste', 15.5, 4.4, L1F, 'Floor trap, master bath (first floor)');
+  // the solar water heater on the service room roof: fed from the tank; its hot line to the suite's geyser and to both
+  // ground-floor geysers, so the geysers only top up on cloudy days
+  const SH = A.heater;
+  node('solarHeater', 'hot', SH.x, SH.y, SH.base, `${SH.litres} L evacuated-tube solar water heater`);
+  run('cold', [[T.x + 2, T.y, T.base + 0.3], [T.x + 2, SH.y, T.base + 0.3], [SH.x - 1, SH.y, T.base + 0.3], [SH.x - 1, SH.y, SH.base + 0.4]], A.cold, 'Tank to the solar heater');
+  run('hot', [[SH.x + 1, SH.y, SH.base + 2.4], [SH.x + 1, 11.4, SH.base + 2.4], [12.4, 11.4, SH.base + 2.4], [12.4, 11.4, ROOF + 0.5], [19.6, 11.4, ROOF + 0.5], [19.6, GZ1[1], ROOF + 0.5], [19.6, GZ1[1], GZ1[2] + 1.4]], A.hot, 'Solar hot water to the suite geyser');
+  run('hot', [[12.4, 11.4, ROOF + 0.5], [12.4, 6.0, ROOF + 0.5], [12.4, 6.0, FFL + 8.2], [12.4, 5.0, FFL + 8.2], [12.4, 5.0, FFL + 8.0]], A.hot, 'Solar hot water down to the ground-floor geysers');
+  run('hot', [[12.4, 6.0, FFL + 8.2], [12.4, 7.0, FFL + 8.2], [12.4, 7.0, FFL + 8.0]], A.hot, 'Solar hot water to the common bath geyser');
   for (const f of FIXTURES.filter(f => f.level === 0)) {
     const from = f.room === 'kitchen' || f.room === 'kitchen_yard' ? kitDown : bathDown;
     const tapH = f.floor + f.tap;
@@ -116,8 +150,8 @@ function buildPlumbing() {
     else if (f.room === 'laundry_court') run('cold', [[...from, BH], [from[0], -0.6, BH], [f.x, -0.6, BH], [f.x, f.y, BH], [f.x, f.y, tapH]], A.cold, 'Laundry court: washing stone tap');
     else run('cold', [[...from, BH], ...ortho(from, [f.x, f.y], BH).slice(1), [f.x, f.y, tapH]], A.cold, `${f.t} cold`);
     node('tap', 'cold', f.x, f.y, tapH, `${f.t} (${f.room})`);
-    if (f.hot) {   // a geyser point on the shared wall, high up, in each bath
-      const gz = [f.room === 'master_bath' ? 12.4 : 12.4, f.room === 'master_bath' ? 5.4 : 6.6, FFL + 6.6];
+    if (f.hot) {   // the geyser on the west wall, high up, in each bath
+      const gz = [12.4, f.room === 'master_bath' ? 5.0 : 7.0, FFL + 6.6];
       run('hot', [gz, [gz[0], gz[1], BH - 0.3], ...ortho([gz[0], gz[1]], [f.x, f.y], BH - 0.3).slice(1), [f.x, f.y, tapH - 0.2]], A.hot, `${f.t} hot`);
     }
     // drains under the floor to the chamber outside the west wall (soil by the stack, waste through a gully)
@@ -188,10 +222,13 @@ function buildPlumbing() {
   node('valve', 'gas', -6, 29, 1, 'Water trap and gas valve in the kitchen yard, by the veranda');
   // rain: four outlets on the terrace, downpipes outside the walls, buried to the recharge pit
   for (const [x, y] of P.DOWNPIPES) {
-    const outside = y < 1 ? [x, -0.6] : [28.6, y];
+    const outside = y < 1 ? [x, -0.6] : x > 30 ? [31.6, y] : [28.6, y];
     run('rain', [[x, y, ROOF + 0.1], [...outside, ROOF + 0.1], [...outside, A.buried], ...ortho(outside, [30.4, outside[1]], A.buried).slice(1), [30.4, RECHARGE.y, A.buried], [RECHARGE.x, RECHARGE.y, A.buried]], A.rain, 'Downpipe to the recharge pit');
     node('outlet', 'rain', x, y, ROOF + 0.05, 'Rain-water outlet with a grating');
   }
+  // the balcony over the portico: an outlet in its north-east corner, the pipe down beside the portico pillar
+  run('rain', [[25.4, 45.4, L1F + 0.05], [26.6, 45.4, L1F + 0.05], [26.6, 45.4, A.buried], [30.4, 45.4, A.buried], [30.4, RECHARGE.y, A.buried], [RECHARGE.x, RECHARGE.y, A.buried]], A.rain, 'Balcony outlet to the recharge pit');
+  node('outlet', 'rain', 25.4, 45.4, L1F + 0.03, 'Balcony rain-water outlet');
   node('recharge', 'rain', RECHARGE.x, RECHARGE.y, 0, 'Recharge pit, 3\' across, 6\' deep, with a silt trap', { d: RECHARGE.d });
 }
 
@@ -210,7 +247,7 @@ export const FITTINGS = {
 };
 export const CIRCUITS = [], POINTS = [];
 const centre = q => [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2];
-const ceilOf = r => r.level ? CEIL1 : CEIL0;
+const ceilOf = r => CEILS[r.level];
 const fitting = r => r.outdoor ? 'porch' : r.floor === 'wet' && r.level === 0 ? 'bath' : /kitchen|service/.test(r.id) ? 'batten' : 'downlight';
 
 function buildWiring() {
@@ -225,7 +262,7 @@ function buildWiring() {
     CIRCUITS.push({ id, db, kind, name, points: pts.length, load, cable: A.cable[kind], mcb: A.mcb[kind], ...extra });
     for (const p of pts) {
       POINTS.push({ ...p, circuit: id });
-      const hc = (p.level ? CEIL1 : CEIL0) - 0.35, outside = p.ground;
+      const hc = CEILS[p.level] - 0.35, outside = p.ground;
       if (db === 'FB') {   // the farm board's cables run buried: along the street side, then up the track to the sheds
         const shed = p.x > 30 && p.y < 99, mid = shed ? [[56.5, 99, A.buried], [56.5, p.y, A.buried]] : [[p.x, 99, A.buried]];
         run(sys, [[B0.x, B0.y, B0.h], [B0.x, B0.y, A.buried], [B0.x, 99, A.buried], ...mid, [p.x, p.y, A.buried], [p.x, p.y, p.h]], A.cable[kind], `${id} ${p.kind} ${p.room ?? ''}`);
@@ -247,7 +284,7 @@ function buildWiring() {
         const x = long ? q[0] + t * (q[2] - q[0]) : cx, y = long ? cy : q[1] + t * (q[3] - q[1]);
         pts.push({ kind: 'light', fitting: fitting(r), room: id, level: r.level, x, y, h: ceilOf(r) - 0.05 });
       }
-      if (!r.outdoor && r.floor !== 'wet' && !/stair|pooja|kitchen/.test(id) && a > 60) pts.push({ kind: 'fan', room: id, level: r.level, x: cx, y: cy, h: ceilOf(r) - 1.2 });
+      if (!r.outdoor && r.floor !== 'wet' && !/stair|pooja|kitchen|walkin|bay|landing/.test(id) && a > 60) pts.push({ kind: 'fan', room: id, level: r.level, x: cx, y: cy, h: ceilOf(r) - 1.2 });
     });
     return pts;
   });
@@ -256,21 +293,33 @@ function buildWiring() {
   circuit('L2', 'light', 'light', 'Lights and fans: both bedrooms and baths, the bath exhaust fan',
     [...lightsIn(['master_bed', 'bed2', 'master_bath', 'common_bath']), { kind: 'exhaust', room: 'common_bath', level: 0, x: 12.6, y: 9.2, h: CEIL0 - 0.6 }]);
   circuit('L3', 'light', 'light', 'Kept on when away: a night lamp in the dining, the terrace, stair cabin and service room, the yard and laundry lights',
-    [...lightsIn(['stair_roof', 'service_room']), { kind: 'light', fitting: 'porch', room: 'terrace', level: 1, x: 18, y: 22, h: ROOF + 7 },
+    [...lightsIn(['stair_roof', 'service_room']), { kind: 'light', fitting: 'porch', room: 'terrace', level: 2, x: 18, y: 22, h: ROOF + 7 },
       { kind: 'light', fitting: 'downlight', room: 'dining', level: 0, x: 26.8, y: 14, h: FFL + 7 },
       { kind: 'light', fitting: 'porch', room: 'kitchen_yard', level: 0, x: -11.35, y: 27.5, h: 8.6 },
       { kind: 'light', fitting: 'porch', room: 'laundry_court', level: 0, x: 13, y: -2.6, h: 9.4 }], { always: true });
+  circuit('L4', 'light', 'light', 'Lights and fans, first floor: the master suite, bay, walk-in, master bath (with its exhaust fan), work space, landing, lounge, stair, balcony',
+    [...lightsIn(['master_suite', 'bay', 'walkin', 'suite_bath', 'study', 'landing', 'lounge', 'stair_upper', 'balcony']), { kind: 'exhaust', room: 'suite_bath', level: 1, x: 16, y: 0.5, h: CEIL1 - 0.6 }]);
   circuit('S1', 's6', 's6', '6 A sockets: living, pooja, dining, bedrooms (two by each bed, a TV point)',
     [...sock('living', 's6', [[11.4, 28], [11.4, 31], [27.6, 23]]), ...sock('pooja', 's6', [[24.4, 30.5, FFL + 4]]), ...sock('dining', 's6', [[27.6, 13.5]]),
       ...sock('master_bed', 's6', [[0.5, 3], [0.5, 9], [11.6, 6, FFL + 4]]), ...sock('bed2', 's6', [[27.6, 3], [27.6, 10], [18.9, 6, FFL + 4]])]);
-  circuit('S2', 's16', 'power', 'Kitchen: 16 A for the fridge, mixie and an oven later, 6 A by the counter', sock('kitchen', 's16', [[0.6, 27.2, FFL + 1], [10.5, 33.4, FFL + 3.9], [3, 33.4, FFL + 3.9]]));
+  const sock1 = (id, kind, list) => list.map(([x, y, h = A.s6H]) => ({ kind, room: id, level: 1, x, y, h: L1F + h }));
+  circuit('S5', 's6', 's6', '6 A sockets, first floor: both sides of the bed, the TV walls, the desk, the walk-in mirror, the balcony',
+    [...sock1('master_suite', 's6', [[14.4, 13.6], [14.4, 21.4], [27.6, 17.75, 4]]), ...sock1('study', 's6', [[4.5, 0.4, 2.6], [7.5, 0.4, 2.6], [10.6, 0.4, 2.6]]),
+      ...sock1('walkin', 's6', [[21.2, 11.6, 3.5]]), ...sock1('lounge', 's6', [[5.8, 26.4, 4]]), ...sock1('balcony', 's6', [[16, 34.4, 1.5]])]);
+  circuit('S6', 's16', 'power', 'Lounge tea counter (kettle, coffee maker) and the master bath\'s hair-dryer socket', [...sock1('lounge', 's16', [[0.4, 29.8, 3.9]]), ...sock1('suite_bath', 's16', [[16.6, 11.6, 4.2]])]);
+  circuit('S7', 's16', 'power', 'Kitchen appliances: the dishwasher and the microwave', [...sock('kitchen', 's16', [[7.2, 34.1, FFL + 1], [10, 34.1, FFL + 4.8]])]);
+  circuit('S2', 's16', 'power', 'Kitchen: 16 A for the fridge, mixie and RO, 6 A by the counter', sock('kitchen', 's16', [[0.6, 27.2, FFL + 1], [10.5, 33.4, FFL + 3.9], [3, 33.4, FFL + 3.9]]));
   circuit('S3', 's16', 'power', 'Service room: 16 A for the washing machine, 6 A by the sink', sock('service_room', 's16', [[11.6, 6, ROOF + 3.5], [0.6, 9, ROOF + 1]]));
   circuit('S4', 's6', 's6', 'Yard sockets: the wet grinder in the kitchen yard, a weatherproof one in the laundry court',
     [{ kind: 's6', room: 'kitchen_yard', level: 0, x: -5.6, y: 22.2, h: 3.5, ground: true }, { kind: 's6', room: 'laundry_court', level: 0, x: 7.5, y: -1, h: 3.5, ground: true }]);
-  circuit('H1', 'geyser', 'heavy', 'Geyser point, master bath (no geyser fitted)', [{ kind: 'geyser', room: 'master_bath', level: 0, x: 12.4, y: 5.4, h: FFL + 6.9 }]);
-  circuit('H2', 'geyser', 'heavy', 'Geyser point, common bath (no geyser fitted)', [{ kind: 'geyser', room: 'common_bath', level: 0, x: 12.4, y: 6.6, h: FFL + 6.9 }]);
-  circuit('A1', 'ac', 'ac', 'AC points, both bedrooms (for later; piped sleeve through the wall)', [
+  circuit('H1', 'geyser', 'heavy', '15 L geyser, Bath 1', [{ kind: 'geyser', room: 'master_bath', level: 0, x: 12.4, y: 5.0, h: FFL + 6.9 }]);
+  circuit('H2', 'geyser', 'heavy', '15 L geyser, common bath', [{ kind: 'geyser', room: 'common_bath', level: 0, x: 12.4, y: 7.0, h: FFL + 6.9 }]);
+  circuit('H3', 'geyser', 'heavy', '25 L geyser, master bath (first floor)', [{ kind: 'geyser', room: 'suite_bath', level: 1, x: 19.6, y: 5.0, h: L1F + 6.9 }]);
+  circuit('A1', 'ac', 'ac', '1.5 t inverter split ACs, both ground-floor bedrooms', [
     { kind: 'ac', room: 'master_bed', level: 0, x: 0.5, y: 6, h: FFL + 7.2 }, { kind: 'ac', room: 'bed2', level: 0, x: 27.5, y: 6, h: FFL + 7.2 }]);
+  circuit('A2', 'ac', 'ac', '2 t inverter split AC, the living room', [{ kind: 'ac', room: 'living', level: 0, x: 11.5, y: 31.6, h: FFL + 7.2 }]);
+  circuit('A3', 'ac', 'ac', '1.5 t inverter split ACs, the master suite and the work space', [
+    { kind: 'ac', room: 'master_suite', level: 1, x: 14.4, y: 17.5, h: L1F + 7.2 }, { kind: 'ac', room: 'study', level: 1, x: 0.5, y: 6, h: L1F + 7.2 }]);
   // the farm board: never cut by AWAY
   const fb = (id, kind, sys, name, pts) => circuit(id, kind, sys, name, pts, { db: 'FB', always: true });
   const lightAt = (room, x, y, h = 9, fitting = 'porch') => ({ kind: 'light', fitting, room, level: 0, x, y, h });
@@ -292,10 +341,20 @@ function buildWiring() {
     node('earthPit', 'earth', x, y, 0, what);
     run('earth', [[x, y, 0], [x, y, A.buried], ...ortho([x, y], [b.x, b.y], A.buried).slice(1), [b.x, b.y, b.h]], 0, `${what}, 8 SWG GI wire`);
   }
-  // empty conduits for later: a camera over the sit-out, Wi-Fi in the dining, the TV wall
-  for (const [x, y, h, what] of [[18, 38.5, CEIL0 - 0.3, 'Camera point over the sit-out'], [18, 17, CEIL0 - 0.3, 'Wi-Fi point, dining ceiling'], [11.4, 29.5, FFL + 4, 'TV point, living']]) {
+  // solar: the three panel rows on the terrace to the hybrid inverter in the service room (DC), the inverter down the
+  // stair-wall riser to the DB (AC), ahead of the AWAY isolator
+  const INV = [0.6, 2.6, ROOF + 4.2];
+  node('inverter', 'solar', ...INV, '5 kW hybrid inverter with a 5 kWh lithium battery, service room');
+  for (const [x, y] of [[17.2, 26], [24.4, 22], [24.4, 6]]) run('solar', [[x, y, ROOF + 1.2], [x, y, ROOF + 0.3], [x, 12.4, ROOF + 0.3], [12.4, 12.4, ROOF + 0.3], [12.4, 12.4, CEIL2 - 0.3], [0.6, 12.4, CEIL2 - 0.3], [0.6, INV[1], CEIL2 - 0.3], [INV[0], INV[1], INV[2]]], 6, `Solar row at ${x}, ${y} to the inverter (4 mm² DC cable in conduit)`);
+  run('solar', [[INV[0], INV[1], INV[2]], [0.6, 12.6, INV[2]], [6, 12.6, INV[2]], [6, 14, INV[2]], [6, 14, CEIL0 - 0.35], [6, DB.y, CEIL0 - 0.35], [DB.x, DB.y, CEIL0 - 0.35], [DB.x, DB.y, DB.h]], 6, 'Inverter to the house DB, 6 mm²');
+  // data: Cat6 from a network box by the DB to the cameras, the Wi-Fi points, the TVs and the door phone
+  const DATA = [[-0.6, -0.6, CEIL0 - 0.3, 'Camera, north-west corner'], [28.6, -0.6, CEIL0 - 0.3, 'Camera, north-east corner'], [-0.6, 34.6, CEIL0 - 0.3, 'Camera, south-west corner'],
+    [28.6, 34.6, CEIL0 - 0.3, 'Camera, south-east corner over the sit-out'], [14.5, 17.5, CEIL0 - 0.3, 'Wi-Fi point, dining ceiling'], [11.4, 27.4, FFL + 4, 'TV point, living'],
+    [19, 34.2, FFL + 4.5, 'Video door phone by the main door'], [7, 30, CEIL1 - 0.3, 'Wi-Fi point, lounge ceiling'], [27.6, 17.75, L1F + 4, 'TV point, master suite'], [5.8, 26.4, L1F + 4, 'TV point, lounge']];
+  for (const [x, y, h, what] of DATA) {
     node('hub', 'data', x, y, h, what);
-    run('data', [[DB.x, DB.y, DB.h + 0.6], [DB.x, DB.y, CEIL0 - 0.3], ...ortho([DB.x, DB.y], [x, y], CEIL0 - 0.3).slice(1), [x, y, h]], 20, `${what} (empty 20 mm conduit)`);
+    const up = h > CEIL0 ? [[6, DB.y, CEIL0 - 0.3], [6, 14, CEIL0 - 0.3], [6, 14, CEIL1 - 0.3], ...ortho([6, 14], [x, y], CEIL1 - 0.3).slice(1)] : ortho([DB.x, DB.y], [x, y], CEIL0 - 0.3).slice(1);
+    run('data', [[DB.x, DB.y, DB.h + 0.6], [DB.x, DB.y, CEIL0 - 0.3], ...up, [x, y, h]], 20, `${what} (Cat6 in 20 mm conduit)`);
   }
 }
 
@@ -303,13 +362,13 @@ buildPlumbing();
 buildWiring();
 
 /* ------------------------------------------------------------- output --- */
-const CUT = LEVELS[1].ffl, levelAt = h => (h < CUT ? 0 : 1);
+const CUTS = [LEVELS[1].ffl, LEVELS[2].ffl], levelAt = h => CUTS.filter(c => h >= c).length;
 export const SEGMENTS = (() => {
   const out = [];
   for (const r of runs) for (let i = 1; i < r.pts.length; i++) {
     const a = r.pts[i - 1], b = r.pts[i];
     if (Math.abs(a[0] - b[0]) < EPS && Math.abs(a[1] - b[1]) < EPS) {
-      const lo = Math.min(a[2], b[2]), hi = Math.max(a[2], b[2]), cuts = [lo, ...(CUT > lo && CUT < hi ? [CUT] : []), hi];
+      const lo = Math.min(a[2], b[2]), hi = Math.max(a[2], b[2]), cuts = [lo, ...CUTS.filter(c => c > lo && c < hi), hi];
       for (let k = 1; k < cuts.length; k++) out.push({ sys: r.sys, size: r.size, a: [a[0], a[1], cuts[k - 1]], b: [a[0], a[1], cuts[k]], level: levelAt((cuts[k - 1] + cuts[k]) / 2), label: r.label });
     } else out.push({ sys: r.sys, size: r.size, a, b, level: levelAt(Math.max(a[2], b[2]) - 0.01), label: r.label });
   }
@@ -339,28 +398,30 @@ export function servicesMarkdown() {
     'Generated from [services.js](services.js) by `npm run services:first-home`. Do not edit by hand: the checks fail if it is stale.', '',
     'A coordinated layout for planning and costing, not a stamped drawing: the electrician and the plumber fix the final routes on site.', '',
     '## Supply and the away switch', '',
-    `- **Supply:** ${A.supply}.`, `- **Away switch:** ${A.away}. So ${away} stay on in the house while you are away.`,
+    `- **Supply:** ${A.supply}.`, `- **Solar:** ${A.solar}.`, `- **Away switch:** ${A.away}. So ${away} stay on in the house while you are away.`,
     `- **Water:** a stop valve at the house tank's outlet; shut it when the house is locked up. The farm's tank and the troughs stay on.`, '',
     '## House circuits (house DB)', '', ...table('DB'), '',
-    `House: connected about ${(H.connected / 1000).toFixed(1)} kW (the AC and geyser points counted as if fitted), about ${(H.demand / 1000).toFixed(1)} kW after diversity.`, '',
+    `House: connected about ${(H.connected / 1000).toFixed(1)} kW (the five ACs and three geysers fitted), about ${(H.demand / 1000).toFixed(1)} kW after diversity.`, '',
     '## Farm circuits (farm board in the pump room)', '', ...table('FB'), '',
     `Farm: connected about ${(Fm.connected / 1000).toFixed(1)} kW, about ${(Fm.demand / 1000).toFixed(1)} kW after diversity.`,
     `In all ${POINTS.filter(p => p.kind === 'light').length} light points, ${POINTS.filter(p => p.kind === 'fan').length} fan points, ${POINTS.filter(p => p.kind === 's6').length} 6 A and ${POINTS.filter(p => p.kind === 's16').length} 16 A sockets, two earth pits.`, '',
     '## Wet fittings', '', '| Fitting | Where | Cold | Hot | Drain |', '| --- | --- | --- | --- | --- |',
-    ...[...FIXTURES, ...FARM_FIXTURES].map(f => `| ${f.t} | ${f.room} | yes | ${f.hot ? 'yes, from the geyser point' : '—'} | ${f.drain ?? '—'} |`), '',
+    ...[...FIXTURES, ...FARM_FIXTURES].map(f => `| ${f.t} | ${f.room} | yes | ${f.hot ? 'yes, solar heater and geyser' : '—'} | ${f.drain ?? '—'} |`), '',
     '## How the water goes round', '',
-    '- **In:** the borewell in the north-east corner fills the 10,000 L sump by the gate. The pump in the pump room lifts it to the house tank on the service room roof and to the 1,000 L shed tank on the feed store; the worker\'s home has its own 500 L tank. A capped corporation line waits at the street for a village supply.',
-    '- **House out:** both baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.',
+    '- **In:** the borewell in the north-east corner fills the 10,000 L sump by the gate. The pump in the pump room lifts it to the house tank on the service room roof (one floor higher now, over the first floor) and to the 1,000 L shed tank on the feed store; the worker\'s home has its own 500 L tank. A capped corporation line waits at the street for a village supply.',
+    '- **House out:** all three baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.',
     '- **Worker out:** the worker\'s WC, shower, basin and sink drain to a small septic tank of its own by the street.',
     '- **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.',
     '- **Gas:** the 1 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap in the kitchen yard, sleeved under the side veranda. The LPG stays as the back-up.',
-    '- **Rain:** four downpipes take the terrace\'s rain to a recharge pit on the north lawn.', '',
+    '- **Hot water:** a 200 L solar water heater on the service room roof feeds the three geysers, which only top up on cloudy days.',
+    '- **Rain:** four downpipes take the terrace\'s rain, and a fifth the balcony\'s, to a recharge pit on the north lawn.', '',
     '## Pipe and cable lengths', '', '| System | Size | Metres |', '| --- | --- | --- |',
-    ...[...byGroup('plumbing'), ...byGroup('wiring')].map(s => `| ${SYS[s.sys].name} | ${s.size ? (SYS[s.sys].group === 'plumbing' ? `${s.size} mm` : s.sys === 'data' ? `${s.size} mm conduit` : `${s.size} mm²`) : '—'} | ${s.m} |`), '',
+    ...[...byGroup('plumbing'), ...byGroup('wiring')].map(s => `| ${SYS[s.sys].name} | ${s.size ? (SYS[s.sys].group === 'plumbing' ? `${s.size} mm` : s.sys === 'data' ? `${s.size} mm conduit` : s.sys === 'solar' ? `${s.size} mm²` : `${s.size} mm²`) : '—'} | ${s.m} |`), '',
     '## Assumptions', '',
     `- **Pipes:** ${A.pipe}; the biogas line is ${A.gas} mm HDPE.`, `- **Tanks:** ${A.tank.litres} L on the service room, ${A.farmTank.litres} L on the feed store, ${A.workerTank.litres} L on the worker's home, all filled from the 10,000 L sump.`,
     '- **Borewell:** depth and yield are not known until it is drilled; the 1.5 HP pump is a common size for a village borewell, not a design.',
-    '- **Geysers and ACs:** only their points, cables and pipe sleeves are laid; nothing is fitted.',
+    '- **Geysers and ACs:** fitted: five inverter split ACs (both bedrooms, the living, the master suite, the work space) and three geysers. The AC outdoor units sit on brackets on the outside walls and on the terrace.',
+    '- **Solar:** the 5 kW size, the battery and the three-phase supply are my estimates; a local installer sizes them from the TNEB bill and the roof survey.',
     '- **Drip lines** for the fodder plot and the kitchen garden are in the budget but not drawn.', '',
   ];
   return lines.join('\n');

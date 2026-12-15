@@ -9,7 +9,8 @@ Then, on the fodder question: "Keep fewer animals." So the herd below is cut to 
 and ten hens, the sheds are smaller, and the space they free goes to fodder, so the plot grows about half of what the
 animals eat instead of a tenth.
 
-So the house stays as it is (small, one storey, the service room on the terrace), with three additions, and the whole
+So the house stays as it is (small, one storey, the service room on the terrace; it later grew a first floor, see
+[FIRST-FLOOR-PLAN.md](FIRST-FLOOR-PLAN.md)), with three additions, and the whole
 plot around it is redrawn as a small working farm for a family with children. It no longer copies the Compact Duplex
 Lite's outer space. This file is the plan; [plan.js](plan.js), [services.js](services.js) and [budget.js](budget.js)
 carry it out, and [check-plan.mjs](check-plan.mjs) holds it to the rules below.
@@ -165,7 +166,8 @@ home stay on while the family's house is shut.
 
 ## 10. Rules the checks hold the plan to
 
-- The house is unchanged inside and stays bare; only its portico, kitchen yard and laundry court are new.
+- The house's portico, kitchen yard and laundry court are new (the first floor and the fit-out came later, in
+  [FIRST-FLOOR-PLAN.md](FIRST-FLOOR-PLAN.md)).
 - Each shelter gives at least the space per animal in section 3.
 - Animal pens and sheds are at least 25' from the house's plinth and 30' from the play area; the biogas plant and the
   compost beds at least 15' from the house.

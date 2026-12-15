@@ -6,7 +6,7 @@ This folder contains all residential, homestead, and architectural building proj
 
 | Project | Type | Footprint / Carpet | Key Highlights | Viewer Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **First Home** | 2-Bedroom Single Storey | 952 sq.ft built-up + 256 sq.ft terrace rooms | Small and bare, terrace service room, portico, kitchen yard, laundry court, on a village farm with a cow, goats, hens, a dog, biogas, a worker's home and a farm shop | [Open 3D Plan](./viewer/?plan=first-home) |
+| **First Home** | 3-Bedroom G+1 | 952 + 979 sq.ft built-up + 256 sq.ft terrace rooms | Master suite with walk-in and bay window, fitted kitchen, rooftop solar, terrace service room, portico, kitchen yard, laundry court, on a village farm with a cow, goats, hens, a dog, biogas, a worker's home and a farm shop | [Open 3D Plan](./viewer/?plan=first-home) |
 | **Compact Duplex Lite** | 3-Bedroom Villa | 4,066 sq.ft carpet | Central courtyard, oonjal hall, Kerala tiled portico, car shed, roof service room | [Open 3D Plan](./viewer/?plan=compact-duplex-lite) |
 | **Compact Duplex Villa** | Courtyard Duplex | 2,958 sq.ft carpet | Central OTS courtyard, lotus pond, NBC optimized | [Open 3D Plan](./viewer/?plan=compact-duplex-villa) |
 | **Duplex Villa** | Luxury Duplex | 4,651 sq.ft carpet | H-plan, home theatre, games lounge, private suites | [Open 3D Plan](./viewer/?plan=duplex-villa) |

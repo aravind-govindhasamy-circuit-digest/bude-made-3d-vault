@@ -70,5 +70,5 @@ the balcony.
 ## 6. To confirm
 
 - Whether "steps outside" meant an outside staircase up to the first floor (it is inside now).
-- The solar size (5 kW is my estimate for four ACs and a family of four or five).
+- The solar size (5 kW is my estimate for five ACs and a family of four or five).
 - A door from the dining or stair side onto the veranda (still only one outside door).

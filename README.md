@@ -100,7 +100,7 @@ bude-made-3d-vault/
 ├── projects/
 │   └── architecture/
 │       ├── viewer/                   # shared 3D viewer for every house (app.js, plans.js)
-│       ├── first-home/               # small single-storey home on a village farm: plan.js, farm plan, services, budget
+│       ├── first-home/               # G+1 home with a master suite on a village farm: plan.js, farm plan, services, budget
 │       ├── compact-duplex-lite/      # plan.js, check-plan.mjs, renders, budget plan
 │       ├── compact-duplex-villa/
 │       ├── duplex-villa/

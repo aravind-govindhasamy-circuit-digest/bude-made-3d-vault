@@ -1,5 +1,9 @@
 # First Home: the plan before the build
 
+> **Later (Dec 15):** the owner asked for a first floor with a grand master suite, solar, ACs, a fitted kitchen and
+> household items. That reverses the "bare, ground floor only" brief below. The first floor, the terrace moved up and the
+> fit-out are in [FIRST-FLOOR-PLAN.md](FIRST-FLOOR-PLAN.md); this file is kept as the record of the first brief.
+
 The brief, in the owner's words: "it's my first home so let's make it as small and beautiful and budget of just
 ground floor and terrace service room, a new home so remove everything, is fully empty a lot of times."
 
