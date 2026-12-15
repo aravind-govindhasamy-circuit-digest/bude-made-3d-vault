@@ -1300,7 +1300,86 @@ const F = {
     F.pump(g, {});
     box(g, 3.2, 0.35, 3.2, 0, 0, 2.1, M.granite).castShadow = false;
   },
+  // ── farm: animals along local x (head at +x), feet at y = 0; sheds' fittings ──
+  cow(g, { s = 1, calf = false }) {                     // a cow (or a calf at s ≈ 0.6): body, head, horns, legs, tail
+    const k = calf ? 0.6 * s : s, sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14)), mat = M.cowHide;
+    add(g, sph, mat, 0, 3.0 * k, 0).scale.set(2.5 * k, 1.05 * k, 1.05 * k);
+    add(g, sph, mat, 2.7 * k, 3.35 * k, 0).scale.set(0.75 * k, 0.55 * k, 0.45 * k);
+    add(g, sph, M.cowDark, 3.35 * k, 3.15 * k, 0).scale.set(0.3 * k, 0.32 * k, 0.36 * k);       // muzzle
+    if (!calf) for (const z of [-1, 1]) add(g, cached('horn', () => new THREE.ConeGeometry(0.1, 0.7, 8)), M.cowDark, 2.6 * k, 3.95 * k, z * 0.32 * k);
+    for (const x of [-1.7, 1.6]) for (const z of [-0.55, 0.55]) cyl(g, 0.22 * k, 0.18 * k, 2.2 * k, x * k, 0, z * k, mat, 10);
+    cyl(g, 0.05 * k, 0.05 * k, 2 * k, -2.55 * k, 1.4 * k, 0, mat, 6);
+  },
+  goat(g, { s = 1 }) {
+    const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14)), mat = M.goatHide;
+    add(g, sph, mat, 0, 1.75 * s, 0).scale.set(1.25 * s, 0.6 * s, 0.55 * s);
+    add(g, sph, mat, 1.45 * s, 2.25 * s, 0).scale.set(0.45 * s, 0.32 * s, 0.28 * s);
+    for (const z of [-1, 1]) add(g, cached('ear', () => new THREE.BoxGeometry(0.1, 0.45, 0.1)), mat, 1.4 * s, 2.25 * s, z * 0.3 * s).rotation.x = z * 1.2;
+    for (const x of [-0.85, 0.8]) for (const z of [-0.3, 0.3]) cyl(g, 0.1 * s, 0.08 * s, 1.3 * s, x * s, 0, z * s, mat, 8);
+  },
+  hen(g, { s = 1 }) {
+    const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14));
+    add(g, sph, M.henFeather, 0, 0.75 * s, 0).scale.set(0.5 * s, 0.4 * s, 0.35 * s);
+    add(g, sph, M.henFeather, 0.42 * s, 1.15 * s, 0).scale.setScalar(0.2 * s);
+    add(g, sph, M.caparison ?? M.cowDark, 0.48 * s, 1.38 * s, 0).scale.set(0.12 * s, 0.1 * s, 0.04 * s);   // comb
+    for (const z of [-0.12, 0.12]) cyl(g, 0.03 * s, 0.03 * s, 0.4 * s, 0, 0, z * s, M.metal, 6);
+  },
+  dog(g, { s = 1 }) {
+    const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14)), mat = M.dogCoat;
+    add(g, sph, mat, 0, 1.55 * s, 0).scale.set(1.1 * s, 0.45 * s, 0.42 * s);
+    add(g, sph, mat, 1.2 * s, 2.15 * s, 0).scale.set(0.42 * s, 0.36 * s, 0.32 * s);
+    add(g, sph, mat, 1.55 * s, 2.05 * s, 0).scale.set(0.25 * s, 0.16 * s, 0.17 * s);           // snout
+    for (const x of [-0.75, 0.75]) for (const z of [-0.25, 0.25]) cyl(g, 0.1 * s, 0.09 * s, 1.15 * s, x * s, 0, z * s, mat, 8);
+    add(g, cached('dogTail', () => new THREE.CylinderGeometry(0.06, 0.09, 1.0, 6).rotateZ(0.9)), mat, -1.35 * s, 2.1 * s, 0);
+  },
+  manger(g, { len = 6 }) {                              // concrete feed manger along a shed's wall (wall behind, -z)
+    box(g, len, 2.0, 2.2, 0, 0, 0, M.stepSide);
+    box(g, len - 0.4, 0.05, 1.5, 0, 1.96, 0.1, M.soil);
+    tall(g, len, 0.12, 0.12, 0, 3.6, 0.9, M.metal);                                        // tie rail
+  },
+  trough(g, { len = 3 }) {                              // water trough with a float valve
+    box(g, len, 1.6, 1.6, 0, 0, 0, M.stepSide);
+    box(g, len - 0.3, 0.04, 1.3, 0, 1.5, 0, M.water);
+  },
+  biogas(g, { r = 4.2 }) {                              // fixed-dome biogas plant: the dome mound, inlet tank, outlet chamber, gas pipe
+    add(g, cached('dome' + r, () => new THREE.SphereGeometry(r, 28, 12, 0, Math.PI * 2, 0, Math.PI / 2)), M.stepSide, 0, 0, 0).scale.y = 0.35;
+    cyl(g, 1.2, 1.2, 2.6, r + 1.4, 0, 0, M.stepSide, 18); cyl(g, 1.0, 1.0, 0.05, r + 1.4, 2.56, 0, M.soil, 18);   // dung mixing tank
+    box(g, 3, 1.2, 3, -(r + 1.6), 0, 0, M.stepSide); box(g, 2.6, 0.04, 2.6, -(r + 1.6), 1.18, 0, M.soil);            // slurry outlet
+    cyl(g, 0.1, 0.1, 2.4, 0, r * 0.35, 0, M.metal, 8); cyl(g, 0.25, 0.25, 0.3, 0, r * 0.35 + 2.0, 0, M.metal, 10);  // gas outlet and valve
+  },
+  fodder(g, { len = 10, d = 4 }) {                      // a bed of Napier fodder grass in clumps
+    const blade = cached('napier', () => new THREE.ConeGeometry(0.5, 5.5, 5));
+    for (let x = -len / 2 + 0.8; x < len / 2; x += 1.6) for (let z = -d / 2 + 0.8; z < d / 2; z += 1.6)
+      add(g, blade, M.leaf, x + ((x * 7 + z * 3) % 1) * 0.3, 0, z).scale.set(1, 0.85 + ((x + z) % 3) * 0.1, 1);
+  },
+  hayStack(g, { r = 3, h = 6 }) { add(g, cached('hay' + r + h, () => new THREE.ConeGeometry(r, h, 16).translate(0, h / 2, 0)), M.hay, 0, 0, 0); },
+  beeBox(g) { box(g, 1.6, 2.0, 0.15, 0, 0, 0, M.metal); box(g, 1.6, 1.2, 1.4, 0, 2.0, 0, M.woodLight); box(g, 1.8, 0.12, 1.6, 0, 3.2, 0, M.woodMid); },
+  fence(g, { len, h = 4.5 }) {                          // livestock fence along local x: posts, top and bottom rails, mesh between
+    const n = Math.max(1, Math.round(len / 6));
+    for (let i = 0; i <= n; i++) tall(g, 0.25, h, 0.25, -len / 2 + i * len / n, 0, 0, M.woodMid);
+    for (const y of [0.4, h - 0.2]) tall(g, len, 0.12, 0.1, 0, y, 0, M.woodMid);
+    tall(g, len, h - 0.6, 0.02, 0, 0.4, 0, M.mesh);
+  },
+  goatDeck(g, { w = 12, d = 8, h = 3 }) {               // goats' slatted floor on posts, `h` off the ground, a ramp down at the front (+z)
+    for (const sx of [-1, 1]) for (const sz of [-1, 0, 1]) tall(g, 0.3, h, 0.3, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.2), M.woodMid);
+    for (let x = -w / 2 + 0.2; x < w / 2; x += 0.45) box(g, 0.3, 0.12, d, x + 0.15, h - 0.12, 0, M.woodLight);
+    tall(g, w, 2.4, 0.08, 0, h, -d / 2 + 0.04, M.woodMid);                                 // back board against the wall
+    const ramp = box(g, 2.2, 0.12, Math.hypot(h, 4.5), -w / 2 + 1.6, h / 2, d / 2 + 2.2, M.woodMid);
+    ramp.rotation.x = Math.atan2(h, 4.5);
+  },
+  coop(g, { w = 7, d = 5 }) {                           // country hens' night coop on legs: board walls, mesh front, nest boxes, sloped roof, ramp
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) tall(g, 0.3, 2, 0.3, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.2), M.woodMid);
+    box(g, w, 0.2, d, 0, 2, 0, M.woodMid);
+    tall(g, w, 4, 0.12, 0, 2.2, -d / 2 + 0.06, M.woodLight);
+    for (const sx of [-1, 1]) tall(g, 0.12, 4, d, sx * (w / 2 - 0.06), 2.2, 0, M.woodLight);
+    tall(g, w, 3.4, 0.03, 0, 2.2, d / 2 - 0.02, M.mesh);
+    box(g, w * 0.6, 1.2, 1.4, w * 0.15, 2.2, -d / 2 - 0.7, M.woodMid);                     // nest boxes on the back
+    const roof = box(g, w + 0.8, 0.15, d + 1.2, 0, 6.6, 0, M.tile); roof.rotation.x = -0.18;
+    const ramp = box(g, 1.2, 0.1, 3.2, -w / 4, 1.0, d / 2 + 1.4, M.woodMid); ramp.rotation.x = 0.68;
+  },
 };
+M.cowHide = std(0xe4e0d8, 0.95); M.cowDark = std(0x3a3a3a, 0.9); M.goatHide = std(0x4a4440, 0.95);
+M.henFeather = std(0x9a6a44, 0.95); M.dogCoat = std(0xb79063, 0.95); M.hay = std(0xc9b26a, 1);
 
 /* ============================================================ the viewer == */
 const VIEWS = {
