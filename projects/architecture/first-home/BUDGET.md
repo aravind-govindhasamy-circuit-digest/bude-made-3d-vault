@@ -6,24 +6,24 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹81–105.9 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹80.4–105.1 lakh.
 - **Fitting it out (modular kitchen, appliances, five ACs, furniture, TVs, smart and safety devices):** ₹15.9–25.6 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.1–12.5 lakh.
 - **The worker's home, the shop and pump room, the kennel:** ₹9.3–12.5 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹14.8–23.8 lakh.
-- **All of it:** ₹129.1–180.3 lakh, or ₹142–198.3 lakh with a 10% contingency.
+- **All of it:** ₹128.5–179.5 lakh, or ₹141.4–197.5 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 73.2–93.2 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 72.6–92.4 |
 | The house's services | 6.3–9.7 |
 | Fitting out the house | 15.9–25.6 |
 | The farm | 8.1–12.5 |
 | The outbuildings, kept modest | 9.3–12.5 |
 | The site | 14.8–23.8 |
 | Approvals and design | 1.5–3 |
-| **All in** | **129.1–180.3** |
-| **With 10% contingency** | **142–198.3** |
+| **All in** | **128.5–179.5** |
+| **With 10% contingency** | **141.4–197.5** |
 
 ## What the farm earns (estimates)
 
@@ -62,16 +62,16 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 
 ## The house, with its portico, side veranda, kitchen yard and laundry court
 
-Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lounge and library) and the terrace's stair room and service room 384 sq.ft, wall centre-lines: 2,492 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the three baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
+Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lounge and library) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,480 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the three baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
-| Civil, finishes, basic plumbing and wiring, 2,492 sq.ft × ₹2,153–2,573 | 53.7–64.1 | scaled |
+| Civil, finishes, basic plumbing and wiring, 2,480 sq.ft × ₹2,153–2,573 | 53.4–63.8 | scaled |
 | Sit-out under the RCC canopy (90 sq.ft × ₹1,400–1,800) | 1.3–1.6 | assumed |
-| Portico: four pillars that carry the balcony above, stone floor, three steps the full 18' width (126 sq.ft × ₹1,400–1,800) | 1.8–2.3 | assumed |
+| Portico: four pillars that carry the balcony and the service room above, stone floor, three steps the full 18' width (126 sq.ft × ₹1,400–1,800) | 1.8–2.3 | assumed |
 | Outside steps in front of the portico: black granite treads, a steel handrail at each end, a granite apron at the foot | 0.2–0.4 | assumed |
-| Balcony over the portico: RCC slab, deck tiles, railing, waterproofing (216 sq.ft × ₹1,400–1,800) | 3–3.9 | assumed |
-| Balcony pergola, planter box and its drip | 0.4–0.7 | assumed |
+| Balcony over the portico, roofed by the service room: RCC slab, two pillars at its front corners, deck tiles, railing (216 sq.ft × ₹1,400–1,800) | 3–3.9 | assumed |
+| Balcony planter box and its drip | 0.1–0.2 | assumed |
 | Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room | 0.3–0.5 | assumed |
 | Open RCC stair outside in front of the kitchen beside the portico, to the balcony and on to the terrace: a compact U of three short flights and two landings a floor on RCC posts, its plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight, a wall rail on the kitchen side, a garden-tool cupboard under the first landing (the stair room over it is in the house area) | 2.4–3.8 | assumed |
 | Store room and pantry where the old inside stair was: steel shelves, a rack and a cupboard, two doors off the dining, two small windows | 0.35–0.6 | assumed |
@@ -84,7 +84,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Grills on every window of both floors, a grill safety door at the main door, a lockable grill gate at the foot of the outside stair, insect mesh, the stair room and terrace locks | 1.4–2.25 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **73.2–93.2** | |
+| **Subtotal** | **72.6–92.4** | |
 
 ## The house's services
 
@@ -92,12 +92,12 @@ What the house needs beyond the house rate, from services.js.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
-| 1,500 L tank on the service room roof, stand, stop valve, float switch | 0.2–0.35 | assumed |
-| 200 L evacuated-tube solar water heater and its hot lines to the three geysers | 0.3–0.45 | assumed |
-| Rooftop solar, 5 kW: nine panels, the mounting rows, a hybrid inverter, a 5 kWh lithium battery, the net meter (before any PM Surya Ghar subsidy; check eligibility) | 3.8–5.5 | assumed |
+| 1,500 L tank on the stair room and service room roof, stand, stop valve, float switch, a steel ladder up from the terrace | 0.25–0.4 | assumed |
+| 200 L evacuated-tube solar water heater on the terrace and its hot lines to the three geysers | 0.3–0.45 | assumed |
+| Rooftop solar, 5 kW: nine panels in three rows on the stair room and service room roof, the mounting frames, a hybrid inverter, a 5 kWh lithium battery, the net meter (before any PM Surya Ghar subsidy; check eligibility) | 3.8–5.5 | assumed |
 | Three-phase supply: the TNEB upgrade, a bigger service cable, the 4-pole away isolator | 0.3–0.6 | assumed |
-| Rising main from the pump room (69 m with the borewell line, buried) | 0.4–0.7 | assumed |
-| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (80 m with chambers) | 0.3–0.5 | assumed |
+| Rising main from the pump room (75 m with the borewell line, buried) | 0.4–0.7 | assumed |
+| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (92 m with chambers) | 0.3–0.5 | assumed |
 | Rain-water outlets, four downpipes and the recharge pit | 0.2–0.35 | assumed |
 | House service cable from the gate (54 m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (108 m) | 0.6–1 | assumed |
 | Biogas line to the kitchen (42 m), water trap, a biogas hob | 0.15–0.25 | assumed |

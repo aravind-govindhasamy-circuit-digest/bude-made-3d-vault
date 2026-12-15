@@ -1,7 +1,7 @@
 # First Home
 
 A first home on a working village farm. The house is G+1: two bedrooms downstairs, a grand master suite upstairs, and
-on the terrace a service room, a stair room and 5 kW of solar. The stair is outside and open at the front, beside the portico, the way Indian houses build it: the compact U that was inside, moved out in front of the kitchen, so the house, the portico and the stair make one rectangle. Around it the whole 33-cent plot is a small farm for a family with children:
+on the terrace a service room and a stair room as one block at the front, with the tank and 5 kW of solar on its roof. The stair is outside and open at the front, beside the portico, the way Indian houses build it: the compact U that was inside, moved out in front of the kitchen, so the house, the portico and the stair make one rectangle. Around it the whole 33-cent plot is a small farm for a family with children:
 one native cow and her calf, three goats, ten country hens, a dog, a fodder plot that grows about half their
 feed, a small biogas plant, a kitchen garden and fruit trees,
 a play area, a worker's home and a farm shop on the street.
@@ -12,8 +12,8 @@ income: [BUDGET.md](BUDGET.md)
 
 ## The house
 
-- **Size:** 31' × 34', 1,054 sq.ft built-up on each floor (nothing projects), an 18' × 12' open balcony with a pergola
-  over the portico, and 384 sq.ft on the terrace: the service room and the stair room over the stair. The house, the
+- **Size:** 31' × 34', 1,054 sq.ft built-up on each floor (nothing projects), an 18' × 12' balcony over the portico,
+  roofed by the service room, and 372 sq.ft on the terrace: the stair room over the stair and the service room over the balcony. The house, the
   sit-out, the stair and the portico stand on one 31'9" × 46'4" rectangle of plinth; only the side veranda runs down the south side.
 - **Front:** in front of the kitchen the open stair (13'4" × 11'8"); beside it, in front of the living, a sit-out with a
   thinnai each side of the main door and the portico (18' × 7', out to the north corner) in front of that, under the
@@ -26,7 +26,7 @@ income: [BUDGET.md](BUDGET.md)
   north-west, a common bath, and a store room and a pantry off the dining between bedroom 1 and the kitchen.
 - **First floor, the master suite:** a 14' × 22' bedroom with a window seat inside the north wall, a walk-in wardrobe
   between the bedroom and the master bath (tub, glass shower, vanity), a 12' × 12' work space, a lounge and library with
-  a tea and coffee counter, and the open balcony over the portico with a pergola. The lounge is entered from the balcony.
+  a tea and coffee counter, and the balcony over the portico, roofed by the service room. The lounge is entered from the balcony.
 - **Staircase:** outside and open, in front of the kitchen, right beside the portico on its south side, inside the
   house's south wall line (nothing past the kitchen wall) and level with the portico's front. It is the compact U that was
   inside the house, moved out: from the portico 9 steps south along the front, a flat landing, 4 steps west, a flat
@@ -39,8 +39,10 @@ income: [BUDGET.md](BUDGET.md)
   front, the grease trap before the banana circle.
 - **Laundry court:** straight behind the house, on its west side: washing stone under a lean-to, a bucket rack,
   clothes lines, low walls; reached by the veranda's back steps.
-- **Terrace:** a 19' × 12' service room at the back over the work space, near the tank and the soil stack, its door off
-  the terrace (washing machine, sink, the solar inverter and battery); the stair room at the front over the stair, opening onto the terrace; the 1,500 L tank and a 200 L solar water heater on its roof, three rows of solar panels.
+- **Terrace:** one 31' × 12' block across the front: the stair room over the stair and an 18' × 12' service room over the
+  balcony, a door between them and a door each onto the terrace (washing machine, sink, the solar inverter and battery).
+  On its roof the 1,500 L tank at the north end and nine solar panels (5 kW) in three rows south of it; a ladder up from
+  the terrace. The 200 L solar water heater stands on the open terrace in the back corner, below the tank.
 - **Fitted:** five inverter ACs, three geysers, furniture and wardrobes, three TVs on units with drawers, shutters and a cabinet over each, five cameras, a video door phone, a smart lock,
   Wi-Fi, smoke and gas detectors. One outside door into the house, the main door with its grill safety door. Grills and mesh on every window.
   The house's AWAY switch cuts everything but a night lamp, the outside stair's lights, the stair room, the terrace and the yard lights.
@@ -64,8 +66,8 @@ every day. The 1 m³ biogas plant runs on the cow's dung and the kitchen waste a
 
 ## Budget and income
 
-All in about ₹129–180 lakh (₹142–198 lakh with a 10% contingency): the G+1 house with its outside stair, additions, services, solar
-and approvals ₹81–105.9 lakh, fitting it out ₹15.9–25.6 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
+All in about ₹128.5–179.5 lakh (₹141.4–197.5 lakh with a 10% contingency): the G+1 house with its outside stair, additions, services, solar
+and approvals ₹80.4–105.1 lakh, fitting it out ₹15.9–25.6 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
 and bike shed) ₹14.8–23.8 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
 it runs at a small loss (₹0.1–1.3 lakh a year), about what the family's own milk, eggs and vegetables are worth.
 Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is an estimate to check locally.

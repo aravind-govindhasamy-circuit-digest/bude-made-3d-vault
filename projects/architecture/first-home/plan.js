@@ -2,7 +2,8 @@
 // FIRST HOME — LAYOUT DATA (single source of truth)
 // A first home: two bedrooms on the ground floor, one grand master suite on the first floor (bedroom with a window seat
 // inside the wall line, a walk-in wardrobe between it and the bath, a work space, a lounge with a tea counter, a balcony
-// on the portico roof), and on the terrace a closed service room, the stair room at the front and rooftop solar. The
+// on the portico roof), and on the terrace one closed block at the front, the stair room and the service room side by side,
+// with the tank and the rooftop solar on its roof. The
 // stair is outside at the front, open, the way Indian houses build it beside the portico: the compact U that was inside
 // the house (three short flights, two flat landings, low steps an older person can climb), set in front of the kitchen
 // within the house's own south wall line, so the house, the stair and the portico make one rectangle. It is often locked with nobody in, so it still looks after itself: one outside door, grills on every window, an
@@ -16,7 +17,8 @@
 //   level 0 = Ground floor — portico, sit-out with thinnais, side veranda, living, pooja, dining, kitchen, bedroom 1 + bath, bedroom 2,
 //             common bath, store room, pantry, the open stair beside the portico; the kitchen yard and the laundry court; the farm and its outbuildings
 //   level 1 = First floor  — the master suite: bedroom, window seat, walk-in wardrobe, master bath, work space, lounge and library, balcony, the stair's landings
-//   level 2 = Terrace      — service room (the tank and the solar water heater on its roof), the stair room over the stair at the front, open terrace with solar panels
+//   level 2 = Terrace      — one block at the front: the stair room over the stair and the service room over the balcony, a door between,
+//             the tank and the solar panels on its roof; the open terrace with the solar water heater
 // Read by viewer/app.js (the shared 3D viewer), services.js and check-plan.mjs.
 //
 // Units: feet. Plan coords: X runs south→north, Y runs west→east. The main door faces EAST. Room rects are wall
@@ -180,22 +182,23 @@ export const ROOMS = [
       'Bookshelves, a reading chair and a lamp in the library'] },
   { id: 'balcony', name: 'Balcony', local: 'மாடம்', level: 1, group: 'Master Suite', outdoor: true, floor: 'deck',
     rects: [[10, 34, 28, 46]], label: [19, 44.2], labelW: 5,
-    notes: ['18\' × 12\' on the portico\'s roof, facing east for the morning sun; the outside stair arrives at its south end', 'A timber pergola, two chairs and a small table, plants; 3\'-6" parapet'] },
+    notes: ['18\' × 12\' on the portico\'s roof, facing east for the morning sun; the outside stair arrives at its south end', 'Roofed by the service room above, on two pillars at its front corners over the portico\'s: shade and rain cover; two chairs and a small table, plants; 3\'-6" parapet'] },
 
   // ═══════════════════════════ TERRACE ═══════════════════════════════
   { id: 'stair_roof', name: 'Stair Room', level: 2, group: 'Terrace', floor: 'oxide', floorRects: [],
     rects: [[-3, 34, 10, 46]], label: [4.6, 40.2], labelScale: 0.5, labelW: 5,
     notes: ['A closed room over the outside stair where it arrives on the terrace, with a lockable door out onto the terrace and two windows',
-      'Its roof covers the whole stair below it'] },
+      'One block with the service room beside it, a door between; its roof covers the whole stair below it and carries solar panels'] },
   { id: 'service_room', name: 'Service Room', level: 2, group: 'Terrace', floor: 'wet',
-    rects: [[-3, 0, 16, 12]], label: [6.5, 6.6],
-    notes: ['Closed room over the work space and part of the suite bath, extended north to 19\' × 12\', at the back over the baths (close to the tank and the soil stack), its door off the terrace: the washing machine, a sink, drying lines for rainy days, storage shelves; the solar inverter and its battery',
-      'Its roof carries the 1,500 L water tank and the 200 L solar water heater (south-west, Vastu); steel ladder up from the terrace',
-      'Jali windows south and west, so wet clothes dry with the door locked'] },
+    rects: [[10, 34, 28, 46]], label: [19, 41.6],
+    notes: ['18\' × 12\' over the balcony, joined to the stair room on its south side as one 31\' × 12\' block across the front of the terrace; a door from the stair room\'s landing and a door off the terrace',
+      'The washing machine and a sink on the terrace wall, drying lines for rainy days, storage shelves; the solar inverter and its battery right under the panels',
+      'The block\'s roof carries the 1,500 L water tank at its north end and three rows of solar panels south of it; a steel ladder up from the terrace',
+      'Jali windows north and east, so wet clothes dry with the doors locked'] },
   { id: 'terrace', name: 'Open Terrace', level: 2, group: 'Terrace', outdoor: true, floor: 'roof',
-    rects: [[16, 0, 28, 12], [-3, 12, 28, 34]], label: [18, 16],
+    rects: [[-3, 0, 28, 34]], label: [18, 16],
     notes: ['Weathering tiles on the roof slab, falling to four rain-water outlets; 3\'-6" parapet all round',
-      'About 5 kW of solar panels in three rows tilted south, north of the stair room and service room; the AC outdoor units; drying lines'] },
+      'The 200 L solar water heater in the back corner, fed from the tank on the front block; the AC outdoor units; drying lines; all open, the panels are up on the front block'] },
 ];
 
 // ═══════════════════════════ THE FARM AND ITS OUTBUILDINGS (FARM-PLAN.md) ═══════════════════════════
@@ -324,7 +327,8 @@ export const DOORS = [
   { level: 1, x: 21, y: 34, w: 6, type: 'slide', name: 'Balcony doors' },
   { level: 1, x: 12, y: 34, w: 3, type: 'single', into: 'lounge', hinge: 'b' },
   // terrace
-  { level: 2, x: 4, y: 12, w: 3, type: 'single', into: 'service_room', hinge: 'a', name: 'Service room door' },   // from the terrace
+  { level: 2, x: 15, y: 34, w: 3, type: 'single', into: 'service_room', hinge: 'a', name: 'Service room door' },   // from the terrace
+  { level: 2, x: 10, y: 36.1, w: 2.75, type: 'single', into: 'service_room', hinge: 'a', name: 'Stair room to service room' },   // off the stair's top landing
   { level: 2, x: 8.5, y: 34, w: 2.75, type: 'single', into: 'stair_roof', hinge: 'b', name: 'Terrace door' },   // from the stair's top landing
   // the farm's closed rooms
   { level: 0, x: 71, y: -14, w: 3.5, type: 'single', into: 'feed_store', hinge: 'a', name: 'Feed store door' },
@@ -360,9 +364,8 @@ export const WINDOWS = [
   { level: 1, x: -3, y: 29, w: 4, sill: 4, head: 7 },        // lounge, south, over the tea counter
   { level: 1, x: 5, y: 34, w: 4, sill: 3, head: 7 },         // lounge, east
   { level: 1, x: -3, y: 19.25, w: 4, sill: 3, head: 7 },     // library, south
-  { level: 2, x: -3, y: 6, w: 4, sill: 3, head: 7, jali: true },  // service room, south
-  { level: 2, x: 6, y: 0, w: 4, sill: 3, head: 7, jali: true },   // service room, west
-  { level: 2, x: 16, y: 6, w: 4, sill: 3.5, head: 7, jali: true },   // service room, north, onto the terrace
+  { level: 2, x: 28, y: 40, w: 4, sill: 3, head: 7, jali: true },   // service room, north
+  { level: 2, x: 22, y: 46, w: 4, sill: 3, head: 7, jali: true },   // service room, east, over the front
   { level: 2, x: -3, y: 40.2, w: 3, sill: 3.5, head: 7 },    // stair room, south
   { level: 2, x: 3.5, y: 46, w: 3, sill: 3.5, head: 7 },     // stair room, east, over the front
   { level: 0, x: 85, y: -14, w: 4, sill: 5, head: 8, jali: true },   // feed store, north, high
@@ -627,25 +630,27 @@ export const FURNITURE = [
   L1({ t: 'coffeeTable', x: 6.4, y: 29.7, w: 3.4, d: 1.4 }),
   L1({ t: 'wifiAP', x: 7, y: 30 }), L1({ t: 'smokeDetector', x: 11, y: 30 }), L1({ t: 'ceilingFan', x: 6.4, y: 30 }),
   lived(L1({ t: 'plant', x: 13.1, y: 27.0, s: 0.8 })),
-  // balcony on the portico's roof: a pergola, a small table and two chairs, plants along the parapet
-  L1({ t: 'pergola', x: 19, y: 40.5, w: 16, d: 10.5 }),
+  // balcony on the portico's roof, roofed by the service room: two pillars at its front corners over the portico's, a small
+  // table and two chairs, plants along the parapet
+  ...[10.75, 27.25].map(x => L1({ t: 'pillar', x, y: 45.25 })),
   L1({ t: 'roundTable', x: 19, y: 40.5, r: 1.3 }),
   L1({ t: 'armchair', x: 16.8, y: 40.5, rot: 90 }), L1({ t: 'armchair', x: 21.2, y: 40.5, rot: 270 }),
   L1({ t: 'planter', x: 19, y: 45.0, len: 12 }),
   lived(L1({ t: 'plant', x: 11.0, y: 35.2, s: 0.9 })), lived(L1({ t: 'plant', x: 27.0, y: 35.2, s: 0.9 })),
 
   // ══ Terrace ══
-  // service room: the washing machine, a sink, drying lines, shelves; the solar inverter and its battery
-  L2({ t: 'counter', x: 14.625, y: 2.6, len: 3, sink: [0], rot: 270 }),
-  L2({ t: 'washer', x: 14.6, y: 9.2, rot: 270 }),
-  L2({ t: 'dryingLines', x: 6, y: 7.2, w: 11 }),
-  L2({ t: 'racks', x: -1.8, y: 9.2, len: 4, rot: 90 }),
-  L2({ t: 'inverter', x: -2.0, y: 2.6, rot: 90 }), L2({ t: 'batteryBank', x: -2.0, y: 4.6, rot: 90 }),
-  // on the service room's roof: the 200 L solar water heater beside the tank (the tank is drawn by the services model)
-  L2({ t: 'solarHeater', x: 8.4, y: 8.0, rot: 270, lift: WALL_H + 0.6 }),
-  L2({ t: 'ladder', x: 16.45, y: 9.6, h: WALL_H + 1.8, rot: 90 }),
-  // about 5 kW of panels: three rows tilted south, north of the stair room and the service room
-  ...[[17.2, 28.2, 11], [24.4, 22, 11], [24.4, 6, 11]].map(([x, y, len]) => L2({ t: 'solarRow', x, y, len, rot: 270 })),
+  // service room over the balcony: the washing machine and a sink on the terrace wall, drying lines, shelves; the solar
+  // inverter and its battery on the east wall, right under the panels
+  L2({ t: 'counter', x: 19.6, y: 35.45, len: 3, sink: [0], rot: 0 }),
+  L2({ t: 'washer', x: 22.6, y: 35.4, rot: 0 }),
+  L2({ t: 'dryingLines', x: 19.5, y: 41.2, w: 13 }),
+  L2({ t: 'racks', x: 26.8, y: 40, len: 4, rot: 270 }),
+  L2({ t: 'inverter', x: 12.4, y: 45.4, rot: 180 }), L2({ t: 'batteryBank', x: 14.6, y: 45.4, rot: 180 }),
+  // the 200 L solar water heater on the open terrace, in the back corner, below the tank that feeds it
+  L2({ t: 'solarHeater', x: 2.5, y: 4.5, rot: 270 }),
+  L2({ t: 'ladder', x: 25.0, y: 33.55, h: WALL_H + 1.8, rot: 180 }),
+  // about 5 kW of panels on the stair room and service room's roof: three rows tilted south, the tank north of them
+  ...[0.8, 9.3, 17.8].map(x => L2({ t: 'solarRow', x, y: 40, len: 11, rot: 270, lift: WALL_H + 0.6 })),
   // AC outdoor units for the suite, drying lines in the sun
   L2({ t: 'acOutdoor', x: 10.6, y: 28.0, rot: 90 }), L2({ t: 'acOutdoor', x: 10.6, y: 31.6, rot: 90 }),
   // ground-floor AC outdoor units: on stands by the back wall and on the north wall

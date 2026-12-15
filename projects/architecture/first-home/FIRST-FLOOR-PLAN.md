@@ -33,7 +33,7 @@ The stair is outside and open at the front, beside the portico, and arrives at t
 | Master bath | 8' × 12' | The two ground baths | Double vanity, glass shower, bathtub, WC, geyser and solar hot water; on the same soil stack as the baths below |
 | Work space | 12' × 12' | Bedroom 1 | Desk under the west window, bookshelf, printer, a reading chair; its own door off the lounge |
 | Lounge and library | 17' × 7.5' plus 17' × 14.5' | Kitchen, store room, pantry | Entered from the balcony. Sofa facing a TV unit with storage, a tea and coffee counter with a sink, a kettle and a coffee maker; behind the TV unit, bookshelves, a reading chair and a lamp; doors to the bedroom and the work space |
-| Balcony | 18' × 12' | Sit-out and portico | On the portico's roof, facing east (morning sun), open with a pergola: plants, a table, two chairs. Doors from the bedroom and the lounge; the outside stair arrives at its south end |
+| Balcony | 18' × 12' | Sit-out and portico | On the portico's roof, facing east (morning sun), roofed by the service room since section 12: plants, a table, two chairs. Doors from the bedroom and the lounge; the outside stair arrives at its south end |
 
 ## 3. Terrace and services on top
 
@@ -44,6 +44,7 @@ The stair is outside and open at the front, beside the portico, and arrives at t
   the service room, net metering with TNEB.
 - **Solar water heater:** 200 L on the service room's roof beside the tank, feeding the suite bath and the ground baths;
   the geysers are the back-up for cloudy days.
+- Section 12 has where these sit now: the service room, tank and panels on one block at the front, the heater on the terrace.
 - AC outdoor units on the terrace and on brackets on the back wall.
 
 ## 4. Fit-out through the house (the "bare" rule is dropped)
@@ -152,7 +153,7 @@ open space please. like what we have now in the left side of potico".
 - **Not yet checked:** the stair passes the lounge's south window at the tea counter on its way to the terrace; the
   window keeps its grill. Not checked in a real browser.
 
-## 11. The inside U moved outside, no front veranda (15 Dec 2026, 13:12)
+## 11. The inside U moved outside, no front veranda (15 Dec 2026, 13:12; terrace changed in section 12)
 
 Aravind's answer on section 10: "i feel in front no need of the side varanda , the steps feels like an extention now,
 bro , no pleasenever go out of the building in the kitchen side for steps. just do like what is inside of the home move
@@ -175,3 +176,28 @@ that to outside thats it. and no zebra kind of steps i want U shaped because if 
   window now looks out under the stair.
 - **Budget:** the stair at ₹2.4–3.8 lakh (my estimate). All in ₹129.1–180.3 lakh, ₹142–198.3 lakh with a 10% contingency.
   Not checked in a real browser.
+
+## 12. The service room joined to the stair room, solar on top (15 Dec 2026, 13:25)
+
+Aravind's answer: "merge the service room and the stair room, and solor need to be top of the service and stair room
+please".
+
+- **One block:** the service room moves from the back of the terrace to the front, over the balcony, right beside the
+  stair room: one 31' × 12' closed block across the front of the terrace (stair room 13' × 12', service room 18' × 12',
+  372 sq.ft). A door joins them off the stair's top landing; the stair room keeps its door onto the terrace and the
+  service room has its own. Inside: the washing machine and a sink on the terrace wall, drying lines, shelves, the
+  inverter and battery.
+- **Balcony:** now roofed by the service room, on two pillars at its front corners over the portico's. The pergola is gone.
+- **Tank:** the 1,500 L tank sits on the block's roof at its north end, north of the panels so it never shades them. It
+  stands 35' up on its stand, about 11' over the terrace floor, so it still feeds every tap, the geysers and the solar
+  water heater by gravity.
+- **Solar:** nine 550 W panels in three rows of three on the block's roof, tilted south: still about 5 kW. That is all the
+  roof holds beside the tank; a bigger system would need panels on the open terrace again. The inverter and battery
+  sit in the service room under them, and a cable runs down the house's front wall to the DB.
+- **Solar water heater:** off the old service room roof and onto the open terrace in the back corner, below the tank.
+- **Waste:** the service room's sink and washing machine drain out through its terrace wall and along the terrace
+  under the tiles to the soil stack at the back, so no soap reaches the banana circle.
+- **Open terrace:** now the whole roof of the house, with nothing on it but the heater, the AC outdoor units and drying
+  lines.
+- **Budget:** all in ₹128.5–179.5 lakh, ₹141.4–197.5 lakh with a 10% contingency (about ₹0.6–0.8 lakh less: a slightly
+  smaller service room and no pergola). Not checked in a real browser.

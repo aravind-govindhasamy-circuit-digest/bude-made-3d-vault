@@ -7,7 +7,7 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 ## Supply and the away switch
 
 - **Supply:** three-phase 415 V from the street pole at the gate (TNEB); about 12 kW sanctioned for five ACs, three geysers, the borewell and the farm (my estimate), with the rooftop solar on net metering.
-- **Solar:** 5 kW: nine 550 W panels in three rows on the terrace, tilted to the south; a 5 kW hybrid inverter and a 5 kWh lithium battery in the service room keep the lights, fans, fridge and Wi-Fi on in a power cut (sizes are my estimate).
+- **Solar:** 5 kW: nine 550 W panels (about 2.28 m × 1.13 m each, three to a row) in three rows on the roof of the stair room and service room, tilted to the south, which is all that roof holds beside the tank; a 5 kW hybrid inverter and a 5 kWh lithium battery in the service room under them keep the lights, fans, fridge and Wi-Fi on in a power cut (sizes are my estimate).
 - **Away switch:** a 4-pole 63 A isolator on the house DB marked AWAY: it cuts every house circuit but L3 (gate light, night lamp, terrace). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day. The solar inverter sits before the DB, so it keeps exporting to the grid while the house is shut. So L3 stay on in the house while you are away.
 - **Water:** a stop valve at the house tank's outlet; shut it when the house is locked up. The farm's tank and the troughs stay on.
 
@@ -77,27 +77,27 @@ In all 55 light points, 10 fan points, 27 6 A and 11 16 A sockets, two earth pit
 
 ## How the water goes round
 
-- **In:** the borewell in the north-east corner fills the 10,000 L sump by the gate. The pump in the pump room lifts it to the house tank on the service room roof (one floor higher now, over the first floor) and to the 1,000 L shed tank on the feed store; the worker's home has its own 500 L tank. A capped corporation line waits at the street for a village supply.
+- **In:** the borewell in the north-east corner fills the 10,000 L sump by the gate. The pump in the pump room lifts it to the house tank on the roof of the stair room and service room at the front and to the 1,000 L shed tank on the feed store; the worker's home has its own 500 L tank. A capped corporation line waits at the street for a village supply.
 - **House out:** all three baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.
 - **Worker out:** the worker's WC, shower, basin and sink drain to a small septic tank of its own by the street.
 - **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.
 - **Gas:** the 1 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap in the kitchen yard, sleeved under the side veranda. The LPG stays as the back-up.
-- **Hot water:** a 200 L solar water heater on the service room roof feeds the three geysers, which only top up on cloudy days.
+- **Hot water:** a 200 L solar water heater on the terrace, fed from the tank above it on the front block, feeds the three geysers, which only top up on cloudy days.
 - **Rain:** four downpipes take the terrace's rain, and a fifth the balcony's, to a recharge pit on the north lawn.
 
 ## Pipe and cable lengths
 
 | System | Size | Metres |
 | --- | --- | --- |
-| Cold water (CPVC) | 25 mm | 6 |
-| Cold water (CPVC) | 20 mm | 96 |
-| Hot water: the solar heater and the geysers (CPVC) | 15 mm | 40 |
+| Cold water (CPVC) | 25 mm | 17 |
+| Cold water (CPVC) | 20 mm | 90 |
+| Hot water: the solar heater and the geysers (CPVC) | 15 mm | 39 |
 | Sump and rising main | 32 mm | 6 |
-| Sump and rising main | 25 mm | 63 |
+| Sump and rising main | 25 mm | 69 |
 | Corporation water line | 20 mm | 6 |
 | Soil, WC (uPVC SWR) | 110 mm | 21 |
 | Waste: floor traps, basins, sinks | 75 mm | 9 |
-| Waste: floor traps, basins, sinks | 50 mm | 50 |
+| Waste: floor traps, basins, sinks | 50 mm | 62 |
 | Vent stack | 75 mm | 9 |
 | Rain water to the recharge pit | 110 mm | 72 |
 | Farm water: shed tank, troughs, worker's home, shop | 25 mm | 30 |
@@ -105,11 +105,11 @@ In all 55 light points, 10 fan points, 27 6 A and 11 16 A sockets, two earth pit
 | Biogas line to the kitchen hob | 15 mm | 42 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 16 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1175 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1193 |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 290 |
-| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 303 |
+| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 319 |
 | AC circuits, 4 mm² | 4 mm² | 56 |
-| Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 58 |
+| Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 31 |
 | Geysers and the pump, 2.5 mm² | 4 mm² | 8 |
 | Geysers and the pump, 2.5 mm² | 2.5 mm² | 39 |
 | Earthing | — | 22 |
@@ -118,7 +118,7 @@ In all 55 light points, 10 fan points, 27 6 A and 11 16 A sockets, two earth pit
 ## Assumptions
 
 - **Pipes:** CPVC for cold and hot supply, uPVC SWR for soil, waste and vents, uPVC for rain, HDPE for the buried rising main; the biogas line is 15 mm HDPE.
-- **Tanks:** 1500 L on the service room, 500 L on the feed store, 500 L on the worker's home, all filled from the 10,000 L sump.
+- **Tanks:** 1500 L on the stair room and service room, 500 L on the feed store, 500 L on the worker's home, all filled from the 10,000 L sump.
 - **Borewell:** depth and yield are not known until it is drilled; the 1.5 HP pump is a common size for a village borewell, not a design.
 - **Geysers and ACs:** fitted: five inverter split ACs (both bedrooms, the living, the master suite, the work space) and three geysers. The AC outdoor units sit on brackets on the outside walls and on the terrace.
 - **Solar:** the 5 kW size, the battery and the three-phase supply are my estimates; a local installer sizes them from the TNEB bill and the roof survey.

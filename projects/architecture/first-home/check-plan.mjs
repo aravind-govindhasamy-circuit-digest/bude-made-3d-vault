@@ -26,12 +26,13 @@ for (const { id: lv, block } of LEVELS) {
 }
 
 // 2. The brief: G+1. Every indoor room of the house inside the house's block, the window seat included (nothing projects
-// from the wall); the stair room on the terrace only over the stair. The stair outside and open, the way it is built beside
+// from the wall); on the terrace, the stair room over the stair and the service room beside it over the balcony, one closed
+// block across the front with a door between, the tank and the solar panels on its roof. The stair outside and open, the way it is built beside
 // a portico: in front of the kitchen, beside the portico and level with its front, never past the house's south (kitchen
 // side) wall, so the house, the sit-out, the stair and the portico fill one rectangle with no notch (only the portico
 // steps stand out in front); its foot off the portico, its landing onto the balcony, its top in the stair room.
 assert.equal(LEVELS.length, 3, 'ground floor, first floor and terrace');
-for (const r of house.filter(r => !r.outdoor && r.id !== 'stair_roof')) for (const q of r.rects)
+for (const r of house.filter(r => !r.outdoor && !['stair_roof', 'service_room'].includes(r.id))) for (const q of r.rects)
   assert.ok(Math.abs(overlap(q, BLOCK) - overlap(q, q)) < 1e-9, `${r.id} is outside the house`);
 const por0 = roomById.portico.rects[0], st0 = roomById.stairs.rects[0];
 assert.deepEqual(roomById.stair_roof.rects, roomById.stairs.rects, 'the stair room is not over the stair');
@@ -46,6 +47,12 @@ assert.ok([0, 1].every(k => P.stairPlan(k).flights.every(f => f.rect[0] >= plint
 assert.ok(P.access('stairs').includes('portico') && P.access('stair_upper').includes('balcony') && P.access('stair_roof').includes('terrace'), 'the stair does not join the portico, the balcony and the terrace');
 assert.deepEqual(ROOMS.filter(r => r.level === 2 && !r.outdoor).map(r => r.id).sort(), ['service_room', 'stair_roof'], 'terrace: stair room + service room');
 assert.ok(P.access('service_room').includes('terrace'), 'the service room does not open onto the terrace');
+// the service room and the stair room: one rectangle across the front of the terrace, a door between, over the balcony
+const sr0 = roomById.service_room.rects, srt = roomById.stair_roof.rects[0], top = [...sr0, srt];
+const topBox = [Math.min(...top.map(q => q[0])), Math.min(...top.map(q => q[1])), Math.max(...top.map(q => q[2])), Math.max(...top.map(q => q[3]))];
+assert.ok(Math.abs(top.reduce((t, q) => t + overlap(q, q), 0) - overlap(topBox, topBox)) < 1e-6 && topBox[0] === BLOCK[0] && topBox[2] === BLOCK[2], 'the stair room and the service room are not one block across the terrace');
+assert.ok(P.access('service_room').includes('stair_roof'), 'no door between the stair room and the service room');
+assert.deepEqual(sr0, roomById.balcony.rects, 'the service room is not over the balcony');
 assert.equal(B.AREAS.ground, (BLOCK[2] - BLOCK[0]) * (BLOCK[3] - BLOCK[1]), 'the ground-floor rooms fill the house block');
 
 // 3. NBC 2016 (Part 3, residential): one habitable room ≥ 9.5 m², the others ≥ 7.5 m², 2.4 m / 2.1 m wide;
@@ -112,7 +119,13 @@ const has = (t, id) => P.FURNITURE.some(f => f.t === t && inRoom(f, id));
 for (const id of ['master_bed', 'bed2', 'living', 'master_suite', 'study']) assert.ok(has('acIndoor', id), `no AC in ${id}`);
 for (const t of ['chimney', 'fridge', 'dishwasher', 'microwave', 'roPurifier', 'wallCabinet']) assert.ok(has(t, 'kitchen'), `the kitchen has no ${t}`);
 for (const t of ['bed', 'windowSeat', 'wardrobe', 'tub', 'vanity', 'desk', 'kettle']) assert.ok(['master_suite', 'bay', 'walkin', 'suite_bath', 'study', 'lounge'].some(id => has(t, id)), `the suite has no ${t}`);
-assert.ok(P.FURNITURE.filter(f => f.t === 'solarRow' && f.level === 2).length >= 3, 'fewer than three solar rows on the terrace');
+// the solar rows and the tank on the front block's roof, the tank north of the panels (no shade on them) and high enough
+// to feed the solar water heater on the terrace by gravity
+const rows = P.FURNITURE.filter(f => f.t === 'solarRow' && f.level === 2), onTop = (x, y) => top.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d);
+assert.ok(rows.length >= 3 && rows.every(f => f.lift === P.WALL_H + 0.6 && onTop(f.x, f.y) && onTop(f.x - 3.2, f.y - f.len / 2) && onTop(f.x + 3.2, f.y + f.len / 2)), 'the solar rows are not on the stair room and service room roof');
+const TK = S.ASSUME.tank, HT = S.ASSUME.heater;
+assert.ok(onTop(TK.x, TK.y) && rows.every(f => f.x + 3.2 < TK.x - 1.7), 'the tank is not on the front block, north of the panels');
+assert.ok(TK.base > HT.base + 5, 'the tank is not above the solar water heater');
 // every TV sits on a unit with storage (drawers, shutters and a cabinet over it); shelves in the store room and the pantry
 const tvs = P.FURNITURE.filter(f => f.t === 'tvUnit');
 assert.ok(tvs.length >= 3 && tvs.every(f => f.storage), 'a TV unit without storage');
