@@ -8,16 +8,16 @@ import * as S from './services.js';
 
 const area = ids => P.ROOMS.filter(r => ids.includes(r.id)).reduce((s, r) => s + r.rects.reduce((t, [a, b, c, d]) => t + (c - a) * (d - b), 0), 0);
 export const AREAS = {
-  ground: area(P.ROOMS.filter(r => r.level === 0 && !r.outdoor && !r.outer && r.id !== 'stairs').map(r => r.id)),   // indoor rooms, wall centre-lines
-  first: area(P.ROOMS.filter(r => r.level === 1 && !r.outdoor && r.id !== 'stair_upper').map(r => r.id)),             // the first floor, the window seat included
-  roof: area(['service_room']), tower: area(['stairs', 'stair_upper', 'stair_roof']), balcony: area(['balcony']),
+  ground: area(P.ROOMS.filter(r => r.level === 0 && !r.outdoor && !r.outer).map(r => r.id)),   // indoor rooms, wall centre-lines
+  first: area(P.ROOMS.filter(r => r.level === 1 && !r.outdoor).map(r => r.id)),                  // the first floor, the window seat and the stair included
+  roof: area(['stair_roof', 'service_room']), balcony: area(['balcony']),
   sitout: area(['sitout']), portico: area(['portico']), veranda: area(['veranda']), parking: area(['parking']),
   cowShed: area(['cow_shed']), goatShed: area(['goat_shed']), feed: area(['feed_store']), compost: area(['compost_shed']),
   worker: area(['worker_room', 'worker_kitchen', 'worker_bath']), shop: area(['shop', 'pump_room']), kennel: area(['dog_kennel']),
   wall: P.compoundWalls().reduce((s, w) => s + w.b - w.a, 0),
   paving: P.SITE.paving.filter(p => p[4] === 'paver').reduce((s, [a, b, c, d]) => s + (c - a) * (d - b), 0),
 };
-AREAS.house = AREAS.ground + AREAS.first + AREAS.roof + AREAS.tower;
+AREAS.house = AREAS.ground + AREAS.first + AREAS.roof;
 const L = n => Math.round(n * 10) / 10;                     // lakh to one decimal
 const rate = (q, lo, hi) => [L(q * lo / 1e5), L(q * hi / 1e5)];
 const m = sys => S.schedule().filter(s => s.sys === sys).reduce((t, s) => t + s.m, 0);
@@ -34,22 +34,23 @@ export const RATES = [
 const P_HOUSE = 'house', P_FIT = 'fitout', P_FARM = 'farm', P_OUT = 'outbuildings', P_SITE = 'site';
 export const PARTS = [
   { part: 'The house, with its portico, side veranda, kitchen yard and laundry court', kind: P_HOUSE,
-    note: `Ground floor ${sqft(AREAS.ground)} sq.ft (with the store room and pantry where the inside stair was), first floor ${sqft(AREAS.first)} sq.ft (the master suite, its walk-in, bath, window seat, the work space and the lounge and library), the terrace's service room ${sqft(AREAS.roof)} sq.ft and the stair tower outside the front ${sqft(AREAS.tower)} sq.ft over its three floors, wall centre-lines: ${sqft(AREAS.house)} sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the three baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.`,
+    note: `Ground floor ${sqft(AREAS.ground)} sq.ft, first floor ${sqft(AREAS.first)} sq.ft (the master suite, its walk-in, bath, window seat, the work space, the landing and the lounge) and the terrace's stair room and service room ${sqft(AREAS.roof)} sq.ft, wall centre-lines: ${sqft(AREAS.house)} sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the three baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.`,
     lines: [
       [`Civil, finishes, basic plumbing and wiring, ${sqft(AREAS.house)} sq.ft × ₹2,153–2,573`, rate(AREAS.house, 2153, 2573), 'scaled'],
       [`Sit-out under the RCC canopy (${sqft(AREAS.sitout)} sq.ft × ₹1,400–1,800)`, rate(AREAS.sitout, 1400, 1800), 'assumed'],
       [`Portico: four pillars that carry the balcony above, stone floor, three steps the full 16' width (${sqft(AREAS.portico)} sq.ft × ₹1,400–1,800)`, rate(AREAS.portico, 1400, 1800), 'assumed'],
       [`Balcony over the portico: RCC slab, deck tiles, railing, waterproofing (${sqft(AREAS.balcony)} sq.ft × ₹1,400–1,800)`, rate(AREAS.balcony, 1400, 1800), 'assumed'],
-      [`Roof over the balcony: the terrace slab carried on two more pillars, waterproofing and weathering tiles (${sqft(AREAS.balcony)} sq.ft × ₹700–1,000)`, rate(AREAS.balcony, 700, 1000), 'assumed'],
-      ['Stair tower security: a steel door with a grill gate at the foot, lockable doors at each landing, jali windows', [0.25, 0.4], 'assumed'],
+      ['Balcony pergola, planter box and its drip', [0.4, 0.7], 'assumed'],
       ['Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room', [0.3, 0.5], 'assumed'],
+      ['Easy stair for older people: steel handrails on the well side and wall-fixed handrails on the wall side on both floors, anti-skid nosings, landing lights on two-way switches, the railing in the stair room', [0.8, 1.4], 'assumed'],
+      ['Under-stair walk-in store: pantry shelves, two cupboards, its door from the dining (the well is left clear for a home lift later; the lift is not priced)', [0.25, 0.45], 'assumed'],
       ['Master suite finish: wood-look floor in the suite and lounge, false ceiling with cove lights in the suite and the living', [1.5, 2.5], 'assumed'],
       ['Master bath upgrade: bathtub, glass shower screen, vanity with two basins, better fittings', [1.2, 2.2], 'assumed'],
       [`Side veranda: RCC canopy on seven pillars, red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (${sqft(AREAS.veranda)} sq.ft × ₹1,400–1,800)`, rate(AREAS.veranda, 1400, 1800), 'assumed'],
       ['Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest', [0.15, 0.3], 'assumed'],
       ['Kitchen utility yard: yard wall, jali screen, tiled lean-to, dish sink, cleaning trough, gas cage, grinding stone, wet floor', [1.2, 1.8], 'assumed'],
       ['Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines', [1.0, 1.6], 'assumed'],
-      ['Grills on every window of both floors, a grill safety door at the main door, insect mesh, the service room lock', [1.3, 2.1], 'assumed'],
+      ['Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks', [1.3, 2.1], 'assumed'],
       ['Athangudi tiles at the sit-out and the pooja, the blue dado band', [0.3, 0.6], 'assumed'],
       ['Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace', [0.6, 1.0], 'assumed'],
     ] },
@@ -75,13 +76,12 @@ export const PARTS = [
       ['Three geysers (15, 15 and 25 L)', [0.25, 0.45], 'assumed'],
       ['Wardrobes: both ground-floor bedrooms and the master walk-in (about 20 running ft)', [2.0, 3.2], 'assumed'],
       ['Beds, mattresses and side tables for three bedrooms', [1.2, 2.0], 'assumed'],
-      ['Sofas, dining table and chairs, coffee tables, the desk and chair, armchairs, the window seat cushions, the balcony set', [2.0, 3.2], 'assumed'],
+      ['Sofas, dining table and chairs, coffee tables, the desk and chair, bookshelf, armchairs, the window seat cushions, the balcony set', [2.0, 3.2], 'assumed'],
       ['Three TV units with storage: a console with drawers and shutters under each TV and a cabinet over it (living, master suite, lounge)', [0.6, 1.0], 'assumed'],
-      ['Store room and pantry shelves and racks, the library\'s bookshelves upstairs', [0.3, 0.5], 'assumed'],
       ['TVs in the living, the master suite and the lounge, a soundbar', [1.0, 1.8], 'assumed'],
       ['Washing machine in the service room, the lounge\'s kettle and coffee maker', [0.35, 0.6], 'assumed'],
       ['Fans, light fittings, curtains and blinds through the house', [1.0, 1.6], 'assumed'],
-      ['Smart and safety: five cameras (one on the stair tower door) and a recorder, a video door phone, a smart lock, two Wi-Fi points, smoke and gas detectors, an extinguisher', [0.8, 1.3], 'assumed'],
+      ['Smart and safety: four cameras and a recorder, a video door phone, a smart lock, two Wi-Fi points, smoke and gas detectors, an extinguisher', [0.8, 1.3], 'assumed'],
       ['Household items: utensils, linen, bins, pooja items, indoor plants', [0.6, 1.0], 'assumed'],
     ] },
   { part: 'The farm', kind: P_FARM,

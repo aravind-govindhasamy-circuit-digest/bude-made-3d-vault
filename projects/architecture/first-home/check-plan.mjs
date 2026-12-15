@@ -1,7 +1,7 @@
 // Rule check for the First Home — run: node projects/architecture/first-home/check-plan.mjs
 // Fails loudly if the house breaks the brief (G+1: a master suite upstairs with its walk-in between the bedroom and the
-// bath, a window seat set inside the wall, a balcony; the stair outside, in a closed tower joined to the portico; TV
-// units with storage; a service room and solar on the terrace; a fitted house), a room drops below an
+// bath, a window seat set inside the wall, a balcony; an easy U stair inside the house on the south side; TV units
+// with storage; the stair room and the service room as one block with solar on the terrace; a fitted house), a room drops below an
 // NBC 2016 minimum, a room cannot be reached, the farm breaks the rules in FARM-PLAN.md section 10 (space per animal,
 // distances from the house, the play area and the borewell, tree root clearances), or the generated SERVICES.md and
 // BUDGET.md are stale. Prints the room schedule and the budget.
@@ -24,18 +24,16 @@ for (const { id: lv, block } of LEVELS) {
   for (const { id, q } of rects) assert.ok(Math.abs(overlap(q, block) - overlap(q, q)) < 1e-9, `${id} sticks out of level ${lv}`);
 }
 
-// 2. The brief: G+1. Every indoor room of the house inside the house's block, the window seat included (nothing projects
-// from the wall); the stair outside the house, in a closed tower against the portico and the sit-out, entered from the
-// sit-out; on the terrace only the stair tower's top and the service room.
+// 2. The brief: G+1. Every indoor room of the house inside the house's block, the window seat and the stair included
+// (nothing projects from the wall); the stair on the south side, entered from the dining; on the terrace only the stair
+// room and the service room, side by side as one block.
 assert.equal(LEVELS.length, 3, 'ground floor, first floor and terrace');
-const TOWER = P.STAIR.rooms.concat('stair_roof');
-for (const r of house.filter(r => r.level < 2 && !r.outdoor && !TOWER.includes(r.id))) for (const q of r.rects)
+for (const r of house.filter(r => !r.outdoor)) for (const q of r.rects)
   assert.ok(Math.abs(overlap(q, BLOCK) - overlap(q, q)) < 1e-9, `${r.id} is outside the house`);
-for (const id of TOWER) for (const q of roomById[id].rects) assert.ok(overlap(q, BLOCK) < 1e-9, `the stair (${id}) is inside the house`);
-assert.ok(['portico', 'sitout'].every(id => P.neighbours('stairs').includes(id)), 'the stair tower is not joined to the portico and the sit-out');
-assert.deepEqual(P.access('stairs').sort(), ['sitout', 'stair_upper'], 'the stair tower is not entered from the sit-out alone');
-assert.ok(P.access('stair_upper').includes('balcony'), 'the stair does not arrive on the balcony');
-assert.deepEqual(ROOMS.filter(r => r.level === 2 && !r.outdoor).map(r => r.id).sort(), ['service_room', 'stair_roof'], 'terrace: stair tower top + service room');
+for (const id of [...P.STAIR.rooms, 'stair_roof']) assert.equal(roomById[id].rects[0][0], BLOCK[0], `the stair (${id}) is not on the south wall`);
+assert.ok(P.access('stairs').includes('dining') && P.access('stair_upper').includes('landing'), 'the stair is not entered from the dining and the first-floor landing');
+assert.deepEqual(ROOMS.filter(r => r.level === 2 && !r.outdoor).map(r => r.id).sort(), ['service_room', 'stair_roof'], 'terrace: stair room + service room');
+assert.ok(P.access('stair_roof').includes('service_room') && P.access('stair_roof').includes('terrace'), 'the stair room does not open into the service room and the terrace');
 assert.equal(B.AREAS.ground, (BLOCK[2] - BLOCK[0]) * (BLOCK[3] - BLOCK[1]), 'the ground-floor rooms fill the house block');
 
 // 3. NBC 2016 (Part 3, residential): one habitable room ≥ 9.5 m², the others ≥ 7.5 m², 2.4 m / 2.1 m wide;
@@ -49,6 +47,22 @@ for (const [id, [area, width]] of Object.entries(min)) {
 assert.ok(m(P.WALL_H) >= 2.75, 'room height under 2.75 m');
 // stair: riser ≤ 190 mm, tread ≥ 250 mm, and the flights climb one storey
 assert.ok(m(P.STAIR.riser) <= 0.19 && m(P.STAIR.tread) >= 0.25, 'stair riser or tread out of NBC range');
+// easy for an older person: risers ≤ 160 mm, treads ≥ 300 mm, flights ≥ 1 m wide and straight (every step a full tread,
+// no winders), a flat landing at each turn at least as deep as the flight is wide, no flight over 12 steps, railings on
+// the well side; and the steps drawn climb exactly one storey
+assert.ok(m(P.STAIR.riser) <= 0.16 && m(P.STAIR.tread) >= 0.3, 'stair too steep for an older person');
+for (let k = 0; k < 2; k++) {
+  const S = P.stairPlan(k), n = f => f.n ?? P.STAIR.treads;
+  assert.ok(S.flights.length === 3 && S.landings.length === 2, 'the stair is not a U with two landings');
+  for (const f of S.flights) {
+    const [a, b, c, d] = f.rect, len = f.dir[0] ? c - a : d - b, wid = f.dir[0] ? d - b : c - a;
+    assert.ok(Math.abs(len / n(f) - P.STAIR.tread) < 1e-6 && m(wid) >= 1.0 && n(f) <= 12, `a flight of ${n(f)} steps, ${len}' long and ${wid}' wide`);
+  }
+  for (const l of S.landings) { const [a, b, c, d] = l.rect; assert.ok(m(Math.min(c - a, d - b)) >= 1.0, 'a landing under 1 m'); }
+  const top = S.flights.at(-1), steps = S.flights.reduce((t, f) => t + n(f), 0) + S.landings.length + 1;
+  assert.ok(Math.abs(top.h0 + (n(top) + 1) * P.STAIR.riser - (LEVELS[k + 1].ffl - LEVELS[k].ffl)) < 1e-6 && steps === 22, 'the stair does not climb one storey in 22 risers');
+  assert.equal(S.rails.length, 3, 'a flight without a railing on the well side');
+}
 for (let k = 1; k < LEVELS.length; k++) {
   const climb = LEVELS[k].ffl - LEVELS[k - 1].ffl, risers = Math.round(climb / P.STAIR.riser);
   assert.ok(Math.abs(risers * P.STAIR.riser - climb) < 0.05, `stair to ${LEVELS[k].name}: ${risers} risers of ${P.STAIR.riser}' do not make ${climb}'`);
@@ -60,8 +74,8 @@ const seen = new Set(['living']), queue = ['living'];
 while (queue.length) for (const n of P.access(queue.shift())) if (!seen.has(n) && roomById[n] && !roomById[n].outer) { seen.add(n); queue.push(n); }
 for (const r of house.filter(r => !r.outdoor && r.id !== 'living')) assert.ok(seen.has(r.id), `${r.id} cannot be reached from the main door`);
 assert.equal(P.DOORS.filter(d => d.level === 0 && P.doorRooms(d).length === 1 && !roomById[P.doorRooms(d)[0]].outer).length, 0, 'a door opens straight outside without a sit-out or yard');
-const outside = P.DOORS.filter(d => (d.level ?? 0) === 0 && P.doorRooms(d).some(id => roomById[id].outdoor && !roomById[id].outer) && !P.doorRooms(d).some(id => TOWER.includes(id)));
-assert.equal(outside.length, 1, 'one door from the house to the outside: the main door (the kitchen has no second door)');
+const outside = P.DOORS.filter(d => (d.level ?? 0) === 0 && P.doorRooms(d).some(id => roomById[id].outdoor && !roomById[id].outer));
+assert.equal(outside.length, 1, 'one door to the outside: the main door (the kitchen has no second door)');
 
 // 5. Wet rooms: the two ground baths share one wall and the master bath sits over them (one stack); no bath beside or
 // above the kitchen or the pooja.
@@ -72,7 +86,7 @@ for (const k of ['kitchen', 'pooja']) for (const b of ['master_bath', 'common_ba
   assert.ok(!P.roomsBelow(b).includes(k), `${b} sits above ${k}`);
 }
 
-// 6. The master suite: the walk-in between the bedroom and the bath (the bath reached only through it), the bay open to
+// 6. The master suite: the walk-in between the bedroom and the bath (the bath reached only through it), the window seat open to
 // the bedroom, the balcony off the bedroom; an AC in every bedroom, the living and the work space; a fitted kitchen;
 // rooftop solar.
 assert.deepEqual(P.access('suite_bath'), ['walkin'], 'the master bath is not reached only through the walk-in');
@@ -84,10 +98,10 @@ for (const id of ['master_bed', 'bed2', 'living', 'master_suite', 'study']) asse
 for (const t of ['chimney', 'fridge', 'dishwasher', 'microwave', 'roPurifier', 'wallCabinet']) assert.ok(has(t, 'kitchen'), `the kitchen has no ${t}`);
 for (const t of ['bed', 'windowSeat', 'wardrobe', 'tub', 'vanity', 'desk', 'kettle']) assert.ok(['master_suite', 'bay', 'walkin', 'suite_bath', 'study', 'lounge'].some(id => has(t, id)), `the suite has no ${t}`);
 assert.ok(P.FURNITURE.filter(f => f.t === 'solarRow' && f.level === 2).length >= 3, 'fewer than three solar rows on the terrace');
-// every TV sits on a unit with storage (drawers, shutters and a cabinet over it)
+// every TV sits on a unit with storage (drawers, shutters and a cabinet over it); storage under the stair
 const tvs = P.FURNITURE.filter(f => f.t === 'tvUnit');
 assert.ok(tvs.length >= 3 && tvs.every(f => f.storage), 'a TV unit without storage');
-for (const id of ['store', 'pantry']) assert.ok(roomById[id] && P.access(id).length, `no ${id} where the inside stair was`);
+assert.ok(['shelves', 'cupboard'].every(t => has(t, 'stairs')), 'no storage under the stair');
 
 // 7. The farm (FARM-PLAN.md section 10): the house's three additions, space per animal, distances, the shop on the
 // street, tree root clearances, every animal drawn.
@@ -157,5 +171,5 @@ fresh('./BUDGET.md', B.budgetMarkdown());
 // Schedule
 console.log('First Home: rooms (clear size, m²)');
 for (const r of house.filter(r => !r.outdoor)) { const { w, d } = P.roomSize(r); console.log(`  ${r.name.padEnd(16)} ${P.ftIn(w)} × ${P.ftIn(d)}  ${m2(r).toFixed(1)} m²`); }
-console.log(`  built-up ${B.AREAS.ground} sq.ft ground + ${B.AREAS.first} sq.ft first floor + ${B.AREAS.roof} sq.ft service room + ${B.AREAS.tower} sq.ft stair tower; budget ₹${B.HOUSE.join('–')} lakh (house), ₹${B.ALL.join('–')} lakh all in with the farm`);
+console.log(`  built-up ${B.AREAS.ground} sq.ft ground + ${B.AREAS.first} sq.ft first floor + ${B.AREAS.roof} sq.ft stair room and service room; budget ₹${B.HOUSE.join('–')} lakh (house), ₹${B.ALL.join('–')} lakh all in with the farm`);
 console.log('First Home: all checks pass');
