@@ -3,20 +3,18 @@
 // A small, bare first home: one storey with two bedrooms, and on the terrace only the stair cabin and a closed service
 // room. It is often locked with nobody in, so it is built to look after itself: two outside doors, grills on every
 // window, no furniture or gadgets. See PLAN.md for the brief and the defaults.
-// The outer space is the Compact Duplex Lite's, kept as it is: the same 103' × 140' plot, compound wall and gate, the
-// garden and its trees, the forecourt and car shed, the outbuildings, the play area, the sump corner, the septic tank.
-// It is read straight from ../compact-duplex-lite/plan.js (OUTER below), so the two plans stay the same outside; only
-// the house in the middle is new. Where the big house stood and the small one does not, there is now lawn.
-//   level 0 = Ground floor — sit-out, living, pooja, dining, kitchen, master bedroom + bath, bedroom 2, common bath,
-//             the inside stair, the wash yard
+// Around it the whole plot is a small village farm for a family with children (FARM-PLAN.md): a portico in front, the
+// kitchen utility yard at the kitchen door, the laundry court straight behind; a kitchen garden, fruit trees and a play
+// area; in the north-west the cow shed and paddock, the goat shed and run, the hens' coop and run and a feed store; a
+// fodder plot, a biogas plant and compost beds; the worker's home, a dog kennel by the gate and a shop on the street.
+//   level 0 = Ground floor — portico, sit-out, living, pooja, dining, kitchen, master bedroom + bath, bedroom 2,
+//             common bath, the inside stair; the kitchen yard and the laundry court; the farm and its outbuildings
 //   level 1 = Terrace      — stair cabin, service room (water tanks on its roof), open terrace
 // Read by viewer/app.js (the shared 3D viewer), services.js and check-plan.mjs.
 //
 // Units: feet. Plan coords: X runs south→north, Y runs west→east. The main door faces EAST. Room rects are wall
 // CENTRE-LINES; clear sizes, walls, columns and areas are derived.
 // =============================================================================
-import * as L from '../compact-duplex-lite/plan.js';
-
 export const T_EXT = 0.75;   // 9" outer wall
 export const T_INT = 0.5;    // 6" partition
 export const FFL = 2;        // plinth height above ground
@@ -29,8 +27,8 @@ export const PARAPET_H = 3.5;
 export const COLUMN = 1;     // 12" × 12" RCC column
 export const FACING = 'East';
 
-export const PLOT = L.PLOT;                 // the Compact Duplex Lite's plot: 103' (N–S) × 140' (E–W), ≈ 33 cents
-export const GATE = L.GATE;                 // and its main gate on the east wall
+export const PLOT = [-18, -30, 85, 110];    // 103' (N–S) × 140' (E–W), ≈ 33 cents, the road on the east
+export const GATE = { a: 36, b: 52 };       // the main gate on the east wall, 16' wide for a tempo or a tractor
 export const BLOCK = [0, 0, 28, 34];       // the house, wall centre-lines
 export const LEVELS = [
   { id: 0, name: 'Ground floor', short: 'Ground', key: 'g', ffl: FFL, block: PLOT },
@@ -42,7 +40,7 @@ export const COURTS = {};
 // +X = North, -X = South, +Y = East, -Y = West (east-facing plan)
 export const DIR = { '+x': 'North', '-x': 'South', '+y': 'East', '-y': 'West' };
 
-export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Bedrooms', 'Circulation', 'Terrace', 'Outbuilding', 'Sump Corner'];
+export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Bedrooms', 'Circulation', 'Terrace', 'Garden', 'Farm', 'Outbuildings'];
 
 // Lime-white walls with a Chettinad-blue band, blue doors and window frames, red-oxide floors.
 const BLUE = 0x1f4f9c;
@@ -63,8 +61,12 @@ export const ROOMS = [
   // ═══════════════════════════ GROUND FLOOR ═══════════════════════════════
   { id: 'sitout', name: 'Sit-out', local: 'முகப்பு', level: 0, group: 'Arrival', outdoor: true, floor: 'athangudi',
     rects: [[12, 34, 24, 39]], label: [18, 37.4], labelW: 5,
-    notes: ['Under a flat RCC canopy, in front of the living room: footwear stays here', 'Athangudi tiles, three steps down to the path',
+    notes: ['Under a flat RCC canopy, in front of the living room: footwear stays here', 'Athangudi tiles; it opens onto the portico',
       'The main door has a grill safety door outside it, so the house can be aired with the grill locked'] },
+  { id: 'portico', name: 'Portico', local: 'போர்டிகோ', level: 0, group: 'Arrival', outdoor: true, floor: 'stone',
+    rects: [[10, 39, 26, 46]], label: [18, 42.6], labelW: 5,
+    notes: ['16\' × 7\' at plinth level in front of the sit-out, under the same flat RCC canopy on four granite-based pillars',
+      'Three steps down to the forecourt, 8\' wide between the middle pillars; the car stands on the forecourt in front'] },
   { id: 'living', name: 'Living', local: 'வரவேற்பறை', level: 0, group: 'Living', floor: 'oxide',
     rects: [[11, 22, 24, 34], [24, 22, 28, 29.5]], label: [17.5, 27.5],
     notes: ['The room you enter from the sit-out; open to the dining behind it, so the two read as one hall',
@@ -81,10 +83,18 @@ export const ROOMS = [
     rects: [[0, 26, 11, 34]], label: [5.5, 30.4],
     notes: ['South-east corner (Agni, Vastu): a granite counter along the east wall with a short return on the south, the steel sink under the east window',
       'Service door south onto the wash yard; no appliances drawn, only their points'] },
-  { id: 'yard', name: 'Wash Yard', local: 'துவைக்கும் இடம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'paver',
-    rects: [[-5.4, 24, 0, 34]], label: [-2.7, 30.5], labelRot: 90,
-    notes: ['Paved strip outside the kitchen: washing stone, a tap and a gully, the gas cylinder in a locked cage',
-      'Beside the kitchen garden, out of sight of the road'] },
+  { id: 'kitchen_yard', name: 'Kitchen Utility Yard', local: 'பாத்திரம் கழுவும் இடம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'wet',
+    rects: [[-8.6, 18, 0, 34]], label: [-4.2, 22.5], labelRot: 90, labelScale: 0.6,
+    notes: ['The Compact Duplex Lite\'s kitchen yard, moved to this kitchen\'s service door: one step down from the door',
+      'Dish sink and cleaning trough under a tiled lean-to on the south yard wall; grinding stone, vessel rack',
+      'A terracotta jali and a planter close the street side; the gas cylinders in a locked cage on the house wall, piped to the hob',
+      'Its water goes through the grease trap to the banana pit in the kitchen garden'] },
+  { id: 'laundry_court', name: 'Laundry Court', local: 'துணி துவைக்கும் இடம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'paver',
+    rects: [[1.7, -12, 26.3, -0.375]], label: [22, -10.6], labelScale: 0.6,
+    notes: ['The Lite\'s laundry court, straight behind the house: the washing stone and its tank under a lean-to on the back wall behind the baths',
+      'A bucket rack, clothes lines in the afternoon sun, low walls on the garden side with a gap for the path',
+      'Reached by the paved path round the south side from the kitchen yard (the house keeps only two outside doors)',
+      'Washing water goes to a soak trench by the neem and the palms, not the septic tank'] },
   { id: 'stairs', name: 'Staircase', local: 'மாடிப்படி', level: 0, group: 'Circulation', floor: 'oxide',
     rects: [[0, 12, 8, 26]], label: [2.2, 19], labelRot: 90, labelScale: 0.45, labelW: 5,
     notes: ['Inside the house on the south side (Yama zone, where Vastu wants the stair)',
@@ -118,32 +128,100 @@ export const ROOMS = [
     notes: ['Weathering tiles on the roof slab, falling to four rain-water outlets', 'Drying lines in the sun; 3\'-6" parapet all round'] },
 ];
 
-// ═══════════════════════════ THE OUTER SPACE, AS IN THE COMPACT DUPLEX LITE ═══════════════════════════
-// Its outdoor rooms and outbuildings, their doors and windows, the garden, the play area and the site covers, read from
-// that plan. Two things are left behind with the big house: its kitchen yard by the thinnai (this house has its own wash
-// yard at the kitchen door) and the loose things it kept (cars, the workshop's machines, the worker's furniture, the dog's
-// bed, the boiler and the smart-home kit), because this house is bare. The maker workshop is an empty store room here.
-export const OUTER = new Set(['garage', 'annex_store', 'worker_room', 'worker_kitchen', 'worker_bath', 'out_bath', 'gate_store', 'motor_room',
-  'wash_store', 'dog_shelter', 'yard', 'play_area', 'kitchen_garden', 'laundry_court']);
-const RENAME = { annex_store: { name: 'Store Room', notes: ['The Lite\'s workshop, left as an empty lockable store off the garage'] } };
-const outerId = id => (id === 'yard' ? 'open_yard' : id);
-const OUTER_ROOMS = L.ROOMS.filter(r => OUTER.has(r.id)).map(r => ({ ...r, id: outerId(r.id), outer: true, ...RENAME[r.id] }));
-ROOMS.push(...OUTER_ROOMS);
-const inOldHouse = (x, y) => x > -5.5 && x < 58 && y > -0.5 && y < 46.6;   // where the Lite's house, thinnai and portico stood
-const BARE = new Set(['car', 'sacks', 'racks', 'bikeStand', 'cycle', 'gardenTools', 'workbench', 'toolWall', 'printer3d', 'dustExtractor', 'exhaustFan',
-  'fireExtinguisher', 'bed', 'shelves', 'armchair', 'dogBed', 'bowl', 'boiler', 'greyPump', 'tankController', 'motionLight', 'gateMotor', 'downpipe',
-  'elephant', 'tulsi', 'plant', 'shoeCabinet']);
-const lv0 = o => (o.level ?? 0) === 0;
-const OUTER_DOORS = L.DOORS.filter(d => lv0(d) && L.doorRooms(d).some(id => OUTER.has(id))).map(d => ({ ...d, ...(d.into ? { into: outerId(d.into) } : {}) }));
-const OUTER_WINDOWS = L.WINDOWS.filter(w => { const sp = lv0(w) && L.openingSpan(w); return sp && [sp.iv.plus, sp.iv.minus].some(id => OUTER.has(id)); });
-const roomAtL = (x, y) => L.ROOMS.find(r => r.level === 0 && r.rects.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d));
-const OUTER_FURNITURE = L.FURNITURE.filter(f => {
-  if (!lv0(f) || f.lived || f.aged || BARE.has(f.t) || inOldHouse(f.x, f.y)) return false;
-  const r = roomAtL(f.x, f.y);
-  return !r || OUTER.has(r.id);
-}).filter(f => !(f.t === 'bench' && f.y > 40 && f.y < 50))              // the bench at the Lite's kitchen porch
-  .map(f => (f.room ? { ...f, room: outerId(f.room) } : f));
-export const PLANTING = L.PLANTING, PALMS = L.PALMS, HEDGES = L.HEDGES, CLEARANCE = L.CLEARANCE;
+// ═══════════════════════════ THE FARM AND ITS OUTBUILDINGS (FARM-PLAN.md) ═══════════════════════════
+// Every room below is outside the house (outer: true): the services, the budget and the checks keep them apart.
+// Sheds are open-fronted under tiled lean-to roofs (outdoor rooms with their fittings below); only the feed store, the
+// worker's home, the shop with the pump room and the dog kennel are closed rooms, each under its own flat roof.
+const FARM_ROOMS = [
+  // garden
+  { id: 'kitchen_garden', name: 'Kitchen Garden', local: 'வீட்டுத் தோட்டம்', group: 'Garden', outdoor: true, grade: true, floor: 'lawn',
+    rects: [[-17.6, -12, -8.6, 46], [-8.6, -12, -0.375, 18]], label: [-13, 1], labelRot: 90, labelScale: 0.7,
+    notes: ['The kitchen side of the plot (south, Agni): vegetable beds, curry leaf, lemon and drumstick, bananas on the kitchen\'s grey water',
+      'Drying platform for chillies, vadam and grain; a firewood adupu for big vessels; a compost bin',
+      'A paved path along the house from the kitchen yard round to the laundry court'] },
+  { id: 'play_area', name: "Children's Play Area", local: 'விளையாட்டு இடம்', group: 'Garden', outdoor: true, grade: true, floor: 'soft',
+    rects: [[-8, 52, 8, 74]], label: [0, 64.5], labelScale: 0.7,
+    notes: ['South-east of the portico, in sight of the kitchen window and the portico, far from the animals and off the drive',
+      'Sandpit, swing, slide and see-saw on rubber tiles; a hedge on the forecourt side'] },
+  // the animal yard in the north-west (Vayavya), behind the fodder plot
+  { id: 'cow_shed', name: 'Cow Shed', local: 'மாட்டுக் கொட்டகை', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
+    rects: [[71, -30, 85, -8]], label: [74, -19], labelScale: 0.7,
+    notes: ['Two cows and a calf: 14\' × 22\' under a tiled lean-to, open to the paddock on the south, the compound wall at the back',
+      'Long side east–west to keep the sun out; a concrete manger along the north wall, the floor falling to a dung channel, a calf corner by the feed store',
+      'Dung goes by barrow to the biogas plant\'s inlet at the paddock fence; the wash water to the paddock\'s soak'] },
+  { id: 'paddock', name: 'Paddock', local: 'மாட்டுத் தொழுவம்', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
+    rects: [[57, -30, 71, -8]], label: [64, -14], labelScale: 0.6,
+    notes: ['The cows\' open yard, 14\' × 22\', fenced, with a water trough and a gate to the passage', 'The biogas plant stands just outside its south fence'] },
+  { id: 'feed_store', name: 'Feed Store', local: 'தீவன அறை', group: 'Farm', annex: 'farm', outer: true, floor: 'oxide',
+    rects: [[71, -8, 85, 0]], label: [78, -4.4], labelScale: 0.55,
+    notes: ['Between the cow shed and the goat shed: concentrate and bran in bins, baled straw, the chaff cutter, milk cans',
+      'The 1,000 L shed tank stands on its roof and feeds the troughs and the wash tap'] },
+  { id: 'goat_shed', name: 'Goat Shed', local: 'ஆட்டுக் கொட்டகை', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
+    rects: [[71, 0, 85, 14]], label: [73.4, 7], labelScale: 0.6,
+    notes: ['Six does and their kids on a slatted deck 3\' off the ground (dry feet, droppings fall through), a ramp down to the run',
+      'Under a tiled lean-to, the compound wall at the back'] },
+  { id: 'goat_run', name: 'Goat Run', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
+    rects: [[57, 0, 71, 14]], label: [62.5, 2.2], labelScale: 0.55,
+    notes: ['14\' × 14\' fenced run in front of the goat shed with a trough; the goats browse the fodder trees\' cuttings here'] },
+  { id: 'hen_run', name: 'Hen Run', local: 'கோழிப் பண்ணை', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
+    rects: [[57, 14, 85, 22]], label: [66, 21], labelScale: 0.55,
+    notes: ['Twenty country hens and a rooster: a raised coop with nest boxes at the north end, the run fenced along the fodder plot',
+      'Let out into the fodder plot and the orchard in the evening under watch'] },
+  { id: 'fodder_plot', name: 'Fodder Plot', local: 'தீவனப் புல்', group: 'Farm', outdoor: true, grade: true, floor: 'lawn',
+    rects: [[57, 24, 85, 90]], label: [70, 56], labelRot: 90, labelScale: 0.8,
+    notes: ['Four beds of CO-5 Napier grass on drip, about 1,200 sq.ft: about a tenth of the animals\' green fodder (FARM-PLAN.md section 4)',
+      'Fodder trees along the north wall (agathi, subabul, gliricidia), cut back for leaf; two bee boxes in the corner'] },
+  { id: 'compost_shed', name: 'Compost Shed', local: 'மண்புழு உரம்', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
+    rects: [[31, -29, 43, -20]], label: [37, -21.2], labelScale: 0.5,
+    notes: ['Two vermicompost beds under a lean-to on the west wall, fed with the biogas slurry and the goat and hen droppings',
+      'The compost goes to the fodder beds, the kitchen garden and the trees; the surplus is sold'] },
+  // outbuildings, kept modest
+  { id: 'worker_room', name: 'Worker\'s Room', group: 'Outbuildings', annex: 'worker', outer: true, floor: 'tile',
+    rects: [[-18, 82, -6, 95]], label: [-12, 88.6], labelScale: 0.6,
+    notes: ['The worker\'s home on the south wall: one room, a kitchen and a bath, under one flat roof with a 500 L tank', 'Its own septic tank by the street, where a desludging truck can reach it'] },
+  { id: 'worker_kitchen', name: 'Kitchen', group: 'Outbuildings', annex: 'worker', outer: true, floor: 'tile',
+    rects: [[-18, 95, -12, 103]], label: [-15, 99.2], labelScale: 0.45 },
+  { id: 'worker_bath', name: 'Bath', group: 'Outbuildings', annex: 'worker', outer: true, floor: 'wet',
+    rects: [[-12, 95, -6, 103]], label: [-9, 98.6], labelScale: 0.45 },
+  { id: 'shop', name: 'Farm Shop', local: 'கடை', group: 'Outbuildings', annex: 'gate', outer: true, floor: 'tile',
+    rects: [[54, 100, 63, 110]], label: [58.5, 104.4], labelScale: 0.55,
+    notes: ['On the street beside the gate: a street window sells the farm\'s milk, curd, eggs, vegetables and compost', 'Stocked from the compound side; a milk chiller point'] },
+  { id: 'pump_room', name: 'Pump Room', local: 'மோட்டார் அறை', group: 'Outbuildings', annex: 'gate', outer: true, floor: 'tile',
+    rects: [[63, 100, 69, 110]], label: [66, 106.6], labelScale: 0.45,
+    notes: ['The sump pump and the farm board; the 10,000 L sump in front of it, the borewell beside it (water in the north-east)'] },
+  { id: 'dog_kennel', name: 'Dog Kennel', local: 'நாய் கூண்டு', group: 'Outbuildings', annex: 'kennel', outer: true, floor: 'wet',
+    rects: [[26, 103, 34, 110]], label: [30, 106.6], labelScale: 0.45,
+    notes: ['Beside the gate: the dog guards the gate by day and runs the compound at night'] },
+].map(r => ({ level: 0, outer: true, ...r }));
+ROOMS.push(...FARM_ROOMS);
+
+// Trees, with the Compact Duplex Lite's root-clearance classes (feet from a building's plinth, a pit or tank, a buried
+// pipe or cable): checked in check-plan.mjs.
+export const CLEARANCE = { L: { plinth: 20, pit: 15, pipe: 10 }, M: { plinth: 10, pit: 10, pipe: 6 }, S: { plinth: 5, pit: 6, pipe: 3 } };
+const FODDER_TREES = [['Agathi', 'அகத்தி', 'moringa'], ['Subabul', 'சுபாபுல்', 'multi'], ['Gliricidia', 'கிளைரிசிடியா', 'round']];
+export const PLANTING = [
+  { name: 'Neem', local: 'வேம்பு', form: 'neem', cls: 'L', x: -13, y: -27, h: 15, r: 7.5, why: 'evergreen shade on the south-west corner, behind the laundry court' },
+  { name: 'Mango', local: 'மா', form: 'mango', cls: 'L', x: 15, y: 84, h: 9, r: 8, why: 'the orchard\'s big tree, between the play area and the gate; fruit in April to June' },
+  { name: 'Jamun', local: 'நாவல்', form: 'round', cls: 'L', x: -12, y: 58, h: 14, r: 6.5, why: 'tall shade on the south wall beside the play area; fruit in June and July' },
+  { name: 'Sapota', local: 'சப்போட்டா', form: 'round', cls: 'M', x: 8, y: 92, h: 6, r: 4.5, why: 'evergreen fruit tree in the orchard' },
+  { name: 'Guava', local: 'கொய்யா', form: 'multi', cls: 'M', x: 39, y: -6, h: 5, r: 4, why: 'on the north lawn, easy to pick' },
+  { name: 'Amla', local: 'நெல்லி', form: 'round', cls: 'M', x: 39, y: 8, h: 8, r: 4, why: 'hardy fruit tree on the north lawn' },
+  { name: 'Guava', local: 'கொய்யா', form: 'multi', cls: 'M', x: 20, y: 74, h: 5, r: 4, why: 'in the orchard beside the forecourt' },
+  { name: 'Drumstick', local: 'முருங்கை', form: 'moringa', cls: 'S', x: -11, y: 20.5, h: 12, r: 3.5, why: 'light shade on the kitchen yard; leaves and pods for the kitchen' },
+  { name: 'Curry leaf', local: 'கறிவேப்பிலை', form: 'round', cls: 'S', x: -10.5, y: -4, h: 4, r: 1.8, why: 'in the kitchen garden' },
+  { name: 'Lemon', local: 'எலுமிச்சை', form: 'round', cls: 'S', x: -14, y: -8, h: 4, r: 2, bloom: 'fruit', why: 'fruits most of the year in full sun' },
+  { name: 'Lemon', local: 'எலுமிச்சை', form: 'round', cls: 'S', x: 0, y: 92, h: 4, r: 2, bloom: 'fruit', why: 'in the orchard by the worker\'s home' },
+  { name: 'Pomegranate', local: 'மாதுளை', form: 'multi', cls: 'S', x: 38, y: 20, h: 4.5, r: 2.6, bloom: 'red', why: 'small fruit tree on the north lawn' },
+  { name: 'Pomegranate', local: 'மாதுளை', form: 'multi', cls: 'S', x: 38, y: 34, h: 4.5, r: 2.6, bloom: 'red', why: 'small fruit tree on the north lawn' },
+  // fodder trees on the north wall, cut back to 8' for leaf (mostly for the goats)
+  ...Array.from({ length: 11 }, (_, i) => {
+    const [name, local, form] = FODDER_TREES[i % 3];
+    return { name, local, form, cls: 'S', x: 82.5, y: 27 + i * 6, h: 8, r: 2.4, bloom: name === 'Agathi' ? 'white' : undefined, why: 'fodder tree, pruned for leaf' };
+  }),
+];
+// coconut palms, south and west only (Vastu: tall trees away from the north-east); kept off the pits
+export const PALMS = [[-15.5, -14, 30, 0.10], [-16, 20, 28, -0.08], [-15.5, 52, 29, 0.06], [-15.5, 66, 27, 0.12], [-6, -28, 31, -0.1]];
+export const HEDGES = [{ name: 'Ixora hedge', local: 'இட்லிப்பூ', x: 9, y: 58, len: 12 }];
 
 export const BEAMS = [];
 export const OPEN = [['living', 'dining']];   // one hall: no wall between the living and the dining
@@ -165,7 +243,14 @@ export const DOORS = [
   { level: 0, x: 22, y: 12, w: 3, type: 'single', into: 'bed2', hinge: 'b' },
   { level: 1, x: 4, y: 12, w: 3, type: 'single', into: 'service_room', hinge: 'a', name: 'Service room door' },
   { level: 1, x: 8, y: 13.75, w: 2.75, type: 'single', into: 'stair_roof', hinge: 'a', name: 'Terrace door' },
-  ...OUTER_DOORS,
+  // the farm's closed rooms
+  { level: 0, x: 71, y: -4, w: 3.5, type: 'single', into: 'feed_store', hinge: 'a', name: 'Feed store door' },
+  { level: 0, x: -6, y: 88.5, w: 3, type: 'single', into: 'worker_room', hinge: 'a', name: 'Worker\'s door' },
+  { level: 0, x: -15, y: 95, w: 2.5, type: 'single', into: 'worker_kitchen', hinge: 'a' },
+  { level: 0, x: -9, y: 95, w: 2.5, type: 'single', into: 'worker_bath', hinge: 'b' },
+  { level: 0, x: 56, y: 100, w: 3, type: 'single', into: 'shop', hinge: 'a', name: 'Shop door' },
+  { level: 0, x: 66, y: 100, w: 3, type: 'single', into: 'pump_room', hinge: 'a' },
+  { level: 0, x: 30, y: 103, w: 3, type: 'grille', into: 'dog_kennel' },
 ];
 
 // Windows on outer walls. sill / head: height above that level's floor.
@@ -185,15 +270,137 @@ export const WINDOWS = [
   { level: 1, x: 0, y: 6, w: 4, sill: 3, head: 7, jali: true },   // service room, south
   { level: 1, x: 6, y: 0, w: 4, sill: 3, head: 7, jali: true },   // service room, west
   { level: 1, x: 0, y: 20.5, w: 2.5, sill: 4, head: 7 },     // stair cabin, south
-  ...OUTER_WINDOWS,
+  { level: 0, x: 85, y: -4, w: 4, sill: 5, head: 8, jali: true },   // feed store, north, high
+  { level: 0, x: -6, y: 92.5, w: 3, sill: 3, head: 7 },      // worker's room, north
+  { level: 0, x: -12, y: 82, w: 3, sill: 3, head: 7 },       // worker's room, west
+  { level: 0, x: -15, y: 103, w: 2.5, sill: 3.5, head: 7 },  // worker's kitchen, east
+  { level: 0, x: -9, y: 103, w: 2, sill: 5, head: 7 },       // worker's bath, east, high
+  { level: 0, x: 58.5, y: 110, w: 4.5, sill: 3, head: 7, name: 'Street window' },   // shop, on the street
+  { level: 0, x: 69, y: 105, w: 2.5, sill: 5, head: 7, jali: true },   // pump room, north
+  { level: 0, x: 34, y: 106.5, w: 2.5, sill: 3, head: 6, jali: true }, // kennel, towards the gate
 ];
 
 export const TAGS = [
   { level: 0, room: 'stairs', text: 'UP', x: 6, y: 14 },
   { level: 1, room: 'stair_roof', text: 'DN', x: 6, y: 13.6 },
-  // the Lite's site labels, but for the boiler that stayed with the big house
-  ...L.TAGS.filter(t => t.ground && t.text !== 'BOILER'),
-  { level: 0, text: 'RECHARGE PIT', x: 34, y: 28, small: true, ground: true },
+  ...[['MAIN GATE', 44, 112.4], ['FORECOURT', 34, 56], ['ORCHARD', 6, 86], ['NORTH LAWN', 37, 0]].map(([text, x, y]) => ({ level: 0, text, x, y, ground: true })),
+  ...[['FARM TRACK', 51, 30], ['RECHARGE PIT', 34, 28], ['GREASE TRAP', -5.2, 38.4], ['BANANA PIT', -12, 33.2], ['SEPTIC TANK', 12, -17.6],
+    ['SOAK PIT', 22, -25.6], ['SOAK TRENCH', 2, -20.6], ['BIOGAS 2 m³', 51, -27.4], ['SUMP 10,000 L', 66, 88.8], ['BOREWELL (NE)', 77.5, 101.6],
+    ['STREET WINDOW', 58.5, 112.4], ['WORKER SEPTIC', -12, 109.4], ['PASSAGE', 64, -4.2]].map(([text, x, y]) => ({ level: 0, text, x, y, small: true, ground: true })),
+];
+
+// Where the site's pits, tanks and the biogas plant sit: shared by the fittings below, services.js and the checks.
+export const FARM = {
+  septic: { x: 12, y: -22, w: 10, d: 6 }, soak: { x: 22, y: -22, d: 4 },              // the house's, behind the laundry court
+  wSeptic: { x: -12, y: 106.5, w: 6, d: 4 }, wSoak: { x: -2, y: 106, d: 4 },          // the worker's, by the street
+  sump: { x: 66, y: 93.5, w: 6, d: 5 }, borewell: { x: 74, y: 104 }, pump: [66, 104],
+  biogas: { x: 51, y: -21, r: 4.2 }, grease: { x: -6.2, y: 36.2 }, banana: { x: -12, y: 37 },
+  trench: { x: 2, y: -18, d: 3 }, recharge: { x: 31, y: 28, d: 3 },
+};
+
+// ---- outside the house: the yards, the farm and the outbuildings (all on the ground, so lift -FFL) ----
+const yard = o => ({ level: 0, lift: -FFL, ...o });
+const OUTSIDE = [
+  // portico: four granite-based pillars carrying the canopy over the steps
+  ...[10.75, 13.25, 22.75, 25.25].map(x => ({ level: 0, t: 'pillar', x, y: 45.25 })),
+  // kitchen utility yard off the service door (the Lite's, moved here): wall with a lean-to roof, dish sink, cleaning
+  // trough, gas cage, grinding stone, vessel rack, jali screen to the front, grease trap cover
+  yard({ t: 'yardWall', x: -8.6, y: 26, len: 16, rot: 90 }),
+  yard({ t: 'jaliWall', x: -4.3, y: 33.75, len: 8.6 }),
+  yard({ t: 'leanTo', x: -6.35, y: 27.5, w: 13, d: 4.5, rot: 90 }),
+  yard({ t: 'dishSink', x: -7.45, y: 30.4, len: 4.6, rot: 90 }),
+  yard({ t: 'cleanTrough', x: -7.25, y: 25.6, rot: 90 }),
+  yard({ t: 'gasCage', x: -1.4, y: 20.2, rot: 270 }),
+  yard({ t: 'grindStone', x: -6.9, y: 22.4 }),
+  yard({ t: 'vesselRack', x: -5, y: 32.9, w: 3, rot: 180 }),
+  yard({ t: 'cover', x: -6.2, y: 36.2, w: 2, d: 2 }),
+  // laundry court straight behind the house: lean-to over the washing stone and the racks, drying lines, low side walls
+  yard({ t: 'leanTo', x: 13, y: -2.6, w: 12, d: 5, h: 10.5, drop: 1.5, rot: 180 }),
+  yard({ t: 'washArea', x: 10, y: -3.4, rot: 180 }),
+  yard({ t: 'racks', x: 18, y: -1.4, len: 2.5, rot: 180 }),
+  yard({ t: 'dryingLines', x: 19.5, y: -7.5, w: 10 }),
+  yard({ t: 'dryingLines', x: 6, y: -7.5, w: 6 }),
+  yard({ t: 'yardWall', x: 6.95, y: -12, len: 10.5, h: 4.5 }),
+  yard({ t: 'yardWall', x: 21.25, y: -12, len: 10.1, h: 4.5 }),
+  yard({ t: 'cover', x: 14.5, y: -1.8, w: 1.5, d: 1.5 }),
+  // kitchen garden: two raised beds, compost bin, drying platform, banana circle on the grease-trap water, firewood stove
+  yard({ t: 'planterBed', x: -15, y: 6, len: 14, d: 3, rot: 90 }),
+  yard({ t: 'planterBed', x: -11, y: 6, len: 14, d: 3, rot: 90 }),
+  yard({ t: 'compostBin', x: -12.5, y: 16, rot: 90 }),
+  yard({ t: 'dryPlatform', x: -13, y: 27, w: 8, d: 5, rot: 90 }),
+  ...[[-13.8, 35.2], [-10.6, 36.4], [-13.4, 39.2], [-10.2, 39.8]].map(([x, y], i) => yard({ t: 'banana', x, y, h: 9 + (i % 2), rot: i * 70 })),
+  yard({ t: 'adupu', x: -13, y: 43.5, rot: 90 }),
+  // children's play area
+  yard({ t: 'sandpit', x: -3, y: 57, w: 7, d: 6 }),
+  yard({ t: 'swing', x: 3.5, y: 61, w: 9, rot: 90 }),
+  yard({ t: 'slide', x: -3.5, y: 68.5 }),
+  yard({ t: 'seesaw', x: 3.5, y: 70.5, len: 7 }),
+  yard({ t: 'bench', x: -7.2, y: 63, w: 4, rot: 90 }),
+  // cow shed: lean-to over a stone floor, manger on the back wall, a cow and her calf; the other cow out in the paddock
+  yard({ t: 'leanTo', x: 78, y: -19, w: 22, d: 14, h: 11, drop: 2, rot: 270 }),
+  yard({ t: 'manger', x: 83.6, y: -20, len: 16, rot: 270 }),
+  yard({ t: 'cow', x: 79.6, y: -24.5, rot: 0 }),
+  yard({ t: 'cow', x: 79, y: -11.2, s: 0.6, calf: true, rot: 0 }),
+  yard({ t: 'cow', x: 64, y: -18, rot: 160 }),
+  yard({ t: 'trough', x: 64, y: -28, len: 3 }),
+  // fences round the paddock, the goat run and the hen run (gaps at the passage gates)
+  yard({ t: 'fence', x: 57, y: -19, len: 22, rot: 90 }),
+  yard({ t: 'fence', x: 60, y: -8, len: 6 }), yard({ t: 'fence', x: 69, y: -8, len: 4 }),
+  yard({ t: 'fence', x: 57, y: 7, len: 14, rot: 90 }),
+  yard({ t: 'fence', x: 60, y: 0, len: 6 }), yard({ t: 'fence', x: 69, y: 0, len: 4 }),
+  yard({ t: 'fence', x: 71, y: 14, len: 28 }),
+  yard({ t: 'fence', x: 57, y: 16.5, len: 5, rot: 90 }),
+  yard({ t: 'fence', x: 71, y: 22, len: 28 }),
+  // goat shed: lean-to over a raised slatted deck, does and kids on the deck and in the run
+  yard({ t: 'leanTo', x: 78, y: 7, w: 14, d: 14, h: 10, drop: 2, rot: 270 }),
+  yard({ t: 'goatDeck', x: 80, y: 7, w: 12, d: 8, rot: 270 }),
+  yard({ t: 'goat', x: 81, y: 4.5, rot: 180, lift: -FFL + 3 }),
+  yard({ t: 'goat', x: 79.5, y: 10, rot: 20, lift: -FFL + 3 }),
+  yard({ t: 'goat', x: 82, y: 8, s: 0.6, lift: -FFL + 3 }),
+  yard({ t: 'goat', x: 63, y: 4.5, rot: 90 }), yard({ t: 'goat', x: 66.5, y: 10, rot: 200 }), yard({ t: 'goat', x: 68.5, y: 5, rot: 320 }),
+  yard({ t: 'goat', x: 64, y: 8.5, s: 0.6, rot: 40 }), yard({ t: 'goat', x: 61, y: 11, s: 0.6, rot: 250 }),
+  yard({ t: 'trough', x: 59.4, y: 7, len: 3, rot: 90 }),
+  // hens: night coop on legs at the back of their run, country hens and a rooster scratching about
+  yard({ t: 'coop', x: 81, y: 18, w: 7, d: 5, rot: 270 }),
+  ...[[61.5, 16.5], [63.5, 19.8], [66, 17.2], [68.6, 19.4], [71.2, 16.4], [73.8, 19.6], [76, 17]].map(([x, y], i) => yard({ t: 'hen', x, y, rot: i * 53 })),
+  yard({ t: 'hen', x: 64.8, y: 15.6, s: 1.25, rot: 120 }),
+  yard({ t: 'trough', x: 59.2, y: 20.6, len: 2 }),
+  // feed store: feed sacks and a rack; a hay stack in the passage
+  { level: 0, t: 'sacks', x: 74, y: -6.6, rot: 90 }, { level: 0, t: 'sacks', x: 74, y: -3.2, rot: 90 },
+  { level: 0, t: 'racks', x: 83.9, y: -4, len: 6, rot: 270 },
+  yard({ t: 'hayStack', x: 60, y: -4, r: 2.6, h: 6 }),
+  // fodder plot: four long beds of fodder grass (Co-5 / super napier), bee boxes at the far end
+  ...[60, 66, 72, 78].map(x => yard({ t: 'fodder', x, y: 57, len: 60, d: 5, rot: 90 })),
+  yard({ t: 'beeBox', x: 82, y: 94.5 }), yard({ t: 'beeBox', x: 82, y: 98 }),
+  // biogas plant on the cow dung, compost shed with two vermicompost beds
+  yard({ t: 'biogas', x: 51, y: -21, r: 4.2, rot: 0 }),
+  yard({ t: 'leanTo', x: 37, y: -26.5, w: 12, d: 5, h: 8.5, drop: 1.2 }),
+  yard({ t: 'compostBin', x: 34, y: -27.2 }), yard({ t: 'compostBin', x: 40, y: -27.2 }),
+  yard({ t: 'sacks', x: 37, y: -22.5 }),
+  // pit covers: septic tanks, soak pits, the laundry soak trench, the sump, the borewell, the recharge pit
+  yard({ t: 'cover', x: 12, y: -22, w: 10, d: 6 }),
+  yard({ t: 'cover', x: 22, y: -22, w: 4, d: 4, round: true }),
+  yard({ t: 'cover', x: -12, y: 106.5, w: 6, d: 4 }),
+  yard({ t: 'cover', x: -2, y: 106, w: 4, d: 4, round: true }),
+  yard({ t: 'cover', x: 2, y: -18, w: 3, d: 3, round: true }),
+  yard({ t: 'cover', x: 66, y: 93.5, w: 6, d: 5 }),
+  yard({ t: 'cover', x: 74, y: 104, w: 2, d: 2, pipe: true }),
+  yard({ t: 'cover', x: 31, y: 28, w: 3, d: 3, round: true }),
+  // worker's home: kitchen counter with a sink, WC, shower and basin
+  { level: 0, t: 'counter', x: -15, y: 102.1, len: 5, sink: [1.2], rot: 180 },
+  { level: 0, t: 'wc', x: -11, y: 101.2, rot: 90 },
+  { level: 0, t: 'shower', x: -7.7, y: 101.6, w: 2.6, d: 2.2, rot: 180 },
+  { level: 0, t: 'basinCounter', x: -6.85, y: 97.6, w: 1.8, rot: 270 },
+  // farm shop at the gate: a counter behind the street window, shelves; the pump set next door
+  { level: 0, t: 'counter', x: 58.5, y: 108.85, len: 6, rot: 180 },
+  { level: 0, t: 'racks', x: 55.1, y: 104.5, len: 5, rot: 90 },
+  { level: 0, t: 'pumpSet', x: 66, y: 104 },
+  // dog kennel by the gate, and the dog on the drive
+  { level: 0, t: 'dogBed', x: 30, y: 107.5 }, { level: 0, t: 'bowl', x: 32.6, y: 104.6 },
+  yard({ t: 'dog', x: 39.5, y: 97, rot: 90 }),
+  // trees and shrubs (PLANTING) and the hedge by the play area (HEDGES)
+  ...PLANTING.map(p => yard({ t: 'tree', x: p.x, y: p.y, h: p.h, r: p.r, form: p.form, bloom: p.bloom, species: p.name })),
+  ...HEDGES.map(h => yard({ t: 'hedge', x: h.x, y: h.y, len: h.len, rot: 90 })),
 ];
 
 // Only what is built in: no furniture, appliances or decoration. (rot 0: back to -y, 90: back to -x, 180: back to +y,
@@ -212,17 +419,11 @@ export const FURNITURE = [
   { level: 0, t: 'shower', x: 16.95, y: 7.5, w: 2.6, d: 2.5, glass: ['front'], rot: 0 },
   { level: 0, t: 'wc', x: 17.075, y: 10.0, rot: 270 },
   { level: 0, t: 'basinCounter', x: 13.1, y: 9.5, w: 1.8, rot: 90 },
-  // wash yard: washing stone with a tap and a gully
-  { level: 0, t: 'washArea', x: -3.0, y: 32, rot: 90, lift: -FFL },
   // terrace: the tank stand on the service room's roof is drawn by the services model; a sink in the service room
   { level: 1, t: 'counter', x: 10.625, y: 2.6, len: 3, sink: [0], rot: 270 },
-  // the rain-water recharge pit for this house's terrace, and a doormat
-  { level: 0, t: 'cover', x: 31, y: 28, w: 3, d: 3, round: true, lift: -FFL },
+  // a doormat at the main door
   { level: 0, t: 'doormat', x: 16.5, y: 34.9 },
-  // the outer space: sump, borewell, septic tank, soak pit, garden, play area and the outbuildings' fittings (OUTER above),
-  // and the letter box inside the gate
-  ...OUTER_FURNITURE,
-  { level: 0, t: 'letterBox', x: 35.0, y: 108.9, rot: 180, lift: -FFL },
+  ...OUTSIDE,
 ];
 
 // =============================================================================
@@ -482,41 +683,42 @@ export function roomSize(room) {
 // SITE — what the shared viewer (viewer/app.js) draws around the house, in plan feet
 // =============================================================================
 export const SITE = (() => {
-  const S = L.SITE, [X0, Y0, X1, Y1] = PLOT;
-  const offHouse = ([x0, y0, x1, y1]) => !(x0 > -7 && x1 < 58.5 && y0 > -2 && y1 < 47.5);   // pieces that belonged to the big house
-  const lite = {                         // the Lite's outer site, kept: outbuilding plinths and steps, the garage ramp, paving and lawn
-    plinths: S.plinths.filter(offHouse),
-    steps: S.steps.filter(offHouse),
-    paving: S.paving.filter(p => offHouse(p) || p[4] === 'lawn').filter(p => p[4] !== 'pebble'),
-  };
+  const pebble = r => [...r, 'pebble', 0.04];
   return {
     center: [14, 19],                        // plan point at the world origin
-    plinths: [[-0.375, -0.375, 28.375, 34.375], [12, 34.375, 24, 39], ...lite.plinths],   // the house, the sit-out, the outbuildings
-    // steps down [x0, y0, x1, y1, dx, dy]: sit-out to the path, kitchen service door to the wash yard, then the Lite's
-    steps: [[15, 39, 21, 40, 0, 1], [-1.375, 26.4, -0.375, 29.1, -1, 0], ...lite.steps],
-    ramps: S.ramps,
-    // lawn where the big house stood, a stone path from the sit-out to the forecourt, a paved link from the forecourt to
-    // the kitchen side, a pebble strip round the plinth so rain does not splash the walls; the rest is the Lite's
-    paving: [[-5.4, -0.4, 58.3, 46.4, 'lawn'], ...lite.paving,
-      [15, 40, 21, 46.4, 'stone', 0.03], [0.4, 39.4, 12, 46.4, 'paver', 0.025],
-      ...[[-1.6, -1.6, 29.6, -0.4], [28.4, -0.4, 29.6, 35.6], [-1.6, -0.4, -0.4, 24], [24, 34.4, 29.6, 35.6], [-0.4, 34.4, 12, 35.6]]
-        .map(r => [...r, 'pebble', 0.04])],
-    palms: S.palms,
-    shrubs: S.shrubs.filter(([x, y]) => !(x > -6 && x < 58.5 && y > -1 && y < 47.5)),
-    floors: {},
-    // drains: the baths' soil joins the Lite's soil line along the back to its septic tank; the kitchen and the wash yard
-    // join its grey line to the grease trap and the banana pit in the kitchen garden; the outside bath keeps its own
-    drains: [
-      { kind: 'soil', pts: [[14.5, -0.8], [14.5, -1.8], [58.5, -1.8], [58.5, -1], [70.2, -1], [70.2, -10.5], [71, -11.5]] },
-      { kind: 'soil', pts: [[67.6, -4.35], [70.2, -4.35]] },
-      { kind: 'grey', pts: [[5.5, 34.6], [-9.4, 34.6], [-9.4, 32.4]] }, { kind: 'grey', pts: [[-3, 32], [-3, 34.6]] },
-      { kind: 'grey', pts: [[-9.4, 30.4], [-9.4, 26], [-11.8, 21.5]] },
-      { kind: 'grey', pts: [[50.6, -3.6], [50.6, -1.8]] },
+    // raised floors: the house, the sit-out, the portico, the feed store, the worker's home, the shop and pump room, the kennel
+    plinths: [[-0.375, -0.375, 28.375, 34.375], [12, 34.375, 24, 39], [10, 39, 26, 46],
+      [70.625, -8.375, 85.375, 0.375], [-18.375, 81.625, -5.625, 103.375], [53.625, 99.625, 69.375, 110.375], [25.625, 102.625, 34.375, 110.375]],
+    // steps down [x0, y0, x1, y1, dx, dy]: the portico to the forecourt, the service door to the kitchen yard, the outbuildings
+    steps: [[14, 46, 22, 47, 0, 1], [-1.375, 26.4, -0.375, 29.1, -1, 0], [69.625, -5.5, 70.625, -2.5, -1, 0],
+      [54.5, 98.625, 57.5, 99.625, 0, -1], [64.5, 98.625, 67.5, 99.625, 0, -1], [28.5, 101.625, 31.5, 102.625, 0, -1], [-5.625, 87, -4.625, 90, 1, 0]],
+    ramps: [],
+    // pavers: the forecourt in front of the portico, the drive from the gate, the farm track to the sheds and the passage
+    // between the paddock and the goat run, a path round the south side to the laundry court; lawn for the orchard, the
+    // north lawn and the back strip; a pebble strip round the plinth so rain does not splash the walls
+    paving: [
+      [10, 46.5, 56, 64, 'paver', 0.025], [36, 64, 52, 109.6, 'paver', 0.025], [46, -8, 56, 46.5, 'paver', 0.025], [57, -8, 71, 0, 'paver', 0.025],
+      [-4.6, -11.6, -1.6, 18, 'paver', 0.03], [-4.6, -11.6, 1.7, -8.6, 'paver', 0.03],
+      [-17.6, 46, 36, 109.6, 'lawn'], [28.4, -12, 46, 46.5, 'lawn'], [-17.6, -29.6, 57, -12, 'lawn'], [52, 90, 84.6, 99.6, 'lawn'],
+      ...[[-1.6, -1.6, 1.7, -0.4], [26.3, -1.6, 29.6, -0.4], [28.4, -0.4, 29.6, 35.6], [-1.6, -0.4, -0.4, 18], [-0.4, 34.4, 10, 35.6], [26, 34.4, 29.6, 35.6]].map(pebble),
     ],
-    canopy: [12, 34.375, 24, 39],            // flat RCC canopy over the sit-out
+    palms: PALMS,
+    shrubs: [[28.6, 40, 1.4], [28.6, 44, 1.2], [7.4, 40, 1.4], [7.4, 44, 1.2]],
+    floors: {},
+    // drains: the baths' soil to the septic tank behind the laundry court and on to its soak pit; the worker's bath to its
+    // own septic tank by the street; the kitchen sink and the yard to the grease trap and on to the banana circle; the
+    // laundry to the soak trench
+    drains: [
+      { kind: 'soil', pts: [[14.5, -0.8], [14.5, -1.8], [14.5, -19]] }, { kind: 'soil', pts: [[17, -22], [20, -22]] },
+      { kind: 'soil', pts: [[-9, 103.4], [-9, 104.5]] }, { kind: 'soil', pts: [[-9, 106.5], [-4, 106]] },
+      { kind: 'grey', pts: [[5.5, 34.6], [-6.2, 34.6], [-6.2, 36.2]] }, { kind: 'grey', pts: [[-6.2, 36.2], [-12, 37]] },
+      { kind: 'grey', pts: [[-7.45, 30.4], [-7.45, 34.6]] },
+      { kind: 'grey', pts: [[10, -4.4], [4, -4.4], [4, -16.5]] },
+    ],
+    canopy: [10, 34.375, 26, 46],            // flat RCC canopy over the sit-out and the portico
     dims: [[-0.375, -6, 28.375, -6, 28.75, 5.6], [33, -0.375, 33, 34.375, 34.75, 3.1]],   // [ax, ay, bx, by, length, extension]
     north: [44, 20],
-    frame: { whole: [-6, -4, 34, 42], plan: [-12, -10, 40, 50] },     // camera framing: street view, plan views
+    frame: { whole: [-10, -14, 36, 50], plan: [-14, -16, 44, 52] },     // camera framing: street view, plan views
     lamps: ['living', 'dining', 'kitchen', 'master_bed', 'bed2', 'sitout', 'pooja'],
   };
 })();

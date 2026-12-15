@@ -1,16 +1,16 @@
 // =============================================================================
 // FIRST HOME — SERVICES: PLUMBING AND WIRING BASICS AS THEIR OWN 3D MODELS
 // The pipes and cables a builder lays in a small, bare house that is often empty:
-//   plumbing — the tank on the service room's roof, cold supply to every tap, hot-water lines from a geyser point in
-//              each bath, soil and waste to the septic tank, a vent stack, the sump and its rising main, the corporation
-//              line, the four rain-water downpipes to a recharge pit;
-//   the outer space is the Compact Duplex Lite's, so this house joins its services there: the sump, borewell and motor
-//   room in the sump corner, the soil line along the back to its septic tank and soak pit, the grey line to its grease
-//   trap and banana pit. The outbuildings keep their own services as the Lite's services.js draws them; this model is
-//   the house and its links to those.
-//   wiring   — the meter at the gate, one DB inside, ten circuits with their points, an "away" isolator that cuts
-//              everything but the gate light, a night lamp and the tank pump, two earth pits, and empty conduits for a
-//              camera, Wi-Fi, a TV and an AC in each bedroom later.
+//   plumbing — the borewell and the sump by the gate, the rising main to the tank on the service room's roof, cold supply
+//              to every tap (the kitchen yard and the laundry court included), hot-water lines from a geyser point in each
+//              bath, soil to the septic tank behind the laundry court, kitchen and yard water to a grease trap and the
+//              banana circle, laundry water to a soak trench, a vent stack, rain to a recharge pit; the farm's own branch
+//              to a tank on the feed store for the troughs and the shed taps, the worker's home with its tank and its own
+//              septic tank, and the biogas line from the plant behind the sheds to the kitchen hob;
+//   wiring   — the meter at the gate, a DB in the house with an "away" isolator that cuts everything but the gate light,
+//              a night lamp and the terrace; a farm board in the pump room for the borewell, the sump pump, the sheds,
+//              the feed store, the worker's home and the shop, which stays on when the family is away (the animals need
+//              it); earth pits, and empty conduits for a camera, Wi-Fi, a TV and an AC in each bedroom later.
 // Common Indian practice (NBC 2016, IS 732 wiring, IS 1172 / IS 2065 plumbing, IS 3043 earthing). A coordinated layout
 // for planning and costing, not a stamped drawing. Every assumption sits in ASSUME.
 // Plan +x = North, +y = East. Points are [x, y, h] with h in feet above the ground outside.
@@ -26,11 +26,13 @@ export const ASSUME = {
   branchH: 7,                                 // supply branches in the wall chase at 7' above the floor
   under: FFL - 1.0, buried: -1.5,             // drains in the plinth fill; buried runs outside
   tank: { x: 4, y: 4, base: TOP + 1.0, height: 4.6, litres: 1500 },   // one 1,500 L tank on a 1' stand on the service room roof
-  supply: 'single-phase 230 V from the street pole at the gate (TNEB); a 5 kW sanctioned load is plenty for this house',
-  design: { light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1500, geyser: 2000, pump: 750 },
-  cable: { light: 1.5, s6: 2.5, s16: 4, ac: 4, geyser: 2.5, pump: 2.5 }, mcb: { light: 10, s6: 16, s16: 20, ac: 20, geyser: 16, pump: 16 },
-  diversity: 0.6, boardH: 4.25, s6H: 1,
-  away: 'a 2-pole 40 A isolator on the DB marked AWAY: it cuts every circuit but L3 (gate light, night lamp, terrace) and P1 (tank pump with its float switch)',
+  farmTank: { x: 80, y: -4, base: FFL + WALL_H + 0.6 + 1.0, litres: 1000 },   // on the feed store's roof: troughs and shed taps by gravity
+  workerTank: { x: -9, y: 99, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the worker's home
+  supply: 'single-phase 230 V from the street pole at the gate (TNEB); about 8 kW sanctioned covers the house and the farm. Three-phase only if a bigger borewell pump is needed',
+  design: { light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1500, geyser: 2000, pump: 750, bore: 1100, chill: 1000 },
+  cable: { light: 1.5, s6: 2.5, s16: 4, ac: 4, geyser: 2.5, pump: 2.5, bore: 4 }, mcb: { light: 10, s6: 16, s16: 20, ac: 20, geyser: 16, pump: 16, bore: 20 },
+  diversity: 0.6, boardH: 4.25, s6H: 1, gas: 15,
+  away: 'a 2-pole 40 A isolator on the house DB marked AWAY: it cuts every house circuit but L3 (gate light, night lamp, terrace). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day',
 };
 const A = ASSUME;
 
@@ -43,6 +45,8 @@ export const SYS = {
   waste:  { group: 'plumbing', name: 'Waste: floor traps, basins, sinks', color: 0xb08a4a },
   vent:   { group: 'plumbing', name: 'Vent stack', color: 0x8c8c8c },
   rain:   { group: 'plumbing', name: 'Rain water to the recharge pit', color: 0x14a38f },
+  farm:   { group: 'plumbing', name: 'Farm water: shed tank, troughs, worker\'s home, shop', color: 0x00897b },
+  gas:    { group: 'plumbing', name: 'Biogas line to the kitchen hob', color: 0xf2b705 },
   mains:  { group: 'wiring', name: 'Service cable, meter to DB (armoured)', color: 0x111111 },
   light:  { group: 'wiring', name: 'Lights and fans, 1.5 mm²', color: 0xff8a00 },
   s6:     { group: 'wiring', name: '6 A sockets, 2.5 mm²', color: 0x2a9d5c },
@@ -68,20 +72,24 @@ const WET = {
   basinCounter: { cold: true, hot: true, drain: 'waste', tap: 2.9, back: 0.8 },
   counter:      { cold: true, drain: 'waste', tap: 3.4, back: 0.9, when: f => f.sink?.length },
   washArea:     { cold: true, drain: 'waste', tap: 2.0, back: 1.0, trap: true, outside: true },
+  dishSink:     { cold: true, drain: 'waste', tap: 3.4, back: 0.9, outside: true },
+  cleanTrough:  { cold: true, drain: 'waste', tap: 2.6, back: 0.8, outside: true },
 };
-const HOUSE = r => r && !r.outer;                 // the house's own rooms, not the Lite's outer rooms
-export const FIXTURES = FURNITURE.filter(f => WET[f.t] && (!WET[f.t].when || WET[f.t].when(f))).map(f => {
+const HOUSE = r => r && !r.outer;                 // the house and its two yards; the farm's rooms are outer
+const ALL_FIXTURES = FURNITURE.filter(f => WET[f.t] && (!WET[f.t].when || WET[f.t].when(f))).map(f => {
   const w = WET[f.t], [bx, by] = backDir(f.rot), back = w.back === 'd' ? f.d / 2 - 0.3 : w.back;
   const along = f.sink?.length ? f.sink[0] : 0, [ax, ay] = [by !== 0 ? 1 : 0, bx !== 0 ? 1 : 0].map(v => v * along * (f.rot === 180 || f.rot === 270 ? -1 : 1));
   const level = f.level, floor = f.lift ? 0 : LEVELS[level].ffl, room = ROOMS.find(r => r.level === level && r.rects.some(([x0, y0, x1, y1]) => f.x >= x0 && f.x <= x1 && f.y >= y0 && f.y <= y1));
   return { t: f.t, level, room: room?.id, house: HOUSE(room), x: f.x + bx * back + ax, y: f.y + by * back + ay, floor, ...w };
-}).filter(f => f.house);
+});
+export const FIXTURES = ALL_FIXTURES.filter(f => f.house);
+export const FARM_FIXTURES = ALL_FIXTURES.filter(f => !f.house);   // the worker's kitchen sink, WC, shower and basin
 
-// the wet wall: both baths share the wall at x 12–17, y 6; one downtake above it, one soil stack outside the west wall
-// the outer space's own: the septic tank and soak pit at the north-west, the sump and pump in the sump corner (the Lite's)
-const STACK = [14.5, -0.6], CHAMBER = [14.5, -1.8], SEPTIC = { x: 76, y: -13, w: 10, d: 6 }, SOAK = { x: 64, y: -25, d: 4 };
-const SUMP = { x: 80.5, y: 97, w: 6, d: 5 }, PUMP = [75, 96], RECHARGE = { x: 31, y: 28, d: 3 };
-const SOIL_LINE = [[14.5, -1.8], [58.5, -1.8], [58.5, -1], [70.2, -1], [70.2, -10.5], [71, -11.5]];   // the Lite's, along the back
+// the wet wall: both baths share the wall at x 12–17, y 6; one downtake above it, one soil stack outside the west wall,
+// straight down through the laundry court to the septic tank behind it. The pits, tanks and the biogas plant: P.FARM.
+const F = P.FARM, STACK = [14.5, -0.6], CHAMBER = [14.5, -1.8], SEPTIC = F.septic, SOAK = F.soak;
+const SUMP = F.sump, PUMP = F.pump, RECHARGE = F.recharge;
+const SOIL_LINE = [[14.5, -1.8], [14.5, SEPTIC.y + SEPTIC.d / 2]];
 export const STACK_LIST = [{ id: 'S1', name: 'Soil stack with vent, outside the west wall behind the baths', x: STACK[0], y: STACK[1] }];
 
 function buildPlumbing() {
@@ -101,9 +109,10 @@ function buildPlumbing() {
   run('cold', [[...bathDown, h1], [...bathDown, BH]], A.cold, 'Bath downtake');
   run('cold', [[...kitDown, h1], [...kitDown, BH]], A.cold, 'Kitchen downtake');
   for (const f of FIXTURES.filter(f => f.level === 0)) {
-    const from = f.room === 'kitchen' || f.outside ? kitDown : bathDown;
+    const from = f.room === 'kitchen' || f.room === 'kitchen_yard' ? kitDown : bathDown;
     const tapH = f.floor + f.tap;
-    if (f.outside) run('cold', [[...from, BH], [from[0], f.y, BH], [-0.6, f.y, BH], [-0.6, f.y, f.floor + f.tap], [f.x, f.y, f.floor + f.tap]], A.cold, 'Wash yard tap');
+    if (f.room === 'kitchen_yard') run('cold', [[...from, BH], [-0.6, from[1], BH], [-0.6, f.y, BH], [f.x, f.y, BH], [f.x, f.y, tapH]], A.cold, `Kitchen yard: ${f.t}`);
+    else if (f.room === 'laundry_court') run('cold', [[...from, BH], [from[0], -0.6, BH], [f.x, -0.6, BH], [f.x, f.y, BH], [f.x, f.y, tapH]], A.cold, 'Laundry court: washing stone tap');
     else run('cold', [[...from, BH], ...ortho(from, [f.x, f.y], BH).slice(1), [f.x, f.y, tapH]], A.cold, `${f.t} cold`);
     node('tap', 'cold', f.x, f.y, tapH, `${f.t} (${f.room})`);
     if (f.hot) {   // a geyser point on the shared wall, high up, in each bath
@@ -111,7 +120,8 @@ function buildPlumbing() {
       run('hot', [gz, [gz[0], gz[1], BH - 0.3], ...ortho([gz[0], gz[1]], [f.x, f.y], BH - 0.3).slice(1), [f.x, f.y, tapH - 0.2]], A.hot, `${f.t} hot`);
     }
     // drains under the floor to the chamber outside the west wall (soil by the stack, waste through a gully)
-    if (f.outside) continue;
+    if (f.room === 'kitchen_yard') { run('waste', [[f.x, f.y, 0.1], [f.x, f.y, A.buried], [-7.45, f.y, A.buried], [-7.45, 34.6, A.buried]], A.waste, `${f.t} to the grey drain`); node('gully', 'waste', f.x, f.y, 0, `Gully trap, ${f.t}`); continue; }
+    if (f.room === 'laundry_court') { run('waste', [[f.x, f.y - 1, 0], [10, -4.4, A.buried], [4, -4.4, A.buried], [4, F.trench.y + F.trench.d / 2, A.buried]], A.waste, 'Washing stone to the soak trench'); node('gully', 'waste', 10, -4.4, 0, 'Gully trap at the washing stone'); continue; }
     const sys = f.drain, size = sys === 'soil' ? A.soil : f.trap ? A.trap : A.waste;
     if (f.room === 'kitchen') { run('waste', [[f.x, f.y, f.floor + 1.5], [f.x, f.y, A.under], [f.x, 34.6, A.under], [f.x, 34.6, A.buried]], A.waste, 'Kitchen sink to the grey drain'); continue; }
     run(sys, [[f.x, f.y, f.floor + (sys === 'soil' ? 0.3 : 0.1)], [f.x, f.y, A.under], [f.x, STACK[1] + 0.6, A.under], [STACK[0], STACK[1] + 0.6, A.under], [STACK[0], STACK[1], A.under]], size, `${f.t} (${f.room}) ${sys}`);
@@ -122,21 +132,59 @@ function buildPlumbing() {
   run('vent', [[STACK[0], STACK[1], A.under], [STACK[0], STACK[1], ROOF + 6.5]], A.vent, 'Vent stack, 2 m over the terrace');
   node('cowl', 'vent', STACK[0], STACK[1], ROOF + 6.5, 'Vent cowl');
   node('chamber', 'soil', CHAMBER[0], CHAMBER[1], 0, 'Inspection chamber');
-  node('septic', 'soil', SEPTIC.x, SEPTIC.y, 0, 'Septic tank and soak pit at the north-west (the outer space\'s, shared with the outside bath)', { w: SEPTIC.w, d: SEPTIC.d });
+  node('septic', 'soil', SEPTIC.x, SEPTIC.y, 0, 'Septic tank behind the laundry court (two chambers, for 5 people)', { w: SEPTIC.w, d: SEPTIC.d });
+  run('soil', [[SEPTIC.x + SEPTIC.w / 2, SEPTIC.y, A.buried], [SOAK.x - SOAK.d / 2, SOAK.y, A.buried]], A.soil, 'Septic tank to the soak pit');
   node('soak', 'soil', SOAK.x, SOAK.y, 0, 'Soak pit', { d: SOAK.d });
-  // kitchen and wash-yard grey water: out the front, along to the kitchen garden's grease trap and banana pit (SITE.drains)
-  run('waste', [[5.5, 34.6, A.buried], [-9.4, 34.6, A.buried], [-9.4, 32.4, A.buried]], A.waste, 'Grey drain: kitchen sink to the grease trap');
-  run('waste', [[-3, 32, 0], [-3, 32, A.buried], [-3, 34.6, A.buried]], A.waste, 'Washing stone to the grey drain');
-  run('waste', [[-9.4, 30.4, A.buried], [-9.4, 26, A.buried], [-11.8, 21.5, A.buried]], A.waste, 'Grease trap to the banana pit');
-  node('gully', 'waste', -3, 32, 0, 'Gully trap at the washing stone');
-  node('chamber', 'waste', -9.4, 31.4, 0, 'Grease trap (the kitchen garden\'s)');
-  // sump, pump and rising main to the tank
-  node('sump', 'rising', SUMP.x, SUMP.y, 0, 'The outer space\'s 10,000 L sump in the sump corner, filled by the borewell and the corporation line', { w: SUMP.w, d: SUMP.d });
-  node('pump', 'rising', PUMP[0], PUMP[1], 0.2, 'Pump in the motor room, with an auto-cut float switch in this house\'s tank');
-  const R = [[...PUMP, 0.2], [...PUMP, A.buried], [80, PUMP[1], A.buried], [80, 14, A.buried], [28.6, 14, A.buried], [28.6, 14, ROOF + 0.3],
-    [12.9, 14, ROOF + 0.3], [12.9, T.y, ROOF + 0.3], [12.9, T.y, T.base + T.height], [T.x, T.y, T.base + T.height]];
-  run('rising', R, A.rising, 'Rising main, motor room to the tank, buried along the north lawn');
-  run('city', [[82.5, 110.5, A.buried], [82.5, SUMP.y + 2.5, A.buried], [SUMP.x, SUMP.y + 2.5, 0]], A.city, 'Corporation line from the street to the sump');
+  // kitchen and yard grey water: out the front, to the grease trap and on to the banana circle (SITE.drains)
+  run('waste', [[5.5, 34.6, A.buried], [F.grease.x, 34.6, A.buried], [F.grease.x, F.grease.y, A.buried]], A.waste, 'Grey drain: kitchen sink to the grease trap');
+  run('waste', [[F.grease.x, F.grease.y, A.buried], [F.banana.x, F.banana.y, A.buried]], A.waste, 'Grease trap to the banana circle');
+  node('grease', 'waste', F.grease.x, F.grease.y, 0, 'Grease trap', { d: 2 });
+  node('pit', 'waste', F.banana.x, F.banana.y, 0, 'Banana circle: a mulched pit that soaks up the kitchen water', { d: 3 });
+  node('soak', 'waste', F.trench.x, F.trench.y, 0, 'Soak trench for the laundry water (the washing stone only; no soap into the banana circle)', { d: F.trench.d });
+  // borewell, sump, pump and rising main to the house tank
+  node('bore', 'rising', F.borewell.x, F.borewell.y, 0, 'Borewell with a 1.5 HP submersible pump, filling the sump', { d: 1 });
+  run('rising', [[F.borewell.x, F.borewell.y, 0.3], [F.borewell.x, F.borewell.y, A.buried], [F.borewell.x, SUMP.y, A.buried], [SUMP.x + SUMP.w / 2, SUMP.y, A.buried], [SUMP.x + SUMP.w / 2, SUMP.y, 0]], 32, 'Borewell to the sump');
+  node('sump', 'rising', SUMP.x, SUMP.y, 0, '10,000 L sump by the gate, filled by the borewell (and the corporation line where there is one)', { w: SUMP.w, d: SUMP.d });
+  node('pump', 'rising', PUMP[0], PUMP[1], 0.2, 'Pump in the pump room, with float switches in the house tank and the shed tank');
+  const R = [[...PUMP, 0.2], [...PUMP, A.buried], [PUMP[0], 99.4, A.buried], [56.5, 99.4, A.buried], [56.5, 42, A.buried], [29.2, 42, A.buried], [29.2, 14, A.buried],
+    [28.6, 14, A.buried], [28.6, 14, ROOF + 0.3], [12.9, 14, ROOF + 0.3], [12.9, T.y, ROOF + 0.3], [12.9, T.y, T.base + T.height], [T.x, T.y, T.base + T.height]];
+  run('rising', R, A.rising, 'Rising main, pump room to the house tank, buried along the drive and the north lawn');
+  run('city', [[61, 110.5, A.buried], [61, SUMP.y + SUMP.d / 2, A.buried], [SUMP.x, SUMP.y + SUMP.d / 2, 0]], A.city, 'Capped corporation line from the street to the sump, for when the village supply comes');
+  // the farm: a branch off the rising main along the track to the shed tank on the feed store, then by gravity to the
+  // troughs and a tap in each shed; the worker's home and the shop off the main along the street side
+  const FT = A.farmTank, WT = A.workerTank;
+  run('farm', [[56.5, 42, A.buried], [56.5, -1, A.buried], [70.4, -1, A.buried], [70.4, -1, FT.base - 1], [FT.x, -1, FT.base - 1], [FT.x, FT.y, FT.base - 1], [FT.x, FT.y, FT.base + A.tank.height]], A.rising, 'Rising main branch to the shed tank on the feed store');
+  node('tank', 'farm', FT.x, FT.y, FT.base, `${FT.litres} L shed tank on the feed store roof, float switch`);
+  const troughs = FURNITURE.filter(f => f.t === 'trough');
+  for (const t of troughs) {
+    run('farm', [[FT.x - 1.8, FT.y, FT.base + 0.3], [70.8, FT.y, FT.base + 0.3], [70.8, FT.y, A.buried], [70.8, t.y, A.buried], [t.x, t.y, A.buried], [t.x, t.y, 1.2]], A.cold, 'Shed tank to a trough (float valve)');
+    node('tap', 'farm', t.x, t.y, 1.2, 'Trough float valve');
+  }
+  for (const [x, y, what] of [[84.4, -14, 'Cow shed: tap and hose for washing the floor'], [84.4, 10, 'Goat shed tap']]) {
+    run('farm', [[FT.x, FT.y + 1.8, FT.base + 0.3], [84.4, FT.y + 1.8, FT.base + 0.3], [84.4, FT.y + 1.8, 3], [84.4, y, 3], [x, y, 3]], A.cold, what);
+    node('tap', 'farm', x, y, 3, what);
+  }
+  run('farm', [[PUMP[0], 99.4, A.buried], [-9, 99.4, A.buried], [-9, 99.4, WT.base - 1], [WT.x, WT.y, WT.base - 1], [WT.x, WT.y, WT.base + A.tank.height]], A.cold, 'Main to the worker\'s tank');
+  node('tank', 'farm', WT.x, WT.y, WT.base, `${WT.litres} L tank on the worker's home`);
+  run('farm', [[58.5, 99.4, A.buried], [58.5, 108, A.buried], [58.5, 108, FFL + 3.4]], A.cold, 'Shop tap (for the milk cans)');
+  node('tap', 'farm', 58.5, 108, FFL + 3.4, 'Shop tap');
+  // the worker's home: down from its tank to each fitting; soil and waste to its own septic tank by the street
+  const WS = F.wSeptic, WK = F.wSoak;
+  for (const f of FARM_FIXTURES) {
+    const tapH = f.floor + f.tap;
+    run('farm', [[WT.x, WT.y, WT.base + 0.3], [WT.x, WT.y, FFL + A.branchH], [WT.x, f.y, FFL + A.branchH], [f.x, f.y, FFL + A.branchH], [f.x, f.y, tapH]], A.cold, `Worker's ${f.t}`);
+    node('tap', 'farm', f.x, f.y, tapH, `${f.t} (${f.room})`);
+    run(f.drain, [[f.x, f.y, f.floor + 0.2], [f.x, f.y, A.under], [f.x, 103.4, A.under], [-9, 103.4, A.under], [-9, 103.4, A.buried], [-9, WS.y - WS.d / 2, A.buried]], f.drain === 'soil' ? A.soil : A.waste, `Worker's ${f.t} to the septic tank`);
+  }
+  node('septic', 'soil', WS.x, WS.y, 0, 'Worker\'s septic tank by the street (small, for 2 people)', { w: WS.w, d: WS.d });
+  run('soil', [[WS.x + WS.w / 2, WS.y, A.buried], [WK.x - WK.d / 2, WK.y, A.buried]], A.soil, 'Worker\'s septic tank to its soak pit');
+  node('soak', 'soil', WK.x, WK.y, 0, 'Worker\'s soak pit', { d: WK.d });
+  // biogas: the plant behind the sheds takes the cows' dung; its gas runs buried along the back and up the kitchen wall
+  // to a second hob on the kitchen counter (the LPG stays as the back-up)
+  const B = F.biogas;
+  node('pit', 'gas', B.x, B.y, 0, '2 m³ fixed-dome biogas plant: the dung of two cows gives about 1.5 to 2 hours of cooking a day', { d: B.r * 2 });
+  run('gas', [[B.x, B.y, 0.5], [B.x, B.y, A.buried], [B.x, -13.2, A.buried], [-1.2, -13.2, A.buried], [-1.2, 30.3, A.buried], [-1.2, 30.3, FFL + 3], [0.6, 30.3, FFL + 3], [0.6, 33.4, FFL + 3], [8.8, 33.4, FFL + 3.1]], A.gas, 'Biogas line to the kitchen hob, with a water trap at the low point');
+  node('valve', 'gas', -1.2, 30.3, 1, 'Water trap and gas valve outside the kitchen');
   // rain: four outlets on the terrace, downpipes outside the walls, buried to the recharge pit
   for (const [x, y] of P.DOWNPIPES) {
     const outside = y < 1 ? [x, -0.6] : [28.6, y];
@@ -148,8 +196,9 @@ function buildPlumbing() {
 
 /* ============================================================== WIRING === */
 export const BOARDS = {
-  MB: { id: 'MB', name: 'Meter board on the gate pillar (energy meter, 63 A main switch)', x: 35.2, y: 109.4, h: 4.5, level: 0 },
-  DB: { id: 'DB', name: 'DB in the living room, on the kitchen wall (40 A RCCB, the AWAY isolator, 10 MCBs)', x: 11.25, y: 23.2, h: FFL + 5, level: 0 },
+  MB: { id: 'MB', name: 'Meter board on the gate pillar (energy meter, 63 A main switch, a feed to the house and one to the farm)', x: 35.2, y: 109.4, h: 4.5, level: 0 },
+  DB: { id: 'DB', name: 'House DB in the living room, on the kitchen wall (40 A RCCB, the AWAY isolator, 9 MCBs)', x: 11.25, y: 23.2, h: FFL + 5, level: 0 },
+  FB: { id: 'FB', name: 'Farm board in the pump room (40 A RCCB, 7 MCBs, never cut by AWAY)', x: 68.6, y: 104, h: FFL + 5, level: 0 },
 };
 export const FITTINGS = {
   downlight: { name: 'LED surface downlight, 15 W', w: 15, shape: 'disc' },
@@ -166,13 +215,21 @@ const fitting = r => r.outdoor ? 'porch' : r.floor === 'wet' && r.level === 0 ? 
 function buildWiring() {
   const DB = BOARDS.DB, MB = BOARDS.MB;
   node('meter', 'mains', MB.x, MB.y, MB.h, MB.name); node('db', 'mains', DB.x, DB.y, DB.h, DB.name);
-  run('mains', [[MB.x, MB.y, MB.h], [MB.x, MB.y, A.buried], [MB.x, 40, A.buried], [11.25, 40, A.buried], [11.25, 34.6, A.buried], [11.25, 34.6, FFL - 0.5], [11.25, 23.2, FFL - 0.5], [DB.x, DB.y, DB.h]], 10, 'Service cable, 10 mm² armoured, buried from the gate');
+  run('mains', [[MB.x, MB.y, MB.h], [MB.x, MB.y, A.buried], [MB.x, 36.2, A.buried], [11.25, 36.2, A.buried], [11.25, 34.6, A.buried], [11.25, 34.6, FFL - 0.5], [11.25, 23.2, FFL - 0.5], [DB.x, DB.y, DB.h]], 10, 'Service cable to the house, 10 mm² armoured, buried from the gate');
+  const FB = BOARDS.FB;
+  node('db', 'mains', FB.x, FB.y, FB.h, FB.name);
+  run('mains', [[MB.x, MB.y, MB.h], [MB.x, 108.6, A.buried], [53.2, 108.6, A.buried], [53.2, FB.y, A.buried], [FB.x, FB.y, A.buried], [FB.x, FB.y, FB.h]], 6, 'Feed to the farm board, 6 mm² armoured, buried along the street wall');
   const circuit = (id, kind, sys, name, pts, extra = {}) => {
-    const load = pts.reduce((s, p) => s + (A.design[p.kind] ?? 0), 0);
-    CIRCUITS.push({ id, db: 'DB', kind, name, points: pts.length, load, cable: A.cable[kind], mcb: A.mcb[kind], ...extra });
+    const load = pts.reduce((s, p) => s + (A.design[p.kind] ?? 0), 0), db = extra.db ?? 'DB', B0 = BOARDS[db];
+    CIRCUITS.push({ id, db, kind, name, points: pts.length, load, cable: A.cable[kind], mcb: A.mcb[kind], ...extra });
     for (const p of pts) {
       POINTS.push({ ...p, circuit: id });
       const hc = (p.level ? CEIL1 : CEIL0) - 0.35, outside = p.ground;
+      if (db === 'FB') {   // the farm board's cables run buried: along the street side, then up the track to the sheds
+        const shed = p.x > 30 && p.y < 99, mid = shed ? [[56.5, 99, A.buried], [56.5, p.y, A.buried]] : [[p.x, 99, A.buried]];
+        run(sys, [[B0.x, B0.y, B0.h], [B0.x, B0.y, A.buried], [B0.x, 99, A.buried], ...mid, [p.x, p.y, A.buried], [p.x, p.y, p.h]], A.cable[kind], `${id} ${p.kind} ${p.room ?? ''}`);
+        continue;
+      }
       const path = outside ? [[DB.x, DB.y, DB.h], [DB.x, DB.y, A.buried], ...ortho([DB.x, DB.y], [p.x, p.y], A.buried).slice(1), [p.x, p.y, p.h]]
         : p.level ? [[DB.x, DB.y, DB.h], [DB.x, DB.y, CEIL0 - 0.35], [6, DB.y, CEIL0 - 0.35], [6, 14, CEIL0 - 0.35], [6, 14, hc], ...ortho([6, 14], [p.x, p.y], hc).slice(1), [p.x, p.y, p.h]]
         : [[DB.x, DB.y, DB.h], [DB.x, DB.y, hc], ...ortho([DB.x, DB.y], [p.x, p.y], hc).slice(1), [p.x, p.y, p.h]];
@@ -194,27 +251,44 @@ function buildWiring() {
     return pts;
   });
   const sock = (id, kind, list) => list.map(([x, y, h = FFL + A.s6H]) => ({ kind, room: id, level: roomById[id].level, x, y, h }));
-  circuit('L1', 'light', 'light', 'Lights and fans: living, pooja, dining, kitchen, stair, sit-out', lightsIn(['living', 'pooja', 'dining', 'kitchen', 'stairs', 'sitout']));
+  circuit('L1', 'light', 'light', 'Lights and fans: living, pooja, dining, kitchen, stair, sit-out, portico', lightsIn(['living', 'pooja', 'dining', 'kitchen', 'stairs', 'sitout', 'portico']));
   circuit('L2', 'light', 'light', 'Lights and fans: both bedrooms and baths, the bath exhaust fan',
     [...lightsIn(['master_bed', 'bed2', 'master_bath', 'common_bath']), { kind: 'exhaust', room: 'common_bath', level: 0, x: 12.6, y: 9.2, h: CEIL0 - 0.6 }]);
-  circuit('L3', 'light', 'light', 'Kept on when away: gate light, a night lamp in the dining, the terrace, stair cabin and service room',
+  circuit('L3', 'light', 'light', 'Kept on when away: a night lamp in the dining, the terrace, stair cabin and service room, the yard and laundry lights',
     [...lightsIn(['stair_roof', 'service_room']), { kind: 'light', fitting: 'porch', room: 'terrace', level: 1, x: 18, y: 22, h: ROOF + 7 },
-      { kind: 'light', fitting: 'pillar', room: null, level: 0, x: 35.2, y: 110.6, h: 7, ground: true },
-      { kind: 'light', fitting: 'downlight', room: 'dining', level: 0, x: 26.8, y: 14, h: FFL + 7 }], { always: true });
+      { kind: 'light', fitting: 'downlight', room: 'dining', level: 0, x: 26.8, y: 14, h: FFL + 7 },
+      { kind: 'light', fitting: 'porch', room: 'kitchen_yard', level: 0, x: -6.35, y: 27.5, h: 8.6 },
+      { kind: 'light', fitting: 'porch', room: 'laundry_court', level: 0, x: 13, y: -2.6, h: 9.4 }], { always: true });
   circuit('S1', 's6', 's6', '6 A sockets: living, pooja, dining, bedrooms (two by each bed, a TV point)',
     [...sock('living', 's6', [[11.4, 28], [11.4, 31], [27.6, 23]]), ...sock('pooja', 's6', [[24.4, 30.5, FFL + 4]]), ...sock('dining', 's6', [[27.6, 13.5]]),
       ...sock('master_bed', 's6', [[0.5, 3], [0.5, 9], [11.6, 6, FFL + 4]]), ...sock('bed2', 's6', [[27.6, 3], [27.6, 10], [18.9, 6, FFL + 4]])]);
   circuit('S2', 's16', 'power', 'Kitchen: 16 A for the fridge, mixie and an oven later, 6 A by the counter', sock('kitchen', 's16', [[0.6, 27.2, FFL + 1], [10.5, 33.4, FFL + 3.9], [3, 33.4, FFL + 3.9]]));
   circuit('S3', 's16', 'power', 'Service room: 16 A for the washing machine, 6 A by the sink', sock('service_room', 's16', [[11.6, 6, ROOF + 3.5], [0.6, 9, ROOF + 1]]));
+  circuit('S4', 's6', 's6', 'Yard sockets: the wet grinder in the kitchen yard, a weatherproof one in the laundry court',
+    [{ kind: 's6', room: 'kitchen_yard', level: 0, x: -8.2, y: 22.4, h: 3.5, ground: true }, { kind: 's6', room: 'laundry_court', level: 0, x: 7.5, y: -1, h: 3.5, ground: true }]);
   circuit('H1', 'geyser', 'heavy', 'Geyser point, master bath (no geyser fitted)', [{ kind: 'geyser', room: 'master_bath', level: 0, x: 12.4, y: 5.4, h: FFL + 6.9 }]);
   circuit('H2', 'geyser', 'heavy', 'Geyser point, common bath (no geyser fitted)', [{ kind: 'geyser', room: 'common_bath', level: 0, x: 12.4, y: 6.6, h: FFL + 6.9 }]);
   circuit('A1', 'ac', 'ac', 'AC points, both bedrooms (for later; piped sleeve through the wall)', [
     { kind: 'ac', room: 'master_bed', level: 0, x: 0.5, y: 6, h: FFL + 7.2 }, { kind: 'ac', room: 'bed2', level: 0, x: 27.5, y: 6, h: FFL + 7.2 }]);
-  circuit('P1', 'pump', 'heavy', 'Sump pump with the tank float switch (kept on when away)', [{ kind: 'pump', room: null, level: 0, x: PUMP[0], y: PUMP[1], h: 1.2, ground: true }], { always: true });
-  // earthing: two pits, one by the DB side, one by the pump
-  for (const [x, y, what] of [[-3, 18, 'Main earth pit (DB and the house)'], [66.5, 99, 'Pump earth pit, in the open yard by the motor room']]) {
+  // the farm board: never cut by AWAY
+  const fb = (id, kind, sys, name, pts) => circuit(id, kind, sys, name, pts, { db: 'FB', always: true });
+  const lightAt = (room, x, y, h = 9, fitting = 'porch') => ({ kind: 'light', fitting, room, level: 0, x, y, h });
+  fb('F1', 'light', 'light', 'Shed lights: cow shed, goat shed, the hen coop, the compost shed', [lightAt('cow_shed', 78, -24, 10), lightAt('cow_shed', 78, -14, 10),
+    lightAt('goat_shed', 78, 7, 9), lightAt('hen_run', 79, 18, 7), lightAt('compost_shed', 37, -26, 8)]);
+  fb('F2', 's16', 'power', 'Feed store: 16 A for the chaff cutter, a light, a 6 A socket', [lightAt('feed_store', 78, -4, FFL + 9.6, 'batten'),
+    { kind: 's16', room: 'feed_store', level: 0, x: 71.6, y: -7.4, h: FFL + 3.5 }, { kind: 's6', room: 'feed_store', level: 0, x: 84.4, y: -1, h: FFL + 1 }]);
+  fb('F3', 'bore', 'heavy', 'Borewell submersible pump, 1.5 HP, with a starter and a dry-run cut-out', [{ kind: 'bore', room: null, level: 0, x: F.borewell.x, y: F.borewell.y, h: 1.2, ground: true }]);
+  fb('F4', 'pump', 'heavy', 'Sump pump to the house and shed tanks, with their float switches', [{ kind: 'pump', room: 'pump_room', level: 0, x: PUMP[0], y: PUMP[1], h: FFL + 1.2 }]);
+  fb('F5', 'light', 'light', 'Gate pillar light (dusk sensor), drive lights, the kennel and the pump room', [lightAt(null, 35.2, 110.6, 7, 'pillar'),
+    lightAt(null, 52.4, 80, 9, 'pillar'), lightAt(null, 52.4, 50, 9, 'pillar'), lightAt('dog_kennel', 30, 106.5, FFL + 7), lightAt('pump_room', 66, 105, FFL + 9.6, 'batten')].map(p => p.room ? p : { ...p, ground: true }));
+  fb('F6', 'light', 'light', 'Worker\'s home: lights, a fan, two sockets', [...lightsIn(['worker_room', 'worker_kitchen', 'worker_bath']),
+    { kind: 's6', room: 'worker_room', level: 0, x: -17.4, y: 88, h: FFL + 1 }, { kind: 's6', room: 'worker_kitchen', level: 0, x: -17.4, y: 99, h: FFL + 4 }]);
+  fb('F7', 's16', 'power', 'Farm shop: a light, 16 A for the milk chiller, a socket by the counter', [...lightsIn(['shop']),
+    { kind: 'chill', room: 'shop', level: 0, x: 62.4, y: 102, h: FFL + 1 }, { kind: 's6', room: 'shop', level: 0, x: 55.5, y: 109.4, h: FFL + 3.5 }]);
+  // earthing: one pit for the house DB, one for the farm board
+  for (const [x, y, what, b] of [[-3, 15, 'Main earth pit (house DB)', DB], [71, 107, 'Farm earth pit (farm board, borewell and pump)', FB]]) {
     node('earthPit', 'earth', x, y, 0, what);
-    run('earth', [[x, y, 0], [x, y, A.buried], ...ortho([x, y], [DB.x, DB.y], A.buried).slice(1), [DB.x, DB.y, DB.h]], 0, `${what}, 8 SWG GI wire`);
+    run('earth', [[x, y, 0], [x, y, A.buried], ...ortho([x, y], [b.x, b.y], A.buried).slice(1), [b.x, b.y, b.h]], 0, `${what}, 8 SWG GI wire`);
   }
   // empty conduits for later: a camera over the sit-out, Wi-Fi in the dining, the TV wall
   for (const [x, y, h, what] of [[18, 38.5, CEIL0 - 0.3, 'Camera point over the sit-out'], [18, 17, CEIL0 - 0.3, 'Wi-Fi point, dining ceiling'], [11.4, 29.5, FFL + 4, 'TV point, living']]) {
@@ -254,29 +328,38 @@ export const dbLoad = db => {
 };
 
 export function servicesMarkdown() {
-  const L = dbLoad('DB'), sch = schedule(), byGroup = g => sch.filter(s => SYS[s.sys].group === g);
-  const away = CIRCUITS.filter(c => c.always).map(c => c.id).join(' and ');
+  const H = dbLoad('DB'), Fm = dbLoad('FB'), sch = schedule(), byGroup = g => sch.filter(s => SYS[s.sys].group === g);
+  const away = CIRCUITS.filter(c => c.always && c.db === 'DB').map(c => c.id).join(' and ');
+  const table = db => ['| Circuit | What it feeds | Points | Load | Cable | MCB |', '| --- | --- | --- | --- | --- | --- |',
+    ...CIRCUITS.filter(c => c.db === db).map(c => `| ${c.id} | ${c.name} | ${c.points} | ${(c.load / 1000).toFixed(2)} kW | ${c.cable} mm² | ${c.mcb} A |`)];
   const lines = [
-    '# First Home: plumbing and wiring basics', '',
+    '# First Home farmhouse: plumbing, wiring and the biogas line', '',
     'Generated from [services.js](services.js) by `npm run services:first-home`. Do not edit by hand: the checks fail if it is stale.', '',
     'A coordinated layout for planning and costing, not a stamped drawing: the electrician and the plumber fix the final routes on site.', '',
     '## Supply and the away switch', '',
-    `- **Supply:** ${A.supply}.`, `- **Away switch:** ${A.away}. So ${away} stay on while you are away.`,
-    `- **Water:** a stop valve at the tank's outlet; shut it when the house is locked up. The pump's float switch keeps the tank full without anyone there.`, '',
-    '## Circuits', '', '| Circuit | What it feeds | Points | Load | Cable | MCB |', '| --- | --- | --- | --- | --- | --- |',
-    ...CIRCUITS.map(c => `| ${c.id} | ${c.name} | ${c.points} | ${(c.load / 1000).toFixed(2)} kW | ${c.cable} mm² | ${c.mcb} A |`), '',
-    `Connected about ${(L.connected / 1000).toFixed(1)} kW (the AC and geyser points counted as if fitted), about ${(L.demand / 1000).toFixed(1)} kW after diversity.`,
-    `${POINTS.filter(p => p.kind === 'light').length} light points, ${POINTS.filter(p => p.kind === 'fan').length} fan points, ${POINTS.filter(p => p.kind === 's6').length} 6 A and ${POINTS.filter(p => p.kind === 's16').length} 16 A sockets, two earth pits.`, '',
-    '## Wet fittings', '', '| Fitting | Room | Cold | Hot | Drain |', '| --- | --- | --- | --- | --- |',
-    ...FIXTURES.map(f => `| ${f.t} | ${f.room ?? 'wash yard'} | yes | ${f.hot ? 'yes, from the geyser point' : '—'} | ${f.drain ?? '—'} |`), '',
-    `One soil stack with its vent outside the west wall behind the baths; both baths drain to it, then into the soil line along the back of the plot to the septic tank and soak pit at the north-west, the ones the outer space already has. The kitchen and the wash yard drain to the kitchen garden's grease trap and banana pit. Water comes from the sump corner: the motor room pumps from the 10,000 L sump to this house's tank. Four downpipes take the terrace's rain to a recharge pit on the north lawn.`, '',
-    'The outbuildings (garage block, outside bath, sump corner) keep their own plumbing and wiring as the Compact Duplex Lite\'s services draw them; they are not counted here.', '',
+    `- **Supply:** ${A.supply}.`, `- **Away switch:** ${A.away}. So ${away} stay on in the house while you are away.`,
+    `- **Water:** a stop valve at the house tank's outlet; shut it when the house is locked up. The farm's tank and the troughs stay on.`, '',
+    '## House circuits (house DB)', '', ...table('DB'), '',
+    `House: connected about ${(H.connected / 1000).toFixed(1)} kW (the AC and geyser points counted as if fitted), about ${(H.demand / 1000).toFixed(1)} kW after diversity.`, '',
+    '## Farm circuits (farm board in the pump room)', '', ...table('FB'), '',
+    `Farm: connected about ${(Fm.connected / 1000).toFixed(1)} kW, about ${(Fm.demand / 1000).toFixed(1)} kW after diversity.`,
+    `In all ${POINTS.filter(p => p.kind === 'light').length} light points, ${POINTS.filter(p => p.kind === 'fan').length} fan points, ${POINTS.filter(p => p.kind === 's6').length} 6 A and ${POINTS.filter(p => p.kind === 's16' || p.kind === 'chill').length} 16 A sockets, two earth pits.`, '',
+    '## Wet fittings', '', '| Fitting | Where | Cold | Hot | Drain |', '| --- | --- | --- | --- | --- |',
+    ...[...FIXTURES, ...FARM_FIXTURES].map(f => `| ${f.t} | ${f.room} | yes | ${f.hot ? 'yes, from the geyser point' : '—'} | ${f.drain ?? '—'} |`), '',
+    '## How the water goes round', '',
+    '- **In:** the borewell in the north-east corner fills the 10,000 L sump by the gate. The pump in the pump room lifts it to the house tank on the service room roof and to the 1,000 L shed tank on the feed store; the worker\'s home has its own 500 L tank. A capped corporation line waits at the street for a village supply.',
+    '- **House out:** both baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.',
+    '- **Worker out:** the worker\'s WC, shower, basin and sink drain to a small septic tank of its own by the street.',
+    '- **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.',
+    '- **Gas:** the 2 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap outside the kitchen wall. The LPG stays as the back-up.',
+    '- **Rain:** four downpipes take the terrace\'s rain to a recharge pit on the north lawn.', '',
     '## Pipe and cable lengths', '', '| System | Size | Metres |', '| --- | --- | --- |',
     ...[...byGroup('plumbing'), ...byGroup('wiring')].map(s => `| ${SYS[s.sys].name} | ${s.size ? (SYS[s.sys].group === 'plumbing' ? `${s.size} mm` : s.sys === 'data' ? `${s.size} mm conduit` : `${s.size} mm²`) : '—'} | ${s.m} |`), '',
     '## Assumptions', '',
-    `- **Pipes:** ${A.pipe}.`, `- **Tank:** one ${A.tank.litres} L tank on the service room roof, filled from the 10,000 L sump.`,
+    `- **Pipes:** ${A.pipe}; the biogas line is ${A.gas} mm HDPE.`, `- **Tanks:** ${A.tank.litres} L on the service room, ${A.farmTank.litres} L on the feed store, ${A.workerTank.litres} L on the worker's home, all filled from the 10,000 L sump.`,
+    '- **Borewell:** depth and yield are not known until it is drilled; the 1.5 HP pump is a common size for a village borewell, not a design.',
     '- **Geysers and ACs:** only their points, cables and pipe sleeves are laid; nothing is fitted.',
-    '- **Septic tank, soak pit, sump and borewell** are the outer space\'s, sized for the big house; this house uses less of each.', '',
+    '- **Drip lines** for the fodder plot and the kitchen garden are in the budget but not drawn.', '',
   ];
   return lines.join('\n');
 }

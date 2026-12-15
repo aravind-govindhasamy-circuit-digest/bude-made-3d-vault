@@ -10,7 +10,11 @@ const area = ids => P.ROOMS.filter(r => ids.includes(r.id)).reduce((s, r) => s +
 export const AREAS = {
   ground: area(P.ROOMS.filter(r => r.level === 0 && !r.outdoor && !r.outer).map(r => r.id)),   // indoor rooms, wall centre-lines
   roof: area(['stair_roof', 'service_room']),
-  sitout: area(['sitout']),
+  sitout: area(['sitout']), portico: area(['portico']),
+  cowShed: area(['cow_shed']), goatShed: area(['goat_shed']), feed: area(['feed_store']), compost: area(['compost_shed']),
+  worker: area(['worker_room', 'worker_kitchen', 'worker_bath']), shop: area(['shop', 'pump_room']), kennel: area(['dog_kennel']),
+  wall: P.compoundWalls().reduce((s, w) => s + w.b - w.a, 0),
+  paving: P.SITE.paving.filter(p => p[4] === 'paver').reduce((s, [a, b, c, d]) => s + (c - a) * (d - b), 0),
 };
 AREAS.house = AREAS.ground + AREAS.roof;
 const L = n => Math.round(n * 10) / 10;                     // lakh to one decimal
@@ -21,64 +25,145 @@ const sqft = a => Math.round(a).toLocaleString('en-IN');
 export const RATES = [
   ['House, standard finish', '₹2,153–2,573 per sq.ft', '[Infralens, Coimbatore 2026](https://infralens.in/knowledge/construction-cost-coimbatore-2026): standard band. Used because the brief is small and on a budget; red oxide and lime wash cost no more than the standard tile and paint.'],
   ['House, premium finish (for comparison)', '₹2,625–3,780 per sq.ft', 'Same source, premium band (the Compact Duplex Lite is priced at ₹2,700–3,400)'],
-  ['Compound wall', '₹900–1,400 per running ft, typical national range', '[HouseYog, 2026](https://www.houseyog.com/blog/boundary-wall-construction-cost-india/); the Lite uses ₹1,300–1,900 for its 7 ft wall with pillars'],
+  ['Compound wall', '₹900–1,400 per running ft, typical national range', '[HouseYog, 2026](https://www.houseyog.com/blog/boundary-wall-construction-cost-india/)'],
+  ['Small outbuildings (worker\'s home, shop, feed store)', '₹1,800–2,300 per sq.ft', 'Assumed: below the house\'s standard band, as they are single rooms with simple finishes'],
+  ['Open sheds on posts with a tiled lean-to roof', '₹500–900 per sq.ft', 'Assumed'],
 ];
 
+const P_HOUSE = 'house', P_FARM = 'farm', P_OUT = 'outbuildings', P_SITE = 'site';
 export const PARTS = [
-  { part: 'The house', note: `Ground floor ${sqft(AREAS.ground)} sq.ft and the terrace's stair cabin and service room ${sqft(AREAS.roof)} sq.ft, wall centre-lines: ${sqft(AREAS.house)} sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths and the kitchen counter, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.`,
+  { part: 'The house, with its portico, kitchen yard and laundry court', kind: P_HOUSE,
+    note: `Ground floor ${sqft(AREAS.ground)} sq.ft and the terrace's stair cabin and service room ${sqft(AREAS.roof)} sq.ft, wall centre-lines: ${sqft(AREAS.house)} sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths and the kitchen counter, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.`,
     lines: [
       [`Civil, finishes, basic plumbing and wiring, ${sqft(AREAS.house)} sq.ft × ₹2,153–2,573`, rate(AREAS.house, 2153, 2573), 'scaled'],
-      [`Sit-out under its RCC canopy (${sqft(AREAS.sitout)} sq.ft × ₹1,400–1,800)`, rate(AREAS.sitout, 1400, 1800), 'assumed'],
+      [`Sit-out under the RCC canopy (${sqft(AREAS.sitout)} sq.ft × ₹1,400–1,800)`, rate(AREAS.sitout, 1400, 1800), 'assumed'],
+      [`Portico: canopy on four pillars, stone floor, three steps (${sqft(AREAS.portico)} sq.ft × ₹1,400–1,800)`, rate(AREAS.portico, 1400, 1800), 'assumed'],
+      ['Kitchen utility yard: yard wall, jali screen, tiled lean-to, dish sink, cleaning trough, gas cage, grinding stone, wet floor', [1.2, 1.8], 'assumed'],
+      ['Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines', [1.0, 1.6], 'assumed'],
       ['Grills on every window, two grill safety doors, insect mesh, the stair cabin and terrace locks', [1.0, 1.6], 'assumed'],
       ['Athangudi tiles at the sit-out and the pooja, the blue dado band', [0.3, 0.6], 'assumed'],
       ['Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace', [0.6, 1.0], 'assumed'],
     ] },
-  { part: 'Its services and links to the outer space', note: 'What the house needs beyond the house rate, from services.js: the tank, the links to the sump corner, the septic tank and the grease trap, the recharge pit, the service cable from the gate and the away switch.',
+  { part: 'The house\'s services', kind: P_HOUSE,
+    note: 'What the house needs beyond the house rate, from services.js.',
     lines: [
       ['1,500 L tank on the service room roof, stand, stop valve, float switch', [0.2, 0.35], 'assumed'],
-      [`Rising main from the motor room (${m('rising')} m, buried) and the house's share of the corporation line`, [0.3, 0.5], 'assumed'],
-      [`Soil line to the septic tank (${m('soil')} m with chambers) and the grey line to the grease trap`, [0.3, 0.5], 'assumed'],
+      [`Rising main from the pump room (${m('rising')} m with the borewell line, buried)`, [0.4, 0.7], 'assumed'],
+      [`Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (${m('soil') + m('waste')} m with chambers)`, [0.3, 0.5], 'assumed'],
       ['Rain-water outlets, four downpipes and the recharge pit', [0.2, 0.35], 'assumed'],
-      [`Service cable from the gate (${m('mains')} m armoured), meter board, the away isolator, two earth pits, empty conduits for a camera, Wi-Fi and TV`, [0.6, 1.0], 'assumed'],
+      [`House service cable from the gate (${m('mains')} m armoured with the farm feed), meter board, the away isolator, earth pit, empty conduits`, [0.6, 1.0], 'assumed'],
+      [`Biogas line to the kitchen (${m('gas')} m), water trap, a biogas hob`, [0.15, 0.25], 'assumed'],
     ] },
-  { part: 'Approvals and design', note: 'For the house: plan approval, structural design, soil test, a quantity estimate (BOQ) and site supervision.',
-    lines: [['Plan approval, structural design, soil test, BOQ, supervision', [1.0, 2.0], 'assumed']] },
-  { part: 'The outer space, as in the Compact Duplex Lite', outer: true,
-    note: 'Only if it is not built yet. The figures are the Lite\'s own budget lines (BUDGET-PLAN.md there), with the lawn where the big house stood added.',
+  { part: 'The farm', kind: P_FARM,
+    note: 'Sheds, feed store, fences, biogas, compost, fodder, water, equipment and the animals themselves (FARM-PLAN.md).',
     lines: [
-      ['Outbuildings: garage block, outside bath, sump corner, shutters', [21.4, 27.5], 'assumed'],
-      ['Compound wall (486 running ft), gate, forecourt and drive, lawn, planting, play area, open yard, garden lights', [14.7, 23.3], 'scaled'],
-      ['Borewell, 10,000 L sump, septic tank and soak pit, drain network', [5.9, 8.8], 'assumed'],
-      ['Lawn and pebble strip where the big house stood (about 2,000 sq.ft more)', [0.3, 0.6], 'assumed'],
+      [`Cow shed: posts, tiled lean-to, stone floor sloped to a dung channel, manger (${sqft(AREAS.cowShed)} sq.ft × ₹600–900)`, rate(AREAS.cowShed, 600, 900), 'assumed'],
+      ['Paddock: fence, gate, trough', [0.4, 0.7], 'assumed'],
+      [`Goat shed: lean-to with a slatted deck and ramp (${sqft(AREAS.goatShed)} sq.ft × ₹500–800)`, rate(AREAS.goatShed, 500, 800), 'assumed'],
+      ['Goat run and hen run fences, gates', [0.3, 0.5], 'assumed'],
+      ['Hen coop on legs with nest boxes', [0.3, 0.5], 'assumed'],
+      [`Feed store, a closed room (${sqft(AREAS.feed)} sq.ft × ₹1,800–2,300)`, rate(AREAS.feed, 1800, 2300), 'assumed'],
+      [`1,000 L shed tank, troughs with float valves, farm water branch (${m('farm')} m with the worker's line)`, [0.3, 0.5], 'assumed'],
+      ['2 m³ fixed-dome biogas plant', [0.35, 0.5], 'assumed'],
+      ['Compost shed and two vermicompost beds, first worms', [0.3, 0.5], 'assumed'],
+      ['Napier slips and fodder tree saplings, bed preparation', [0.2, 0.35], 'assumed'],
+      ['Fruit trees, coconut palms, bananas, kitchen garden beds', [0.5, 0.9], 'assumed'],
+      ['Drip lines for the fodder plot, kitchen garden and trees', [0.4, 0.7], 'assumed'],
+      ['Farm wiring: farm board, its feed from the gate, shed and drive lights, pump starters', [0.6, 1.0], 'assumed'],
+      ['Chaff cutter', [0.2, 0.35], 'assumed'],
+      ['Milk cans, buckets, a milk chiller for the shop', [0.3, 0.5], 'assumed'],
+      ['Two crossbred cows (one in milk, one in calf)', [1.2, 1.8], 'assumed'],
+      ['Six does', [0.5, 0.7], 'assumed'],
+      ['Twenty country hens and a rooster', [0.06, 0.1], 'assumed'],
+      ['Two bee boxes with colonies', [0.06, 0.1], 'assumed'],
     ] },
+  { part: 'The outbuildings, kept modest', kind: P_OUT,
+    note: 'The worker\'s home and the shop stay, small and plain; the dog\'s kennel by the gate.',
+    lines: [
+      [`Worker's home: room, kitchen, bath (${sqft(AREAS.worker)} sq.ft × ₹1,800–2,300)`, rate(AREAS.worker, 1800, 2300), 'assumed'],
+      ['Worker\'s home fittings: WC, shower, basin, sink, 500 L tank, a geyser point', [0.4, 0.7], 'assumed'],
+      [`Shop and pump room (${sqft(AREAS.shop)} sq.ft × ₹1,800–2,300)`, rate(AREAS.shop, 1800, 2300), 'assumed'],
+      ['Shop counter, shelves, the street window with a rolling grill', [0.3, 0.5], 'assumed'],
+      [`Dog kennel (${sqft(AREAS.kennel)} sq.ft × ₹1,500–2,000)`, rate(AREAS.kennel, 1500, 2000), 'assumed'],
+      ['Worker\'s septic tank and soak pit', [0.6, 0.9], 'assumed'],
+    ] },
+  { part: 'The site', kind: P_SITE,
+    note: 'Wall, gate, paving, water and the play area.',
+    lines: [
+      [`Compound wall, 5'-6" with pillars (${sqft(AREAS.wall)} running ft × ₹900–1,400)`, rate(AREAS.wall, 900, 1400), 'scaled'],
+      ['Main gate, 16\' wide for a tractor', [1.0, 1.8], 'assumed'],
+      [`Pavers: forecourt, drive, farm track, passage, the path round the south (${sqft(AREAS.paving)} sq.ft × ₹80–130)`, rate(AREAS.paving, 80, 130), 'assumed'],
+      ['Borewell: drilling, casing, 1.5 HP submersible pump', [1.6, 2.6], 'assumed'],
+      ['10,000 L sump, sump pump', [2.0, 2.8], 'assumed'],
+      ['House septic tank and soak pit', [1.2, 1.8], 'assumed'],
+      ['Grease trap, banana circle, soak trench, drain chambers', [0.6, 1.0], 'assumed'],
+      ['Play area: sandpit, swing, slide, see-saw, soft floor, bench, hedge', [0.8, 1.4], 'assumed'],
+      ['Lawn, pebble strips round the plinth', [0.4, 0.7], 'assumed'],
+    ] },
+  { part: 'Approvals and design', kind: P_HOUSE,
+    note: 'Plan approval, structural design, soil test, a quantity estimate (BOQ) and site supervision for the house; the outbuildings\' approvals and the shop\'s trade licence.',
+    lines: [['Plan approval, structural design, soil test, BOQ, supervision', [1.0, 2.0], 'assumed'],
+      ['Outbuildings\' approvals, the shop\'s licence, the borewell permission', [0.3, 0.6], 'assumed']] },
 ];
 
 const sum = (ls, i) => L(ls.reduce((t, l) => t + l[1][i], 0));
 for (const p of PARTS) p.total = [sum(p.lines, 0), sum(p.lines, 1)];
 const tot = ps => [L(ps.reduce((t, p) => t + p.total[0], 0)), L(ps.reduce((t, p) => t + p.total[1], 0))];
-export const HOUSE = tot(PARTS.filter(p => !p.outer));
-export const OUTER = PARTS.find(p => p.outer).total;
-export const BOTH = [L(HOUSE[0] + OUTER[0]), L(HOUSE[1] + OUTER[1])];
+export const HOUSE = tot(PARTS.filter(p => p.kind === P_HOUSE));
+export const FARM = tot(PARTS.filter(p => p.kind === P_FARM));
+export const OUTBUILDINGS = tot(PARTS.filter(p => p.kind === P_OUT));
+export const SITE = tot(PARTS.filter(p => p.kind === P_SITE));
+export const ALL = tot(PARTS);
 const plus10 = ([a, b]) => [L(a * 1.1), L(b * 1.1)];
 const f = ([a, b]) => `${a}–${b}`;
 
+// What the farm earns and costs to run, ₹ lakh a year once running (FARM-PLAN.md section 6). All of it is an estimate.
+export const INCOME = [
+  ['Milk: about 10 L a day sold, half to the milk society at ₹35–40, half through the shop at ₹50–60', [1.1, 2.2]],
+  ['Calves: about two a year', [0.1, 0.3]],
+  ['Goats: about 10 kids a year sold at 6–8 months for ₹5,000–8,000', [0.5, 0.8]],
+  ['Eggs and birds: about 700 eggs sold at ₹12–15, cockerels and old hens', [0.1, 0.2]],
+  ['Vermicompost: 1–1.5 tonnes at ₹8–12 a kilo', [0.1, 0.2]],
+  ['Coconuts (5 palms, from year five or six), honey, fruit surplus', [0.1, 0.2]],
+];
+export const RUNNING = [
+  ['Cow feed: concentrate, bought green fodder and straw', [1.0, 1.5]],
+  ['Goat and hen feed', [0.25, 0.4]],
+  ['Vet, vaccines, insurance, AI', [0.2, 0.3]],
+  ['Electricity for the farm, repairs', [0.1, 0.15]],
+];
+export const WAGE = [1.45, 2.15];   // a full-time live-in worker at ₹12,000–18,000 a month
+const gross = [sum(INCOME, 0), sum(INCOME, 1)], run = [sum(RUNNING, 0), sum(RUNNING, 1)];
+export const NET = { gross, running: run, beforeWage: [L(gross[0] - run[1]), L(gross[1] - run[0])], afterWage: [L(gross[0] - run[1] - WAGE[1]), L(gross[1] - run[0] - WAGE[0])] };
+
 export function budgetMarkdown() {
+  const sign = v => (v < 0 ? `minus ${-v}` : `${v}`);
   const out = [
-    '# First Home: budget', '',
+    '# First Home farmhouse: budget', '',
     'Generated from [budget.js](budget.js) by `npm run budget:first-home`. Do not edit by hand: the checks fail if it is stale.', '',
-    'All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. The low end is a careful contractor with mid-range brands; the high end is city labour and better brands. **These are planning figures, not quotes.** Most lines are my assumptions: get a BOQ from a local engineer and two contractor quotes before you commit.', '',
+    'All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. The low end is a careful contractor with mid-range brands; the high end is city labour and better brands. **These are planning figures, not quotes.** Most lines are my assumptions, and every animal, yield and income figure is an estimate: get a BOQ from a local engineer, two contractor quotes, and check the farm figures with the veterinary hospital, the milk society and the KVK before you commit.', '',
     '## The answer', '',
-    `- **The house you asked for (ground floor, terrace service room, bare):** ₹${f(HOUSE)} lakh, or ₹${f(plus10(HOUSE))} lakh with a 10% contingency.`,
-    `- **The outer space, if it still has to be built:** ₹${f(OUTER)} lakh more. The outbuildings alone are ₹21.4–27.5 lakh of that, so they are the easiest place to save or to put off.`,
-    `- **Both together:** ₹${f(BOTH)} lakh, or ₹${f(plus10(BOTH))} lakh with a 10% contingency.`, '',
+    `- **The house with the portico, kitchen yard and laundry court, its services and approvals:** ₹${f(HOUSE)} lakh.`,
+    `- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹${f(FARM)} lakh.`,
+    `- **The worker's home, the shop and pump room, the kennel:** ₹${f(OUTBUILDINGS)} lakh.`,
+    `- **The site (wall, gate, paving, borewell, sump, septic tank, play area):** ₹${f(SITE)} lakh.`,
+    `- **All of it:** ₹${f(ALL)} lakh, or ₹${f(plus10(ALL))} lakh with a 10% contingency.`, '',
     '| Part | ₹ lakh |', '| --- | --- |', ...PARTS.map(p => `| ${p.part} | ${f(p.total)} |`),
-    `| **The house, all in** | **${f(HOUSE)}** |`, `| **With the outer space** | **${f(BOTH)}** |`, '',
+    `| **All in** | **${f(ALL)}** |`, `| **With 10% contingency** | **${f(plus10(ALL))}** |`, '',
+    '## What the farm earns (estimates)', '',
+    '₹ lakh a year, once everything is running (the second year on). Not sourced: my planning figures.', '',
+    '| Line | ₹ lakh a year |', '| --- | --- |', ...INCOME.map(([t, v]) => `| ${t} | ${f(v)} |`), `| **Gross** | **${f(gross)}** |`, '',
+    '| Running cost | ₹ lakh a year |', '| --- | --- |', ...RUNNING.map(([t, v]) => `| ${t} | ${f(v)} |`), `| **Running costs** | **${f(run)}** |`,
+    `| A full-time live-in worker at ₹12,000–18,000 a month | ${f(WAGE)} |`, '',
+    `Before the worker's wage the farm clears about ₹${sign(NET.beforeWage[0])} to ${sign(NET.beforeWage[1])} lakh a year; with a full-time worker it comes to about ₹${sign(NET.afterWage[0])} to ${sign(NET.afterWage[1])} lakh: more likely a small loss than a profit. The family's own milk, eggs, vegetables, fruit and cooking gas are worth about ₹0.8–1.1 lakh a year more at shop prices. It will not pay back the ₹${f(FARM)} lakh the farm costs to set up; leasing land for fodder, selling more milk at retail through the shop, and the family doing some of the work move it most.`, '',
     '## Rates and sources', '', '| Rate | Figure used | Source |', '| --- | --- | --- |', ...RATES.map(r => `| ${r.join(' | ')} |`), '',
   ];
   for (const p of PARTS) out.push(`## ${p.part}`, '', p.note, '', '| Item | ₹ lakh | Rate |', '| --- | --- | --- |',
     ...p.lines.map(([t, v, s]) => `| ${t} | ${f(v)} | ${s} |`), `| **Subtotal** | **${f(p.total)}** | |`, '');
   out.push('## Left out', '', '- Land, loan interest, the TNEB connection deposit and price rises during the build.',
-    '- Furniture, appliances, ACs and geysers: only their points and cables are in, as the brief asked.',
-    '- Solar, a smart home, an inverter: none of these are in this plan.', '');
+    '- Furniture, appliances, ACs and geysers in the house: only their points and cables are in, as the brief asked.',
+    '- A car shed or garage: the car stands on the forecourt.',
+    '- Solar, a smart home, an inverter: none of these are in this plan.',
+    '- Leased fodder land and the first year\'s feed before the fodder beds yield.', '');
   return out.join('\n');
 }

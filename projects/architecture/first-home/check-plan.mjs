@@ -1,11 +1,11 @@
 // Rule check for the First Home — run: node projects/architecture/first-home/check-plan.mjs
 // Fails loudly if the house breaks the brief (one storey, a service room on the terrace, bare), a room drops below an
-// NBC 2016 minimum, a room cannot be reached, the outer space stops matching the Compact Duplex Lite's, or the
-// generated SERVICES.md and BUDGET.md are stale. Prints the room schedule and the budget.
+// NBC 2016 minimum, a room cannot be reached, the farm breaks the rules in FARM-PLAN.md section 10 (space per animal,
+// distances from the house, the play area and the borewell, tree root clearances), or the generated SERVICES.md and
+// BUDGET.md are stale. Prints the room schedule and the budget.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as P from './plan.js';
-import * as L from '../compact-duplex-lite/plan.js';
 import * as S from './services.js';
 import * as B from './budget.js';
 
@@ -60,31 +60,54 @@ for (const k of ['kitchen', 'pooja']) for (const b of ['master_bath', 'common_ba
 }
 
 // 6. Bare: inside the house only what is built in.
-const BUILT_IN = new Set(['counter', 'altar', 'shower', 'wc', 'basinCounter', 'washArea', 'doormat', 'cover']);
-const inHouse = f => house.some(r => r.level === (f.level ?? 0) && r.rects.some(([a, b, c, d]) => f.x >= a && f.x <= c && f.y >= b && f.y <= d));
+const BUILT_IN = new Set(['counter', 'altar', 'shower', 'wc', 'basinCounter', 'doormat']);
+const inHouse = f => house.some(r => !r.outdoor && r.level === (f.level ?? 0) && r.rects.some(([a, b, c, d]) => f.x >= a && f.x <= c && f.y >= b && f.y <= d));
 for (const f of P.FURNITURE.filter(inHouse)) assert.ok(BUILT_IN.has(f.t), `${f.t} is loose furniture in a bare house`);
 
-// 7. The outer space is the Compact Duplex Lite's: same plot and gate, its outdoor rooms and outbuildings unchanged,
-// every one of its trees, palms and hedges, the same compound wall; the house clear of the trees' root zones.
-assert.deepEqual(PLOT, L.PLOT, 'plot differs from the Lite');
-assert.deepEqual(P.GATE, L.GATE, 'gate differs from the Lite');
-for (const id of P.OUTER) {
-  const mine = roomById[id === 'yard' ? 'open_yard' : id];
-  assert.ok(mine, `${id} is missing from the outer space`); assert.deepEqual(mine.rects, L.roomById[id].rects, `${id} moved`);
+// 7. The farm (FARM-PLAN.md section 10): the house's three additions, space per animal, distances, the shop on the
+// street, tree root clearances, every animal drawn.
+for (const id of ['portico', 'kitchen_yard', 'laundry_court']) assert.ok(roomById[id] && !roomById[id].outer, `${id} is missing`);
+assert.ok(P.SITE.steps.some(([x0, y0, x1, y1, dx, dy]) => dy === 1 && y0 === roomById.portico.rects[0][3]), 'no steps down from the portico');
+assert.ok(roomById.laundry_court.rects[0][3] <= BLOCK[1] && overlap(roomById.laundry_court.rects[0], [BLOCK[0], -20, BLOCK[2], BLOCK[1]]) > 0, 'the laundry court is not straight behind the house');
+const sq = id => P.roomArea(roomById[id]), coop = P.FURNITURE.find(f => f.t === 'coop');
+const SPACE = { cow_shed: 97, paddock: 183, goat_shed: 108, goat_run: 161 };   // sq.ft needed (FARM-PLAN.md section 3)
+for (const [id, need] of Object.entries(SPACE)) assert.ok(sq(id) >= need, `${id}: ${sq(id)} sq.ft, needs ${need}`);
+assert.ok(coop && coop.w * coop.d >= 21 * 1.5, 'hen coop too small for 21 birds');
+const rectGap = ([a, b, c, d], [e, f, g, h]) => Math.hypot(Math.max(0, e - c, a - g), Math.max(0, f - d, b - h));
+const housePlinth = P.SITE.plinths[0], play = roomById.play_area.rects[0];
+for (const id of ['cow_shed', 'paddock', 'goat_shed', 'goat_run', 'hen_run']) {
+  assert.ok(rectGap(roomById[id].rects[0], housePlinth) >= 25, `${id} is under 25' from the house`);
+  assert.ok(rectGap(roomById[id].rects[0], play) >= 30, `${id} is under 30' from the play area`);
 }
-const trees = P.FURNITURE.filter(f => f.t === 'tree' || f.t === 'bush');
-for (const p of L.PLANTING) assert.ok(trees.some(f => f.x === p.x && f.y === p.y), `${p.name} at (${p.x}, ${p.y}) is missing`);
-assert.deepEqual(P.SITE.palms, L.SITE.palms, 'palms differ'); assert.equal(P.FURNITURE.filter(f => f.t === 'hedge').length, L.HEDGES.length, 'hedges differ');
-const cw = w => w.map(({ axis, c, a, b }) => `${axis}${c}:${a}-${b}`).sort();
-assert.deepEqual(cw(P.compoundWalls()), cw(L.compoundWalls()), 'compound wall differs from the Lite');
-const plinth = P.SITE.plinths[0];
-const gap = (x, y) => Math.hypot(Math.max(plinth[0] - x, 0, x - plinth[2]), Math.max(plinth[1] - y, 0, y - plinth[3]));
-for (const p of L.PLANTING) assert.ok(gap(p.x, p.y) >= L.CLEARANCE[p.cls].plinth, `${p.name} is ${gap(p.x, p.y).toFixed(1)}' from the house, needs ${L.CLEARANCE[p.cls].plinth}'`);
+const F = P.FARM, box = (c, w, d = w) => [c.x - w / 2, c.y - d / 2, c.x + w / 2, c.y + d / 2];
+const PITS = { septic: box(F.septic, F.septic.w, F.septic.d), soak: box(F.soak, F.soak.d), wSeptic: box(F.wSeptic, F.wSeptic.w, F.wSeptic.d), wSoak: box(F.wSoak, F.wSoak.d),
+  trench: box(F.trench, F.trench.d), biogas: box(F.biogas, 2 * F.biogas.r) };
+assert.ok(rectGap(PITS.biogas, housePlinth) >= 15 && rectGap(roomById.compost_shed.rects[0], housePlinth) >= 15, 'biogas or compost under 15\' from the house');
+const bore = [F.borewell.x, F.borewell.y, F.borewell.x, F.borewell.y];
+for (const [id, q] of Object.entries(PITS)) if (id !== 'trench') assert.ok(rectGap(q, bore) >= 49.2, `${id} is under 15 m from the borewell`);
+const shop = roomById.shop.rects[0];
+assert.ok(shop[3] === PLOT[3] && shop[0] - P.GATE.b <= 6 && shop[0] >= P.GATE.b, 'the shop is not on the street beside the gate');
+assert.ok(P.WINDOWS.some(w => w.y === PLOT[3] && w.x > shop[0] && w.x < shop[2]), 'the shop has no street window');
+for (const t of ['cow', 'goat', 'hen', 'dog']) assert.ok(P.FURNITURE.some(f => f.t === t), `no ${t} drawn`);
+// tree roots: clear of every plinth, every pit and tank, every buried pipe (class M for the palms)
+const allPits = [...Object.values(PITS), box(F.sump, F.sump.w, F.sump.d), box(F.recharge, F.recharge.d), bore];
+const buried = S.SEGMENTS.filter(sg => sg.a[2] < 0 && sg.b[2] < 0);
+const segGap = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
+const trees = [...P.PLANTING, ...P.PALMS.map(([x, y]) => ({ name: 'Coconut palm', cls: 'M', x, y }))];
+for (const p of trees) {
+  const c = P.CLEARANCE[p.cls], pt = [p.x, p.y, p.x, p.y];
+  for (const q of P.SITE.plinths) assert.ok(rectGap(pt, q) >= c.plinth, `${p.name} at (${p.x}, ${p.y}) is ${rectGap(pt, q).toFixed(1)}' from a plinth, needs ${c.plinth}'`);
+  for (const q of allPits) assert.ok(rectGap(pt, q) >= c.pit, `${p.name} at (${p.x}, ${p.y}) is ${rectGap(pt, q).toFixed(1)}' from a pit, needs ${c.pit}'`);
+  for (const sg of buried) assert.ok(segGap(p.x, p.y, sg.a, sg.b) >= c.pipe, `${p.name} at (${p.x}, ${p.y}) is ${segGap(p.x, p.y, sg.a, sg.b).toFixed(1)}' from ${sg.label}, needs ${c.pipe}'`);
+}
 
-// 8. Services: the house's fittings only, one DB with the away switch, SERVICES.md current.
-assert.equal(S.FIXTURES.length, 9, 'wet fittings in the house');
-assert.ok(S.FIXTURES.every(f => roomById[f.room] && !roomById[f.room].outer), 'a fitting outside the house');
-assert.ok(S.CIRCUITS.filter(c => c.always).map(c => c.id).join() === 'L3,P1', 'away switch keeps only L3 and P1');
+// 8. Services: the house's 11 fittings (8 inside, 3 in the yards), the worker's 4; the away switch keeps only L3 in the
+// house; the farm board is never cut; SERVICES.md current.
+assert.equal(S.FIXTURES.length, 11, 'wet fittings of the house and its yards');
+assert.ok(S.FIXTURES.every(f => roomById[f.room] && !roomById[f.room].outer), 'a house fitting outside the house');
+assert.equal(S.FARM_FIXTURES.length, 4, 'the worker\'s wet fittings');
+assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).join(), 'L3', 'away switch keeps only L3');
+assert.ok(S.BOARDS.FB && S.CIRCUITS.filter(c => c.db === 'FB').every(c => c.always), 'the farm board is cut by AWAY');
 for (const p of S.POINTS.filter(p => p.room)) assert.ok(roomById[p.room], `point in unknown room ${p.room}`);
 const fresh = (file, text) => assert.equal(readFileSync(new URL(file, import.meta.url), 'utf8'), text + '\n', `${file} is stale: run its npm script`);
 fresh('./SERVICES.md', S.servicesMarkdown());
@@ -92,11 +115,13 @@ fresh('./SERVICES.md', S.servicesMarkdown());
 // 9. Budget: parts add up, BUDGET.md current.
 const add = ls => ls.reduce((t, x) => [t[0] + x[0], t[1] + x[1]], [0, 0]).map(v => Math.round(v * 10) / 10);
 for (const p of B.PARTS) assert.deepEqual(add(p.lines.map(l => l[1])), p.total, `${p.part} subtotal`);
-assert.deepEqual(add(B.PARTS.filter(p => !p.outer).map(p => p.total)), B.HOUSE, 'house total');
+for (const [k, v] of [['house', B.HOUSE], ['farm', B.FARM], ['outbuildings', B.OUTBUILDINGS], ['site', B.SITE]])
+  assert.deepEqual(add(B.PARTS.filter(p => p.kind === k).map(p => p.total)), v, `${k} total`);
+assert.deepEqual(add(B.PARTS.map(p => p.total)), B.ALL, 'all-in total');
 fresh('./BUDGET.md', B.budgetMarkdown());
 
 // Schedule
 console.log('First Home: rooms (clear size, m²)');
 for (const r of house.filter(r => !r.outdoor)) { const { w, d } = P.roomSize(r); console.log(`  ${r.name.padEnd(16)} ${P.ftIn(w)} × ${P.ftIn(d)}  ${m2(r).toFixed(1)} m²`); }
-console.log(`  built-up ${B.AREAS.ground} sq.ft ground + ${B.AREAS.roof} sq.ft terrace rooms; budget ₹${B.HOUSE.join('–')} lakh (house), ₹${B.BOTH.join('–')} lakh with the outer space`);
+console.log(`  built-up ${B.AREAS.ground} sq.ft ground + ${B.AREAS.roof} sq.ft terrace rooms; budget ₹${B.HOUSE.join('–')} lakh (house), ₹${B.ALL.join('–')} lakh all in with the farm`);
 console.log('First Home: all checks pass');

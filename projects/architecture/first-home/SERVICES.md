@@ -1,4 +1,4 @@
-# First Home: plumbing and wiring basics
+# First Home farmhouse: plumbing, wiring and the biogas line
 
 Generated from [services.js](services.js) by `npm run services:first-home`. Do not edit by hand: the checks fail if it is stale.
 
@@ -6,31 +6,45 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 
 ## Supply and the away switch
 
-- **Supply:** single-phase 230 V from the street pole at the gate (TNEB); a 5 kW sanctioned load is plenty for this house.
-- **Away switch:** a 2-pole 40 A isolator on the DB marked AWAY: it cuts every circuit but L3 (gate light, night lamp, terrace) and P1 (tank pump with its float switch). So L3 and P1 stay on while you are away.
-- **Water:** a stop valve at the tank's outlet; shut it when the house is locked up. The pump's float switch keeps the tank full without anyone there.
+- **Supply:** single-phase 230 V from the street pole at the gate (TNEB); about 8 kW sanctioned covers the house and the farm. Three-phase only if a bigger borewell pump is needed.
+- **Away switch:** a 2-pole 40 A isolator on the house DB marked AWAY: it cuts every house circuit but L3 (gate light, night lamp, terrace). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day. So L3 stay on in the house while you are away.
+- **Water:** a stop valve at the house tank's outlet; shut it when the house is locked up. The farm's tank and the troughs stay on.
 
-## Circuits
+## House circuits (house DB)
 
 | Circuit | What it feeds | Points | Load | Cable | MCB |
 | --- | --- | --- | --- | --- | --- |
-| L1 | Lights and fans: living, pooja, dining, kitchen, stair, sit-out | 9 | 0.54 kW | 1.5 mm² | 10 A |
+| L1 | Lights and fans: living, pooja, dining, kitchen, stair, sit-out, portico | 10 | 0.60 kW | 1.5 mm² | 10 A |
 | L2 | Lights and fans: both bedrooms and baths, the bath exhaust fan | 7 | 0.42 kW | 1.5 mm² | 10 A |
-| L3 | Kept on when away: gate light, a night lamp in the dining, the terrace, stair cabin and service room | 5 | 0.30 kW | 1.5 mm² | 10 A |
+| L3 | Kept on when away: a night lamp in the dining, the terrace, stair cabin and service room, the yard and laundry lights | 6 | 0.36 kW | 1.5 mm² | 10 A |
 | S1 | 6 A sockets: living, pooja, dining, bedrooms (two by each bed, a TV point) | 11 | 1.10 kW | 2.5 mm² | 16 A |
 | S2 | Kitchen: 16 A for the fridge, mixie and an oven later, 6 A by the counter | 3 | 3.00 kW | 4 mm² | 20 A |
 | S3 | Service room: 16 A for the washing machine, 6 A by the sink | 2 | 2.00 kW | 4 mm² | 20 A |
+| S4 | Yard sockets: the wet grinder in the kitchen yard, a weatherproof one in the laundry court | 2 | 0.20 kW | 2.5 mm² | 16 A |
 | H1 | Geyser point, master bath (no geyser fitted) | 1 | 2.00 kW | 2.5 mm² | 16 A |
 | H2 | Geyser point, common bath (no geyser fitted) | 1 | 2.00 kW | 2.5 mm² | 16 A |
 | A1 | AC points, both bedrooms (for later; piped sleeve through the wall) | 2 | 3.00 kW | 4 mm² | 20 A |
-| P1 | Sump pump with the tank float switch (kept on when away) | 1 | 0.75 kW | 2.5 mm² | 16 A |
 
-Connected about 15.1 kW (the AC and geyser points counted as if fitted), about 9.1 kW after diversity.
-16 light points, 4 fan points, 11 6 A and 5 16 A sockets, two earth pits.
+House: connected about 14.7 kW (the AC and geyser points counted as if fitted), about 8.8 kW after diversity.
+
+## Farm circuits (farm board in the pump room)
+
+| Circuit | What it feeds | Points | Load | Cable | MCB |
+| --- | --- | --- | --- | --- | --- |
+| F1 | Shed lights: cow shed, goat shed, the hen coop, the compost shed | 5 | 0.30 kW | 1.5 mm² | 10 A |
+| F2 | Feed store: 16 A for the chaff cutter, a light, a 6 A socket | 3 | 1.16 kW | 4 mm² | 20 A |
+| F3 | Borewell submersible pump, 1.5 HP, with a starter and a dry-run cut-out | 1 | 1.10 kW | 4 mm² | 20 A |
+| F4 | Sump pump to the house and shed tanks, with their float switches | 1 | 0.75 kW | 2.5 mm² | 16 A |
+| F5 | Gate pillar light (dusk sensor), drive lights, the kennel and the pump room | 5 | 0.30 kW | 1.5 mm² | 10 A |
+| F6 | Worker's home: lights, a fan, two sockets | 6 | 0.44 kW | 1.5 mm² | 10 A |
+| F7 | Farm shop: a light, 16 A for the milk chiller, a socket by the counter | 4 | 1.22 kW | 4 mm² | 20 A |
+
+Farm: connected about 5.3 kW, about 3.2 kW after diversity.
+In all 33 light points, 6 fan points, 17 6 A and 7 16 A sockets, two earth pits.
 
 ## Wet fittings
 
-| Fitting | Room | Cold | Hot | Drain |
+| Fitting | Where | Cold | Hot | Drain |
 | --- | --- | --- | --- | --- |
 | counter | kitchen | yes | — | waste |
 | shower | master_bath | yes | yes, from the geyser point | waste |
@@ -39,40 +53,58 @@ Connected about 15.1 kW (the AC and geyser points counted as if fitted), about 9
 | shower | common_bath | yes | yes, from the geyser point | waste |
 | wc | common_bath | yes | — | soil |
 | basinCounter | common_bath | yes | yes, from the geyser point | waste |
-| washArea | yard | yes | — | waste |
 | counter | service_room | yes | — | waste |
+| dishSink | kitchen_yard | yes | — | waste |
+| cleanTrough | kitchen_yard | yes | — | waste |
+| washArea | laundry_court | yes | — | waste |
+| counter | worker_kitchen | yes | — | waste |
+| wc | worker_bath | yes | — | soil |
+| shower | worker_bath | yes | yes, from the geyser point | waste |
+| basinCounter | worker_bath | yes | yes, from the geyser point | waste |
 
-One soil stack with its vent outside the west wall behind the baths; both baths drain to it, then into the soil line along the back of the plot to the septic tank and soak pit at the north-west, the ones the outer space already has. The kitchen and the wash yard drain to the kitchen garden's grease trap and banana pit. Water comes from the sump corner: the motor room pumps from the 10,000 L sump to this house's tank. Four downpipes take the terrace's rain to a recharge pit on the north lawn.
+## How the water goes round
 
-The outbuildings (garage block, outside bath, sump corner) keep their own plumbing and wiring as the Compact Duplex Lite's services draw them; they are not counted here.
+- **In:** the borewell in the north-east corner fills the 10,000 L sump by the gate. The pump in the pump room lifts it to the house tank on the service room roof and to the 1,000 L shed tank on the feed store; the worker's home has its own 500 L tank. A capped corporation line waits at the street for a village supply.
+- **House out:** both baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.
+- **Worker out:** the worker's WC, shower, basin and sink drain to a small septic tank of its own by the street.
+- **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.
+- **Gas:** the 2 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap outside the kitchen wall. The LPG stays as the back-up.
+- **Rain:** four downpipes take the terrace's rain to a recharge pit on the north lawn.
 
 ## Pipe and cable lengths
 
 | System | Size | Metres |
 | --- | --- | --- |
 | Cold water (CPVC) | 25 mm | 6 |
-| Cold water (CPVC) | 20 mm | 45 |
+| Cold water (CPVC) | 20 mm | 60 |
 | Hot water from the geyser points (CPVC) | 15 mm | 11 |
-| Sump and rising main | 25 mm | 63 |
-| Corporation water line | 20 mm | 4 |
-| Soil, WC (uPVC SWR) | 110 mm | 29 |
+| Sump and rising main | 32 mm | 6 |
+| Sump and rising main | 25 mm | 59 |
+| Corporation water line | 20 mm | 6 |
+| Soil, WC (uPVC SWR) | 110 mm | 20 |
 | Waste: floor traps, basins, sinks | 75 mm | 5 |
-| Waste: floor traps, basins, sinks | 50 mm | 16 |
+| Waste: floor traps, basins, sinks | 50 mm | 34 |
 | Vent stack | 75 mm | 6 |
 | Rain water to the recharge pit | 110 mm | 48 |
+| Farm water: shed tank, troughs, worker's home, shop | 25 mm | 27 |
+| Farm water: shed tank, troughs, worker's home, shop | 20 mm | 120 |
+| Biogas line to the kitchen hob | 15 mm | 38 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 199 |
-| 6 A sockets, 2.5 mm² | 2.5 mm² | 115 |
-| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 54 |
+| Service cable, meter to DB (armoured) | 6 mm² | 16 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 742 |
+| 6 A sockets, 2.5 mm² | 2.5 mm² | 138 |
+| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 246 |
 | AC points (for later), 4 mm² | 4 mm² | 23 |
-| Geysers and the pump, 2.5 mm² | 2.5 mm² | 61 |
-| Earthing | — | 52 |
+| Geysers and the pump, 2.5 mm² | 4 mm² | 8 |
+| Geysers and the pump, 2.5 mm² | 2.5 mm² | 24 |
+| Earthing | — | 15 |
 | Empty conduits: camera, Wi-Fi, TV | 20 mm conduit | 18 |
 
 ## Assumptions
 
-- **Pipes:** CPVC for cold and hot supply, uPVC SWR for soil, waste and vents, uPVC for rain, HDPE for the buried rising main.
-- **Tank:** one 1500 L tank on the service room roof, filled from the 10,000 L sump.
+- **Pipes:** CPVC for cold and hot supply, uPVC SWR for soil, waste and vents, uPVC for rain, HDPE for the buried rising main; the biogas line is 15 mm HDPE.
+- **Tanks:** 1500 L on the service room, 1000 L on the feed store, 500 L on the worker's home, all filled from the 10,000 L sump.
+- **Borewell:** depth and yield are not known until it is drilled; the 1.5 HP pump is a common size for a village borewell, not a design.
 - **Geysers and ACs:** only their points, cables and pipe sleeves are laid; nothing is fitted.
-- **Septic tank, soak pit, sump and borewell** are the outer space's, sized for the big house; this house uses less of each.
+- **Drip lines** for the fodder plot and the kitchen garden are in the budget but not drawn.
 

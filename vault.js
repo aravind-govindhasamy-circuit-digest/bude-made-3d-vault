@@ -35,9 +35,9 @@ const catalogItems = [
     format: '3D BIM / HOME PLAN',
     polys: 'Plan Data',
     date: 'Project 07',
-    tags: ['Architecture', 'Single Storey', 'First Home', 'Low Maintenance', 'Vastu'],
-    printSpecs: '952 sq.ft • 2 Bed • Terrace Service Room',
-    desc: 'A small, bare first home that is often locked: two bedrooms on one floor, a closed service room on the terrace, grills on every window, on the Compact Duplex Lite\'s plot and garden.',
+    tags: ['Architecture', 'Single Storey', 'First Home', 'Farmhouse', 'Vastu'],
+    printSpecs: '952 sq.ft • 2 Bed • Village Farm',
+    desc: 'A small first home on a working village farm: two bedrooms on one floor with a portico, a kitchen yard and a laundry court, a terrace service room, cows, goats, hens and a dog, fodder, biogas, a worker\'s home and a farm shop.',
     sceneKey: 'villa',
     viewerUrl: 'projects/architecture/viewer/?plan=first-home'
   },

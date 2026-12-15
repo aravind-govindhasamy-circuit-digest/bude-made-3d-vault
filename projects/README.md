@@ -7,7 +7,7 @@ projects/
 ├── architecture/             # Architectural & building design packages
 │   ├── viewer/                       # Unified 3D Home Plan Viewer (Three.js r160)
 │   ├── renders/                      # Stills, turntable clips & wireframe breakdowns
-│   ├── first-home/                   # Small 2-bedroom single storey + terrace service room, on the Lite's plot
+│   ├── first-home/                   # Small 2-bedroom single storey + terrace service room, on a village farm
 │   ├── compact-duplex-lite/          # 4-bedroom H-plan duplex, south-east kitchen & inside stair
 │   ├── compact-duplex-villa/         # Compact courtyard duplex (2,958 sq.ft carpet, OTS pond)
 │   ├── duplex-villa/                 # Grand H-shaped duplex villa with theatre & studios

@@ -10,6 +10,10 @@ forecourt, car shed, outbuildings, play area, sump corner and septic tank are th
 from its plan.js so the two stay the same outside. Only the house is new, standing where the big house's back corner
 was; the rest of the big house's footprint becomes lawn.
 
+**Since then (Dec 15):** the owner asked for a portico, the Lite's kitchen utility yard and a laundry court behind the
+house, and for the whole plot to become a self-sufficient village farm, "not same as old". The outer space below is
+replaced by [FARM-PLAN.md](FARM-PLAN.md); the house itself is as this file describes, with those three additions.
+
 ## Defaults I picked (to confirm)
 
 | Choice | Default | Why |

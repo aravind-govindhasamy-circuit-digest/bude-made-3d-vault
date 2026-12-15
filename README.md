@@ -24,7 +24,7 @@
 
 | Project | Type | Size | Highlights | Open |
 | :--- | :--- | :--- | :--- | :--- |
-| [First Home](projects/architecture/first-home/) | Single storey, terrace service room | 2 bedrooms, 952 sq.ft | Small and bare for a home that is often locked, on the Compact Duplex Lite's plot and garden, [budget](projects/architecture/first-home/BUDGET.md), [plumbing and wiring](projects/architecture/first-home/SERVICES.md) | `viewer/?plan=first-home` |
+| [First Home](projects/architecture/first-home/) | Single storey, terrace service room | 2 bedrooms, 952 sq.ft | Small first home on a village farm: portico, kitchen yard, laundry court, cows, goats, hens, a dog, fodder, biogas, a worker's home and a farm shop, [farm plan](projects/architecture/first-home/FARM-PLAN.md), [budget](projects/architecture/first-home/BUDGET.md), [plumbing and wiring](projects/architecture/first-home/SERVICES.md) | `viewer/?plan=first-home` |
 | [Compact Duplex Lite](projects/architecture/compact-duplex-lite/) | Courtyard duplex | 4 bedrooms | Central courtyard, oonjal hall, south-east kitchen, inside stair, Chettinad finish, [budget plan](projects/architecture/compact-duplex-lite/BUDGET-PLAN.md), [plumbing and wiring model](projects/architecture/compact-duplex-lite/SERVICES.md) | `viewer/?plan=compact-duplex-lite` |
 | [Compact Duplex Villa](projects/architecture/compact-duplex-villa/) | Courtyard duplex | 2,958 sq.ft carpet | Every room sized to its furniture and NBC 2016, OTS courtyard, lotus pond | `viewer/?plan=compact-duplex-villa` |
 | [Duplex Villa](projects/architecture/duplex-villa/) | H-shaped duplex | 33-cent plot | Grand suites, home theatre, games lounge, [10-year budget roadmap](projects/architecture/duplex-villa/budget-and-10year-investment-plan.md) | `viewer/?plan=duplex-villa` |
@@ -100,7 +100,7 @@ bude-made-3d-vault/
 ├── projects/
 │   └── architecture/
 │       ├── viewer/                   # shared 3D viewer for every house (app.js, plans.js)
-│       ├── first-home/               # small single-storey home on the Lite's plot: plan.js, services, budget
+│       ├── first-home/               # small single-storey home on a village farm: plan.js, farm plan, services, budget
 │       ├── compact-duplex-lite/      # plan.js, check-plan.mjs, renders, budget plan
 │       ├── compact-duplex-villa/
 │       ├── duplex-villa/

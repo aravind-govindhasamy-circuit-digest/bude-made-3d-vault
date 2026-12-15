@@ -1,49 +1,68 @@
 # First Home
 
-A small, bare first home for someone who will often be away: one storey with two bedrooms, and on the terrace only
-the stair cabin and a closed service room. It stands on the [Compact Duplex Lite](../compact-duplex-lite/)'s plot,
-inside the same outer space: the compound wall and gate, the garden and its trees, the forecourt and car shed, the
-outbuildings, the play area, the sump corner and the septic tank. Only the house is new.
+A small first home on a working village farm. The house is one storey with two bedrooms, and on the terrace only the
+stair cabin and a closed service room. Around it the whole 33-cent plot is a small farm for a family with children:
+two cows and a calf, six goats, country hens, a dog, a fodder plot, a biogas plant, a kitchen garden and fruit trees,
+a play area, a worker's home and a farm shop on the street.
 
-**Open it in 3D:** [viewer/?plan=first-home](../viewer/?plan=first-home) · the plan before the build: [PLAN.md](PLAN.md) ·
-plumbing and wiring: [SERVICES.md](SERVICES.md) · budget: [BUDGET.md](BUDGET.md)
+**Open it in 3D:** [viewer/?plan=first-home](../viewer/?plan=first-home) · the farm plan: [FARM-PLAN.md](FARM-PLAN.md) ·
+the house's brief: [PLAN.md](PLAN.md) · plumbing, wiring and biogas: [SERVICES.md](SERVICES.md) · budget and farm
+income: [BUDGET.md](BUDGET.md)
 
 ## The house
 
 - **Size:** 28' × 34', 952 sq.ft built-up on the ground floor, plus 256 sq.ft on the terrace (stair cabin and service
   room). 856 sq.ft carpet downstairs.
-- **Rooms:** sit-out, living and dining as one hall, pooja in the north-east, kitchen in the south-east with a wash yard
-  outside its service door, the master bedroom in the south-west with its bath, bedroom 2 in the north-west, a common
-  bath, and an inside stair on the south side.
-- **Terrace:** a 12' × 12' service room over the master bedroom (washing machine point, sink, drying lines, jali
-  windows so clothes dry with it locked), the 1,500 L tank on its roof, and the open terrace with a 3'-6" parapet.
-- **Finish:** red-oxide floors, lime-white walls with a blue band, Athangudi tiles only at the sit-out and the pooja.
+- **Rooms:** sit-out and a portico with steps down to the forecourt, living and dining as one hall, pooja in the
+  north-east, kitchen in the south-east, the master bedroom in the south-west with its bath, bedroom 2 in the
+  north-west, a common bath, and an inside stair on the south side.
+- **Kitchen utility yard:** outside the kitchen's service door, the Compact Duplex Lite's yard moved here: dish sink
+  and cleaning trough under a tiled lean-to, grinding stone, vessel rack, a locked gas cage, a jali screen to the
+  front, the grease trap before the banana circle.
+- **Laundry court:** straight behind the house, on its west side: washing stone under a lean-to, a bucket rack,
+  clothes lines, low walls; reached by the paved path round the south side.
+- **Terrace:** a 12' × 12' service room over the master bedroom (washing machine point, sink, jali windows), the
+  1,500 L tank on its roof.
+- **Bare inside:** only the kitchen counter, the bath fittings and the pooja shelf. Grills and mesh on every window.
+  The house's AWAY switch cuts everything but a night lamp, the terrace and the yard lights.
 
-## Bare, because it is often locked
+## The farm around it
 
-- No furniture, appliances, smart home or solar: only the kitchen counter, the bath fittings, the pooja shelf and the
-  washing stone. The checks fail if anything loose is added inside.
-- Two doors to the outside, each with a grill safety door; grills and insect mesh on every window; the stair cabin and
-  terrace lock.
-- An AWAY switch on the board cuts everything but the gate light, a night lamp, the terrace light and the pump with its
-  float switch. A stop valve at the tank shuts the water.
-- Empty conduits for a camera, Wi-Fi, a TV and an AC in each bedroom, so nothing is chased into finished walls later.
+| Zone | Where | What |
+| --- | --- | --- |
+| Animal yard | North-west | Cow shed and paddock, feed store, goat shed with a raised deck and a run, hen coop and run |
+| Fodder plot | North | Four Napier beds on drip, fodder trees on the north wall, two bee boxes |
+| Kitchen garden | South, by the kitchen | Raised beds, curry leaf, drumstick, lemon, banana circle, compost bin, firewood stove, drying platform |
+| Play area | South-east of the portico | Sandpit, swing, slide, see-saw, a bench, a hedge to the forecourt |
+| Orchard and lawns | East and north of the house | Mango, jamun, sapota, guava, amla, lemon, pomegranate; coconut palms on the south and west walls |
+| Back strip | West, behind the laundry court | The house septic tank, the biogas plant, the vermicompost shed, a neem |
+| Worker's home | South-east, on the south wall | Room, kitchen and bath, its own tank and septic tank |
+| Shop and pump room | On the street beside the gate | A street window for milk, curd, eggs and vegetables; the pump over the sump; the farm board |
+| Dog kennel | Beside the gate | The dog watches the gate |
 
-## Budget
+The farm's wiring is on its own board, never cut by the house's AWAY switch, because the animals need water and light
+every day. The biogas plant runs on the cows' dung and pipes gas to a second hob in the kitchen.
 
-₹31.3–40.1 lakh for the house (₹34.4–44.1 lakh with a 10% contingency), at the standard 2026 Coimbatore rate. The
-outer space, if it still has to be built, is ₹42.3–60.2 lakh more, with the outbuildings the biggest part. Every line
-is in [BUDGET.md](BUDGET.md).
+## Budget and income
+
+All in about ₹69–97 lakh (₹76–107 lakh with a 10% contingency): the house with its additions, services and approvals
+₹35.7–46.6 lakh, the farm ₹10.8–16.7 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site ₹13.2–21
+lakh. The farm earns an estimated ₹2–3.9 lakh a year gross; after feed, the vet and a full-time worker it comes to
+about break-even or a small loss, plus the family's own food. Every line is in [BUDGET.md](BUDGET.md), and every
+animal and income figure is an estimate to check locally.
 
 ## To confirm
 
-- Whether the outer space is already built or still to build, and whether the outbuildings are needed now.
-- Two bedrooms, and the house's place on the plot (on the Lite's back wall line, at its south-west corner).
-- The 1,500 L tank fed from the sump corner, and the shared septic tank at the north-west.
-- Athangudi tiles at the sit-out and pooja, or plain oxide everywhere to save a little more.
+- The plot (33 cents) grows only about a tenth of the fodder: lease land nearby, or keep fewer animals?
+- Two cows, six goats and twenty hens; a full-time live-in worker.
+- The worker's home on the south wall by the gate, or beside the sheds.
+- The shop on the street beside the gate; the car on the open forecourt (no garage).
+- The laundry court reached round the south side (no back door); no solar.
 
 ## Checks
 
 `npm test` runs [check-plan.mjs](check-plan.mjs): room sizes against NBC 2016, the stair, every room reachable from the
-main door, the wet walls, the bare rule, the outer space still matching the Lite's, the trees' root clearance from
-the house, and that SERVICES.md and BUDGET.md are current (`npm run services:first-home`, `npm run budget:first-home`).
+main door, the wet walls, the bare rule, the farm's rules (space per animal, sheds 25' from the house and 30' from the
+play area, every septic tank and the biogas plant 15 m from the borewell, the shop on the street, trees' root
+clearance from every plinth, pit and buried pipe), and that SERVICES.md and BUDGET.md are current
+(`npm run services:first-home`, `npm run budget:first-home`).
