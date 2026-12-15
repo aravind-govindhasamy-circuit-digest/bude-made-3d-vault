@@ -100,15 +100,16 @@ export const ROOMS = [
     notes: ['North-east corner (Ishanya), off the living room; a granite shelf on the east wall, facing west',
       'A small east window high up for the morning sun'] },
   { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'oxide',
-    rects: [[8, 12, 28, 22], [8, 22, 11, 26.5]], label: [18, 17],
+    rects: [[6.5, 12, 28, 22]], label: [18, 17],
     notes: ['The middle of the house: both bedrooms, the common bath and the stair open off it',
-      'The foot of the stair is at its south-west corner, a few steps from both bedrooms; the nook by the stair leads to the kitchen',
+      'Its south-west corner opens into the kitchen through a 3\'-9" wide arch, a few steps from both bedrooms',
       'A six-seat table under the north window, a sideboard'] },
   { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'tile',
-    rects: [[-3, 26.5, 11, 34]], label: [5.5, 30],
-    notes: ['South-east corner (Agni, Vastu): a modular kitchen, granite counter along the east wall with a short return on the south, the steel sink under the east window',
+    rects: [[-3, 22, 11, 34]], label: [5.5, 27.4],
+    notes: ['South-east corner (Agni, Vastu): 14\' × 12\', joined with the old pantry space so it is a big kitchen with a walk-in pantry opening off it',
+      'A modular kitchen: granite counter along the east wall and a long return on the south wall, the steel sink under the east window, a tall unit and the fridge on the living wall',
       'The LPG hob under a chimney and the biogas hob, wall cabinets, a fridge, a microwave, a dishwasher under the counter, an RO purifier, mixie and wet grinder',
-      'One door only, the arch from the dining nook; the kitchen yard is reached by the side veranda'] },
+      'One wide arch (3\'-9") from the dining, no door to swing; the kitchen yard is reached by the side veranda'] },
   { id: 'kitchen_yard', name: 'Kitchen Utility Yard', local: 'பாத்திரம் கழுவும் இடம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'wet',
     rects: [[-14.6, 18, -8, 34]], label: [-11.3, 22.5], labelRot: 90, labelScale: 0.6,
     notes: ['The Compact Duplex Lite\'s kitchen yard, beside the side veranda: three steps down from the veranda, no door into the kitchen',
@@ -129,12 +130,12 @@ export const ROOMS = [
       'Its foot is on the portico; a lockable steel grill gate there keeps the balcony and the terrace shut while the house is empty',
       'A cupboard for garden tools under the first landing'] },
   { id: 'store', name: 'Store Room', level: 0, group: 'Kitchen', floor: 'oxide',
-    rects: [[-3, 12, 8, 19]], label: [2.5, 15.6], labelScale: 0.55,
+    rects: [[-3, 12, 6.5, 17]], label: [1.75, 14.6], labelScale: 0.5,
     notes: ['A lockable store for valuables, luggage, the gas spare and the tool box while the house is shut',
-      'Steel shelves on two walls; its door off the dining'] },
+      'Steel shelves on two walls; its door off the dining (9\'-6" × 5\', smaller than before so the kitchen could grow)'] },
   { id: 'pantry', name: 'Pantry', level: 0, group: 'Kitchen', floor: 'oxide',
-    rects: [[-3, 19, 8, 26.5]], label: [2.5, 22.6], labelScale: 0.55,
-    notes: ['Next to the kitchen, off the dining nook: rice, dal, oil and pickles, the spare appliances, a deep freezer later',
+    rects: [[-3, 17, 6.5, 22]], label: [1.75, 19.4], labelScale: 0.5,
+    notes: ['A walk-in pantry opening off the kitchen through a 3\' arch, no door: rice, dal, oil and pickles, the spare appliances, a deep freezer later',
       'A small high window on the south wall'] },
   { id: 'master_bed', name: 'Bedroom 1', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'oxide',
     rects: [[-3, 0, 12, 12]], label: [4.5, 6.6],
@@ -315,9 +316,9 @@ export const EXTRA_COLUMNS = [];
 export const DOORS = [
   { level: 0, x: 16.5, y: 34, w: 3.5, type: 'double', into: 'living', name: 'Main door', finish: 'teak' },
   { level: 0, x: 26, y: 29.5, w: 2.5, type: 'double', into: 'pooja' },
-  { level: 0, x: 9.5, y: 26.5, w: 2.5, type: 'arch' },                                  // dining nook → kitchen
-  { level: 0, x: 8, y: 15.25, w: 2.75, type: 'single', into: 'store', hinge: 'a', name: 'Store room door' },
-  { level: 0, x: 8, y: 23.75, w: 2.5, type: 'single', into: 'pantry', hinge: 'b', name: 'Pantry door' },     // off the dining nook
+  { level: 0, x: 8.75, y: 22, w: 3.75, type: 'arch', name: 'Kitchen arch' },             // dining → kitchen, wide and doorless
+  { level: 0, x: 1.75, y: 22, w: 3, type: 'arch', name: 'Pantry arch' },                // kitchen → walk-in pantry
+  { level: 0, x: 6.5, y: 14.75, w: 2.5, type: 'single', into: 'store', hinge: 'a', name: 'Store room door' },
   { level: 0, x: 10, y: 12, w: 3, type: 'single', into: 'master_bed', hinge: 'a' },
   { level: 0, x: 12, y: 4.45, w: 2.5, type: 'single', into: 'master_bed', hinge: 'a' },     // bath doors open outward
   { level: 0, x: 14.5, y: 12, w: 2.5, type: 'single', into: 'dining', hinge: 'a' },
@@ -350,8 +351,9 @@ export const WINDOWS = [
   { level: 0, x: 14.5, y: 0, w: 2, sill: 5, head: 7 },       // master bath, west, high
   { level: 0, x: 22.5, y: 0, w: 4, sill: 3, head: 7 },       // bedroom 2, west
   { level: 0, x: 28, y: 6, w: 3, sill: 3, head: 7 },         // bedroom 2, north
-  { level: 0, x: -3, y: 15.5, w: 2, sill: 5, head: 7 },      // store room, south, high
-  { level: 0, x: -3, y: 23.5, w: 2, sill: 5, head: 7 },      // pantry, south, high
+  { level: 0, x: -3, y: 14.5, w: 2, sill: 5, head: 7 },      // store room, south, high
+  { level: 0, x: -3, y: 19.5, w: 2, sill: 5, head: 7 },      // pantry, south, high
+  { level: 0, x: -3, y: 23.6, w: 2.5, sill: 3.5, head: 7 },  // kitchen, south, over the long return
   { level: 0, x: 28, y: 17, w: 4, sill: 3, head: 7 },        // dining, north
   { level: 0, x: 28, y: 25.75, w: 4, sill: 2.5, head: 7 },   // living, north
   { level: 0, x: 21.5, y: 34, w: 4, sill: 2.5, head: 7 },    // living, east
@@ -536,28 +538,29 @@ const lived = o => ({ lived: true, ...o });
 export const FURNITURE = [
   // ══ Ground floor ══
   // kitchen: a modular kitchen. Granite counter on the east wall (the LPG hob at the south end under the chimney, the sink
-  // under the window, the biogas hob at the north end), a short return on the south wall; wall cabinets, the fridge on the
-  // stair wall, a dishwasher under the counter, a microwave, an RO purifier, the mixie and the wet grinder
+  // under the window, the biogas hob at the north end), a long return on the south wall; wall cabinets, the fridge and a
+  // tall unit on the living wall, a dishwasher under the counter, a microwave, an RO purifier, the mixie and the wet grinder
   L0({ t: 'counter', x: 2.56, y: 32.625, len: 10.375, sink: [-0.1], hob: [3.2, -3.2], rot: 180 }),
-  L0({ t: 'counter', x: -1.625, y: 30.44, len: 2.375, rot: 90 }),
+  L0({ t: 'counter', x: -1.625, y: 27.9, len: 7.45, rot: 90 }),
   L0({ t: 'chimney', x: -0.64, y: 33.45, rot: 180 }),
   L0({ t: 'wallCabinet', x: 6.3, y: 33.075, len: 2.8, rot: 180 }),
-  L0({ t: 'wallCabinet', x: -2.075, y: 29.6, len: 2.4, rot: 90 }),
-  L0({ t: 'fridge', x: 6.2, y: 28.1 }),
+  L0({ t: 'wallCabinet', x: -2.075, y: 27.0, len: 3, rot: 90 }),
+  L0({ t: 'fridge', x: 9.45, y: 28.4, rot: 270 }), L0({ t: 'cupboard', x: 9.75, y: 31.45, w: 2.5, d: 2, h: 7, rot: 270 }),   // tall unit
   L0({ t: 'dishwasher', x: 4.2, y: 31.55, rot: 180 }),
   L0({ t: 'microwave', x: 7.0, y: 32.95, lift: 2.94, rot: 180 }),
   L0({ t: 'roPurifier', x: 1.0, y: 33.4, rot: 180 }),
-  lived(L0({ t: 'wetGrinder', x: -1.7, y: 29.9, lift: 2.94 })), lived(L0({ t: 'mixie', x: -1.7, y: 31.0, lift: 2.94 })),
+  lived(L0({ t: 'wetGrinder', x: -1.7, y: 26.0, lift: 2.94 })), lived(L0({ t: 'mixie', x: -1.7, y: 27.2, lift: 2.94 })),
   lived(L0({ t: 'pressureCooker', x: -0.8, y: 32.6, lift: 2.96 })), lived(L0({ t: 'kadai', x: 5.8, y: 32.6, lift: 2.96 })),
   lived(L0({ t: 'kettle', x: 1.0, y: 32.9, lift: 2.94 })), lived(L0({ t: 'dishRack', x: 4.2, y: 32.85, lift: 2.94, rot: 180 })),
   lived(L0({ t: 'spiceRack', x: 0.6, y: 33.4, w: 1.6, y0: 4.5, rot: 180 })),
-  lived(L0({ t: 'trashBins', x: -1.6, y: 27.5 })), lived(L0({ t: 'riceDrum', x: 3.4, y: 27.6 })),
-  L0({ t: 'fireExtinguisher', x: 10.35, y: 30.6, rot: 270 }), L0({ t: 'gasDetector', x: -2.56, y: 32.0, rot: 90 }),
-  L0({ t: 'smokeDetector', x: 4.0, y: 29.5 }),
-  // store room and pantry off the dining: steel shelves and racks; a garden-tool cupboard under the outside stair's first landing
-  L0({ t: 'shelves', x: -1.875, y: 15.6, len: 4.6, d: 1.5, rot: 90 }), L0({ t: 'shelves', x: 3.4, y: 13.0, len: 3.5, d: 1.5 }),
-  L0({ t: 'shelves', x: 3.0, y: 25.5, len: 4.5, d: 1.5, rot: 180 }), L0({ t: 'racks', x: 3.0, y: 20.2, len: 4 }),
-  L0({ t: 'cupboard', x: -1.85, y: 22.2, w: 3, d: 1.5, h: 6, rot: 90 }),
+  lived(L0({ t: 'trashBins', x: -1.6, y: 23.2 })), lived(L0({ t: 'riceDrum', x: -1.9, y: 21.0 })),
+  L0({ t: 'fireExtinguisher', x: 10.35, y: 24.4, rot: 270 }), L0({ t: 'gasDetector', x: -2.56, y: 32.0, rot: 90 }),
+  L0({ t: 'smokeDetector', x: 4.0, y: 28.0 }),
+  // store room off the dining and the walk-in pantry off the kitchen: steel shelves and a cupboard; a garden-tool
+  // cupboard under the outside stair's first landing
+  L0({ t: 'shelves', x: -1.875, y: 14.6, len: 3.9, d: 1.5, rot: 90 }), L0({ t: 'shelves', x: 2.2, y: 13.0, len: 3.0, d: 1.5 }),
+  L0({ t: 'shelves', x: 2.2, y: 18.0, len: 7.4, d: 1.5 }),
+  L0({ t: 'cupboard', x: 5.5, y: 20.2, w: 2.6, d: 1.5, h: 6, rot: 270 }),
   L0({ t: 'cupboard', x: -1.625, y: 45.2, w: 3, d: 1.3, h: 3.4, rot: 180 }),
   // pooja shelf and the brass lamp
   L0({ t: 'altar', x: 25.94, y: 32.5, w: 3.2, rot: 180 }),

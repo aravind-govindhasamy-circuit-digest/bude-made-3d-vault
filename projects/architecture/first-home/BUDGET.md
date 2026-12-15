@@ -6,24 +6,24 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹80–105 lakh.
-- **Fitting it out (modular kitchen, appliances, five ACs, furniture, TVs, smart and safety devices):** ₹15.9–25.6 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹79.9–104.9 lakh.
+- **Fitting it out (modular kitchen, appliances, five ACs, furniture, TVs, smart and safety devices):** ₹16.3–26.1 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.5–13.2 lakh.
 - **The worker's home, the shop and pump room, the kennel:** ₹9.3–12.5 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹14.8–23.8 lakh.
-- **All of it:** ₹128.5–180.1 lakh, or ₹141.4–198.1 lakh with a 10% contingency.
+- **All of it:** ₹128.8–180.5 lakh, or ₹141.7–198.6 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 72.2–92.3 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 72.1–92.2 |
 | The house's services | 6.3–9.7 |
-| Fitting out the house | 15.9–25.6 |
+| Fitting out the house | 16.3–26.1 |
 | The farm | 8.5–13.2 |
 | The outbuildings, kept modest | 9.3–12.5 |
 | The site | 14.8–23.8 |
 | Approvals and design | 1.5–3 |
-| **All in** | **128.5–180.1** |
-| **With 10% contingency** | **141.4–198.1** |
+| **All in** | **128.8–180.5** |
+| **With 10% contingency** | **141.7–198.6** |
 
 ## What the farm earns (estimates)
 
@@ -78,7 +78,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Balcony planter box and its drip | 0.1–0.2 | assumed |
 | Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room | 0.3–0.5 | assumed |
 | Open RCC stair outside in front of the kitchen beside the portico, to the balcony and on to the terrace: a compact U of three short flights and two landings a floor on RCC posts, its plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight, a wall rail on the kitchen side, a garden-tool cupboard under the first landing (the stair room over it is in the house area) | 2.4–3.8 | assumed |
-| Store room and pantry where the old inside stair was: steel shelves, a rack and a cupboard, two doors off the dining, two small windows | 0.35–0.6 | assumed |
+| Store room off the dining and a walk-in pantry opening off the kitchen, where the old inside stair was: steel shelves and a cupboard, one door, two small windows | 0.3–0.55 | assumed |
 | Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate) | 0.25–0.45 | assumed |
 | uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows | 0.5–1 | assumed |
 | A teak main door and frame, over the house rate's ordinary door (flush doors inside are in the house rate) | 0.3–0.9 | assumed |
@@ -90,7 +90,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Grills on every window of both floors, a grill safety door at the main door, a lockable grill gate at the foot of the outside stair, insect mesh, the stair room and terrace locks | 1.4–2.25 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **72.2–92.3** | |
+| **Subtotal** | **72.1–92.2** | |
 
 ## The house's services
 
@@ -115,7 +115,7 @@ Mid-range brands, bought once the house is built. All figures are my assumptions
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
-| Modular kitchen: base and wall units, a tall unit, quartz top, chimney, 3-burner hob beside the biogas hob | 2.5–4 | assumed |
+| Modular kitchen for the 14' × 12' kitchen: about 18 running ft of base units (the east counter and a long south return), wall units, a tall unit, quartz top, chimney, 3-burner hob beside the biogas hob | 2.9–4.5 | assumed |
 | Kitchen appliances: double-door fridge, dishwasher, microwave, RO purifier, mixie, wet grinder | 1.4–2.2 | assumed |
 | Five inverter split ACs (four 1.5 t, one 2 t for the living), copper piping, outdoor stands | 2.2–3.2 | assumed |
 | Three geysers (15, 15 and 25 L) | 0.25–0.45 | assumed |
@@ -128,7 +128,7 @@ Mid-range brands, bought once the house is built. All figures are my assumptions
 | Fans, light fittings, curtains and blinds through the house | 1–1.6 | assumed |
 | Smart and safety: four cameras and a recorder, a video door phone, a smart lock, two Wi-Fi points, smoke and gas detectors, an extinguisher | 0.8–1.3 | assumed |
 | Household items: utensils, linen, bins, pooja items, indoor plants | 0.6–1 | assumed |
-| **Subtotal** | **15.9–25.6** | |
+| **Subtotal** | **16.3–26.1** | |
 
 ## The farm
 

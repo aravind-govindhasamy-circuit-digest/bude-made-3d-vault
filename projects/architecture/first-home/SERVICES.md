@@ -15,7 +15,7 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 
 | Circuit | What it feeds | Points | Load | Cable | MCB |
 | --- | --- | --- | --- | --- | --- |
-| L1 | Lights and fans: living, pooja, dining, kitchen, store room, pantry, sit-out, portico, side veranda | 12 | 0.72 kW | 1.5 mm² | 10 A |
+| L1 | Lights and fans: living, pooja, dining, kitchen, store room, pantry, sit-out, portico, side veranda | 13 | 0.78 kW | 1.5 mm² | 10 A |
 | L2 | Lights and fans: both bedrooms and baths, the bath exhaust fan | 8 | 0.48 kW | 1.5 mm² | 10 A |
 | L3 | Kept on when away: a night lamp in the dining, the outside stair (its foot and every landing), the terrace, the stair room and service room, the yard and laundry lights | 13 | 0.78 kW | 1.5 mm² | 10 A |
 | L4 | Lights and fans, first floor: the master suite, window seat, walk-in, master bath (with its exhaust fan), work space, lounge and library, balcony | 17 | 1.02 kW | 1.5 mm² | 10 A |
@@ -33,7 +33,7 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 | A2 | 2 t inverter split AC, the living room | 1 | 1.50 kW | 4 mm² | 20 A |
 | A3 | 1.5 t inverter split ACs, the master suite and the work space | 2 | 3.00 kW | 4 mm² | 20 A |
 
-House: connected about 27.7 kW (the five ACs and three geysers fitted), about 16.6 kW after diversity.
+House: connected about 27.8 kW (the five ACs and three geysers fitted), about 16.7 kW after diversity.
 
 ## Farm circuits (farm board in the pump room)
 
@@ -49,7 +49,7 @@ House: connected about 27.7 kW (the five ACs and three geysers fitted), about 16
 | F8 | Farm controller: the ESP32 box and its UPS, the pump-room relay node, the coop door, the cow shed fan and misting pump, the drip valve box, two shed cameras | 8 | 0.80 kW | 2.5 mm² | 16 A |
 
 Farm: connected about 6.2 kW, about 3.7 kW after diversity.
-In all 55 light points, 10 fan points, 35 6 A and 11 16 A sockets, two earth pits.
+In all 56 light points, 10 fan points, 35 6 A and 11 16 A sockets, two earth pits.
 
 ## Wet fittings
 
@@ -106,9 +106,9 @@ In all 55 light points, 10 fan points, 35 6 A and 11 16 A sockets, two earth pit
 | Biogas line to the kitchen hob | 15 mm | 42 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 16 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1193 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1198 |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 290 |
-| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 319 |
+| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 318 |
 | 16 A power, kitchen and washer, 4 mm² | 2.5 mm² | 355 |
 | AC circuits, 4 mm² | 4 mm² | 56 |
 | Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 31 |

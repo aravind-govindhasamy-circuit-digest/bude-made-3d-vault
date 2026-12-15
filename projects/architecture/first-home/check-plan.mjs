@@ -130,6 +130,13 @@ assert.ok(TK.base > HT.base + 5, 'the tank is not above the solar water heater')
 const tvs = P.FURNITURE.filter(f => f.t === 'tvUnit');
 assert.ok(tvs.length >= 3 && tvs.every(f => f.storage), 'a TV unit without storage');
 assert.ok(['store', 'pantry'].every(id => has('shelves', id)), 'no shelves in the store room or the pantry');
+// the bigger kitchen Aravind asked for (Dec 15): the old pantry space joined in, at least 13 m² clear; the walk-in pantry
+// opens straight off the kitchen with no door, and the kitchen's way in from the dining is a wide arch (3'-6" or more)
+assert.ok(m2(roomById.kitchen) >= 13, `the kitchen is only ${m2(roomById.kitchen).toFixed(1)} m²`);
+const arches = P.DOORS.filter(d => (d.level ?? 0) === 0 && d.type === 'arch'), joins = (d, a, b) => { const r = P.doorRooms(d); return r.includes(a) && r.includes(b); };
+assert.ok(arches.some(d => joins(d, 'kitchen', 'pantry')), 'the pantry does not open off the kitchen');
+assert.ok(arches.some(d => joins(d, 'kitchen', 'dining') && d.w >= 3.5), 'the kitchen arch from the dining is not wide');
+assert.ok(P.DOORS.every(d => !(P.doorRooms(d).includes('pantry') && !P.doorRooms(d).includes('kitchen'))), 'the pantry has a door that is not off the kitchen');
 
 // The finish Aravind picked (MODERN-OPTIONS.md section 2): red oxide on both floors (wet rooms tiled, Athangudi at the
 // sit-out and the pooja), uPVC window frames, a teak main door and flush doors inside.

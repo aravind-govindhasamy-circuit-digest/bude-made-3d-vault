@@ -48,7 +48,7 @@ export const PARTS = [
       ['Balcony planter box and its drip', [0.1, 0.2], 'assumed'],
       ['Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room', [0.3, 0.5], 'assumed'],
       ['Open RCC stair outside in front of the kitchen beside the portico, to the balcony and on to the terrace: a compact U of three short flights and two landings a floor on RCC posts, its plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight, a wall rail on the kitchen side, a garden-tool cupboard under the first landing (the stair room over it is in the house area)', [2.4, 3.8], 'assumed'],
-      ['Store room and pantry where the old inside stair was: steel shelves, a rack and a cupboard, two doors off the dining, two small windows', [0.35, 0.6], 'assumed'],
+      ['Store room off the dining and a walk-in pantry opening off the kitchen, where the old inside stair was: steel shelves and a cupboard, one door, two small windows', [0.3, 0.55], 'assumed'],
       ['Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate)', [0.25, 0.45], 'assumed'],
       ['uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows', [0.5, 1.0], 'assumed'],
       ['A teak main door and frame, over the house rate\'s ordinary door (flush doors inside are in the house rate)', [0.3, 0.9], 'assumed'],
@@ -77,7 +77,7 @@ export const PARTS = [
   { part: 'Fitting out the house', kind: P_FIT,
     note: 'Mid-range brands, bought once the house is built. All figures are my assumptions; prices move with the brand and the season sales.',
     lines: [
-      ['Modular kitchen: base and wall units, a tall unit, quartz top, chimney, 3-burner hob beside the biogas hob', [2.5, 4.0], 'assumed'],
+      ['Modular kitchen for the 14\' × 12\' kitchen: about 18 running ft of base units (the east counter and a long south return), wall units, a tall unit, quartz top, chimney, 3-burner hob beside the biogas hob', [2.9, 4.5], 'assumed'],
       ['Kitchen appliances: double-door fridge, dishwasher, microwave, RO purifier, mixie, wet grinder', [1.4, 2.2], 'assumed'],
       ['Five inverter split ACs (four 1.5 t, one 2 t for the living), copper piping, outdoor stands', [2.2, 3.2], 'assumed'],
       ['Three geysers (15, 15 and 25 L)', [0.25, 0.45], 'assumed'],

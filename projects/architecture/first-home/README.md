@@ -23,7 +23,9 @@ income: [BUDGET.md](BUDGET.md)
   with steps at its front end to a garden path that joins the forecourt, to the kitchen yard and to the laundry court path at the back.
 - **Rooms:** living and dining as one hall, pooja in the
   north-east, a fitted modular kitchen in the south-east, bedroom 1 in the south-west with its bath, bedroom 2 in the
-  north-west, a common bath, and a store room and a pantry off the dining between bedroom 1 and the kitchen.
+  north-west, a common bath, and a store room off the dining between bedroom 1 and the kitchen.
+- **Kitchen:** 14' × 12' (about 13'4" × 11'4" clear), joined with the old pantry space: a long south return, the fridge and a
+  tall unit on the living wall, a walk-in pantry opening off it through a 3' arch, and a 3'9" doorless arch from the dining.
 - **First floor, the master suite:** a 14' × 22' bedroom with a window seat inside the north wall, a walk-in wardrobe
   between the bedroom and the master bath (tub, glass shower, vanity), a 12' × 12' work space, a lounge and library with
   a tea and coffee counter, and the balcony over the portico, roofed by the service room. The lounge is entered from the balcony.
@@ -70,8 +72,8 @@ every day. The 1 m³ biogas plant runs on the cow's dung and the kitchen waste a
 
 ## Budget and income
 
-All in about ₹128.5–180.1 lakh (₹141.4–198.1 lakh with a 10% contingency): the G+1 house with its outside stair, additions, services, solar
-and approvals ₹80–105 lakh, fitting it out ₹15.9–25.6 lakh, the farm with its automation ₹8.5–13.2 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
+All in about ₹128.8–180.5 lakh (₹141.7–198.6 lakh with a 10% contingency): the G+1 house with its outside stair, additions, services, solar
+and approvals ₹80–105 lakh, fitting it out ₹16.3–26.1 lakh, the farm with its automation ₹8.5–13.2 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
 and bike shed) ₹14.8–23.8 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
 it runs at a small loss (₹0.1–1.3 lakh a year), about what the family's own milk, eggs and vegetables are worth.
 Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is an estimate to check locally.
