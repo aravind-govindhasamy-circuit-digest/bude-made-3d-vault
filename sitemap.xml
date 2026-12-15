@@ -15,6 +15,12 @@
     <image:image><image:loc>https://SITE-URL.example/projects/architecture/compact-duplex-lite/assets/images/compact-duplex-lite-all-iso.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://SITE-URL.example/projects/architecture/viewer/?plan=first-home</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-lite</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>

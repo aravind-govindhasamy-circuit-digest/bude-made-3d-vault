@@ -29,6 +29,19 @@ const moods = [
 // Curated items for CAD, 3D printing & experiments
 const catalogItems = [
   {
+    id: 'arch-first-home',
+    title: 'First Home',
+    category: 'architecture',
+    format: '3D BIM / HOME PLAN',
+    polys: 'Plan Data',
+    date: 'Project 07',
+    tags: ['Architecture', 'Single Storey', 'First Home', 'Low Maintenance', 'Vastu'],
+    printSpecs: '952 sq.ft • 2 Bed • Terrace Service Room',
+    desc: 'A small, bare first home that is often locked: two bedrooms on one floor, a closed service room on the terrace, grills on every window, on the Compact Duplex Lite\'s plot and garden.',
+    sceneKey: 'villa',
+    viewerUrl: 'projects/architecture/viewer/?plan=first-home'
+  },
+  {
     id: 'arch-compact-duplex-lite',
     title: 'Compact Duplex Lite',
     category: 'architecture',
