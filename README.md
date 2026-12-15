@@ -115,7 +115,7 @@ bude-made-3d-vault/
 └── package.json                      # npm start, npm test
 ```
 
-These folders only hold a README describing what will go there, with no files yet: `cad/fusion360` (not created), `collections/` (3D printing models, slicer profiles), `experiments/`, `projects/mechanical/` and `projects/product-design/`. The Cyber Crystal, Particle Nebula, Snap-Fit Box and Servo Bracket cards on the homepage are generated in code, not loaded from files.
+These folders only hold a README describing what will go there, with no files yet: `cad/fusion360` (not created), `collections/` (3D printing models, slicer profiles), `experiments/` and `projects/product-design/`. `projects/mechanical/` holds one project so far, the ESP32 Mini Battle Tank (OpenSCAD parts, STLs and firmware, not yet built). The Cyber Crystal, Particle Nebula, Snap-Fit Box and Servo Bracket cards on the homepage are generated in code, not loaded from files.
 
 ## 🌐 Hosting and SEO
 
