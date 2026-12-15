@@ -1,16 +1,19 @@
 // =============================================================================
 // FIRST HOME — LAYOUT DATA (single source of truth)
-// A small, bare first home: one storey with two bedrooms, and on the terrace only the stair cabin and a closed service
-// room. It is often locked with nobody in, so it is built to look after itself: one outside door, grills on every
-// window, no furniture or gadgets. See PLAN.md for the brief and the defaults.
+// A first home: two bedrooms on the ground floor, one grand master suite on the first floor (bedroom with a bay window,
+// a walk-in wardrobe between it and the bath, a work space, a lounge with a tea counter, a balcony on the portico roof),
+// and on the terrace the stair cabin, a closed service room and rooftop solar. It is often locked with nobody in, so it
+// still looks after itself: one outside door, grills on every window, an AWAY switch. Fully fitted and furnished.
+// See PLAN.md for the first brief and FIRST-FLOOR-PLAN.md for the first floor, the solar and the fit-out.
 // Around it the whole plot is a small village farm for a family with children (FARM-PLAN.md): a portico with full-width
 // steps and two thinnais in front, a side veranda down the south side to the kitchen utility yard and round to the
 // laundry court straight behind; a car and bike shed on the forecourt; a kitchen garden, fruit trees and a play
 // area; in the north-west the cow shed and paddock, the goat shed and run, the hens' coop and run and a feed store; a
 // fodder plot, a biogas plant and compost beds; the worker's home, a dog kennel by the gate and a shop on the street.
-//   level 0 = Ground floor — portico, sit-out with thinnais, side veranda, living, pooja, dining, kitchen, master bedroom + bath, bedroom 2,
+//   level 0 = Ground floor — portico, sit-out with thinnais, side veranda, living, pooja, dining, kitchen, bedroom 1 + bath, bedroom 2,
 //             common bath, the inside stair; the kitchen yard and the laundry court; the farm and its outbuildings
-//   level 1 = Terrace      — stair cabin, service room (water tanks on its roof), open terrace
+//   level 1 = First floor  — the master suite: bedroom, bay window, walk-in wardrobe, master bath, work space, lounge, landing, balcony
+//   level 2 = Terrace      — stair cabin, service room (the tank and the solar water heater on its roof), open terrace with solar panels
 // Read by viewer/app.js (the shared 3D viewer), services.js and check-plan.mjs.
 //
 // Units: feet. Plan coords: X runs south→north, Y runs west→east. The main door faces EAST. Room rects are wall
@@ -33,15 +36,16 @@ export const GATE = { a: 36, b: 52 };       // the main gate on the east wall, 1
 export const BLOCK = [0, 0, 28, 34];       // the house, wall centre-lines
 export const LEVELS = [
   { id: 0, name: 'Ground floor', short: 'Ground', key: 'g', ffl: FFL, block: PLOT },
-  { id: 1, name: 'Terrace', short: 'Terrace', key: 't', ffl: FFL + WALL_H + SLAB, block: BLOCK },
+  { id: 1, name: 'First floor', short: 'First', key: 'f', ffl: FFL + WALL_H + SLAB, block: [0, 0, 31, 46] },   // with the bay and the balcony
+  { id: 2, name: 'Terrace', short: 'Terrace', key: 't', ffl: FFL + 2 * (WALL_H + SLAB), block: [0, 0, 31, 34] },
 ];
-export const ROOF_LEVEL = 1;               // the viewer roofs the indoor rooms from this level up (stair cabin, service room)
+export const ROOF_LEVEL = 2;               // the viewer roofs the indoor rooms from this level up (stair cabin, service room)
 export const COURTS = {};
 
 // +X = North, -X = South, +Y = East, -Y = West (east-facing plan)
 export const DIR = { '+x': 'North', '-x': 'South', '+y': 'East', '-y': 'West' };
 
-export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Bedrooms', 'Circulation', 'Terrace', 'Garden', 'Farm', 'Outbuildings'];
+export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Bedrooms', 'Master Suite', 'Circulation', 'Terrace', 'Garden', 'Farm', 'Outbuildings'];
 
 // Lime-white walls with a Chettinad-blue band, blue doors and window frames, red-oxide floors.
 const BLUE = 0x1f4f9c;
@@ -51,12 +55,13 @@ export const THEME = {
     woodDark: 0x5b3a1f, woodMid: 0x8a5a2b, woodLight: 0xc49a6c, cabinet: 0xf3efe6, brass: 0xc9a14a, brassIn: 0xc9a14a,
     leaf: 0x4e7d3c, palmLeaf: 0x6a9a48, trunk: 0x6b4c31, pot: 0xa5532e, soil: 0x6b4a32, tile: 0xb4552f,
   },
-  floors: { oxide: 0xb5453a, wet: 0xe4effc, tile: 0xf3efe6, stone: 0xfff1dc, paver: 0xf5c79a, roof: 0xf0a58a, pebble: 0xe8dcc4, lawn: 0x9fd47a },
+  floors: { oxide: 0xb5453a, wet: 0xe4effc, tile: 0xf3efe6, stone: 0xfff1dc, paver: 0xf5c79a, roof: 0xf0a58a, pebble: 0xe8dcc4, lawn: 0x9fd47a, wood: 0xc8935a, deck: 0xb07a4f },
   dado: { h: 3, color: BLUE },
 };
 
-// Dog-legged stair inside the house on the south side (see stairPlan): 20 risers of 6.6", 9 treads of 10" a flight.
-export const STAIR = { rooms: ['stairs'], riser: 0.55, treads: 9, tread: 10 / 12 };
+// Dog-legged stair inside the house on the south side (see stairPlan): 20 risers of 6.6", 9 treads of 10" a flight, the
+// same stair again from the first floor up to the terrace.
+export const STAIR = { rooms: ['stairs', 'stair_upper'], riser: 0.55, treads: 9, tread: 10 / 12 };
 
 export const ROOMS = [
   // ═══════════════════════════ GROUND FLOOR ═══════════════════════════════
@@ -78,7 +83,7 @@ export const ROOMS = [
   { id: 'living', name: 'Living', local: 'வரவேற்பறை', level: 0, group: 'Living', floor: 'oxide',
     rects: [[11, 22, 24, 34], [24, 22, 28, 29.5]], label: [17.5, 27.5],
     notes: ['The room you enter from the sit-out; open to the dining behind it, so the two read as one hall',
-      'Windows east and north for the morning light; empty by design, a mat and a TV point on the south wall for later'] },
+      'Windows east and north for the morning light; a sofa facing the TV on the kitchen wall, a rug and a coffee table, an AC'] },
   { id: 'pooja', name: 'Pooja', local: 'பூஜை', level: 0, group: 'Living', floor: 'athangudi',
     rects: [[24, 29.5, 28, 34]], label: [26, 31.8], labelScale: 0.6,
     notes: ['North-east corner (Ishanya), off the living room; a granite shelf on the east wall, facing west',
@@ -86,11 +91,12 @@ export const ROOMS = [
   { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'oxide',
     rects: [[8, 12, 28, 22], [8, 22, 11, 26]], label: [18, 17],
     notes: ['The middle of the house: both bedrooms, the common bath and the stair open off it',
-      'The nook by the stair leads to the kitchen; a north window over where the table will go'] },
+      'The nook by the stair leads to the kitchen; a six-seat table under the north window, a sideboard'] },
   { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'tile',
     rects: [[0, 26, 11, 34]], label: [5.5, 30.4],
-    notes: ['South-east corner (Agni, Vastu): a granite counter along the east wall with a short return on the south, the steel sink under the east window',
-      'One door only, the arch from the dining nook; the kitchen yard is reached by the side veranda. No appliances drawn, only their points'] },
+    notes: ['South-east corner (Agni, Vastu): a modular kitchen, granite counter along the east wall with a short return on the south, the steel sink under the east window',
+      'The LPG hob under a chimney and the biogas hob, wall cabinets, a fridge, a microwave, a dishwasher under the counter, an RO purifier, mixie and wet grinder',
+      'One door only, the arch from the dining nook; the kitchen yard is reached by the side veranda'] },
   { id: 'kitchen_yard', name: 'Kitchen Utility Yard', local: 'பாத்திரம் கழுவும் இடம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'wet',
     rects: [[-13.6, 18, -5, 34]], label: [-9.6, 22.5], labelRot: 90, labelScale: 0.6,
     notes: ['The Compact Duplex Lite\'s kitchen yard, beside the side veranda: three steps down from the veranda, no door into the kitchen',
@@ -106,12 +112,13 @@ export const ROOMS = [
   { id: 'stairs', name: 'Staircase', local: 'மாடிப்படி', level: 0, group: 'Circulation', floor: 'oxide',
     rects: [[0, 12, 8, 26]], label: [2.2, 19], labelRot: 90, labelScale: 0.45, labelW: 5,
     notes: ['Inside the house on the south side (Yama zone, where Vastu wants the stair)',
-      'Dog-legged: up east from the dining, a landing on the kitchen wall, back west to the terrace',
+      'Dog-legged: up east from the dining, a landing on the kitchen wall, back west to the first floor, and the same again to the terrace',
       'A shelf under the top flight for the gas spare and the tool box'] },
-  { id: 'master_bed', name: 'Master Bedroom', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'oxide',
+  { id: 'master_bed', name: 'Bedroom 1', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'oxide',
     rects: [[0, 0, 12, 12]], label: [6, 6.6],
-    notes: ['South-west (Nairutya, Vastu): head to the south wall', 'Windows west and south behind grills and mesh; empty, with an AC point and a conduit for later'] },
-  { id: 'master_bath', name: 'Master Bath', level: 0, group: 'Bedrooms', floor: 'wet',
+    notes: ['South-west (Nairutya, Vastu): head to the south wall; the master suite is upstairs now, so this is the ground-floor bedroom',
+      'Windows west and south behind grills and mesh; a queen bed, a wardrobe, an AC'] },
+  { id: 'master_bath', name: 'Bath 1', level: 0, group: 'Bedrooms', floor: 'wet',
     rects: [[12, 0, 18.5, 6]], label: [14.6, 4.2], labelScale: 0.5,
     notes: ['Shower, WC and basin; high west window', 'Back to back with the common bath: one wet wall, one soil stack'] },
   { id: 'common_bath', name: 'Common Bath', level: 0, group: 'Bedrooms', floor: 'wet',
@@ -119,21 +126,56 @@ export const ROOMS = [
     notes: ['Off the dining, for guests', 'No outer wall: an exhaust fan ducted up through the roof slab to a cowl on the terrace'] },
   { id: 'bed2', name: 'Bedroom 2', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'oxide',
     rects: [[18.5, 0, 28, 12]], label: [23.2, 6.6],
-    notes: ['North-west (Vayavya): for parents or guests', 'Windows west and north; empty, with an AC point for later'] },
+    notes: ['North-west (Vayavya): for parents or guests', 'Windows west and north; a queen bed, a wardrobe, an AC'] },
+
+  // ═══════════════════════════ FIRST FLOOR: THE MASTER SUITE ═══════════════════════════════
+  { id: 'master_suite', name: 'Master Bedroom', local: 'படுக்கை அறை', level: 1, group: 'Master Suite', floor: 'wood',
+    rects: [[14, 12, 28, 34]], label: [24, 28.6],
+    notes: ['14\' × 22\' over the dining and the living: a king bed with its head to the south wall (Vastu), the TV on the north wall, an AC',
+      'A bay window on the north wall with a cushioned seat; French doors east onto the balcony over the portico',
+      'The walk-in wardrobe is the only way to the bath, so the wardrobe sits between the bedroom and the bathroom'] },
+  { id: 'bay', name: 'Bay Window', level: 1, group: 'Master Suite', floor: 'wood',
+    rects: [[28, 24.5, 31, 33.5]], label: [29.4, 26.4], labelRot: 90, labelScale: 0.4, labelW: 5,
+    notes: ['Out 3\' from the north wall, glass on three sides: a window seat for reading in the soft north light'] },
+  { id: 'walkin', name: 'Walk-in Wardrobe', level: 1, group: 'Master Suite', floor: 'wood',
+    rects: [[20, 0, 28, 12]], label: [24, 6.2], labelScale: 0.55,
+    notes: ['Between the bedroom and the bath: full-height wardrobes on two walls, a full-length mirror and a dressing console',
+      'A high west window for light; over bedroom 2'] },
+  { id: 'suite_bath', name: 'Master Bath', level: 1, group: 'Master Suite', floor: 'wet',
+    rects: [[12, 0, 20, 12]], label: [16.4, 6.6], labelScale: 0.55,
+    notes: ['Double vanity, a glass shower, a bathtub, the WC; reached through the walk-in wardrobe',
+      'Over the two ground baths, on the same soil stack; solar hot water with a geyser for cloudy days'] },
+  { id: 'study', name: 'Work Space', level: 1, group: 'Master Suite', floor: 'wood',
+    rects: [[0, 0, 12, 12]], label: [6, 7.6],
+    notes: ['Over bedroom 1, its own door off the landing: a desk under the west window, a bookshelf, a printer, a reading chair, an AC'] },
+  { id: 'stair_upper', name: 'Staircase', local: 'மாடிப்படி', level: 1, group: 'Circulation', floor: 'oxide',
+    rects: [[0, 12, 8, 26]], floorRects: [[0, 12, 8, 15.25]], label: [2.2, 19], labelRot: 90, labelScale: 0.45, labelW: 5,
+    notes: ['The stair arrives on a landing over its foot and carries on up to the terrace'] },
+  { id: 'landing', name: 'Landing', level: 1, group: 'Circulation', floor: 'wood',
+    rects: [[8, 12, 14, 26]], label: [11, 19.6], labelRot: 90, labelScale: 0.45, labelW: 5,
+    notes: ['Open to the suite lounge; doors to the master bedroom and the work space'] },
+  { id: 'lounge', name: 'Suite Lounge', level: 1, group: 'Master Suite', floor: 'wood',
+    rects: [[0, 26, 14, 34]], label: [10.4, 28.2], labelScale: 0.6,
+    notes: ['Over the kitchen: a sofa facing a TV, and a tea and coffee counter with a sink under the south window',
+      'A door out to the balcony'] },
+  { id: 'balcony', name: 'Balcony', local: 'மாடம்', level: 1, group: 'Master Suite', outdoor: true, floor: 'deck',
+    rects: [[10, 34, 26, 46]], label: [18, 44.2], labelW: 5,
+    notes: ['16\' × 12\' on the portico\'s roof, facing east for the morning sun', 'A timber pergola, two chairs and a small table, plants; 3\'-6" parapet'] },
 
   // ═══════════════════════════ TERRACE ═══════════════════════════════
-  { id: 'stair_roof', name: 'Stair Cabin', level: 1, group: 'Terrace', floor: 'oxide',
+  { id: 'stair_roof', name: 'Stair Cabin', level: 2, group: 'Terrace', floor: 'oxide',
     rects: [[0, 12, 8, 26]], floorRects: [[0, 12, 8, 15.25]], label: [2.2, 19], labelRot: 90, labelScale: 0.42, labelW: 5,
     notes: ['Head-room over the stair (mumty); the stair arrives on a landing over its foot',
       'Doors into the service room and out onto the terrace, both lockable'] },
-  { id: 'service_room', name: 'Service Room', level: 1, group: 'Terrace', floor: 'wet',
+  { id: 'service_room', name: 'Service Room', level: 2, group: 'Terrace', floor: 'wet',
     rects: [[0, 0, 12, 12]], label: [6, 6.6],
-    notes: ['Closed room over the master bedroom: washing machine point, a sink, drying lines for rainy days, storage shelves',
-      'Its roof carries the 1,500 L water tank and the space for a solar heater later (south-west, Vastu); steel ladder up from the terrace',
+    notes: ['Closed room over the work space: the washing machine, a sink, drying lines for rainy days, storage shelves; the solar inverter and its battery',
+      'Its roof carries the 1,500 L water tank and the 200 L solar water heater (south-west, Vastu); steel ladder up from the terrace',
       'Jali windows south and west, so wet clothes dry with the door locked'] },
-  { id: 'terrace', name: 'Open Terrace', level: 1, group: 'Terrace', outdoor: true, floor: 'roof',
-    rects: [[12, 0, 28, 12], [8, 12, 28, 34], [0, 26, 8, 34]], label: [18, 22],
-    notes: ['Weathering tiles on the roof slab, falling to four rain-water outlets', 'Drying lines in the sun; 3\'-6" parapet all round'] },
+  { id: 'terrace', name: 'Open Terrace', level: 2, group: 'Terrace', outdoor: true, floor: 'roof',
+    rects: [[12, 0, 28, 12], [8, 12, 28, 34], [0, 26, 8, 34], [28, 24.5, 31, 33.5]], label: [14, 20],
+    notes: ['Weathering tiles on the roof slab, falling to four rain-water outlets; 3\'-6" parapet all round',
+      'About 5 kW of solar panels in three rows tilted south, clear of the cabin\'s shadow; the AC outdoor units; drying lines'] },
 ];
 
 // ═══════════════════════════ THE FARM AND ITS OUTBUILDINGS (FARM-PLAN.md) ═══════════════════════════
@@ -237,9 +279,9 @@ export const PALMS = [[-15.5, -14, 30, 0.10], [-16, 20, 28, -0.08], [-15.5, 52, 
 export const HEDGES = [{ name: 'Ixora hedge', local: 'இட்லிப்பூ', x: 9, y: 58, len: 12 }];
 
 export const BEAMS = [];
-export const OPEN = [['living', 'dining']];   // one hall: no wall between the living and the dining
+export const OPEN = [['living', 'dining'], ['landing', 'lounge'], ['master_suite', 'bay']];   // one hall; the landing open to the lounge; the bay open to the bedroom
 export const GLASS = [];
-export const LINKS = [['stairs', 'stair_roof']];
+export const LINKS = [['stairs', 'stair_upper'], ['stair_upper', 'stair_roof']];
 export const RAILS = [];
 export const EXTRA_COLUMNS = [];
 
@@ -253,8 +295,17 @@ export const DOORS = [
   { level: 0, x: 12, y: 4.45, w: 2.5, type: 'single', into: 'master_bed', hinge: 'a' },     // bath doors open outward
   { level: 0, x: 14.5, y: 12, w: 2.5, type: 'single', into: 'dining', hinge: 'a' },
   { level: 0, x: 22, y: 12, w: 3, type: 'single', into: 'bed2', hinge: 'b' },
-  { level: 1, x: 4, y: 12, w: 3, type: 'single', into: 'service_room', hinge: 'a', name: 'Service room door' },
-  { level: 1, x: 8, y: 13.75, w: 2.75, type: 'single', into: 'stair_roof', hinge: 'a', name: 'Terrace door' },
+  // first floor: the master suite
+  { level: 1, x: 8, y: 13.75, w: 2.75, type: 'arch' },                                  // stair landing → landing
+  { level: 1, x: 10, y: 12, w: 3, type: 'single', into: 'study', hinge: 'a', name: 'Work space door' },
+  { level: 1, x: 14, y: 24.25, w: 3, type: 'single', into: 'master_suite', hinge: 'b', name: 'Master bedroom door' },
+  { level: 1, x: 24, y: 12, w: 3, type: 'arch' },                                       // bedroom → walk-in wardrobe
+  { level: 1, x: 20, y: 9, w: 2.5, type: 'single', into: 'suite_bath', hinge: 'a' },    // walk-in wardrobe → bath
+  { level: 1, x: 21, y: 34, w: 6, type: 'slide', name: 'Balcony doors' },
+  { level: 1, x: 12, y: 34, w: 3, type: 'single', into: 'lounge', hinge: 'b' },
+  // terrace
+  { level: 2, x: 4, y: 12, w: 3, type: 'single', into: 'service_room', hinge: 'a', name: 'Service room door' },
+  { level: 2, x: 8, y: 13.75, w: 2.75, type: 'single', into: 'stair_roof', hinge: 'a', name: 'Terrace door' },
   // the farm's closed rooms
   { level: 0, x: 71, y: -14, w: 3.5, type: 'single', into: 'feed_store', hinge: 'a', name: 'Feed store door' },
   { level: 0, x: -6, y: 88.5, w: 3, type: 'single', into: 'worker_room', hinge: 'a', name: 'Worker\'s door' },
@@ -279,9 +330,20 @@ export const WINDOWS = [
   { level: 0, x: 26, y: 34, w: 1.5, sill: 4.5, head: 7 },    // pooja, east, high
   { level: 0, x: 5.5, y: 34, w: 4, sill: 3.5, head: 7 },     // kitchen, east, over the counter
   { level: 0, x: 0, y: 31.5, w: 3, sill: 3.5, head: 7 },     // kitchen, south, over the sink
-  { level: 1, x: 0, y: 6, w: 4, sill: 3, head: 7, jali: true },   // service room, south
-  { level: 1, x: 6, y: 0, w: 4, sill: 3, head: 7, jali: true },   // service room, west
-  { level: 1, x: 0, y: 20.5, w: 2.5, sill: 4, head: 7 },     // stair cabin, south
+  { level: 1, x: 6, y: 0, w: 4, sill: 3, head: 7 },          // work space, west, over the desk
+  { level: 1, x: 0, y: 6, w: 3, sill: 3, head: 7 },          // work space, south
+  { level: 1, x: 15.5, y: 0, w: 2, sill: 5, head: 7 },       // master bath, west, high
+  { level: 1, x: 24, y: 0, w: 3, sill: 4.5, head: 7 },       // walk-in wardrobe, west, high
+  { level: 1, x: 28, y: 13.4, w: 2, sill: 3, head: 7 },      // master bedroom, north, beside the TV
+  { level: 1, x: 31, y: 29, w: 7, sill: 1.5, head: 7.5 },    // bay, north
+  { level: 1, x: 29.5, y: 24.5, w: 1.5, sill: 1.5, head: 7.5 },   // bay, west side
+  { level: 1, x: 29.5, y: 33.5, w: 1.5, sill: 1.5, head: 7.5 },   // bay, east side
+  { level: 1, x: 0, y: 29, w: 4, sill: 4, head: 7 },         // lounge, south, over the tea counter
+  { level: 1, x: 5, y: 34, w: 4, sill: 3, head: 7 },         // lounge, east
+  { level: 1, x: 0, y: 24.2, w: 2.5, sill: 4.5, head: 7.5 }, // stair, south, at the landing
+  { level: 2, x: 0, y: 6, w: 4, sill: 3, head: 7, jali: true },   // service room, south
+  { level: 2, x: 6, y: 0, w: 4, sill: 3, head: 7, jali: true },   // service room, west
+  { level: 2, x: 0, y: 20.5, w: 2.5, sill: 4, head: 7 },     // stair cabin, south
   { level: 0, x: 85, y: -14, w: 4, sill: 5, head: 8, jali: true },   // feed store, north, high
   { level: 0, x: -6, y: 92.5, w: 3, sill: 3, head: 7 },      // worker's room, north
   { level: 0, x: -12, y: 82, w: 3, sill: 3, head: 7 },       // worker's room, west
@@ -294,7 +356,8 @@ export const WINDOWS = [
 
 export const TAGS = [
   { level: 0, room: 'stairs', text: 'UP', x: 6, y: 14 },
-  { level: 1, room: 'stair_roof', text: 'DN', x: 6, y: 13.6 },
+  { level: 1, room: 'stair_upper', text: 'UP', x: 6, y: 16.6 }, { level: 1, room: 'stair_upper', text: 'DN', x: 2, y: 16.6 },
+  { level: 2, room: 'stair_roof', text: 'DN', x: 6, y: 13.6 },
   ...[['MAIN GATE', 44, 112.4], ['FORECOURT', 22, 56], ['ORCHARD', 6, 86], ['NORTH LAWN', 37, 40]].map(([text, x, y]) => ({ level: 0, text, x, y, ground: true })),
   ...[['FARM TRACK', 51, 30], ['RECHARGE PIT', 34, 28], ['GREASE TRAP', -7.5, 38.6], ['BANANA PIT', -14.5, 43.6], ['SEPTIC TANK', 12, -17.6],
     ['SOAK PIT', 22, -25.6], ['SOAK TRENCH', 2, -20.6], ['BIOGAS 1 m³', 51, -26.4], ['SUMP 10,000 L', 66, 88.8], ['BOREWELL (NE)', 77.5, 101.6],
@@ -425,26 +488,139 @@ const OUTSIDE = [
   ...HEDGES.map(h => yard({ t: 'hedge', x: h.x, y: h.y, len: h.len, rot: 90 })),
 ];
 
-// Only what is built in: no furniture, appliances or decoration. (rot 0: back to -y, 90: back to -x, 180: back to +y,
-// 270: back to +x.)
+// Furniture: built-ins first, then each room's furniture, appliances and household items. (rot 0: back to -y, 90: back to
+// -x, 180: back to +y, 270: back to +x.) Wall-hung pieces have their back at z = -depth / 2; small things people live
+// with are flagged `lived`, so the viewer's Household switch can hide them.
+const L0 = o => ({ level: 0, ...o }), L1 = o => ({ level: 1, ...o }), L2 = o => ({ level: 2, ...o });
+const lived = o => ({ lived: true, ...o });
 export const FURNITURE = [
-  // kitchen: granite counter on the east wall (sink under the window, hob space at the north end), a short return south
-  { level: 0, t: 'counter', x: 5.56, y: 32.625, len: 10.375, sink: [-0.1], hob: [3.2], rot: 180 },
-  { level: 0, t: 'counter', x: 1.375, y: 30.44, len: 2.375, rot: 90 },
-  // pooja shelf
-  { level: 0, t: 'altar', x: 25.94, y: 32.5, w: 3.2, rot: 180 },
-  // master bath: shower in the west corner, WC on the north wall, basin on the east wall
-  { level: 0, t: 'shower', x: 16.95, y: 1.875, w: 2.6, d: 3, glass: ['front'], rot: 0 },
-  { level: 0, t: 'wc', x: 17.075, y: 4.6, rot: 270 },
-  { level: 0, t: 'basinCounter', x: 13.15, y: 1.225, w: 1.8, rot: 0 },
+  // ══ Ground floor ══
+  // kitchen: a modular kitchen. Granite counter on the east wall (the LPG hob at the south end under the chimney, the sink
+  // under the window, the biogas hob at the north end), a short return on the south wall; wall cabinets, the fridge on the
+  // stair wall, a dishwasher under the counter, a microwave, an RO purifier, the mixie and the wet grinder
+  L0({ t: 'counter', x: 5.56, y: 32.625, len: 10.375, sink: [-0.1], hob: [3.2, -3.2], rot: 180 }),
+  L0({ t: 'counter', x: 1.375, y: 30.44, len: 2.375, rot: 90 }),
+  L0({ t: 'chimney', x: 2.36, y: 33.45, rot: 180 }),
+  L0({ t: 'wallCabinet', x: 9.3, y: 33.075, len: 2.8, rot: 180 }),
+  L0({ t: 'wallCabinet', x: 0.925, y: 29.6, len: 2.4, rot: 90 }),
+  L0({ t: 'fridge', x: 6.4, y: 27.6 }),
+  L0({ t: 'dishwasher', x: 7.2, y: 31.55, rot: 180 }),
+  L0({ t: 'microwave', x: 10.0, y: 32.95, lift: 2.94, rot: 180 }),
+  L0({ t: 'roPurifier', x: 4.0, y: 33.4, rot: 180 }),
+  lived(L0({ t: 'wetGrinder', x: 1.3, y: 29.9, lift: 2.94 })), lived(L0({ t: 'mixie', x: 1.3, y: 31.0, lift: 2.94 })),
+  lived(L0({ t: 'pressureCooker', x: 2.2, y: 32.6, lift: 2.96 })), lived(L0({ t: 'kadai', x: 8.8, y: 32.6, lift: 2.96 })),
+  lived(L0({ t: 'kettle', x: 4.0, y: 32.9, lift: 2.94 })), lived(L0({ t: 'dishRack', x: 7.2, y: 32.85, lift: 2.94, rot: 180 })),
+  lived(L0({ t: 'spiceRack', x: 3.6, y: 33.4, w: 1.6, y0: 4.5, rot: 180 })),
+  lived(L0({ t: 'trashBins', x: 3.2, y: 26.8 })), lived(L0({ t: 'riceDrum', x: 9.9, y: 28.6 })),
+  L0({ t: 'fireExtinguisher', x: 10.35, y: 30.6, rot: 270 }), L0({ t: 'gasDetector', x: 0.44, y: 32.0, rot: 90 }),
+  L0({ t: 'smokeDetector', x: 5.5, y: 29.5 }),
+  // pooja shelf and the brass lamp
+  L0({ t: 'altar', x: 25.94, y: 32.5, w: 3.2, rot: 180 }),
+  lived(L0({ t: 'nilavilakku', x: 27.2, y: 31.2 })),
+  // living: a sofa facing the TV on the kitchen wall, a coffee table on a rug, an AC, a fan; the shoe rack by the door
+  L0({ t: 'tvUnit', x: 11.95, y: 27.4, w: 5, soundbar: true, rot: 90 }),
+  L0({ t: 'sofa', x: 21.8, y: 27.4, w: 7, rot: 270 }),
+  L0({ t: 'rug', x: 17.6, y: 27.4, w: 5, d: 7.5 }),
+  L0({ t: 'coffeeTable', x: 17.6, y: 27.4, w: 3.6, d: 1.8, rot: 90 }),
+  L0({ t: 'armchair', x: 17.6, y: 23.4, rot: 0 }),
+  L0({ t: 'acIndoor', x: 11.6, y: 31.6, rot: 90 }), L0({ t: 'ceilingFan', x: 17.6, y: 27.4 }),
+  lived(L0({ t: 'floorLamp', x: 23.2, y: 32.6 })), lived(L0({ t: 'plant', x: 23.0, y: 23.0, s: 0.9 })),
+  lived(L0({ t: 'setTopBox', x: 11.95, y: 25.6, lift: 1.7, rot: 90 })), lived(L0({ t: 'router', x: 11.95, y: 29.2, lift: 1.7, rot: 90 })),
+  lived(L0({ t: 'wallClock', x: 23.62, y: 31.8, rot: 270 })),
+  L0({ t: 'doorPhone', x: 19.0, y: 33.55, rot: 180 }), L0({ t: 'smokeDetector', x: 20, y: 31 }),
+  // dining: a six-seat table under the north window, a sideboard, the water dispenser, a fan, Wi-Fi on the ceiling
+  L0({ t: 'diningTable', x: 19.5, y: 17.2, len: 6.5, wid: 3.4 }),
+  L0({ t: 'sideboard', x: 26.875, y: 20.4, w: 2.6, rot: 270 }),
+  lived(L0({ t: 'waterCan', x: 26.9, y: 13.2 })), lived(L0({ t: 'tableSet', x: 19.5, y: 17.2, lift: 2.46 })),
+  L0({ t: 'ceilingFan', x: 19.5, y: 17.2 }), L0({ t: 'wifiAP', x: 14.5, y: 17.5 }),
+  // bedroom 1 (ground): a queen bed with its head to the south wall (its bedside tables come with it), a wardrobe, an AC
+  L0({ t: 'bed', x: 3.6, y: 6, w: 6, l: 6.5, rot: 90 }),
+  L0({ t: 'wardrobe', x: 9.95, y: 1.375, len: 3.3 }),
+  L0({ t: 'acIndoor', x: 0.75, y: 6, rot: 90 }), L0({ t: 'ceilingFan', x: 6, y: 6 }),
+  lived(L0({ t: 'laundryBasket', x: 11.0, y: 8.5 })), L0({ t: 'smokeDetector', x: 8, y: 6 }),
+  // bedroom 2 (ground): the same, the wardrobe on the dining wall
+  L0({ t: 'bed', x: 22.0, y: 6.5, w: 6, l: 6.5, rot: 90 }),
+  L0({ t: 'wardrobe', x: 25.75, y: 10.75, len: 3.5, rot: 180 }),
+  L0({ t: 'acIndoor', x: 27.25, y: 6, rot: 270 }), L0({ t: 'ceilingFan', x: 23.2, y: 6.5 }),
+  lived(L0({ t: 'laundryBasket', x: 27.0, y: 1.2 })),
+  // bath 1: shower in the west corner, WC on the north wall, basin on the west wall, a geyser
+  L0({ t: 'shower', x: 16.95, y: 1.875, w: 2.6, d: 3, glass: ['front'], rot: 0 }),
+  L0({ t: 'wc', x: 17.075, y: 4.6, rot: 270 }),
+  L0({ t: 'basinCounter', x: 13.15, y: 1.225, w: 1.8, rot: 0 }),
+  L0({ t: 'geyser', x: 12.85, y: 5.0, rot: 90 }), lived(L0({ t: 'towelRail', x: 13.6, y: 5.85, w: 1.6, rot: 180 })),
   // common bath: the same against the shared wall
-  { level: 0, t: 'shower', x: 16.95, y: 7.5, w: 2.6, d: 2.5, glass: ['front'], rot: 0 },
-  { level: 0, t: 'wc', x: 17.075, y: 10.0, rot: 270 },
-  { level: 0, t: 'basinCounter', x: 13.1, y: 9.5, w: 1.8, rot: 90 },
-  // terrace: the tank stand on the service room's roof is drawn by the services model; a sink in the service room
-  { level: 1, t: 'counter', x: 10.625, y: 2.6, len: 3, sink: [0], rot: 270 },
-  // a doormat at the main door
-  { level: 0, t: 'doormat', x: 16.5, y: 34.9 },
+  L0({ t: 'shower', x: 16.95, y: 7.5, w: 2.6, d: 2.5, glass: ['front'], rot: 0 }),
+  L0({ t: 'wc', x: 17.075, y: 10.0, rot: 270 }),
+  L0({ t: 'basinCounter', x: 13.1, y: 9.5, w: 1.8, rot: 90 }),
+  L0({ t: 'geyser', x: 12.85, y: 7.0, rot: 90 }),
+  // the main door: a doormat, a video doorbell and a smart lock; CCTV on the house corners
+  L0({ t: 'doormat', x: 16.5, y: 34.9 }),
+  L0({ t: 'videoDoorbell', x: 18.7, y: 34.44 }), L0({ t: 'smartLock', x: 15.0, y: 34.2 }),
+  ...[[0.2, 34.6, 0], [27.8, 34.6, 0], [0.2, -0.6, 180], [27.8, -0.6, 180]].map(([x, y, rot]) => L0({ t: 'cctv', x, y, rot })),
+
+  // ══ First floor: the master suite ══
+  // master bedroom: a king bed with its head to the south wall, the TV on the north wall, a rug, an AC, a fan, a reading
+  // corner by the balcony doors
+  L1({ t: 'bed', x: 17.875, y: 17.5, w: 6.5, l: 7.25, rot: 90 }),
+  L1({ t: 'rug', x: 20.6, y: 17.5, w: 6, d: 9 }),
+  L1({ t: 'tvUnit', x: 26.875, y: 17.75, w: 4.5, rot: 270 }),
+  L1({ t: 'acIndoor', x: 14.6, y: 17.5, rot: 90 }), L1({ t: 'ceilingFan', x: 21, y: 24 }),
+  L1({ t: 'armchair', x: 25.6, y: 31.6, rot: 225 }), lived(L1({ t: 'sideTable', x: 26.6, y: 29.3 })),
+  lived(L1({ t: 'floorLamp', x: 26.9, y: 33.0 })), L1({ t: 'smokeDetector', x: 21, y: 20 }),
+  // bay window: a cushioned seat across it
+  L1({ t: 'windowSeat', x: 29.625, y: 29, w: 8, rot: 270 }),
+  // walk-in wardrobe: full-height wardrobes on the north and south walls, a full-length mirror and a console by the arch
+  L1({ t: 'wardrobe', x: 26.625, y: 5.75, len: 10.5, rot: 270 }),
+  L1({ t: 'wardrobe', x: 21.25, y: 3.75, len: 6.5, rot: 90 }),
+  L1({ t: 'console', x: 21.2, y: 11.15, w: 1.8, rot: 180 }), L1({ t: 'mirror', x: 26.5, y: 11.69, w: 1.8, rot: 180 }),
+  lived(L1({ t: 'laundryBasket', x: 23.2, y: 1.1 })),
+  // master bath: the WC and a glass shower on the west wall, the tub on the south wall, a double vanity on the east wall
+  L1({ t: 'wc', x: 13.5, y: 1.55, rot: 0 }),
+  L1({ t: 'shower', x: 18.125, y: 2.125, w: 3.25, d: 3.5, glass: ['left', 'front'], rot: 0 }),
+  L1({ t: 'tub', x: 13.75, y: 6.0, rot: 90 }),
+  L1({ t: 'vanity', x: 15.2, y: 10.825, w: 4.3, rot: 180 }),
+  L1({ t: 'geyser', x: 19.15, y: 5.0, rot: 270 }), lived(L1({ t: 'towelRail', x: 19.7, y: 6.6, w: 1.6, rot: 270 })),
+  // work space: a desk under the west window, a bookshelf, a printer, a reading chair, an AC
+  L1({ t: 'desk', x: 6, y: 1.475, w: 5 }),
+  L1({ t: 'bookshelf', x: 1.075, y: 9.7, w: 3.5, rot: 90 }),
+  L1({ t: 'printer', x: 10.6, y: 1.125 }),
+  L1({ t: 'armchair', x: 9.8, y: 7.4, rot: 270 }), lived(L1({ t: 'floorLamp', x: 11.1, y: 9.4 })),
+  L1({ t: 'acIndoor', x: 0.75, y: 6, rot: 90 }), L1({ t: 'ceilingFan', x: 6, y: 7 }),
+  // landing: a console and a plant
+  L1({ t: 'console', x: 13.15, y: 18.6, w: 4, rot: 270 }), lived(L1({ t: 'plant', x: 13.0, y: 13.4, s: 0.8 })),
+  // suite lounge: a tea and coffee counter with a sink under the south window, a sofa facing the TV on the stair wall
+  L1({ t: 'counter', x: 1.375, y: 29.0, len: 4.5, sink: [0], rot: 90 }),
+  lived(L1({ t: 'kettle', x: 1.3, y: 27.3, lift: 2.94 })), lived(L1({ t: 'coffeeMaker', x: 1.3, y: 30.8, lift: 2.94, rot: 90 })),
+  L1({ t: 'tvUnit', x: 5.8, y: 27.0, w: 4.5 }),
+  L1({ t: 'sofa', x: 6.4, y: 31.95, w: 6, rot: 180 }),
+  L1({ t: 'coffeeTable', x: 6.4, y: 29.3, w: 3.4, d: 1.4 }),
+  L1({ t: 'wifiAP', x: 7, y: 30 }), L1({ t: 'smokeDetector', x: 11, y: 30 }), L1({ t: 'ceilingFan', x: 6.4, y: 30 }),
+  lived(L1({ t: 'plant', x: 13.1, y: 27.0, s: 0.8 })),
+  // balcony on the portico's roof: a pergola, a small table and two chairs, plants along the parapet
+  L1({ t: 'pergola', x: 18, y: 40.5, w: 14, d: 10.5 }),
+  L1({ t: 'roundTable', x: 18, y: 40.5, r: 1.3 }),
+  L1({ t: 'armchair', x: 15.8, y: 40.5, rot: 90 }), L1({ t: 'armchair', x: 20.2, y: 40.5, rot: 270 }),
+  L1({ t: 'planter', x: 18, y: 45.0, len: 10 }),
+  lived(L1({ t: 'plant', x: 11.0, y: 35.2, s: 0.9 })), lived(L1({ t: 'plant', x: 25.0, y: 35.2, s: 0.9 })),
+
+  // ══ Terrace ══
+  // service room: the washing machine, a sink, drying lines, shelves; the solar inverter and its battery
+  L2({ t: 'counter', x: 10.625, y: 2.6, len: 3, sink: [0], rot: 270 }),
+  L2({ t: 'washer', x: 10.6, y: 5.6, rot: 270 }),
+  L2({ t: 'dryingLines', x: 5.5, y: 8.5, w: 7 }),
+  L2({ t: 'racks', x: 1.2, y: 9.2, len: 4, rot: 90 }),
+  L2({ t: 'inverter', x: 1.0, y: 2.6, rot: 90 }), L2({ t: 'batteryBank', x: 1.0, y: 4.6, rot: 90 }),
+  // on the service room's roof: the 200 L solar water heater beside the tank (the tank is drawn by the services model)
+  L2({ t: 'solarHeater', x: 8.4, y: 8.0, rot: 270, lift: WALL_H + 0.6 }),
+  L2({ t: 'ladder', x: 11.6, y: 12.45, h: WALL_H + 1.8 }),
+  // about 5 kW of panels: three rows tilted south, clear of the cabin's shadow
+  ...[[17.2, 26, 11], [24.4, 22, 11], [24.4, 6, 11]].map(([x, y, len]) => L2({ t: 'solarRow', x, y, len, rot: 270 })),
+  // AC outdoor units for the suite, drying lines in the sun
+  L2({ t: 'acOutdoor', x: 10.6, y: 28.0, rot: 90 }), L2({ t: 'acOutdoor', x: 10.6, y: 31.6, rot: 90 }),
+  L2({ t: 'dryingLines', x: 16, y: 6, w: 6 }),
+  // ground-floor AC outdoor units: on stands by the back wall and on the north wall
+  L0({ t: 'acOutdoor', x: 5.0, y: -1.1, rot: 180, lift: -FFL }), L0({ t: 'acOutdoor', x: 28.95, y: 5.0, rot: 90, lift: -FFL }),
+  L0({ t: 'acOutdoor', x: 28.95, y: 27.6, rot: 90, lift: -FFL }),
   ...OUTSIDE,
 ];
 
@@ -711,9 +887,9 @@ export const SITE = (() => {
     // raised floors: the house, the sit-out, the portico, the side veranda, the feed store, the worker's home, the shop and pump room, the kennel
     plinths: [[-0.375, -0.375, 28.375, 34.375], [12, 34.375, 24, 39], [10, 39, 26, 46], [-5, -0.375, -0.375, 39], [-0.375, 34.375, 12, 39],
       [70.625, -18.375, 85.375, -9.625], [-18.375, 81.625, -5.625, 103.375], [53.625, 99.625, 69.375, 110.375], [25.625, 102.625, 34.375, 110.375]],
-    // steps down [x0, y0, x1, y1, dx, dy]: the portico to the forecourt (full width), the side veranda to the kitchen yard
-    // and at its back end, the outbuildings
-    steps: [[10, 46, 26, 47, 0, 1], [-6, 23.5, -5, 27.5, -1, 0], [-5, -1.375, -0.375, -0.375, 0, -1], [69.625, -15.5, 70.625, -12.5, -1, 0],
+    // steps down [x0, y0, x1, y1, dx, dy]: the portico to the forecourt (full width), the front veranda to the garden path,
+    // the side veranda to the kitchen yard and at its back end, the outbuildings
+    steps: [[10, 46, 26, 47, 0, 1], [-3.5, 39, 2.5, 40, 0, 1], [-6, 23.5, -5, 27.5, -1, 0], [-5, -1.375, -0.375, -0.375, 0, -1], [69.625, -15.5, 70.625, -12.5, -1, 0],
       [54.5, 98.625, 57.5, 99.625, 0, -1], [64.5, 98.625, 67.5, 99.625, 0, -1], [28.5, 101.625, 31.5, 102.625, 0, -1], [-5.625, 87, -4.625, 90, 1, 0]],
     ramps: [],
     // pavers: the forecourt in front of the portico, the drive from the gate, the farm track to the sheds and the passage
@@ -721,7 +897,7 @@ export const SITE = (() => {
     // north lawn and the back strip; a pebble strip round the plinth so rain does not splash the walls
     paving: [
       [10, 46.5, 56, 66.5, 'paver', 0.025], [36, 64, 52, 109.6, 'paver', 0.025], [46, -16, 56, 46.5, 'paver', 0.025], [57, -18, 71, -10, 'paver', 0.025],
-      [-4.6, -11.6, -1.6, -3.4, 'paver', 0.03], [-4.6, -11.6, 1.7, -8.6, 'paver', 0.03],
+      [-4.6, -11.6, -1.6, -3.4, 'paver', 0.03], [-4.6, -11.6, 1.7, -8.6, 'paver', 0.03], [-3.5, 41.6, 2.5, 46.5, 'paver', 0.03], [-3.5, 46.5, 10, 49.5, 'paver', 0.03],
       [-17.6, 46, 36, 109.6, 'lawn'], [28.4, -12, 46, 46.5, 'lawn'], [-17.6, -29.6, 57, -12, 'lawn'], [52, 90, 84.6, 99.6, 'lawn'],
       ...[[-0.375, -1.6, 1.7, -0.4], [26.3, -1.6, 29.6, -0.4], [28.4, -0.4, 29.6, 35.6], [26, 34.4, 29.6, 35.6]].map(pebble),
     ],
@@ -738,16 +914,17 @@ export const SITE = (() => {
       { kind: 'grey', pts: [[-12.45, 30.4], [-12.45, 34.6], [-7.5, 34.6]] },
       { kind: 'grey', pts: [[10, -4.4], [4, -4.4], [4, -16.5]] },
     ],
-    canopy: [[10, 34.375, 26, 46], [-5, 34.375, 10, 39], [-5, -0.375, -0.375, 34.375]],   // flat RCC canopy: sit-out and portico, the veranda
+    canopy: [[-5, 34.375, 10, 39], [-5, -0.375, -0.375, 34.375]],   // flat RCC canopy over the veranda (the balcony's slab roofs the sit-out and portico)
     dims: [[-0.375, -6, 28.375, -6, 28.75, 5.6], [33, -0.375, 33, 34.375, 34.75, 3.1]],   // [ax, ay, bx, by, length, extension]
     north: [44, 20],
     frame: { whole: [-10, -14, 36, 50], plan: [-14, -16, 44, 52] },     // camera framing: street view, plan views
-    lamps: ['living', 'dining', 'kitchen', 'master_bed', 'bed2', 'sitout', 'veranda', 'pooja'],
+    lamps: ['living', 'dining', 'kitchen', 'master_bed', 'bed2', 'sitout', 'veranda', 'pooja', 'master_suite', 'study', 'lounge', 'balcony'],
   };
 })();
 
 export const SIM = false;                       // no simulations for this plan
 export const FITOUT = { insectMesh: true, windowGrills: true, grillGap: 1 / 3 };   // grills and mesh on every window
 export const SERVICES = true;                   // the viewer loads ./services.js and shows the Services panel
-// Rain-water outlets on the terrace [x, y]: two on the west parapet, two on the north; down to the recharge pit.
-export const DOWNPIPES = [[13, 0.4], [27.6, 0.4], [27.6, 22], [27.6, 33.6]];
+// Rain-water outlets on the terrace [x, y]: two on the west parapet, one on the north, one on the bay's roof; down to the
+// recharge pit. The balcony has its own outlet and a pipe down beside the north-east portico pillar (services.js).
+export const DOWNPIPES = [[13, 0.4], [27.6, 0.4], [27.6, 22], [30.6, 33.1]];
