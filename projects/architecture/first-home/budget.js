@@ -10,7 +10,7 @@ const area = ids => P.ROOMS.filter(r => ids.includes(r.id)).reduce((s, r) => s +
 export const AREAS = {
   ground: area(P.ROOMS.filter(r => r.level === 0 && !r.outdoor && !r.outer).map(r => r.id)),   // indoor rooms, wall centre-lines
   roof: area(['stair_roof', 'service_room']),
-  sitout: area(['sitout']), portico: area(['portico']),
+  sitout: area(['sitout']), portico: area(['portico']), veranda: area(['veranda']), parking: area(['parking']),
   cowShed: area(['cow_shed']), goatShed: area(['goat_shed']), feed: area(['feed_store']), compost: area(['compost_shed']),
   worker: area(['worker_room', 'worker_kitchen', 'worker_bath']), shop: area(['shop', 'pump_room']), kennel: area(['dog_kennel']),
   wall: P.compoundWalls().reduce((s, w) => s + w.b - w.a, 0),
@@ -32,15 +32,17 @@ export const RATES = [
 
 const P_HOUSE = 'house', P_FARM = 'farm', P_OUT = 'outbuildings', P_SITE = 'site';
 export const PARTS = [
-  { part: 'The house, with its portico, kitchen yard and laundry court', kind: P_HOUSE,
+  { part: 'The house, with its portico, side veranda, kitchen yard and laundry court', kind: P_HOUSE,
     note: `Ground floor ${sqft(AREAS.ground)} sq.ft and the terrace's stair cabin and service room ${sqft(AREAS.roof)} sq.ft, wall centre-lines: ${sqft(AREAS.house)} sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths and the kitchen counter, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.`,
     lines: [
       [`Civil, finishes, basic plumbing and wiring, ${sqft(AREAS.house)} sq.ft × ₹2,153–2,573`, rate(AREAS.house, 2153, 2573), 'scaled'],
       [`Sit-out under the RCC canopy (${sqft(AREAS.sitout)} sq.ft × ₹1,400–1,800)`, rate(AREAS.sitout, 1400, 1800), 'assumed'],
-      [`Portico: canopy on four pillars, stone floor, three steps (${sqft(AREAS.portico)} sq.ft × ₹1,400–1,800)`, rate(AREAS.portico, 1400, 1800), 'assumed'],
+      [`Portico: canopy on four pillars, stone floor, three steps the full 16' width (${sqft(AREAS.portico)} sq.ft × ₹1,400–1,800)`, rate(AREAS.portico, 1400, 1800), 'assumed'],
+      [`Side veranda: RCC canopy on seven pillars, red-oxide floor on a raised plinth, steps to the kitchen yard and the back (${sqft(AREAS.veranda)} sq.ft × ₹1,400–1,800)`, rate(AREAS.veranda, 1400, 1800), 'assumed'],
+      ['Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest', [0.15, 0.3], 'assumed'],
       ['Kitchen utility yard: yard wall, jali screen, tiled lean-to, dish sink, cleaning trough, gas cage, grinding stone, wet floor', [1.2, 1.8], 'assumed'],
       ['Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines', [1.0, 1.6], 'assumed'],
-      ['Grills on every window, two grill safety doors, insect mesh, the stair cabin and terrace locks', [1.0, 1.6], 'assumed'],
+      ['Grills on every window, a grill safety door at the main door, insect mesh, the stair cabin and terrace locks', [0.9, 1.5], 'assumed'],
       ['Athangudi tiles at the sit-out and the pooja, the blue dado band', [0.3, 0.6], 'assumed'],
       ['Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace', [0.6, 1.0], 'assumed'],
     ] },
@@ -88,10 +90,11 @@ export const PARTS = [
       ['Worker\'s septic tank and soak pit', [0.6, 0.9], 'assumed'],
     ] },
   { part: 'The site', kind: P_SITE,
-    note: 'Wall, gate, paving, water and the play area.',
+    note: 'Wall, gate, the car and bike shed, paving, water and the play area.',
     lines: [
       [`Compound wall, 5'-6" with pillars (${sqft(AREAS.wall)} running ft × ₹900–1,400)`, rate(AREAS.wall, 900, 1400), 'scaled'],
       ['Main gate, 16\' wide for a tractor', [1.0, 1.8], 'assumed'],
+      [`Car and bike shed: steel posts, clay-tile roof, for a car, two scooters and cycles (${sqft(AREAS.parking)} sq.ft × ₹500–900)`, rate(AREAS.parking, 500, 900), 'assumed'],
       [`Pavers: forecourt, drive, farm track, passage, the path round the south (${sqft(AREAS.paving)} sq.ft × ₹80–130)`, rate(AREAS.paving, 80, 130), 'assumed'],
       ['Borewell: drilling, casing, 1.5 HP submersible pump', [1.6, 2.6], 'assumed'],
       ['10,000 L sump, sump pump', [2.0, 2.8], 'assumed'],
@@ -143,10 +146,10 @@ export function budgetMarkdown() {
     'Generated from [budget.js](budget.js) by `npm run budget:first-home`. Do not edit by hand: the checks fail if it is stale.', '',
     'All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. The low end is a careful contractor with mid-range brands; the high end is city labour and better brands. **These are planning figures, not quotes.** Most lines are my assumptions, and every animal, yield and income figure is an estimate: get a BOQ from a local engineer, two contractor quotes, and check the farm figures with the veterinary hospital, the milk society and the KVK before you commit.', '',
     '## The answer', '',
-    `- **The house with the portico, kitchen yard and laundry court, its services and approvals:** ₹${f(HOUSE)} lakh.`,
+    `- **The house with the portico, side veranda, kitchen yard and laundry court, its services and approvals:** ₹${f(HOUSE)} lakh.`,
     `- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹${f(FARM)} lakh.`,
     `- **The worker's home, the shop and pump room, the kennel:** ₹${f(OUTBUILDINGS)} lakh.`,
-    `- **The site (wall, gate, paving, borewell, sump, septic tank, play area):** ₹${f(SITE)} lakh.`,
+    `- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹${f(SITE)} lakh.`,
     `- **All of it:** ₹${f(ALL)} lakh, or ₹${f(plus10(ALL))} lakh with a 10% contingency.`, '',
     '| Part | ₹ lakh |', '| --- | --- |', ...PARTS.map(p => `| ${p.part} | ${f(p.total)} |`),
     `| **All in** | **${f(ALL)}** |`, `| **With 10% contingency** | **${f(plus10(ALL))}** |`, '',
@@ -162,7 +165,7 @@ export function budgetMarkdown() {
     ...p.lines.map(([t, v, s]) => `| ${t} | ${f(v)} | ${s} |`), `| **Subtotal** | **${f(p.total)}** | |`, '');
   out.push('## Left out', '', '- Land, loan interest, the TNEB connection deposit and price rises during the build.',
     '- Furniture, appliances, ACs and geysers in the house: only their points and cables are in, as the brief asked.',
-    '- A car shed or garage: the car stands on the forecourt.',
+    '- A closed garage: the car and bikes have an open tiled shed on the forecourt.',
     '- Solar, a smart home, an inverter: none of these are in this plan.',
     '- Leased fodder land and the first year\'s feed before the fodder beds yield.', '');
   return out.join('\n');

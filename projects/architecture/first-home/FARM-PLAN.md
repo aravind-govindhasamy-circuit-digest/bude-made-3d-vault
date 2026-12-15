@@ -18,17 +18,19 @@ carry it out, and [check-plan.mjs](check-plan.mjs) holds it to the rules below.
 figures for western Tamil Nadu that I picked to plan with. Check them with the local veterinary hospital, the milk
 society and the KVK (farm science centre) before buying animals.
 
-## 1. The house: three additions
+## 1. The house: its additions
 
 | Addition | Where | What |
 | --- | --- | --- |
-| Portico and steps | In front of the sit-out, 16' × 7' at plinth level | One flat RCC canopy over the sit-out and the portico on four pillars; three steps down to the forecourt, 8' wide |
-| Kitchen utility yard | South of the kitchen, outside its service door, 8'-7" × 16' | The Compact Duplex Lite's kitchen yard, moved here as it was: dish sink and cleaning trough under a tiled lean-to, grinding stone, vessel rack, the gas cylinders in a locked cage, a yard wall on the south, a terracotta jali screen on the street side, the grease trap before the garden |
+| Portico and steps | In front of the sit-out, 16' × 7' at plinth level | One flat RCC canopy over the sit-out and the portico on four pillars; three steps (6" risers, 12" treads) down to the forecourt across its full 16' width |
+| Thinnai | On the sit-out, one each side of the main door | Red-oxide platforms 1'-6" high and 3' deep with a sloped backrest on the house wall, 5' and 4'-3" long |
+| Side veranda | South side and the front of the kitchen, 5' wide, [-5, 0, 0, 34] and [-5, 34, 12, 39] | At plinth level under an RCC canopy on seven pillars, red-oxide floor; steps down to the kitchen yard halfway along and to the laundry court path at the back |
+| Kitchen utility yard | South of the kitchen, beside the side veranda, 8'-7" × 16' | The Compact Duplex Lite's kitchen yard, moved here as it was: dish sink and cleaning trough under a tiled lean-to, grinding stone, vessel rack, the gas cylinders in a locked cage, a yard wall on the south, a terracotta jali screen on the street side, the grease trap before the garden |
 | Laundry court | Straight behind the house (west), 24'-7" × 11'-7" | The Lite's laundry court, moved here: washing stone and its tank under a lean-to on the house's back wall behind the baths, a bucket rack, clothes lines in the afternoon sun, low walls with a gap for the path |
 
-The house keeps only its two outside doors (main door and kitchen service door), so the laundry court is reached by the
-paved path round the south side, past the kitchen garden. The old wash yard at the kitchen door goes; its washing stone
-moves to the laundry court.
+The house has one outside door, the main door: the kitchen has no second door. The side veranda takes you from the
+sit-out round to the kitchen yard and on to the laundry court, under cover all the way to the back steps. The old wash
+yard at the kitchen door goes; its washing stone moves to the laundry court.
 
 ## 2. Layout of the plot
 
@@ -37,8 +39,9 @@ x south → north, y west → east; the house is [0, 0, 28, 34].
 
 | Zone | Where (x0, y0, x1, y1) | Why there |
 | --- | --- | --- |
-| House, portico, forecourt | House as before; forecourt [10, 46.5, 56, 64] | The car stands on the forecourt; no garage, to keep the budget down |
-| Kitchen garden | South strip [-17.6, -12, -8.6, 46] and [-8.6, -12, -0.4, 18], beside the master bedroom | Kitchen side (Agni); beds, curry leaf, drumstick, lemon, banana pit on the kitchen's grey water, adupu, drying platform, compost bin |
+| House, portico, forecourt | House as before; forecourt [10, 46.5, 56, 66.5] | The portico steps land on the forecourt |
+| Car and bike shed | [28.5, 47, 44.5, 66], on the forecourt beside the portico steps | Open tiled shed on steel posts for one car (nose to the gate) and two scooters and the cycles; a light and a socket on the farm board |
+| Kitchen garden | South strip [-17.6, -12, -13.6, 46] and round the kitchen yard, beside the master bedroom | Kitchen side (Agni); beds, curry leaf, drumstick, lemon, banana pit on the kitchen's grey water, adupu, drying platform, compost bin |
 | Children's play area | [-8, 52, 8, 74], south-east of the portico | Seen from the kitchen window and the portico, far from the animals and off the drive; a hedge on the forecourt side |
 | Fruit trees | South-east orchard and the lawn north of the house | Mango, jamun, sapota, guava, lemon, pomegranate, amla, two bee boxes; coconut palms on the south and west walls |
 | Animal yard | North-west, [57, -30, 85, 6] | Vastu puts the cattle shed in the north-west (Vayavya); the sheds stand 28' or more from the house and downwind of it for the south-west wind of most of the year; the back corner keeps the smell and the flies off the road |

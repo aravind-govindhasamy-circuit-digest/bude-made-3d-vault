@@ -14,17 +14,22 @@ income: [BUDGET.md](BUDGET.md)
 
 - **Size:** 28' × 34', 952 sq.ft built-up on the ground floor, plus 256 sq.ft on the terrace (stair cabin and service
   room). 856 sq.ft carpet downstairs.
-- **Rooms:** sit-out and a portico with steps down to the forecourt, living and dining as one hall, pooja in the
+- **Front:** a sit-out with a thinnai each side of the main door, and a portico with three steps across its full 16'
+  width down to the forecourt. A 16' × 19' tiled shed on the forecourt takes the car, two scooters and the cycles.
+- **Side veranda:** 5' wide at plinth level under an RCC canopy, from the sit-out across the front of the kitchen and
+  down the whole south side, with steps to the kitchen yard and to the laundry court path at the back.
+- **Rooms:** living and dining as one hall, pooja in the
   north-east, kitchen in the south-east, the master bedroom in the south-west with its bath, bedroom 2 in the
   north-west, a common bath, and an inside stair on the south side.
-- **Kitchen utility yard:** outside the kitchen's service door, the Compact Duplex Lite's yard moved here: dish sink
+- **Kitchen utility yard:** beside the side veranda (the kitchen has no second door), the Compact Duplex Lite's yard: dish sink
   and cleaning trough under a tiled lean-to, grinding stone, vessel rack, a locked gas cage, a jali screen to the
   front, the grease trap before the banana circle.
 - **Laundry court:** straight behind the house, on its west side: washing stone under a lean-to, a bucket rack,
-  clothes lines, low walls; reached by the paved path round the south side.
+  clothes lines, low walls; reached by the veranda's back steps.
 - **Terrace:** a 12' × 12' service room over the master bedroom (washing machine point, sink, jali windows), the
   1,500 L tank on its roof.
-- **Bare inside:** only the kitchen counter, the bath fittings and the pooja shelf. Grills and mesh on every window.
+- **Bare inside:** only the kitchen counter, the bath fittings and the pooja shelf. One outside door, the main door
+  with its grill safety door. Grills and mesh on every window.
   The house's AWAY switch cuts everything but a night lamp, the terrace and the yard lights.
 
 ## The farm around it
@@ -46,17 +51,17 @@ every day. The 1 m³ biogas plant runs on the cow's dung and the kitchen waste a
 
 ## Budget and income
 
-All in about ₹66–93 lakh (₹73–102 lakh with a 10% contingency): the house with its additions, services and approvals
-₹35.7–46.6 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site ₹13.3–21.1
-lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
+All in about ₹72–100 lakh (₹79–110 lakh with a 10% contingency): the house with its additions, services and approvals
+₹39.4–51.4 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
+and bike shed) ₹14.8–23.9 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
 it runs at a small loss (₹0.1–1.3 lakh a year), about what the family's own milk, eggs and vegetables are worth.
 Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is an estimate to check locally.
 
 ## To confirm
 
 - The worker's home on the south wall by the gate, or beside the sheds.
-- The shop on the street beside the gate; the car on the open forecourt (no garage).
-- The laundry court reached round the south side (no back door); no solar.
+- The shop on the street beside the gate.
+- The kitchen yard reached only by the side veranda (no kitchen door); no solar.
 
 ## Checks
 

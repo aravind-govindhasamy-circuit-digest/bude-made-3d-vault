@@ -6,22 +6,22 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The house with the portico, kitchen yard and laundry court, its services and approvals:** ₹35.7–46.6 lakh.
+- **The house with the portico, side veranda, kitchen yard and laundry court, its services and approvals:** ₹39.4–51.4 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.1–12.5 lakh.
 - **The worker's home, the shop and pump room, the kennel:** ₹9.3–12.5 lakh.
-- **The site (wall, gate, paving, borewell, sump, septic tank, play area):** ₹13.3–21.1 lakh.
-- **All of it:** ₹66.4–92.7 lakh, or ₹73–102 lakh with a 10% contingency.
+- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹14.8–23.9 lakh.
+- **All of it:** ₹71.6–100.3 lakh, or ₹78.8–110.3 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, kitchen yard and laundry court | 32.5–40.8 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 36.2–45.6 |
 | The house's services | 1.9–3.2 |
 | The farm | 8.1–12.5 |
 | The outbuildings, kept modest | 9.3–12.5 |
-| The site | 13.3–21.1 |
+| The site | 14.8–23.9 |
 | Approvals and design | 1.3–2.6 |
-| **All in** | **66.4–92.7** |
-| **With 10% contingency** | **73–102** |
+| **All in** | **71.6–100.3** |
+| **With 10% contingency** | **78.8–110.3** |
 
 ## What the farm earns (estimates)
 
@@ -58,7 +58,7 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 | Small outbuildings (worker's home, shop, feed store) | ₹1,800–2,300 per sq.ft | Assumed: below the house's standard band, as they are single rooms with simple finishes |
 | Open sheds on posts with a tiled lean-to roof | ₹500–900 per sq.ft | Assumed |
 
-## The house, with its portico, kitchen yard and laundry court
+## The house, with its portico, side veranda, kitchen yard and laundry court
 
 Ground floor 952 sq.ft and the terrace's stair cabin and service room 256 sq.ft, wall centre-lines: 1,208 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths and the kitchen counter, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
 
@@ -66,13 +66,15 @@ Ground floor 952 sq.ft and the terrace's stair cabin and service room 256 sq.ft,
 | --- | --- | --- |
 | Civil, finishes, basic plumbing and wiring, 1,208 sq.ft × ₹2,153–2,573 | 26–31.1 | scaled |
 | Sit-out under the RCC canopy (60 sq.ft × ₹1,400–1,800) | 0.8–1.1 | assumed |
-| Portico: canopy on four pillars, stone floor, three steps (112 sq.ft × ₹1,400–1,800) | 1.6–2 | assumed |
+| Portico: canopy on four pillars, stone floor, three steps the full 16' width (112 sq.ft × ₹1,400–1,800) | 1.6–2 | assumed |
+| Side veranda: RCC canopy on seven pillars, red-oxide floor on a raised plinth, steps to the kitchen yard and the back (255 sq.ft × ₹1,400–1,800) | 3.6–4.6 | assumed |
+| Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest | 0.15–0.3 | assumed |
 | Kitchen utility yard: yard wall, jali screen, tiled lean-to, dish sink, cleaning trough, gas cage, grinding stone, wet floor | 1.2–1.8 | assumed |
 | Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines | 1–1.6 | assumed |
-| Grills on every window, two grill safety doors, insect mesh, the stair cabin and terrace locks | 1–1.6 | assumed |
+| Grills on every window, a grill safety door at the main door, insect mesh, the stair cabin and terrace locks | 0.9–1.5 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **32.5–40.8** | |
+| **Subtotal** | **36.2–45.6** | |
 
 ## The house's services
 
@@ -82,10 +84,10 @@ What the house needs beyond the house rate, from services.js.
 | --- | --- | --- |
 | 1,500 L tank on the service room roof, stand, stop valve, float switch | 0.2–0.35 | assumed |
 | Rising main from the pump room (65 m with the borewell line, buried) | 0.4–0.7 | assumed |
-| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (59 m with chambers) | 0.3–0.5 | assumed |
+| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (64 m with chambers) | 0.3–0.5 | assumed |
 | Rain-water outlets, four downpipes and the recharge pit | 0.2–0.35 | assumed |
 | House service cable from the gate (54 m armoured with the farm feed), meter board, the away isolator, earth pit, empty conduits | 0.6–1 | assumed |
-| Biogas line to the kitchen (38 m), water trap, a biogas hob | 0.15–0.25 | assumed |
+| Biogas line to the kitchen (41 m), water trap, a biogas hob | 0.15–0.25 | assumed |
 | **Subtotal** | **1.9–3.2** | |
 
 ## The farm
@@ -131,20 +133,21 @@ The worker's home and the shop stay, small and plain; the dog's kennel by the ga
 
 ## The site
 
-Wall, gate, paving, water and the play area.
+Wall, gate, the car and bike shed, paving, water and the play area.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
 | Compound wall, 5'-6" with pillars (418 running ft × ₹900–1,400) | 3.8–5.9 | scaled |
 | Main gate, 16' wide for a tractor | 1–1.8 | assumed |
-| Pavers: forecourt, drive, farm track, passage, the path round the south (2,379 sq.ft × ₹80–130) | 1.9–3.1 | assumed |
+| Car and bike shed: steel posts, clay-tile roof, for a car, two scooters and cycles (304 sq.ft × ₹500–900) | 1.5–2.7 | assumed |
+| Pavers: forecourt, drive, farm track, passage, the path round the south (2,430 sq.ft × ₹80–130) | 1.9–3.2 | assumed |
 | Borewell: drilling, casing, 1.5 HP submersible pump | 1.6–2.6 | assumed |
 | 10,000 L sump, sump pump | 2–2.8 | assumed |
 | House septic tank and soak pit | 1.2–1.8 | assumed |
 | Grease trap, banana circle, soak trench, drain chambers | 0.6–1 | assumed |
 | Play area: sandpit, swing, slide, see-saw, soft floor, bench, hedge | 0.8–1.4 | assumed |
 | Lawn, pebble strips round the plinth | 0.4–0.7 | assumed |
-| **Subtotal** | **13.3–21.1** | |
+| **Subtotal** | **14.8–23.9** | |
 
 ## Approvals and design
 
@@ -160,7 +163,7 @@ Plan approval, structural design, soil test, a quantity estimate (BOQ) and site 
 
 - Land, loan interest, the TNEB connection deposit and price rises during the build.
 - Furniture, appliances, ACs and geysers in the house: only their points and cables are in, as the brief asked.
-- A car shed or garage: the car stands on the forecourt.
+- A closed garage: the car and bikes have an open tiled shed on the forecourt.
 - Solar, a smart home, an inverter: none of these are in this plan.
 - Leased fodder land and the first year's feed before the fodder beds yield.
 

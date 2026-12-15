@@ -928,6 +928,11 @@ const F = {
     const hip = cached('skyHip', () => new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1, true).rotateY(Math.PI / 4).translate(0, 0.5, 0));
     const glass = add(g, hip, M.glass, 0, 1.2, 0); glass.scale.set(w + 0.2, 1.4, d + 0.2); glass.castShadow = false;
   },
+  thinnai(g, { w = 5, d = 3, h = 1.5 }) {               // thinnai on a sit-out: plastered platform, red-oxide top, sloped backrest on the wall (-z)
+    box(g, w, h - 0.12, d, 0, 0, 0, M.stepSide);
+    box(g, w + 0.1, 0.12, d + 0.1, 0, h - 0.12, 0, M.thinnaiTop ||= std(0xb5453a, 0.75));
+    box(g, w, 1.5, 0.35, 0, h, -d / 2 + 0.3, M.stepSide).rotation.x = -0.28;
+  },
   windowSeat(g, { w = 5.5, d = 2, h = 1.5 }) {           // thinnai under a window: a plain raised platform, inside the room
     box(g, w, h, d, 0, 0, 0, M.woodMid);
   },
@@ -2117,7 +2122,7 @@ class Viewer {
 
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
-    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout']), wallArt = new Set(['mural', 'relief']);
+    const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'thinnai', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout']), wallArt = new Set(['mural', 'relief']);
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
@@ -2141,7 +2146,8 @@ class Viewer {
       if (cut) CUTS[L.id].push({ m, y0: h0, y1: h1 });
       return m;
     };
-    if (SITE.canopy) slab(L0, ...SITE.canopy, WALL_H + 0.4, WALL_H + SLAB - 0.02);   // just under any landing floor that crosses it
+    for (const c of !SITE.canopy ? [] : Array.isArray(SITE.canopy[0]) ? SITE.canopy : [SITE.canopy])   // one rect, or a list of them
+      slab(L0, ...c, WALL_H + 0.4, WALL_H + SLAB - 0.02);   // just under any landing floor that crosses it
     if (SITE.skirt) this.buildSkirt(L0);
     const h = 0.375, overRoom = (L, q) => P.ROOMS.some(o => o.level === L.id - 1 && !o.outdoor && o.rects.some(p =>
       Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 0.01 && Math.min(p[3], q[3]) - Math.max(p[1], q[1]) > 0.01));

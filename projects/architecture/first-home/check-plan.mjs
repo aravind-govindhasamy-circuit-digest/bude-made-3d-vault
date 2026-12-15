@@ -50,7 +50,7 @@ while (queue.length) for (const n of P.access(queue.shift())) if (!seen.has(n) &
 for (const r of house.filter(r => !r.outdoor && r.id !== 'living')) assert.ok(seen.has(r.id), `${r.id} cannot be reached from the main door`);
 assert.equal(P.DOORS.filter(d => d.level === 0 && P.doorRooms(d).length === 1 && !roomById[P.doorRooms(d)[0]].outer).length, 0, 'a door opens straight outside without a sit-out or yard');
 const outside = P.DOORS.filter(d => (d.level ?? 0) === 0 && P.doorRooms(d).some(id => roomById[id].outdoor && !roomById[id].outer));
-assert.equal(outside.length, 2, 'two doors to the outside: the main door and the service door');
+assert.equal(outside.length, 1, 'one door to the outside: the main door (the kitchen has no second door)');
 
 // 5. Wet rooms: the two baths share one wall (one stack); no bath beside or above the kitchen or the pooja.
 assert.ok(P.neighbours('master_bath').includes('common_bath'), 'the baths do not share a wall');
@@ -66,8 +66,16 @@ for (const f of P.FURNITURE.filter(inHouse)) assert.ok(BUILT_IN.has(f.t), `${f.t
 
 // 7. The farm (FARM-PLAN.md section 10): the house's three additions, space per animal, distances, the shop on the
 // street, tree root clearances, every animal drawn.
-for (const id of ['portico', 'kitchen_yard', 'laundry_court']) assert.ok(roomById[id] && !roomById[id].outer, `${id} is missing`);
-assert.ok(P.SITE.steps.some(([x0, y0, x1, y1, dx, dy]) => dy === 1 && y0 === roomById.portico.rects[0][3]), 'no steps down from the portico');
+for (const id of ['portico', 'veranda', 'kitchen_yard', 'laundry_court']) assert.ok(roomById[id] && !roomById[id].outer, `${id} is missing`);
+// portico steps: the portico's full width, risers ≤ 190 mm and treads ≥ 250 mm (NBC), as the viewer draws them (3 steps)
+const por = roomById.portico.rects[0], pSteps = P.SITE.steps.find(([x0, y0, x1, y1, dx, dy]) => dy === 1 && y0 === por[3]);
+assert.ok(pSteps && pSteps[0] <= por[0] && pSteps[2] >= por[2], 'the portico steps do not run its full width');
+assert.ok(m(P.FFL / 4) <= 0.19 && m(pSteps[3] - pSteps[1]) >= 0.25, 'portico steps out of NBC range');
+// the kitchen yard is reached from the side veranda by steps, and the veranda from the sit-out
+assert.ok(P.SITE.steps.some(([x0, y0, x1, y1, dx]) => dx === -1 && x1 === roomById.kitchen_yard.rects[0][2]), 'no steps from the veranda down to the kitchen yard');
+assert.ok(roomById.veranda.rects.some(([a, b, c, d]) => d === roomById.sitout.rects[0][3] && c === roomById.sitout.rects[0][0]), 'the veranda does not meet the sit-out');
+assert.equal(P.FURNITURE.filter(f => f.t === 'thinnai').length, 2, 'two thinnais on the sit-out');
+for (const t of ['carport', 'car', 'twoWheeler']) assert.ok(P.FURNITURE.some(f => f.t === t && f.x > roomById.parking.rects[0][0] && f.x < roomById.parking.rects[0][2]), `no ${t} in the car and bike shed`);
 assert.ok(roomById.laundry_court.rects[0][3] <= BLOCK[1] && overlap(roomById.laundry_court.rects[0], [BLOCK[0], -20, BLOCK[2], BLOCK[1]]) > 0, 'the laundry court is not straight behind the house');
 const sq = id => P.roomArea(roomById[id]), coop = P.FURNITURE.find(f => f.t === 'coop');
 const SPACE = { cow_shed: 59, paddock: 108, goat_shed: 54, goat_run: 81 };   // sq.ft needed (FARM-PLAN.md section 3)

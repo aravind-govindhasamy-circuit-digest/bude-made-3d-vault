@@ -25,14 +25,15 @@ replaced by [FARM-PLAN.md](FARM-PLAN.md); the house itself is as this file descr
 | House | One storey, about 28' × 34' (952 sq.ft built-up) | Small, one slab, one set of foundations |
 | Terrace | An inside stair to a stair cabin and a closed service room (12' × 12') over the master | Washing, rainy-day drying, storage; the water tanks sit on its roof (south-west, Vastu) |
 | Finish | Red-oxide floors, lime-white walls with a blue band, Athangudi tiles only at the sit-out and the pooja | Beautiful and cheap to keep; nothing to polish |
-| Parking | The Lite's car shed and garage; a paved link from the forecourt to the kitchen side | Already in the outer space |
+| Parking | A tiled car and bike shed on the forecourt (the farmhouse plan, 15 Dec) | See FARM-PLAN.md |
 | Water | From the Lite's sump corner: the motor room pumps the 10,000 L sump to a 1,500 L tank on the service room | The sump and borewell are part of the outer space |
 
 ## Bare, because it is often empty
 
 - No furniture, appliances, smart home, solar or workshop. Only what is built in: the kitchen counter and sink, the
   bath fittings, the pooja shelf and the washing stone.
-- Only two doors to the outside, the main door and the kitchen's service door, each with a grill safety door.
+- One door to the outside, the main door, with a grill safety door (the kitchen's service door gave way to a side
+  veranda on 15 Dec).
   Grills and insect mesh on every window. The terrace door and the stair cabin lock.
 - One main switch at the board cuts everything but a lamp circuit, the gate light and the tank's float switch.
   One stop valve at the tank shuts the house's water when nobody is in.
