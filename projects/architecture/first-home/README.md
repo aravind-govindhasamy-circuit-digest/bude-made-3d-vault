@@ -43,6 +43,10 @@ income: [BUDGET.md](BUDGET.md)
   balcony, a door between them and a door each onto the terrace (washing machine, sink, the solar inverter and battery).
   On its roof the 1,500 L tank at the north end and nine solar panels (5 kW) in three rows south of it; a ladder up from
   the terrace. The 200 L solar water heater stands on the open terrace in the back corner, below the tank.
+- **Finish:** red-oxide floors on both floors, Athangudi at the sit-out and the pooja, lime-white walls, uPVC windows
+  with grills, a teak main door and flush doors inside, a false ceiling only in the master bedroom.
+- **Farm automation:** one ESP32 controller in the feed store runs the tank levels and pumps, timed drip with soil
+  sensors, drinking bowls, an automatic coop door and hen feeder, the cow shed fan and mister, two shed cameras.
 - **Fitted:** five inverter ACs, three geysers, furniture and wardrobes, three TVs on units with drawers, shutters and a cabinet over each, five cameras, a video door phone, a smart lock,
   Wi-Fi, smoke and gas detectors. One outside door into the house, the main door with its grill safety door. Grills and mesh on every window.
   The house's AWAY switch cuts everything but a night lamp, the outside stair's lights, the stair room, the terrace and the yard lights.
@@ -66,8 +70,8 @@ every day. The 1 m³ biogas plant runs on the cow's dung and the kitchen waste a
 
 ## Budget and income
 
-All in about ₹128.5–179.5 lakh (₹141.4–197.5 lakh with a 10% contingency): the G+1 house with its outside stair, additions, services, solar
-and approvals ₹80.4–105.1 lakh, fitting it out ₹15.9–25.6 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
+All in about ₹128.5–180.1 lakh (₹141.4–198.1 lakh with a 10% contingency): the G+1 house with its outside stair, additions, services, solar
+and approvals ₹80–105 lakh, fitting it out ₹15.9–25.6 lakh, the farm with its automation ₹8.5–13.2 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
 and bike shed) ₹14.8–23.8 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
 it runs at a small loss (₹0.1–1.3 lakh a year), about what the family's own milk, eggs and vegetables are worth.
 Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is an estimate to check locally.

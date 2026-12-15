@@ -237,7 +237,7 @@ function buildPlumbing() {
 export const BOARDS = {
   MB: { id: 'MB', name: 'Meter board on the gate pillar (energy meter, 63 A main switch, a feed to the house and one to the farm)', x: 35.2, y: 109.4, h: 4.5, level: 0 },
   DB: { id: 'DB', name: 'House DB in the living room, on the kitchen wall (40 A RCCB, the AWAY isolator, 9 MCBs)', x: 11.25, y: 23.2, h: FFL + 5, level: 0 },
-  FB: { id: 'FB', name: 'Farm board in the pump room (40 A RCCB, 7 MCBs, never cut by AWAY)', x: 68.6, y: 104, h: FFL + 5, level: 0 },
+  FB: { id: 'FB', name: 'Farm board in the pump room (40 A RCCB, 8 MCBs, never cut by AWAY)', x: 68.6, y: 104, h: FFL + 5, level: 0 },
 };
 export const FITTINGS = {
   downlight: { name: 'LED surface downlight, 15 W', w: 15, shape: 'disc' },
@@ -343,6 +343,21 @@ function buildWiring() {
     { kind: 's6', room: 'worker_room', level: 0, x: -17.4, y: 88, h: FFL + 1 }, { kind: 's6', room: 'worker_kitchen', level: 0, x: -17.4, y: 99, h: FFL + 4 }]);
   fb('F7', 's16', 'power', 'Farm shop: a light, 16 A for a fridge (milk, curd and eggs), a socket by the counter', [...lightsIn(['shop']),
     { kind: 's16', room: 'shop', level: 0, x: 62.4, y: 102, h: FFL + 1 }, { kind: 's6', room: 'shop', level: 0, x: 55.5, y: 109.4, h: FFL + 3.5 }]);
+  // the farm controller: an ESP32 in the feed store with a small UPS, a relay node in the pump room for the sump pump and
+  // the borewell starters, the coop door, the cow shed's fan and misting pump, the drip valve box and two Wi-Fi shed cameras.
+  // The level and soil sensors are battery and small-solar nodes that report over Wi-Fi, so no new cable is buried.
+  fb('F8', 's6', 'power', 'Farm controller: the ESP32 box and its UPS, the pump-room relay node, the coop door, the cow shed fan and misting pump, the drip valve box, two shed cameras', [
+    { kind: 's6', room: 'feed_store', level: 0, x: 73.2, y: -17.6, h: FFL + 4.3 }, { kind: 's6', room: 'pump_room', level: 0, x: 67.4, y: 104, h: FFL + 4.5 },
+    { kind: 's6', room: 'hen_run', level: 0, x: 79.2, y: 4.6, h: 5.2, ground: true }, { kind: 's6', room: 'cow_shed', level: 0, x: 78, y: -18.4, h: 8.6, ground: true },
+    { kind: 's6', room: 'cow_shed', level: 0, x: 76.5, y: -19, h: 3, ground: true }, { kind: 's6', room: null, level: 0, x: 70.6, y: -12, h: 3, ground: true },
+    { kind: 's6', room: null, level: 0, x: 70.7, y: -17.4, h: 8, ground: true }, { kind: 's6', room: null, level: 0, x: 70.7, y: -10.6, h: 8, ground: true }]);
+  node('hub', 'data', 73.2, -17.6, FFL + 4.3, 'Farm controller (ESP32): tank levels, pumps, drip valves, soil sensors, coop door, shed fan and mister; phone alerts over Wi-Fi');
+  node('hub', 'data', 67.4, 104, FFL + 4.5, 'Relay node: switches the sump pump and the borewell starter from the tank levels (the dry-run cut-out stays)');
+  for (const [x, y, h, what] of [[SUMP.x, SUMP.y, 0.4, 'Level sensor, sump'], [A.tank.x, A.tank.y, A.tank.base + A.tank.height, 'Level sensor, house tank'], [A.farmTank.x, A.farmTank.y, A.farmTank.base + A.tank.height, 'Level sensor, shed tank']])
+    node('sensor', 'farm', x, y, h, `${what} (ultrasonic, Wi-Fi)`);
+  ['fodder beds', 'kitchen garden', 'fruit trees', 'north lawn beds'].forEach((z, i) => node('mvalve', 'farm', 70.6, -13.2 + i * 0.8, 1.5, `Drip valve: ${z} (in the valve box on the feed store wall)`));
+  for (const [x, y, z] of [[70, 30, 'fodder beds'], [-11, 8, 'kitchen garden'], [6, 86, 'orchard'], [37, 40, 'north lawn beds']])
+    node('sensor', 'farm', x, y, 0.5, `Soil-moisture sensor, ${z} (capacitive, Wi-Fi)`);
   // earthing: one pit for the house DB, one for the farm board
   for (const [x, y, what, b] of [[-10.2, -2, 'Main earth pit (house DB)', DB], [71, 107, 'Farm earth pit (farm board, borewell and pump)', FB]]) {
     node('earthPit', 'earth', x, y, 0, what);
@@ -430,7 +445,8 @@ export function servicesMarkdown() {
     '- **Borewell:** depth and yield are not known until it is drilled; the 1.5 HP pump is a common size for a village borewell, not a design.',
     '- **Geysers and ACs:** fitted: five inverter split ACs (both bedrooms, the living, the master suite, the work space) and three geysers. The AC outdoor units sit on brackets on the outside walls and on the terrace.',
     '- **Solar:** the 5 kW size, the battery and the three-phase supply are my estimates; a local installer sizes them from the TNEB bill and the roof survey.',
-    '- **Drip lines** for the fodder plot and the kitchen garden are in the budget but not drawn.', '',
+    '- **Drip lines** for the fodder plot and the kitchen garden are in the budget but not drawn. Four valves in a box on the feed store wall water them when the soil sensors say the beds are dry.',
+    '- **Farm controller:** an ESP32 in the feed store runs the tank levels and the pumps (through a relay node in the pump room), the drip valves, the coop door and the cow shed fan and mister, and sends phone alerts: a tank low or overflowing, the borewell dry, the coop door stuck, the shed too hot. Its sensors report over Wi-Fi.', '',
   ];
   return lines.join('\n');
 }

@@ -6,24 +6,24 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹80.4–105.1 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹80–105 lakh.
 - **Fitting it out (modular kitchen, appliances, five ACs, furniture, TVs, smart and safety devices):** ₹15.9–25.6 lakh.
-- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.1–12.5 lakh.
+- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.5–13.2 lakh.
 - **The worker's home, the shop and pump room, the kennel:** ₹9.3–12.5 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹14.8–23.8 lakh.
-- **All of it:** ₹128.5–179.5 lakh, or ₹141.4–197.5 lakh with a 10% contingency.
+- **All of it:** ₹128.5–180.1 lakh, or ₹141.4–198.1 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 72.6–92.4 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 72.2–92.3 |
 | The house's services | 6.3–9.7 |
 | Fitting out the house | 15.9–25.6 |
-| The farm | 8.1–12.5 |
+| The farm | 8.5–13.2 |
 | The outbuildings, kept modest | 9.3–12.5 |
 | The site | 14.8–23.8 |
 | Approvals and design | 1.5–3 |
-| **All in** | **128.5–179.5** |
-| **With 10% contingency** | **141.4–197.5** |
+| **All in** | **128.5–180.1** |
+| **With 10% contingency** | **141.4–198.1** |
 
 ## What the farm earns (estimates)
 
@@ -48,7 +48,7 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 | **Running costs** | **0.5–0.9** |
 | A live-in caretaker, part-time on the farm with the room free, at ₹8,000–10,000 a month | 0.96–1.2 |
 
-Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a year; after it, about ₹minus 1.3 to minus 0.1 lakh, a small loss. The family's own milk (about 1.5–2 L a day while the cow is in milk), eggs, vegetables, fruit and some cooking gas are worth about ₹0.6–0.8 lakh a year at shop prices, so the farm roughly pays for itself in food. It will not pay back the ₹8.1–12.5 lakh it costs to set up. With fewer animals the plot grows about half of their green fodder, against a tenth before.
+Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a year; after it, about ₹minus 1.3 to minus 0.1 lakh, a small loss. The family's own milk (about 1.5–2 L a day while the cow is in milk), eggs, vegetables, fruit and some cooking gas are worth about ₹0.6–0.8 lakh a year at shop prices, so the farm roughly pays for itself in food. It will not pay back the ₹8.5–13.2 lakh it costs to set up. With fewer animals the plot grows about half of their green fodder, against a tenth before.
 
 ## Rates and sources
 
@@ -59,6 +59,10 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 | Compound wall | ₹900–1,400 per running ft, typical national range | [HouseYog, 2026](https://www.houseyog.com/blog/boundary-wall-construction-cost-india/) |
 | Small outbuildings (worker's home, shop, feed store) | ₹1,800–2,300 per sq.ft | Assumed: below the house's standard band, as they are single rooms with simple finishes |
 | Open sheds on posts with a tiled lean-to roof | ₹500–900 per sq.ft | Assumed |
+| uPVC windows | ₹450–850 per sq.ft | [HouseYog, 2026](https://www.houseyog.com/blog/doors-and-windows-cost-india/); the line prices only the step up from the ordinary frames in the house rate (assumed) |
+| Teak main door | ₹1,500–4,500 per sq.ft | Same source |
+| Red-oxide floor | ₹60–120 per sq.ft | [Verified.RealEstate, Tamil Nadu 2025](https://community.verified.realestate/article/best-flooring-options-for-houses-flats-in-tamil-nadu-2025-guide-with-prices/): inside the house rate, now on both floors |
+| Automatic cattle drinking bowl | about ₹1,300 each | [Agri-Route](https://agri-route.com/products/cow-automatic-water-bowl) |
 
 ## The house, with its portico, side veranda, kitchen yard and laundry court
 
@@ -75,7 +79,9 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room | 0.3–0.5 | assumed |
 | Open RCC stair outside in front of the kitchen beside the portico, to the balcony and on to the terrace: a compact U of three short flights and two landings a floor on RCC posts, its plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight, a wall rail on the kitchen side, a garden-tool cupboard under the first landing (the stair room over it is in the house area) | 2.4–3.8 | assumed |
 | Store room and pantry where the old inside stair was: steel shelves, a rack and a cupboard, two doors off the dining, two small windows | 0.35–0.6 | assumed |
-| Master suite finish: wood-look floor in the suite and lounge, false ceiling with cove lights in the suite and the living | 1.5–2.5 | assumed |
+| Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate) | 0.25–0.45 | assumed |
+| uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows | 0.5–1 | assumed |
+| A teak main door and frame, over the house rate's ordinary door (flush doors inside are in the house rate) | 0.3–0.9 | assumed |
 | Master bath upgrade: bathtub, glass shower screen, vanity with two basins, better fittings | 1.2–2.2 | assumed |
 | Side veranda: RCC canopy on seven pillars, red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (170 sq.ft × ₹1,400–1,800) | 2.4–3.1 | assumed |
 | Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest | 0.15–0.3 | assumed |
@@ -84,7 +90,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Grills on every window of both floors, a grill safety door at the main door, a lockable grill gate at the foot of the outside stair, insect mesh, the stair room and terrace locks | 1.4–2.25 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **72.6–92.4** | |
+| **Subtotal** | **72.2–92.3** | |
 
 ## The house's services
 
@@ -149,7 +155,14 @@ Sheds, feed store, fences, biogas, compost, fodder, water, equipment and the ani
 | Three does | 0.25–0.35 | assumed |
 | Ten country hens and a rooster | 0.03–0.05 | assumed |
 | Two bee boxes with colonies | 0.06–0.1 | assumed |
-| **Subtotal** | **8.1–12.5** | |
+| Farm controller: an ESP32 in a box with a small UPS in the feed store, a relay node in the pump room, phone alerts | 0.03–0.05 | assumed |
+| Tank level sensors in the sump, the house tank and the shed tank; the pumps switched from them | 0.04–0.08 | assumed |
+| Drip automation: four solenoid valves in a box, four soil-moisture sensors | 0.08–0.15 | assumed |
+| Four automatic drinking bowls (cow, calf, goats) at about ₹1,300 each, with fittings | 0.05–0.08 | scaled |
+| Automatic coop door, a hanging hen feeder and nipple drinkers | 0.055–0.1 | assumed |
+| Cow shed fan and misting line on a thermostat | 0.08–0.15 | assumed |
+| Two Wi-Fi shed cameras on the house recorder | 0.06–0.1 | assumed |
+| **Subtotal** | **8.5–13.2** | |
 
 ## The outbuildings, kept modest
 

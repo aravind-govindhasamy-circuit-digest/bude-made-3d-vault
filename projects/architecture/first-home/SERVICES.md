@@ -46,9 +46,10 @@ House: connected about 27.7 kW (the five ACs and three geysers fitted), about 16
 | F5 | Gate pillar light (dusk sensor), drive lights, the car and bike shed with a socket, the kennel and the pump room | 7 | 0.46 kW | 1.5 mm² | 10 A |
 | F6 | Worker's home: lights, a fan, two sockets | 6 | 0.44 kW | 1.5 mm² | 10 A |
 | F7 | Farm shop: a light, 16 A for a fridge (milk, curd and eggs), a socket by the counter | 4 | 1.22 kW | 4 mm² | 20 A |
+| F8 | Farm controller: the ESP32 box and its UPS, the pump-room relay node, the coop door, the cow shed fan and misting pump, the drip valve box, two shed cameras | 8 | 0.80 kW | 2.5 mm² | 16 A |
 
-Farm: connected about 5.4 kW, about 3.2 kW after diversity.
-In all 55 light points, 10 fan points, 27 6 A and 11 16 A sockets, two earth pits.
+Farm: connected about 6.2 kW, about 3.7 kW after diversity.
+In all 55 light points, 10 fan points, 35 6 A and 11 16 A sockets, two earth pits.
 
 ## Wet fittings
 
@@ -108,6 +109,7 @@ In all 55 light points, 10 fan points, 27 6 A and 11 16 A sockets, two earth pit
 | Lights and fans, 1.5 mm² | 1.5 mm² | 1193 |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 290 |
 | 16 A power, kitchen and washer, 4 mm² | 4 mm² | 319 |
+| 16 A power, kitchen and washer, 4 mm² | 2.5 mm² | 355 |
 | AC circuits, 4 mm² | 4 mm² | 56 |
 | Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 31 |
 | Geysers and the pump, 2.5 mm² | 4 mm² | 8 |
@@ -122,5 +124,6 @@ In all 55 light points, 10 fan points, 27 6 A and 11 16 A sockets, two earth pit
 - **Borewell:** depth and yield are not known until it is drilled; the 1.5 HP pump is a common size for a village borewell, not a design.
 - **Geysers and ACs:** fitted: five inverter split ACs (both bedrooms, the living, the master suite, the work space) and three geysers. The AC outdoor units sit on brackets on the outside walls and on the terrace.
 - **Solar:** the 5 kW size, the battery and the three-phase supply are my estimates; a local installer sizes them from the TNEB bill and the roof survey.
-- **Drip lines** for the fodder plot and the kitchen garden are in the budget but not drawn.
+- **Drip lines** for the fodder plot and the kitchen garden are in the budget but not drawn. Four valves in a box on the feed store wall water them when the soil sensors say the beds are dry.
+- **Farm controller:** an ESP32 in the feed store runs the tank levels and the pumps (through a relay node in the pump room), the drip valves, the coop door and the cow shed fan and mister, and sends phone alerts: a tank low or overflowing, the borewell dry, the coop door stuck, the shed too hot. Its sensors report over Wi-Fi.
 

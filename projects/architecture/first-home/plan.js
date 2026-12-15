@@ -151,16 +151,16 @@ export const ROOMS = [
     notes: ['North-west (Vayavya): for parents or guests', 'Windows west and north; a queen bed, a wardrobe, an AC'] },
 
   // ═══════════════════════════ FIRST FLOOR: THE MASTER SUITE ═══════════════════════════════
-  { id: 'master_suite', name: 'Master Bedroom', local: 'படுக்கை அறை', level: 1, group: 'Master Suite', floor: 'wood',
+  { id: 'master_suite', name: 'Master Bedroom', local: 'படுக்கை அறை', level: 1, group: 'Master Suite', floor: 'oxide',
     rects: [[14, 12, 25, 34], [25, 12, 28, 24.5]], label: [21, 28.6],
     notes: ['14\' × 22\' over the dining and the living: a king bed with its head to the south wall (Vastu), the TV unit with storage on the north wall, an AC',
       'A window seat inside the north wall, not built out; French doors east onto the balcony over the portico',
       'The walk-in wardrobe is the only way to the bath, so the wardrobe sits between the bedroom and the bathroom'] },
-  { id: 'bay', name: 'Window Seat', level: 1, group: 'Master Suite', floor: 'wood',
+  { id: 'bay', name: 'Window Seat', level: 1, group: 'Master Suite', floor: 'oxide',
     rects: [[25, 24.5, 28, 34]], label: [26.4, 26.6], labelRot: 90, labelScale: 0.4, labelW: 5,
     notes: ['Inside the bedroom, within the wall line (nothing sticks out of the house): a 7\' wide low window on the north wall over a cushioned seat',
       'For reading in the soft north light; drawers under the seat'] },
-  { id: 'walkin', name: 'Walk-in Wardrobe', level: 1, group: 'Master Suite', floor: 'wood',
+  { id: 'walkin', name: 'Walk-in Wardrobe', level: 1, group: 'Master Suite', floor: 'oxide',
     rects: [[20, 0, 28, 12]], label: [24, 6.2], labelScale: 0.55,
     notes: ['Between the bedroom and the bath: full-height wardrobes on two walls, a full-length mirror and a dressing console',
       'A high west window for light; over bedroom 2'] },
@@ -168,14 +168,14 @@ export const ROOMS = [
     rects: [[12, 0, 20, 12]], label: [16.4, 6.6], labelScale: 0.55,
     notes: ['Double vanity, a glass shower, a bathtub, the WC; reached through the walk-in wardrobe',
       'Over the two ground baths, on the same soil stack; solar hot water with a geyser for cloudy days'] },
-  { id: 'study', name: 'Work Space', level: 1, group: 'Master Suite', floor: 'wood',
+  { id: 'study', name: 'Work Space', level: 1, group: 'Master Suite', floor: 'oxide',
     rects: [[-3, 0, 12, 12]], label: [4.5, 7.6],
     notes: ['Over bedroom 1, its own door off the lounge: a desk under the west window, a bookshelf, a printer, a reading chair, an AC'] },
   { id: 'stair_upper', name: 'Staircase', local: 'மாடிப்படி', level: 1, group: 'Circulation', outdoor: true, stair: true, floor: 'stone',
     rects: [[-3, 34, 10, 46]], floorRects: [], label: [4.6, 40.2], labelScale: 0.5, labelW: 5,
     notes: ['The stair arrives on a landing beside the balcony and steps straight onto it; the balcony doors into the lounge and the bedroom lock',
       'The same U goes on up to the terrace, over the first one'] },
-  { id: 'lounge', name: 'Lounge and Library', level: 1, group: 'Master Suite', floor: 'wood',
+  { id: 'lounge', name: 'Lounge and Library', level: 1, group: 'Master Suite', floor: 'oxide',
     rects: [[-3, 26.5, 14, 34], [-3, 12, 14, 26.5]], label: [10.4, 20.6], labelScale: 0.6,
     notes: ['Over the kitchen, the store room and the pantry: the first floor\'s hall, entered from the balcony; doors to the master bedroom and the work space',
       'A sofa facing a TV unit with storage, which also screens the library behind it; a tea and coffee counter with a sink under the south window',
@@ -226,17 +226,19 @@ const FARM_ROOMS = [
     rects: [[71, -30, 85, -18]], label: [74, -24], labelScale: 0.6,
     notes: ['One native cow (a local breed) and her calf: 14\' × 12\' under a tiled lean-to, open to the paddock on the south, the compound wall at the back',
       'Long side east–west to keep the sun out; a concrete manger along the north wall, the floor falling to a dung channel, a calf corner by the feed store',
-      'Dung goes by barrow to the biogas plant\'s inlet at the paddock fence; the wash water to the paddock\'s soak'] },
+      'Dung goes by barrow to the biogas plant\'s inlet at the paddock fence; the wash water to the paddock\'s soak',
+      'Automatic drinking bowls for the cow and the calf off the shed tank; a fan and a misting line that the farm controller switches on above 32°C; a camera on the feed store wall'] },
   { id: 'paddock', name: 'Paddock', local: 'மாட்டுத் தொழுவம்', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[57, -30, 71, -18]], label: [64, -21], labelScale: 0.55,
     notes: ['The cow\'s open yard, 14\' × 12\', fenced, with a water trough and a gate to the passage', 'The biogas plant stands just outside its south fence'] },
   { id: 'feed_store', name: 'Feed Store', local: 'தீவன அறை', group: 'Farm', annex: 'farm', outer: true, floor: 'oxide',
     rects: [[71, -18, 85, -10]], label: [78, -14.4], labelScale: 0.55,
     notes: ['Between the cow shed and the goat shed: concentrate and bran in bins, baled straw, the chaff cutter, milk cans',
-      'The 500 L shed tank stands on its roof and feeds the troughs and the wash tap'] },
+      'The 500 L shed tank stands on its roof and feeds the troughs and the wash tap',
+      'The farm controller (an ESP32 in a box on the wall): the tank levels and the pumps, the four drip valves and their soil sensors, the coop door, the shed fan and mister; phone alerts over Wi-Fi'] },
   { id: 'goat_shed', name: 'Goat Shed', local: 'ஆட்டுக் கொட்டகை', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
     rects: [[71, -10, 85, 0]], label: [73.4, -5], labelScale: 0.55,
-    notes: ['Three does and their kids on a slatted deck 3\' off the ground (dry feet, droppings fall through), a ramp down to the run',
+    notes: ['Three does and their kids on a slatted deck 3\' off the ground (dry feet, droppings fall through), a ramp down to the run, an automatic drinking bowl on the deck',
       'Under a tiled lean-to, the compound wall at the back'] },
   { id: 'goat_run', name: 'Goat Run', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[57, -10, 71, 0]], label: [62.5, -8.6], labelScale: 0.5,
@@ -244,7 +246,8 @@ const FARM_ROOMS = [
   { id: 'hen_run', name: 'Hen Run', local: 'கோழிப் பண்ணை', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[57, 0, 85, 6]], label: [66, 5.2], labelScale: 0.45,
     notes: ['Ten country hens and a rooster: a raised coop with nest boxes at the north end, the run fenced along the fodder plot',
-      'Let out into the fodder plot and the orchard in the evening under watch'] },
+      'Let out into the fodder plot and the orchard in the evening under watch',
+      'An automatic coop door opens at first light and shuts at dusk; a hanging feeder and nipple drinkers hold a few days\' feed and water'] },
   { id: 'fodder_plot', name: 'Fodder Plot', local: 'தீவனப் புல்', group: 'Farm', outdoor: true, grade: true, floor: 'lawn',
     rects: [[57, 6, 85, 90]], label: [70, 48], labelRot: 90, labelScale: 0.8,
     notes: ['Four beds of CO-5 Napier grass on drip, 1,600 sq.ft, and two more on the north lawn: about half the animals\' green fodder (FARM-PLAN.md section 4)',
@@ -310,7 +313,7 @@ export const EXTRA_COLUMNS = [];
 
 // Doors sit on a wall centre-line. type: single | double | slide | shutter | grille | arch | opening.
 export const DOORS = [
-  { level: 0, x: 16.5, y: 34, w: 3.5, type: 'double', into: 'living', name: 'Main door' },
+  { level: 0, x: 16.5, y: 34, w: 3.5, type: 'double', into: 'living', name: 'Main door', finish: 'teak' },
   { level: 0, x: 26, y: 29.5, w: 2.5, type: 'double', into: 'pooja' },
   { level: 0, x: 9.5, y: 26.5, w: 2.5, type: 'arch' },                                  // dining nook → kitchen
   { level: 0, x: 8, y: 15.25, w: 2.75, type: 'single', into: 'store', hinge: 'a', name: 'Store room door' },
@@ -454,6 +457,10 @@ const OUTSIDE = [
   yard({ t: 'cow', x: 79.6, y: -26.5, rot: 0 }),
   yard({ t: 'cow', x: 79, y: -20.5, s: 0.6, calf: true, rot: 0 }),
   yard({ t: 'trough', x: 64, y: -28, len: 3 }),
+  // cow shed automation: drinking bowls at both ends of the manger, a fan and a misting line on the thermostat
+  ...[-29.2, -19].map(y => yard({ t: 'bowl', x: 84.3, y, lift: -FFL + 2.5 })),
+  yard({ t: 'ceilingFan', x: 78, y: -24 }),
+  yard({ t: 'mister', x: 76.5, y: -24, len: 10, h: 8.6, rot: 90 }),
   // fences round the paddock, the goat run and the hen run (gaps at the passage gates)
   yard({ t: 'fence', x: 57, y: -24, len: 12, rot: 90 }),
   yard({ t: 'fence', x: 60, y: -18, len: 6 }), yard({ t: 'fence', x: 69, y: -18, len: 4 }),
@@ -470,14 +477,21 @@ const OUTSIDE = [
   yard({ t: 'goat', x: 63, y: -5, rot: 90 }),
   yard({ t: 'goat', x: 66, y: -3, s: 0.6, rot: 200 }), yard({ t: 'goat', x: 61, y: -7.5, s: 0.6, rot: 250 }),
   yard({ t: 'trough', x: 59.4, y: -5, len: 3, rot: 90 }),
+  yard({ t: 'bowl', x: 83.6, y: -8.4, lift: -FFL + 4.2 }),   // drinking bowl on the goat deck
   // hens: night coop on legs at the north end of their run, country hens and a rooster scratching about
   yard({ t: 'coop', x: 81, y: 3, w: 5, d: 4, rot: 270 }),
   ...[[60.5, 1.8], [62.5, 4.4], [64.5, 2.2], [66.8, 4.2], [68.8, 1.9], [70.8, 4.4], [72.8, 2.3], [74.8, 4.3], [76.6, 2.1], [61.6, 3.2]].map(([x, y], i) => yard({ t: 'hen', x, y, rot: i * 53 })),
   yard({ t: 'hen', x: 65.6, y: 3.3, s: 1.25, rot: 120 }),
   yard({ t: 'trough', x: 59.2, y: 4.6, len: 2 }),
+  // automatic coop door on the coop's front, a hanging feeder and nipple drinkers in the run
+  yard({ t: 'coopDoor', x: 78.85, y: 4.0, rot: 270, lift: -FFL + 2.2 }),
+  yard({ t: 'henFeeder', x: 75.5, y: 2.0 }),
   // feed store: feed sacks and a rack; a hay stack in the passage
   { level: 0, t: 'sacks', x: 74, y: -16.6, rot: 90 }, { level: 0, t: 'sacks', x: 74, y: -13.2, rot: 90 },
   { level: 0, t: 'racks', x: 83.9, y: -14, len: 6, rot: 270 },
+  { level: 0, t: 'tankController', x: 73.2, y: -17.65, rot: 0 },   // the farm controller
+  // two shed cameras on the feed store's west wall, one on the cow shed and paddock, one on the goat and hen runs
+  ...[[-17.6, 225], [-10.4, 315]].map(([y, rot]) => yard({ t: 'cctv', x: 70.7, y, rot, y0: 8 })),
   yard({ t: 'hayStack', x: 60, y: -14, r: 2.2, h: 5 }),
   // fodder: four long Napier beds in the fodder plot and two on the north lawn, bee boxes at the far end
   ...[60, 66, 72, 78].map(x => yard({ t: 'fodder', x, y: 48.5, len: 80, d: 5, rot: 90 })),
@@ -969,7 +983,7 @@ export const SITE = (() => {
 })();
 
 export const SIM = false;                       // no simulations for this plan
-export const FITOUT = { insectMesh: true, windowGrills: true, grillGap: 1 / 3 };   // grills and mesh on every window
+export const FITOUT = { insectMesh: true, windowGrills: true, grillGap: 1 / 3, windowFrame: 'upvc', flushDoors: true };   // grills and mesh on every window; uPVC frames; flush doors inside, a teak main door
 export const SERVICES = true;                   // the viewer loads ./services.js and shows the Services panel
 // Rain-water outlets on the terrace [x, y]: two on the west parapet, two on the north; down to the recharge pit. The
 // balcony has its own outlet and a pipe down beside the north-east portico pillar (services.js).

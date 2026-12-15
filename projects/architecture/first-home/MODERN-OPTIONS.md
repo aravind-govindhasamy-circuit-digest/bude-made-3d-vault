@@ -3,7 +3,8 @@
 Aravind's ask (15 Dec 2026, 16:40): "all looks good, then focus on the farm please what we can do better and modern
 please, like automated, the same go through the home, which is cost less current or modern finish".
 
-This is a proposal only. Nothing here is in the plan, the model or BUDGET.md yet. Costs marked **sourced** link to a
+**Built (15 Dec 2026):** Aravind picked the mixed finish and farm options 1 to 8; they are now in the plan, the 3D model,
+SERVICES.md and BUDGET.md. Options 9 to 11 were left out. Costs marked **sourced** link to a
 page; everything else is **my estimate** from typical Indian maker and farm-supply prices, to check with a local
 supplier.
 

@@ -131,6 +131,19 @@ const tvs = P.FURNITURE.filter(f => f.t === 'tvUnit');
 assert.ok(tvs.length >= 3 && tvs.every(f => f.storage), 'a TV unit without storage');
 assert.ok(['store', 'pantry'].every(id => has('shelves', id)), 'no shelves in the store room or the pantry');
 
+// The finish Aravind picked (MODERN-OPTIONS.md section 2): red oxide on both floors (wet rooms tiled, Athangudi at the
+// sit-out and the pooja), uPVC window frames, a teak main door and flush doors inside.
+assert.ok(['living', 'dining', 'master_bed', 'bed2', 'master_suite', 'study', 'lounge', 'walkin'].every(id => roomById[id].floor === 'oxide'), 'a living room not in red oxide');
+assert.ok(['sitout', 'pooja'].every(id => roomById[id].floor === 'athangudi'), 'Athangudi gone from the sit-out or the pooja');
+assert.ok(P.FITOUT.windowFrame === 'upvc' && P.FITOUT.flushDoors && P.DOORS.find(d => d.name === 'Main door')?.finish === 'teak', 'not uPVC windows, flush doors and a teak main door');
+
+// The farm's automation (MODERN-OPTIONS.md section 1, picks 1 to 8): the controller in the feed store, drinking bowls in
+// the sheds, the coop door, the hen feeder, the cow shed's fan and mister, two shed cameras; the sensors and valves in services.js.
+const inR = (f, id) => roomById[id].rects.some(([a, b, c, d]) => f.x >= a && f.x <= c && f.y >= b && f.y <= d);
+const farmHas = (t, id, n = 1) => P.FURNITURE.filter(f => f.t === t && inR(f, id)).length >= n;
+assert.ok(farmHas('tankController', 'feed_store') && farmHas('bowl', 'cow_shed', 2) && farmHas('bowl', 'goat_shed') && farmHas('coopDoor', 'hen_run') && farmHas('henFeeder', 'hen_run') && farmHas('ceilingFan', 'cow_shed') && farmHas('mister', 'cow_shed'), 'a farm automation item is missing');
+assert.ok(S.NODES.filter(n => n.kind === 'sensor').length >= 7 && S.NODES.filter(n => n.kind === 'mvalve').length === 4 && S.CIRCUITS.some(c => c.id === 'F8' && c.db === 'FB'), 'the farm controller\'s sensors, valves or circuit are missing');
+
 // 7. The farm (FARM-PLAN.md section 10): the house's three additions, space per animal, distances, the shop on the
 // street, tree root clearances, every animal drawn.
 for (const id of ['portico', 'veranda', 'kitchen_yard', 'laundry_court']) assert.ok(roomById[id] && !roomById[id].outer, `${id} is missing`);

@@ -153,6 +153,22 @@ and every animal is fed and watered every day. So the caretaker lives on site, a
 (in the pump room) that the house's AWAY switch does not cut: the shed lights, the pump, the shop and the worker's
 home stay on while the family's house is shut.
 
+**Automation (15 Dec 2026, Aravind's pick from MODERN-OPTIONS.md):** to take the daily rounds off the caretaker, one
+ESP32 farm controller in the feed store, on the farm board, with phone alerts over Wi-Fi:
+
+- **Water:** ultrasonic level sensors in the sump, the house tank and the shed tank; a relay node in the pump room
+  starts and stops the sump pump and the borewell from them (the dry-run cut-out stays). Automatic drinking bowls for
+  the cow, the calf and the goats.
+- **Drip:** four solenoid valves in a box on the feed store wall (fodder beds, kitchen garden, fruit trees, north lawn
+  beds), each opened when its soil-moisture sensor says the bed is dry.
+- **Hens:** an automatic coop door that opens at first light and shuts at dusk, a hanging feeder and nipple drinkers.
+- **Cow shed:** a fan and a misting line on a thermostat, on above 32°C.
+- **Cameras:** two Wi-Fi cameras on the feed store wall, on the house recorder.
+- **Alerts:** a tank low or overflowing, the borewell dry, the coop door stuck, the shed too hot.
+
+About ₹0.4–0.7 lakh in all (my estimate; the drinking bowls are a shop price). It cuts the trips, but the cow still needs
+milking and the animals a daily look, so the caretaker stays.
+
 ## 9. Phases
 
 1. **Build:** compound wall and gate, borewell and sump, the house with the portico, kitchen yard and laundry court,

@@ -145,7 +145,7 @@ const M = {
   leaf: std(0x7c7c7c, 0.9, 0, { flatShading: true }), pot: std(0x3c3c3c, 0.8),
   palmLeaf: std(0xa9a9a9, 0.9, 0, { flatShading: true, side: THREE.DoubleSide }), trunk: std(0x7a7a7a, 0.95),
   carBody: std(0xf3f3f3, 0.25, 0.3), carGlass: std(0x1c1c1c, 0.1, 0.5), tyre: std(0x151515, 0.9),
-  door: std(0x2d2d2d, 0.6), pillar: std(0xd6d6d6, 0.8), granite: std(0x555555, 0.7),
+  door: std(0x2d2d2d, 0.6), upvc: std(0xf2f2f2, 0.45), pillar: std(0xd6d6d6, 0.8), granite: std(0x555555, 0.7),
   showerFloor: std(0xa8a8a8, 0.8), carpetDark: std(0x8c8c8c, 1), threshold: std(0xdadada, 0.5),
   ground: std(0xe6e6e6, 1), roofEdge: std(0x242424, 0.8), gable: std(0x2f2f2f, 0.7),
   arc: basic(0x777777, { depthWrite: false, side: THREE.DoubleSide }), outline: basic(0x000000, { depthWrite: false, side: THREE.DoubleSide }), dim: basic(0x3d3d3d, { side: THREE.DoubleSide }),
@@ -1385,6 +1385,21 @@ const F = {
     const ramp = box(g, 2.2, 0.12, Math.hypot(h, 4.5), -w / 2 + 1.6, h / 2, d / 2 + 2.2, M.woodMid);
     ramp.rotation.x = Math.atan2(h, 4.5);
   },
+  coopDoor(g) {                                         // automatic coop door: a guillotine panel in two rails, the motor box and a light sensor on top
+    for (const s of [-1, 1]) tall(g, 0.08, 2.6, 0.12, s * 0.75, 0, 0.06, M.metal);
+    tall(g, 1.4, 1.3, 0.05, 0, 1.25, 0.08, M.woodLight);
+    box(g, 0.7, 0.45, 0.35, 0, 2.6, 0.12, M.cabinet); box(g, 0.18, 0.08, 0.18, 0.2, 3.05, 0.12, M.screen);
+  },
+  henFeeder(g) {                                        // hanging gravity feeder (hopper over a pan) beside a bucket with nipple drinkers under it
+    tall(g, 0.03, 1.4, 0.03, 0, 1.6, 0, M.metal, UNIT_CYL);
+    tall(g, 0.45, 1.2, 0.45, 0, 0.6, 0, M.cabinet, UNIT_CYL); tall(g, 0.7, 0.12, 0.7, 0, 0.45, 0, M.metal, UNIT_CYL);
+    tall(g, 0.5, 1.1, 0.5, 1.6, 1.3, 0, M.cabinet, UNIT_CYL);
+    for (const a of [0, 2.1, 4.2]) tall(g, 0.03, 0.25, 0.03, 1.6 + 0.35 * Math.cos(a), 1.05, 0.35 * Math.sin(a), M.metal, UNIT_CYL);
+  },
+  mister(g, { len = 10, h = 8 }) {                      // misting line under a shed roof: a pipe along x with nozzles, fed down a post
+    tall(g, len, 0.06, 0.06, 0, h, 0, M.metal); tall(g, 0.06, h, 0.06, -len / 2, 0, 0, M.metal);
+    for (let x = -len / 2 + 1; x < len / 2; x += 2) tall(g, 0.06, 0.15, 0.06, x, h - 0.15, 0, M.porcelain, UNIT_CYL);
+  },
   coop(g, { w = 7, d = 5 }) {                           // country hens' night coop on legs: board walls, mesh front, nest boxes, sloped roof, ramp
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) tall(g, 0.3, 2, 0.3, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.2), M.woodMid);
     box(g, w, 0.2, d, 0, 2, 0, M.woodMid);
@@ -2022,7 +2037,8 @@ class Viewer {
         }
         continue;
       }
-      const side = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'grille' ? M.mesh : M.door;
+      // plan FITOUT.flushDoors: light laminated flush leaves inside, a dark teak leaf where the door says finish: 'teak'
+      const side = sp.iv.plus === d.into ? 1 : -1, leaf = d.type === 'grille' ? M.mesh : P.FITOUT?.flushDoors ? (d.finish === 'teak' ? M.woodDark : M.woodLight) : M.door;
       const hinges = d.type === 'double' ? [['a', d.w / 2], ['b', d.w / 2]] : [[d.hinge || 'a', d.w]];
       for (const [hg, lw] of hinges) {
         const along = hg === 'a' ? sp.s : sp.e, toward = hg === 'a' ? 1 : -1;
@@ -2060,7 +2076,7 @@ class Viewer {
         }
         for (const s of [sp.s + 0.06, sp.e - 0.06]) {
           const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
-          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, M.door);
+          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, P.FITOUT?.windowFrame === 'upvc' ? M.upvc : M.door);   // jambs: white for uPVC frames
         }
       }
       // concrete sunshade (chajja) over windows that face open air, or the plan's own `shade` on a window (its depth,
