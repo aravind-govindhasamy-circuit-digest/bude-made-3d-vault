@@ -7,7 +7,7 @@ feed, a small biogas plant, a kitchen garden and fruit trees,
 a play area, a worker's home and a farm shop on the street.
 
 **Open it in 3D:** [viewer/?plan=first-home](../viewer/?plan=first-home) · the farm plan: [FARM-PLAN.md](FARM-PLAN.md) ·
-the house's brief: [PLAN.md](PLAN.md) · the first floor: [FIRST-FLOOR-PLAN.md](FIRST-FLOOR-PLAN.md) · plumbing, wiring and biogas: [SERVICES.md](SERVICES.md) · budget and farm
+the house's brief: [PLAN.md](PLAN.md) · the first floor: [FIRST-FLOOR-PLAN.md](FIRST-FLOOR-PLAN.md) · farm automation and finish options: [MODERN-OPTIONS.md](MODERN-OPTIONS.md) · plumbing, wiring and biogas: [SERVICES.md](SERVICES.md) · budget and farm
 income: [BUDGET.md](BUDGET.md)
 
 ## The house
