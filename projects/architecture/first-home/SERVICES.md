@@ -8,19 +8,19 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 
 - **Supply:** three-phase 415 V from the street pole at the gate (TNEB); about 12 kW sanctioned for five ACs, three geysers, the borewell and the farm (my estimate), with the rooftop solar on net metering.
 - **Solar:** 5 kW: nine 550 W panels in three rows on the terrace, tilted to the south; a 5 kW hybrid inverter and a 5 kWh lithium battery in the service room keep the lights, fans, fridge and Wi-Fi on in a power cut (sizes are my estimate).
-- **Away switch:** a 4-pole 63 A isolator on the house DB marked AWAY: it cuts every house circuit but L3 (gate light, night lamp, terrace). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day. The solar inverter sits before the DB, so it keeps exporting to the grid while the house is shut. So L3 stay on in the house while you are away.
+- **Away switch:** a 4-pole 63 A isolator on the house DB marked AWAY: it cuts every house circuit but L3 (the night lamp, the stair tower lights, the terrace and yard lights). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day. The solar inverter sits before the DB, so it keeps exporting to the grid while the house is shut. So L3 stay on in the house while you are away.
 - **Water:** a stop valve at the house tank's outlet; shut it when the house is locked up. The farm's tank and the troughs stay on.
 
 ## House circuits (house DB)
 
 | Circuit | What it feeds | Points | Load | Cable | MCB |
 | --- | --- | --- | --- | --- | --- |
-| L1 | Lights and fans: living, pooja, dining, kitchen, stair, sit-out, portico, side veranda | 12 | 0.72 kW | 1.5 mm² | 10 A |
+| L1 | Lights and fans: living, pooja, dining, kitchen, store room, pantry, sit-out, portico, side veranda | 13 | 0.78 kW | 1.5 mm² | 10 A |
 | L2 | Lights and fans: both bedrooms and baths, the bath exhaust fan | 7 | 0.42 kW | 1.5 mm² | 10 A |
-| L3 | Kept on when away: a night lamp in the dining, the terrace, stair cabin and service room, the yard and laundry lights | 6 | 0.36 kW | 1.5 mm² | 10 A |
-| L4 | Lights and fans, first floor: the master suite, bay, walk-in, master bath (with its exhaust fan), work space, landing, lounge, stair, balcony | 15 | 0.90 kW | 1.5 mm² | 10 A |
+| L3 | Kept on when away: a night lamp in the dining, the stair tower on all three floors, the terrace and service room, the yard and laundry lights | 8 | 0.48 kW | 1.5 mm² | 10 A |
+| L4 | Lights and fans, first floor: the master suite, window seat, walk-in, master bath (with its exhaust fan), work space, lounge and library, balcony | 16 | 0.96 kW | 1.5 mm² | 10 A |
 | S1 | 6 A sockets: living, pooja, dining, bedrooms (two by each bed, a TV point) | 11 | 1.10 kW | 2.5 mm² | 16 A |
-| S5 | 6 A sockets, first floor: both sides of the bed, the TV walls, the desk, the walk-in mirror, the balcony | 9 | 0.90 kW | 2.5 mm² | 16 A |
+| S5 | 6 A sockets, first floor: both sides of the bed, the TV walls, the desk, the walk-in mirror, the balcony | 10 | 1.00 kW | 2.5 mm² | 16 A |
 | S6 | Lounge tea counter (kettle, coffee maker) and the master bath's hair-dryer socket | 2 | 2.00 kW | 4 mm² | 20 A |
 | S7 | Kitchen appliances: the dishwasher and the microwave | 2 | 2.00 kW | 4 mm² | 20 A |
 | S2 | Kitchen: 16 A for the fridge, mixie and RO, 6 A by the counter | 3 | 3.00 kW | 4 mm² | 20 A |
@@ -33,7 +33,7 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 | A2 | 2 t inverter split AC, the living room | 1 | 1.50 kW | 4 mm² | 20 A |
 | A3 | 1.5 t inverter split ACs, the master suite and the work space | 2 | 3.00 kW | 4 mm² | 20 A |
 
-House: connected about 27.1 kW (the five ACs and three geysers fitted), about 16.3 kW after diversity.
+House: connected about 27.4 kW (the five ACs and three geysers fitted), about 16.5 kW after diversity.
 
 ## Farm circuits (farm board in the pump room)
 
@@ -48,7 +48,7 @@ House: connected about 27.1 kW (the five ACs and three geysers fitted), about 16
 | F7 | Farm shop: a light, 16 A for a fridge (milk, curd and eggs), a socket by the counter | 4 | 1.22 kW | 4 mm² | 20 A |
 
 Farm: connected about 5.4 kW, about 3.2 kW after diversity.
-In all 46 light points, 9 fan points, 27 6 A and 11 16 A sockets, two earth pits.
+In all 49 light points, 10 fan points, 28 6 A and 11 16 A sockets, two earth pits.
 
 ## Wet fittings
 
@@ -83,7 +83,7 @@ In all 46 light points, 9 fan points, 27 6 A and 11 16 A sockets, two earth pits
 - **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.
 - **Gas:** the 1 m³ biogas plant runs a buried line to a second hob in the kitchen, with a water trap in the kitchen yard, sleeved under the side veranda. The LPG stays as the back-up.
 - **Hot water:** a 200 L solar water heater on the service room roof feeds the three geysers, which only top up on cloudy days.
-- **Rain:** four downpipes take the terrace's rain, and a fifth the balcony's, to a recharge pit on the north lawn.
+- **Rain:** four downpipes take the main terrace's rain, and a fifth the terrace over the balcony, to a recharge pit on the north lawn.
 
 ## Pipe and cable lengths
 
@@ -99,21 +99,21 @@ In all 46 light points, 9 fan points, 27 6 A and 11 16 A sockets, two earth pits
 | Waste: floor traps, basins, sinks | 75 mm | 9 |
 | Waste: floor traps, basins, sinks | 50 mm | 52 |
 | Vent stack | 75 mm | 9 |
-| Rain water to the recharge pit | 110 mm | 72 |
+| Rain water to the recharge pit | 110 mm | 86 |
 | Farm water: shed tank, troughs, worker's home, shop | 25 mm | 30 |
 | Farm water: shed tank, troughs, worker's home, shop | 20 mm | 113 |
 | Biogas line to the kitchen hob | 15 mm | 41 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 16 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1021 |
-| 6 A sockets, 2.5 mm² | 2.5 mm² | 288 |
-| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 310 |
-| AC circuits, 4 mm² | 4 mm² | 55 |
-| Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 68 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1096 |
+| 6 A sockets, 2.5 mm² | 2.5 mm² | 311 |
+| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 302 |
+| AC circuits, 4 mm² | 4 mm² | 56 |
+| Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 54 |
 | Geysers and the pump, 2.5 mm² | 4 mm² | 8 |
 | Geysers and the pump, 2.5 mm² | 2.5 mm² | 40 |
 | Earthing | — | 19 |
-| Data: cameras, Wi-Fi, TVs | 20 mm conduit | 108 |
+| Data: cameras, Wi-Fi, TVs | 20 mm conduit | 128 |
 
 ## Assumptions
 

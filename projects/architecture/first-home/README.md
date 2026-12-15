@@ -1,7 +1,7 @@
 # First Home
 
 A first home on a working village farm. The house is G+1: two bedrooms downstairs, a grand master suite upstairs, and
-on the terrace the stair cabin, a closed service room and 5 kW of solar. Around it the whole 33-cent plot is a small farm for a family with children:
+on the terrace a closed service room and 5 kW of solar. The stair is outside, in a closed tower at the front beside the portico. Around it the whole 33-cent plot is a small farm for a family with children:
 one native cow and her calf, three goats, ten country hens, a dog, a fodder plot that grows about half their
 feed, a small biogas plant, a kitchen garden and fruit trees,
 a play area, a worker's home and a farm shop on the street.
@@ -12,18 +12,21 @@ income: [BUDGET.md](BUDGET.md)
 
 ## The house
 
-- **Size:** 28' × 34', 952 sq.ft built-up on the ground floor, 979 sq.ft on the first floor (the bay window projects 3'),
-  a 16' × 12' balcony over the portico, and 256 sq.ft on the terrace (stair cabin and service room).
+- **Size:** 28' × 34', 952 sq.ft built-up on each floor (nothing projects), a 16' × 12' covered balcony over the portico,
+  a 144 sq.ft service room on the terrace, and an 8' × 14' stair tower outside (336 sq.ft over its three floors).
 - **Front:** a sit-out with a thinnai each side of the main door, and a portico with three steps across its full 16'
   width down to the forecourt. A 16' × 19' tiled shed on the forecourt takes the car, two scooters and the cycles.
 - **Side veranda:** 5' wide at plinth level under an RCC canopy, from the sit-out across the front of the kitchen and
   down the whole south side, with steps at its front end, to the kitchen yard and to the laundry court path at the back.
 - **Rooms:** living and dining as one hall, pooja in the
   north-east, a fitted modular kitchen in the south-east, bedroom 1 in the south-west with its bath, bedroom 2 in the
-  north-west, a common bath, and an inside stair on the south side.
-- **First floor, the master suite:** a 14' × 22' bedroom with a bay window seat on the north, a walk-in wardrobe
-  between the bedroom and the master bath (tub, glass shower, vanity), a 12' × 12' work space, a lounge with a tea and
-  coffee counter, and the balcony with a pergola over the portico.
+  north-west, a common bath, and a store room and a pantry off the dining where the inside stair was.
+- **First floor, the master suite:** a 14' × 22' bedroom with a window seat inside the north wall, a walk-in wardrobe
+  between the bedroom and the master bath (tub, glass shower, vanity), a 12' × 12' work space, a lounge and library with
+  a tea and coffee counter, and the balcony over the portico, roofed by the terrace slab.
+- **Stair tower:** outside the house at the front, joined to the portico, closed with jali windows; a steel door with a
+  grill gate off the sit-out, lockable doors at each landing, a camera over its door, its lights never cut by AWAY. It
+  arrives on the balcony and then the terrace.
 - **Kitchen utility yard:** beside the side veranda (the kitchen has no second door), the Compact Duplex Lite's yard: dish sink
   and cleaning trough under a tiled lean-to, grinding stone, vessel rack, a locked gas cage, a jali screen to the
   front, the grease trap before the banana circle.
@@ -31,9 +34,9 @@ income: [BUDGET.md](BUDGET.md)
   clothes lines, low walls; reached by the veranda's back steps.
 - **Terrace:** a 12' × 12' service room over the work space (washing machine, sink, the solar inverter and battery),
   the 1,500 L tank and a 200 L solar water heater on its roof, three rows of solar panels.
-- **Fitted:** five inverter ACs, three geysers, furniture and wardrobes, TVs, cameras, a video door phone, a smart lock,
-  Wi-Fi, smoke and gas detectors. One outside door, the main door with its grill safety door. Grills and mesh on every window.
-  The house's AWAY switch cuts everything but a night lamp, the terrace and the yard lights.
+- **Fitted:** five inverter ACs, three geysers, furniture and wardrobes, three TVs on units with drawers, shutters and a cabinet over each, five cameras, a video door phone, a smart lock,
+  Wi-Fi, smoke and gas detectors. One outside door into the house, the main door with its grill safety door. Grills and mesh on every window.
+  The house's AWAY switch cuts everything but a night lamp, the stair tower, the terrace and the yard lights.
 
 ## The farm around it
 
@@ -54,9 +57,9 @@ every day. The 1 m³ biogas plant runs on the cow's dung and the kitchen waste a
 
 ## Budget and income
 
-All in about ₹120–168 lakh (₹132–185 lakh with a 10% contingency): the G+1 house with its additions, services, solar
-and approvals ₹71.9–94 lakh, fitting it out ₹15.5–25 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
-and bike shed) ₹14.9–24 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
+All in about ₹126–175 lakh (₹138–193 lakh with a 10% contingency): the G+1 house with its stair tower, additions, services, solar
+and approvals ₹77.1–100.3 lakh, fitting it out ₹16.2–26.1 lakh, the farm ₹8.1–12.5 lakh, the worker's home, shop and kennel ₹9.3–12.5 lakh, the site (with the car
+and bike shed) ₹15–24 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
 it runs at a small loss (₹0.1–1.3 lakh a year), about what the family's own milk, eggs and vegetables are worth.
 Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is an estimate to check locally.
 
@@ -65,12 +68,13 @@ Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is a
 - The worker's home on the south wall by the gate, or beside the sheds.
 - The shop on the street beside the gate.
 - The kitchen yard reached only by the side veranda (no kitchen door).
-- The inside stair to the first floor (or an outside one), the 5 kW solar size, and the ground-floor master renamed Bedroom 1.
+- The 5 kW solar size, and the ground-floor master renamed Bedroom 1.
+- A door from the dining or stair side onto the veranda (still only one outside door into the house).
 
 ## Checks
 
-`npm test` runs [check-plan.mjs](check-plan.mjs): room sizes against NBC 2016, the stair, every room reachable from the
-main door, the wet walls, the master suite (walk-in between bedroom and bath, bay, balcony, ACs, a fitted kitchen,
+`npm test` runs [check-plan.mjs](check-plan.mjs): room sizes against NBC 2016, the stair outside in its tower against the portico, every room reachable from the
+main door, the wet walls, the master suite (walk-in between bedroom and bath, the window seat inside the wall, balcony, ACs, TV units with storage, a fitted kitchen,
 solar), the farm's rules (space per animal, sheds 25' from the house and 30' from the
 play area, every septic tank and the biogas plant 15 m from the borewell, the shop on the street, trees' root
 clearance from every plinth, pit and buried pipe), and that SERVICES.md and BUDGET.md are current

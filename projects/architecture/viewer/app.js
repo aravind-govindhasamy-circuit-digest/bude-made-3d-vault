@@ -536,10 +536,18 @@ const F = {
     const a = box(g, w, 0.025, d, 0, 0.005, 0, M.rugBorder), b = box(g, w - 0.5, 0.03, d - 0.5, 0, 0.005, 0, M.rug);
     for (const m of [a, b]) { m.castShadow = false; m.userData.rug = true; }
   },
-  tvUnit(g, { w = 7, soundbar = false }) {
+  tvUnit(g, { w = 7, soundbar = false, storage = false }) {
     rbox(g, w, 1.5, 1.5, 0.05, 0, 0.2, 0, M.woodDark);
     tall(g, w * 0.72, 2.9, 0.12, 0, 3.0, -0.62, M.screen);
     if (soundbar) rbox(g, w * 0.6, 0.25, 0.35, 0.05, 0, 1.72, -0.1, M.screen);
+    if (storage) {
+      // drawers across the top of the console, shutters below, and a wall cabinet over the screen
+      box(g, w - 0.2, 0.04, 0.04, 0, 1.15, 0.77, M.linenGrey);
+      const n = Math.max(2, Math.round(w / 1.6));
+      for (let i = 1; i < n; i++) tall(g, 0.04, 1.3, 0.04, -w / 2 + i * w / n, 0.3, 0.77, M.linenGrey);
+      tall(g, w, 1.2, 1.2, 0, 6.2, -0.15, M.woodDark);
+      for (let i = 1; i < n; i++) tall(g, 0.04, 1.0, 0.04, -w / 2 + i * w / n, 6.3, 0.47, M.linenGrey);
+    }
   },
   wardrobe(g, { len, d = 2, h = 7.5 }) {
     tall(g, len, h, d, 0, 0, 0, M.woodDark);
