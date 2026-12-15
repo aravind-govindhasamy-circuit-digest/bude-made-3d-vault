@@ -25,6 +25,8 @@
 // basins out in the dressing lobby. The foyer became a shallow entry with its arch to the family hall offset from the door. The
 // bedroom lobby went into the family hall. Then the main door grew to 5' and its arch to 4', so furniture goes in
 // easily; the thinnai went plain, with an outside wash at its kitchen end.
+// Then the entrance moved to the edge: the main door went to the north corner of the front court, beside the formal
+// living's wall, and the foyer became part of the formal living, so you walk straight into the guest room.
 // Then the 10-year round (PLAN-10-YEARS.md): the roof funnel became a raised glass skylight with open, meshed sides; the
 // outside wash left the thinnai for a walled kitchen yard on the south side, behind a jali; bedroom 3 got its own door
 // off the family hall; a covered walk crosses the studio terrace to the upstairs toilets and the studio.
@@ -110,24 +112,19 @@ export const ROOMS = [
     notes: ['The whole front court, roofed by the balcony and the tiled eave: seating at the south end, three timber pillars',
       'Steps down to the front walk, a pair of elephant statues on either side under the tiled eave',
       'Footwear stays here: shoe cabinet beside the main door; the car stands in the car shed on the forecourt'] },
-  { id: 'foyer', name: 'Entrance Foyer', level: 0, group: 'Arrival', floor: 'athangudi',
-    rects: [[33, 31, 41.25, 37.5]], label: [38.6, 35.6], labelW: 4.2,
-    notes: ['The only front door. It opens onto a lamp under a kolam panel on the wall ahead',
-      'A 5\' double door, wide enough to carry furniture in, with a 4\' arch on to the family hall to the right of the lamp',
-      'A 4\' opening on the right into the formal living'] },
 
   // ---- Living --------------------------------------------------------------
   { id: 'hall', name: 'Formal Living', local: 'வரவேற்பறை', level: 0, group: 'Living', floor: 'oxide',
-    rects: [[41.25, 32.25, 51.5, 46]], label: [46.4, 35.4], labelScale: 0.95,
-    notes: ['Guest living off the foyer only, through a 4\' opening',
-      'A dead end by design: no door to the family hall, stairs, pooja or bedrooms',
-      'Sofa set for five; windows east and onto the front court'] },
+    rects: [[41.25, 32.25, 51.5, 46], [33, 31, 41.25, 37.5]], label: [46.4, 35.4], labelScale: 0.95,
+    notes: ['The room you enter: the main door, in the north corner of the front court, opens straight into it',
+      'The old foyer is now its entry end: a lamp under a kolam panel ahead of the door, a 4\' arch on to the family hall beside it',
+      'TV wall on the court side facing the sofa set; smart speaker, air purifier, video door phone; windows east and onto the court'] },
   // Family hall: a ring round the open-to-sky courtyard, and the TV corner at the front, open to the dining.
   { id: 'family', name: 'Family Hall', local: 'கூடம்', level: 0, group: 'Living', floor: 'oxide',
     rects: [[19.5, 25.5, 33, 37.5], [15.5, 21.125, 19.5, 29], [33, 25.5, 41.25, 31], [19.5, 13.75, 41.25, 17.5], [19.5, 17.5, 25, 25.5], [33, 17.5, 41.25, 25.5]],
     label: [29.0, 27.3], labelW: 7,
     notes: ['The heart of the house, wrapped round the courtyard (nadumuttam) at the centre',
-      'TV on the foyer wall, facing the dining: seen from the kitchen\'s breakfast counter across the dining',
+      'TV on the formal living\'s wall, facing the dining: seen from the kitchen\'s breakfast counter across the dining',
       'A 9\' opening to the oonjal hall; the stair, the suite 2 wardrobe and the guest lobby open straight off it'] },
   { id: 'courtyard', name: 'Courtyard', local: 'நடு முற்றம்', level: 0, group: 'Living', outdoor: true, floor: 'pebble',
     rects: [[25, 17.5, 33, 25.5]], label: [29.0, 24.5], labelW: 5,
@@ -236,10 +233,12 @@ export const ROOMS = [
   // ---- Outbuilding (front, south-east corner of the plot) -------------------
   { id: 'garage', name: 'Car Garage', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'paver',
     rects: [[-8, 94, 12, 108]], label: [2, 106.4], labelScale: 0.8,
-    notes: ['One car, opens onto the forecourt with a rolling shutter', 'Ramp down to the drive', 'Door to the store room'] },
-  { id: 'annex_store', name: 'Store Room', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'tile',
+    notes: ['One car, opens onto the forecourt with a rolling shutter', 'Ramp down to the drive', 'Door to the workshop', 'Grain, household boxes, the bicycle and garden tools on its side walls'] },
+  { id: 'annex_store', name: 'Maker Workshop', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'tile',
     rects: [[-16, 94, -8, 108]], label: [-12, 101], labelRot: 90, labelScale: 0.7,
-    notes: ['Farm and household store: tools, grain, garden kit', 'Entered from the garage'] },
+    notes: ['Was the store room: a workbench with a tool wall, a 3D printer, a soldering station with a fume extractor, a dust extractor and parts shelves',
+      'Entered from the garage: lift the shutter for big jobs; an exhaust fan by the high window clears fumes and dust',
+      'Away from the bedrooms, on its own board (the annex DB); the printer stays on through a power cut'] },
   { id: 'worker_room', name: 'Worker Room', level: 0, group: 'Outbuilding', annex: 'outbuilding', floor: 'tile',
     rects: [[-10, 82, 3, 94]], label: [-3.2, 91.6], labelScale: 0.8,
     notes: ['Own door to the forecourt, away from the house entrance',
@@ -316,7 +315,7 @@ export const ROOMS = [
     rects: [[19.5, 25.5, 41.25, 37.5], [19.5, 13.75, 41.25, 17.5], [19.5, 17.5, 25, 25.5], [33, 17.5, 41.25, 25.5], [15.5, 21.125, 19.5, 29]], label: [29.0, 27.3],
     notes: ['Family lounge and library wrapped round the courtyard void, open to it behind a 3\'-6" MS bar railing, no glass',
       'The stair opens straight into it, no lobby; doors to the master suite, the game room, the balcony and the studio terrace',
-      'Above the family hall and the foyer'] },
+      'Above the family hall and the formal living\'s entry end'] },
   { id: 'ots', name: 'Courtyard Void', local: 'நடு முற்றம்', level: 1, group: 'Circulation', outdoor: true, void: true, floor: 'pebble',
     rects: [[25, 17.5, 33, 25.5]], floorRects: [], label: [29.0, 21.5], labelW: 5,
     notes: ['The ground-floor courtyard open on up to the roof skylight', 'Bar railing, no glass; daylight from the full 8\' × 8\' of sky'] },
@@ -388,6 +387,7 @@ export const ROOMS = [
 export const BEAMS = [
   { level: 1, axis: 'h', c: 12.625, a: 14.125, b: 19.5 },    // bedroom | dressing room, over suite 2's wardrobe
   { level: 2, axis: 'v', c: 19.5, a: 21.125, b: 29 },        // service room's east wall, over the lounge by the stair
+  { level: 1, axis: 'v', c: 41.25, a: 32.25, b: 37.5 },      // lounge | studio wall, over the formal living's open entry end (old foyer wall)
 ];
 // Room pairs with no masonry wall between them (open plan, glass, open terrace).
 export const OPEN = [['courtyard', 'family'], ['ots', 'lounge']];
@@ -408,9 +408,8 @@ export const EXTRA_COLUMNS = [[14.125, 21.125]];   // on the master bath's back 
 // into: room the leaf swings into. hinge: 'a' = low-coordinate jamb, 'b' = high.
 export const DOORS = [
   // ── Ground floor: only two doors lead outside — the main door and the service door ──
-  { level: 0, x: 35.75, y: 37.5, w: 5, type: 'double', into: 'foyer', name: 'Main door' },
-  { level: 0, x: 39, y: 31, w: 4, type: 'arch' },                       // foyer → family hall, to the right of the lamp
-  { level: 0, x: 41.25, y: 34.875, w: 4, type: 'arch' },                // foyer → formal living
+  { level: 0, x: 38, y: 37.5, w: 5, type: 'double', into: 'hall', name: 'Main door' },   // north corner of the front court
+  { level: 0, x: 35.375, y: 31, w: 4, type: 'arch' },                   // formal living's entry end → family hall, left of the lamp
   { level: 0, x: 41.25, y: 23.75, w: 9, type: 'opening' },              // family hall ↔ oonjal hall: one hall on a beam
   { level: 0, x: 54.5, y: 32.25, w: 3, type: 'double', into: 'pooja' }, // oonjal hall → pooja, facing the altar
   { level: 0, x: 15.5, y: 27.0, w: 3, type: 'arch' },                   // family hall → stair foot
@@ -420,7 +419,7 @@ export const DOORS = [
   { level: 0, x: 17.5, y: 21.125, w: 2.75, type: 'single', into: 'bed2_wardrobe', hinge: 'a' },
   { level: 0, x: 14.125, y: 10.4, w: 3, type: 'single', into: 'bed2_bed', hinge: 'b' },
   { level: 0, x: 9.775, y: 14.6, w: 3, type: 'single', into: 'bed2_bath', hinge: 'a' },       // parents' bath: 3' door
-  { level: 0, x: 21.6, y: 13.75, w: 2.75, type: 'single', into: 'bed3_bed', hinge: 'a', name: 'Bedroom 3 door' },   // family hall → bedroom 3
+  { level: 0, x: 21.6, y: 13.75, w: 2.75, type: 'single', into: 'bed3_bed', hinge: 'a', name: 'Bedroom 3 door', vent: true },   // family hall → bedroom 3
   { level: 0, x: 41.25, y: 16.1, w: 3, type: 'single', into: 'guest_lobby', hinge: 'a' },    // family hall → guest lobby
   { level: 0, x: 53.0, y: 8.5, w: 2.5, type: 'single', into: 'common_bath', hinge: 'a' },
   { level: 0, x: 49.6, y: 8.5, w: 2, type: 'single', into: 'linen', hinge: 'a' },
@@ -432,7 +431,7 @@ export const DOORS = [
   { level: 0, x: 12, y: 101, w: 9, type: 'shutter', name: 'Garage shutter' },
   { level: 0, x: -8, y: 101, w: 3, type: 'single', into: 'annex_store', hinge: 'a' },
   { level: 0, x: 0, y: 82, w: 3, type: 'single', into: 'worker_room', hinge: 'a', name: 'Worker room door' },
-  { level: 0, x: 3, y: 88, w: 2.75, type: 'single', into: 'worker_kitchen', hinge: 'a' },
+  { level: 0, x: 3, y: 88, w: 2.75, type: 'single', into: 'worker_kitchen', hinge: 'a', vent: true },
   { level: 0, x: -10, y: 92, w: 2.5, type: 'single', into: 'worker_bath', hinge: 'b' },
   // ── Sump corner ──
   { level: 0, x: 68, y: 105.6, w: 3, type: 'single', into: 'gate_store', hinge: 'b', name: 'Shop door' },
@@ -449,7 +448,7 @@ export const DOORS = [
   { level: 1, x: 41.25, y: 16.1, w: 3, type: 'single', into: 'terrace_rear', hinge: 'b', name: 'Lounge terrace door' },   // opens out
   { level: 1, x: 49.4, y: 18.5, w: 4.5, type: 'double', into: 'studio', name: 'Studio terrace doors' },
   { level: 1, x: 30.5, y: 37.5, w: 4.5, type: 'double', into: 'lounge', name: 'Balcony doors' },
-  { level: 1, x: 33.0, y: 13.75, w: 2.75, type: 'single', into: 'game', hinge: 'b', name: 'Game room door' },
+  { level: 1, x: 33.0, y: 13.75, w: 2.75, type: 'single', into: 'game', hinge: 'b', name: 'Game room door', vent: true },
   { level: 1, x: 41.25, y: 5.2, w: 2.5, type: 'single', into: 'ladies_bath', hinge: 'a', name: 'Ladies\' bath door' },
   { level: 1, x: 41.25, y: 9.0, w: 2.5, type: 'single', into: 'mens_bath', hinge: 'b', name: 'Men\'s bath door' },
   // ── Roof ──
@@ -460,8 +459,8 @@ export const DOORS = [
 // Windows on outer walls. sill / head: height above that level's floor.
 export const WINDOWS = [
   // ── Ground floor ──
-  { level: 0, x: 5.6, y: 0, w: 3, sill: 2.5, head: 7 },         // bedroom 2, west, beside the bed
-  { level: 0, x: 10.75, y: 0, w: 5.5, sill: 1.5, head: 7 },     // bedroom 2, west, over the thinnai seat
+  { level: 0, x: 5.6, y: 0, w: 3, sill: 2.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },         // bedroom 2, west, beside the bed
+  { level: 0, x: 10.75, y: 0, w: 5.5, sill: 1.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },     // bedroom 2, west, over the thinnai seat
   { level: 0, x: 0, y: 11.1, w: 2, sill: 3, head: 7 },          // bedroom 2, south
   { level: 0, x: 0, y: 17.6, w: 2.5, sill: 5, head: 7 },        // suite 2 bath, by the tub
   { level: 0, x: 15.4, y: 0, w: 1.5, sill: 5, head: 7 },        // suite 2 wardrobe, over the aisle
@@ -469,7 +468,7 @@ export const WINDOWS = [
   { level: 0, x: 0, y: 33.25, w: 4, sill: 2.5, head: 7 },       // dining, south onto the thinnai
   { level: 0, x: 9.75, y: 46, w: 5, sill: 3.5, head: 7 },       // kitchen, east, over the counter
   { level: 0, x: 19.5, y: 44, w: 2.5, sill: 3.5, head: 7 },     // kitchen, north, over the sink
-  { level: 0, x: 24.5, y: 0, w: 4, sill: 2.5, head: 7 },        // bedroom 3, west onto the back garden
+  { level: 0, x: 24.5, y: 0, w: 4, sill: 2.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },        // bedroom 3, west onto the back garden
   { level: 0, x: 33.3, y: 0, w: 2, sill: 5, head: 7 },          // bedroom 3 bath
   { level: 0, x: 26.25, y: 37.5, w: 5.5, sill: 1.5, head: 8 },  // family TV corner → sit-out: wide, jali shutters
   { level: 0, x: 48.4, y: 46, w: 4.5, sill: 2, head: 7.5 },       // formal living, east
@@ -488,29 +487,29 @@ export const WINDOWS = [
   { level: 0, x: -16, y: 88, w: 2, sill: 5, head: 7 },          // worker bath
   { level: 0, x: 72.5, y: 110, w: 4, sill: 3, head: 6.5, hatch: true },  // shop: open counter window onto the road
   { level: 0, x: 77, y: 96.75, w: 2, sill: 6, head: 7.5 },      // motor room vent over the sump
-  { level: 0, x: 68, y: 99.9, w: 1.4, sill: 6, head: 7.5 },     // wash store ventilator
+  { level: 0, x: 68, y: 99.9, w: 1.4, sill: 6, head: 7.5, shade: { d: 1.75 } },     // wash store ventilator
   { level: 0, x: 69, y: -6.55, w: 2, sill: 5.5, head: 7 },      // outside bath ventilator
-  { level: 0, x: 68, y: 91.4, w: 1.4, sill: 1.5, head: 6, grille: true },   // dog room: grille openings on three sides
+  { level: 0, x: 68, y: 91.4, w: 1.4, sill: 1.5, head: 6, grille: true, shade: { d: 1.75 } },   // dog room: grille openings on three sides
   { level: 0, x: 77, y: 88, w: 3, sill: 1.5, head: 6, grille: true },
-  { level: 0, x: 72.5, y: 83.5, w: 3, sill: 1.5, head: 6, grille: true },
+  { level: 0, x: 72.5, y: 83.5, w: 3, sill: 1.5, head: 6, grille: true, shade: { d: 1.75 } },
   // ── First floor ──
-  { level: 1, x: 5.6, y: 0, w: 3, sill: 2.5, head: 7 },         // master bedroom, west, beside the bed
-  { level: 1, x: 10.75, y: 0, w: 5.5, sill: 1.5, head: 7 },     // master bedroom, west, over the thinnai seat
+  { level: 1, x: 5.6, y: 0, w: 3, sill: 5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },           // master bedroom, west, beside the bed: a high window (less afternoon sun, privacy at the bed)
+  { level: 1, x: 10.75, y: 0, w: 5.5, sill: 1.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },     // master bedroom, west, over the thinnai seat
   { level: 1, x: 0, y: 11.1, w: 2, sill: 3, head: 7 },          // master bedroom, south
   { level: 1, x: 0, y: 17.6, w: 2.5, sill: 5, head: 7 },        // master bath, by the tub
-  { level: 1, x: 15.75, y: 0, w: 4, sill: 2.5, head: 7 },       // master bedroom, west, at the sitting corner
-  { level: 1, x: 0, y: 25.05, w: 3, sill: 6.5, head: 9.5 },     // stair, south, at the mid landing
-  { level: 1, x: 19.5, y: 32.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → porch terrace
-  { level: 1, x: 17.5, y: 29, w: 2.75, sill: 2.5, head: 7 },    // lounge by the stair → porch terrace, where its door was
-  { level: 1, x: 24.5, y: 37.5, w: 3.5, sill: 2.5, head: 7 },   // lounge → balcony
+  { level: 1, x: 15.75, y: 0, w: 3, sill: 2.5, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },       // master bedroom, west, at the sitting corner (3', was 4': less west glass)
+  { level: 1, x: 0, y: 25.05, w: 3, sill: 6.5, head: 9.5, shade: { d: 1.75 } },     // stair, south, at the mid landing
+  { level: 1, x: 19.5, y: 32.5, w: 3.5, sill: 2.5, head: 7, shade: { d: 1.75 } },   // lounge → porch terrace
+  { level: 1, x: 17.5, y: 29, w: 2.75, sill: 2.5, head: 7, shade: { d: 1.75 } },    // lounge by the stair → porch terrace, where its door was
+  { level: 1, x: 24.5, y: 37.5, w: 3.5, sill: 2.5, head: 7, shade: { d: 1.75 } },   // lounge → balcony
   { level: 1, x: 57.5, y: 25.4, w: 5, sill: 2.5, head: 7 },     // work studio, north, over the desk
   { level: 1, x: 57.5, y: 39, w: 5, sill: 2.5, head: 7 },       // work studio, north, at the sitting area
   { level: 1, x: 49.4, y: 46, w: 8, sill: 2.5, head: 7 },       // work studio, east, the front
-  { level: 1, x: 41.25, y: 41.75, w: 3, sill: 2.5, head: 7 },   // work studio → balcony
-  { level: 1, x: 21.4, y: 0, w: 2.8, sill: 3, head: 7 },        // game room, west, either side of the screen wall
-  { level: 1, x: 32.85, y: 0, w: 2.5, sill: 3, head: 7 },
+  { level: 1, x: 41.25, y: 41.75, w: 3, sill: 2.5, head: 7, shade: { d: 1.75 } },   // work studio → balcony
+  { level: 1, x: 21.4, y: 0, w: 2.8, sill: 3, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },        // game room, west, either side of the screen wall
+  { level: 1, x: 32.85, y: 0, w: 2.5, sill: 3, head: 7, shade: { d: 2.5, fins: 1.5, blind: true } },
   { level: 1, x: 39.75, y: 0, w: 2, sill: 5, head: 7 },         // ladies' bath ventilator
-  { level: 1, x: 41.25, y: 12.6, w: 1.6, sill: 5.5, head: 7 },  // men's bath ventilator, over the terrace handwash
+  { level: 1, x: 41.25, y: 12.6, w: 1.6, sill: 5.5, head: 7, shade: { d: 1.75 } },  // men's bath ventilator, over the terrace handwash
   // ── Roof: the service room's jali windows ──
   ...[[0, 5.5], [0, 16.5], [4.5, 0], [10, 0]].map(([x, y]) => ({ level: 2, x, y, w: 4, sill: 3, head: 7, grille: true })),
 ];
@@ -570,6 +569,40 @@ const BATH_PARENTS = [
 ];
 const yard = o => ({ level: 0, lift: -FFL, ...o });      // things standing on the ground, not the plinth
 
+// Garden: trees and shrubs that grow well in Tamil Nadu, placed so their roots stay clear of the house and the buried
+// services. Root class: L = big tree (20' from the plinth, 15' from any pit, 10' from a buried pipe), M = medium
+// (10' / 10' / 6'), S = small tree or shrub (5' / 6' / 3'). check-plan holds every tree and palm to its class.
+// Tall trees stand south and west (Vastu), where they also shade the west wall in the afternoon; the north and the
+// north-east keep to low flowering shrubs. Sizes are for trees about ten years old.
+export const CLEARANCE = { L: { plinth: 20, pit: 15, pipe: 10 }, M: { plinth: 10, pit: 10, pipe: 6 }, S: { plinth: 5, pit: 6, pipe: 3 } };
+export const PLANTING = [
+  // west garden: a row of shade and fruit trees across the back of the house
+  { name: 'Neem', local: 'வேம்பு', form: 'neem', cls: 'L', x: -10, y: -22, h: 15, r: 7.5, why: 'evergreen shade on the south-west corner; dry-hardy; leaves keep pests off' },
+  { name: 'Mango', local: 'மா', form: 'mango', cls: 'L', x: 2, y: -22, h: 9, r: 8, why: 'broad low canopy in front of bedroom 2 and the master bedroom above it; fruit in April to June' },
+  { name: 'Jamun', local: 'நாவல்', form: 'round', cls: 'L', x: 17, y: -22, h: 14, r: 6.5, why: 'tall evergreen shade for bedroom 3 and the game room; fruit in June and July' },
+  { name: 'Guava', local: 'கொய்யா', form: 'multi', cls: 'M', x: 30, y: -19, h: 5, r: 4, why: 'small fruit tree by the herb bed; easy to pick' },
+  { name: 'Sapota', local: 'சப்போட்டா', form: 'round', cls: 'M', x: 40, y: -19, h: 6, r: 4.5, why: 'dense evergreen; shades the washing place lean-to' },
+  { name: 'Golden shower', local: 'கொன்றை', form: 'konrai', cls: 'M', x: 52, y: -20, h: 12, r: 5.5, bloom: 'chains', why: 'yellow flower chains in April and May; light shade for the laundry court' },
+  { name: 'Amla', local: 'நெல்லி', form: 'round', cls: 'M', x: 82, y: -24, h: 8, r: 4, why: 'hardy fruit tree in the north-west corner, away from the septic tank' },
+  // kitchen garden: kept on the clear ground between the drains and the earth pits
+  { name: 'Drumstick', local: 'முருங்கை', form: 'moringa', cls: 'S', x: -16, y: 32, h: 12, r: 3.5, why: 'light shade on the outdoor wash yard; leaves and pods for the kitchen' },
+  { name: 'Curry leaf', local: 'கறிவேப்பிலை', form: 'round', cls: 'S', x: -12, y: 0.5, h: 4, r: 1.8, why: 'a step from the kitchen door' },
+  { name: 'Lemon', local: 'எலுமிச்சை', form: 'round', cls: 'S', x: -15, y: 3.5, h: 4, r: 2, bloom: 'fruit', why: 'fruits most of the year in full sun' },
+  // flowering small trees
+  { name: 'Night jasmine', local: 'பவளமல்லி', form: 'round', cls: 'S', x: 42, y: 80, h: 5, r: 2.5, bloom: 'white', why: 'scented flowers for the puja, beside the front path' },
+  { name: 'Night jasmine', local: 'பவளமல்லி', form: 'round', cls: 'S', x: 70, y: 10, h: 5, r: 2.5, bloom: 'white', why: 'low enough for the north lawn' },
+  // play area: two small fruit trees by the sandpit and the swing
+  { name: 'Pomegranate', local: 'மாதுளை', form: 'multi', cls: 'S', x: 47.6, y: 59.6, h: 4.5, r: 2.6, bloom: 'red', why: 'small fruit tree; light shade over the sandpit' },
+  { name: 'Pomegranate', local: 'மாதுளை', form: 'multi', cls: 'S', x: 58, y: 70.5, h: 4.5, r: 2.6, bloom: 'red', why: 'beside the swing, moved clear of a buried pipe' },
+  // flowering shrubs, kept low on the north and east lawns
+  ...[[75, 30], [70, 36], [75, 40], [50, 55], [74, 55]].map(([x, y]) => ({ name: 'Hibiscus', local: 'செம்பருத்தி', form: 'bush', cls: 'S', x, y, r: 1.8, bloom: 'red', why: 'flowers all year; low for the north side' })),
+  ...[[64, 40], [70, 18], [66, 54]].map(([x, y]) => ({ name: 'Crape jasmine', local: 'நந்தியாவட்டை', form: 'bush', cls: 'S', x, y, r: 1.6, bloom: 'white', why: 'white flowers for the puja; needs little water' })),
+];
+// coconut palms, south and west only; two moved off the soak pits (worker septic soak, main soak pit)
+export const PALMS = [[-14, -12, 30, 0.10], [-15, 50, 28, -0.08], [10, -25, 31, -0.1], [56, -26, 29, 0.06], [-15.5, 56.5, 27, 0.12]];
+// clipped hedge on the lawn side of the front stone path, with a gap at the way into the play area
+export const HEDGES = [{ name: 'Ixora hedge', local: 'இட்லிப்பூ', x: 39, y: 59.75, len: 5.5 }, { name: 'Ixora hedge', local: 'இட்லிப்பூ', x: 39, y: 80.75, len: 26.5 }];
+
 export const FURNITURE = [
   // ══ Ground floor ══
   // Sit-out and portico: three timber pillars carry the balcony's front beam, two of them framing the steps
@@ -577,19 +610,20 @@ export const FURNITURE = [
   { level: 0, t: 'armchair', x: 21.9, y: 41.6, rot: 160 }, { level: 0, t: 'armchair', x: 27.1, y: 41.6, rot: 200 },
   { level: 0, t: 'roundTable', x: 24.5, y: 39.6, r: 0.9, h: 1.6 },
   { level: 0, t: 'plant', x: 20.4, y: 45.3, s: 0.9 }, { level: 0, t: 'plant', x: 40.4, y: 45.3, s: 0.9 },
-  { level: 0, t: 'shoeCabinet', x: 39.7, y: 38.6, w: 2.8 },
-  { level: 0, t: 'nilavilakku', x: 35.75, y: 32.0 },                    // foyer: the first thing through the door
+  { level: 0, t: 'shoeCabinet', x: 33.9, y: 38.6, w: 2.8 },
+  { level: 0, t: 'nilavilakku', x: 39.4, y: 32.0 },                     // entry end of the formal living: the first thing through the door
 
   // Formal living
   { level: 0, t: 'sofa', x: 49.7, y: 39.5, w: 8, rot: 270 },            // on the pooja's wall, facing the room
-  { level: 0, t: 'armchair', x: 43.2, y: 38.8, rot: 90 }, { level: 0, t: 'armchair', x: 43.2, y: 42.0, rot: 90 },
+  { level: 0, t: 'tvUnit', x: 42.3, y: 40.0, w: 4.4, rot: 90, soundbar: true },   // TV wall on the court side, facing the sofa
+  { level: 0, t: 'armchair', x: 46.3, y: 36.0, rot: 0 }, { level: 0, t: 'armchair', x: 46.3, y: 44.4, rot: 180 },
   { level: 0, t: 'roundTable', x: 46.3, y: 40.2, r: 1.3, h: 1.3 },
   { level: 0, t: 'rug', x: 46.4, y: 40.2, w: 9, d: 8 },
   { level: 0, t: 'console', x: 46.5, y: 33.1, w: 4 },
   { level: 0, t: 'uruli', x: 49.9, y: 44.6 },
   { level: 0, t: 'plant', x: 42.6, y: 44.6, s: 1.0 },
 
-  // Family hall: TV corner at the front, the TV on the foyer wall facing the dining and the kitchen counter beyond it,
+  // Family hall: TV corner at the front, the TV on the formal living's wall facing the dining and the kitchen counter beyond it,
   // the sofa's back to the dining; the ring round the courtyard: timber pillars at its corners, an uruli, a bookshelf
   { level: 0, t: 'tvUnit', x: 31.95, y: 33.5, w: 3.9, rot: 270 },
   { level: 0, t: 'sofa', x: 23.2, y: 33.5, w: 5.5, rot: 90 },
@@ -613,7 +647,7 @@ export const FURNITURE = [
   { level: 0, t: 'rug', x: 54.5, y: 40.6, w: 3.6, d: 3.6 },
 
   // Stair foot: pantry racks under the top landing
-  { level: 0, t: 'racks', x: 13.3, y: 22.125, len: 3.8 },
+  { level: 0, t: 'racks', x: 14.3, y: 22.125, len: 2.4 },   // shortened in item 6 so the under-stair cupboard opens
 
   // Dining (where the car porch was): table for six, basin on the stair wall
   { level: 0, t: 'diningTable', x: 6.6, y: 33.25, len: 6.5, wid: 3 },
@@ -632,6 +666,7 @@ export const FURNITURE = [
 
   // Utility (under the men's bath)
   { level: 0, t: 'washer', x: 36.4, y: 12.5, rot: 180 }, { level: 0, t: 'washer', x: 38.6, y: 12.5, dryer: true, rot: 180 },
+  { level: 0, t: 'exhaustFan', x: 36, y: 7.2, y0: 8, room: 'utility' },   // fix plan F3: ducted over the wash area to the back wall
   { level: 0, t: 'counter', x: 36.25, y: 9.0, len: 2.5, sink: [0], rot: 90 },
   { level: 0, t: 'counter', x: 40.25, y: 3.6, len: 4, sink: [0], rot: 270 },        // wash area: laundry and garden sink on the store wall
 
@@ -651,6 +686,7 @@ export const FURNITURE = [
   { level: 0, t: 'bed', x: 23.2, y: 7.6, w: 5, l: 6.75, rot: 90 },
   { level: 0, t: 'rug', x: 25.6, y: 7.6, w: 5, d: 6 },
   { level: 0, t: 'desk', x: 25.6, y: 1.475, w: 3.6 },
+  { level: 0, t: 'vanity', x: 28.4, y: 5.95, w: 1.8, d: 1.5, basins: 1, rot: 270 },   // fix plan F4: a basin outside the bath, on its wet wall
   { level: 0, t: 'wardrobe', x: 32.1, y: 8.25, len: 4.5 },
   { level: 0, t: 'shower', x: 33.3125, y: 1.875, w: 2.625, d: 3, glass: ['left', 'front'] },
   { level: 0, t: 'wc', x: 33.45, y: 5.3, rot: 270 },
@@ -681,8 +717,6 @@ export const FURNITURE = [
   yard({ t: 'planterBed', x: -16.6, y: 16, len: 8, d: 1.6, rot: 90 }),
   yard({ t: 'cover', x: -11.8, y: 20, w: 3, d: 3, round: true, pit: true }),
   ...[[-13.8, 21.6], [-9.8, 21.8], [-11.8, 18]].map(([x, y], i) => yard({ t: 'banana', x, y, h: 7 + i * 0.6 })),
-  yard({ t: 'tree', x: -7.6, y: 24, h: 10, r: 3 }),                                // drumstick, shading the yard
-  yard({ t: 'tree', x: -8, y: 6.5, h: 5, r: 1.8 }),                                // curry leaf
   yard({ t: 'stones', x: -9.6, y: 26.6, len: 5, rot: 90 }),
   // Bath side (north-west, Vayu): washing place under a lean-to on the house wall, lines, boiler, low walls
   yard({ t: 'leanTo', x: 42.5, y: -2.6, w: 13, d: 5, h: 10.5, drop: 1.5, rot: 180 }),
@@ -701,15 +735,19 @@ export const FURNITURE = [
 
   // Tulsi maadam on the lawn north-east of the entrance (Vastu: north-east), in open sun beyond the tiled eave
   yard({ t: 'tulsi', x: 40.5, y: 54.0 }),
+  // big pots either side of the portico steps, on the ground (jasmine)
+  yard({ t: 'plant', x: 30.3, y: 48.0, s: 1.2 }), yard({ t: 'plant', x: 38.7, y: 48.0, s: 1.2 }),
+  // herb pots by the kitchen garden (mint, tulsi, aloe)
+  ...[-8, -9.4].map(x => yard({ t: 'plant', x, y: 1.4, s: 0.8 })),
 
   // ── Chettinad art ──
   // Kolam on the floor: at the main door, and in front of the pooja door
-  { level: 0, t: 'kolam', x: 35.75, y: 40.2, r: 1.5 },
+  { level: 0, t: 'kolam', x: 38.0, y: 40.2, r: 1.5 },
   { level: 0, t: 'kolam', x: 54.5, y: 30.4, r: 1.0 },
   // A pair of elephant statues on pedestals either side of the portico steps, under the tiled eave, facing the gate
   yard({ t: 'elephant', x: 29.4, y: 48.5 }), yard({ t: 'elephant', x: 39.6, y: 48.5 }),
   // Paintings (mural: w × h at y0 above the floor, back on the wall face; rot = the way it faces)
-  { level: 0, t: 'mural', art: 'kolam', x: 35.75, y: 31.3, w: 2.4, h: 2.4, y0: 4.0 },                // foyer, ahead of the main door, over the lamp
+  { level: 0, t: 'mural', art: 'kolam', x: 39.4, y: 31.3, w: 2.4, h: 2.4, y0: 4.0 },                 // entry end, ahead of the main door, over the lamp
   { level: 0, t: 'mural', art: 'tanjore', x: 51.2, y: 39.5, w: 3.2, h: 3.6, y0: 3.6, rot: 270 },                // formal living, above the sofa
   { level: 0, t: 'mural', art: 'chettinad', x: 19.8, y: 17.4, w: 5, h: 3.2, y0: 4.2, rot: 90 },         // family hall, south wall
   { level: 0, t: 'mural', art: 'chettinad', x: 47.4, y: 18.8, w: 4, h: 2.6, y0: 4.2 },                 // oonjal hall, behind the swing
@@ -729,8 +767,44 @@ export const FURNITURE = [
 
   // Outbuilding: garage, store, worker unit
   { level: 0, t: 'car', x: 2, y: 101, rot: 270 },
-  { level: 0, t: 'racks', x: -15.1, y: 101, len: 12.8, rot: 90 },
-  { level: 0, t: 'sacks', x: -11.4, y: 96.4 },
+  // Garage side walls: what the store room held, on racks along the back wall (the car's doors still open)
+  { level: 0, t: 'racks', x: -2.5, y: 107.25, len: 8, rot: 180 },
+  { level: 0, t: 'sacks', x: 3.6, y: 106.9 },
+  // item 1: Maker workshop in the old store room, off the garage
+  { level: 0, t: 'workbench', x: -12.3, y: 106.5, w: 6.8, d: 2.2, rot: 180, room: 'annex_store' },
+  { level: 0, t: 'toolWall', x: -12.3, y: 107.6, w: 6, rot: 180, room: 'annex_store' },
+  { level: 0, t: 'printer3d', x: -14.5, y: 103.6, rot: 90, room: 'annex_store' },
+  { level: 0, t: 'racks', x: -12, y: 95.2, len: 6.4, rot: 0, room: 'annex_store' },
+  { level: 0, t: 'dustExtractor', x: -9.2, y: 104.9, room: 'annex_store' },
+  { level: 0, t: 'exhaustFan', x: -15.6, y: 98.2, rot: 90, room: 'annex_store' },
+  { level: 0, t: 'fireExtinguisher', x: -8.6, y: 96.2, rot: 270, room: 'annex_store' },
+  // item 2: smart home. A wall cabinet in the store holds the home server (a Jetson running Home Assistant, a Zigbee and
+  // ESP32 gateway, a PoE switch); a smart lock on the main door; motion lights on the outer walls; a sliding-gate motor
+  { level: 0, t: 'homeServer', x: 41.65, y: 4.6, rot: 90, room: 'store' },
+  { level: 0, t: 'smartLock', x: 38.35, y: 37.7, room: 'sitout' },
+  ...[[2, -0.5, 180], [56, -0.5, 180], [58, 30, 90], [12.5, 96.5, 90], [67.5, 90, 270], [59.5, -9.5, 270]].map(([x, y, rot]) => ({ level: 0, t: 'motionLight', x, y, rot, lift: -FFL })),
+  yard({ t: 'gateMotor', x: 54.5, y: 108.6 }),
+  // item 3, water smarts: a tank controller beside the pump starter, and a small pump for the greywater tank in the laundry court
+  { level: 0, t: 'tankController', x: 75.5, y: 101.0, rot: 180, room: 'motor_room' },
+  yard({ t: 'greyPump', x: 39.6, y: -9, rot: 270 }),
+  // item 5, parents' comfort: amber night lights low on the wall from their bed to their toilet, call buttons by the bed and
+  // the WC with chimes in the family hall and the upper lounge, and a bench under the mango reached by steps off the thinnai
+  ...[[14.05, 8.8, 270], [9.2, 12.55, 180], [14.2, 11.6, 90], [11.9, 12.7, 0], [9.7, 16.5, 270]].map(([x, y, rot]) => ({ level: 0, t: 'nightLight', x, y, rot })),
+  { level: 0, t: 'callButton', x: 0.05, y: 3.0, rot: 90, room: 'bed2_bed' },
+  { level: 0, t: 'callButton', x: 6.9, y: 21.05, rot: 180, room: 'bed2_bath' },
+  { level: 0, t: 'chime', x: 15.55, y: 27.5, rot: 90 }, { level: 1, t: 'chime', x: 15.55, y: 27.5, rot: 90 },
+  yard({ t: 'stones', x: -2.6, y: -8, len: 12, rot: 90 }),
+  yard({ t: 'bench', x: 1.2, y: -16.8, w: 5 }),
+  // item 6, storage: a shoe cabinet and a bench under the kitchen window by the steps from the carport, lofts over every
+  // wardrobe, a pull-out cupboard under the upper flight, and a bike stand and garden-tool rack in the garage
+  yard({ t: 'shoeCabinet', x: 11.3, y: 47.0, w: 1.8, d: 1.2 }), yard({ t: 'bench', x: 8.8, y: 47.1, w: 3 }),
+  ...[[0, 50.0, 17.25, 6, 180], [0, 18.125, 9.1, 17, 270], [0, 32.1, 8.25, 4.5, 0], [1, 18.25, 16, 6, 270], [1, 12.8, 13.875, 3.6, 0]]
+    .map(([level, x, y, len, rot]) => ({ level, t: 'loft', x, y, len, rot })),
+  { level: 0, t: 'cupboard', x: 8.9, y: 23.0, w: 3.2, d: 4.8, h: 6.5, rot: 90, room: 'stairs' },
+  { level: 0, t: 'bikeStand', x: 4, y: 94.6, rot: 0 }, { level: 0, t: 'cycle', x: 4, y: 95.3, rot: 90 },
+  { level: 0, t: 'gardenTools', x: 9.3, y: 94.4, rot: 0 },
+  // item 8, repair access: a service shaft on each floor around the boards and the risers, with a lockable door
+  ...[0, 1].map(level => ({ level, t: 'serviceShaft', x: 16.2, y: 23.0, w: 2.6, d: 1.4, rot: 90 })),
   { level: 0, t: 'bed', x: -6.45, y: 86, w: 3.5, l: 6.5, rot: 90 },
   { level: 0, t: 'shelves', x: -2.6, y: 93.2, len: 4, rot: 180, d: 1.2 },
   { level: 0, t: 'armchair', x: 0.6, y: 90.2, rot: 240 },
@@ -752,12 +826,16 @@ export const FURNITURE = [
   yard({ t: 'slide', x: 72, y: 65.5, rot: 180 }),
   yard({ t: 'seesaw', x: 79.5, y: 65, len: 7 }),
   yard({ t: 'bench', x: 49, y: 70.4, w: 4, rot: 180 }),
-  yard({ t: 'tree', x: 47.6, y: 59.6, h: 5.5, r: 2.6 }), yard({ t: 'tree', x: 82.4, y: 70.2, h: 5.5, r: 2.6 }),
 
   // Back garden + site services
-  ...[[-4, -18], [12, -14], [26, -21], [50, -19], [66, -21]].map(([x, y]) => yard({ t: 'tree', x, y })),
+  // garden trees and shrubs (PLANTING) and the hedge along the front path (HEDGES)
+  ...PLANTING.map(p => yard(p.form === 'bush' ? { t: 'bush', x: p.x, y: p.y, r: p.r, bloom: p.bloom, species: p.name }
+    : { t: 'tree', x: p.x, y: p.y, h: p.h, r: p.r, form: p.form, bloom: p.bloom, species: p.name })),
+  ...HEDGES.map(h => yard({ t: 'hedge', x: h.x, y: h.y, len: h.len, rot: 90 })),
   yard({ t: 'planterBed', x: 35.5, y: -24.5, len: 24, d: 4 }),
   yard({ t: 'cover', x: 81, y: 105, w: 2, d: 2, pipe: true }), yard({ t: 'cover', x: 80.5, y: 97, w: 6, d: 5 }),
+  // fix plan F2: rain-water harvesting: first-flush and filter chamber before the sump, recharge well for its overflow
+  yard({ t: 'cover', x: 80.5, y: 92.5, w: 2.5, d: 2.5 }), yard({ t: 'cover', x: 81, y: 88, w: 4.5, d: 4.5, round: true }),
   yard({ t: 'cover', x: 76, y: -13, w: 10, d: 6, septic: true }), yard({ t: 'cover', x: 64, y: -25, w: 4, d: 4, round: true }),
 
   // ══ First floor ══
@@ -832,6 +910,9 @@ export const FURNITURE = [
   { level: 1, t: 'coveredWalk', x: 43.5, y: 9.25, len: 18, w: 4.5, rot: 90 },
   { level: 1, t: 'coveredWalk', x: 49.5, y: 16.4, len: 7.5, w: 4.2, rot: 180 },
   { level: 1, t: 'planter', x: 56.4, y: 9.0, len: 16, rot: 270 },
+  // fix plan F4: an upstairs laundry under the covered walk by the baths' wet wall, and drying lines on the terrace
+  { level: 1, t: 'washer', x: 42.45, y: 2.1, rot: 90 },
+  { level: 1, t: 'dryingLines', x: 48.2, y: 8.0, w: 5, rot: 90 },
 
   // ══ Roof terrace ══
   // On the service room's roof (lift = its slab top): tanks on a low stand in the south-west, the heater, 8 panels
@@ -841,10 +922,20 @@ export const FURNITURE = [
   { level: 2, t: 'ladder', x: 19.9, y: 6.2, h: WALL_H + 3.6, rot: 90 },          // up the service room's east wall
   // Service room: washing stone and tank under the west window, rainy-day drying lines, storage racks
   { level: 2, t: 'washArea', x: 9.75, y: 3.0 },
+  // fix plan F3: booster pump for the upper floor and roof lines, and the hot-water loop's timer pump by the heater
+  { level: 2, t: 'pump', x: 17.4, y: 2.2, vessel: true },
+  { level: 2, lift: WALL_H + 0.6, t: 'pump', x: 15.5, y: 8.4 },
   { level: 2, t: 'dryingLines', x: 9.75, y: 13.0, w: 12 },
   { level: 2, t: 'racks', x: 7.0, y: 20.125, len: 8, rot: 180 },
   { level: 2, t: 'dryingLines', x: 35.0, y: 30.5, w: 10 },
   { level: 2, t: 'rwh', x: 39.4, y: 15.6 },
+  // item 4: a raised solar canopy over the open terrace (8 more panels, tilted south) that also shades it
+  { level: 2, t: 'solarCanopy', x: 30.3, y: 7.7, w: 15.6, d: 14.6, nx: 2, nz: 4, rot: 180, room: 'roof_utility' },
+  // item 7, terrace life: a tea corner in the canopy's shade, and a row of grow bags in the sun along the east parapet
+  { level: 2, t: 'roundTable', x: 27, y: 9, r: 1.3 },
+  { level: 2, t: 'armchair', x: 24.8, y: 9, rot: 90 }, { level: 2, t: 'armchair', x: 29.2, y: 9, rot: 270 },
+  { level: 2, t: 'teaCart', x: 27, y: 11.8 },
+  ...[21, 23, 25, 27, 29, 31, 33].map((x, i) => ({ level: 2, t: 'growBag', x, y: 36.5, s: i % 2 ? 0.85 : 1 })),
   { level: 2, t: 'pergola', x: 49.4, y: 25.4, w: 11, d: 8 },
   { level: 2, t: 'sofa', x: 49.4, y: 22.9, w: 6.5 },
   { level: 2, t: 'armchair', x: 46.4, y: 27.6, rot: 135 }, { level: 2, t: 'armchair', x: 52.4, y: 27.6, rot: 225 },
@@ -1119,6 +1210,8 @@ export const SITE = (() => {
   for (let y = -24; y < 70; y += 12) shrubs.push([X1 - 2, y, 1.5]);                       // low hedge inside the compound wall
   for (let y = -24; y < 78; y += 12) shrubs.push([X0 + 2, y, 1.5]);
   for (let x = -6; x < 80; x += 12) shrubs.push([x, Y0 + 2, 1.5]);
+  // drop a hedge bush where a tree or palm now stands
+  const kept = shrubs.filter(([x, y]) => ![...PLANTING, ...PALMS.map(([px, py]) => ({ x: px, y: py }))].some(p => Math.hypot(p.x - x, p.y - y) < 3));
   return {
     center: [26.25, 23],                     // plan point at the world origin
     // plinth under the house (left wing, crossbar, right wing, bedroom 3 + store), the sit-out + portico, the thinnai,
@@ -1130,16 +1223,18 @@ export const SITE = (() => {
     // onto the yard, outside bath (north-west)
     steps: [[31, 46.375, 38, 47.375, 0, 1], [-5.4, 46.375, -0.375, 47.375, 0, 1], [-1.75, 80.625, 1.75, 81.625, 0, -1],
       ...[[104.1, 107.1], [95.5, 98], [86.5, 89.5]].map(([a, b]) => [66.625, a, 67.625, b, -1, 0]), [58.625, -7.8, 59.625, -5.3, -1, 0], [35.5, -1.375, 38.5, -0.375, 0, -1],
+      [-4.6, -1.375, -0.6, -0.375, 0, -1],                                  // thinnai's back end → the shady bench under the mango (item 5)
       [-6.4, 39.4, -5.4, 43.4, -1, 0]],                                    // thinnai → kitchen yard, by the service door
     ramps: [[12.375, 101, 9.6, 90]],                                      // [x, y, width, deg]: garage → forecourt
     // the forecourt pad in front of the kitchen (where the porch ramp was) runs on to the garage; criss-cross pavers
     // under the car shed
     paving: [[0.3, 46.4, 19.875, Y1 - 0.4, 'paver', 0.025], [19.875, 46.4, 31, Y1 - 0.4, 'paver', 0.025], [34, 95, GATE.b, Y1 - 0.4, 'paver', 0.025],
-      [31, 46.4, 38, Y1 - 0.4, 'stone', 0.03], [3.9, 53.4, 15.7, 72.6, 'crisscross', 0.035],
+      [31, 46.4, 38, Y1 - 0.4, 'stone', 0.03], [3.9, 53.4, 15.7, 72.6, 'crisscross', 0.035], [-7.0, -0.375, -5.4, 46.375, 'pebble', 0.06],
       ...[[X0 + 0.4, Y0 + 0.4, X1 - 0.4, -0.4], [58.3, -0.4, X1 - 0.4, Y1 - 0.4], [X0 + 0.4, -0.4, -5.4, 81], [38, 46.4, 58.3, Y1 - 0.4]].map(r => [...r, 'lawn'])],
-    palms: [[-14, -12, 30, 0.10], [-14.5, 54, 28, -0.08], [10, -25, 31, -0.1], [60, -25.5, 29, 0.06], [-14.5, 70, 27, 0.12]],   // [x, y, height, lean]
-    shrubs,
+    palms: PALMS,   // [x, y, height, lean]
+    shrubs: kept,
     floors: { thinnai: [[-5.4, 0, 0, 46.375]] },
+    splash: [-7.0, -0.375, -5.4, 46.375],   // fix plan F2: pebble bed under the tiled eave's drip line, beside the thinnai
     // drains on the ground plan [kind, points]: soil = every bath to the septic tank along the back wall; grey = the
     // kitchen and the dish wash through the grease trap to the banana pit (never joins the soil line)
     drains: [
@@ -1157,7 +1252,7 @@ export const SITE = (() => {
       [40.875, -6, 57.875, -6, 17, 5.6], [75, -0.375, 75, 46.375, 46.75, 17.1]],   // [ax, ay, bx, by, length, extension]
     north: [76, 52.5],
     frame: { whole: [-9, -6, 64, 53], plan: [-19, -14, 72, 57.5] },     // camera framing: street view, plan views
-    lamps: ['hall', 'family', 'dining', 'kitchen', 'foyer', 'sitout', 'oonjal', 'pooja', 'bed2_bed', 'bed3_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
+    lamps: ['hall', 'family', 'dining', 'kitchen', 'sitout', 'oonjal', 'pooja', 'bed2_bed', 'bed3_bed', 'master_bed', 'game', 'studio', 'lounge', 'worker_room', 'roof_garden'],
   };
 })();
 
@@ -1177,6 +1272,10 @@ export const HOUSEHOLD = (() => {
     out({ t: 'acOutdoor', x: 11, y: -1.1, rot: 180 }), out({ t: 'acOutdoor', x: 26.6, y: -1.1, rot: 180 }),
     L1({ t: 'acOutdoor', x: 13.4, y: -1, rot: 180, bracket: true }), L1({ t: 'acOutdoor', x: 27, y: -1, rot: 180, bracket: true }),
     L1({ t: 'acOutdoor', x: 58.5, y: 32.2, rot: 90, bracket: true }),
+    // added later: the formal living (indoor unit high on the oonjal wall, outdoor unit on the north wall between the oonjal
+    // windows, piped through the oonjal ceiling) and the worker's room in the outbuilding (outdoor unit on its back wall)
+    L0({ t: 'acIndoor', x: 49.0, y: 32.85, room: 'hall' }), out({ t: 'acOutdoor', x: 58.6, y: 26.0, rot: 90 }),
+    L0({ t: 'acIndoor', x: -9.4, y: 86.0, rot: 90, room: 'worker_room' }), out({ t: 'acOutdoor', x: -4.0, y: 80.9, rot: 180 }),
     // bedrooms: a steel almirah beside the wardrobe
     L0({ t: 'almirah', x: 9.1, y: 11.33, rot: 180 }), L0({ t: 'almirah', x: 33.4, y: 12.45, rot: 180 }),
     // kitchen and store: wet grinder and mixie on the breakfast counter, RO purifier over the sink, rice drum, a chest freezer
@@ -1186,6 +1285,7 @@ export const HOUSEHOLD = (() => {
     L0({ t: 'wallClock', x: 46.5, y: 32.7 }), L0({ t: 'wallClock', x: 18.5, y: 37.95 }),
     // inverter and battery for power cuts, in the utility
     L0({ t: 'inverter', x: 40.5, y: 8.3, rot: 270 }),
+    L0({ t: 'batteryBank', x: 40.7, y: 10.5, rot: 270 }),
     // baths: a bucket and mug at every shower, a geyser on the wall (the roof solar heater does not cover winter mornings)
     ...[[5.4, 16.6], [33.3, 1.4], [55.6, 1.2], [37.9, 12.9], [-12.9, 83.4]].map(([x, y]) => L0({ t: 'bucket', x, y })),
     out({ t: 'bucket', x: 66.6, y: -9.6, lift: 0 }),
@@ -1197,6 +1297,73 @@ export const HOUSEHOLD = (() => {
     out({ t: 'twoWheeler', x: 6.6, y: 58 }), out({ t: 'cycle', x: 13.6, y: 58 }),
     { level: 2, lift: 10.6, lived: true, t: 'dthDish', x: 1.6, y: 9.5, rot: 270 },
     L1({ t: 'plant', x: 20.4, y: 38.4, s: 0.9 }), L1({ t: 'plant', x: 40.3, y: 38.4, s: 0.9 }),
+    // modern home kit: a video doorbell at the main door with its screen inside, Wi-Fi on the ceilings, a robot vacuum,
+    // smoke detectors and an LPG detector, a dishwasher and a microwave in the kitchen, CCTV on the corners, an EV charger
+    L0({ t: 'videoDoorbell', x: 35.0, y: 37.95, room: 'sitout' }), L0({ t: 'doorPhone', x: 34.6, y: 37.075, rot: 180, room: 'hall' }),
+    L0({ t: 'smartSpeaker', x: 47.7, y: 33.1, lift: 2.72, room: 'hall' }), L0({ t: 'airPurifier', x: 50.6, y: 33.4, room: 'hall' }),
+    L0({ t: 'wifiAP', x: 36.5, y: 15.6, room: 'family' }), L1({ t: 'wifiAP', x: 36.0, y: 31.5, room: 'lounge' }),
+    L0({ t: 'robotVacuum', dock: true, x: 33.6, y: 14.15, room: 'family' }), L0({ t: 'robotVacuum', x: 35.6, y: 15.4, room: 'family' }),
+    L0({ t: 'smokeDetector', x: 9.75, y: 41.5, room: 'kitchen' }), L0({ t: 'smokeDetector', x: 28.0, y: 29.5, room: 'family' }),
+    L1({ t: 'smokeDetector', x: 26.0, y: 29.5, room: 'lounge' }), L0({ t: 'gasDetector', x: 0.44, y: 43.0, rot: 90, room: 'kitchen' }),
+    L0({ t: 'dishwasher', x: 13.6, y: 43.7, rot: 180, room: 'kitchen' }), L0({ t: 'microwave', x: 5.6, y: 44.9, rot: 180, lift: 2.94, room: 'kitchen' }),
+    ...[[1.0, 46.5, 0], [56.5, 46.5, 0], [1.0, -0.5, 180], [56.5, -0.5, 180]].map(([x, y, rot]) => L0({ t: 'cctv', x, y, rot })),
+    out({ t: 'evCharger', x: 15.0, y: 66, rot: 270 }),
+    // ── daily-use items, room by room ──
+    // a modern kitchen: wall cabinets, an induction top beside the gas hob, small appliances on the counter, cookware on
+    // the hob, a dish rack at the sink, a spice rack and a utensil rail, segregated bins, a fire extinguisher by the door
+    ...[[5.85, 2.4], [15.85, 6.5]].map(([x, len]) => L0({ t: 'wallCabinet', x, y: 45.075, len, rot: 180, room: 'kitchen' })),
+    L0({ t: 'spiceRack', x: 5.85, y: 45.42, w: 2, rot: 180, room: 'kitchen' }), L0({ t: 'utensilRail', x: 18.2, y: 45.6, w: 1.6, y0: 4.8, rot: 180, room: 'kitchen' }),
+    ...[['pressureCooker', 2.6], ['kadai', 3.5]].map(([t, x]) => L0({ t, x, y: 44.7, lift: 2.96, room: 'kitchen' })),
+    ...[['knifeBlock', 6.9], ['induction', 8.4], ['choppingBoard', 10.0], ['fruitBowl', 11.5], ['kettle', 12.75], ['coffeeMaker', 13.6], ['toaster', 14.5], ['dishRack', 18.2]]
+      .map(([t, x]) => L0({ t, x, y: 44.85, rot: 180, lift: 2.94, room: 'kitchen' })),
+    ...[['airFryer', 5.4], ['riceCooker', 6.8]].map(([t, x]) => L0({ t, x, y: 38.9, lift: 2.94, room: 'kitchen' })),
+    L0({ t: 'trashBins', x: 18.6, y: 42.3, rot: 270, room: 'kitchen' }), L0({ t: 'fireExtinguisher', x: 18.92, y: 40.3, rot: 270, room: 'kitchen' }),
+    // dining: a casserole, a water jug and glasses on the table, the drinking-water dispenser by the handwash
+    L0({ t: 'tableSet', x: 6.6, y: 33.25, lift: 2.46, room: 'dining' }), L0({ t: 'waterCan', x: 17.0, y: 29.9, room: 'dining' }),
+    // formal living's entry: doormats inside and out, a key holder by the door phone, an umbrella stand
+    L0({ t: 'doormat', x: 38.0, y: 36.6, room: 'hall' }), L0({ t: 'doormat', x: 38.0, y: 38.35, room: 'sitout' }),
+    L0({ t: 'keyHolder', x: 33.55, y: 37.065, rot: 180, room: 'hall' }), L0({ t: 'umbrellaStand', x: 33.6, y: 36.5, room: 'hall' }),
+    // family hall: a set-top box and the router on the TV unit, a reading lamp and a side table by the sofa, a bean bag
+    L0({ t: 'setTopBox', x: 31.95, y: 32.2, lift: 1.7, rot: 270, room: 'family' }), L0({ t: 'router', x: 31.95, y: 34.9, lift: 1.7, rot: 270, room: 'family' }),
+    L0({ t: 'floorLamp', x: 22.6, y: 36.7, room: 'family' }), L0({ t: 'sideTable', x: 23.2, y: 29.8, room: 'family' }), L0({ t: 'beanBag', x: 30.0, y: 27.7, room: 'family' }),
+    // pooja: the brass puja plate on its low stool, an incense stand
+    L0({ t: 'pujaKit', x: 53.4, y: 42.6, room: 'pooja' }), L0({ t: 'incenseStand', x: 55.7, y: 42.6, room: 'pooja' }),
+    // bedrooms: bedside tables with lamps, laundry baskets
+    ...[[1.2, 2.0], [1.2, 10.4]].flatMap(([x, y]) => [L0({ t: 'bedsideTable', x, y, rot: 90, room: 'bed2_bed' }), L1({ t: 'bedsideTable', x, y, rot: 90, room: 'master_bed' })]),
+    L0({ t: 'bedsideTable', x: 20.6, y: 4.2, rot: 90, room: 'bed3_bed' }),
+    L0({ t: 'laundryBasket', x: 15.0, y: 1.2, room: 'bed2_wardrobe' }), L0({ t: 'laundryBasket', x: 30.4, y: 13.0, room: 'bed3_bed' }), L1({ t: 'laundryBasket', x: 18.6, y: 11.6, room: 'master_bed' }),
+    // baths: a towel rail and a bin in each
+    L0({ t: 'towelRail', x: 3.5, y: 13.0, room: 'bed2_bath' }), L1({ t: 'towelRail', x: 3.5, y: 13.0, room: 'master_bath' }),
+    L0({ t: 'towelRail', x: 30.6, y: 0.5, room: 'bed3_bath' }), L0({ t: 'towelRail', x: 53.0, y: 0.5, room: 'common_bath' }),
+    L1({ t: 'towelRail', x: 35.375, y: 5.0, rot: 90, room: 'ladies_bath' }), L0({ t: 'towelRail', x: 63.5, y: -10.5, room: 'out_bath' }),
+    ...[[6.2, 13.3, 'bed2_bath'], [34.4, 3.9, 'bed3_bath'], [52.0, 5.7, 'common_bath'], [61.0, -9.8, 'out_bath']].map(([x, y, room]) => L0({ t: 'bathBin', x, y, room })),
+    ...[[6.2, 13.3, 'master_bath'], [38.0, 6.4, 'ladies_bath'], [40.6, 12.9, 'mens_bath']].map(([x, y, room]) => L1({ t: 'bathBin', x, y, room })),
+    // utility, wash, linen and store: first-aid box, broom and mop, the iron board, grain drums
+    L0({ t: 'firstAid', x: 35.4, y: 11.5, rot: 90, room: 'utility' }),
+    L0({ t: 'broomSet', x: 35.4, y: 4.0, rot: 90, room: 'wash' }), L0({ t: 'mopBucket', x: 36.0, y: 5.9, room: 'wash' }),
+    L0({ t: 'ironBoard', x: 51.05, y: 2.5, rot: 270, room: 'linen' }), L0({ t: 'storageDrums', x: 45.1, y: 7.3, room: 'store' }),
+    // upstairs: an extinguisher at the stair, a reading lamp in the lounge, the game room's console and speakers, the
+    // studio's printer and whiteboard, a laundry basket by the upstairs washer
+    L1({ t: 'fireExtinguisher', x: 19.2, y: 21.45, room: 'lounge' }), L1({ t: 'floorLamp', x: 40.6, y: 31.6, room: 'lounge' }),
+    L1({ t: 'gameConsole', x: 27.6, y: 2.3, room: 'game' }), ...[24.6, 30.6].map(x => L1({ t: 'speakerTower', x, y: 1.0, room: 'game' })),
+    L1({ t: 'printer', x: 56.6, y: 29.2, rot: 270, room: 'studio' }), L1({ t: 'whiteboard', x: 54.5, y: 18.93, room: 'studio' }),
+    L1({ t: 'laundryBasket', x: 44.3, y: 0.9, room: 'terrace_rear' }),
+    // worker kitchen: an induction top and a cooker
+    L0({ t: 'induction', x: 6.0, y: 92.9, rot: 180, lift: 2.94, room: 'worker_kitchen' }), L0({ t: 'pressureCooker', x: 8.4, y: 92.9, lift: 2.94, room: 'worker_kitchen' }),
+    // outside: municipal bins and a letter box inside the gate, a hose reel at the garden tap, garden tools
+    out({ t: 'garbageBins', x: 33.0, y: 108.5, rot: 180 }), out({ t: 'letterBox', x: 35.0, y: 108.9, rot: 180 }),
+    out({ t: 'hoseReel', x: -6.4, y: 28.6, rot: 270 }), out({ t: 'gardenTools', x: -16.9, y: 11.5, rot: 90 }),
+    // ── fit-out for living in it (SERVICES.md "What was missing") ──
+    // a 3 L instant geyser over the worker's shower, a smoke detector in every bedroom, a fire blanket by the kitchen
+    // extinguisher, the kitchen chimney over the hob (its duct runs out through the front wall: services.js), and
+    // lockable child gates at the foot and the head of the stair
+    L0({ t: 'geyser', x: -12.95, y: 82.45, instant: true, kw: 3, room: 'worker_bath' }),
+    L0({ t: 'smokeDetector', x: 3.0, y: 9.5, room: 'bed2_bed' }), L0({ t: 'smokeDetector', x: 22.0, y: 11.0, room: 'bed3_bed' }),
+    L1({ t: 'smokeDetector', x: 3.0, y: 9.5, room: 'master_bed' }), L0({ t: 'smokeDetector', x: 0.0, y: 91.0, room: 'worker_room' }),
+    L0({ t: 'fireBlanket', x: 19.05, y: 39.2, rot: 270, room: 'kitchen' }),
+    L0({ t: 'chimney', x: 3.0, y: 45.45, rot: 180, room: 'kitchen' }),
+    L0({ t: 'stairGate', x: 11.6, y: (25.2875 + 28.75) / 2, w: 28.75 - 25.2875, rot: 90, room: 'stairs' }),
+    L1({ t: 'stairGate', x: 11.6, y: (21.375 + 24.8375) / 2, w: 24.8375 - 21.375, rot: 90, room: 'stair_upper' }),
   ];
   // curtains on every window of the rooms people live in, on the room side of the wall
   for (const w of WINDOWS) {
@@ -1222,8 +1389,8 @@ export const AGED = [
   { level: 0, aged: true, t: 'newspapers', x: 21.2, y: 36.7 },
   { level: 0, aged: true, t: 'schoolBag', x: 28.3, y: 1.0 }, { level: 0, aged: true, t: 'schoolBag', x: 12.1, y: 36.7, rot: 30 },
   { level: 0, aged: true, t: 'suitcase', x: 32.1, y: 8.25, lift: 7.5 }, { level: 0, aged: true, t: 'suitcase', x: 9.1, y: 11.33, lift: 6.5, rot: 180 },
-  { level: 0, aged: true, t: 'shoePile', x: 38.6, y: 38.5 },
-  { level: 0, aged: true, t: 'boxes', x: -6.6, y: 95.6 }, { level: 0, aged: true, t: 'boxes', x: -14.6, y: 106.2, rot: 90 },
+  { level: 0, aged: true, t: 'shoePile', x: 32.0, y: 38.5 },
+  { level: 0, aged: true, t: 'boxes', x: -6.6, y: 95.6 }, { level: 0, aged: true, t: 'boxes', x: 9.6, y: 106.5, rot: 90 },
   { level: 1, aged: true, t: 'clothesPile', x: 15.2, y: 2, lift: 1.3 },
   { level: 0, aged: true, t: 'airCooler', x: 2.2, y: 92.9, rot: 180 },
   { level: 0, aged: true, t: 'plasticChair', x: -2.4, y: 30.5, rot: 90 },          // the thinnai keeps a chair after all
@@ -1297,8 +1464,13 @@ export const AGEING = (() => {
 // Every roof and open terrace drains to a 110 mm downpipe on a back or side wall, never the street face, down to the
 // rain-water line at the foot of the wall (filter, then the sump). [x, y] is the pipe's centre, just off the wall face;
 // top = height of its roof outlet above ground; serves = the roofs that fall to it. A spout throws water clear instead
-// of a pipe; concealed = buried in the wall. sim.js checks these against a 100 mm/hr storm.
+// of a pipe; concealed = buried in the wall; chase = in an open chase with a removable cover. sim.js checks these against a
+// 100 mm/hr storm.
 export const SIM = true;                       // the viewer loads ./sim.js and shows the Simulate panel
+// Fit-out the viewer draws on every glazed window: a stainless insect-mesh shutter outside the glass and an MS safety
+// grill inside it (12 mm square bars at 4" centres), as most Indian homes have them.
+export const FITOUT = { insectMesh: true, windowGrills: true, grillGap: 1 / 3 };
+export const SERVICES = true;                  // the viewer loads ./services.js and shows the Services panel (plumbing and wiring)
 const ROOF2 = FFL + 2 * (WALL_H + SLAB), TOPS = ROOF2 + 10.6;   // roof terrace floor; the service room's and stair cabin's roof
 export const DOWNPIPES = [
   { id: 'DP1', x: 8, y: -0.625, top: TOPS, serves: ['service_room', 'stair_roof'], note: 'service room and stair cabin roof, down the back wall' },
@@ -1308,14 +1480,51 @@ export const DOWNPIPES = [
   { id: 'DP4', x: 58.125, y: 22, top: ROOF2, serves: ['roof_garden', 'roof_ne'], note: 'roof garden, north wall' },
   { id: 'DP5', x: 58.125, y: 36, top: ROOF2, serves: ['roof_garden', 'roof_ne'], note: 'yoga deck end, north wall' },
   { id: 'DP6', x: 50, y: -0.625, top: FFL + WALL_H + SLAB, serves: ['terrace_rear'], note: 'studio terrace, back wall, into the laundry court' },
-  { id: 'SP1', x: -0.375, y: 37, top: FFL + WALL_H + SLAB, serves: ['terrace_porch'], spout: true, note: 'porch terrace: a spout over the parapet onto the tiled roof' },
-  { id: 'DP7', x: 40.9, y: 37.9, top: FFL + WALL_H + SLAB, serves: ['balcony'], concealed: true, note: 'balcony: in the corner of the sit-out wall' },
+  // fix plan F2: the porch terrace's spout became a pipe through a lead collar in the tiled roof and down a chase in the
+  // south wall behind a removable timber cover (so the thinnai floor stays clear), then under the thinnai floor to the
+  // kitchen garden; the balcony's buried pipe now sits in an open chase with a removable cover and a cleaning eye
+  { id: 'DP8', x: -0.25, y: 37, top: FFL + WALL_H + SLAB, serves: ['terrace_porch'], collar: true, boxed: true, chase: true, note: 'porch terrace: through a lead collar in the tiled roof, down a chase in the south wall behind a timber cover, under the thinnai floor to the kitchen garden' },
+  { id: 'DP7', x: 40.9, y: 37.9, top: FFL + WALL_H + SLAB, serves: ['balcony'], chase: true, note: 'balcony: in an open chase in the sit-out corner, removable cover, cleaning eye at the foot' },
 ];
 // drawn as one piece per storey, so each floor shows its own length and the wall cut trims it
 for (const p of DOWNPIPES.filter(p => !p.concealed)) {
   if (p.spout) { FURNITURE.push({ level: 1, t: 'spout', x: p.x, y: p.y, rot: p.x < 1 ? 270 : p.y < 1 ? 180 : p.x > 57 ? 90 : 0 }); continue; }
   for (const L of LEVELS) {
     const base = L.id === 0 ? 0 : L.ffl, next = LEVELS[L.id + 1]?.ffl ?? Infinity, h = Math.min(next, p.top) - base;
-    if (h > 0.2) FURNITURE.push({ level: L.id, t: 'downpipe', x: p.x, y: p.y, lift: L.id === 0 ? -FFL : 0, h, foot: L.id === 0, head: p.top <= next });
+    if (h > 0.2) FURNITURE.push({ level: L.id, t: 'downpipe', x: p.x, y: p.y, lift: L.id === 0 ? -FFL : 0, h, foot: L.id === 0, head: p.top <= next, boxed: !!p.boxed && L.id === 0, eye: !!p.chase && L.id === 0 });
   }
 }
+
+// ═══════════════════════ RAIN-WATER HARVESTING (fix plan F2) ═══════════════════════
+// Every downpipe runs to the rain-water line: a first-flush valve sends the dirty first rain of each shower to the
+// recharge well, a filter chamber cleans the rest into the 10,000 L sump; the sump's overflow goes to a recharge well
+// (4' across, 10' deep, filled with boulders, gravel and sand over the bottom 6'), and only when that is full does the
+// water reach the street drain at the gate. sim.js checks the sump in a burst against this.
+export const RWH = {
+  firstFlush: true, filter: { x: 80.5, y: 92.5 },
+  recharge: [{ x: 81, y: 88, d: 4, depth: 10 }],
+  overflow: 'street drain at the gate',
+};
+
+// ═══════════════════════ PLUMBING (fix plan F3) ═══════════════════════
+// The roof tanks feed the ground floor by gravity. The first floor and the roof service room run through a small
+// booster pump that holds about 1.5 bar, because the tanks stand only a few feet above those showers. Hot water from
+// the solar heater runs round an insulated return loop past every bath, with a small pump on a timer for the morning
+// and evening, so the baths far from the heater don't run cold water first; the geysers stay as backup.
+export const PLUMBING = {
+  booster: { levels: [1, 2], bar: 1.5 },
+  hotLoop: { timer: ['5:30–8:30 am', '6–9 pm'], leftInPipe: 0.5 },   // litres that still run cold at a bath on the loop
+};
+
+// ═══════════════════════ CONSTRUCTION SPEC (fix plan F4) ═══════════════════════
+// The details that keep the damp out for the long run. sim.js counts a cause of damp as handled when its detail is
+// here; the maintenance calendar keeps each one working.
+export const SPEC = {
+  wetRoomMembrane: 'Every bath and the roof service room: a waterproofing membrane under the floor, turned 1\' up the walls, 48-hour pond test before tiling',
+  terraceMembrane: 'Every terrace slab: a membrane under a screed sloped 1:100 to the outlets, coved 1\' up the parapets',
+  rootBarrier: 'Terrace garden: planters raised on pedestals over a root-barrier membrane and a drainage mat; no soil on the slab',
+  dpc: 'A damp-proof course at plinth level under every wall',
+  apron: 'A 3\' sloped concrete apron round the house on the west and north',
+  dripGrooves: 'A drip groove under every sunshade and coping',
+  pillarBases: 'The thinnai\'s timber pillars on granite bases with a DPC sheet under the timber',
+};

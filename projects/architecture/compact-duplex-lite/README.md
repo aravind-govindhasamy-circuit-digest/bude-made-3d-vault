@@ -74,7 +74,7 @@ node projects/architecture/compact-duplex-lite/check-plan.mjs
   - It replaces the roof skylight over the lounge.
 - **Family hall:** 401 sq.ft, wrapped round the courtyard, with the TV corner at the front where the old pooja and the
   reading alcove were.
-  - The TV stands on the foyer wall, facing the dining. The sofa faces it with its back to the dining.
+  - The TV stands on the wall it shares with the formal living's entry end, facing the dining. The sofa faces it with its back to the dining.
   - The dining opens into the TV corner through a 7'-4" opening, and the kitchen's wall to the dining is now a 13'
     opening over a breakfast counter.
   - From the breakfast counter the cook sees the TV across the dining, at an angle. The rule check traces that line
@@ -167,7 +167,7 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
   and the balcony are teak, as in Chettinad houses.
 - **Floors:**
   - red oxide in every living room, bedroom, the kitchen, dining, lobbies, the stair and the upper lounge and studio;
-  - Athangudi tiles (blue rounds, red-oxide flowers on lime white) in the sit-out, the foyer and the pooja;
+  - Athangudi tiles (blue rounds, red-oxide flowers on lime white) in the sit-out, the formal living's entry end and the pooja;
   - pebbles in the courtyard;
   - pale blue anti-skid tiles in the baths and the service room.
 - **Kolam on the floor:** at the main door, on a red-oxide round, and in front of the pooja door.
@@ -175,7 +175,7 @@ stood outside the house. Both now sit in the car porch bay and the old bedroom-l
 
   | Where | Painting |
   | --- | --- |
-  | Foyer, behind the lamp | Kolam panel, white on red oxide |
+  | Formal living's entry end, behind the lamp | Kolam panel, white on red oxide |
   | Formal living, above the sofa | Tanjore-style: gold arch, gems, a brass lamp on a lotus |
   | Family hall, south wall · oonjal hall, behind the swing | Chettinad fresco: blue scalloped border, medallion, vines |
   | Dining, on the stair wall | An elephant procession |
@@ -248,7 +248,8 @@ corridor. The suite keeps its place in the south-west.
   plumbing lines stay in place.
 - **No upper lobby:** its 25 sq.ft joins the lounge (452 sq.ft), and a 6' arch opens the stair landing into it.
 - **Structure:** two walls have no wall under them and sit on short beams between columns, none over 9': bedroom |
-  dressing room, and the service room's east wall over the lounge by the stair. The bath wall stands on the suite 2
+  dressing room, the service room's east wall over the lounge by the stair, and (since section 20) the lounge | studio
+  wall over the formal living's open entry end. The bath wall stands on the suite 2
   bath's wall below.
 
 ### 12. Entrance foyer, pooja and formal living
@@ -257,14 +258,11 @@ corridor. The suite keeps its place in the south-west.
   - Its door opens from the oonjal hall, so guests in the formal living never pass it.
   - The altar is on the east wall, straight ahead of the door, so you face east to pray. A north window gives it light.
   - No bath is beside it or above it; the work studio is above.
-- **Entrance foyer:** a shallow entry, 7'-9" × 5'-10½" (46 sq.ft). The main door is in the fourth section of the east
-  wall, facing the steps.
-  - The door now opens onto a brass lamp under the kolam panel on the wall ahead. The old jali screen is gone.
-  - The arch to the family hall is set to the right of the lamp, so the doorway looks at the lamp, not into the hall.
-  - A 4' opening on the right leads to the formal living.
+- **Entrance foyer:** a shallow entry of 46 sq.ft at this stage. Section 20 later folds it into the formal living and
+  moves the main door to the edge of the front court.
 - **Formal living:** 9'-7½" × 13'-1½" (126 sq.ft), down from 203, with a sofa set for five. The 8' sofa stands on the
   pooja's wall with the Tanjore painting above it, and the east window faces the sofa's side between the two peacock
-  reliefs outside. It is still a dead end, off the foyer only.
+  reliefs outside. Since section 20 it is also the room you enter, 172 sq.ft with its entry end.
 - **Family hall:** the TV corner gets its full width back, with the wide jali window onto the sit-out, and the hall
   gains the space behind the foyer. The TV is 3'-11" and still shows from the kitchen's breakfast counter.
 - **No bedroom lobby:** its 26 sq.ft joins the family hall (401 sq.ft in all). The stair and the suite 2 wardrobe door
@@ -331,7 +329,7 @@ Tick **10 years later** under Layers in the viewer (or open it with `&years=10` 
 will look after a decade, with every mark tied to a cause and a fix in `plan.js` (`AGEING`):
 
 - **Clutter:** stacked plastic chairs in the guest lobby, newspapers and school bags, suitcases on the wardrobe and the
-  almirah, shoes at the main door, boxes in the garage and store, a chair back on the thinnai, extra drying lines on the
+  almirah, shoes at the main door, boxes in the garage, a chair back on the thinnai, extra drying lines on the
   porch terrace, an air cooler in the worker room, more pots at the portico.
 - **Damp** at the foot of every west and north ground-floor wall (the monsoon side, with little sun to dry it).
 - **Streaks** under the outer walls of the upstairs baths and the roof service room, and below every terrace parapet.
@@ -393,6 +391,198 @@ Two more simulations in the **Simulate** panel (`&sim=day`, `&sim=damp`):
 Every issue from all six simulations, each with its fix, is in [`ISSUES.md`](ISSUES.md), written by
 `npm run sim:issues` (the rule check fails if it falls out of date).
 
+### 19. Fixing what the simulations found ([FIX-PLAN.md](FIX-PLAN.md))
+
+The first run of the six simulations found 46 issues (the "Found" notes in 17 and 18). A fix plan grouped them into
+four milestones, and the plan now carries every fix, so the model shows it and the simulations see it. 45 are fixed;
+one is left by design. `ISSUES.md` lists what is still open and everything fixed, by milestone; the rule check fails
+if a fixed issue comes back.
+
+- **F1, shade and shelter on the windows (15):** each window can carry its own sunshade depth, side fins and an outside
+  chick blind. The west windows of the bedrooms and the game room get 2'-6" sunshades with fins and blinds; the master
+  bedroom's bedside window becomes a high window and its sitting-corner window narrows to 3'. Every window onto an
+  open terrace or the yard gets a 1'-9" sunshade with a drip groove.
+- **F2, roof water (5):** the porch terrace drains through a lead collar in the tiled roof and a chase in the south
+  wall, under the thinnai to the kitchen garden; the balcony pipe sits in an open chase with a cleaning eye; a pebble
+  splash bed takes the tiled eave's drip; a first-flush valve, filter chamber and recharge well sit before the street
+  drain (`RWH` in `plan.js`).
+- **F3, air and water (10):** an exhaust fan in the utility; jali ventilators over the bedroom 3, game room and worker
+  kitchen doors; a booster pump holds about 1.5 bar on the upper floor and roof lines; an insulated hot-water loop on a
+  timer pump serves every bath (`PLUMBING`).
+- **F4, daily life and the long run (15):** a basin in bedroom 3 outside its bath, and the daughter's bath at 6:05; an
+  upstairs washing machine under the terrace's covered walk with drying lines on the studio terrace, so the mother
+  takes the stairs 6 times a day, not 10; a construction spec (`SPEC`: membranes under every wet floor and terrace,
+  root barrier under the terrace garden, damp-proof course and apron, drip grooves, pillar bases) that brings every
+  room to low damp risk, with the maintenance calendar keeping it there.
+- **Left by design:** the family hall is still crossed 57 times a day. It is the courtyard hub of the house; its walk
+  lines stay clear and its floor is re-polished along them.
+
+Choices made along the way: blinds rather than smaller windows on the west (they cost the view only when down, and
+the family is assumed to lower them on afternoons from March to June); a booster pump rather than a taller tank stand;
+a hot-water loop rather than leaving the far baths on their geysers; the upstairs laundry, which needs a tap and a
+drain at the terrace's wet wall. The "10 years later" view still shows the wear a house gets without the spec. The
+budget is not re-priced for these.
+
+### 20. Main door at the edge, the formal living as the entrance, a modern home kit
+
+- **Main door:** moved 2'-3" north, to the north corner of the front court, beside the formal living's wall (centre
+  38' from the south wall, was 35'-9"). It is still the 5' double door, facing east down the portico steps.
+- **No foyer:** its 46 sq.ft joins the formal living, so the door opens straight into the room you receive guests in.
+  The formal living is 172 sq.ft with this entry end, against 126 before.
+  - The lamp under the kolam panel moved to the wall ahead of the new door, so it is still the first thing you see.
+  - The 4' arch to the family hall moved to the west end of that wall, off the door's line.
+  - The 4' opening between the old foyer and the formal living is gone: the wall above is now carried by a 5'-3" beam.
+  - On the court, the kolam moved with the door and the shoe cabinet moved to the wall south of it.
+- **TV in the formal living:** a 4'-5" TV unit with a soundbar on the court-side wall, facing the sofa about 7' away,
+  clear of the window onto the court. The two armchairs moved to the ends of the rug, facing each other.
+- **Modern home kit** (in the Household items layer):
+  - a video doorbell beside the main door, with its door phone screen inside;
+  - a smart speaker on the formal living's console and an air purifier by the sofa;
+  - ceiling Wi-Fi access points in the family hall and the upper lounge;
+  - a robot vacuum and its dock in the family hall, by the bookshelf;
+  - smoke detectors in the kitchen, the family hall and the upper lounge, and an LPG detector low on the kitchen wall
+    by the hob;
+  - a dishwasher under the counter beside the sink, and a microwave oven on the counter;
+  - four CCTV cameras on the corners of the house, front and back;
+  - an EV charger in the car shed.
+  These sit on top of what was already there: ceiling fans, split ACs, the inverter, the RO purifier, the washing
+  machines and dryer, the geysers and the roof solar heater and panels. The budget is not re-priced for them.
+- **What the simulations say:** heat, rain, air, water and damp are unchanged (0 issues each); the family hall is still
+  the one item left by design. The formal living is now crossed 15 times a day (it was 1, and the foyer took 16), and
+  each person walks 0 to 45 ft more a day in the model, which measures room centre to room centre.
+
+### 21. Every daily-use item, and a modern kitchen
+
+All in the Household items layer, placed clear of every door's swing (the rule check tests each floor-standing one).
+
+- **Kitchen:** wall cabinets over the counter, an induction top beside the gas hob, a microwave oven, an air fryer and a
+  rice cooker on the breakfast counter, a coffee maker, a kettle and a toaster, a knife block, a chopping board and a
+  fruit bowl, a pressure cooker and a kadai on the hob, a dish rack at the sink, a spice rack and a utensil rail on the
+  wall, three segregated bins (wet, dry, recyclable) and a fire extinguisher. These join the fridge, dishwasher,
+  chimney, RO purifier, wet grinder, mixie, rice drum and the smoke and LPG detectors.
+- **Dining:** a casserole, a water jug and glasses on the table, and a 20 L drinking-water dispenser by the handwash.
+- **Entrance and family hall:** doormats inside and out, a key holder, an umbrella stand, a set-top box and Wi-Fi
+  router on the TV unit, a reading lamp, a side table and a bean bag.
+- **Pooja:** the brass puja plate on its low stool and an incense stand.
+- **Bedrooms and baths:** bedside tables with lamps, laundry baskets, a towel rail and a bin in every bath.
+- **Utility, wash, linen and store:** a first-aid box, a broom and mop with its bucket, the ironing board and grain
+  drums.
+- **Upstairs:** a second fire extinguisher at the stair, a reading lamp in the lounge, a games console and speakers in
+  the game room, a printer and a whiteboard in the studio, a laundry basket by the upstairs washer.
+- **Split ACs:** the three bedrooms already had one. The formal living gets one high on its oonjal-side wall, with the
+  outdoor unit on the north wall between the oonjal hall's windows; the worker's room in the outbuilding gets one over
+  its bed, with the outdoor unit on the outbuilding's back wall, away from the street.
+- **Outside:** municipal bins and a letter box inside the gate, a hose reel at the garden tap, garden tools; an
+  induction top and a cooker in the worker's kitchen.
+
+### 22. Garden: more trees, shrubs and a hedge
+
+Trees and shrubs that grow well in Tamil Nadu, listed in `PLANTING` in [plan.js](plan.js). Each has a root class, and
+the rule check keeps it that far from the plinths, the septic tank, the soak pits, the sump, the recharge well, the earth
+pits and every buried pipe: big trees 20' / 15' / 10', medium 10' / 10' / 6', small trees and shrubs 5' / 6' / 3'.
+Tall trees stand south and west only (Vastu); the north and north-east keep to low flowering shrubs.
+
+- **West garden, shading the west wall in the afternoon:** neem (வேம்பு) at the south-west corner, mango (மா) in front
+  of bedroom 2 and the master bedroom, jamun (நாவல்) in front of bedroom 3 and the game room, then guava (கொய்யா),
+  sapota (சப்போட்டா) by the washing place and a golden shower tree (கொன்றை) by the laundry court. Amla (நெல்லி) in the
+  north-west corner, well clear of the septic tank.
+- **Kitchen garden:** the drumstick (முருங்கை) and curry leaf (கறிவேப்பிலை) stood over buried pipes and beside earth pits, so
+  they moved to clear ground; a lemon (எலுமிச்சை) and two herb pots join them.
+- **Flowering:** night jasmine (பவளமல்லி) by the front path and on the north lawn; hibiscus (செம்பருத்தி) and crape
+  jasmine (நந்தியாவட்டை) bushes on the north lawn and along the front of the north wing; two pomegranates (மாதுளை) in the
+  play area (one moved off a buried pipe); an ixora hedge on the lawn side of the stone path, with a gap at the way into
+  the play area; big pots either side of the portico steps.
+- **Palms moved:** the coconut palm by the main soak pit and the one by the worker's soak pit moved a few feet clear.
+- **Not in the sun simulation:** the trees aren't modelled there, so the west blinds and fins still do the work on paper.
+  In practice a 20'-plus canopy 20' out shades the ground-floor west windows from mid-afternoon.
+
+### 23. Maker workshop
+
+The old store room off the garage (8' × 14') became the workshop. It's the least disruptive spot: it's already off the
+house, beside the second car's garage, away from the bedrooms, and on the annex board. Lift the garage shutter for big
+jobs.
+
+- **Inside:** a 6'-9" hardwood workbench on the back wall with a soldering station, a fume extractor and a vice, a
+  pegboard tool wall over it, a 3D printer in a clear enclosure on its own cabinet, parts and filament racks, a drum
+  dust extractor, an exhaust fan by the high window and a fire extinguisher by the door.
+- **Power:** a 16 A point and a twin 6 A board over the bench, a 16 A point for the dust extractor, and the printer on
+  the inverter so a long print survives a power cut ([SERVICES.md](SERVICES.md)).
+- **What the store held:** grain sacks and household racks now line the garage's back wall, behind the car.
+
+### 24. Smart home, run locally
+
+- **Home server:** a wall cabinet in the store, by the inverter, holds a Jetson running Home Assistant, a Zigbee and
+  ESP32 gateway and a PoE switch. It's cabled to the network hub and runs on the inverter, so the house keeps working
+  without the internet or the grid.
+- **Switches and scenes:** smart modules behind every switch board, each still working by hand. Scenes: Good night,
+  Leaving, Movie and Wake up ([SERVICES.md](SERVICES.md) says what each does).
+- **Doors, lights and gate:** a smart lock with a keypad and fingerprint on the main door, six motion lights on the
+  outer walls (the back corners, the north side, the garage front, the sump-corner yard and the outside bath path), and
+  a sliding-gate motor inside the gate on its own circuit from the annex board.
+
+### 25. Water smarts
+
+- **Tank controller:** in the motor room, beside the pump starter. It starts the sump pump when the roof tanks fall to
+  30% and stops it at 95%. A wired probe in the sump stops it before it runs dry, and a solar ESP32 sensor on the roof
+  tanks reports over Wi-Fi.
+- **Leak sensors:** under every sink, washer, the dishwasher, the RO unit and every geyser. Any of them shuts a
+  motorised valve on the roof tank outlet and sends an alert to the home server.
+- **Drip irrigation:** two smart tap timers, no new wiring. Zone 1 waters the kitchen garden beds at dawn from the
+  kitchen-garden tap; zone 2 waters the ixora hedge, the pomegranates and the night jasmine in the evening from the
+  car-wash tap. Both skip a day after rain.
+- **Greywater:** a three-way valve on the washing machines' drain sends wash water to a 200 L tank in the laundry court
+  (with a lint filter, pumped out after each wash, never stored). A small pump drips it below ground under the west
+  trees (neem, mango, jamun, guava, sapota and the golden shower), never on the kitchen garden. Turn the valve to the
+  sewer for a bleach or nappy wash; the tank overflows to the laundry court gully.
+
+### 26. Rooftop solar, battery and net metering
+
+- **Panels:** a raised steel canopy (8'-6" clear) over the open terrace carries 8 more 550 W panels, tilted about 10°
+  south. With the 8 panels on the service room roof that makes about 8.4 kWp, and the canopy shades the terrace too.
+- **Inverter and battery:** one 10 kVA 3-phase hybrid inverter in the utility takes both strings, with a 10 kWh LFP
+  battery on the wall beside it. The backed-up circuits run about 4 hours with everything on, much longer at night.
+- **Net metering:** a bi-directional meter at the gate. About 38 kWh on an average day (assumed 4.5 kWh per kWp);
+  daytime use comes from the panels and the surplus is exported. The approval is on the checklist in
+  [SERVICES.md](SERVICES.md). The canopy frame is bonded to the solar earth pit (E3).
+- **To confirm:** panel wattage, the inverter and battery size, and TNEB's current net-metering rules. The budget isn't
+  re-priced for this.
+
+### 27. Parents' comfort
+
+- **Night path:** five amber step lights, 1' above the floor, each with its own motion sensor, from the parents' bed
+  through the dressing room to their toilet. They're on the inverter, so a power cut at night doesn't leave them in the
+  dark.
+- **Call buttons:** one by the bed and one by the WC, cabled to the home server. A press rings chimes in the family
+  hall and the upper lounge and sends a phone alert.
+- **Shady bench:** a 5' bench under the mango in the west garden, in the house's shadow in the morning and under the
+  tree in the afternoon. Steps go down from the thinnai's back end, then a stepping-stone path.
+
+### 28. Storage
+
+- **Shoes by the car:** a shoe cabinet and a bench under the kitchen window, by the steps up from the carport, so
+  shoes come off before the thinnai. The cabinet by the main door stays.
+- **Lofts:** a loft cupboard over every wardrobe, up to the ceiling, for suitcases and seasonal things.
+- **Under the stair:** a 6'-6" pull-out cupboard under the upper flight, opening at the stair foot. The pantry rack
+  there is shortened to clear it.
+- **Garage:** a bike stand with a cycle and a garden-tool rack on the back wall, clear of the car and the shutter.
+
+### 29. Terrace life
+
+- **Pergola:** the terrace garden already had one, with a sofa, two armchairs and planters. It stays as it is.
+- **Tea corner:** a round table, two armchairs and a tea trolley in the solar canopy's shade on the open terrace, with
+  a weatherproof socket for the kettle.
+- **Kitchen garden in grow bags:** seven grow bags in full sun along the east parapet, watered by a drip line on its
+  own smart tap timer (zone 3) off the terrace's boosted water line.
+
+### 30. Repair access
+
+- **Service shaft:** a plastered riser with a lockable door on the ground and first floors, around the two DBs and the
+  cable risers, so new circuits and cables go in without breaking a finished wall.
+- **Labelled boards:** a printable label card for every board, one line per breaker: circuit, phase, rating, what it
+  feeds and whether it's on the inverter ([SERVICES.md](SERVICES.md), "Board labels").
+- **Access panels:** a 1' hatch over each wet room's stop valve where its supply comes in, ten in all, and a cleaning
+  eye at the foot of each soil stack.
+
 ## Maintenance calendar
 
 The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
@@ -413,6 +603,10 @@ The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
 | Service the ACs and clean the ceiling fans | Every March, before summer |
 | Clean the bath floor traps and re-grout where the joints have opened | Every 6 months |
 | Top up and test the inverter battery | Every 3 months |
+| Service the booster and hot-water loop pumps; check the loop timer | Every year |
+| Clean the jali ventilators and the utility's exhaust fan | Every 6 months |
+| Lift the terrace-garden planters and clear the drainage mat | Every 2 years, in the dry season |
+| Re-polish the red-oxide floor along the family hall's walk lines | Every 3 to 4 years |
 
 ## Trade-offs to know
 
@@ -423,8 +617,11 @@ The upkeep that heads off the issues above; the same list closes `ISSUES.md`.
 - **Bedrooms and the stair open off the family hall.** With no lobby between, the bedroom doors open straight off the hall, and anyone going upstairs crosses the end of the hall.
 - **A smaller formal living.** It loses 77 sq.ft to give the pooja the north-east corner: fine for five guests, tight for
   a large gathering, which can spill into the family hall.
-- **A side view from the doorway.** The wide door and arch overlap by 1'-3", so an open main door shows part of the corner
-  of the family hall by the oonjal hall, past the lamp. The TV corner stays out of sight.
+- **You walk in through the guest room.** The main door opens straight into the formal living, so family coming home,
+  school bags and deliveries pass the guests' sitting area (15 crossings a day in the day-in-life sim, against 1 when
+  it was a dead end off the foyer). The walk line keeps to its entry end, past the lamp, clear of the sofa set.
+- **A side view from the doorway.** The door and the family hall arch overlap by 1'-10", so an open main door shows a
+  slice of the family hall past the lamp. The TV corner stays out of sight.
 
 - **Less wardrobe in the master suite.** 9'-7" of full-height wardrobes against 17' before. Lofts above them make up
   some of it.
@@ -467,8 +664,8 @@ Rooms that changed against the compact (sq.ft):
 | Suite 2 Bath | 73, seat shower, no tub, basins outside | 108, 4 divisions |
 | Family Hall (round the courtyard) | 401 | 251 |
 | Pooja | 71, in the north-east corner | 37 |
-| Formal Living | 126 | 203 |
-| Sit-out & Portico · Foyer | 171 · 46 | 110 · 49 |
+| Formal Living (with its entry end, the old foyer) | 172 | 203 + foyer 49 |
+| Sit-out & Portico | 171 | 110 |
 | Kitchen (south-east, one room) | 18'-9" × 7'-10½" · 148 | open 106 + closed 72 |
 | Dining | 18'-10½" × 8'-0" · 151 | 207 |
 | Store · Utility · Wash Area | 47 · 36 · 37 | 37 · 46 · — |
@@ -487,37 +684,34 @@ Rooms that changed against the compact (sq.ft):
 | Service Room · Open Terrace (roof) | 410 · 738 | — · 302 (utility deck) |
 | Solar Deck (roof) | — (on the service room's roof) | 528 |
 
-## Budget (rough estimate, same method as the compact, ±15%)
+## Budget (re-priced Dec 2026, rough, low to high)
 
-| ₹ lakh | Compact | **Lite** |
-| --- | --- | --- |
-| House: built-up × rate, standard finish (₹2,400–2,750 per sq.ft) | 79–90 | **113–130** |
-| House: built-up × rate, as drawn (₹3,050–3,450 per sq.ft) | 100–113 | **144–163** |
-| Porch, sit-out and portico, thinnai (the lite has no porch) | 10–12 | 6–7 |
-| Kerala clay-tile roof round the ground floor (≈ 650 sq.ft) | — | 2.3–3.3 |
-| Car shed: four steel posts, tiled roof, criss-cross pavers | — | 1.3–2.0 |
-| Solar PV, after subsidy (5 kW compact, 4 kW lite) | 2.3–2.8 | 1.7–2.1 |
-| OTS works → courtyard: priced with glass walls, not yet re-priced for the raised skylight and bar railing; waterproofing, drain | 0.8–1.5 | 3.7–5.4 |
-| Parents' bath: tub out, seat and grab bars in | — | −0.3 to −0.8 |
-| Site works (the compact's, minus the pond) | 47.5–67 | 46.5–65.5 |
-| **Total, standard finish** | ₹1.39–1.73 Cr | **₹1.74–2.15 Cr** |
-| **Total, as drawn** | ₹1.61–1.96 Cr | **₹2.05–2.48 Cr** |
+| ₹ lakh | Low–high |
+| --- | --- |
+| House, 4,726 sq.ft at ₹2,700–3,400, with the thinnai, sit-out, balcony, courtyard, tiled roof and car shed | 143–182 |
+| Chettinad finish: Athangudi tiles, ten wall paintings, reliefs and the elephant pair | 4–8 |
+| Fixes from the issue list (shades, recharge well, vents, booster, hot-water loop) | 3.6–6.6 |
+| Outbuildings: garage, workshop, worker unit, outside bath, shop and sump corner | 21–28 |
+| Water and drainage, with treatment and water automation | 9.5–15 |
+| Electrical beyond the house rate: 3-phase, cables, lightning, AC piping, grills | 7.4–12.4 |
+| Solar 8.4 kWp, hybrid inverter and 10 kWh battery, after the ₹1 L subsidy | 6.7–9.9 |
+| Smart home and security | 2.2–3.8 |
+| Compound wall, garden and outdoor | 15–23 |
+| The other additions: workshop, parents' comfort, storage, terrace, repair access | 3.8–7.2 |
+| Interiors and furniture | 21–36 |
+| Appliances (7 ACs included) and daily items | 9.9–17.3 |
+| Approvals, design and soil test | 3.5–6.5 |
+| **All in** | **₹2.51–3.55 Cr** |
+| **With a 10% contingency** | **₹2.76–3.91 Cr** |
 
-**About ₹33–40 lakh more than the compact at a standard finish (₹40–48 L as drawn).** The inside stair, the stair
-cabin, the service room, the kitchen and the dining are in the house rate. The courtyard round, with the service room,
-the tiled roof and the car shed, adds about ₹16–21 L to the previous lite.
+Without interiors, furniture and appliances, the build is about ₹2.20–3.02 Cr. A standard finish (₹2,153–2,573 per
+sq.ft) instead of the finish as drawn takes about ₹26–39 L off the house line. Land, loan interest, the TNEB deposit
+and price rises during the build are left out.
 
-**Chettinad finish, extra:** about ₹4–8 L, not in the totals above. That covers:
+The line items, which rates are sourced and which are assumed, and the phase-wise plan are in
+[BUDGET-PLAN.md](BUDGET-PLAN.md).
 
-- Athangudi tiles for the sit-out, foyer and pooja;
-- an artist for the ten wall paintings;
-- the six cast-and-painted reliefs and the elephant pair.
-
-Red oxide costs about the same as the vitrified tile it replaces.
-
-A fuller phase-wise plan, with separate budgets for each floor, the shop, the worker unit, the compound, plumbing,
-electricity, interiors and garden at three levels (Low, Medium, Premium), is in [BUDGET-PLAN.md](BUDGET-PLAN.md). It
-still prices the layout before the courtyard round: the guest bedroom, the skylight and 4,135 sq.ft built-up.
+**Against the compact**, this plan:
 
 - **Adds cost:**
   - bedroom 3 and its bath;
@@ -532,9 +726,7 @@ still prices the layout before the courtyard round: the guest bedroom, the skyli
   - the open porch, and the compact's stair box inside the family hall;
   - the pond;
   - the thinnai's concrete canopy;
-  - the tub;
-  - two solar panels.
-- **Against the duplex:** it is still about ₹6–9 L cheaper at a standard finish, with one more bedroom.
+  - the tub.
 
 ## Vastu
 
@@ -553,6 +745,9 @@ still prices the layout before the courtyard round: the guest bedroom, the skyli
 - **Heavy south-west on the roof.** The stair cabin and the service room, with the tanks on top, make the house
   highest in the south-west.
 - **Bedroom 3** is in the west, good for children or study. Its bed sleeps head-to-south, like every bed in the house.
+- **Main door on the east,** in the north corner of the front court. It spans the 3rd and 4th of the nine sections of
+  the east wall counted from the north-east (Jayanta and Mahendra), both counted as good, and opens straight into the
+  formal living. A strict reading prefers a door wholly in one section; the old centred door sat wholly in the 4th.
 - **Tulsi maadam** is outdoors in the east.
 - **Outside bath:** in the plot's north-west, the Vastu-preferred place for a toilet, now beside the house.
 - **Outer utilities:** fire (kitchen yard, adupu, cylinders) in the south-east and south; water out, toilets and
@@ -576,7 +771,7 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Street](assets/images/compact-duplex-lite-day-street.png) | ![Back](assets/images/compact-duplex-lite-day-back.png) |
 | **Sit-out and portico: Athangudi floor, kolam, pillars, elephants at the steps** | **Peacock reliefs and the Tanjore painting** |
 | ![Entrance](assets/images/compact-duplex-lite-detail-entrance.png) | ![Peacocks](assets/images/compact-duplex-lite-detail-paintings-living.png) |
-| **Pooja in the north-east corner, the foyer and the formal living** | **The long work studio** |
+| **Pooja in the north-east corner, the foyer and the formal living (before section 20)** | **The long work studio** |
 | ![Pooja](assets/images/compact-duplex-lite-detail-pooja.png) | ![Work studio](assets/images/compact-duplex-lite-detail-work-studio.png) |
 | **Courtyard in the family hall, the TV corner open to the dining** | **Oonjal hall** |
 | ![Courtyard](assets/images/compact-duplex-lite-detail-courtyard.png) | ![Oonjal hall](assets/images/compact-duplex-lite-detail-oonjal-hall.png) |
@@ -584,7 +779,7 @@ parents. The terrace parapets are 3'-6" here too.
 | ![Paintings](assets/images/compact-duplex-lite-detail-paintings-family.png) | ![Kitchen and dining](assets/images/compact-duplex-lite-detail-kitchen.png) |
 | **Inside stair on the south side** | **Outside bath (old picture, from before it moved in beside the house)** |
 | ![Stair](assets/images/compact-duplex-lite-detail-stair.png) | ![Outside bath](assets/images/compact-duplex-lite-detail-outside-bath.png) |
-| **Through the main door: the lamp and the kolam panel, the arch to the right** | **Old picture: the dish wash on the thinnai, now moved to the kitchen yard** |
+| **Old picture: through the centred main door, before it moved to the edge** | **Old picture: the dish wash on the thinnai, now moved to the kitchen yard** |
 | ![Foyer](assets/images/compact-duplex-lite-detail-foyer.png) | ![Outside wash](assets/images/compact-duplex-lite-detail-outside-wash.png) |
 | **Master suite: bedroom, dressing room, bath, the stair open to the lounge** | **Master bedroom: the thinnai under the west window** |
 | ![Master suite](assets/images/compact-duplex-lite-detail-master-suite.png) | ![Window seat](assets/images/compact-duplex-lite-detail-window-seat.png) |
@@ -643,6 +838,7 @@ Printing notes:
 
 [`check-plan.mjs`](check-plan.mjs) runs the compact's rules with these changes:
 
+- **Garden:** every tree, shrub and palm keeps its root class clear of the plinths, pits and buried pipes; big trees only in the west garden; only shrubs and small trees in the north-east;
 - **Bedrooms:**
   - three bedrooms (two on the ground floor), the master across bedroom 2 and its wardrobe, in the south-west;
   - the master's dressing room joins the lounge, the bedroom and the bath, with the basins in it and no upper lobby;
@@ -662,7 +858,11 @@ Printing notes:
   - every door onto the studio terrace and its handwash are under the covered walk, and no planter blocks it;
   - the oonjal hall opens to the family hall by an opening at least 8' wide and holds the oonjal;
   - the pooja opens off the oonjal hall only, in the north-east, with its altar on the east wall;
-  - the main door is at least 5' wide and its arch to the family hall at least 4', off the door's centre line;
+  - the main door sits at the north corner of the front court, within the 3rd and 4th sections of the east wall, and opens
+    straight into the formal living, which opens only onto the front court and the family hall; there is no foyer;
+  - the main door is at least 5' wide and its arch to the family hall at least 4', off the door's centre line, with the
+    lamp in line with the door and room to step in before it;
+  - the formal living has a TV facing its sofa;
   - the thinnai holds only its pillars, and the service door opens onto the thinnai; the kitchen yard lies south of it on the ground, with a jali across its front, a lean-to over the dish counter and
     cleaning trough.
 - **Stair:**
@@ -700,8 +900,9 @@ Printing notes:
   street face and no outlet is overloaded in a 100 mm/hr storm; the water uses add up to 135 L a person; the tanks hold
   over three days; every issue a simulation finds names a real room and carries its cause and fix.
 - **Day in the life and damp:** every member of the family gets from each activity to the next, the day has no gaps,
-  the grandparents never climb the stair, the dinner table seats everyone, the studio under the terrace garden shows
-  as high damp risk, the maintenance calendar covers the tanks, the septic tank, the terrace waterproofing, the
+  the grandparents never climb the stair and nobody climbs it more than 6 times a day, the dinner table seats everyone,
+  the studio under the terrace garden carries the most damp risk and, with the construction spec, every room is low;
+  no issue fixed in the first round comes back, and the one left by design still shows; the maintenance calendar covers the tanks, the septic tank, the terrace waterproofing, the
   outside paint and termites, and `ISSUES.md` matches the simulations.
 - **Room list and sizes:**
   - the room list is the duplex's, minus the car porch, the two kitchens and the solar deck, plus bedroom 3, the wash
@@ -710,6 +911,48 @@ Printing notes:
   - the house is still at least 5% smaller than the duplex.
 
 The check prints the schedule side by side with the compact.
+
+## Plumbing and wiring
+
+The house's services are a separate 3D model, drawn like a services CAD layout: every pipe and cable as a coloured run
+on its own layer, sized, with its tanks, pumps, boards and pits. `services.js` builds it from `plan.js`, so a moved
+fitting or a new appliance moves its pipes and cables too.
+
+**How to view it:**
+
+- open the viewer and pick **Services → Plumbing, Wiring or Both** in the side panel; tick **Alone** to hide the house
+  and see only the services, or leave it off to see them inside the walls;
+- or open [`viewer/?plan=compact-duplex-lite&services=plumbing&alone=1`](../viewer/?plan=compact-duplex-lite&services=plumbing&alone=1),
+  [`&services=wiring&alone=1`](../viewer/?plan=compact-duplex-lite&services=wiring&alone=1) or
+  [`&services=both`](../viewer/?plan=compact-duplex-lite&services=both);
+- the CAD view and the level buttons work with it, so one floor's services can be seen at a time;
+- [`SERVICES.md`](SERVICES.md) has the pipe and cable schedule (metres by size), every fitting and what feeds it,
+  every circuit with its load, breaker and cable, the board loads, the earth pits and what's still missing.
+
+**Plumbing:** borewell to the sump, a 32 mm rising main to the roof tanks; a gravity header for the ground floor and a
+boosted header (1.5 bar) for the first floor; hot water from the solar heater with a timed return loop, and a geyser in
+series in each bath; 44 fittings, each with its supply and drain; 6 soil stacks, each vented above its roof; waste
+through gully traps; the kitchen's grey water to the grease trap; inspection chambers at every bend to the septic tank
+and soak pit; every downpipe to the rain-water filter, sump and recharge well; the LPG line from the cage to the hob.
+
+**Wiring:** a meter board at the gate, a main DB on the ground floor, a first-floor DB and an annex DB for the garage
+block; 67 circuits on 3-phase, balanced per board, each within its breaker (lighting at most 10 points and 800 W, its
+own circuit for every AC, geyser, pump and the EV charger); a switch board at each room's door and about 250 points
+in all; 4 earth pits for the boards and the solar; a 10 kVA hybrid inverter with both solar arrays and a 10 kWh battery, keeping lights, fans and Wi-Fi on in a power cut;
+fibre, Cat6, CCTV and dish cabling.
+
+**Assumptions to confirm:** a 3-phase TNEB supply; a 10 kVA inverter and a 10 kWh battery; ACs at 1.8 kW and geysers at 2 kW each; the
+worker block's own small septic tank and soak pit in the lawn south of it (the plan had none). Connected load is about
+74 kW, demand about 44 kW after diversity.
+
+**Fit-out for living in it:** what the first services review found missing is now in the model too: a water
+treatment skid after the borewell pump and a capped corporation water line to the sump; every AC's copper pair and
+condensate drain; insect mesh and an MS grill on every glazed window and child gates on the stair; a 3 L instant geyser
+in the worker's bath; a surface LED fitting at every light point (so no false ceiling is needed); the kitchen chimney
+and its duct out through the front wall; lightning protection (an air terminal on the service room roof, two down
+conductors, two earth pits); smoke detectors in every bedroom and a kitchen fire blanket. The approvals (plan approval,
+the 3-phase service, net metering, septic clearance, completion certificate) can't be drawn, so `SERVICES.md` keeps
+them as a checklist.
 
 ## Files
 
@@ -720,6 +963,10 @@ The check prints the schedule side by side with the compact.
 | `check-plan.mjs` | Rule check and the side-by-side schedule |
 | `sim.js` | Sun and heat, rain and drainage, airflow, water, day-in-the-life and damp simulations, their assumptions and the maintenance calendar (the viewer's Simulate panel) |
 | `sim-report.mjs` | Writes `ISSUES.md` from the simulations (`npm run sim:issues`) |
-| `ISSUES.md` | Every issue the simulations found, with its fix, and the maintenance calendar |
-| `BUDGET-PLAN.md` | Phase-wise budget at three build levels |
+| `services.js` | The plumbing and wiring model: pipes, cables, fittings, boards, circuits and loads (the viewer's Services panel) |
+| `services-report.mjs` | Writes `SERVICES.md` from the services model (`npm run services`) |
+| `SERVICES.md` | Pipe and cable schedule, circuits and loads, earth pits and what's still missing |
+| `ISSUES.md` | The issues still open, everything fixed in the first round, and the maintenance calendar |
+| `FIX-PLAN.md` | The plan that fixed the first round's 46 issues, in four milestones, with the design choices |
+| `BUDGET-PLAN.md` | Line-item budget, low to high, with the phase-wise plan |
 | `assets/images/` | The renders above |

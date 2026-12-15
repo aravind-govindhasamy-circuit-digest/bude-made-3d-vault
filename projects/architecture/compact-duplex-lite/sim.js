@@ -14,6 +14,9 @@ export const ASSUME = {
   // glazing), an open grille all of it
   shgcGlass: 0.75, shgcGrille: 1,
   hotGain: 450,             // W of direct sun through the windows of one room at the hottest hour that marks it as hot
+  // an outside bamboo chick blind (or louvred blind) lets about a quarter of the sun's heat through when it is down;
+  // the family is taken to lower it on afternoons from March to June (an assumption about habit, not the building)
+  blindFactor: 0.25, blindMonths: [3, 4, 5, 6], blindFrom: 13,
   // rain: the plan's design burst (PLAN-10-YEARS.md); about 950 mm a year (approximate long-term average for Salem,
   // most of it in the north-east monsoon, October–December); 80% of what falls on a roof reaches the pipe
   stormMmHr: 100, annualMm: 950, runoff: 0.8,
@@ -57,6 +60,8 @@ export function sunPosition(month, hour, lat = ASSUME.site.lat) {
 export const beam = alt => alt <= 1 ? 0 : 1353 * Math.pow(0.7, Math.pow(1 / Math.sin(rad(alt)), 0.678));
 
 const indoor = r => r && !r.outdoor && !r.void;
+// is there a pebble splash bed under the tiled eave's drip line?
+const splashBed = () => { const b = P.SITE.splash, drip = -0.375 - (P.SITE.skirt?.depth ?? 0); return !!b && b[0] <= drip && b[2] >= drip; };
 const skirt = P.SITE.skirt;
 // is an opening on the line of the ground-floor tiled eave (it covers it)?
 function underSkirt(sp, level) {
@@ -72,6 +77,7 @@ function underSkirt(sp, level) {
 }
 // what shades an opening from above, as an overhang `d` feet out at `h` feet above its floor; enclosed = in a courtyard
 function coverOf(o, sp, other, level) {
+  if (o.shade) return { kind: 'sunshade', d: o.shade.d, h: o.head + 0.15, fins: o.shade.fins || 0, blind: !!o.shade.blind };
   if (!other) return o.head <= 8.5 ? { kind: 'sunshade', d: 1.75, h: o.head + 0.15 } : { kind: 'none', d: 0 };
   if (other.void || other.id === 'courtyard') return { kind: 'courtyard', enclosed: true };
   if (P.roomsAbove(other.id).length) {
@@ -109,18 +115,25 @@ export function sunlit(win, vec) {
   if (dot <= 0 || vec[2] <= 0 || win.cover.enclosed) return 0;
   if (!win.cover.d) return 1;
   const shadow = win.cover.h - win.cover.d * vec[2] / dot;          // the overhang's shadow line on the wall
-  return clamp((Math.min(win.head, shadow) - win.sill) / (win.head - win.sill));
+  const tall = clamp((Math.min(win.head, shadow) - win.sill) / (win.head - win.sill));
+  if (!win.cover.fins) return tall;
+  // side fins: the sun's sideways angle along the wall throws one fin's shadow across part of the width
+  const side = Math.abs(vec[0] * win.n[1] - vec[1] * win.n[0]) / dot;
+  return tall * clamp(1 - win.cover.fins * side / win.w);
 }
+// is the outside blind down at this month and hour?
+export const blindDown = (win, month, hour) => !!win.cover.blind && ASSUME.blindMonths.includes(month) && hour >= ASSUME.blindFrom;
 // direct solar heat (W) through one window
-export function windowGain(win, sun) {
+export function windowGain(win, sun, month, hour) {
   const dot = sun.vec[0] * win.n[0] + sun.vec[1] * win.n[1];
   if (dot <= 0) return 0;
-  return beam(sun.alt) * dot * sunlit(win, sun.vec) * win.area * FT2M2 * (win.grille ? ASSUME.shgcGrille : ASSUME.shgcGlass);
+  const blind = month != null && blindDown(win, month, hour) ? ASSUME.blindFactor : 1;
+  return beam(sun.alt) * dot * sunlit(win, sun.vec) * win.area * FT2M2 * (win.grille ? ASSUME.shgcGrille : ASSUME.shgcGlass) * blind;
 }
 // W of direct sun into each room at one month and hour
 export function roomGains(month, hour) {
   const sun = sunPosition(month, hour), out = {};
-  for (const w of WINDOWS_OUT) out[w.room] = (out[w.room] || 0) + windowGain(w, sun);
+  for (const w of WINDOWS_OUT) out[w.room] = (out[w.room] || 0) + windowGain(w, sun, month, hour);
   return out;
 }
 // kWh of direct sun into each room over one day
@@ -141,7 +154,7 @@ export function heatSim() {
   for (const [id, r] of Object.entries(rooms)) { r.aprKWh = apr[id] || 0; r.decKWh = dec[id] || 0; }
   for (const [id, r] of Object.entries(rooms).sort((a, b) => b[1].peak - a[1].peak)) {
     if (!lived(id) || r.peak < ASSUME.hotGain) continue;
-    const sun = sunPosition(4, r.hour), worst = WINDOWS_OUT.filter(w => w.room === id).map(w => ({ w, W: windowGain(w, sun) })).sort((a, b) => b.W - a.W)[0];
+    const sun = sunPosition(4, r.hour), worst = WINDOWS_OUT.filter(w => w.room === id).map(w => ({ w, W: windowGain(w, sun, 4, r.hour) })).sort((a, b) => b.W - a.W)[0];
     issues.push({ sim: 'heat', room: id, level: P.roomById[id].level, at: worst && [worst.w.o.x, worst.w.o.y],
       title: `${nm(id)} takes about ${Math.round(r.peak / 10) * 10} W of direct sun on April afternoons (${hh(r.hour)})`,
       why: worst ? `Mostly through its ${worst.w.w}' ${worst.w.face.toLowerCase()} window, ${coverText(worst.w.cover)}.` : '',
@@ -160,7 +173,7 @@ export function heatSim() {
   return { rooms, issues, notes };
 }
 const hh = h => `${Math.floor(h) > 12 ? Math.floor(h) - 12 : Math.floor(h)}${h % 1 ? ':30' : ''} ${h >= 12 ? 'pm' : 'am'}`;
-const coverText = c => c.kind === 'none' ? 'with no sunshade' : c.kind === 'sunshade' ? `under a ${c.d}' sunshade` : c.kind === 'courtyard' ? 'onto the courtyard' : `under the ${c.kind} (${c.d.toFixed(1)}' deep)`;
+const coverText = c => c.kind === 'none' ? 'with no sunshade' : c.kind === 'sunshade' ? `under a ${c.d}' sunshade${c.fins ? ' with fins' : ''}${c.blind ? ' and an outside blind' : ''}` : c.kind === 'courtyard' ? 'onto the courtyard' : `under the ${c.kind} (${c.d.toFixed(1)}' deep)`;
 
 /* ----------------------------------------------------------------- rain --- */
 // Roofs that collect rain: every roof-terrace space, the cabin roofs over the indoor rooms up there, and every open
@@ -191,14 +204,15 @@ export function rainSim() {
     if (g.m2 > ASSUME.twoOutletsOver && g.pipes.length < 2) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at, title: `${names}: one outlet for ${Math.round(g.m2)} m² of roof`, why: 'A single outlet blocked by leaves or a plastic cover ponds the whole terrace and the water finds the cracks.', fix: 'Add a second outlet at the other end, and a dome grating on each.' });
     for (const p of ps) {
       if (p.spout) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at: [p.x, p.y], title: `${names} throws its water out of a spout onto the tiled roof`, why: `${each.toFixed(1)} L/s lands on one spot of the clay tiles; the tiles under it crack, moss grows and the eave below overflows onto the thinnai.`, fix: 'Run a downpipe from the spout down the wall to the ground, through a lead collar where it passes the tiles, or line that strip of roof with a sheet channel.' });
-      if (p.concealed) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at: [p.x, p.y], title: `${names} drains through a pipe hidden in the wall`, why: 'A buried pipe that leaks or chokes shows up as damp plaster inside, and you have to break the wall to fix it.', fix: 'Use a UPVC pipe in a chase with a removable cover, and a cleaning eye at the foot.' });
+      if (p.concealed && !p.chase) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at: [p.x, p.y], title: `${names} drains through a pipe hidden in the wall`, why: 'A buried pipe that leaks or chokes shows up as damp plaster inside, and you have to break the wall to fix it.', fix: 'Use a UPVC pipe in a chase with a removable cover, and a cleaning eye at the foot.' });
       if (p.y > P.BLOCK[3] - 1 && !p.concealed) issues.push({ sim: 'rain', room: g.roofs[0].id, level, at: [p.x, p.y], title: `Downpipe ${p.id} comes down the street face`, why: 'Seen from the gate, and the splash stains the front.', fix: 'Move it to a side wall.' });
     }
   }
   // the tiled eave drips just past the thinnai's edge
   if (skirt && P.SITE.floors?.thinnai) {
     const edge = P.SITE.floors.thinnai[0][0], drip = -0.375 - skirt.depth, gap = edge - drip;
-    if (gap < 1) issues.push({ sim: 'rain', room: 'thinnai', level: 0, at: [edge, 23], title: `The tiled eave drips only ${Math.round(gap * 12)}" beyond the thinnai's edge`, why: 'Rain off the tiles splashes back onto the thinnai edge and the plinth wall below it, which stays damp all monsoon.', fix: 'A 1\'-6" pebble bed along the drip line, or a half-round gutter on the eave.' });
+    if (splashBed()) notes.push(`The tiled eave drips ${Math.round(gap * 12)}" beyond the thinnai's edge, onto a pebble splash bed.`);
+    else if (gap < 1) issues.push({ sim: 'rain', room: 'thinnai', level: 0, at: [edge, 23], title: `The tiled eave drips only ${Math.round(gap * 12)}" beyond the thinnai's edge`, why: 'Rain off the tiles splashes back onto the thinnai edge and the plinth wall below it, which stays damp all monsoon.', fix: 'A 1\'-6" pebble bed along the drip line, or a half-round gutter on the eave.' });
   }
   // wind-driven rain on windows with nothing over them that face a monsoon wind
   const windward = w => ASSUME.winds.some(wd => Math.sin(rad(wd.from)) * w.n[0] + Math.cos(rad(wd.from)) * w.n[1] > 0.35);
@@ -212,8 +226,11 @@ export function rainSim() {
   }
   // the sump in a burst, and over a year
   const roofM2 = C.reduce((s, c) => s + c.m2, 0), burstL = roofM2 * ASSUME.stormMmHr * ASSUME.runoff, yearL = roofM2 * ASSUME.annualMm * ASSUME.runoff;
-  const fillMin = ASSUME.sumpL / 2 / (burstL / 60);
-  issues.push({ sim: 'rain', room: 'yard', level: 0, title: `One hour of heavy rain brings about ${Math.round(burstL / 1000)},000 L off the roofs, more than the ${ASSUME.sumpL.toLocaleString('en-IN')} L sump holds`, why: `With the sump half full it overflows in about ${Math.round(fillMin)} minutes, and no recharge pit is drawn to take the rest.`, fix: 'A recharge pit with a filter bed beside the sump for the overflow; a first-flush valve before the sump so the dirty first rain goes to the pit, not into drinking-water storage.' });
+  const fillMin = ASSUME.sumpL / 2 / (burstL / 60), R = P.RWH;
+  if (R?.recharge?.length && R.overflow && R.firstFlush) {
+    const wellL = R.recharge.reduce((a, w) => a + Math.PI * (w.d / 2) ** 2 * w.depth * 28.317 * 0.4, 0);   // 40% voids in the fill
+    notes.push(`In an hour of heavy rain (about ${Math.round(burstL / 1000)},000 L off the roofs) the half-full sump fills in about ${Math.round(fillMin)} minutes; the overflow goes to the recharge well (about ${Math.round(wellL / 100) * 100} L of space in its fill, plus what soaks away), then to the ${R.overflow}. A first-flush valve keeps the first, dirty rain out of the sump.`);
+  } else issues.push({ sim: 'rain', room: 'yard', level: 0, title: `One hour of heavy rain brings about ${Math.round(burstL / 1000)},000 L off the roofs, more than the ${ASSUME.sumpL.toLocaleString('en-IN')} L sump holds`, why: `With the sump half full it overflows in about ${Math.round(fillMin)} minutes, and no recharge pit is drawn to take the rest.`, fix: 'A recharge pit with a filter bed beside the sump for the overflow; a first-flush valve before the sump so the dirty first rain goes to the pit, not into drinking-water storage.' });
   notes.push(`Roofs: ${Math.round(roofM2)} m² in ${C.length} parts. In a ${ASSUME.stormMmHr} mm/hr storm they shed ${lps(roofM2).toFixed(1)} L/s; in an average year about ${Math.round(yearL / 1000)},000 L, roughly ${Math.round(yearL / (ASSUME.people * ASSUME.lpcd))} days of the household's water.`);
   return { rows, issues, notes, roofM2, burstL, yearL };
 }
@@ -228,7 +245,8 @@ const STACK = new Set(P.OPEN.flatMap(([a, b]) => isVoid(a) && !isVoid(b) ? [b] :
 export function openGroups() {
   const link = new Map(P.ROOMS.filter(indoor).map(r => [r.id, new Set([r.id])]));
   const join = (a, b) => { if (!link.has(a) || !link.has(b) || a === b) return; const m = new Set([...link.get(a), ...link.get(b)]); for (const id of m) link.set(id, m); };
-  for (const d of P.DOORS.filter(d => d.type === 'arch' || d.type === 'opening')) { const [a, b] = P.doorRooms(d); join(a, b); }
+  // a jali ventilator over a door lets air through with the door shut
+  for (const d of P.DOORS.filter(d => d.type === 'arch' || d.type === 'opening' || d.vent)) { const [a, b] = P.doorRooms(d); join(a, b); }
   for (const L of P.LEVELS) for (const v of P.wallIntervals(L.id)) if (v.t <= 0 && v.plus && v.minus) join(v.plus, v.minus);
   return link;
 }
@@ -247,7 +265,7 @@ export function airSim() {
   }
   for (const [id, a] of Object.entries(rooms)) {
     const r = P.roomById[id];
-    if (r.floor === 'wet' && !a.own) issues.push({ sim: 'air', room: id, level: r.level, title: `${r.name} has no window to the outside`, why: 'Steam and smell stay in; the ceiling and the grout grow mould.', fix: 'An exhaust fan ducted to the outside wall, on its own switch with the light.' });
+    if (r.floor === 'wet' && !a.own && !P.FURNITURE.some(f => f.t === 'exhaustFan' && f.room === id)) issues.push({ sim: 'air', room: id, level: r.level, title: `${r.name} has no window to the outside`, why: 'Steam and smell stay in; the ceiling and the grout grow mould.', fix: 'An exhaust fan ducted to the outside wall, on its own switch with the light.' });
     if (!lived(id)) continue;
     if (!a.openings && !a.stack) issues.push({ sim: 'air', room: id, level: r.level, title: `${r.name} has no window or door to the outside`, why: 'It only gets air through the next room.', fix: 'Keep its door and the next room\'s windows open, a ceiling fan, or a ventilator high on a shared wall.' });
     else if (a.faces.length === 1 && !a.stack && a.score.summer < 2 && a.score.ne < 2) issues.push({ sim: 'air', room: id, level: r.level, title: `${r.name} has windows on one side only (${a.faces[0].toLowerCase()})`, why: 'Air can come in but has no way out, so the room stays warm on still evenings.', fix: 'A ventilator high on an inner wall, or a jali above the door, so air crosses the room.' });
@@ -258,6 +276,7 @@ export function airSim() {
 }
 
 /* ---------------------------------------------------------------- water --- */
+const boosted = level => !!P.PLUMBING?.booster?.levels.includes(level);
 export function waterSim() {
   const A = ASSUME, issues = [], notes = [], day = A.people * A.lpcd;
   const tankDays = A.tankL / day, refillH = A.tankL / A.pumpLph, sumpDays = A.sumpL / day;
@@ -269,17 +288,19 @@ export function waterSim() {
   const stand = P.FURNITURE.find(f => f.t === 'tankStand'), base = stand ? ffl(stand.level) + (stand.lift || 0) + (stand.leg || 0) : 0;
   const showers = P.FURNITURE.filter(f => f.t === 'shower').map(f => {
     const room = P.ROOMS.find(r => r.level === f.level && r.rects.some(([x0, y0, x1, y1]) => f.x >= x0 && f.x <= x1 && f.y >= y0 && f.y <= y1));
-    const lift = (f.lift || 0) + ffl(f.level) + A.showerHead, bar = (base + 0.5 - lift) * FT2M * 0.0981;
-    return { f, room: room?.id, bar, far: room?.annex || Math.hypot(f.x - (stand?.x ?? 0), f.y - (stand?.y ?? 0)) > 60 };
+    const lift = (f.lift || 0) + ffl(f.level) + A.showerHead, gravity = (base + 0.5 - lift) * FT2M * 0.0981;
+    const bar = boosted(f.level) ? Math.max(gravity, P.PLUMBING.booster.bar) : gravity;
+    return { f, room: room?.id, bar, gravity, far: room?.annex || Math.hypot(f.x - (stand?.x ?? 0), f.y - (stand?.y ?? 0)) > 60 };
   });
   for (const s of showers) {
     if (s.far) continue;   // the outbuilding and far baths are on their own line
     if (s.bar < A.minBar) issues.push({ sim: 'water', room: s.room, level: s.f.level, at: [s.f.x, s.f.y], title: `${nm(s.room)}: only about ${s.bar.toFixed(2)} bar at the shower`, why: `The tanks stand only ${((base - (s.f.lift || 0) - ffl(s.f.level) - A.showerHead) * FT2M).toFixed(1)} m above the shower rose; under ${A.minBar} bar the shower is weak and an instant water heater may not switch on.`, fix: 'A small pressure pump (booster) on the upper-floor line, or raise the tank stand by 3 to 4 feet.' });
   }
+  if (P.PLUMBING?.booster) notes.push(`A booster pump holds about ${P.PLUMBING.booster.bar} bar on the ${P.PLUMBING.booster.levels.map(l => ['ground-floor', 'first-floor', 'roof'][l]).join(' and ')} lines; by gravity alone the upstairs showers would get ${showers.filter(s => !s.far && s.f.level > 0).reduce((m, s) => Math.min(m, s.gravity), Infinity).toFixed(2)} bar.`);
   const minUp = showers.filter(s => !s.far && s.f.level > 0).reduce((m, s) => Math.min(m, s.bar), Infinity);
   const minDown = showers.filter(s => !s.far && s.f.level === 0).reduce((m, s) => Math.min(m, s.bar), Infinity);
   if (Number.isFinite(minUp) && minUp >= A.minBar && minUp < 0.7) issues.push({ sim: 'water', room: showers.find(s => s.bar === minUp)?.room, level: 1, title: `Upstairs showers get about ${minUp.toFixed(2)} bar, just enough`, why: 'A rain shower or a thermostatic mixer wants more, and the pressure drops further when two run at once.', fix: 'Leave room for a booster pump by the tanks, and use plain mixers upstairs.' });
-  notes.push(`Gravity pressure from the tanks: ${Number.isFinite(minDown) ? minDown.toFixed(2) : '–'} bar at the ground-floor showers, ${Number.isFinite(minUp) ? minUp.toFixed(2) : '–'} bar upstairs.`);
+  notes.push(`Pressure at the showers: ${Number.isFinite(minDown) ? minDown.toFixed(2) : '–'} bar at the ground-floor showers, ${Number.isFinite(minUp) ? minUp.toFixed(2) : '–'} bar upstairs.`);
   // hot water: the solar heater against the household's use, and the cold water wasted before it runs hot
   const hot = A.people * A.hotLpp;
   if (hot > A.heaterL * 0.9) issues.push({ sim: 'water', room: 'service_room', level: 2, title: `The solar heater is tight for ${A.people} people`, why: `About ${hot} L of hot water a day against a ${A.heaterL} L heater, and less on cloudy monsoon days.`, fix: 'Keep the geysers in the baths as backup; a 300 L heater when it is replaced.' });
@@ -287,10 +308,12 @@ export function waterSim() {
   if (heater) {
     const hx = heater.x, hy = heater.y, hz = ffl(heater.level) + (heater.lift || 0);
     const far = showers.filter(s => !s.far).map(s => ({ ...s, run: (Math.abs(s.f.x - hx) + Math.abs(s.f.y - hy) + (hz - ffl(s.f.level))) * FT2M })).filter(s => s.run > 15);
-    for (const s of far) issues.push({ sim: 'water', room: s.room, level: s.f.level, at: [s.f.x, s.f.y], title: `${nm(s.room)} waits for solar hot water`, why: `About ${Math.round(s.run)} m of pipe from the heater on the roof, so about ${(s.run * A.pipeLpm).toFixed(1)} L of cold water runs out before it turns hot, every time.`, fix: 'Insulate the hot pipe; use this bath\'s geyser for quick washes, or a return loop with a small timer pump.' });
+    const loop = P.PLUMBING?.hotLoop;
+    if (loop && far.length) notes.push(`The hot-water loop (pump on a timer, ${loop.timer.join(' and ')}) keeps hot water near every bath, so about ${loop.leftInPipe} L runs cold first instead of up to ${Math.max(...far.map(s => s.run * A.pipeLpm)).toFixed(1)} L at the farthest bath.`);
+    if (!loop) for (const s of far) issues.push({ sim: 'water', room: s.room, level: s.f.level, at: [s.f.x, s.f.y], title: `${nm(s.room)} waits for solar hot water`, why: `About ${Math.round(s.run)} m of pipe from the heater on the roof, so about ${(s.run * A.pipeLpm).toFixed(1)} L of cold water runs out before it turns hot, every time.`, fix: 'Insulate the hot pipe; use this bath\'s geyser for quick washes, or a return loop with a small timer pump.' });
   }
   // the outside tap on the roof
-  const roofTap = base - ffl(2) - 3, rb = roofTap * FT2M * 0.0981;
+  const roofTap = base - ffl(2) - 3, rb = boosted(2) ? Math.max(roofTap * FT2M * 0.0981, P.PLUMBING.booster.bar) : roofTap * FT2M * 0.0981;
   if (rb < A.minBar) issues.push({ sim: 'water', room: 'service_room', level: 2, title: `The washing tap in the roof service room gets about ${rb.toFixed(2)} bar`, why: 'It is only a few feet below the tanks, so a washing machine there would fill very slowly.', fix: 'Fine for a bucket and the washing stone; put a washing machine on the ground floor (the wash area) instead.' });
   return { issues, notes, day, tankDays, refillH, showers };
 }
@@ -319,19 +342,19 @@ export const FAMILY = [
     ['18:30', 'sitout', 5, 'shoes'], ['18:35', 'master_bath', 15, 'wash'], ['18:50', 'family', 85, 'family time'], ['20:15', 'dining', 30, 'dinner'],
     ['20:45', 'studio', 60, 'email'], ['21:45', 'game', 45, 'film'], ['22:30', 'master_bed', 30, 'sleep']] },
   { id: 'amma', name: 'Mother', color: 0x2e9e5b, day: [
-    ['5:30', 'master_bath', 15, 'wash'], ['5:45', 'kitchen', 75, 'breakfast and lunch boxes'], ['7:00', 'bed3_bed', 15, 'wake the children'], ['7:15', 'kitchen', 30, 'lunch boxes'],
-    ['7:45', 'master_bath', 20, 'bath'], ['8:05', 'dining', 25, 'breakfast'], ['8:30', 'wash', 45, 'washing machine'], ['9:15', 'laundry_court', 25, 'hang the clothes'],
-    ['9:40', 'studio', 180, 'work'], ['12:40', 'dining', 30, 'lunch'], ['13:10', 'kitchen', 30, 'clear up'], ['13:40', 'studio', 180, 'work'],
-    ['16:40', 'kitchen', 20, 'snacks'], ['17:00', 'laundry_court', 20, 'bring the clothes in'], ['17:20', 'master_wardrobe', 20, 'fold'], ['17:40', 'family', 40, 'homework'],
+    ['5:15', 'master_bath', 25, 'bath'], ['5:40', 'kitchen', 80, 'breakfast and lunch boxes'], ['7:00', 'bed3_bed', 15, 'wake the children'], ['7:15', 'kitchen', 30, 'lunch boxes'],
+    ['7:45', 'dining', 25, 'breakfast'], ['8:10', 'terrace_rear', 30, 'washing machine, hang the clothes'],
+    ['8:40', 'studio', 240, 'work'], ['12:40', 'dining', 30, 'lunch'], ['13:10', 'kitchen', 30, 'clear up'], ['13:40', 'studio', 180, 'work'],
+    ['16:40', 'terrace_rear', 20, 'bring the clothes in'], ['17:00', 'master_wardrobe', 20, 'fold'], ['17:20', 'kitchen', 20, 'snacks'], ['17:40', 'family', 40, 'homework'],
     ['18:20', 'kitchen', 115, 'dinner'], ['20:15', 'dining', 30, 'dinner'], ['20:45', 'kitchen', 20, 'clean up'], ['21:05', 'out_wash', 20, 'vessels'],
     ['21:25', 'family', 50, 'TV'], ['22:15', 'master_bath', 15, 'wash'], ['22:30', 'master_bed', 30, 'sleep']] },
   { id: 'son', name: 'Son (12)', color: 0xe09f3e, day: [
     ['6:30', 'bed3_bath', 20, 'bath'], ['6:50', 'bed3_bed', 25, 'dress and pack'], ['7:15', 'dining', 20, 'breakfast'], ['7:35', 'sitout', 5, 'shoes'],
-    ['7:40', null, 500, 'at school'], ['16:00', 'sitout', 5, 'shoes'], ['16:05', 'bed3_bath', 15, 'wash'], ['16:20', 'dining', 20, 'snack'],
+    ['7:40', null, 500, 'at school'], ['16:00', 'sitout', 5, 'shoes'], ['16:05', 'bed3_bed', 15, 'wash at the basin'], ['16:20', 'dining', 20, 'snack'],
     ['16:40', 'play_area', 60, 'play'], ['17:40', 'bed3_bed', 90, 'homework'], ['19:10', 'game', 65, 'games'], ['20:15', 'dining', 30, 'dinner'],
-    ['20:45', 'family', 45, 'TV'], ['21:30', 'bed3_bath', 10, 'wash'], ['21:40', 'bed3_bed', 80, 'sleep']] },
+    ['20:45', 'family', 45, 'TV'], ['21:30', 'bed3_bed', 10, 'wash at the basin'], ['21:40', 'bed3_bed', 80, 'sleep']] },
   { id: 'daughter', name: 'Daughter (15)', color: 0xd1495b, day: [
-    ['6:40', 'bed3_bath', 25, 'bath'], ['7:05', 'bed3_bed', 20, 'dress and pack'], ['7:25', 'dining', 15, 'breakfast'], ['7:40', 'sitout', 5, 'shoes'],
+    ['6:05', 'bed3_bath', 25, 'bath'], ['6:30', 'bed3_bed', 55, 'dress, pack and revise'], ['7:25', 'dining', 15, 'breakfast'], ['7:40', 'sitout', 5, 'shoes'],
     ['7:45', null, 495, 'at school'], ['16:00', 'sitout', 5, 'shoes'], ['16:05', 'bed3_bath', 15, 'wash'], ['16:20', 'dining', 20, 'snack'],
     ['16:40', 'lounge', 60, 'music'], ['17:40', 'bed3_bed', 90, 'study'], ['19:10', 'family', 65, 'TV'], ['20:15', 'dining', 30, 'dinner'],
     ['20:45', 'game', 45, 'film'], ['21:30', 'bed3_bath', 10, 'wash'], ['21:40', 'bed3_bed', 80, 'sleep']] },
@@ -440,6 +463,8 @@ export function whereAt(day, m) {
 // Where problems show first by year 10 (10-year plan, M6), room by room, from the rules: wet over dry, an open terrace
 // or a roof garden overhead, the weather faces, splash zones and timber at floor level (plan.js AGEING), each with
 // roughly when it shows and the step that heads it off.
+// a cause whose construction detail is in the plan's SPEC keeps a quarter of its weight: what is left if upkeep slips
+const spec = (keys, pts) => [keys].flat().every(k => P.SPEC?.[k]) ? pts / 4 : pts;
 export function dampSim() {
   const risk = {}, add = (id, pts, why, fix, year) => {
     if (!P.roomById[id]) return;
@@ -450,22 +475,76 @@ export function dampSim() {
   const inner = m => { const v = P.wallIntervals(m.level).find(v => v.axis === m.axis && Math.abs(v.c - m.c) < 0.01 && v.a < m.b - 0.01 && v.b > m.a + 0.01); return v && (m.side < 0 ? v.plus : v.minus); };
   for (const r of P.ROOMS.filter(r => r.level > 0)) {
     const below = P.roomsBelow(r.id).map(id => P.roomById[id]).filter(b => indoor(b));
-    if (r.floor === 'wet' && !r.outdoor) for (const b of below.filter(b => b.floor !== 'wet')) add(b.id, 2, `${r.name} stands over it: a failed floor trap or tile joint shows as a damp patch on this ceiling`, 'Waterproof the bath floor with a membrane turned 1\' up the walls, test it with 48 hours of standing water before tiling, and keep the floor traps cleaned.', 5);
-    if (r.outdoor && !r.void) for (const b of below) add(b.id, r.floor === 'lawn' ? 3 : 2, `It sits under the ${r.name.toLowerCase()}, open to the sky${r.floor === 'lawn' ? ' with soil and roots on it' : ''}: when that waterproofing ages, the leak shows on this ceiling`, r.floor === 'lawn' ? 'Root-barrier membrane and a drainage mat under the planters, outlets kept clear; check the ceiling below after each monsoon.' : 'Re-coat the terrace waterproofing every 8 to 10 years, keep the outlets clear, and fix cracks at the parapet joint each summer.', r.floor === 'lawn' ? 4 : 7);
+    if (r.floor === 'wet' && !r.outdoor) for (const b of below.filter(b => b.floor !== 'wet')) add(b.id, spec('wetRoomMembrane', 2), `${r.name} stands over it: a failed floor trap or tile joint shows as a damp patch on this ceiling`, 'Waterproof the bath floor with a membrane turned 1\' up the walls, test it with 48 hours of standing water before tiling, and keep the floor traps cleaned.', 5);
+    if (r.outdoor && !r.void) for (const b of below) add(b.id, r.floor === 'lawn' ? spec('rootBarrier', 3) : spec('terraceMembrane', 2), `It sits under the ${r.name.toLowerCase()}, open to the sky${r.floor === 'lawn' ? ' with soil and roots on it' : ''}: when that waterproofing ages, the leak shows on this ceiling`, r.floor === 'lawn' ? 'Root-barrier membrane and a drainage mat under the planters, outlets kept clear; check the ceiling below after each monsoon.' : 'Re-coat the terrace waterproofing every 8 to 10 years, keep the outlets clear, and fix cracks at the parapet joint each summer.', r.floor === 'lawn' ? 4 : 7);
   }
   for (const m of P.AGEING) {
-    if (m.kind === 'damp' && inner(m)) add(inner(m), 1, 'Its west or north wall gets the monsoon rain and little sun to dry it: damp rises at the foot', 'A damp-proof course at the plinth, a 3\' sloped apron outside, and breathable lime or silicate paint on the lower wall.', 6);
-    if (m.kind === 'streak' && m.room && indoor(P.roomById[m.room])) add(m.room, 0.5, 'Water runs down its outer wall from the bath or the parapet above and leaves dark streaks', 'Drip grooves under every sunshade and coping; repaint the outside with an elastomeric paint every 5 to 6 years.', 4);
+    if (m.kind === 'damp' && inner(m)) add(inner(m), spec(['dpc', 'apron'], 1), 'Its west or north wall gets the monsoon rain and little sun to dry it: damp rises at the foot', 'A damp-proof course at the plinth, a 3\' sloped apron outside, and breathable lime or silicate paint on the lower wall.', 6);
+    if (m.kind === 'streak' && m.room && indoor(P.roomById[m.room])) add(m.room, spec('dripGrooves', 0.5), 'Water runs down its outer wall from the bath or the parapet above and leaves dark streaks', 'Drip grooves under every sunshade and coping; repaint the outside with an elastomeric paint every 5 to 6 years.', 4);
   }
-  add('thinnai', 1, 'The tiled eave drips just past its edge, so the edge and the plinth stay wet', 'A pebble bed along the drip line, or a gutter on the eave.', 3);
-  if (P.FURNITURE.some(f => f.t === 'keralaColumn')) add('thinnai', 1, 'Its timber pillars stand on stone at floor level, where termites and splash get at the foot', 'Pillars on granite bases with a copper or DPC sheet under the timber, a yearly termite check, oil the foot every year.', 5);
+  if (!splashBed()) add('thinnai', 1, 'The tiled eave drips just past its edge, so the edge and the plinth stay wet', 'A pebble bed along the drip line, or a gutter on the eave.', 3);
+  if (P.FURNITURE.some(f => f.t === 'keralaColumn')) add('thinnai', spec('pillarBases', 1), 'Its timber pillars stand on stone at floor level, where termites and splash get at the foot', 'Pillars on granite bases with a copper or DPC sheet under the timber, a yearly termite check, oil the foot every year.', 5);
   const rows = Object.entries(risk).map(([id, r]) => ({ id, ...r, level: P.roomById[id].level, band: r.score >= 3 ? 'high' : r.score >= 1.5 ? 'medium' : 'low', year: Math.min(...r.reasons.map(x => x.year)) })).sort((a, b) => b.score - a.score);
   const issues = rows.filter(r => r.band !== 'low').map(r => {
     const top = [...r.reasons].sort((a, b) => b.pts - a.pts || a.year - b.year)[0], n = r.reasons.length;
     return { sim: 'damp', room: r.id, level: r.level, title: `${nm(r.id)}: ${r.band} damp risk, likely to show by about year ${top.year}`, why: top.why + (n > 1 ? ` (and ${n - 1} more cause${n > 2 ? 's' : ''})` : '') + '.', fix: top.fix };
   });
-  return { rows, issues, notes: [`${rows.length} rooms carry some ageing risk; ${rows.filter(r => r.band === 'high').length} high, ${rows.filter(r => r.band === 'medium').length} medium. Turn on "10 years later" to see the marks.`] };
+  const specNote = P.SPEC ? [`With the construction spec in the plan (${Object.keys(P.SPEC).length} details: membranes, damp-proof course, apron, root barrier, drip grooves, pillar bases) each cause keeps a quarter of its weight: what is left is the risk of the upkeep slipping, which the maintenance calendar covers.`] : [];
+  return { rows, issues, notes: [...specNote, `${rows.length} rooms carry some ageing risk; ${rows.filter(r => r.band === 'high').length} high, ${rows.filter(r => r.band === 'medium').length} medium. Turn on "10 years later" to see the marks.`] };
 }
+
+/* --------------------------------------------------------------- fixes --- */
+// What the first round of simulations found and how FIX-PLAN.md fixed it. `was` is the old issue as it read; the check
+// in check-plan.mjs makes sure none of these comes back.
+const fx = (ms, sim, room, was, fix) => ({ ms, sim, room, was, fix });
+export const FIXES = [
+  fx('F1', 'heat', 'master_bed', 'Master Bedroom took about 2,390 W of sun on April afternoons, mostly through the west windows', 'Sunshades deepened to 2\'-6" with side fins, outside chick blinds; the bedside window made a high window and the sitting-corner window 3\' (was 4\')'),
+  fx('F1', 'heat', 'bed2_bed', 'Bedroom 2 took about 1,710 W through its west windows', '2\'-6" sunshades with side fins and outside chick blinds'),
+  fx('F1', 'heat', 'game', 'Game & Theatre took about 790 W through its west windows', '2\'-6" sunshades with side fins and outside chick blinds'),
+  fx('F1', 'heat', 'bed3_bed', 'Bedroom 3 took about 690 W through its west window', '2\'-6" sunshade with side fins and an outside chick blind'),
+  fx('F1', 'heat', 'lounge', 'Upper Lounge: south window onto the porch terrace with no sunshade', '1\'-9" sunshade with a drip groove'),
+  fx('F1', 'heat', 'studio', 'Work Studio: south window onto the balcony with no sunshade', '1\'-9" sunshade with a drip groove'),
+  fx('F1', 'rain', 'wash_store', 'Tool Store: south window open to the monsoon rain', '1\'-9" sunshade with a drip groove'),
+  fx('F1', 'rain', 'dog_shelter', 'Dog Room: south and west grille openings open to the monsoon rain (2 issues)', '1\'-9" sunshades with drip grooves'),
+  fx('F1', 'rain', 'stair_upper', 'Stairwell: the high south window open to the monsoon rain', '1\'-9" sunshade just above it'),
+  fx('F1', 'rain', 'lounge', 'Upper Lounge: three windows onto the porch terrace and balcony open to the monsoon rain (3 issues)', '1\'-9" sunshades with drip grooves'),
+  fx('F1', 'rain', 'studio', 'Work Studio: south window onto the balcony open to the monsoon rain', 'Covered by its new sunshade'),
+  fx('F1', 'rain', 'mens_bath', 'Men\'s Bath: north ventilator onto the studio terrace open to the monsoon rain', '1\'-9" sunshade with a drip groove'),
+  fx('F2', 'rain', 'balcony', 'Front Balcony drained through a pipe hidden in the wall', 'The pipe now sits in an open chase in the sit-out corner, with a removable cover and a cleaning eye at the foot'),
+  fx('F2', 'rain', 'terrace_porch', 'Porch Terrace threw its water out of a spout onto the tiled roof', 'A downpipe through a lead collar in the tiled roof, down a chase in the south wall behind a timber cover, under the thinnai floor to the kitchen garden'),
+  fx('F2', 'rain', 'thinnai', 'The tiled eave dripped only 6" beyond the thinnai\'s edge, onto the plinth', 'A pebble splash bed along the drip line'),
+  fx('F2', 'rain', 'yard', 'An hour of heavy rain overflowed the 10,000 L sump in about 16 minutes, with no recharge pit', 'First-flush valve and filter chamber before the sump, a recharge well for its overflow, last overflow to the street drain'),
+  fx('F2', 'damp', 'thinnai', 'Thinnai Verandah: medium damp risk from the eave drip and the timber pillars\' feet', 'The pebble splash bed takes the drip; the pillars stand on granite bases with a DPC sheet under the timber (F4 spec)'),
+  fx('F3', 'air', 'utility', 'Utility had no window to the outside', 'A wall exhaust fan ducted over the wash area to the back wall, on the light switch'),
+  fx('F3', 'air', 'bed3_bed', 'Bedroom 3 had windows on the west only', 'A jali ventilator over its door to the family hall, so air crosses to the courtyard'),
+  fx('F3', 'air', 'worker_room', 'Worker Room had windows on one side only', 'A jali ventilator over the door to the worker kitchen pairs its west window with the kitchen\'s north one'),
+  fx('F3', 'air', 'worker_kitchen', 'Worker Kitchen had windows on one side only', 'The same jali ventilator'),
+  fx('F3', 'air', 'game', 'Game & Theatre had windows on the west only', 'A jali ventilator over its door to the upper lounge, which draws air up the courtyard opening'),
+  fx('F3', 'water', 'master_bath', 'Upstairs showers got about 0.51 bar, just enough', 'A booster pump by the tanks holds about 1.5 bar on the first-floor and roof lines'),
+  fx('F3', 'water', 'common_bath', 'Common Bath, Suite 2 Bath and Bedroom 3 Bath ran 4.5 to 6.4 L of cold water before the solar hot water arrived (3 issues)', 'An insulated hot-water return loop past every bath, its small pump on a timer for the morning and evening'),
+  fx('F3', 'water', 'service_room', 'The roof service room\'s washing tap got about 0.27 bar', 'On the booster line'),
+  fx('F4', 'day', 'bed3_bath', 'Daughter (15) waited for Bedroom 3 Bath three times a day', 'A basin in bedroom 3 outside the bath, on its wet wall, for the son\'s washes; the daughter\'s morning bath moved to 6:05 (a household habit)'),
+  fx('F4', 'day', 'stairs', 'Mother took the stairs 10 times a day', 'An upstairs washing machine under the terrace\'s covered walk and drying lines on the studio terrace, and her bath first thing: 6 flights now'),
+  fx('F4', 'damp', 'studio', 'Work Studio: high damp risk under the terrace garden', 'Planters on pedestals over a root-barrier membrane and a drainage mat (SPEC)'),
+  fx('F4', 'damp', 'lounge', 'Upper Lounge: high damp risk under the roof service room\'s wet floor', 'Membrane under every wet floor, turned up the walls and pond-tested (SPEC)'),
+  fx('F4', 'damp', 'master_bed', 'Master Bedroom and Dressing & Walk-in: medium damp risk under the service room (2 issues)', 'The same wet-floor membrane'),
+  fx('F4', 'damp', 'master_wardrobe', 'Dressing & Walk-in under the service room', 'Counted with the master bedroom above'),
+  fx('F4', 'damp', 'kitchen', 'Kitchen, Dining, Store, Guest Lobby, Linen Store and Common Bath: high or medium damp risk under the porch and studio terraces (6 issues)', 'A membrane on every terrace slab under a sloped screed, coved up the parapets; damp-proof course and a 3\' apron outside; drip grooves (SPEC)'),
+  fx('F4', 'damp', 'dining', 'Dining under the porch terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'store', 'Store under the studio terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'guest_lobby', 'Guest Lobby under the studio terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'linen', 'Linen Store under the studio terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'common_bath', 'Common Bath under the studio terrace', 'Counted with the kitchen above'),
+  fx('F4', 'damp', 'ladies_bath', 'Ladies\' Bath, Men\'s Bath and Game & Theatre: medium damp risk under the open roof terrace (3 issues)', 'The same terrace membrane'),
+  fx('F4', 'damp', 'mens_bath', 'Men\'s Bath under the roof terrace', 'Counted with the ladies\' bath above'),
+  fx('F4', 'damp', 'game', 'Game & Theatre under the roof terrace', 'Counted with the ladies\' bath above'),
+];
+// issues left open on purpose, with the reason, shown beside the issue in ISSUES.md
+export const LEFT = [
+  { sim: 'day', room: 'family', why: 'the courtyard hall is meant to be the hub of the house. Its walk lines are kept clear of furniture and rugs, and the red-oxide floor is re-polished along them when it dulls (in the maintenance calendar)' },
+];
+// how many of the first round's 46 issues each entry stands for
+export const fixedCount = f => /^Counted with/.test(f.fix) ? 0 : +(/\((\d+) issues\)/.exec(f.was)?.[1] ?? 1);
 
 /* ------------------------------------------------------ maintenance calendar --- */
 // The upkeep that heads off the issues above (10-year plan, M6). when = months, or how often.
@@ -484,6 +563,10 @@ export const MAINTENANCE = [
   { task: 'Service the ACs and clean the ceiling fans', when: 'Every March, before summer', why: 'Dust and a blocked drain line cost cooling and drip on the wall' },
   { task: 'Clean the bath floor traps and re-grout where the joints have opened', when: 'Every 6 months', why: 'Water through a joint shows on the ceiling below' },
   { task: 'Top up and test the inverter battery', when: 'Every 3 months', why: 'A dry battery fails in the first power cut' },
+  { task: 'Service the booster and hot-water loop pumps; check the loop timer', when: 'Every year', why: 'A stuck booster leaves the upstairs showers weak; a loop left running wastes power' },
+  { task: 'Clean the jali ventilators and the utility\'s exhaust fan', when: 'Every 6 months', why: 'Dust and cobwebs close a jali; a greasy fan stops pulling the steam out' },
+  { task: 'Lift the terrace-garden planters and clear the drainage mat', when: 'Every 2 years, in the dry season', why: 'Silt in the mat ponds water on the membrane under the soil' },
+  { task: 'Re-polish the red-oxide floor along the family hall\'s walk lines', when: 'Every 3 to 4 years', why: 'The busiest floor in the house wears first' },
 ];
 
 /* ------------------------------------------------------------- issue list --- */
@@ -499,11 +582,20 @@ export function issuesMarkdown(R = runAll()) {
     L.push(`## ${s.name} (${r.issues.length})`, '');
     for (const n of r.notes) L.push(`- ${n}`);
     if (r.notes.length) L.push('');
-    r.issues.forEach((i, k) => L.push(`${k + 1}. **${i.title}.** ${i.why} *Fix:* ${i.fix}`));
+    r.issues.forEach((i, k) => { const left = LEFT.find(x => x.sim === i.sim && x.room === i.room); L.push(`${k + 1}. **${i.title}.** ${i.why} *Fix:* ${i.fix}${left ? ` *Left by design:* ${left.why}.` : ''}`); });
     if (!r.issues.length) L.push('No issues found.');
     L.push('');
   }
-  L.splice(5, 0, `${total} issues in ${SIMS.length} simulations. Open the viewer's Simulate panel to see each one on the model.`, '');
+  const fixed = FIXES.reduce((a, f) => a + fixedCount(f), 0);
+  L.splice(5, 0, `${total} open issue${total === 1 ? '' : 's'} in ${SIMS.length} simulations${fixed ? `, and ${fixed} fixed in the first round (listed below, from [FIX-PLAN.md](FIX-PLAN.md))` : ''}. Open the viewer's Simulate panel to see each open one on the model.`, '');
+  if (fixed) {
+    L.push(`## Fixed in the first round (${fixed})`, '');
+    for (const ms of [...new Set(FIXES.map(f => f.ms))]) {
+      L.push(`### ${ms}`, '');
+      for (const f of FIXES.filter(f => f.ms === ms && fixedCount(f))) L.push(`- ~~${f.was}.~~ ${f.fix}.`);
+      L.push('');
+    }
+  }
   L.push('## Maintenance calendar', '', '| Task | When | Heads off |', '| --- | --- | --- |', ...MAINTENANCE.map(m => `| ${m.task} | ${m.when} | ${m.why} |`), '');
   return L.join('\n');
 }

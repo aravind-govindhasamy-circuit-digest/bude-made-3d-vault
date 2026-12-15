@@ -21,6 +21,7 @@ if (META.href) { location.replace(META.href); await new Promise(() => {}); }   /
 // ponytail: switching plans reloads the page; in-place teardown only if reload speed ever matters
 const P = await import(`../${META.id}/plan.js`);
 const S = P.SIM ? await import(`../${META.id}/sim.js`) : null;   // simulations (the Simulate panel), only for plans that have them
+const SV = P.SERVICES ? await import(`../${META.id}/services.js`) : null;   // plumbing and wiring models (the Services panel)
 
 const { FFL, WALL_H, DOOR_H, SLAB, RAIL_H, PARAPET_H, COLUMN, LEVELS, SITE, roomById } = P;
 const [CX, CY] = SITE.center;
@@ -535,9 +536,10 @@ const F = {
     const a = box(g, w, 0.025, d, 0, 0.005, 0, M.rugBorder), b = box(g, w - 0.5, 0.03, d - 0.5, 0, 0.005, 0, M.rug);
     for (const m of [a, b]) { m.castShadow = false; m.userData.rug = true; }
   },
-  tvUnit(g, { w = 7 }) {
+  tvUnit(g, { w = 7, soundbar = false }) {
     rbox(g, w, 1.5, 1.5, 0.05, 0, 0.2, 0, M.woodDark);
     tall(g, w * 0.72, 2.9, 0.12, 0, 3.0, -0.62, M.screen);
+    if (soundbar) rbox(g, w * 0.6, 0.25, 0.35, 0.05, 0, 1.72, -0.1, M.screen);
   },
   wardrobe(g, { len, d = 2, h = 7.5 }) {
     tall(g, len, h, d, 0, 0, 0, M.woodDark);
@@ -792,11 +794,22 @@ const F = {
     for (const sz of [-1, 1]) box(g, w + 1, 0.6, 0.35, 0, h, sz * (d / 2 - 0.3), M.woodDark);
     for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 11) box(g, 0.25, 0.45, d + 1, x, h + 0.6, 0, M.woodMid);
   },
-  downpipe(g, { h, foot, head }) {                      // 110 mm rain-water pipe, one storey of it; a shoe at the foot, an outlet at the roof
+  downpipe(g, { h, foot, head, boxed, eye }) {          // 110 mm rain-water pipe, one storey of it; a shoe at the foot, an outlet at the roof
     tall(g, 0.18, h, 0.18, 0, 0, 0, M.metal, UNIT_CYL);
+    if (boxed) tall(g, 0.75, h - 0.3, 0.75, 0, 0.3, 0, M.woodMid);              // timber box round it (in the thinnai)
+    if (eye) tall(g, 0.34, 0.3, 0.34, 0, 1.2, 0, M.metal);                       // cleaning eye in the chase
     for (let y = 2; y < h - 0.5; y += 6) tall(g, 0.5, 0.15, 0.5, 0, y, 0, M.metal);   // clamps
     if (foot) tall(g, 0.36, 0.5, 0.9, 0, 0, 0.3, M.metal);
     if (head) tall(g, 0.6, 0.5, 0.6, 0, h - 0.6, 0, M.metal);
+  },
+  exhaustFan(g, { y0 = 8 }) {                           // wall exhaust fan: square grille, back on the wall at z = 0
+    box(g, 1.2, 1.2, 0.2, 0, y0, 0.1, M.cabinet);
+    cyl(g, 0.45, 0.45, 0.04, 0, y0 + 0.6, 0.21, M.screen, 20).rotation.x = Math.PI / 2;
+  },
+  pump(g, { vessel = false }) {                         // small pump on a plinth, with a pressure vessel for a booster
+    box(g, 1.8, 0.3, 1.0, 0, 0, 0, M.stepSide);
+    add(g, cached('pumpCyl', () => new THREE.CylinderGeometry(0.35, 0.35, 1.1, 16).rotateZ(Math.PI / 2)), M.metal, 0, 0.7, 0);
+    if (vessel) cyl(g, 0.45, 0.45, 1.4, 1.4, 0, 0, M.carBody, 18);
   },
   spout(g) {                                            // rain-water spout thrown out over the parapet
     tall(g, 0.35, 0.3, 1.8, 0, 0.15, 0.9, M.metal);
@@ -839,10 +852,49 @@ const F = {
     fig.scale.set(k, k, k * 0.35); fig.position.set(-mid * k * face, y0 + 0.3, 0.14 + back * k * 0.35); g.add(fig);
     if (art === 'elephant') elephantFig(fig, face, M.slate); else peacockFig(fig, face);
   },
-  tree(g, { h = 9, r = 5 }) {                           // mango tree: trunk + broad canopy
-    cyl(g, 0.5, 0.7, h, 0, 0, 0, M.trunk, 10);
-    add(g, cached('shrub', () => new THREE.IcosahedronGeometry(1, 1)), M.leaf, 0, h + r * 0.35, 0).scale.set(r, r * 0.7, r);
+  // Garden tree: trunk + canopy. form picks the shape (round, mango, neem, konrai, multi-stem, moringa); bloom adds
+  // light dots for flowers or fruit, or hanging chains for the golden shower tree.
+  tree(g, { h = 9, r = 5, form = 'round', bloom }) {
+    const blob = cached('shrub', () => new THREE.IcosahedronGeometry(1, 1));
+    const lobes = [];                                   // [x, y, z, sx, sy, sz] canopy pieces
+    if (form === 'multi') {                             // three thin stems from the ground, low wide crown
+      for (let i = 0; i < 3; i++) { const a = i * 2.1, s = cyl(g, 0.18, 0.25, h + 0.6, Math.cos(a) * 0.35, 0, Math.sin(a) * 0.35, M.trunk, 8); s.rotation.set(Math.sin(a) * 0.18, 0, -Math.cos(a) * 0.18); }
+      lobes.push([0, h + r * 0.25, 0, r, r * 0.6, r]);
+    } else if (form === 'moringa') {                    // slim trunk, a few airy tufts
+      cyl(g, 0.3, 0.45, h, 0, 0, 0, M.trunk, 8);
+      for (const [x, y, z, k] of [[0, 0.55, 0, 0.75], [0.9, 0.2, 0.5, 0.5], [-0.8, 0.05, -0.4, 0.55], [0.2, 0.9, -0.7, 0.45]]) lobes.push([x * r, h + y * r * 0.6, z * r, k * r, k * r * 0.55, k * r]);
+    } else {
+      cyl(g, form === 'mango' ? 0.75 : 0.5, form === 'mango' ? 1.0 : 0.7, h, 0, 0, 0, M.trunk, 10);
+      if (form === 'neem') lobes.push([0, h + r * 0.45, 0, r, r * 0.85, r], [r * 0.35, h + r * 1.05, -r * 0.2, r * 0.6, r * 0.5, r * 0.6]);
+      else if (form === 'mango') lobes.push([0, h + r * 0.3, 0, r, r * 0.62, r], [-r * 0.4, h + r * 0.7, r * 0.3, r * 0.6, r * 0.45, r * 0.6]);
+      else if (form === 'konrai') lobes.push([0, h + r * 0.3, 0, r, r * 0.55, r]);
+      else lobes.push([0, h + r * 0.35, 0, r, r * 0.7, r]);
+    }
+    for (const [x, y, z, sx, sy, sz] of lobes) add(g, blob, M.leaf, x, y, z).scale.set(sx, sy, sz);
+    if (!bloom) return;
+    const [x0, y0, z0, sx, sy, sz] = lobes[0];
+    if (bloom === 'chains') {                           // flower chains hanging under the crown's edge
+      const chain = cached('chain', () => new THREE.CylinderGeometry(0.12, 0.04, 1.6, 6));
+      for (let i = 0; i < 18; i++) { const a = i * 2.39996, k = 0.45 + (i % 4) * 0.15; add(g, chain, M.linen, x0 + Math.cos(a) * sx * k, y0 - sy * 0.55, z0 + Math.sin(a) * sz * k).castShadow = false; }
+      return;
+    }
+    const dot = bloom === 'fruit' ? cached('fruitDot', () => new THREE.SphereGeometry(0.2, 6, 5)) : cached('bloomDot', () => new THREE.SphereGeometry(0.16, 6, 5));
+    const n = Math.round(10 + sx * 4);
+    for (let i = 0; i < n; i++) {                       // golden-angle dots over the upper crown
+      const t = (i + 0.5) / n, el = Math.asin(t * 0.95), a = i * 2.39996;
+      add(g, dot, bloom === 'red' ? M.fabricDark : M.linen, x0 + Math.cos(a) * Math.cos(el) * sx * 1.01, y0 + Math.sin(el) * sy * 1.01, z0 + Math.sin(a) * Math.cos(el) * sz * 1.01).castShadow = false;
+    }
   },
+  bush(g, { r = 1.5, bloom }) {                         // flowering shrub on the lawn
+    add(g, cached('shrub', () => new THREE.IcosahedronGeometry(1, 1)), M.leaf, 0, r * 0.7, 0).scale.set(r, r * 0.85, r);
+    if (!bloom) return;
+    const dot = cached('bushDot', () => new THREE.SphereGeometry(0.18, 6, 5));
+    for (let i = 0; i < 12; i++) {
+      const t = (i + 0.5) / 12, el = Math.asin(t * 0.9), a = i * 2.39996;
+      add(g, dot, bloom === 'red' ? M.fabricDark : M.linen, Math.cos(a) * Math.cos(el) * r, r * 0.7 + Math.sin(el) * r * 0.85, Math.sin(a) * Math.cos(el) * r).castShadow = false;
+    }
+  },
+  hedge(g, { len, h = 2.4, d = 1.3 }) { rbox(g, len, h, d, 0.45, 0, 0, 0, M.leaf); },   // clipped hedge, `len` long
   cover(g, { w, d, round = false, pipe = false }) {     // tank / borewell cover flush with the ground
     (round ? cyl(g, w / 2, w / 2, 0.35, 0, 0, 0, M.granite, 24) : box(g, w, 0.35, d, 0, 0, 0, M.granite)).castShadow = false;
     if (pipe) cyl(g, 0.3, 0.3, 1.6, 0, 0.35, 0, M.metal, 12);       // borewell casing
@@ -1039,6 +1091,81 @@ const F = {
   chestFreezer(g) { rbox(g, 3.6, 2.8, 2.2, 0.08, 0, 0, 0, M.porcelain); box(g, 3.2, 0.05, 0.08, 0, 2.6, 1.1, M.screen); },
   wallClock(g, { y0 = 6.6 }) { add(g, cached('clock', () => new THREE.CylinderGeometry(0.5, 0.5, 0.08, 24).rotateX(Math.PI / 2)), M.porcelain, 0, y0, 0); },
   inverter(g) { box(g, 1.3, 0.9, 0.8, 0, 0, 0, M.screen); box(g, 1.2, 1.5, 0.6, 0, 0.9, 0, M.porcelain); },
+  // ---- modern home kit: smart and safety devices (wall-hung pieces have their back at z = -depth / 2) ----
+  videoDoorbell(g, { y0 = 4.5 }) { tall(g, 0.25, 0.55, 0.12, 0, y0, 0, M.screen); cyl(g, 0.06, 0.06, 0.02, 0, y0 + 0.4, 0.06, M.glass, 12); },
+  doorPhone(g, { y0 = 4.5 }) { tall(g, 0.75, 0.55, 0.1, 0, y0, 0, M.porcelain); tall(g, 0.6, 0.4, 0.02, 0, y0 + 0.08, 0.05, M.screen); },
+  smartSpeaker(g) { cyl(g, 0.22, 0.22, 0.5, 0, 0, 0, M.fabricDark, 18); cyl(g, 0.23, 0.23, 0.04, 0, 0.5, 0, M.screen, 18); },
+  airPurifier(g) { rbox(g, 1.0, 2.0, 1.0, 0.15, 0, 0, 0, M.porcelain); cyl(g, 0.35, 0.35, 0.03, 0, 2.0, 0, M.screen, 18); },
+  wifiAP(g) { cyl(g, 0.35, 0.4, 0.12, 0, WALL_H - 0.12, 0, M.porcelain, 20); },
+  smokeDetector(g) { cyl(g, 0.22, 0.25, 0.15, 0, WALL_H - 0.15, 0, M.porcelain, 16); },
+  gasDetector(g, { y0 = 1.0 }) { tall(g, 0.4, 0.55, 0.12, 0, y0, 0, M.porcelain); },
+  robotVacuum(g, { dock = false }) {
+    if (dock) { rbox(g, 1.0, 0.35, 0.3, 0.05, 0, 0, 0, M.screen); return; }
+    cyl(g, 0.55, 0.55, 0.3, 0, 0, 0, M.screen, 24); cyl(g, 0.15, 0.15, 0.06, 0, 0.3, -0.2, M.metal, 12);
+  },
+  dishwasher(g) { box(g, 1.95, 2.55, 0.08, 0, 0.15, 0, M.metal); box(g, 1.4, 0.06, 0.08, 0, 2.45, 0.06, M.screen); },
+  microwave(g) { rbox(g, 1.7, 1.0, 1.3, 0.04, 0, 0, 0, M.metal); box(g, 1.1, 0.7, 0.02, -0.2, 0.15, 0.66, M.screen); },
+  cctv(g, { y0 = 9 }) { box(g, 0.2, 0.3, 0.2, 0, y0, -0.15, M.porcelain); box(g, 0.28, 0.28, 0.6, 0, y0 - 0.3, 0.2, M.porcelain); box(g, 0.2, 0.2, 0.02, 0, y0 - 0.26, 0.51, M.screen); },
+  evCharger(g) { rbox(g, 0.9, 4.2, 0.6, 0.08, 0, 0, 0, M.porcelain); box(g, 0.5, 0.35, 0.02, 0, 3.2, 0.31, M.screen); cyl(g, 0.12, 0.12, 0.15, 0, 2.3, 0.35, M.screen, 10); },
+  // ---- daily-use items: a modern kitchen and the everyday things of each room ----
+  wallCabinet(g, { len = 4, y0 = 5.2, d = 1.1 }) {
+    tall(g, len, 2.3, d, 0, y0, 0, M.cabinet);
+    for (let i = 1; i < Math.round(len / 1.5); i++) tall(g, 0.04, 2.2, 0.04, -len / 2 + i * len / Math.round(len / 1.5), y0 + 0.05, d / 2 + 0.01, M.metal);
+  },
+  spiceRack(g, { y0 = 4.3, w = 2 }) { box(g, w, 0.06, 0.4, 0, y0, 0, M.woodMid); for (let i = 0; i < 6; i++) cyl(g, 0.09, 0.09, 0.3, -w / 2 + 0.2 + i * (w - 0.4) / 5, y0 + 0.06, 0, M.glass, 10); },
+  utensilRail(g, { y0 = 4.4, w = 2 }) { box(g, w, 0.05, 0.05, 0, y0, 0, M.metal); for (let i = 0; i < 5; i++) box(g, 0.08, 0.9, 0.04, -w / 2 + 0.2 + i * (w - 0.4) / 4, y0 - 0.9, 0.05, M.metal); },
+  knifeBlock(g) { box(g, 0.45, 0.7, 0.35, 0, 0, 0, M.woodDark); for (let i = 0; i < 4; i++) box(g, 0.05, 0.25, 0.03, -0.15 + i * 0.1, 0.7, 0, M.screen); },
+  induction(g) { box(g, 1.2, 0.08, 1.2, 0, 0, 0, M.screen); },
+  airFryer(g) { rbox(g, 0.9, 1.1, 1.0, 0.2, 0, 0, 0, M.screen); },
+  coffeeMaker(g) { box(g, 0.7, 1.15, 0.8, 0, 0, 0, M.screen); cyl(g, 0.18, 0.15, 0.4, 0, 0.1, 0.15, M.glass, 12); },
+  kettle(g) { cyl(g, 0.22, 0.28, 0.65, 0, 0, 0, M.metal, 14); },
+  toaster(g) { rbox(g, 0.9, 0.6, 0.5, 0.08, 0, 0, 0, M.metal); },
+  riceCooker(g) { cyl(g, 0.4, 0.4, 0.75, 0, 0, 0, M.porcelain, 16); },
+  choppingBoard(g) { box(g, 1.3, 0.06, 0.8, 0, 0, 0, M.woodLight); },
+  fruitBowl(g) { cyl(g, 0.45, 0.25, 0.25, 0, 0, 0, M.woodMid, 14); for (const [x, z] of [[-0.15, 0], [0.15, 0.05], [0, -0.15]]) cyl(g, 0.13, 0.13, 0.22, x, 0.18, z, M.play, 10); },
+  dishRack(g) { box(g, 1.5, 0.08, 1.1, 0, 0, 0, M.metal); for (let i = 0; i < 6; i++) box(g, 0.04, 0.7, 0.9, -0.6 + i * 0.24, 0.08, 0, M.porcelain); },
+  pressureCooker(g) { cyl(g, 0.38, 0.38, 0.7, 0, 0, 0, M.metal, 16); box(g, 0.9, 0.06, 0.12, 0.5, 0.65, 0, M.screen); },
+  kadai(g) { cyl(g, 0.55, 0.3, 0.35, 0, 0, 0, M.screen, 16); },
+  trashBins(g) { for (const [x, m] of [[-0.8, M.leaf], [0, M.play], [0.8, M.screen]]) rbox(g, 0.7, 1.4, 0.9, 0.08, x, 0, 0, m); },
+  waterCan(g) { box(g, 1.1, 2.4, 1.1, 0, 0, 0, M.porcelain); cyl(g, 0.45, 0.45, 1.3, 0, 2.4, 0, M.water, 16); },
+  fireExtinguisher(g, { y0 = 3.5 }) { tall(g, 0.4, 1.4, 0.4, 0, y0, 0, M.play, UNIT_CYL); },
+  fireBlanket(g, { y0 = 4.2 }) { box(g, 0.9, 1.1, 0.2, 0, y0, 0.1, M.play); box(g, 0.5, 0.12, 0.05, 0, y0 - 0.15, 0.22, M.porcelain); },   // red pouch on the wall, pull tapes below
+  chimney(g, { y0 = 6.3 }) {                            // kitchen chimney: a hood over the hob and its duct cover up to the ceiling
+    tall(g, 3.0, 0.5, 1.6, 0, y0, 0.8, M.metal);
+    tall(g, 1.0, WALL_H - y0 - 0.5, 0.8, 0, y0 + 0.5, 0.4, M.metal);
+  },
+  stairGate(g, { w = 3.5 }) {                           // lockable child gate across the stair: a frame and close bars, 3' high
+    for (const y of [0.15, 2.9]) box(g, w, 0.1, 0.1, 0, y, 0, M.metal);
+    for (let x = -w / 2 + 0.05; x <= w / 2 - 0.04; x += 0.25) box(g, 0.05, 2.85, 0.05, x, 0.15, 0, M.metal);
+  },
+  tableSet(g) { cyl(g, 0.45, 0.4, 0.4, -0.8, 0, 0, M.metal, 16); cyl(g, 0.22, 0.2, 0.9, 0.3, 0, 0, M.glass, 12); for (const x of [0.75, 1.05]) cyl(g, 0.12, 0.1, 0.4, x, 0, 0.3, M.glass, 10); },
+  bedsideTable(g) { rbox(g, 1.5, 1.8, 1.4, 0.05, 0, 0, 0, M.woodDark); cyl(g, 0.12, 0.18, 0.7, 0, 1.8, 0, M.brass, 12); cyl(g, 0.35, 0.45, 0.55, 0, 2.5, 0, M.linen, 16); },
+  laundryBasket(g) { cyl(g, 0.6, 0.5, 1.8, 0, 0, 0, M.woodLight, 14); },
+  floorLamp(g) { cyl(g, 0.4, 0.4, 0.06, 0, 0, 0, M.metal, 14); cyl(g, 0.04, 0.04, 4.8, 0, 0, 0, M.metal, 8); cyl(g, 0.45, 0.6, 0.8, 0, 4.8, 0, M.linen, 16); },
+  sideTable(g) { cyl(g, 0.7, 0.7, 0.08, 0, 1.8, 0, M.woodDark, 18); cyl(g, 0.08, 0.3, 1.8, 0, 0, 0, M.woodDark, 10); },
+  beanBag(g) { add(g, cached('beanBag', () => new THREE.SphereGeometry(1.2, 16, 10).scale(1, 0.75, 1).translate(0, 0.8, 0)), M.fabric, 0, 0, 0); },
+  setTopBox(g) { box(g, 0.9, 0.2, 0.7, 0, 0, 0, M.screen); },
+  router(g) { box(g, 0.8, 0.15, 0.5, 0, 0, 0, M.porcelain); for (const x of [-0.3, 0.3]) box(g, 0.04, 0.6, 0.04, x, 0.15, -0.2, M.porcelain); },
+  doormat(g, { w = 3 }) { const m = box(g, w, 0.04, 1.6, 0, 0, 0, M.rugBorder); m.castShadow = false; },
+  keyHolder(g, { y0 = 4.5 }) { box(g, 1.0, 0.6, 0.12, 0, y0, 0, M.woodDark); for (let i = 0; i < 4; i++) box(g, 0.04, 0.2, 0.12, -0.36 + i * 0.24, y0 - 0.2, 0.08, M.brass); },
+  umbrellaStand(g) { cyl(g, 0.35, 0.3, 1.8, 0, 0, 0, M.metal, 12); cyl(g, 0.06, 0.06, 1.2, 0.08, 1.8, 0, M.fabricDark, 6); },
+  pujaKit(g) { box(g, 1.4, 0.6, 1.0, 0, 0, 0, M.woodDark); cyl(g, 0.5, 0.5, 0.05, 0, 0.6, 0, M.brass, 18); cyl(g, 0.1, 0.12, 0.45, -0.2, 0.65, 0, M.brass, 10); cyl(g, 0.08, 0.06, 0.35, 0.25, 0.65, 0.1, M.brass, 10); },
+  incenseStand(g) { cyl(g, 0.25, 0.3, 0.3, 0, 0, 0, M.brass, 12); for (const x of [-0.06, 0.06]) box(g, 0.02, 0.9, 0.02, x, 0.3, 0, M.woodDark); },
+  towelRail(g, { y0 = 4.5, w = 2 }) { box(g, w, 0.06, 0.25, 0, y0, 0, M.metal); box(g, w * 0.8, 1.3, 0.06, 0, y0 - 1.25, 0.08, M.linen); },
+  bathBin(g) { cyl(g, 0.35, 0.3, 1.0, 0, 0, 0, M.metal, 12); },
+  ironBoard(g) { box(g, 1.2, 4.2, 0.12, 0, 0, 0, M.linenGrey); },
+  broomSet(g) { for (const [x, m] of [[-0.25, M.woodLight], [0.25, M.metal]]) box(g, 0.08, 4.2, 0.08, x, 0, 0, m); box(g, 0.7, 0.4, 0.2, -0.25, 0, 0, M.palmLeaf); box(g, 0.9, 0.15, 0.3, 0.25, 0, 0, M.linenGrey); },
+  mopBucket(g) { rbox(g, 1.2, 0.9, 0.8, 0.1, 0, 0, 0, M.play); },
+  firstAid(g, { y0 = 5 }) { box(g, 1.1, 0.8, 0.3, 0, y0, 0, M.porcelain); box(g, 0.3, 0.1, 0.02, 0, y0 + 0.35, 0.16, M.play); box(g, 0.1, 0.3, 0.02, 0, y0 + 0.25, 0.16, M.play); },
+  storageDrums(g) { for (const [x, z] of [[-0.55, 0.3], [0.55, 0.3], [0, -0.55]]) cyl(g, 0.5, 0.5, 2.4, x, 0, z, M.metal, 16); },
+  gameConsole(g) { box(g, 3, 1.4, 1.2, 0, 0, 0, M.woodDark); box(g, 1.1, 0.25, 0.8, -0.6, 1.4, 0, M.screen); },
+  speakerTower(g) { rbox(g, 0.8, 3.4, 0.9, 0.06, 0, 0, 0, M.woodDark); for (const y of [1.0, 2.3, 3.0]) cyl(g, 0.22, 0.22, 0.02, 0, y, 0.46, M.screen, 12).rotation.x = Math.PI / 2; },
+  printer(g) { box(g, 2, 2.3, 1.5, 0, 0, 0, M.woodLight); rbox(g, 1.5, 0.7, 1.2, 0.06, 0, 2.3, 0, M.screen); },
+  whiteboard(g, { y0 = 3.5, w = 4 }) { box(g, w, 2.8, 0.08, 0, y0, 0, M.porcelain); box(g, w, 0.1, 0.25, 0, y0 - 0.05, 0.1, M.metal); },
+  garbageBins(g) { for (const [x, m] of [[-0.8, M.leaf], [0.8, M.peacockBlue]]) { rbox(g, 1.5, 3.1, 1.8, 0.1, x, 0.2, 0, m); cyl(g, 0.2, 0.2, 0.2, x, 0, 0.8, M.tyre, 10); } },
+  letterBox(g) { box(g, 0.15, 3.5, 0.15, 0, 0, 0, M.metal); box(g, 1.0, 0.8, 0.6, 0, 3.5, 0, M.play); },
+  hoseReel(g) { box(g, 1.2, 1.4, 0.6, 0, 0, 0, M.metal); cyl(g, 0.55, 0.55, 0.45, 0, 1.1, 0, M.leaf, 18).rotation.x = Math.PI / 2; },
+  gardenTools(g) { box(g, 2.2, 0.12, 0.4, 0, 3.6, 0, M.woodDark); for (let i = 0; i < 4; i++) box(g, 0.08, 3.5, 0.08, -0.8 + i * 0.53, 0.1, 0.1, M.woodLight); },
   bucket(g) {
     cyl(g, 0.48, 0.38, 1.0, 0, 0, 0, M.play, 18);
     cyl(g, 0.4, 0.4, 0.02, 0, 0.92, 0, M.water, 18);
@@ -1091,6 +1218,87 @@ const F = {
     cyl(g, 0.85, 0.85, 2.6, 0, 1.6, 0, M.brass, 18);
     cyl(g, 0.15, 0.15, 5, 0, 4.2, 0, M.metal, 10);
     cyl(g, 0.06, 0.06, 0.5, 0, 2.2, 0.95, M.metal, 8).rotation.x = Math.PI / 2;
+  },
+  // ---- the eight additions (README 23-30): workshop, smart home, water, solar, parents, storage, terrace, access ----
+  workbench(g, { w = 6.5, d = 2.2 }) {                  // hardwood bench with a lower shelf; soldering station, fume extractor, vice
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.25, 3, 0.25, sx * (w / 2 - 0.2), 0, sz * (d / 2 - 0.2), M.woodDark);
+    box(g, w, 0.18, d, 0, 2.9, 0, M.woodMid); box(g, w - 0.3, 0.08, d - 0.3, 0, 0.6, 0, M.woodMid);
+    box(g, 0.9, 0.35, 0.7, -w / 2 + 0.9, 3.08, 0.2, M.screen); cyl(g, 0.05, 0.05, 0.8, -w / 2 + 1.5, 3.08, 0.3, M.metal, 8);   // soldering station + iron stand
+    box(g, 0.7, 0.8, 0.35, -w / 2 + 2.3, 3.08, -0.5, M.cabinet); cyl(g, 0.25, 0.25, 0.04, -w / 2 + 2.3, 3.5, -0.31, M.screen, 16).rotation.x = Math.PI / 2;   // fume extractor
+    box(g, 0.5, 0.45, 0.6, w / 2 - 0.6, 3.08, 0.5, M.metal);                                                                  // bench vice
+    box(g, 1.3, 0.06, 0.9, 0.4, 3.08, 0.2, M.screen);                                                                        // laptop
+  },
+  toolWall(g, { w = 6 }) {                              // pegboard over the bench with hand tools on hooks, back on the wall at z = 0
+    box(g, w, 2.6, 0.06, 0, 3.7, 0.03, M.woodLight);
+    for (let i = 0; i < 9; i++) box(g, 0.12, 0.5 + (i % 3) * 0.25, 0.08, -w / 2 + 0.5 + i * (w - 1) / 8, 4.6 + (i % 2) * 0.7, 0.12, i % 3 ? M.metal : M.woodDark);
+    for (let i = 0; i < 5; i++) cyl(g, 0.16, 0.16, 0.12, -w / 2 + 0.8 + i * (w - 1.6) / 4, 5.9, 0.1, M.play, 12);            // parts bins
+  },
+  printer3d(g) {                                        // 3D printer in a clear enclosure on a cabinet (filament below)
+    rbox(g, 2.2, 2.6, 2.0, 0.05, 0, 0, 0, M.cabinet);
+    box(g, 1.7, 0.25, 1.6, 0, 2.6, 0, M.screen); box(g, 1.7, 1.6, 1.6, 0, 2.85, 0, M.glass);
+    box(g, 1.2, 0.08, 1.2, 0, 3.0, 0, M.metal); box(g, 0.12, 1.3, 0.12, -0.7, 2.85, -0.6, M.metal); box(g, 0.12, 1.3, 0.12, 0.7, 2.85, -0.6, M.metal);
+  },
+  dustExtractor(g) {                                    // drum-type dust extractor on castors with its hose
+    cyl(g, 0.7, 0.7, 2.2, 0, 0.25, 0, M.play, 18); cyl(g, 0.72, 0.72, 0.5, 0, 2.45, 0, M.screen, 18);
+    add(g, cached('hose', () => new THREE.TorusGeometry(0.6, 0.1, 6, 16, Math.PI * 1.4)), M.screen, 0.6, 1.6, 0.4).rotation.set(0, 0, Math.PI / 2);
+  },
+  homeServer(g, { y0 = 3.6 }) {                         // wall cabinet: Jetson home server, Zigbee/ESP32 gateway, PoE switch, small UPS
+    box(g, 1.8, 2.2, 0.9, 0, y0, 0.45, M.screen);
+    for (let i = 0; i < 4; i++) box(g, 1.4, 0.04, 0.02, 0, y0 + 0.4 + i * 0.4, 0.91, M.metal);
+    for (let i = 0; i < 3; i++) cyl(g, 0.04, 0.04, 0.03, -0.6 + i * 0.15, y0 + 1.95, 0.91, M.linen, 8).rotation.x = Math.PI / 2;
+  },
+  smartLock(g, { y0 = 3.2 }) { box(g, 0.28, 0.7, 0.14, 0, y0, 0.07, M.screen); box(g, 0.2, 0.05, 0.2, 0, y0 + 0.25, 0.16, M.metal); },
+  motionLight(g, { y0 = 8.2 }) {                        // wall light with a PIR sensor
+    box(g, 0.5, 0.4, 0.25, 0, y0, 0.12, M.cabinet);
+    for (const sx of [-1, 1]) cyl(g, 0.18, 0.2, 0.35, sx * 0.25, y0 - 0.2, 0.35, M.linen, 12).rotation.x = Math.PI / 3;
+    add(g, cached('pir', () => new THREE.SphereGeometry(0.1, 8, 6)), M.porcelain, 0, y0 - 0.05, 0.3);
+  },
+  gateMotor(g) { box(g, 1.4, 0.3, 1.0, 0, 0, 0, M.stepSide); rbox(g, 1.0, 1.1, 0.7, 0.08, 0, 0.3, 0, M.cabinet); },   // sliding-gate motor on its plinth
+  tankController(g, { y0 = 4.3 }) { box(g, 0.8, 1.0, 0.3, 0, y0, 0.15, M.cabinet); box(g, 0.5, 0.25, 0.02, 0, y0 + 0.6, 0.31, M.screen); },
+  solarCanopy(g, { w, d, h = 8.5, nx = 3, nz = 4 }) {   // raised steel frame over the open terrace, panels tilted south (local -x)
+    for (const sx of [-1, 1]) for (const sz of [-1, 0, 1]) box(g, 0.3, h, 0.3, sx * (w / 2 - 0.3), 0, sz * (d / 2 - 0.3), M.metal);
+    for (const sz of [-1, 0, 1]) box(g, w, 0.35, 0.25, 0, h, sz * (d / 2 - 0.3), M.metal);
+    const pw = w / nx - 0.15, pd = d / nz - 0.12;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+      const m = box(g, pw, 0.12, pd, -w / 2 + (i + 0.5) * w / nx, h + 0.5, -d / 2 + (j + 0.5) * d / nz, M.pv);
+      m.rotation.z = -0.17;
+    }
+  },
+  batteryBank(g) { for (const x of [-0.55, 0.55]) rbox(g, 1.0, 3.6, 0.9, 0.06, x, 0, 0, M.cabinet); box(g, 2.0, 0.08, 0.02, 0, 3.0, 0.46, M.screen); },
+  callButton(g, { y0 = 2.6 }) { box(g, 0.35, 0.35, 0.08, 0, y0, 0.04, M.cabinet); cyl(g, 0.11, 0.11, 0.05, 0, y0 + 0.17, 0.1, M.fabricDark, 12).rotation.x = Math.PI / 2; },
+  chime(g, { y0 = 7 }) { cyl(g, 0.3, 0.3, 0.15, 0, y0, 0.08, M.cabinet, 16).rotation.x = Math.PI / 2; },
+  nightLight(g, { y0 = 0.9 }) { box(g, 0.45, 0.25, 0.05, 0, y0, 0.03, M.linen); },   // low amber step light with a motion sensor
+  loft(g, { len, d = 2, y0 = 7.75, h = 1.8 }) {          // loft cupboard over a wardrobe, up to the ceiling
+    tall(g, len, h, d, 0, y0, 0, M.cabinet);
+    for (let i = 1; i < Math.round(len / 1.8); i++) tall(g, 0.04, h - 0.1, 0.04, -len / 2 + i * len / Math.round(len / 1.8), y0 + 0.05, d / 2 + 0.01, M.linenGrey);
+  },
+  cupboard(g, { w = 3, d = 2, h = 6.5 }) {              // closed cupboard (under the stair), doors on its front
+    tall(g, w, h, d, 0, 0, 0, M.cabinet);
+    tall(g, 0.04, h - 0.3, 0.04, 0, 0.15, d / 2 + 0.01, M.linenGrey);
+    for (const sx of [-1, 1]) box(g, 0.05, 0.4, 0.05, sx * 0.15, h / 2, d / 2 + 0.04, M.metal);
+  },
+  bikeStand(g) { for (const x of [-0.6, 0.6]) box(g, 0.1, 0.1, 1.2, x, 1.8, 0, M.metal); box(g, 1.4, 0.15, 0.1, 0, 1.75, -0.6, M.metal); },
+  growBag(g, { s = 1 }) {                               // fabric grow bag with a plant
+    cyl(g, 0.9 * s, 0.85 * s, 1.1 * s, 0, 0, 0, M.screen, 14);
+    const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
+    for (const [x, y, z, r] of [[0, 1.6, 0, 0.6], [0.35, 2.0, 0.2, 0.45], [-0.3, 1.9, -0.25, 0.4]]) add(g, ico, M.leaf, x * s, y * s, z * s).scale.setScalar(r * s);
+  },
+  teaCart(g) {                                          // tea trolley: kettle, flask and cups on two shelves
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.08, 2.6, 0.08, sx * 0.9, 0, sz * 0.55, M.metal);
+    for (const y of [0.5, 2.5]) box(g, 1.9, 0.08, 1.2, 0, y, 0, M.woodMid);
+    cyl(g, 0.3, 0.35, 0.6, -0.4, 2.58, 0, M.metal, 14); cyl(g, 0.15, 0.15, 0.6, 0.15, 2.58, 0.1, M.screen, 12);
+    for (let i = 0; i < 3; i++) cyl(g, 0.1, 0.08, 0.2, 0.5 + i * 0.22, 2.58, -0.25, M.porcelain, 10);
+  },
+  accessPanel(g, { y0 = 3, w = 1 }) { box(g, w, w, 0.05, 0, y0, 0.03, M.linenGrey); box(g, 0.15, 0.05, 0.05, w / 2 - 0.15, y0 + w / 2, 0.07, M.metal); },
+  serviceShaft(g, { w = 2.6, d = 1.4, h = 10 }) {        // plastered riser around the DB and the cable risers, a lockable door on its front
+    tall(g, w, h, d, 0, 0, 0, M.walls);
+    box(g, w - 0.4, h - 1.6, 0.05, 0, 0.3, d / 2 + 0.03, M.woodMid);
+    box(g, 0.05, 0.4, 0.06, w / 2 - 0.45, 3.4, d / 2 + 0.08, M.metal);
+    box(g, 1.0, 0.35, 0.02, 0, h - 2.2, d / 2 + 0.06, M.linen);        // the board's label card
+  },
+  greyPump(g) {                                         // greywater pump on a plinth, and the buried tank's cover in front of it
+    F.pump(g, {});
+    box(g, 3.2, 0.35, 3.2, 0, 0, 2.1, M.granite).castShadow = false;
   },
 };
 
@@ -1201,6 +1409,7 @@ class Viewer {
     this.selected = null;
     this.hovered = null;
     this.layers = { labels: true, furniture: true, household: true, openings: true, dims: true, vastu: false, site: true, roof: false };
+    this.svc = { show: 'off', alone: false };
     this.floorMeshes = [];
     this.wallMeshes = [];
     this.overlays = new Map();
@@ -1216,6 +1425,7 @@ class Viewer {
     if (roomById[q.get('room')]) this.select(q.get('room'));
     if (q.get('years') === '10' && P.AGEING) this.setTenYears(true);
     if (S && q.get('sim')) this.setSim(q.get('sim'));
+    if (SV && q.get('services')) this.setServices(q.get('services'), q.get('alone') === '1');
     this.loop();
   }
 
@@ -1268,7 +1478,8 @@ class Viewer {
       const root = this.group(`level-${L.id}`);
       const sub = (name, lines = false) => { const g = this.group(name, root); g.userData.lines = lines; return g; };
       return { ...L, root, floors: sub('floors'), walls: sub('walls'), openings: sub('openings', true), arch: sub('arch', true),
-        stairs: sub('stairs', true), furniture: sub('furniture', true), household: sub('household', true), aged: sub('aged', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps'), sim: sub('sim') };
+        stairs: sub('stairs', true), furniture: sub('furniture', true), household: sub('household', true), aged: sub('aged', true), art: sub('art', true), labels: sub('labels'), fx: sub('fx'), lamps: sub('lamps'), sim: sub('sim'),
+        plumb: sub('plumbing'), wire: sub('wiring'), equip: sub('equipment') };
     });
     this.buildSite();
     for (const L of this.levels) {
@@ -1279,9 +1490,124 @@ class Viewer {
     cutLevel = 0;
     this.buildConcrete(); this.buildDims(); this.buildVastu();
     if (SITE.roof) this.buildRoof();
+    if (SV) this.buildServices();
     const apart = new Set([...CUTS.flat().map(c => c.m), ...this.floorMeshes, ...this.wallMeshes]);
     for (const g of [this.g.site, this.g.base, this.g.dims, this.g.vastu, this.g.roof, ...this.levels.flatMap(L => [L.openings, L.arch, L.stairs, L.furniture, L.household, L.aged, L.art])])
       mergeStatic(g, apart);
+  }
+
+  /* -------------------------------------------------------- services --- */
+  // Plumbing and wiring from the plan's services.js, drawn as their own models: every pipe and cable a coloured tube,
+  // merged into one mesh per storey and system, with the fittings, boards, points and chambers as small marks. They keep
+  // their colours in the CAD view (userData.keep), and the Services panel shows them over the house or alone.
+  buildServices() {
+    const UP = new THREE.Vector3(0, 1, 0), lv = h => h < LEVELS[1].ffl ? 0 : h < LEVELS[2].ffl ? 1 : 2;
+    const mats = {}, mat = (key, color) => (mats[key] ??= std(color, 0.55));
+    const radius = s => SV.SYS[s.sys].group === 'plumbing' ? Math.max(0.05, s.size / 304.8 / 2) : s.sys === 'mains' ? 0.08 : s.sys === 'data' ? 0.028 : s.sys === 'earth' ? 0.04 : 0.034;
+    const P3 = q => new THREE.Vector3(wx(q[0]), q[2], wz(q[1]));
+    const tube = (a, b, r) => {
+      const A = P3(a), d = P3(b).sub(A), L = d.length();
+      const g = new THREE.CylinderGeometry(r, r, L, 7, 1, true).translate(0, L / 2, 0);
+      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, d.normalize())); g.translate(A.x, A.y, A.z);
+      return g;
+    };
+    const ball = (q, r) => new THREE.SphereGeometry(r, 7, 5).translate(...P3(q).toArray());
+    const bins = new Map();     // level|sys → geometries
+    const put = (level, key, g) => { const k = `${level}|${key}`; if (!bins.has(k)) bins.set(k, []); bins.get(k).push(g); };
+    for (const s of SV.SEGMENTS) put(s.level, s.sys, tube(s.a, s.b, radius(s)));
+    for (const r of SV.RUNS) {        // elbows where a pipe turns, so the joints read as fittings
+      if (SV.SYS[r.sys].group !== 'plumbing') continue;
+      const rr = Math.max(0.05, r.size / 304.8 / 2) * 1.15;
+      for (let i = 1; i < r.pts.length - 1; i++) put(lv(r.pts[i][2]), r.sys, ball(r.pts[i], rr));
+    }
+    // marks: what a fitter would mark on the walls and the ground
+    const mark = (level, key, geo, q, color) => { const g = geo.clone().translate(...P3(q).toArray()); put(level, `${key}#${color}`, g); };
+    const G = {
+      board: new THREE.BoxGeometry(0.55, 0.4, 0.1), socket: new THREE.BoxGeometry(0.3, 0.26, 0.1), light: new THREE.CylinderGeometry(0.32, 0.32, 0.08, 14),
+      bollard: new THREE.CylinderGeometry(0.15, 0.15, 3, 10).translate(0, -1.5, 0), fan: new THREE.TorusGeometry(0.42, 0.06, 6, 18).rotateX(Math.PI / 2),
+      db: new THREE.BoxGeometry(1.4, 2.0, 0.45), chamber: new THREE.BoxGeometry(1.5, 0.25, 1.5), gully: new THREE.BoxGeometry(0.9, 0.25, 0.9),
+      trap: new THREE.CylinderGeometry(0.3, 0.3, 0.05, 12), cowl: new THREE.ConeGeometry(0.3, 0.6, 10).translate(0, 0.3, 0), valve: new THREE.SphereGeometry(0.2, 8, 6),
+      pit: new THREE.CylinderGeometry(0.55, 0.55, 0.3, 12), rod: new THREE.CylinderGeometry(0.05, 0.05, 4, 6).translate(0, -2, 0), outlet: new THREE.CylinderGeometry(0.35, 0.35, 0.12, 12),
+      tap: new THREE.SphereGeometry(0.22, 8, 6),
+      panel: new THREE.BoxGeometry(1, 0.08, 1), batten: new THREE.BoxGeometry(4, 0.1, 0.25), pillar: new THREE.BoxGeometry(0.6, 0.6, 0.6),
+      joint: new THREE.BoxGeometry(0.35, 0.5, 0.2), mast: new THREE.CylinderGeometry(0.06, 0.08, 1, 8).translate(0, 0.5, 0), tip: new THREE.ConeGeometry(0.3, 0.8, 10).translate(0, 0.4, 0),
+    };
+    const wireColor = k => ({ light: 0xff8a00, fan: 0xff8a00, exhaust: 0xff8a00, s6: 0x2a9d5c, ups: 0xc9a800, kitchen: 0x7b2cbf, fridge: 0x7b2cbf, dish: 0x7b2cbf, washer: 0x7b2cbf, s16: 0x7b2cbf, ac: 0x0aa5e8, geyser: 0xd81b60, pump: 0xd81b60, pumpSmall: 0xd81b60, ev: 0xd81b60, board: 0xf5f5f5 })[k] ?? 0x888888;
+    for (const p of SV.POINTS) {
+      const q = [p.x, p.y, p.h], l = lv(p.h), c = wireColor(p.kind);
+      if (p.kind === 'board') mark(l, 'wire', G.board, q, 0x333333);
+      else if (p.kind === 'light') {      // the fitting's own shape (SV.FITTINGS): disc, panel, batten, bollard or pillar light
+        const sh = SV.FITTINGS?.[p.fitting]?.shape, geo = sh === 'panel' ? G.panel : sh === 'batten' ? G.batten : sh === 'pillar' ? G.pillar : sh === 'bollard' || p.bollard ? G.bollard : G.light;
+        mark(l, 'wire', geo, q, c);
+      }
+      else if (p.kind === 'fan') mark(l, 'wire', G.fan, q, c);
+      else mark(l, 'wire', G.socket, q, c);
+    }
+    const nodeLook = {
+      db: [G.db, 0x222222], meter: [G.db, 0x222222], chamber: [G.chamber, 0x6b3a1e], gully: [G.gully, 0xb08a4a], trap: [G.trap, 0xb08a4a], cowl: [G.cowl, 0x8c8c8c],
+      valve: [G.valve, null], earthPit: [G.pit, 0x2e7d32], outlet: [G.outlet, 0x14a38f], tap: [G.tap, 0x1f6fe0], hub: [G.board, 0x5c6bc0], inverter: [G.db, 0xc9a800],
+      testJoint: [G.joint, 0x8d6e63],
+      battery: [G.db, 0xc9a800], access: [G.pillar, 0x795548], cleanout: [G.valve, 0x6b3a1e], sensor: [G.joint, 0x00897b], mvalve: [G.valve, 0x00897b], leak: [G.trap, 0x00bcd4], timer: [G.valve, 0x43a047], diverter: [G.valve, 0x9c7c38],
+    };
+    for (const n of SV.NODES) {
+      const look = nodeLook[n.kind];
+      if (!look) continue;
+      const grp = SV.SYS[n.sys].group === 'plumbing' ? 'plumb' : 'wire';
+      mark(n.level, grp, look[0], [n.x, n.y, n.h + (n.kind === 'chamber' || n.kind === 'gully' ? 0.13 : 0)], look[1] ?? SV.SYS[n.sys].color);
+      if (n.kind === 'earthPit') mark(n.level, grp, G.rod, [n.x, n.y, n.h], 0x2e7d32);
+    }
+    for (const n of SV.NODES.filter(n => n.kind === 'lpsMast')) {      // the lightning air terminal: a mast and its tip, on the roof
+      mark(n.level, 'wire', G.mast.clone().scale(1, n.mast, 1), [n.x, n.y, n.h], 0x8d6e63);
+      mark(n.level, 'wire', G.tip, [n.x, n.y, n.h + n.mast], 0xb0b0b0);
+    }
+    // equipment as plain shapes, for the Alone view (the house's own tanks and pumps hide with it)
+    const eq = (level, geo, q, color) => mark(level, 'equip', geo, q, color);
+    for (const n of SV.NODES) {
+      if (n.kind === 'tank') eq(lv(n.h), new THREE.CylinderGeometry(1.7, 1.7, SV.ASSUME.tank.height, 18).translate(0, SV.ASSUME.tank.height / 2, 0), [n.x, n.y, n.h], 0x3a3a3a);
+      if (n.kind === 'heater') eq(lv(n.h), new THREE.CylinderGeometry(0.8, 0.8, 6, 14).rotateX(Math.PI / 2).translate(0, 0.8, 0), [n.x, n.y, n.h], 0xe02020);
+      if (n.kind === 'pump') eq(lv(n.h), new THREE.BoxGeometry(1.2, 0.9, 0.8).translate(0, 0.45, 0), [n.x, n.y, n.h], SV.SYS[n.sys].color);
+      if (['sump', 'septic'].includes(n.kind)) eq(0, new THREE.BoxGeometry(n.w || 4, 3, n.d || 4).translate(0, -1.5, 0), [n.x, n.y, 0.01], n.kind === 'sump' ? 0x0b2f7a : 0x6b3a1e);
+      if (['soak', 'recharge', 'bore', 'pit', 'grease', 'filter', 'greyTank'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
+      if (n.kind === 'treat') for (const [dx, c] of [[-1.3, 0x1f4e9e], [0, 0x2e6fd0], [1.3, 0x9aa7b8]]) eq(0, new THREE.CylinderGeometry(0.5, 0.5, 4.2, 14).translate(0, 2.1, 0), [n.x + dx, n.y + 1.0, n.h], c);
+      if (n.kind === 'pv') eq(lv(n.h), new THREE.BoxGeometry(13.2, 0.15, 8).translate(0, 0.1, 0), [n.x, n.y, n.h], 0x1d2a44);
+      if (n.kind === 'dish') eq(lv(n.h), new THREE.SphereGeometry(0.9, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2.4).rotateZ(-Math.PI / 2), [n.x, n.y, n.h], 0xcccccc);
+    }
+    for (const [k, geos] of bins) {
+      const [level, key] = k.split('|'), [sys, color] = key.split('#');
+      const L = this.levels[+level], grp = color ? (sys === 'equip' ? L.equip : sys === 'plumb' ? L.plumb : L.wire) : SV.SYS[sys].group === 'plumbing' ? L.plumb : L.wire;
+      const g = mergeGeometries(geos, false); geos.forEach(x => x.dispose());
+      const m = new THREE.Mesh(g, color ? mat(`n${color}`, +color) : mat(sys, SV.SYS[sys].color));
+      m.userData.keep = true; m.castShadow = false; m.receiveShadow = false;
+      grp.add(m);
+    }
+    for (const L of this.levels) L.plumb.visible = L.wire.visible = L.equip.visible = false;
+  }
+
+  // Services panel: Off, Plumbing, Wiring or Both, over the house or alone; the legend and a summary of the schedules.
+  setServices(show, alone = this.svc.alone) {
+    if (!SV) return;
+    this.svc.show = ['plumbing', 'wiring', 'both'].includes(show) ? show : 'off';
+    this.svc.alone = !!alone;
+    document.querySelectorAll('#svc-pick button').forEach(b => b.classList.toggle('on', b.dataset.svc === this.svc.show));
+    document.getElementById('svc-alone').checked = this.svc.alone;
+    const on = this.svc.show !== 'off', groups = this.svc.show === 'both' ? ['plumbing', 'wiring'] : [this.svc.show];
+    // buried runs sit under the ground plane: drop it while the services show
+    if (this.ground) this.ground.position.y = on ? -6 : -0.01;
+    const out = document.getElementById('svc-out');
+    if (!on) out.innerHTML = '';
+    else {
+      const used = new Set(SV.SEGMENTS.map(s => s.sys));
+      const legend = Object.entries(SV.SYS).filter(([k, v]) => groups.includes(v.group) && used.has(k))
+        .map(([, v]) => `<li><i style="background:#${v.color.toString(16).padStart(6, '0')}"></i>${v.name}</li>`).join('');
+      const sch = SV.schedule(), m = g => sch.filter(s => SV.SYS[s.sys].group === g).reduce((t, s) => t + s.m, 0);
+      const ld = ['MDB', 'SDB', 'ADB'].map(SV.dbLoad), con = ld.reduce((t, x) => t + x.connected, 0);
+      const lines = [];
+      if (groups.includes('plumbing')) lines.push(`<b>Plumbing:</b> ${SV.FIXTURES.length} fittings, ${SV.STACK_LIST.length} soil stacks with vents, about ${m('plumbing')} m of pipe.`);
+      if (groups.includes('wiring')) lines.push(`<b>Wiring:</b> ${SV.CIRCUITS.length} circuits on 3 boards, ${SV.POINTS.filter(p => p.kind === 'light').length} light points, connected ${(con / 1000).toFixed(1)} kW, about ${(con * SV.ASSUME.diversity / 1000).toFixed(0)} kW demand.`);
+      lines.push(`Buried runs show best with Alone or in the CAD view. Full schedules: <a href="../${META.id}/SERVICES.md" target="_blank" rel="noopener">SERVICES.md</a>.`);
+      out.innerHTML = `<ul class="svc-legend">${legend}</ul><p class="svc-sum">${lines.join('<br>')}</p>`;
+    }
+    this.applyLevels();
   }
 
   /* ---------------------------------------------------------- ageing --- */
@@ -1389,7 +1715,8 @@ class Viewer {
     }
     out.innerHTML = head + R.notes.map(n => `<p class="note">${esc(n)}</p>`).join('')
       + `<h3 class="sim-h">${R.issues.length ? `${R.issues.length} issue${R.issues.length > 1 ? 's' : ''} found` : 'No issues found'}</h3>`
-      + `<ol class="sim-issues">${R.issues.map(i => `<li data-room="${esc(i.room || '')}"><b>${esc(i.title)}</b> ${esc(i.why || '')}<em>Fix: ${esc(i.fix || '')}</em></li>`).join('')}</ol>`;
+      + `<ol class="sim-issues">${R.issues.map(i => `<li data-room="${esc(i.room || '')}"><b>${esc(i.title)}</b> ${esc(i.why || '')}<em>Fix: ${esc(i.fix || '')}</em>${(() => { const l = S.LEFT?.find(x => x.sim === i.sim && x.room === i.room); return l ? `<em>Left by design: ${esc(l.why)}.</em>` : ''; })()}</li>`).join('')}</ol>`
+      + (S.FIXES?.some(f => f.sim === id) ? `<p class="note">${S.FIXES.filter(f => f.sim === id).reduce((a, f) => a + S.fixedCount(f), 0)} fixed in the first round: see ISSUES.md.</p>` : '');
   }
 
   setTenYears(on) {
@@ -1589,6 +1916,7 @@ class Viewer {
       if (d.type === 'shutter') { piece(...at((sp.s + sp.e) / 2), H ? d.w : 0.12, H ? 0.12 : d.w, 0, DOOR_H, M.door); continue; }
       const [tx, tz] = at((sp.s + sp.e) / 2);                       // threshold across the wall
       const th = add(g, UNIT_BOX, M.threshold, tx, L.ffl - 0.01, tz); th.scale.set(H ? d.w : t, 0.03, H ? t : d.w); th.castShadow = false;
+      if (d.vent) piece(tx, tz, H ? d.w : t + 0.06, H ? t + 0.06 : d.w, DOOR_H + 0.4, 1.6, M.jali);   // jali ventilator over the door
       if (d.type === 'slide') {
         const pw = d.w / 2 + 0.25;
         for (const [off, s] of [[-0.12, sp.s + pw / 2], [0.12, sp.s + pw / 2 + 0.55]]) {
@@ -1621,16 +1949,41 @@ class Viewer {
         for (let s = sp.s + 0.25; s < sp.e - 0.1; s += 0.4) piece(...(H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)]), 0.08, 0.08, w.sill, w.head - w.sill, M.metal);
       } else {
         piece(x, z, H ? w.w : 0.08, H ? 0.08 : w.w, w.sill, w.head - w.sill, M.glass);
+        // fit-out (plan FITOUT): insect mesh outside the glass, an MS safety grill inside it
+        const room = id => { const r = id && roomById[id]; return !!r && !r.outdoor && !r.void; };
+        const inS = room(sp.iv.plus) ? 1 : room(sp.iv.minus) ? -1 : 0;
+        if (inS && P.FITOUT?.insectMesh) {
+          const c = sp.c - inS * (sp.iv.t / 2 + 0.06);
+          piece(...(H ? [x, wz(c)] : [wx(c), z]), H ? w.w : 0.04, H ? 0.04 : w.w, w.sill, w.head - w.sill, M.mesh);
+        }
+        if (inS && P.FITOUT?.windowGrills) {
+          const c = sp.c + inS * (sp.iv.t / 2 - 0.1), gap = P.FITOUT.grillGap ?? 1 / 3;
+          for (let s = sp.s + gap / 2; s < sp.e - 0.05; s += gap) piece(...(H ? [wx(s), wz(c)] : [wx(c), wz(s)]), 0.05, 0.05, w.sill, w.head - w.sill, M.metal);
+          for (const hh of [w.sill + 0.05, w.head - 0.1, (w.sill + w.head) / 2]) piece(...(H ? [x, wz(c)] : [wx(c), z]), H ? w.w : 0.05, H ? 0.05 : w.w, hh, 0.05, M.metal);
+        }
         for (const s of [sp.s + 0.06, sp.e - 0.06]) {
           const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
           piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, M.door);
         }
       }
-      // concrete sunshade (chajja) over windows that face open air
-      const out = !sp.iv.plus ? 1 : !sp.iv.minus ? -1 : 0, deep = 1.75, off = sp.iv.t / 2 + deep / 2;
-      if (out && w.head <= 8.5) {
-        const [cx, cz] = H ? [wx(mid), wz(sp.c + out * off)] : [wx(sp.c + out * off), wz(mid)];
+      // concrete sunshade (chajja) over windows that face open air, or the plan's own `shade` on a window (its depth,
+      // side fins and a rolled outside chick blind), which may face an open terrace or yard
+      const inside = id => { const r = id && roomById[id]; return !!r && !r.outdoor && !r.void; };
+      const out = !sp.iv.plus ? 1 : !sp.iv.minus ? -1 : w.shade ? (inside(sp.iv.plus) ? -1 : 1) : 0;
+      const deep = w.shade?.d ?? 1.75, off = sp.iv.t / 2 + deep / 2;
+      if (out && (w.shade || w.head <= 8.5)) {
+        const at = d => H ? [wx(mid), wz(sp.c + out * d)] : [wx(sp.c + out * d), wz(mid)];
+        const [cx, cz] = at(off);
         piece(cx, cz, H ? w.w + 1 : deep, H ? deep : w.w + 1, w.head + 0.15, 0.3, M.wallSide);
+        const fins = w.shade?.fins;
+        if (fins) for (const e of [sp.s - 0.4, sp.e + 0.4]) {
+          const c = sp.c + out * (sp.iv.t / 2 + fins / 2), [fx, fz] = H ? [wx(e), wz(c)] : [wx(c), wz(e)];
+          piece(fx, fz, H ? 0.25 : fins, H ? fins : 0.25, w.sill - 0.3, w.head + 0.15 - (w.sill - 0.3), M.wallSide);
+        }
+        if (w.shade?.blind) {                      // the chick blind, rolled up under the sunshade
+          const [bx, bz] = at(sp.iv.t / 2 + 0.35);
+          piece(bx, bz, H ? w.w : 0.3, H ? 0.3 : w.w, w.head - 0.2, 0.3, M.woodLight);
+        }
       }
     }
   }
@@ -1979,9 +2332,17 @@ class Viewer {
       L.art.visible = this.layers.furniture && cut >= WALL_H;   // wall art only where the walls stand full height, never over a cut
       L.openings.visible = this.layers.openings;
       L.lamps.visible = !this.cadOn;
+      const sv = this.svc.show, on = sv !== 'off', alone = on && this.svc.alone;
+      L.plumb.visible = sv === 'plumbing' || sv === 'both';
+      L.wire.visible = sv === 'wiring' || sv === 'both';
+      L.equip.visible = alone;
+      L.floors.visible = L.walls.visible = L.arch.visible = L.stairs.visible = L.sim.visible = true;
+      if (alone) for (const k of ['floors', 'walls', 'openings', 'arch', 'stairs', 'furniture', 'household', 'aged', 'art', 'lamps', 'sim']) L[k].visible = false;
     }
-    this.g.site.visible = this.layers.site && !this.cadOn;
-    this.g.roof.visible = roof;
+    const svAlone = this.svc.show !== 'off' && this.svc.alone;
+    this.g.site.visible = this.layers.site && !this.cadOn && !svAlone;
+    this.g.base.visible = !svAlone;
+    this.g.roof.visible = roof && !svAlone;
     this.g.dims.visible = this.layers.dims;
     this.g.vastu.visible = this.layers.vastu && !whole;
     this.g.vastu.position.y = active > 0 ? LEVELS[active].ffl - FFL : 0;
@@ -2293,6 +2654,11 @@ class Viewer {
       $('sim-hour').addEventListener('sync', showSun);
       showSun();
       $('sim-out').addEventListener('click', e => { const li = e.target.closest('li[data-room]'); const r = li?.dataset.room; if (r && roomById[r]) { this.select(r); this.focusRoom(r); } });
+    }
+    $('svc-sec').hidden = !SV;
+    if (SV) {
+      $('svc-pick').addEventListener('click', e => { const b = e.target.closest('button'); if (b) this.setServices(b.dataset.svc); });
+      $('svc-alone').addEventListener('change', e => this.setServices(this.svc.show === 'off' ? 'both' : this.svc.show, e.target.checked));
     }
     document.querySelector('#views [data-view="site"]').hidden = !VIEWS.site;
 
