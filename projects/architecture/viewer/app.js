@@ -822,6 +822,12 @@ const F = {
   spout(g) {                                            // rain-water spout thrown out over the parapet
     tall(g, 0.35, 0.3, 1.8, 0, 0.15, 0.9, M.metal);
   },
+  airTerminal(g, { h = 4 }) {                           // lightning air terminal: a copper rod on a base plate
+    box(g, 0.6, 0.12, 0.6, 0, 0, 0, M.metal); cyl(g, 0.05, 0.08, h, 0, 0.12, 0, M.brass, 8); cyl(g, 0.12, 0.12, 0.3, 0, h, 0, M.brass, 8);
+  },
+  downConductor(g, { h = 30 }) {                        // copper tape down an outside wall (wall behind, -z), a test joint at 5'
+    box(g, 0.1, h, 0.03, 0, 0, -0.02, M.brass); box(g, 0.45, 0.6, 0.25, 0, 4.7, 0.08, M.cabinet);
+  },
   rwh(g) {                                              // rain-water filter drum on the downpipe
     cyl(g, 1.1, 1.1, 2.4, 0, 0, 0, M.tank, 24);
     cyl(g, 0.16, 0.16, 3.4, 0.7, 0, 0.7, M.metal, 10);

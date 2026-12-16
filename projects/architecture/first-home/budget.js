@@ -8,12 +8,12 @@ import * as S from './services.js';
 
 const area = ids => P.ROOMS.filter(r => ids.includes(r.id)).reduce((s, r) => s + r.rects.reduce((t, [a, b, c, d]) => t + (c - a) * (d - b), 0), 0);
 export const AREAS = {
-  ground: area(P.ROOMS.filter(r => r.level === 0 && !r.outdoor && !r.outer).map(r => r.id)),   // indoor rooms, wall centre-lines
-  first: area(P.ROOMS.filter(r => r.level === 1 && !r.outdoor).map(r => r.id)),                  // the first floor, the window seat included
+  ground: area(P.ROOMS.filter(r => r.level === 0 && !r.outdoor && !r.outer && !r.stair).map(r => r.id)),   // indoor rooms, wall centre-lines (the stair hall is priced on its own line)
+  first: area(P.ROOMS.filter(r => r.level === 1 && !r.outdoor && !r.stair).map(r => r.id)),                  // the first floor, the window seat included
   roof: area(['stair_roof', 'service_room']), balcony: area(['balcony']),
   sitout: area(['sitout']), portico: area(['portico']), veranda: area(['veranda']), parking: area(['parking']),
   cowShed: area(['cow_shed']), goatShed: area(['goat_shed']), feed: area(['feed_store']), compost: area(['compost_shed']),
-  worker: area(['worker_room', 'worker_kitchen', 'worker_bath']), shop: area(['shop', 'pump_room']), kennel: area(['dog_kennel']),
+  worker: area(['worker_room', 'worker_kitchen', 'worker_bath']), shop: area(['shop', 'pump_room']), gateBath: area(['gate_bath']), dogShed: area(['dog_shed']),
   wall: P.compoundWalls().reduce((s, w) => s + w.b - w.a, 0),
   paving: P.SITE.paving.filter(p => p[4] === 'paver').reduce((s, [a, b, c, d]) => s + (c - a) * (d - b), 0),
 };
@@ -38,7 +38,7 @@ export const RATES = [
 const P_HOUSE = 'house', P_FIT = 'fitout', P_FARM = 'farm', P_OUT = 'outbuildings', P_SITE = 'site';
 export const PARTS = [
   { part: 'The house, with its portico, side veranda, kitchen yard and laundry court', kind: P_HOUSE,
-    note: `Ground floor ${sqft(AREAS.ground)} sq.ft, first floor ${sqft(AREAS.first)} sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lounge and library) and the terrace's stair room and service room ${sqft(AREAS.roof)} sq.ft, wall centre-lines: ${sqft(AREAS.house)} sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the three baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.`,
+    note: `Ground floor ${sqft(AREAS.ground)} sq.ft, first floor ${sqft(AREAS.first)} sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lounge and library) and the terrace's stair room and service room ${sqft(AREAS.roof)} sq.ft, wall centre-lines: ${sqft(AREAS.house)} sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.`,
     lines: [
       [`Civil, finishes, basic plumbing and wiring, ${sqft(AREAS.house)} sq.ft × ₹2,153–2,573`, rate(AREAS.house, 2153, 2573), 'scaled'],
       [`Sit-out under the RCC canopy (${sqft(AREAS.sitout)} sq.ft × ₹1,400–1,800)`, rate(AREAS.sitout, 1400, 1800), 'assumed'],
@@ -47,17 +47,19 @@ export const PARTS = [
       [`Balcony over the portico, roofed by the service room: RCC slab, two pillars at its front corners, deck tiles, railing (${sqft(AREAS.balcony)} sq.ft × ₹1,400–1,800)`, rate(AREAS.balcony, 1400, 1800), 'assumed'],
       ['Balcony planter box and its drip', [0.1, 0.2], 'assumed'],
       ['Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room', [0.3, 0.5], 'assumed'],
-      ['Open RCC stair outside in front of the kitchen beside the portico, to the balcony and on to the terrace: a compact U of three short flights and two landings a floor on RCC posts, its plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight, a wall rail on the kitchen side, a garden-tool cupboard under the first landing (the stair room over it is in the house area)', [2.4, 3.8], 'assumed'],
+      ['RCC stair in front of the kitchen beside the portico, to the first floor and on to the terrace: a compact U of three short flights and two landings a floor, its plinth, black granite treads and risers with anti-skid nosings, steel rails on both sides of every flight, a garden-tool cupboard under the first landing (the stair room over it is in the house area)', [2.4, 3.8], 'assumed'],
+      ['Closing the stair into a stair hall: about 780 sq.ft of 9" brick wall on its three open faces over two floors, plastered and painted, a 3\' steel main gate with a lock off the portico, a door from the landing into the lounge and one onto the balcony, four jali windows with grills, lights', [2.0, 3.0], 'assumed'],
       ['Store room off the dining and a walk-in pantry opening off the kitchen, where the old inside stair was: steel shelves and a cupboard, one door, two small windows', [0.3, 0.55], 'assumed'],
       ['Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate)', [0.25, 0.45], 'assumed'],
       ['uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows', [0.5, 1.0], 'assumed'],
       ['A teak main door and frame, over the house rate\'s ordinary door (flush doors inside are in the house rate)', [0.3, 0.9], 'assumed'],
       ['Master bath upgrade: bathtub, glass shower screen, vanity with two basins, better fittings', [1.2, 2.2], 'assumed'],
+      ['Elder care in the one ground-floor bath: a 3\' door that opens out with no threshold, a level shower with a linear drain, a fold-down seat, five steel grab bars, anti-skid tiles, a comfort-height WC, lever taps, a night light and a wireless call bell', [0.2, 0.4], 'assumed'],
       [`Side veranda: RCC canopy on seven pillars, red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (${sqft(AREAS.veranda)} sq.ft × ₹1,400–1,800)`, rate(AREAS.veranda, 1400, 1800), 'assumed'],
       ['Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest', [0.15, 0.3], 'assumed'],
       ['Kitchen utility yard: yard wall, jali screen, tiled lean-to, dish sink, cleaning trough, gas cage, grinding stone, wet floor', [1.2, 1.8], 'assumed'],
       ['Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines', [1.0, 1.6], 'assumed'],
-      ['Grills on every window of both floors, a grill safety door at the main door, a lockable grill gate at the foot of the outside stair, insect mesh, the stair room and terrace locks', [1.4, 2.25], 'assumed'],
+      ['Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks', [1.25, 2.0], 'assumed'],
       ['Athangudi tiles at the sit-out and the pooja, the blue dado band', [0.3, 0.6], 'assumed'],
       ['Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace', [0.6, 1.0], 'assumed'],
     ] },
@@ -65,12 +67,14 @@ export const PARTS = [
     note: 'What the house needs beyond the house rate, from services.js.',
     lines: [
       ['1,500 L tank on the stair room and service room roof, stand, stop valve, float switch, a steel ladder up from the terrace', [0.25, 0.4], 'assumed'],
-      ['200 L evacuated-tube solar water heater on the terrace and its hot lines to the three geysers', [0.3, 0.45], 'assumed'],
+      ['200 L evacuated-tube solar water heater on the terrace and its hot lines to the two geysers', [0.3, 0.45], 'assumed'],
       ['Rooftop solar, 5 kW: nine panels in three rows on the stair room and service room roof, the mounting frames, a hybrid inverter, a 5 kWh lithium battery, the net meter (before any PM Surya Ghar subsidy; check eligibility)', [3.8, 5.5], 'assumed'],
       ['Three-phase supply: the TNEB upgrade, a bigger service cable, the 4-pole away isolator', [0.3, 0.6], 'assumed'],
       [`Rising main from the pump room (${m('rising')} m with the borewell line, buried)`, [0.4, 0.7], 'assumed'],
       [`Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (${m('soil') + m('waste')} m with chambers)`, [0.3, 0.5], 'assumed'],
       ['Rain-water outlets, four downpipes and the recharge pit', [0.2, 0.35], 'assumed'],
+      ['10,000 L underground rain tank on the north lawn (RCC or ferrocement, about 6\' × 10\' × 6\'-6" inside), a first-flush diverter and filter, a manhole and vent, a 0.5 hp pump into the farm branch for the drip lines and the shed tank, an ESP32 level sensor, the overflow to the recharge pit', [1.2, 1.8], 'assumed'],
+      ['Lightning protection to IS/IEC 62305: six air terminals, copper tape round the front block and the terrace, two down conductors with test joints, two earth pits bonded to the house earth, the panel frames bonded, surge arresters at the DB, the inverter and the farm board', [0.3, 0.5], 'assumed'],
       [`House service cable from the gate (${m('mains')} m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (${m('data')} m)`, [0.6, 1.0], 'assumed'],
       [`Biogas line to the kitchen (${m('gas')} m), water trap, a biogas hob`, [0.15, 0.25], 'assumed'],
     ] },
@@ -80,7 +84,7 @@ export const PARTS = [
       ['Modular kitchen for the 14\' × 12\' kitchen: about 18 running ft of base units (the east counter and a long south return), wall units, a tall unit, quartz top, chimney, 3-burner hob beside the biogas hob', [2.9, 4.5], 'assumed'],
       ['Kitchen appliances: double-door fridge, dishwasher, microwave, RO purifier, mixie, wet grinder', [1.4, 2.2], 'assumed'],
       ['Five inverter split ACs (four 1.5 t, one 2 t for the living), copper piping, outdoor stands', [2.2, 3.2], 'assumed'],
-      ['Three geysers (15, 15 and 25 L)', [0.25, 0.45], 'assumed'],
+      ['Two geysers (15 L for the common bath, 25 L for the master bath)', [0.17, 0.3], 'assumed'],
       ['Wardrobes: both ground-floor bedrooms and the master walk-in (about 20 running ft)', [2.0, 3.2], 'assumed'],
       ['Beds, mattresses and side tables for three bedrooms', [1.2, 2.0], 'assumed'],
       ['Sofas, dining table and chairs, coffee tables, the desk and chair, bookshelf, armchairs, the window seat cushions, the balcony set', [2.0, 3.2], 'assumed'],
@@ -122,13 +126,15 @@ export const PARTS = [
       ['Two Wi-Fi shed cameras on the house recorder', [0.06, 0.1], 'assumed'],
     ] },
   { part: 'The outbuildings, kept modest', kind: P_OUT,
-    note: 'The worker\'s home and the shop stay, small and plain; the dog\'s kennel by the gate.',
+    note: 'One gate building on the street south of the gate, small and plain under one roof: the shop, a common bathroom, the dog\'s shed and the worker\'s home; the pump room north of the gate.',
     lines: [
       [`Worker's home: room, kitchen, bath (${sqft(AREAS.worker)} sq.ft × ₹1,800–2,300)`, rate(AREAS.worker, 1800, 2300), 'assumed'],
       ['Worker\'s home fittings: WC, shower, basin, sink, 500 L tank, a geyser point', [0.4, 0.7], 'assumed'],
       [`Shop and pump room (${sqft(AREAS.shop)} sq.ft × ₹1,800–2,300)`, rate(AREAS.shop, 1800, 2300), 'assumed'],
       ['Shop counter, shelves, the street window with a rolling grill', [0.3, 0.5], 'assumed'],
-      [`Dog kennel (${sqft(AREAS.kennel)} sq.ft × ₹1,500–2,000)`, rate(AREAS.kennel, 1500, 2000), 'assumed'],
+      [`Common bathroom in the gate building (${sqft(AREAS.gateBath)} sq.ft × ₹1,800–2,300)`, rate(AREAS.gateBath, 1800, 2300), 'assumed'],
+      ['Common bathroom fittings: WC, basin, a grab bar, a short ramp to its door, the pipe to the worker\'s septic tank', [0.15, 0.25], 'assumed'],
+      [`Dog shed in the gate building, grill door and street jali (${sqft(AREAS.dogShed)} sq.ft × ₹1,500–2,000)`, rate(AREAS.dogShed, 1500, 2000), 'assumed'],
       ['Worker\'s septic tank and soak pit', [0.6, 0.9], 'assumed'],
     ] },
   { part: 'The site', kind: P_SITE,
@@ -192,7 +198,7 @@ export function budgetMarkdown() {
     `- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹${f(HOUSE)} lakh.`,
     `- **Fitting it out (modular kitchen, appliances, five ACs, furniture, TVs, smart and safety devices):** ₹${f(FITOUT)} lakh.`,
     `- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹${f(FARM)} lakh.`,
-    `- **The worker's home, the shop and pump room, the kennel:** ₹${f(OUTBUILDINGS)} lakh.`,
+    `- **The gate building (shop, common bathroom, dog shed, worker's home) and the pump room:** ₹${f(OUTBUILDINGS)} lakh.`,
     `- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹${f(SITE)} lakh.`,
     `- **All of it:** ₹${f(ALL)} lakh, or ₹${f(plus10(ALL))} lakh with a 10% contingency.`, '',
     '| Part | ₹ lakh |', '| --- | --- |', ...PARTS.map(p => `| ${p.part} | ${f(p.total)} |`),

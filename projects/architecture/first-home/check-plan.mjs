@@ -1,6 +1,6 @@
 // Rule check for the First Home — run: node projects/architecture/first-home/check-plan.mjs
 // Fails loudly if the house breaks the brief (G+1: a master suite upstairs with its walk-in between the bedroom and the
-// bath, a window seat set inside the wall, a balcony; the compact U stair outside beside the portico, in front of the
+// bath, a window seat set inside the wall, a balcony; the compact U stair in a closed stair hall beside the portico, in front of the
 // kitchen and inside the house's own wall line, the house, the stair and the portico making one rectangle; TV units
 // with storage; the stair room and the service room as one block with solar on the terrace; a fitted house), a room drops below an
 // NBC 2016 minimum, a room cannot be reached, the farm breaks the rules in FARM-PLAN.md section 10 (space per animal,
@@ -27,21 +27,21 @@ for (const { id: lv, block } of LEVELS) {
 
 // 2. The brief: G+1. Every indoor room of the house inside the house's block, the window seat included (nothing projects
 // from the wall); on the terrace, the stair room over the stair and the service room beside it over the balcony, one closed
-// block across the front with a door between, the tank and the solar panels on its roof. The stair outside and open, the way it is built beside
+// block across the front with a door between, the tank and the solar panels on its roof. The stair at the front in its own closed hall, the way it is built beside
 // a portico: in front of the kitchen, beside the portico and level with its front, never past the house's south (kitchen
 // side) wall, so the house, the sit-out, the stair and the portico fill one rectangle with no notch (only the portico
 // steps stand out in front); its foot off the portico, its landing onto the balcony, its top in the stair room.
 assert.equal(LEVELS.length, 3, 'ground floor, first floor and terrace');
-for (const r of house.filter(r => !r.outdoor && !['stair_roof', 'service_room'].includes(r.id))) for (const q of r.rects)
+for (const r of house.filter(r => !r.outdoor && !r.stair && !['stair_roof', 'service_room'].includes(r.id))) for (const q of r.rects)
   assert.ok(Math.abs(overlap(q, BLOCK) - overlap(q, q)) < 1e-9, `${r.id} is outside the house`);
 const por0 = roomById.portico.rects[0], st0 = roomById.stairs.rects[0];
 assert.deepEqual(roomById.stair_roof.rects, roomById.stairs.rects, 'the stair room is not over the stair');
-assert.ok(['stairs', 'stair_upper'].every(id => roomById[id].outdoor && roomById[id].stair), 'the stair is not outside');
+assert.ok(['stairs', 'stair_upper'].every(id => !roomById[id].outdoor && roomById[id].stair), 'the stair is not a closed stair hall');
 assert.ok(st0[2] === por0[0] && st0[3] === por0[3] && st0[0] === BLOCK[0] && st0[1] === BLOCK[3], 'the stair does not sit in front of the kitchen, beside the portico and level with its front');
 const plinth0 = P.SITE.plinths[0], front = P.SITE.plinths.slice(0, 4), frontBox = [Math.min(...front.map(q => q[0])), Math.min(...front.map(q => q[1])), Math.max(...front.map(q => q[2])), Math.max(...front.map(q => q[3]))];
 for (let i = 0; i < front.length; i++) for (let j = i + 1; j < front.length; j++) assert.ok(overlap(front[i], front[j]) < 1e-9, 'front plinths overlap');
 assert.ok(Math.abs(front.reduce((t, q) => t + overlap(q, q), 0) - overlap(frontBox, frontBox)) < 1e-6, 'the house, the stair and the portico do not make one rectangle (a gap in the front)');
-assert.ok(frontBox[0] === plinth0[0] && frontBox[2] === plinth0[2] && frontBox[3] === por0[3], 'the stair or the portico sticks out past the house\'s side walls');
+assert.ok(frontBox[0] === plinth0[0] && frontBox[2] === plinth0[2] && frontBox[3] === st0[3] + P.T_EXT / 2, 'the stair or the portico sticks out past the house\'s side walls');
 const sb = P.stairPlan(0).box;
 assert.ok([0, 1].every(k => P.stairPlan(k).flights.every(f => f.rect[0] >= plinth0[0] - 1e-9 && f.rect[2] <= sb[2] + 1e-9)), 'a flight goes past the kitchen-side wall');
 assert.ok(P.access('stairs').includes('portico') && P.access('stair_upper').includes('balcony') && P.access('stair_roof').includes('terrace'), 'the stair does not join the portico, the balcony and the terrace');
@@ -57,7 +57,7 @@ assert.equal(B.AREAS.ground, (BLOCK[2] - BLOCK[0]) * (BLOCK[3] - BLOCK[1]), 'the
 
 // 3. NBC 2016 (Part 3, residential): one habitable room ≥ 9.5 m², the others ≥ 7.5 m², 2.4 m / 2.1 m wide;
 // kitchen ≥ 5 m², 1.8 m wide; bath with a WC ≥ 2.8 m², 1.2 m wide; room height ≥ 2.75 m.
-const min = { master_suite: [9.5, 2.4], master_bed: [9.5, 2.4], bed2: [7.5, 2.1], study: [7.5, 2.1], suite_bath: [2.8, 1.2], living: [7.5, 2.1], dining: [7.5, 2.1], kitchen: [5, 1.8], master_bath: [2.8, 1.2], common_bath: [2.8, 1.2] };
+const min = { master_suite: [9.5, 2.4], master_bed: [9.5, 2.4], bed2: [7.5, 2.1], study: [7.5, 2.1], suite_bath: [2.8, 1.2], living: [7.5, 2.1], dining: [7.5, 2.1], kitchen: [5, 1.8], common_bath: [5, 1.8] };
 for (const [id, [area, width]] of Object.entries(min)) {
   const r = roomById[id], { w, d } = P.roomSize(r);
   assert.ok(m2(r) >= area, `${id}: ${m2(r).toFixed(2)} m² is under ${area} m²`);
@@ -97,13 +97,26 @@ while (queue.length) for (const n of P.access(queue.shift())) if (!seen.has(n) &
 for (const r of house.filter(r => !r.outdoor && r.id !== 'living')) assert.ok(seen.has(r.id), `${r.id} cannot be reached from the main door`);
 assert.equal(P.DOORS.filter(d => d.level === 0 && P.doorRooms(d).length === 1 && !roomById[P.doorRooms(d)[0]].outer).length, 0, 'a door opens straight outside without a sit-out or yard');
 const outside = P.DOORS.filter(d => (d.level ?? 0) === 0 && P.doorRooms(d).some(id => roomById[id].outdoor && !roomById[id].outer));
-assert.equal(outside.length, 1, 'one door to the outside: the main door (the kitchen has no second door)');
+assert.equal(outside.filter(d => !P.doorRooms(d).some(id => roomById[id].stair)).length, 1, 'one door to the outside: the main door (the kitchen has no second door)');
+// the stair hall is closed: its one way in on the ground floor is its own gate off the portico; upstairs a door into the
+// lounge and one onto the balcony; on the terrace the stair room's doors
+const hallDoors = P.DOORS.filter(d => P.doorRooms(d).includes('stairs'));
+assert.ok(hallDoors.length === 1 && hallDoors[0].name === 'Stair hall gate' && P.doorRooms(hallDoors[0]).includes('portico'), 'the stair hall has more than its gate off the portico');
+assert.ok(['lounge', 'balcony'].every(id => P.DOORS.some(d => d.level === 1 && P.doorRooms(d).includes('stair_upper') && P.doorRooms(d).includes(id))), 'no door from the stair hall\'s landing into the lounge and onto the balcony');
+assert.ok(P.WINDOWS.filter(w => w.jali && w.level < 2 && P.openingSpan(w)?.iv && [P.openingSpan(w).iv.plus, P.openingSpan(w).iv.minus].some(id => roomById[id]?.stair)).length >= 4, 'the stair hall has no jali windows');
 
-// 5. Wet rooms: the two ground baths share one wall and the master bath sits over them (one stack); no bath beside or
-// above the kitchen or the pooja.
-assert.ok(P.neighbours('master_bath').includes('common_bath'), 'the baths do not share a wall');
-assert.ok(['master_bath', 'common_bath'].every(b => P.roomsBelow('suite_bath').includes(b)), 'the master bath is not over the ground baths');
-for (const k of ['kitchen', 'pooja']) for (const b of ['master_bath', 'common_bath', 'suite_bath', 'service_room']) {
+// 5. Wet rooms: one common bath on the ground floor, built for elders, and the master bath over it (one stack); no bath
+// beside or above the kitchen or the pooja.
+assert.deepEqual(ROOMS.filter(r => r.level === 0 && r.floor === 'wet' && !r.outer && !r.outdoor).map(r => r.id), ['common_bath'], 'the ground floor has more than the one common bath');
+assert.ok(P.roomsBelow('suite_bath').includes('common_bath'), 'the master bath is not over the ground bath');
+{
+  const bd = P.DOORS.filter(d => P.doorRooms(d).includes('common_bath'));
+  const inBath = f => f.x > 12 && f.x < 18.5 && f.y > 0 && f.y < 12;
+  assert.ok(bd.length === 1 && bd[0].w >= 3 && P.doorRooms(bd[0]).includes('dining') && bd[0].into === 'dining', 'the common bath\'s door is not a 3\' door off the dining that opens out');
+  assert.ok(P.FURNITURE.filter(f => f.level === 0 && f.t === 'grabBar' && inBath(f)).length >= 3 && ['showerSeat', 'callButton', 'nightLight'].every(t => P.FURNITURE.some(f => f.level === 0 && f.t === t && inBath(f))), 'the common bath lacks its grab bars, shower seat, call bell or night light');
+  assert.ok(!P.FURNITURE.some(f => f.level === 0 && f.t === 'shower' && inBath(f) && f.glass?.length), 'the common bath\'s shower has a glass screen (it should be level and open)');
+}
+for (const k of ['kitchen', 'pooja']) for (const b of ['common_bath', 'suite_bath', 'service_room']) {
   assert.ok(!P.neighbours(k).includes(b), `${k} shares a wall with ${b}`);
   assert.ok(!P.roomsBelow(b).includes(k), `${b} sits above ${k}`);
 }
@@ -155,7 +168,7 @@ assert.ok(S.NODES.filter(n => n.kind === 'sensor').length >= 7 && S.NODES.filter
 // street, tree root clearances, every animal drawn.
 for (const id of ['portico', 'veranda', 'kitchen_yard', 'laundry_court']) assert.ok(roomById[id] && !roomById[id].outer, `${id} is missing`);
 // portico steps: the portico's full width, risers ≤ 190 mm and treads ≥ 250 mm (NBC), as the viewer draws them (3 steps)
-const por = roomById.portico.rects[0], pSteps = P.SITE.steps.find(([x0, y0, x1, y1, dx, dy]) => dy > 0 && y0 === por[3]);
+const por = roomById.portico.rects[0], pSteps = P.SITE.steps.find(([x0, y0, x1, y1, dx, dy]) => dy > 0 && y0 >= por[3] && y0 <= por[3] + 0.5);
 assert.ok(pSteps && pSteps[0] <= por[0] && pSteps[2] >= por[2], 'the portico steps do not run its full width');
 assert.ok(m(P.FFL / 4) <= 0.19 && m(pSteps[3] - pSteps[1]) >= 0.25, 'portico steps out of NBC range');
 // the kitchen yard is reached from the side veranda by steps, and the veranda by steps at its front end; no veranda
@@ -184,11 +197,21 @@ assert.ok(rectGap(PITS.biogas, housePlinth) >= 15 && rectGap(roomById.compost_sh
 const bore = [F.borewell.x, F.borewell.y, F.borewell.x, F.borewell.y];
 for (const [id, q] of Object.entries(PITS)) if (id !== 'trench') assert.ok(rectGap(q, bore) >= 49.2, `${id} is under 15 m from the borewell`);
 const shop = roomById.shop.rects[0];
-assert.ok(shop[3] === PLOT[3] && shop[0] - P.GATE.b <= 6 && shop[0] >= P.GATE.b, 'the shop is not on the street beside the gate');
+assert.ok(shop[3] === PLOT[3] && ((shop[0] >= P.GATE.b && shop[0] - P.GATE.b <= 6) || (shop[2] <= P.GATE.a && P.GATE.a - shop[2] <= 6)), 'the shop is not on the street beside the gate');
+// one gate building: the shop, a common bathroom, the dog's shed and the worker's home side by side under one roof on the street
+{
+  const gb = ['shop', 'gate_bath', 'dog_shed', 'worker_room', 'worker_kitchen', 'worker_bath'].map(id => roomById[id]);
+  assert.ok(gb.every(r => r && r.annex === 'gatehouse' && r.outer), 'the shop, the common bathroom, the dog shed and the worker\'s home are not one gate building');
+  const ys = gb.flatMap(r => r.rects.flatMap(q => [q[1], q[3]])), xs = gb.flatMap(r => r.rects.flatMap(q => [q[0], q[2]]));
+  assert.ok(Math.max(...ys) === PLOT[3] && Math.max(...ys) - Math.min(...ys) <= 12 && Math.max(...xs) - Math.min(...xs) <= 39, 'the gate building is not one 39\' × 12\' block on the street');
+  const gd = P.DOORS.filter(d => P.doorRooms(d).includes('gate_bath'));
+  assert.ok(gd.length === 1 && gd[0].w >= 3 && gd[0].y < PLOT[3], 'the common bathroom has no 3\' door off the compound');
+  assert.ok(!roomById.dog_kennel && !ROOMS.some(r => r.annex === 'worker'), 'the old kennel or worker corner is still there');
+}
 assert.ok(P.WINDOWS.some(w => w.y === PLOT[3] && w.x > shop[0] && w.x < shop[2]), 'the shop has no street window');
 for (const t of ['cow', 'goat', 'hen', 'dog']) assert.ok(P.FURNITURE.some(f => f.t === t), `no ${t} drawn`);
 // tree roots: clear of every plinth, every pit and tank, every buried pipe (class M for the palms)
-const allPits = [...Object.values(PITS), box(F.sump, F.sump.w, F.sump.d), box(F.recharge, F.recharge.d), bore];
+const allPits = [...Object.values(PITS), box(F.sump, F.sump.w, F.sump.d), box(F.recharge, F.recharge.d), box(F.rainTank, F.rainTank.w, F.rainTank.d), bore];
 const buried = S.SEGMENTS.filter(sg => sg.a[2] < 0 && sg.b[2] < 0);
 const segGap = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
 const trees = [...P.PLANTING, ...P.PALMS.map(([x, y]) => ({ name: 'Coconut palm', cls: 'M', x, y }))];
@@ -199,11 +222,14 @@ for (const p of trees) {
   for (const sg of buried) assert.ok(segGap(p.x, p.y, sg.a, sg.b) >= c.pipe, `${p.name} at (${p.x}, ${p.y}) is ${segGap(p.x, p.y, sg.a, sg.b).toFixed(1)}' from ${sg.label}, needs ${c.pipe}'`);
 }
 
-// 8. Services: the house's 16 fittings (8 on the ground floor, 5 upstairs, 3 in the yards), the worker's 4; the away switch keeps only L3 in the
+// 8. Services: the house's 13 fittings (4 on the ground floor, 6 upstairs, 3 in the yards), the gate building's 6; the away switch keeps only L3 in the
 // house; the farm board is never cut; SERVICES.md current.
-assert.equal(S.FIXTURES.length, 16, 'wet fittings of the house and its yards');
+assert.equal(S.FIXTURES.length, 13, 'wet fittings of the house and its yards');
 assert.ok(S.FIXTURES.every(f => roomById[f.room] && !roomById[f.room].outer), 'a house fitting outside the house');
-assert.equal(S.FARM_FIXTURES.length, 4, 'the worker\'s wet fittings');
+assert.equal(S.FARM_FIXTURES.length, 6, 'the gate building\'s wet fittings (the worker\'s home and the common bathroom)');
+// rain tank and lightning protection
+assert.ok(P.FARM.rainTank?.litres >= 10000 && S.NODES.some(n => n.sys === 'rain' && n.kind === 'tank') && S.RUNS.some(r => r.sys === 'rain' && /overflow to the recharge pit/.test(r.label ?? r.what ?? '')), 'no 10,000 L rain tank');
+assert.ok(P.LIGHTNING.terminals.length >= 4 && P.LIGHTNING.down.length >= 2, 'no lightning protection (four air terminals, two down conductors)');
 assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).join(), 'L3', 'away switch keeps only L3');
 assert.ok(S.BOARDS.FB && S.CIRCUITS.filter(c => c.db === 'FB').every(c => c.always), 'the farm board is cut by AWAY');
 for (const p of S.POINTS.filter(p => p.room)) assert.ok(roomById[p.room], `point in unknown room ${p.room}`);

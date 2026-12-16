@@ -6,24 +6,24 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹79.9–104.9 lakh.
-- **Fitting it out (modular kitchen, appliances, five ACs, furniture, TVs, smart and safety devices):** ₹16.3–26.1 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹82.8–109.5 lakh.
+- **Fitting it out (modular kitchen, appliances, five ACs, furniture, TVs, smart and safety devices):** ₹16.2–25.9 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.5–13.2 lakh.
-- **The worker's home, the shop and pump room, the kennel:** ₹9.3–12.5 lakh.
-- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹14.8–23.8 lakh.
-- **All of it:** ₹128.8–180.5 lakh, or ₹141.7–198.6 lakh with a 10% contingency.
+- **The gate building (shop, common bathroom, dog shed, worker's home) and the pump room:** ₹10.8–14.3 lakh.
+- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹14.8–23.7 lakh.
+- **All of it:** ₹133.1–186.6 lakh, or ₹146.4–205.3 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 72.1–92.2 |
-| The house's services | 6.3–9.7 |
-| Fitting out the house | 16.3–26.1 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 73.5–94.5 |
+| The house's services | 7.8–12 |
+| Fitting out the house | 16.2–25.9 |
 | The farm | 8.5–13.2 |
-| The outbuildings, kept modest | 9.3–12.5 |
-| The site | 14.8–23.8 |
+| The outbuildings, kept modest | 10.8–14.3 |
+| The site | 14.8–23.7 |
 | Approvals and design | 1.5–3 |
-| **All in** | **128.8–180.5** |
-| **With 10% contingency** | **141.7–198.6** |
+| **All in** | **133.1–186.6** |
+| **With 10% contingency** | **146.4–205.3** |
 
 ## What the farm earns (estimates)
 
@@ -66,31 +66,33 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 
 ## The house, with its portico, side veranda, kitchen yard and laundry court
 
-Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lounge and library) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,480 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the three baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
+Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lounge and library) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,480 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
 | Civil, finishes, basic plumbing and wiring, 2,480 sq.ft × ₹2,153–2,573 | 53.4–63.8 | scaled |
-| Sit-out under the RCC canopy (90 sq.ft × ₹1,400–1,800) | 1.3–1.6 | assumed |
-| Portico: four pillars that carry the balcony and the service room above, stone floor, three steps the full 18' width (126 sq.ft × ₹1,400–1,800) | 1.8–2.3 | assumed |
+| Sit-out under the RCC canopy (80 sq.ft × ₹1,400–1,800) | 1.1–1.4 | assumed |
+| Portico: four pillars that carry the balcony and the service room above, stone floor, three steps the full 18' width (112 sq.ft × ₹1,400–1,800) | 1.6–2 | assumed |
 | Outside steps in front of the portico: black granite treads, a steel handrail at each end, a granite apron at the foot | 0.2–0.4 | assumed |
-| Balcony over the portico, roofed by the service room: RCC slab, two pillars at its front corners, deck tiles, railing (216 sq.ft × ₹1,400–1,800) | 3–3.9 | assumed |
+| Balcony over the portico, roofed by the service room: RCC slab, two pillars at its front corners, deck tiles, railing (192 sq.ft × ₹1,400–1,800) | 2.7–3.5 | assumed |
 | Balcony planter box and its drip | 0.1–0.2 | assumed |
 | Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room | 0.3–0.5 | assumed |
-| Open RCC stair outside in front of the kitchen beside the portico, to the balcony and on to the terrace: a compact U of three short flights and two landings a floor on RCC posts, its plinth, black granite treads and risers with anti-skid nosings, MS handrails on both sides of every flight, a wall rail on the kitchen side, a garden-tool cupboard under the first landing (the stair room over it is in the house area) | 2.4–3.8 | assumed |
+| RCC stair in front of the kitchen beside the portico, to the first floor and on to the terrace: a compact U of three short flights and two landings a floor, its plinth, black granite treads and risers with anti-skid nosings, steel rails on both sides of every flight, a garden-tool cupboard under the first landing (the stair room over it is in the house area) | 2.4–3.8 | assumed |
+| Closing the stair into a stair hall: about 780 sq.ft of 9" brick wall on its three open faces over two floors, plastered and painted, a 3' steel main gate with a lock off the portico, a door from the landing into the lounge and one onto the balcony, four jali windows with grills, lights | 2–3 | assumed |
 | Store room off the dining and a walk-in pantry opening off the kitchen, where the old inside stair was: steel shelves and a cupboard, one door, two small windows | 0.3–0.55 | assumed |
 | Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate) | 0.25–0.45 | assumed |
 | uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows | 0.5–1 | assumed |
 | A teak main door and frame, over the house rate's ordinary door (flush doors inside are in the house rate) | 0.3–0.9 | assumed |
 | Master bath upgrade: bathtub, glass shower screen, vanity with two basins, better fittings | 1.2–2.2 | assumed |
+| Elder care in the one ground-floor bath: a 3' door that opens out with no threshold, a level shower with a linear drain, a fold-down seat, five steel grab bars, anti-skid tiles, a comfort-height WC, lever taps, a night light and a wireless call bell | 0.2–0.4 | assumed |
 | Side veranda: RCC canopy on seven pillars, red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (170 sq.ft × ₹1,400–1,800) | 2.4–3.1 | assumed |
 | Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest | 0.15–0.3 | assumed |
 | Kitchen utility yard: yard wall, jali screen, tiled lean-to, dish sink, cleaning trough, gas cage, grinding stone, wet floor | 1.2–1.8 | assumed |
 | Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines | 1–1.6 | assumed |
-| Grills on every window of both floors, a grill safety door at the main door, a lockable grill gate at the foot of the outside stair, insect mesh, the stair room and terrace locks | 1.4–2.25 | assumed |
+| Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks | 1.25–2 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **72.1–92.2** | |
+| **Subtotal** | **73.5–94.5** | |
 
 ## The house's services
 
@@ -99,15 +101,17 @@ What the house needs beyond the house rate, from services.js.
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
 | 1,500 L tank on the stair room and service room roof, stand, stop valve, float switch, a steel ladder up from the terrace | 0.25–0.4 | assumed |
-| 200 L evacuated-tube solar water heater on the terrace and its hot lines to the three geysers | 0.3–0.45 | assumed |
+| 200 L evacuated-tube solar water heater on the terrace and its hot lines to the two geysers | 0.3–0.45 | assumed |
 | Rooftop solar, 5 kW: nine panels in three rows on the stair room and service room roof, the mounting frames, a hybrid inverter, a 5 kWh lithium battery, the net meter (before any PM Surya Ghar subsidy; check eligibility) | 3.8–5.5 | assumed |
 | Three-phase supply: the TNEB upgrade, a bigger service cable, the 4-pole away isolator | 0.3–0.6 | assumed |
 | Rising main from the pump room (75 m with the borewell line, buried) | 0.4–0.7 | assumed |
-| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (92 m with chambers) | 0.3–0.5 | assumed |
+| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (112 m with chambers) | 0.3–0.5 | assumed |
 | Rain-water outlets, four downpipes and the recharge pit | 0.2–0.35 | assumed |
+| 10,000 L underground rain tank on the north lawn (RCC or ferrocement, about 6' × 10' × 6'-6" inside), a first-flush diverter and filter, a manhole and vent, a 0.5 hp pump into the farm branch for the drip lines and the shed tank, an ESP32 level sensor, the overflow to the recharge pit | 1.2–1.8 | assumed |
+| Lightning protection to IS/IEC 62305: six air terminals, copper tape round the front block and the terrace, two down conductors with test joints, two earth pits bonded to the house earth, the panel frames bonded, surge arresters at the DB, the inverter and the farm board | 0.3–0.5 | assumed |
 | House service cable from the gate (54 m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (108 m) | 0.6–1 | assumed |
 | Biogas line to the kitchen (42 m), water trap, a biogas hob | 0.15–0.25 | assumed |
-| **Subtotal** | **6.3–9.7** | |
+| **Subtotal** | **7.8–12** | |
 
 ## Fitting out the house
 
@@ -118,7 +122,7 @@ Mid-range brands, bought once the house is built. All figures are my assumptions
 | Modular kitchen for the 14' × 12' kitchen: about 18 running ft of base units (the east counter and a long south return), wall units, a tall unit, quartz top, chimney, 3-burner hob beside the biogas hob | 2.9–4.5 | assumed |
 | Kitchen appliances: double-door fridge, dishwasher, microwave, RO purifier, mixie, wet grinder | 1.4–2.2 | assumed |
 | Five inverter split ACs (four 1.5 t, one 2 t for the living), copper piping, outdoor stands | 2.2–3.2 | assumed |
-| Three geysers (15, 15 and 25 L) | 0.25–0.45 | assumed |
+| Two geysers (15 L for the common bath, 25 L for the master bath) | 0.17–0.3 | assumed |
 | Wardrobes: both ground-floor bedrooms and the master walk-in (about 20 running ft) | 2–3.2 | assumed |
 | Beds, mattresses and side tables for three bedrooms | 1.2–2 | assumed |
 | Sofas, dining table and chairs, coffee tables, the desk and chair, bookshelf, armchairs, the window seat cushions, the balcony set | 2–3.2 | assumed |
@@ -128,7 +132,7 @@ Mid-range brands, bought once the house is built. All figures are my assumptions
 | Fans, light fittings, curtains and blinds through the house | 1–1.6 | assumed |
 | Smart and safety: four cameras and a recorder, a video door phone, a smart lock, two Wi-Fi points, smoke and gas detectors, an extinguisher | 0.8–1.3 | assumed |
 | Household items: utensils, linen, bins, pooja items, indoor plants | 0.6–1 | assumed |
-| **Subtotal** | **16.3–26.1** | |
+| **Subtotal** | **16.2–25.9** | |
 
 ## The farm
 
@@ -142,7 +146,7 @@ Sheds, feed store, fences, biogas, compost, fodder, water, equipment and the ani
 | Goat run and hen run fences, gates | 0.25–0.4 | assumed |
 | Hen coop on legs with nest boxes, for 10 birds | 0.2–0.35 | assumed |
 | Feed store, a closed room (112 sq.ft × ₹1,800–2,300) | 2–2.6 | assumed |
-| 500 L shed tank, troughs with float valves, farm water branch (143 m with the worker's line) | 0.25–0.4 | assumed |
+| 500 L shed tank, troughs with float valves, farm water branch (168 m with the worker's line) | 0.25–0.4 | assumed |
 | 1 m³ fixed-dome biogas plant | 0.25–0.35 | assumed |
 | Compost shed and two vermicompost beds, first worms | 0.25–0.4 | assumed |
 | Napier slips for six beds (about 1,900 sq.ft) and 13 fodder tree saplings, bed preparation | 0.25–0.4 | assumed |
@@ -166,17 +170,19 @@ Sheds, feed store, fences, biogas, compost, fodder, water, equipment and the ani
 
 ## The outbuildings, kept modest
 
-The worker's home and the shop stay, small and plain; the dog's kennel by the gate.
+One gate building on the street south of the gate, small and plain under one roof: the shop, a common bathroom, the dog's shed and the worker's home; the pump room north of the gate.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
-| Worker's home: room, kitchen, bath (252 sq.ft × ₹1,800–2,300) | 4.5–5.8 | assumed |
+| Worker's home: room, kitchen, bath (216 sq.ft × ₹1,800–2,300) | 3.9–5 | assumed |
 | Worker's home fittings: WC, shower, basin, sink, 500 L tank, a geyser point | 0.4–0.7 | assumed |
-| Shop and pump room (150 sq.ft × ₹1,800–2,300) | 2.7–3.5 | assumed |
+| Shop and pump room (193 sq.ft × ₹1,800–2,300) | 3.5–4.4 | assumed |
 | Shop counter, shelves, the street window with a rolling grill | 0.3–0.5 | assumed |
-| Dog kennel (56 sq.ft × ₹1,500–2,000) | 0.8–1.1 | assumed |
+| Common bathroom in the gate building (35 sq.ft × ₹1,800–2,300) | 0.6–0.8 | assumed |
+| Common bathroom fittings: WC, basin, a grab bar, a short ramp to its door, the pipe to the worker's septic tank | 0.15–0.25 | assumed |
+| Dog shed in the gate building, grill door and street jali (84 sq.ft × ₹1,500–2,000) | 1.3–1.7 | assumed |
 | Worker's septic tank and soak pit | 0.6–0.9 | assumed |
-| **Subtotal** | **9.3–12.5** | |
+| **Subtotal** | **10.8–14.3** | |
 
 ## The site
 
@@ -184,7 +190,7 @@ Wall, gate, the car and bike shed, paving, water and the play area.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
-| Compound wall, 5'-6" with pillars (418 running ft × ₹900–1,400) | 3.8–5.9 | scaled |
+| Compound wall, 5'-6" with pillars (417 running ft × ₹900–1,400) | 3.8–5.8 | scaled |
 | Main gate, 16' wide for a tractor | 1–1.8 | assumed |
 | Car and bike shed: steel posts, clay-tile roof, for a car, two scooters and cycles (304 sq.ft × ₹500–900) | 1.5–2.7 | assumed |
 | Pavers: forecourt, drive, farm track, passage, the path round the south (2,406 sq.ft × ₹80–130) | 1.9–3.1 | assumed |
@@ -194,7 +200,7 @@ Wall, gate, the car and bike shed, paving, water and the play area.
 | Grease trap, banana circle, soak trench, drain chambers | 0.6–1 | assumed |
 | Play area: sandpit, swing, slide, see-saw, soft floor, bench, hedge | 0.8–1.4 | assumed |
 | Lawn, pebble strips round the plinth | 0.4–0.7 | assumed |
-| **Subtotal** | **14.8–23.8** | |
+| **Subtotal** | **14.8–23.7** | |
 
 ## Approvals and design
 

@@ -1,6 +1,18 @@
 # First Home: next changes (plan, Dec 16)
 
-Plan only. Nothing in the plan, the 3D model or the budget has changed yet. It comes from the owner's answer to
+> **Built (Dec 16):** items 1 to 6 are now in the plan, the 3D model, SERVICES.md and BUDGET.md; the print kit (item 7)
+> follows. What came out differently from this plan:
+> - **Stair hall:** its walls are real 9" outer walls, so the stair inside moved and the hall grew 2' north into the
+>   portico (15' × 12' on centre-lines). The portico, the sit-out, the balcony and the service room are each 2' narrower
+>   (16' wide). Closing it came to ₹2.0–3.0 lakh on its own line, more than the ₹1.7–2.5 lakh planned, because the walls
+>   run up two floors and the hall is bigger.
+> - **Lightning:** six air terminals, not four: two more on the terrace's back corners so the far end of the house is covered.
+> - **Gate building:** 39' × 12' from just south of the gate; the common bathroom is 5' × 7' with a small store for the
+>   shop behind it; its door has a short ramp. The mango and the sapota moved into the old worker corner to keep their
+>   roots clear of the new building.
+> - **New total:** all in ₹133.1–186.6 lakh (₹146.4–205.3 lakh with 10%), up ₹4.3–6.1 lakh.
+
+Plan only (as written on Dec 16, before the build). It comes from the owner's answer to
 the 8-point review: merge the shop, the worker's home and the dog's shed and add a common bathroom there; one
 common bathroom on the ground floor with seating and elder care; the stair as a fully closed, secure building with
 its own main gate; no second door; solar stays as it is; a rain-water tank; lightning protection; and the 3D model
