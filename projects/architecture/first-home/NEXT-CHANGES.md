@@ -1,5 +1,44 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 2 (Dec 16, built)
+
+The owner's list after the first round, built straight into the plan, the 3D model, SERVICES.md and BUDGET.md. Every
+cost is my estimate.
+
+1. **Why a separate motor room?** It isn't needed. A pump room only exists to house a surface pump beside the sump.
+   With a submersible pump in the sump (the borewell already has one), there is nothing to house, so the pump room is gone.
+   Its starters, dry-run cut-outs and the farm board move into the gate building, where the dog shed was: now the
+   **utility room** (7' × 12').
+2. **Dog shed next to the worker's home:** moved out. The dog has its own 6' × 8' tiled **kennel** beside the drive,
+   between the car shed and the gate, 60'+ from the worker's home; it still sees the gate and the portico.
+3. **UPS room under the stair, like a bunker:** a closed 9' × 4' RCC room in the middle of the U, under the stair's well,
+   with 6" RCC walls and roof, a steel fire door off the stair foot, no window, a vent and a smoke detector. The 5 kW
+   inverter and the 5 kWh battery moved there from the service room; the solar cable comes down the stair hall's front wall.
+4. **AC outdoor units over the windows:** every one sits on an RCC sunshade (chajja) over a window of its own room. Two
+   indoor units moved to the same wall as their window (bedroom 1 to the west wall, the living and the master bedroom to the north).
+5. **Lofts in every room:** RCC lofts over the doors and wardrobes in all 15 rooms, about 135 running ft.
+6. **One balcony door:** the master bedroom's sliding doors are gone (a window in their place); the balcony's one door
+   is from the stair hall's landing.
+7. **Terrace safety walls:** the parapet is a solid 4' all round the terrace and the balcony (was 3'-6"). The block roof
+   with the tank and the panels gets a 3'-6" steel railing instead of a wall, because a wall there would shade the panels.
+8. **South side and portico, steel not pillars:** "south side thinnai" read as the south side veranda. Its RCC canopy and
+   pillars are gone; a steel-sheet roof on slim pipe posts covers the veranda and carries straight on over the kitchen
+   utility yard, as one roof. The portico's two filler pillars are gone too: one corner pillar and a deeper beam carry the balcony.
+9. **Compound wall:** raised to **7'** (from 5'-6"), the gate pillars with it.
+10. **Family terrace:** a pergola with an oonjal, a six-seat table and benches, a barbecue and tea counter with a sink,
+    herb and flower beds, string lights, and an open deck for the children, yoga and stargazing.
+
+**Cost:** all in ₹137.6–194.8 lakh (₹151.4–214.3 lakh with 10%), up ₹4.5–8.2 lakh from ₹133.1–186.6 lakh. The main
+adds: the family terrace ₹1.8–3.1 L, the lofts ₹1.4–2.2 L, the taller wall +₹1.1–1.8 L, the UPS room ₹0.6–1.0 L, the
+block roof railing ₹0.55–0.85 L, the steel roof ₹0.7–1.1 L (the veranda itself drops ₹1.2–1.7 L without its RCC canopy).
+
+**The print kit is frozen** at commit 4b9b3a5, as asked: no more work on 3D prints or STL exports.
+
+Not checked in a real browser or by an engineer: the portico beam, the steel roof's posts and the bunker's walls need sizing on site.
+
+---
+
+
 > **Built (Dec 16):** items 1 to 6 are now in the plan, the 3D model, SERVICES.md and BUDGET.md, and the print kit
 > (item 7) is in [print-kit/](print-kit/ASSEMBLY.md). What came out differently from this plan:
 > - **Stair hall:** its walls are real 9" outer walls, so the stair inside moved and the hall grew 2' north into the
@@ -133,7 +172,7 @@ The kit below gives Blender clean, named parts in metres either way.
 - The house first; the farm buildings as a second kit if he wants them.
 - Touches: a new print-kit script and folder in first-home, README, and the viewer only for the button.
 
-## Totals
+## Totals (round 1)
 
 About **+₹4.6–7.2 lakh**: all in about ₹133–188 lakh (₹147–207 lakh with a 10% contingency), from ₹128.8–180.5 lakh.
 

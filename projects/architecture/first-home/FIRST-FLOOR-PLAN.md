@@ -1,5 +1,7 @@
 # First Home: the first-floor master suite, solar and the fit-out
 
+> **Later changes (Dec 16):** the balcony's one door is from the stair hall (no doors from the master bedroom), every AC outdoor unit sits on a window sunshade, a loft in every room, a 4' terrace parapet, a railing round the block roof and a family terrace. See [NEXT-CHANGES.md](NEXT-CHANGES.md); the plan code is the source.
+
 Aravind's ask on 15 Dec 2026: "steps outside of the home, and in 1st floor need a grand master bedroom with all facility
 and with work space, bay window, bathroom with wardrobe inbetween the bedroom and bathroom, water tank, solar and other
 modern utilities and house holdeing items, ac, kitchen and more please."

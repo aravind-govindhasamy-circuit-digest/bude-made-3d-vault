@@ -1,5 +1,7 @@
 # First Home: the village farm plan
 
+> **Later changes (Dec 16):** no pump room (submersible pumps; the farm board is in the gate building's utility room), the dog in its own kennel by the drive, a 7' compound wall, and the veranda under a steel roof. See [NEXT-CHANGES.md](NEXT-CHANGES.md); the plan code is the source.
+
 The brief, in the owner's words: "here need portico and steps outside please and the same kitchen outer utility please
 and the laundry court straight back side of the home. Make the whole plot as like a farm house in the village with
 children, cow and dog and goat shed which make money and self sufficient. First make a full plan then execute, the

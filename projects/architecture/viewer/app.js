@@ -137,7 +137,7 @@ const M = {
   woodDark: std(0x333333, 0.65), woodMid: std(0x7a7a7a, 0.7), woodLight: std(0xb2b2b2, 0.7),
   stone: std(0x1f1f1f, 0.3, 0.1), quartz: std(0xefefef, 0.3), cabinet: std(0xf1f1f1, 0.55),
   porcelain: std(0xffffff, 0.22), water: std(0xe1e1e1, 0.1),
-  metal: std(0xc4c4c4, 0.35, 0.6), brass: std(0xa6a6a6, 0.3, 0.75),
+  metal: std(0xc4c4c4, 0.35, 0.6), sheet: std(0x7f93a3, 0.45, 0.5, { side: THREE.DoubleSide }), brass: std(0xa6a6a6, 0.3, 0.75),
   brassIn: std(0xa6a6a6, 0.3, 0.75, { side: THREE.DoubleSide }),
   mirror: std(0xe0e0e0, 0.08, 0.9), screen: std(0x0d0d0d, 0.2),
   glass: std(0xcfcfcf, 0.05, 0, { transparent: true, opacity: 0.38, depthWrite: false }),
@@ -713,9 +713,9 @@ const F = {
       box(g, 0.5, 0.3, 0.3, sx * (W / 2 + 0.15), 2.6, 2.1, M.carBody);
     }
   },
-  gate(g, { w = 12 }) {
-    for (const y of [0.3, 4.2]) box(g, w, 0.14, 0.14, 0, y, 0, M.door);
-    for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.45) box(g, 0.07, 3.9, 0.07, x, 0.3, 0, M.door);
+  gate(g, { w = 12, h = 4.5 }) {
+    for (const y of [0.3, h - 0.3]) box(g, w, 0.14, 0.14, 0, y, 0, M.door);
+    for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.45) box(g, 0.07, h - 0.6, 0.07, x, 0.3, 0, M.door);
   },
   pillar(g) {
     box(g, 1.5, 0.5, 1.5, 0, 0, 0, M.granite);
@@ -1041,15 +1041,36 @@ const F = {
     const p = new THREE.Group(); p.position.z = 1.0; g.add(p); F.planter(p, { len: len - 1.4, d: 1.2 });
   },
   // Clay-tile lean-to: wall plate along the back (-z) at h, falls `drop` to a beam on steel posts along the front (+z).
-  leanTo(g, { w, d, h = 8, drop = 1.2 }) {
-    const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3;
-    for (let i = 0; i < n; i++) tall(g, 0.15, h - drop, 0.15, -w / 2 + 0.2 + i * (w - 0.4) / (n - 1), 0, zf, M.door, UNIT_CYL);
-    tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, M.door);
-    tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, M.door);
-    const slope = Math.hypot(d, drop), mat = M.tile.clone();
-    mat.map = M.tile.map.clone(); mat.map.rotation = Math.PI / 2; mat.map.repeat.set(w / 4, slope / 4);
-    const r = tall(g, w + 0.6, 0.2, slope + 0.4, 0, h - drop / 2 - 0.1, 0, mat);
+  // sheet: a steel-sheet roof on steel pipe posts in place of the tiles; posts: the posts' local x, where they must miss a step.
+  leanTo(g, { w, d, h = 8, drop = 1.2, sheet = false, posts }) {
+    const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3, r0 = sheet ? 0.2 : 0.15;
+    for (const x of posts ?? Array.from({ length: n }, (_, i) => -w / 2 + 0.2 + i * (w - 0.4) / (n - 1))) tall(g, r0, h - drop, r0, x, 0, zf, sheet ? M.metal : M.door, UNIT_CYL);
+    tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, sheet ? M.metal : M.door);
+    tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, sheet ? M.metal : M.door);
+    const slope = Math.hypot(d, drop);
+    let mat = M.sheet;
+    if (!sheet) { mat = M.tile.clone(); mat.map = M.tile.map.clone(); mat.map.rotation = Math.PI / 2; mat.map.repeat.set(w / 4, slope / 4); }
+    const r = tall(g, w + 0.6, sheet ? 0.06 : 0.2, slope + 0.4, 0, h - drop / 2 - 0.1, 0, mat);
     r.rotation.x = Math.atan2(drop, d);
+    if (sheet) for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.75) tall(g, 0.06, 0.08, slope + 0.4, x, h - drop / 2 - 0.04, 0, mat).rotation.x = Math.atan2(drop, d);   // the sheet's ribs
+  },
+  // RCC sunshade (chajja) over a window, projecting d from the wall (back at -z) at y0 above the floor
+  chajja(g, { w, d = 2, y0 = 7.5, th = 0.33 }) { tall(g, w, th, d, 0, y0 - th, 0, M.walls).userData.cad = M.cadWalls; },
+  // a small closed RCC room (the UPS and battery room under the stair): walls t thick, a roof slab, a steel door on its front (+z)
+  bunker(g, { w, d, h = 7.5, th: t = 0.5, door = 2.75 }) {
+    const W = (x, z, sx, sz, y0 = 0, hh = h) => { const m = tall(g, sx, hh, sz, x, y0, z, M.walls); m.userData.cad = M.cadWalls; };
+    W(0, -d / 2 + t / 2, w, t); W(-w / 2 + t / 2, 0, t, d); W(w / 2 - t / 2, 0, t, d);
+    const side = (w - door) / 2;
+    W(-w / 2 + side / 2, d / 2 - t / 2, side, t); W(w / 2 - side / 2, d / 2 - t / 2, side, t); W(0, d / 2 - t / 2, door, t, 7, h - 7);
+    W(0, 0, w, d, h, 0.5);
+    tall(g, door - 0.1, 6.9, 0.12, 0, 0.05, d / 2 - 0.1, M.metal);
+    box(g, 0.08, 0.08, 0.2, door / 2 - 0.4, 3.4, d / 2 + 0.02, M.door);
+  },
+  // steel safety railing along local x: posts every ~4', a top rail and two middle rails
+  railing(g, { len, h = 3.5 }) {
+    const n = Math.max(1, Math.round(len / 4));
+    for (let i = 0; i <= n; i++) tall(g, 0.12, h, 0.12, -len / 2 + i * len / n, 0, 0, M.metal);
+    for (const y of [h - 0.1, h * 0.62, h * 0.3]) tall(g, len, 0.1, 0.1, 0, y, 0, M.metal);
   },
   coveredWalk(g, { len, w = 4.5 }) { F.leanTo(g, { w: len, d: w, h: 8.5, drop: 1 }); },   // walk along local x, house wall at -z
   // ---- kitchen side ----
@@ -1891,12 +1912,13 @@ class Viewer {
   // compound wall with pillars, the main gate on the east wall
   buildCompound() {
     const { base } = this.g, [X0, Y0, X1, Y1] = P.PLOT;
-    const wall = (x0, y0, x1, y1, h = 5.5, t = 0.75) => {
+    const H = P.COMPOUND_H ?? 5.5;                       // a plan may raise its compound wall
+    const wall = (x0, y0, x1, y1, h = H, t = 0.75) => {
       const m = new THREE.Mesh(UNIT_BOX, M.walls); m.userData.cad = M.cadWalls;
       m.position.set(wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2)); m.scale.set(Math.max(t, x1 - x0), h, Math.max(t, y1 - y0));
       m.castShadow = m.receiveShadow = true; base.add(m);
     };
-    const pillar = (x, y, r = 0.7, h = 6.2) => wall(x - r, y - r, x + r, y + r, h);
+    const pillar = (x, y, r = 0.7, h = H + 0.7) => wall(x - r, y - r, x + r, y + r, h);
     for (const s of P.compoundWalls()) {                  // runs stop at the gate and where a building's wall takes over
       const at = t => s.axis === 'h' ? [t, s.c] : [s.c, t];
       wall(...at(s.a), ...at(s.b));
@@ -1904,9 +1926,9 @@ class Viewer {
       for (let i = 1; i < n; i++) pillar(...at(s.a + i * (s.b - s.a) / n));
     }
     for (const [x, y] of [[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]]) pillar(x, y);
-    for (const x of [P.GATE.a, P.GATE.b]) pillar(x, Y1, 1, 7.5);
+    for (const x of [P.GATE.a, P.GATE.b]) pillar(x, Y1, 1, Math.max(7.5, H + 1.5));
     const gate = new THREE.Group(); gate.position.set(wx((P.GATE.a + P.GATE.b) / 2), 0, wz(Y1)); base.add(gate);
-    F.gate(gate, { w: P.GATE.b - P.GATE.a - 2 });
+    F.gate(gate, { w: P.GATE.b - P.GATE.a - 2, h: Math.max(4.5, H - 1) });
   }
 
   // coconut palms on the south and west sides only (Vastu: tall trees away from the north-east), low shrubs and hedges

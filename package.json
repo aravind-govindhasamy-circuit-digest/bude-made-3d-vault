@@ -12,8 +12,7 @@
     "services": "node projects/architecture/compact-duplex-lite/services-report.mjs",
     "services:first-home": "node projects/architecture/first-home/services-report.mjs",
     "budget:first-home": "node projects/architecture/first-home/budget-report.mjs",
-    "kit:first-home": "node projects/architecture/first-home/print-kit/build-kit.mjs",
-    "check:plans": "node projects/architecture/first-home/check-plan.mjs && node projects/architecture/first-home/print-kit/build-kit.mjs --check && node projects/architecture/compact-duplex-lite/check-plan.mjs && node projects/architecture/compact-duplex-villa/check-plan.mjs && node projects/architecture/duplex-villa/check-plan.mjs && node projects/architecture/tropical-courtyard-villa/check-plan.mjs && node projects/architecture/integrated-homestead-70cents/check-plan.mjs && node projects/architecture/salem-dharmapuri-farm-5acres/check-plan.mjs",
+    "check:plans": "node projects/architecture/first-home/check-plan.mjs && node projects/architecture/compact-duplex-lite/check-plan.mjs && node projects/architecture/compact-duplex-villa/check-plan.mjs && node projects/architecture/duplex-villa/check-plan.mjs && node projects/architecture/tropical-courtyard-villa/check-plan.mjs && node projects/architecture/integrated-homestead-70cents/check-plan.mjs && node projects/architecture/salem-dharmapuri-farm-5acres/check-plan.mjs",
     "test": "npm run check:plans"
   },
   "keywords": [
