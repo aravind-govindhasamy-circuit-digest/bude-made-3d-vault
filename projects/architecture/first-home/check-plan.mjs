@@ -338,7 +338,45 @@ assert.equal(S.FARM_FIXTURES.length, 6, 'the gate building\'s wet fittings (the 
 // rain tank and lightning protection
 assert.ok(P.FARM.rainTank?.litres >= 10000 && S.NODES.some(n => n.sys === 'rain' && n.kind === 'tank') && S.RUNS.some(r => r.sys === 'rain' && /overflow to the recharge pit/.test(r.label ?? r.what ?? '')), 'no 10,000 L rain tank');
 assert.ok(P.LIGHTNING.terminals.length >= 4 && P.LIGHTNING.down.length >= 2, 'no lightning protection (four air terminals, two down conductors)');
-assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).join(), 'L3', 'away switch keeps only L3');
+assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).join(), 'L3,N1', 'away switch keeps only L3 and the network box');
+// the electrical layout: a light and a switch board for every room of the house (a bath may be switched from outside its
+// door), an AC and a geyser each on a circuit of its own, CPWD's limits per circuit, two sockets with USB-C at every bed,
+// the kitchen's appliances, the desks, two-way switching on the stair and in the long rooms, the EV point, the backup
+// section kept off the heavy loads, the phases balanced
+{
+  const pts = S.POINTS, inRoom = (id, f = () => true) => pts.filter(p => p.room === id && f(p));
+  for (const r of house.filter(r => !r.outdoor)) {
+    assert.ok(inRoom(r.id, p => p.kind === 'light').length, `${r.name} has no light point`);
+    assert.ok(inRoom(r.id, p => p.kind === 'board').length || pts.some(p => p.kind === 'board' && p.serves?.split(' ').includes(r.id)) || /bay/.test(r.id), `${r.name} has no switch board`);
+  }
+  const acs = P.FURNITURE.filter(f => f.t === 'acIndoor' && f.level <= 1), gs = P.FURNITURE.filter(f => f.t === 'geyser' && f.level <= 1);
+  assert.equal(S.CIRCUITS.filter(c => c.kind === 'ac' && c.points === 1).length, acs.length, 'every AC on its own circuit');
+  assert.equal(S.CIRCUITS.filter(c => c.kind === 'geyser' && c.points === 1).length, gs.length, 'every geyser on its own circuit');
+  for (const c of S.CIRCUITS.filter(c => c.db === 'DB')) {
+    const ps = pts.filter(p => p.circuit === c.id);
+    if (c.kind === 'light' || c.kind === 's6') assert.ok(c.points <= 10, `${c.id} has ${c.points} points, more than ten`);
+    assert.ok(ps.filter(p => p.kind === 's16').length <= 2, `${c.id} has more than two 16 A sockets`);
+    assert.ok(c.load / 230 <= c.mcb, `${c.id} draws ${(c.load / 230).toFixed(1)} A on a ${c.mcb} A MCB`);
+  }
+  for (const b of P.FURNITURE.filter(f => f.t === 'bed' && f.level <= 1 && f.x < 28 && f.y < 34)) {
+    const near = pts.filter(p => p.usb && p.level === b.level && Math.hypot(p.x - b.x, p.y - b.y) < 7);
+    assert.ok(near.length >= 2, `the bed at (${b.x}, ${b.y}) needs a USB-C socket on each side`);
+  }
+  for (const w of ['fridge', 'RO', 'chimney', 'induction', 'microwave', 'OTG', 'dishwasher', 'wet grinder', 'mixie', 'gas leak'])
+    assert.ok(inRoom('kitchen', p => p.what?.includes(w)).length, `the kitchen has no point for the ${w}`);
+  assert.ok(inRoom('study', p => /desk 1/.test(p.what ?? '')).length >= 4 && inRoom('study', p => /desk 2/.test(p.what ?? '')).length >= 4 && inRoom('study', p => /PS5/.test(p.what ?? '')).length, 'each desk needs four sockets and the PS5 its own');
+  assert.ok(S.NODES.filter(n => n.sys === 'av').length >= 7, 'the projector room needs its speakers and the projector cable');
+  for (const r of ['stairs', 'stair_upper', 'stair_roof', 'lounge', 'master_suite', 'master_bed', 'bed2', 'bed_lobby'])
+    assert.ok(inRoom(r, p => p.twoWay).length >= (/stair/.test(r) ? 1 : 2), `${r} needs two-way switching`);
+  const ev = S.CIRCUITS.find(c => c.kind === 'ev');
+  assert.ok(ev && ev.cable >= 6 && ev.mcb === 32 && pts.some(p => p.circuit === ev.id && p.room === 'parking'), 'no EV-ready point in the car shed');
+  const bk = S.CIRCUITS.filter(c => c.backup);
+  assert.ok(bk.every(c => !['ac', 'geyser', 'ev'].includes(c.kind)) && ['K1', 'N1'].every(id => bk.some(c => c.id === id)), 'the backup section must carry the fridge and the network box, never an AC, a geyser or the EV');
+  assert.ok(S.BACKUP.hours >= 4, `the battery lasts only ${S.BACKUP.hours.toFixed(1)} hours`);
+  const ph = Object.values(S.PHASES);
+  assert.ok(Math.max(...ph) - Math.min(...ph) <= 0.2 * Math.max(...ph), 'the three phases are out of balance');
+  assert.ok(S.NODES.filter(n => n.kind === 'earthPit' && n.sys === 'earth').length >= 3, 'two house earth pits and the farm\'s');
+}
 assert.ok(S.BOARDS.FB && S.CIRCUITS.filter(c => c.db === 'FB').every(c => c.always), 'the farm board is cut by AWAY');
 for (const p of S.POINTS.filter(p => p.room)) assert.ok(roomById[p.room], `point in unknown room ${p.room}`);
 const fresh = (file, text) => assert.equal(readFileSync(new URL(file, import.meta.url), 'utf8'), text + '\n', `${file} is stale: run its npm script`);

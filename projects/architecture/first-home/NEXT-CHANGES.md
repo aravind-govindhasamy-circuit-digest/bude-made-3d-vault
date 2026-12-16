@@ -1,5 +1,29 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 6: wiring, room by room (Dec 16, built)
+
+The ask: the wiring, the sockets and every electrical point, extra sockets where daily use needs them, and suggestions.
+Built in services.js, drawn in the 3D services view (Wiring), and written up in SERVICES.md: a switch board in every
+room (15 two-way: the stair hall on all three floors, the hall, both lobbies' ends, each bed, the projector room),
+USB-C at every bed, the sofas and the desks, four sockets and data at each desk, five kitchen circuits, every AC and
+geyser on its own circuit, the 5.1 speaker cables and the projector's HDMI, the network box and a gate camera, an
+EV-ready point in the car shed, a second house earth pit, the DB in two sections (mains and inverter backup), the
+three phases balanced, the heights from the floor. Two bedroom-2 sockets were on the wrong wall and are now by the bed.
+All in ₹142.1–202.7 lakh (₹156.3–223 lakh with 10%). The evening peak is about 16.9 kW, so the TNEB application wants
+about 18 kW, not 12 kW (my estimate; the licensed contractor works the real figure).
+
+Suggestions, not built, best first:
+
+1. **Apply for the higher load now.** Raising it later means a new application and maybe a bigger service cable.
+2. **Timers on the two geysers** (a smart switch or an ESP32 relay): on for 30 minutes before the bath, off when away.
+3. **Wi-Fi to the sheds:** an outdoor point-to-point Wi-Fi bridge from the house to the feed store, because the shed
+   cameras and the farm controller depend on Wi-Fi out there.
+4. **Surge-protected strips** at both desks and the AV console, on top of the DB's surge arrester (a village with
+   lightning, a PS5, two computers and a projector).
+5. **Spare empty conduits** from the DB to each floor and the terrace, for cables nobody has thought of yet.
+6. **An energy monitor in the DB** (clamp sensors on an ESP32): each phase, the solar and the battery on a phone.
+7. **Motion lights** for the yards, the drive and the compound wall, and an LED strip under the kitchen wall units.
+
 ## Round 5 (Dec 16, built)
 
 His note: no first-floor lobby or bedroom entry; the master bedroom door at the end of the projector room, beside the work

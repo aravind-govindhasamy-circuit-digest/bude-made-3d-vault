@@ -1765,7 +1765,7 @@ class Viewer {
       const dbs = SV.BOARDS ? Object.keys(SV.BOARDS).filter(k => SV.CIRCUITS.some(c => c.db === k)) : ['MDB', 'SDB', 'ADB'], ld = dbs.map(SV.dbLoad), con = ld.reduce((t, x) => t + x.connected, 0);
       const lines = [];
       if (groups.includes('plumbing')) lines.push(`<b>Plumbing:</b> ${SV.FIXTURES.length} fittings, ${SV.STACK_LIST.length} soil stacks with vents, about ${m('plumbing')} m of pipe.`);
-      if (groups.includes('wiring')) lines.push(`<b>Wiring:</b> ${SV.CIRCUITS.length} circuits on ${dbs.length} board${dbs.length > 1 ? 's' : ''}, ${SV.POINTS.filter(p => p.kind === 'light').length} light points, connected ${(con / 1000).toFixed(1)} kW, about ${(con * SV.ASSUME.diversity / 1000).toFixed(0)} kW demand.`);
+      if (groups.includes('wiring')) lines.push(`<b>Wiring:</b> ${SV.CIRCUITS.length} circuits on ${dbs.length} board${dbs.length > 1 ? 's' : ''}, ${SV.POINTS.filter(p => p.kind === 'light').length} light points, connected ${(con / 1000).toFixed(1)} kW, about ${(ld.reduce((t, x) => t + (x.demand ?? x.connected * SV.ASSUME.diversity), 0) / 1000).toFixed(0)} kW demand.`);
       lines.push(`Buried runs show best with Alone or in the CAD view. Full schedules: <a href="../${META.id}/SERVICES.md" target="_blank" rel="noopener">SERVICES.md</a>.`);
       out.innerHTML = `<ul class="svc-legend">${legend}</ul><p class="svc-sum">${lines.join('<br>')}</p>`;
     }

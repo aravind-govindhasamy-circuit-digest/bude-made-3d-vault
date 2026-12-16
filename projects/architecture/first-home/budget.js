@@ -89,6 +89,8 @@ export const PARTS = [
       ['Lightning protection to IS/IEC 62305: six air terminals, copper tape round the front block and the terrace, two down conductors with test joints, two earth pits bonded to the house earth, the panel frames bonded, surge arresters at the DB, the inverter and the farm board', [0.3, 0.5], 'assumed'],
       [`House service cable from the gate (${m('mains')} m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (${m('data')} m)`, [0.6, 1.0], 'assumed'],
       [`Biogas line to the kitchen (${m('gas')} m), water trap, a biogas hob`, [0.15, 0.25], 'assumed'],
+      [`Wiring over the house rate's basic wiring: a two-section three-phase DB (two 30 mA RCCBs, the inverter's backup section, the away isolators), ${S.POINTS.filter(p => p.kind === 'board' && !p.ground).length} modular switch boards (${S.POINTS.filter(p => p.twoWay).length} two-way), ${S.POINTS.filter(p => p.usb).length} USB-C sockets, a circuit of its own for each AC and geyser, five kitchen circuits, a second house earth pit, the projector room's speaker cables (${m('av')} m)`, [1.2, 2.0], 'assumed'],
+      ['EV-ready point in the car shed: 6 mm² buried from the DB, a 32 A type A RCBO, a 16 A industrial socket (the 7.4 kW charger itself, about ₹25,000–50,000, later)', [0.15, 0.3], 'assumed'],
     ] },
   { part: 'Fitting out the house', kind: P_FIT,
     note: 'Mid-range brands, bought once the house is built. All figures are my assumptions; prices move with the brand and the season sales.',

@@ -6,24 +6,24 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹87.2–117.6 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹88.6–120 lakh.
 - **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹18.9–30.4 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.5–13.2 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹15.9–25.5 lakh.
-- **All of it:** ₹140.7–200.3 lakh, or ₹154.8–220.3 lakh with a 10% contingency.
+- **All of it:** ₹142.1–202.7 lakh, or ₹156.3–223 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
 | The house, with its portico, side veranda, kitchen yard and laundry court | 77.9–102.6 |
-| The house's services | 7.8–12 |
+| The house's services | 9.2–14.4 |
 | Fitting out the house | 18.9–30.4 |
 | The farm | 8.5–13.2 |
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| **All in** | **140.7–200.3** |
-| **With 10% contingency** | **154.8–220.3** |
+| **All in** | **142.1–202.7** |
+| **With 10% contingency** | **156.3–223** |
 
 ## What the farm earns (estimates)
 
@@ -119,9 +119,11 @@ What the house needs beyond the house rate, from services.js.
 | Rain-water outlets, four downpipes and the recharge pit | 0.2–0.35 | assumed |
 | 10,000 L underground rain tank on the north lawn (RCC or ferrocement, about 6' × 10' × 6'-6" inside), a first-flush diverter and filter, a manhole and vent, a 0.5 hp pump into the farm branch for the drip lines and the shed tank, an ESP32 level sensor, the overflow to the recharge pit | 1.2–1.8 | assumed |
 | Lightning protection to IS/IEC 62305: six air terminals, copper tape round the front block and the terrace, two down conductors with test joints, two earth pits bonded to the house earth, the panel frames bonded, surge arresters at the DB, the inverter and the farm board | 0.3–0.5 | assumed |
-| House service cable from the gate (56 m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (151 m) | 0.6–1 | assumed |
+| House service cable from the gate (56 m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (263 m) | 0.6–1 | assumed |
 | Biogas line to the kitchen (42 m), water trap, a biogas hob | 0.15–0.25 | assumed |
-| **Subtotal** | **7.8–12** | |
+| Wiring over the house rate's basic wiring: a two-section three-phase DB (two 30 mA RCCBs, the inverter's backup section, the away isolators), 28 modular switch boards (15 two-way), 12 USB-C sockets, a circuit of its own for each AC and geyser, five kitchen circuits, a second house earth pit, the projector room's speaker cables (29 m) | 1.2–2 | assumed |
+| EV-ready point in the car shed: 6 mm² buried from the DB, a 32 A type A RCBO, a 16 A industrial socket (the 7.4 kW charger itself, about ₹25,000–50,000, later) | 0.15–0.3 | assumed |
+| **Subtotal** | **9.2–14.4** | |
 
 ## Fitting out the house
 
