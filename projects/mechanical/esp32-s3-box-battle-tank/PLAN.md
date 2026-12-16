@@ -1,13 +1,15 @@
 # ESP32-S3-BOX Battle Tank: plan
 
 Status: **milestone 1 firmware written** ([firmware/box_tank](firmware/box_tank/), drive only,
-compiles, not run on hardware). Bench steps: [BENCH-TEST.md](BENCH-TEST.md). Nothing printed. The older
+compiles, not run on hardware). Bench steps: [BENCH-TEST.md](BENCH-TEST.md). 3D models in
+[cad/](cad/) with STLs in [stl/](stl/), parts with buy links in [PARTS.md](PARTS.md), and a
+step-by-step build and wiring guide in [BUILD.md](BUILD.md) (Dec 16). Nothing printed yet. The older
 [ESP32 Mini Battle Tank](../esp32-mini-tank/) (ESP32-C3 SuperMini) stays as it
 is; this is a separate, bigger tank built around the ESP32-S3-BOX-3, the same
 board as the [S3-BOX 6WD rover](../esp32-s3-box-6wd-car/).
 
-Per the project rule, this plan has no 3D print or STL export work. Mounting is
-described in words only.
+The no-3D-print rule (Dec 16) is lifted for this tank only, at your ask for 3D
+models, motor mounts and screw places.
 
 ## What it is
 
@@ -92,25 +94,29 @@ needs 12 V-class N20s or care with the 6 V ones.
 ## Size and layout (in words)
 
 The BOX-3 on its DOCK is the biggest part. Your rover allows about 65 mm of
-width for it. Measure yours before any CAD.
+width for it. Measure yours and set it in the CAD before printing (BUILD.md step 2).
 
-- **Hull:** a low box between the two tracks. The power bank (about 148 x 74 x
-  15 mm) lies flat on the floor. That sets the hull at about 170 to 180 mm long
-  and 85 to 90 mm wide inside, so the tank is about 130 mm wide over the tracks.
-- **BOX-3:** stands on the deck at the back, facing the rear, so you see the
-  screen while you drive from behind it. It sits in a cradle like the rover's,
-  with the DOCK cables dropping through a slot in the deck.
-- **Turret:** a fixed turret at the front carries the IR LED in a short tube
-  (the tube keeps the shot aimed) and the lamps.
-- **IR receiver:** the TSOP sits on top, in the middle, so it can see hits from
-  all sides.
-- **Inside the hull:** the TB6612 goes on the floor in front of the bank, and
-  the motors go at the rear, driving the rear sprockets.
-- **Weight:** the BOX and bank are heavy and sit high, so keep the bank low
-  and the BOX as far forward as the screen allows. Check it doesn't tip on a
-  ramp.
-- **Tracks:** reuse the mini tank's track idea (8 mm pitch links, filament
-  pins), scaled up. CAD comes later, only when you ask.
+As drawn in [cad/box_tank.scad](cad/box_tank.scad) (Dec 16):
+
+- **Size:** about 192 mm long over the tracks (barrel sticks out about 20 mm
+  more) and 140 mm wide. Hull 193 x 90 mm, inside 82 mm wide.
+- **Hull:** open-top box. The power bank lies flat on the floor, ports to a
+  window in the back wall. The deck is the lid (5 x M3x10).
+- **Motors:** at the **front**, one N20 per side, gearbox pocketed in the side
+  wall and clamped by a printed cap (2 x M3x10 each), driving the front
+  sprockets straight off the shaft.
+- **Wheels:** rear idler (two holes, 3 mm apart, for track tension), 5 road
+  wheels and 2 top rollers per side, each on a printed sleeve with an M3x25
+  and a trapped nut. The sleeves hold the wheels about 9 mm out from the wall
+  so the 24 mm track runs clear of the hull.
+- **BOX-3:** cradle on the deck at the back, screen facing the rear, leaning
+  back 15 degrees. DOCK cables drop through a slot under it.
+- **TB6612:** on a zip-tie pad on the deck, under the turret (most clone
+  boards have no mounting holes).
+- **Turret (fixed):** IR LED in a 26 mm barrel, TSOP in a mast at the back of
+  the roof with its dome up, camera strapped on the roof in front of it.
+- **Tracks:** 10 mm pitch links, 40 per side, 1.75 mm filament pins.
+- **Weight:** the BOX sits high at the back. Check it doesn't tip on a ramp.
 
 ## Parts (one tank)
 
@@ -132,7 +138,7 @@ needed for a second BOX tank.
 | WS2812B modules + 330 R | 3 + 1 | 60 to 90 | |
 | Small slide switch on the 5 V pigtail | 1 | 10 | So you don't have to unplug cables |
 | Dupont jumpers for the Pmod headers, M3 screws, foam tape | | 80 | |
-| Filament for hull, tracks, turret | about 200 to 250 g | 250 to 350 | Guess until the CAD exists |
+| Filament for hull, tracks, turret | about 250 g | 250 to 350 | Shop links and checked prices: [PARTS.md](PARTS.md) |
 | **Total, not counting the BOX-3 and bank** | | **about ₹1,100 to 1,700** | Estimate |
 
 ## Wiring (DOCK Pmod to parts)
