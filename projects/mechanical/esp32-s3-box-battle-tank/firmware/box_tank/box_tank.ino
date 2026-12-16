@@ -6,13 +6,17 @@
 
   What it does
   - Starts its own Wi-Fi network "BoxTank-XX" (XX = this tank's ID), password below.
-  - Serves a phone drive page at http://192.168.4.1 (joystick, STOP, speed slider).
+  - Serves a phone drive page at http://192.168.4.1 (joystick, STOP, speed slider),
+    with the P4 camera's own stream behind the joystick (address set from the page).
+  - Optional: also joins your home Wi-Fi (set from the page's gear menu, saved on
+    the BOX), so the phone, the tank and the camera can share one network.
+    Then open http://boxtank-XX.local or the IP printed on the serial port.
   - Joystick commands arrive over a small WebSocket on port 81, 20 times a second.
     If they stop for 300 ms (Wi-Fi drop, phone locked, page closed) the motors brake.
   - Soft start on the motors so the power bank doesn't sag and reset the BOX.
   - Prints what it is doing on the USB serial port (115200).
 
-  Not in this milestone: screen, sound, IR battle, camera view, IMU flip stop.
+  Not in this milestone: screen, sound, IR battle, IMU flip stop.
   The BOX's screen stays dark/blank with this firmware; that's expected.
 
   Build: Arduino IDE with "esp32 by Espressif" 3.1 or newer (checked with 4.0.0),
@@ -22,6 +26,8 @@
 
 #include <WiFi.h>
 #include <WebServer.h>
+#include <ESPmDNS.h>
+#include <Preferences.h>
 #include <SHA1Builder.h>   // part of the esp32 core (Hash library)
 #include <base64.h>
 #include "esp_mac.h"
@@ -63,6 +69,10 @@ static int      joyX = 0, joyY = 0;             // -100..100 from the phone
 static uint32_t lastCmdMs = 0;
 static int      curL = 0, curR = 0;             // current duty, -1023..1023
 static bool     failsafe = true;
+
+// saved settings (set from the page, kept in flash)
+Preferences prefs;
+static String camUrl, homeSsid, homePass, hostName;
 
 WebServer http(80);
 WiFiServer wsServer(81);
@@ -216,6 +226,41 @@ void statusTick() {
   wsSend(0x1, js, n);
 }
 
+// ======================= settings endpoints ===============================
+static String jsonEsc(const String &in) {
+  String o;
+  for (size_t i = 0; i < in.length(); i++) {
+    char c = in[i];
+    if (c == '"' || c == '\\') { o += '\\'; o += c; }
+    else if ((uint8_t)c < 0x20) o += ' ';
+    else o += c;
+  }
+  return o;
+}
+
+void handleCfg() {   // never sends the Wi-Fi password back
+  String sta = WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString() : "";
+  String js = "{\"cam\":\"" + jsonEsc(camUrl) + "\",\"ssid\":\"" + jsonEsc(homeSsid) +
+              "\",\"sta\":\"" + sta + "\",\"host\":\"" + (sta.length() ? hostName + ".local" : "") + "\"}";
+  http.send(200, "application/json", js);
+}
+
+void handleSave() {
+  String cam = http.arg("cam"), ssid = http.arg("ssid"), pass = http.arg("pass");
+  cam.trim(); ssid.trim();
+  if (cam.length() && !cam.startsWith("http://") && !cam.startsWith("https://")) cam = "http://" + cam;
+  bool wifiChanged = (ssid != homeSsid) || (pass.length() > 0 && pass != homePass);
+  prefs.putString("cam", cam); camUrl = cam;
+  if (wifiChanged) {
+    prefs.putString("ssid", ssid);
+    if (ssid.length() == 0) prefs.putString("pass", "");
+    else if (pass.length()) prefs.putString("pass", pass);
+  }
+  http.send(200, "text/plain", wifiChanged ? "restart" : "ok");
+  Serial.printf("saved: camera %s%s\n", camUrl.c_str(), wifiChanged ? ", Wi-Fi changed, restarting" : "");
+  if (wifiChanged) { applyMotors(0, 0); delay(300); ESP.restart(); }
+}
+
 // ======================= setup / loop =====================================
 void setup() {
   // motors braked first thing
@@ -233,12 +278,31 @@ void setup() {
   myId = (uint8_t)(1 + ((mac[3] ^ mac[4] ^ mac[5]) % 254));
   snprintf(myName, sizeof(myName), "BoxTank-%02X", myId);
 
-  WiFi.mode(WIFI_AP);
+  prefs.begin("boxtank", false);
+  camUrl   = prefs.getString("cam", "");
+  homeSsid = prefs.getString("ssid", "");
+  homePass = prefs.getString("pass", "");
+  char host[16]; snprintf(host, sizeof(host), "boxtank-%02x", myId);
+  hostName = host;
+
   int ch = 1 + (myId % 3) * 5;                  // spread tanks over channels 1, 6 and 11
+  if (homeSsid.length()) {
+    // Join home Wi-Fi first; the tank's own network stays up too (it then uses the
+    // home network's channel, a radio limit of AP + station mode).
+    WiFi.mode(WIFI_AP_STA);
+    WiFi.begin(homeSsid.c_str(), homePass.c_str());
+    for (int i = 0; i < 40 && WiFi.status() != WL_CONNECTED; i++) delay(250);   // up to 10 s, motors braked
+    if (WiFi.status() == WL_CONNECTED) ch = WiFi.channel();
+  } else {
+    WiFi.mode(WIFI_AP);
+  }
   WiFi.softAP(myName, AP_PASSWORD, ch, 0, 3);   // up to 3 clients: phone + camera + spare
   WiFi.setSleep(false);                         // lower, steadier latency for driving
+  MDNS.begin(host);
 
   http.on("/", []() { http.send(200, "text/html", PAGE); });
+  http.on("/cfg", handleCfg);
+  http.on("/save", handleSave);
   http.onNotFound([]() { http.sendHeader("Location", "/"); http.send(302, "text/plain", ""); });
   http.begin();
   wsServer.begin();
@@ -248,6 +312,14 @@ void setup() {
   Serial.printf("\n%s (ID %02X), Wi-Fi channel %d\n", myName, myId, ch);
   Serial.printf("join %s, password %s, open http://%s\n", myName, AP_PASSWORD,
                 WiFi.softAPIP().toString().c_str());
+  if (homeSsid.length()) {
+    if (WiFi.status() == WL_CONNECTED)
+      Serial.printf("also on %s: open http://%s or http://%s.local\n", homeSsid.c_str(),
+                    WiFi.localIP().toString().c_str(), host);
+    else
+      Serial.printf("could not join %s (keeps trying); the tank's own network works\n", homeSsid.c_str());
+  }
+  Serial.printf("camera stream: %s\n", camUrl.length() ? camUrl.c_str() : "(not set)");
 }
 
 void loop() {

@@ -217,23 +217,30 @@ What Espressif's [ESP32-P4-EYE user guide](https://docs.espressif.com/projects/e
 - That page lists the P4-EYE as end of life. Boards with v3.x chips use the
   ESP32-P4X-EYE guide instead.
 
-Its factory demo records and detects, but Espressif lists no ready-made Wi-Fi
-stream example. So the camera needs its own firmware.
+**It has its own stream (your word, Dec 16), so no camera firmware is needed.**
+The drive page shows it:
 
-How it links up (milestone 3):
-- The camera joins the tank's Wi-Fi as a client at a fixed IP (192.168.4.200,
-  like the rover's camera) and serves an MJPEG stream.
-- The phone page shows that stream behind the joystick.
-- The BOX only passes the video along. Driving stays on its own small
-  WebSocket, so a slow video frame can't delay a stop.
-- Power: the bank has two USB-A ports, already used by the DOCK and the motor
+- **Camera panel:** the page draws the camera's stream behind the joystick.
+  You type the stream address once in the gear menu, and the BOX saves it.
+  If the stream drops, the page retries every 3 s. A broken camera never
+  affects driving, because drive commands go over their own WebSocket.
+- **One network:** the phone has to reach both the BOX and the camera. Pick
+  one of these:
+  1. **Camera joins the tank's network** (best range, no router): if the
+     camera's settings let you pick its Wi-Fi, join `BoxTank-XX` /
+     `battle123`. Then set the stream address to the camera's IP on that
+     network, for example `http://192.168.4.x/...`.
+  2. **Everything on your home Wi-Fi:** in the gear menu, enter your home
+     Wi-Fi name and password. The BOX restarts and joins it, and keeps its
+     own network too. Put the phone on home Wi-Fi and open
+     `http://boxtank-XX.local` or the IP the gear menu shows. Range is then
+     your router's range.
+- **Stream format:** the page works with a plain MJPEG stream (shown in an
+  `<img>`). If the camera's stream is a web page or RTSP instead, it won't
+  show, and we'll need its exact address format.
+- **Power:** the bank's two USB-A ports already feed the DOCK and the motor
   pigtail. So the camera takes 5 V from the pigtail through a USB-C plug, or
-  runs on its own small Li-ion battery.
-
-Risk: P4 Wi-Fi through the C6 and its JPEG encoding take ESP-IDF-level work.
-Arduino's ESP_Video library can capture frames, but streaming has to be written.
-Start at a small frame size (QVGA or VGA) so video doesn't crowd out the
-drive link.
+  runs on its own Li-ion battery.
 
 ## Milestones
 
@@ -243,7 +250,7 @@ drive link.
    - Test steps: [BENCH-TEST.md](BENCH-TEST.md).
 2. **Battle:** IR shot and hits (same code as the mini tank), plus lives on
    the BOX screen and sounds on the speaker.
-3. **Camera:** P4 stream on the phone page.
+3. **Camera:** done in code: the P4's own stream shows on the drive page (address set in the gear menu).
 4. **Extras:** flip stop from the IMU, then voice commands.
 
 The turret is **fixed for now**. A servo on GPIO 42 can come later if you want
@@ -256,5 +263,6 @@ one.
 - **Camera:** your ESP32-P4 camera board.
 - **Priority:** "the rover must move", so driving comes first.
 
-Still open: which exact P4 camera board it is (P4-EYE, P4X-EYE or another
-maker's), and whether the turret should turn.
+Still open:
+- Your camera's exact stream address and format (MJPEG or not).
+- Whether the turret should turn.
