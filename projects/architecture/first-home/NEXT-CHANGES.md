@@ -1,5 +1,16 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 3 (Dec 16, built)
+
+His notes after round 2: beams, the first-floor landing, bedroom privacy, a second desk with two monitors and a PS5,
+and a projector lounge with no TV in the middle. Built on main; the details are in section 13 of FIRST-FLOOR-PLAN.md.
+
+- One column grid (17 columns) with the upper walls on walls or beams; 8 beams drawn in the model; check-plan tests spans, depths and supports.
+- Stair 7/4/7 steps, 6¼" risers, a 3'9" landing on each floor.
+- A bedroom lobby downstairs and a lobby upstairs; no bedroom or bath opens off the living, dining or lounge.
+- Projector lounge, library, two-desk work space with a PS5.
+- All in ₹141.1–200.9 lakh (₹155.2–221 lakh with 10%), up ₹3.5–6.1 lakh. An engineer sizes the beams, columns and footings.
+
 ## Round 2 (Dec 16, built)
 
 The owner's list after the first round, built straight into the plan, the 3D model, SERVICES.md and BUDGET.md. Every

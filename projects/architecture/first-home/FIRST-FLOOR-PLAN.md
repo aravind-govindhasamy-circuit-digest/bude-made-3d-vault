@@ -203,3 +203,34 @@ please".
   lines.
 - **Budget:** all in ₹128.5–179.5 lakh, ₹141.4–197.5 lakh with a 10% contingency (about ₹0.6–0.8 lakh less: a slightly
   smaller service room and no pergola). Not checked in a real browser.
+
+## 13. Beams, a wider landing, bedroom lobbies, a projector lounge, two desks (16 Dec 2026, 12:48)
+
+Aravind's notes: the structure and beams didn't feel right, the first-floor stair was too small to reach the terrace,
+the bedrooms on both floors opened straight off the living and the lounge, the work space needs a second desk and
+computer with two monitors and a PS5, and the lounge should never have a TV in the middle of the room: a projector room,
+with the screen on a wall.
+
+- **Structure:** every column now sits on one grid: lines at x = -3, 6.5, 12, 18.5 and 28 feet across lines y = 0, 12,
+  22, 34 and 46 (17 columns), so the first-floor and terrace columns come straight up from the ground. The kitchen wall
+  moved from 11' to 12' to sit on the grid, and the master bath wall upstairs moved to 18.5' to sit on the ground-floor
+  bath wall. Where an upper wall has no wall under it, an RCC beam carries it: the hall beam across the living and
+  dining, two short beams under the lounge and library walls, the portico beam (about 2' deep) and the beams round the
+  terrace block. The beams are drawn in the 3D model. No span is over about 16'. A structural engineer must still size
+  the beams, columns and footings from a soil test.
+- **Stair:** 7, 4 and 7 steps (21 risers of about 6¼"), so each floor's landing is now 3'9" wide, the same as the stair,
+  where it was 1'9". You walk from the top of one flight to the foot of the next on the flat. The UPS room under it is
+  now about 6' × 4'.
+- **Ground-floor privacy:** a 15'6" × 4' bedroom lobby with its own door off the corner of the dining. Bedroom 1, Bedroom
+  2, the common bath and the store open off it; nothing opens off the living. The kitchen is 1' wider (15' × 12') and the
+  living 1' shorter.
+- **First-floor privacy:** a 4' × 12' lobby off the stair landing. The master bedroom, the projector lounge and the
+  library open off it; the bedroom no longer opens off the lounge.
+- **Projector lounge (11' × 12'):** the screen (a 16:9 pull-down) with a soundbar, two tower speakers and a console
+  under it on the south wall, the projector on the ceiling about 8' back, a three-seat sofa facing it, blackout curtains,
+  a dimmer, its own 1 t AC on a chajja. No TV unit, no fan. The tea counter stays.
+- **Library (15' × 10'):** split off the old lounge: three bookshelves, a reading chair, a lamp, a rug.
+- **Work space (15' × 12'):** the first desk under the west window with its computer, and a second desk on the east
+  wall with a computer, two monitors and a PS5 with its controller. A data point and sockets at each desk.
+- **Budget:** all in ₹141.1–200.9 lakh, ₹155.2–221 lakh with a 10% contingency (+₹3.5–6.1 lakh: the beams, the lobby
+  walls and doors, the projector room, the computers and PS5, one more AC). Not checked in a real browser.

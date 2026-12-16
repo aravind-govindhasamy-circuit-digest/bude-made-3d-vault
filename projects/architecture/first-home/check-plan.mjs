@@ -57,13 +57,15 @@ assert.equal(B.AREAS.ground, (BLOCK[2] - BLOCK[0]) * (BLOCK[3] - BLOCK[1]), 'the
 
 // 3. NBC 2016 (Part 3, residential): one habitable room ≥ 9.5 m², the others ≥ 7.5 m², 2.4 m / 2.1 m wide;
 // kitchen ≥ 5 m², 1.8 m wide; bath with a WC ≥ 2.8 m², 1.2 m wide; room height ≥ 2.75 m.
-const min = { master_suite: [9.5, 2.4], master_bed: [9.5, 2.4], bed2: [7.5, 2.1], study: [7.5, 2.1], suite_bath: [2.8, 1.2], living: [7.5, 2.1], dining: [7.5, 2.1], kitchen: [5, 1.8], common_bath: [5, 1.8] };
+const min = { master_suite: [9.5, 2.4], master_bed: [9.5, 2.4], bed2: [7.5, 2.1], study: [7.5, 2.1], suite_bath: [2.8, 1.2], living: [7.5, 2.1], kitchen: [5, 1.8], common_bath: [5, 1.8] };
 for (const [id, [area, width]] of Object.entries(min)) {
   const r = roomById[id], { w, d } = P.roomSize(r);
   assert.ok(m2(r) >= area, `${id}: ${m2(r).toFixed(2)} m² is under ${area} m²`);
   assert.ok(m(Math.min(w, d)) >= width, `${id}: ${m(Math.min(w, d)).toFixed(2)} m wide, under ${width} m`);
 }
 assert.ok(m(P.WALL_H) >= 2.75, 'room height under 2.75 m');
+// the dining is open to the living, one hall: together well over a habitable room, the dining strip itself at least 1.6 m deep
+assert.ok(m2(roomById.living) + m2(roomById.dining) >= 2 * 9.5 && Math.min(...['w', 'd'].map(k => m(P.roomSize(roomById.dining)[k]))) >= 1.6, 'the living and dining hall is too small');
 // stair: riser ≤ 190 mm, tread ≥ 250 mm, and the flights climb one storey
 assert.ok(m(P.STAIR.riser) <= 0.19 && m(P.STAIR.tread) >= 0.25, 'stair riser or tread out of NBC range');
 // easy for an older person: risers ≤ 160 mm, treads ≥ 300 mm, flights ≥ 1 m wide and straight (every step a full tread,
@@ -82,7 +84,10 @@ for (let k = 0; k < 2; k++) {
   }
   for (const l of S.landings.slice(0, 3)) { const [a, b, c, d] = l.rect; assert.ok(m(Math.min(c - a, d - b)) >= 1.0, 'a turning or top landing under 1 m'); }
   const steps = S.flights.reduce((t, f) => t + n(f) + 1, 0), last = S.flights.at(-1);
-  assert.ok(on(S.landings[2].h, LEVELS[k + 1].ffl - LEVELS[k].ffl) && on(last.h0 + (n(last) + 1) * P.STAIR.riser, S.landings[2].h) && steps === 22, 'the stair does not climb one storey in 22 risers');
+  assert.ok(on(S.landings[2].h, LEVELS[k + 1].ffl - LEVELS[k].ffl) && on(last.h0 + (n(last) + 1) * P.STAIR.riser, S.landings[2].h) && steps === 21, 'the stair does not climb one storey in 21 risers');
+  // the floor's landing runs on to the foot of the next flight up at least as wide as a flight: nobody squeezes past the well
+  const { x1 } = P.OUT, xA = S.flights[0].rect[2];
+  assert.ok(m(x1 - xA) >= m(S.width) && x1 - xA >= 3.5, `the walk from the arrival to the next flight is only ${x1 - xA}' wide`);
   for (let i = 1; i < S.flights.length; i++) assert.ok(on(S.flights[i].h0, S.landings[i - 1].h), 'a flight does not start from its landing');
 }
 for (let k = 1; k < LEVELS.length; k++) {
@@ -99,10 +104,16 @@ assert.equal(P.DOORS.filter(d => d.level === 0 && P.doorRooms(d).length === 1 &&
 const outside = P.DOORS.filter(d => (d.level ?? 0) === 0 && P.doorRooms(d).some(id => roomById[id].outdoor && !roomById[id].outer));
 assert.equal(outside.filter(d => !P.doorRooms(d).some(id => roomById[id].stair)).length, 1, 'one door to the outside: the main door (the kitchen has no second door)');
 // the stair hall is closed: its one way in on the ground floor is its own gate off the portico; upstairs a door into the
-// lounge and one onto the balcony; on the terrace the stair room's doors
+// first-floor lobby and one onto the balcony; on the terrace the stair room's doors
 const hallDoors = P.DOORS.filter(d => P.doorRooms(d).includes('stairs'));
 assert.ok(hallDoors.length === 1 && hallDoors[0].name === 'Stair hall gate' && P.doorRooms(hallDoors[0]).includes('portico'), 'the stair hall has more than its gate off the portico');
-assert.ok(['lounge', 'balcony'].every(id => P.DOORS.some(d => d.level === 1 && P.doorRooms(d).includes('stair_upper') && P.doorRooms(d).includes(id))), 'no door from the stair hall\'s landing into the lounge and onto the balcony');
+assert.ok(['suite_lobby', 'balcony'].every(id => P.DOORS.some(d => d.level === 1 && P.doorRooms(d).includes('stair_upper') && P.doorRooms(d).includes(id))), 'no door from the stair hall\'s landing into the lobby and onto the balcony');
+// bedroom privacy: no bedroom or bath opens off the living, the dining or the lounge; each opens off a lobby behind a door
+for (const id of ['master_bed', 'bed2', 'common_bath', 'master_suite'])
+  assert.ok(!P.access(id).some(n => ['living', 'dining', 'lounge', 'pooja', 'kitchen'].includes(n)), `${id} opens straight off a living room`);
+assert.ok(['master_bed', 'bed2', 'common_bath'].every(id => P.access(id).includes('bed_lobby')), 'the ground-floor bedrooms and the bath do not open off the bedroom lobby');
+assert.ok(P.DOORS.some(d => d.type === 'single' && P.doorRooms(d).includes('bed_lobby') && P.doorRooms(d).includes('dining')), 'the bedroom lobby has no door of its own to the dining');
+assert.ok(P.access('master_suite').includes('suite_lobby') && ['lounge', 'library'].every(id => P.access(id).includes('suite_lobby')), 'the first-floor lobby does not lead to the bedroom, the lounge and the library');
 assert.ok(P.WINDOWS.filter(w => w.jali && w.level < 2 && P.openingSpan(w)?.iv && [P.openingSpan(w).iv.plus, P.openingSpan(w).iv.minus].some(id => roomById[id]?.stair)).length >= 4, 'the stair hall has no jali windows');
 
 // 5. Wet rooms: one common bath on the ground floor, built for elders, and the master bath over it (one stack); no bath
@@ -112,7 +123,7 @@ assert.ok(P.roomsBelow('suite_bath').includes('common_bath'), 'the master bath i
 {
   const bd = P.DOORS.filter(d => P.doorRooms(d).includes('common_bath'));
   const inBath = f => f.x > 12 && f.x < 18.5 && f.y > 0 && f.y < 12;
-  assert.ok(bd.length === 1 && bd[0].w >= 3 && P.doorRooms(bd[0]).includes('dining') && bd[0].into === 'dining', 'the common bath\'s door is not a 3\' door off the dining that opens out');
+  assert.ok(bd.length === 1 && bd[0].w >= 3 && P.doorRooms(bd[0]).includes('bed_lobby') && bd[0].into === 'bed_lobby', 'the common bath\'s door is not a 3\' door off the lobby that opens out');
   assert.ok(P.FURNITURE.filter(f => f.level === 0 && f.t === 'grabBar' && inBath(f)).length >= 3 && ['showerSeat', 'callButton', 'nightLight'].every(t => P.FURNITURE.some(f => f.level === 0 && f.t === t && inBath(f))), 'the common bath lacks its grab bars, shower seat, call bell or night light');
   assert.ok(!P.FURNITURE.some(f => f.level === 0 && f.t === 'shower' && inBath(f) && f.glass?.length), 'the common bath\'s shower has a glass screen (it should be level and open)');
 }
@@ -131,11 +142,12 @@ assert.deepEqual(P.access('balcony'), ['stair_upper'], 'the balcony has a door o
 assert.equal(P.DOORS.filter(d => P.doorRooms(d).includes('balcony')).length, 1, 'the balcony has more than one door');
 const inRoom = (f, id) => { const r = roomById[id]; return r.level === (f.level ?? 0) && r.rects.some(([a, b, c, d]) => f.x >= a && f.x <= c && f.y >= b && f.y <= d); };
 const has = (t, id) => P.FURNITURE.some(f => f.t === t && inRoom(f, id));
-for (const id of ['master_bed', 'bed2', 'living', 'master_suite', 'study']) assert.ok(has('acIndoor', id), `no AC in ${id}`);
+for (const id of ['master_bed', 'bed2', 'living', 'master_suite', 'study', 'lounge']) assert.ok(has('acIndoor', id), `no AC in ${id}`);
 // every AC outdoor unit stands on a sunshade (chajja) over a window, at the sunshade's level; none on the terrace or the ground
 {
   const shades = P.FURNITURE.filter(f => f.t === 'chajja'), units = P.FURNITURE.filter(f => f.t === 'acOutdoor');
-  assert.equal(units.length, 5, 'not one AC outdoor unit per AC');
+  assert.equal(units.length, P.FURNITURE.filter(f => f.t === 'acIndoor').length, 'not one AC outdoor unit per AC');
+  assert.equal(units.length, 6, 'not six ACs');
   for (const u of units) {
     const c = shades.find(s => s.level === u.level && Math.hypot(s.x - u.x, s.y - u.y) < 0.6 && s.rot === u.rot);
     assert.ok(c && u.lift === (c.y0 ?? 7.5), `the AC outdoor unit at ${u.x},${u.y} is not on a window sunshade`);
@@ -144,7 +156,7 @@ for (const id of ['master_bed', 'bed2', 'living', 'master_suite', 'study']) asse
   }
 }
 // an RCC loft in every room of the house (Indian homes use them for storage), the walk-in's over its wardrobe
-for (const id of ['master_bed', 'bed2', 'common_bath', 'kitchen', 'store', 'pantry', 'dining', 'living', 'pooja', 'master_suite', 'walkin', 'suite_bath', 'study', 'lounge', 'service_room'])
+for (const id of ['master_bed', 'bed2', 'common_bath', 'kitchen', 'store', 'pantry', 'dining', 'living', 'pooja', 'master_suite', 'walkin', 'suite_bath', 'study', 'lounge', 'library', 'bed_lobby', 'suite_lobby', 'service_room'])
   assert.ok(has('loft', id), `no loft in ${id}`);
 for (const f of P.FURNITURE.filter(f => f.t === 'loft')) assert.ok(f.y0 >= P.DOOR_H && f.y0 + f.h <= P.WALL_H - 0.2, `the loft at ${f.x},${f.y} clashes with a door head or the ceiling`);
 for (const t of ['chimney', 'fridge', 'dishwasher', 'microwave', 'roPurifier', 'wallCabinet']) assert.ok(has(t, 'kitchen'), `the kitchen has no ${t}`);
@@ -158,7 +170,22 @@ assert.ok(onTop(TK.x, TK.y) && rows.every(f => f.x + 3.2 < TK.x - 1.7), 'the tan
 assert.ok(TK.base > HT.base + 5, 'the tank is not above the solar water heater');
 // every TV sits on a unit with storage (drawers, shutters and a cabinet over it); shelves in the store room and the pantry
 const tvs = P.FURNITURE.filter(f => f.t === 'tvUnit');
-assert.ok(tvs.length >= 3 && tvs.every(f => f.storage), 'a TV unit without storage');
+assert.ok(tvs.length >= 2 && tvs.every(f => f.storage), 'a TV unit without storage');
+// the lounge is a projector room (Aravind, Dec 16: never a TV in the middle, a projector): no TV unit in it, the screen
+// on a wall, the projector on the ceiling over the seats about 1.2 to 1.5 screen widths away, blackout curtains, no fan
+{
+  const L = roomById.lounge, ht = P.FURNITURE.find(f => f.t === 'homeTheatre' && inRoom(f, 'lounge')), pj = P.FURNITURE.find(f => f.t === 'projector' && inRoom(f, 'lounge'));
+  assert.ok(!has('tvUnit', 'lounge') && ht && pj && has('sofa', 'lounge') && has('curtain', 'lounge') && !has('ceilingFan', 'lounge'), 'the lounge is not a projector room');
+  const [x0, y0, x1, y1] = P.clearRect(L, 0);
+  assert.ok([y0, y1].some(e => Math.abs(ht.y - 0.7 - e) < 0.05 || Math.abs(ht.y + 0.7 - e) < 0.05), 'the projector screen is not on a wall');
+  const throwR = Math.abs(pj.y - (ht.y - 0.66)) / ht.w;
+  assert.ok(throwR >= 1.1 && throwR <= 1.6 && Math.abs(pj.x - ht.x) < 0.5, `the projector throw is ${throwR.toFixed(2)} screen widths`);
+}
+// the work space: two desks with a computer each, one with two monitors and the PS5
+{
+  const desks = P.FURNITURE.filter(f => f.t === 'desk' && inRoom(f, 'study'));
+  assert.ok(desks.length === 2 && desks.some(d => d.monitors === 2) && P.FURNITURE.filter(f => f.t === 'pcTower' && inRoom(f, 'study')).length === 2 && has('ps5', 'study'), 'the work space lacks its second desk, the two monitors, the computers or the PS5');
+}
 assert.ok(['store', 'pantry'].every(id => has('shelves', id)), 'no shelves in the store room or the pantry');
 // the bigger kitchen Aravind asked for (Dec 15): the old pantry space joined in, at least 13 m² clear; the walk-in pantry
 // opens straight off the kitchen with no door, and the kitchen's way in from the dining is a wide arch (3'-6" or more)
@@ -245,6 +272,30 @@ assert.ok(['pergola', 'oonjal', 'diningTable', 'counter', 'planterBed'].every(t 
 assert.ok(!P.SITE.canopy?.length && !P.FURNITURE.some(f => f.t === 'pillar' && inRoom(f, 'veranda')), 'the side veranda still has an RCC canopy or pillars');
 assert.ok(P.FURNITURE.filter(f => f.t === 'leanTo' && f.sheet).length >= 2, 'no steel-sheet roof over the veranda and the kitchen yard');
 assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.y > 44).map(f => f.x), [27.25], 'the portico has filler pillars');
+// structure (Aravind, Dec 16: "the structure is not correct, beams"): one column grid going up through every floor; every
+// upper wall stands on a wall below or on a listed beam; every beam ends on a column, the portico pillar, a wall or another
+// beam, spans at most 16'-3" and is at least span / 12 deep; no beam hangs lower than 8' over a floor (door heads are 7')
+{
+  const cols = [...P.columns(), ...P.PILLARS], at = (x, y) => cols.some(([cx, cy]) => Math.hypot(cx - x, cy - y) < 1.1);
+  for (const p of P.COLUMN_GRID) assert.ok(P.columns().includes(p), `grid column ${p} not built`);
+  for (const L of [1, 2]) for (const p of P.columnsOn(L)) assert.ok(P.columns().includes(p), `column ${p} on level ${L} does not come up from the ground`);
+  const covered = (v, lower) => lower.filter(w => w.axis === v.axis && Math.abs(w.c - v.c) < 1e-9)
+    .reduce((t, w) => t + Math.max(0, Math.min(v.b, w.b) - Math.max(v.a, w.a)), 0) > v.b - v.a - 1e-6;
+  const inHouse = v => (v.axis === 'h' ? v.a : v.c) >= -3 && (v.axis === 'h' ? v.b : v.c) <= 28 && (v.axis === 'h' ? v.c : v.a) >= 0 && (v.axis === 'h' ? v.c : v.b) <= 46;
+  for (const L of [1, 2]) for (const v of P.wallIntervals(L).filter(v => v.t > 0 && inHouse(v)))
+    assert.ok(covered(v, [...P.wallIntervals(L - 1).filter(w => w.t > 0), ...P.BEAMS.filter(b => b.level === L)]), `level ${L} wall ${v.axis}${v.c} ${v.a}–${v.b} has no wall or beam under it`);
+  const onRunAt = (x, y, r) => r.axis === 'h' ? Math.abs(y - r.c) < 0.6 && x >= r.a - 0.6 && x <= r.b + 0.6 : Math.abs(x - r.c) < 0.6 && y >= r.a - 0.6 && y <= r.b + 0.6;
+  for (const b of P.BEAMS) {
+    const span = b.b - b.a, ends = b.axis === 'h' ? [[b.a, b.c], [b.b, b.c]] : [[b.c, b.a], [b.c, b.b]];
+    assert.ok(span <= 16.25 && b.d >= span / 12 && P.WALL_H - b.d >= 8, `beam ${b.axis}${b.c} ${b.a}–${b.b}: ${span}' span, ${b.d}' deep`);
+    for (const [x, y] of ends) assert.ok(at(x, y) || [...P.wallIntervals(b.level - 1).filter(w => w.t > 0), ...P.BEAMS.filter(o => o !== b && o.axis !== b.axis)].some(r => onRunAt(x, y, r)),
+      `beam ${b.axis}${b.c} ${b.a}–${b.b} has nothing under its end at ${x},${y}`);
+  }
+  // every column-grid span in the house is 16'-3" or less along each grid line that carries a wall or a beam
+  const gx = [...new Set(P.COLUMN_GRID.map(p => p[1]))];
+  for (const y of gx) { const xs = P.COLUMN_GRID.filter(p => p[1] === y).map(p => p[0]).sort((a, b) => a - b);
+    for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] <= 16.25, `columns ${xs[i - 1]} and ${xs[i]} on line y ${y} are ${xs[i] - xs[i - 1]}' apart`); }
+}
 // tree roots: clear of every plinth, every pit and tank, every buried pipe (class M for the palms)
 const allPits = [...Object.values(PITS), box(F.sump, F.sump.w, F.sump.d), box(F.recharge, F.recharge.d), box(F.rainTank, F.rainTank.w, F.rainTank.d), bore];
 const buried = S.SEGMENTS.filter(sg => sg.a[2] < 0 && sg.b[2] < 0);

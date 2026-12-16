@@ -1206,6 +1206,24 @@ const F = {
   gameConsole(g) { box(g, 3, 1.4, 1.2, 0, 0, 0, M.woodDark); box(g, 1.1, 0.25, 0.8, -0.6, 1.4, 0, M.screen); },
   speakerTower(g) { rbox(g, 0.8, 3.4, 0.9, 0.06, 0, 0, 0, M.woodDark); for (const y of [1.0, 2.3, 3.0]) cyl(g, 0.22, 0.22, 0.02, 0, y, 0.46, M.screen, 12).rotation.x = Math.PI / 2; },
   printer(g) { box(g, 2, 2.3, 1.5, 0, 0, 0, M.woodLight); rbox(g, 1.5, 0.7, 1.2, 0.06, 0, 2.3, 0, M.screen); },
+  pcTower(g) { rbox(g, 0.65, 1.5, 1.4, 0.04, 0, 0, 0, M.screen); box(g, 0.5, 0.04, 0.02, 0, 1.2, 0.71, M.metal); },   // desktop computer under a desk
+  ps5(g) { box(g, 0.34, 1.3, 0.86, 0, 0, 0, M.porcelain); box(g, 0.14, 1.26, 0.8, 0, 0.02, 0, M.screen); },          // the console standing up
+  gamepad(g) { rbox(g, 0.5, 0.1, 0.3, 0.04, 0, 0, 0, M.porcelain); },
+  // Home theatre on a wall: a low console with a soundbar, a 16:9 projector screen of width w over it, a tower speaker each side.
+  homeTheatre(g, { w = 7.25, y0 = 2.9 }) {
+    const h = w * 9 / 16;
+    rbox(g, Math.min(6, w), 1.4, 1.4, 0.05, 0, 0, 0, M.woodDark);
+    rbox(g, 3.2, 0.25, 0.35, 0.05, 0, 1.42, 0.2, M.screen);
+    tall(g, w + 0.25, h + 0.25, 0.08, 0, y0 - 0.12, -0.66, M.screen);
+    tall(g, w, h, 0.04, 0, y0, -0.6, M.porcelain);
+    for (const s of [-1, 1]) tall(g, 0.85, 3.4, 0.85, s * (w / 2 + 0.45), 0, 0, M.screen);
+  },
+  // Projector on a ceiling drop rod, its lens to the front (-z, the screen).
+  projector(g, { y0 = WALL_H - 1.2 }) {
+    box(g, 1.1, 0.42, 1.0, 0, y0, 0, M.porcelain);
+    box(g, 0.08, WALL_H - y0 - 0.42, 0.08, 0, y0 + 0.42, 0, M.metal);
+    box(g, 0.3, 0.26, 0.06, 0.25, y0 + 0.08, -0.52, M.screen);
+  },
   whiteboard(g, { y0 = 3.5, w = 4 }) { box(g, w, 2.8, 0.08, 0, y0, 0, M.porcelain); box(g, w, 0.1, 0.25, 0, y0 - 0.05, 0.1, M.metal); },
   garbageBins(g) { for (const [x, m] of [[-0.8, M.leaf], [0.8, M.peacockBlue]]) { rbox(g, 1.5, 3.1, 1.8, 0.1, x, 0.2, 0, m); cyl(g, 0.2, 0.2, 0.2, x, 0, 0.8, M.tyre, 10); } },
   letterBox(g) { box(g, 0.15, 3.5, 0.15, 0, 0, 0, M.metal); box(g, 1.0, 0.8, 0.6, 0, 3.5, 0, M.play); },
@@ -2212,6 +2230,22 @@ class Viewer {
       for (const [x0, y0, x1, y1] of room.rects.filter(q => !overRoom(L, q)))
         for (const [a, b, c, d] of [[x0, y0, x1, y0], [x0, y1, x1, y1], [x0, y0, x0, y1], [x1, y0, x1, y1]])
           slab(L, a - h, b - h, c + h, d + h, -SLAB - 1.25, -SLAB, false);
+    // Beams on the column grid that carry a wall or a slab with no wall under them (P.BEAMS that give a depth d): each hangs
+    // under the floor it carries, in the room below, and shows only where no wall of that room hides it. Outside ones in
+    // the plinth colour like the slab edges, inside ones plastered like the walls.
+    for (const bm of (P.BEAMS ?? []).filter(b => b.d)) {
+      const L = this.levels[bm.level - 1];
+      if (!L) continue;
+      const w = bm.w ?? 0.75, H = bm.axis === 'h';
+      let pieces = [[bm.a, bm.b]];
+      for (const v of P.wallIntervals(L.id).filter(v => v.t > 0 && v.axis === bm.axis && Math.abs(v.c - bm.c) < 1e-6))
+        pieces = pieces.flatMap(([a, b]) => [[a, Math.min(b, v.a)], [Math.max(a, v.b), b]]).filter(([a, b]) => b - a > 0.05);
+      for (const [a, b] of pieces) {
+        const [x0, y0, x1, y1] = H ? [a, bm.c - w / 2, b, bm.c + w / 2] : [bm.c - w / 2, a, bm.c + w / 2, b];
+        const m = slab(L, x0, y0, x1, y1, WALL_H - bm.d, WALL_H - 0.01);
+        if (!bm.outside) { m.material = M.walls; m.userData.cad = M.cadWalls; }
+      }
+    }
     for (const room of P.ROOMS.filter(r => r.level >= (P.ROOF_LEVEL ?? 2) && !r.outdoor)) for (const [x0, y0, x1, y1] of room.rects)   // roof-top rooms get their own roof
       slab(this.levels[room.level], x0 - 1.1, y0 - 1.1, x1 + 1.1, y1 + 1.1, WALL_H, WALL_H + 0.6);
     for (const key of new Set(P.ROOMS.filter(r => r.annex && !r.outdoor).map(r => r.annex))) {   // one roof per outbuilding
