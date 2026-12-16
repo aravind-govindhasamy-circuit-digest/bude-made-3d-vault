@@ -10,6 +10,7 @@ CAD engineering, robotics mechanisms, kinematic linkages, and high-precision ass
 
 ## 🗂️ Upcoming & Active Assemblies
 - **[ESP32 Mini Battle Tank](esp32-mini-tank/)**: tracked desk tank with an ESP32-C3 brain, phone joystick over Wi-Fi and IR battle mode. OpenSCAD parts, STLs and firmware; not yet built or tested.
+- **[ESP32-S3-BOX Battle Tank](esp32-s3-box-battle-tank/)**: bigger two-track battle tank with the ESP32-S3-BOX-3 as brain, screen and speaker. Plan only for now.
 - **Robotic Servo Joint (M3 Tap)**: High-torque bracket mount with reinforced gussets.
 - **Cycloidal Gearbox**: Compact zero-backlash speed reducer for robotic articulation.
 - **Linear Rail Carriage**: Belt-driven MGN12H sliding block mount.
