@@ -1,5 +1,11 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 4 (Dec 16, built)
+
+His notes on round 3: the lounge and the library as one open projector room; a private entry for the master bedroom; the
+baths laid out for daily use. Details in section 14 of FIRST-FLOOR-PLAN.md. All in ₹141.1–200.8 lakh (₹155.2–220.9 lakh
+with 10%), about the same as round 3.
+
 ## Round 3 (Dec 16, built)
 
 His notes after round 2: beams, the first-floor landing, bedroom privacy, a second desk with two monitors and a PS5,

@@ -113,7 +113,7 @@ for (const id of ['master_bed', 'bed2', 'common_bath', 'master_suite'])
   assert.ok(!P.access(id).some(n => ['living', 'dining', 'lounge', 'pooja', 'kitchen'].includes(n)), `${id} opens straight off a living room`);
 assert.ok(['master_bed', 'bed2', 'common_bath'].every(id => P.access(id).includes('bed_lobby')), 'the ground-floor bedrooms and the bath do not open off the bedroom lobby');
 assert.ok(P.DOORS.some(d => d.type === 'single' && P.doorRooms(d).includes('bed_lobby') && P.doorRooms(d).includes('dining')), 'the bedroom lobby has no door of its own to the dining');
-assert.ok(P.access('master_suite').includes('suite_lobby') && ['lounge', 'library'].every(id => P.access(id).includes('suite_lobby')), 'the first-floor lobby does not lead to the bedroom, the lounge and the library');
+assert.ok(P.access('master_suite').includes('suite_foyer') && P.access('suite_foyer').includes('suite_lobby') && P.access('lounge').includes('suite_lobby'), 'the first-floor lobby does not lead to the bedroom and the projector room');
 assert.ok(P.WINDOWS.filter(w => w.jali && w.level < 2 && P.openingSpan(w)?.iv && [P.openingSpan(w).iv.plus, P.openingSpan(w).iv.minus].some(id => roomById[id]?.stair)).length >= 4, 'the stair hall has no jali windows');
 
 // 5. Wet rooms: one common bath on the ground floor, built for elders, and the master bath over it (one stack); no bath
@@ -156,7 +156,7 @@ for (const id of ['master_bed', 'bed2', 'living', 'master_suite', 'study', 'loun
   }
 }
 // an RCC loft in every room of the house (Indian homes use them for storage), the walk-in's over its wardrobe
-for (const id of ['master_bed', 'bed2', 'common_bath', 'kitchen', 'store', 'pantry', 'dining', 'living', 'pooja', 'master_suite', 'walkin', 'suite_bath', 'study', 'lounge', 'library', 'bed_lobby', 'suite_lobby', 'service_room'])
+for (const id of ['master_bed', 'bed2', 'common_bath', 'kitchen', 'store', 'pantry', 'dining', 'living', 'pooja', 'master_suite', 'walkin', 'suite_bath', 'study', 'lounge', 'bed_lobby', 'suite_lobby', 'service_room'])
   assert.ok(has('loft', id), `no loft in ${id}`);
 for (const f of P.FURNITURE.filter(f => f.t === 'loft')) assert.ok(f.y0 >= P.DOOR_H && f.y0 + f.h <= P.WALL_H - 0.2, `the loft at ${f.x},${f.y} clashes with a door head or the ceiling`);
 for (const t of ['chimney', 'fridge', 'dishwasher', 'microwave', 'roPurifier', 'wallCabinet']) assert.ok(has(t, 'kitchen'), `the kitchen has no ${t}`);
@@ -180,6 +180,26 @@ assert.ok(tvs.length >= 2 && tvs.every(f => f.storage), 'a TV unit without stora
   assert.ok([y0, y1].some(e => Math.abs(ht.y - 0.7 - e) < 0.05 || Math.abs(ht.y + 0.7 - e) < 0.05), 'the projector screen is not on a wall');
   const throwR = Math.abs(pj.y - (ht.y - 0.66)) / ht.w;
   assert.ok(throwR >= 1.1 && throwR <= 1.6 && Math.abs(pj.x - ht.x) < 0.5, `the projector throw is ${throwR.toFixed(2)} screen widths`);
+}
+// the baths (Aravind, Dec 16: "aligned and for day to day use"): each in one line on its wet wall, dry to wet from the door,
+// the WC and the basin of the master bath exactly over the common bath's, the wet zone at the window end
+{
+  for (const [lv, id, sink] of [[0, 'common_bath', 'basinCounter'], [1, 'suite_bath', 'vanity']]) {
+    const f = t => P.FURNITURE.find(g => g.t === t && (g.level ?? 0) === lv && inRoom(g, id));
+    const wc = f('wc'), bs = f(sink), sh = f('shower');
+    assert.ok(wc && bs && sh && wc.rot === 90 && bs.rot === 90 && sh.rot === 90, `${id}: the WC, the basin and the shower are not on the one wet wall`);
+    assert.ok(bs.y > wc.y && wc.y > sh.y, `${id}: not laid out dry to wet (basin, WC, shower) from the door`);
+    const dr = P.DOORS.find(d => d.level === lv && P.doorRooms(d).includes(id));
+    assert.ok(dr && dr.y >= bs.y - 2 && dr.y > wc.y + 1.5, `${id}: its door is not at the dry end`);
+  }
+  const wc0 = P.FURNITURE.find(g => g.t === 'wc' && (g.level ?? 0) === 0 && inRoom(g, 'common_bath')), wc1 = P.FURNITURE.find(g => g.t === 'wc' && g.level === 1 && inRoom(g, 'suite_bath'));
+  assert.ok(Math.hypot(wc0.x - wc1.x, wc0.y - wc1.y) < 0.1, 'the master bath\'s WC is not over the common bath\'s');
+  assert.ok(P.FURNITURE.some(g => g.t === 'glassScreen' && g.level === 1 && inRoom(g, 'suite_bath')), 'the master bath has no glass screen between the wet and dry zones');
+}
+// the master bedroom's door: off the lobby into its own entry, facing neither the stair hall's door nor the projector room's
+{
+  const md = P.DOORS.find(d => d.name === 'Master bedroom door'), sd = P.DOORS.find(d => d.name === 'Stair hall to lobby'), pd = P.DOORS.find(d => d.name === 'Projector room door');
+  assert.ok(md.into === 'suite_foyer' && md.x !== sd.x && md.x !== pd.x && md.y !== sd.y && md.y !== pd.y, 'the master bedroom door faces another door or opens straight into the bedroom');
 }
 // the work space: two desks with a computer each, one with two monitors and the PS5
 {

@@ -644,6 +644,11 @@ const F = {
     if (glass.includes('right')) tall(g, 0.06, 6.8, d, w / 2, 0.04, 0, M.glass);
     if (glass.includes('front')) tall(g, w * 0.55, 6.8, 0.06, -w * 0.225, 0.04, d / 2, M.glass);
   },
+  glassScreen(g, { len = 3.5, h = 6.8 }) {              // frameless fixed glass shower screen on a low steel channel, centred
+    box(g, len, 0.05, 0.12, 0, 0, 0, M.metal);
+    tall(g, len, h, 0.05, 0, 0.05, 0, M.glass);
+    box(g, 0.05, 0.05, 1.2, len / 2 - 0.05, h - 0.1, -0.6, M.metal);   // the stay bar back to the wet wall side
+  },
   partition(g, { len, h = 7 }) { tall(g, 0.25, h, len, 0, -0.02, 0, M.walls).userData.cad = M.cadWalls; },
   washer(g, { dryer = false }) {
     rbox(g, 2.1, 2.8, 2.1, 0.1, 0, 0, 0, M.porcelain);

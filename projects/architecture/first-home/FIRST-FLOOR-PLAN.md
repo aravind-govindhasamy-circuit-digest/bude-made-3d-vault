@@ -234,3 +234,27 @@ with the screen on a wall.
   wall with a computer, two monitors and a PS5 with its controller. A data point and sockets at each desk.
 - **Budget:** all in ₹141.1–200.9 lakh, ₹155.2–221 lakh with a 10% contingency (+₹3.5–6.1 lakh: the beams, the lobby
   walls and doors, the projector room, the computers and PS5, one more AC). Not checked in a real browser.
+
+## 14. One open projector room, a private entry to the master bedroom, the baths redone (16 Dec 2026, 13:18)
+
+Aravind's notes: no wall between the lounge and the library, one projector room, since both sit empty most of the time;
+the master bedroom still felt directly reachable and its door placement didn't feel right; the bathrooms looked "just
+placed" and should be laid out for day-to-day use.
+
+- **Projector room:** the lounge and the library are one open L-shaped room (about 15' × 10' plus 11' × 12'). The
+  screen with the console, soundbar and speakers is on the work space wall, the projector on the ceiling about 8' back,
+  the sofa facing the screen. Past the sofa is the library end: bookshelves on the stair-hall wall, a reading chair, a
+  lamp and the tea counter under the south window. Blackout curtains on both south windows, one 1.5 t AC. Its one door
+  is off the lobby (the arch became a door, the second door went).
+- **Master bedroom entry:** the bedroom door is now at the far end of the lobby, away from the stair door and on the
+  other wall from the projector room's door. It opens into a small 4' × 4'-6" entry with a console, and you turn left
+  through a wide opening into the bedroom, so the bed is never in view from the lobby. Two small beams carry the entry's
+  walls.
+- **Baths:** both now follow one line on the same wet wall, dry to wet from the door: basin, then WC, then the wet zone
+  under the window. The master bath's WC and vanity sit exactly over the common bath's, so every pipe drops straight to
+  one stack. Master bath: its door moved to the dry end; double vanity with mirrors, WC, then a frameless glass screen,
+  a rain shower and the tub, a linear drain at the screen. Common bath: door moved clear of the basin, still opening out
+  with no step; basin, WC, then the level shower with no curb or glass, a curtain on a track, the fold-down seat and five
+  grab bars.
+- **Budget:** all in ₹141.1–200.8 lakh, ₹155.2–220.9 lakh with a 10% contingency (about the same as section 13: one less
+  wall, a bigger AC, the entry's walls, a glass screen). Not checked in a real browser.

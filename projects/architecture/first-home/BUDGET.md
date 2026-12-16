@@ -6,24 +6,24 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹87.6–118.3 lakh.
-- **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹18.9–30.3 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹87.6–118.1 lakh.
+- **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹18.9–30.4 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.5–13.2 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹15.9–25.5 lakh.
-- **All of it:** ₹141.1–200.9 lakh, or ₹155.2–221 lakh with a 10% contingency.
+- **All of it:** ₹141.1–200.8 lakh, or ₹155.2–220.9 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 78.3–103.3 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 78.3–103.1 |
 | The house's services | 7.8–12 |
-| Fitting out the house | 18.9–30.3 |
+| Fitting out the house | 18.9–30.4 |
 | The farm | 8.5–13.2 |
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| **All in** | **141.1–200.9** |
-| **With 10% contingency** | **155.2–221** |
+| **All in** | **141.1–200.8** |
+| **With 10% contingency** | **155.2–220.9** |
 
 ## What the farm earns (estimates)
 
@@ -66,7 +66,7 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 
 ## The house, with its portico, side veranda, kitchen yard and laundry court
 
-Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lobby, the projector lounge and the library) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,480 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
+Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lobby, the projector room with its library end) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,480 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
@@ -74,8 +74,8 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Sit-out under the RCC canopy (80 sq.ft × ₹1,400–1,800) | 1.1–1.4 | assumed |
 | Portico: one corner pillar and a deep RCC beam (about 2') across the open front that carry the balcony and the service room above, no filler pillars, stone floor, three steps the full 18' width (112 sq.ft × ₹1,400–1,800) | 1.6–2 | assumed |
 | The deeper portico beam and its extra steel, for the 15' span with no middle pillars (an engineer sizes it) | 0.1–0.2 | assumed |
-| RCC frame on one column grid (17 columns, no span over 16'): the beams that show, over what the house rate assumes: the 16' hall beam between the living and the dining, the master bedroom's roof beam over it, the beams under the first-floor walls over the bedroom lobby and the kitchen, the balcony's two beams under the service room (an engineer sizes them all) | 0.35–0.7 | assumed |
-| Partitions and doors for the two lobbies, the projector lounge and the library: about 55 running ft of 6" brick wall, three flush doors, an arch | 0.4–0.7 | assumed |
+| RCC frame on one column grid (17 columns, no span over 16'): the beams that show, over what the house rate assumes: the 16' hall beam between the living and the dining, the master bedroom's roof beam over it, the beams under the first-floor walls over the bedroom lobby and the kitchen, two small beams under the master bedroom's entry, the balcony's two beams under the service room (an engineer sizes them all) | 0.35–0.7 | assumed |
+| Partitions and doors for the two lobbies, the master bedroom's entry and the projector room: about 55 running ft of 6" brick wall, three flush doors, a wide opening | 0.4–0.65 | assumed |
 | Outside steps in front of the portico: black granite treads, a steel handrail at each end, a granite apron at the foot | 0.2–0.4 | assumed |
 | Balcony over the portico, roofed by the service room: RCC slab, a pillar at its north front corner, deck tiles, a 4' parapet (192 sq.ft × ₹1,400–1,800) | 2.7–3.5 | assumed |
 | Balcony planter box and its drip | 0.1–0.2 | assumed |
@@ -86,13 +86,13 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate) | 0.25–0.45 | assumed |
 | uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows | 0.5–1 | assumed |
 | A teak main door and frame, over the house rate's ordinary door (flush doors inside are in the house rate) | 0.3–0.9 | assumed |
-| Master bath upgrade: bathtub, glass shower screen, vanity with two basins, better fittings | 1.2–2.2 | assumed |
-| Elder care in the one ground-floor bath: a 3' door that opens out with no threshold, a level shower with a linear drain, a fold-down seat, five steel grab bars, anti-skid tiles, a comfort-height WC, lever taps, a night light and a wireless call bell | 0.2–0.4 | assumed |
+| Master bath upgrade: bathtub, a rain shower behind a frameless glass screen with a linear drain, a vanity with two basins and mirrors, better fittings | 1.25–2.3 | assumed |
+| Elder care in the one ground-floor bath: a 3' door that opens out with no threshold, a level shower with a linear drain and a curtain track, a fold-down seat, five steel grab bars, anti-skid tiles, a comfort-height WC, lever taps, a night light and a wireless call bell | 0.2–0.4 | assumed |
 | Side veranda: red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (170 sq.ft × ₹700–900; no RCC canopy or pillars) | 1.2–1.5 | assumed |
 | Steel roof over the side veranda and the kitchen yard as one: galvanised steel pipe posts and purlins, colour-coated steel sheet with an insulated underlay against the heat (266 sq.ft × ₹250–400) | 0.7–1.1 | assumed |
 | Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest | 0.15–0.3 | assumed |
 | Kitchen utility yard: yard wall, jali screen, dish sink, cleaning trough, gas cage, grinding stone, wet floor (its roof is the veranda's steel roof) | 1–1.55 | assumed |
-| RCC lofts in every room, about 148 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.5–2.4 | assumed |
+| RCC lofts in every room, about 137 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.4–2.2 | assumed |
 | UPS room under the stair, built like a bunker: 6" RCC walls and roof in the stair's well (about 6' × 4' × 7'-6"), a steel fire door, a vent to the hall, a smoke detector, a raised floor for the battery | 0.6–1 | assumed |
 | RCC sunshades (chajjas) over six windows, each carrying an AC outdoor unit, with anchor bolts and a drain for the condensate | 0.18–0.36 | assumed |
 | Terrace safety: the parapets raised from 3'-6" to 4' all round the terrace and the balcony | 0.1–0.2 | assumed |
@@ -102,7 +102,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks | 1.25–2 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **78.3–103.3** | |
+| **Subtotal** | **78.3–103.1** | |
 
 ## The house's services
 
@@ -115,11 +115,11 @@ What the house needs beyond the house rate, from services.js.
 | Rooftop solar, 5 kW: nine panels in three rows on the stair room and service room roof, the mounting frames, a hybrid inverter, a 5 kWh lithium battery, the net meter (before any PM Surya Ghar subsidy; check eligibility) | 3.8–5.5 | assumed |
 | Three-phase supply: the TNEB upgrade, a bigger service cable, the 4-pole away isolator | 0.3–0.6 | assumed |
 | Rising main from the sump (71 m with the borewell line, buried) | 0.4–0.7 | assumed |
-| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (123 m with chambers) | 0.3–0.5 | assumed |
+| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (125 m with chambers) | 0.3–0.5 | assumed |
 | Rain-water outlets, four downpipes and the recharge pit | 0.2–0.35 | assumed |
 | 10,000 L underground rain tank on the north lawn (RCC or ferrocement, about 6' × 10' × 6'-6" inside), a first-flush diverter and filter, a manhole and vent, a 0.5 hp pump into the farm branch for the drip lines and the shed tank, an ESP32 level sensor, the overflow to the recharge pit | 1.2–1.8 | assumed |
 | Lightning protection to IS/IEC 62305: six air terminals, copper tape round the front block and the terrace, two down conductors with test joints, two earth pits bonded to the house earth, the panel frames bonded, surge arresters at the DB, the inverter and the farm board | 0.3–0.5 | assumed |
-| House service cable from the gate (56 m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (156 m) | 0.6–1 | assumed |
+| House service cable from the gate (56 m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (151 m) | 0.6–1 | assumed |
 | Biogas line to the kitchen (42 m), water trap, a biogas hob | 0.15–0.25 | assumed |
 | **Subtotal** | **7.8–12** | |
 
@@ -131,20 +131,20 @@ Mid-range brands, bought once the house is built. All figures are my assumptions
 | --- | --- | --- |
 | Modular kitchen for the 15' × 12' kitchen: about 18 running ft of base units (the east counter and a long south return), wall units, a tall unit, quartz top, chimney, 3-burner hob beside the biogas hob | 2.9–4.5 | assumed |
 | Kitchen appliances: double-door fridge, dishwasher, microwave, RO purifier, mixie, wet grinder | 1.4–2.2 | assumed |
-| Six inverter split ACs (four 1.5 t, one 2 t for the living, one 1 t for the projector lounge), copper piping, the outdoor units on the window sunshades | 2.55–3.7 | assumed |
+| Six inverter split ACs (five 1.5 t including the projector room, one 2 t for the living), copper piping, the outdoor units on the window sunshades | 2.6–3.8 | assumed |
 | Two geysers (15 L for the common bath, 25 L for the master bath) | 0.17–0.3 | assumed |
 | Wardrobes: both ground-floor bedrooms and the master walk-in (about 20 running ft) | 2–3.2 | assumed |
 | Beds, mattresses and side tables for three bedrooms | 1.2–2 | assumed |
 | Sofas, dining table and chairs, coffee tables, two desks and chairs, bookshelves, armchairs, the window seat cushions, the balcony set | 2–3.2 | assumed |
 | Two TV units with storage: a console with drawers and shutters under each TV and a cabinet over it (living, master suite) | 0.4–0.7 | assumed |
 | TVs in the living and the master suite, a soundbar | 0.7–1.3 | assumed |
-| Projector lounge: a 4K home projector on a ceiling mount, a 100" fixed-frame screen, a soundbar with two tower speakers, a low console, blackout curtains, dimmers, HDMI and power in the ceiling | 1–2 | assumed |
+| Projector room: a 4K home projector on a ceiling mount, a 100" fixed-frame screen, a soundbar with two tower speakers, a low console, blackout curtains, dimmers, HDMI and power in the ceiling | 1–2 | assumed |
 | Work space: two desktop computers, a two-monitor setup on the second desk, a PS5 with a second controller (prices move fast; check at purchase) | 1.8–2.7 | assumed |
-| Washing machine in the service room, the lounge's kettle and coffee maker | 0.35–0.6 | assumed |
+| Washing machine in the service room, the projector room's kettle and coffee maker | 0.35–0.6 | assumed |
 | Fans, light fittings, curtains and blinds through the house | 1–1.6 | assumed |
 | Smart and safety: four cameras and a recorder, a video door phone, a smart lock, two Wi-Fi points, smoke and gas detectors, an extinguisher | 0.8–1.3 | assumed |
 | Household items: utensils, linen, bins, pooja items, indoor plants | 0.6–1 | assumed |
-| **Subtotal** | **18.9–30.3** | |
+| **Subtotal** | **18.9–30.4** | |
 
 ## The farm
 
