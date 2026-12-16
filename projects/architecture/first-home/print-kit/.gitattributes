@@ -1,0 +1,6 @@
+# Print kit files are small (about 12 MB in all), so they're stored as normal
+# git files here instead of Git LFS, so the kit can be pushed and downloaded
+# straight from GitHub.
+*.stl -filter -diff -merge binary
+*.3mf -filter -diff -merge binary
+*.glb -filter -diff -merge binary

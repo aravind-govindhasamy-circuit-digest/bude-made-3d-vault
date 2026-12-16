@@ -120,6 +120,18 @@ const catalogItems = [
     viewerUrl: 'projects/architecture/salem-dharmapuri-farm-5acres/'
   },
   {
+    id: 'mech-esp32-mini-tank',
+    title: 'ESP32 Mini Battle Tank',
+    category: 'printing',
+    format: 'OPENSCAD / STL / ESP32',
+    polys: 'Printable Kit',
+    date: '2026-12',
+    tags: ['Robotics', 'ESP32-C3', 'OpenSCAD', 'IR Battle', 'Phone Control'],
+    printSpecs: '97 × 86 × 55 mm • PLA / PETG • ~100 g',
+    desc: 'Palm-sized tracked tank with an ESP32-C3 brain: phone joystick over Wi-Fi, two N20 motors, printed track links and an IR gun that counts hits for desk battles. Design only, not yet built.',
+    sceneKey: 'tank'
+  },
+  {
     id: 'cad-enclosure',
     title: 'Parametric Snap-Fit Box',
     category: 'cad',
@@ -534,6 +546,56 @@ function createVillaScene() {
   return group;
 }
 
+// 6. ESP32 Mini Battle Tank (printable assembly preview)
+function createTankScene() {
+  const group = new THREE.Group();
+  const loader = new STLLoader();
+
+  // Simple stand-in while the STL loads
+  const placeholder = new THREE.Mesh(
+    new THREE.BoxGeometry(3.9, 1.4, 3.4),
+    new THREE.MeshStandardMaterial({ color: 0x4d5d2c, roughness: 0.7, metalness: 0.1, wireframe: state.isWireframe })
+  );
+  placeholder.position.y = 0.7;
+  group.add(placeholder);
+
+  loader.load(
+    'projects/mechanical/esp32-mini-tank/stl/tank_assembly_preview.stl',
+    (geometry) => {
+      group.remove(placeholder);
+      geometry.computeVertexNormals();
+      const material = new THREE.MeshStandardMaterial({
+        color: 0x6b7f3a,
+        roughness: 0.55,
+        metalness: 0.15,
+        wireframe: state.isWireframe
+      });
+      const mesh = new THREE.Mesh(geometry, material);
+      mesh.rotation.x = -Math.PI / 2;          // STL is Z-up, the stage is Y-up
+      mesh.scale.set(0.04, 0.04, 0.04);        // ~97 mm long -> ~3.9 units
+
+      const box = new THREE.Box3().setFromObject(mesh);
+      const center = box.getCenter(new THREE.Vector3());
+      mesh.position.x = -center.x;
+      mesh.position.z = -center.z;
+      mesh.position.y = -box.min.y;
+
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      group.add(mesh);
+      updateModelStats(group, { x: 97, y: 55, z: 86 });
+    },
+    undefined,
+    (err) => {
+      console.warn('Tank STL not loaded, showing the stand-in:', err);
+      updateModelStats(group, { x: 97, y: 55, z: 86 });
+    }
+  );
+
+  updateModelStats(group, { x: 97, y: 55, z: 86 });
+  return group;
+}
+
 function updateModelStats(group, manualMm = null) {
   let tris = 0;
   group.traverse((child) => {
@@ -590,6 +652,8 @@ function loadScene(sceneKey) {
     currentObject = createBracketScene();
   } else if (sceneKey === 'villa') {
     currentObject = createVillaScene();
+  } else if (sceneKey === 'tank') {
+    currentObject = createTankScene();
   } else if (sceneKey === 'crystal') {
     currentObject = createCrystalScene();
   } else if (sceneKey === 'nebula') {

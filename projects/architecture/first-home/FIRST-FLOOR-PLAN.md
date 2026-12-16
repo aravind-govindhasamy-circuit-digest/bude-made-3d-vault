@@ -1,5 +1,7 @@
 # First Home: the first-floor master suite, solar and the fit-out
 
+> **Later changes (Dec 16):** the balcony's one door is from the stair hall (no doors from the master bedroom), every AC outdoor unit sits on a window sunshade, a loft in every room, a 4' terrace parapet, a railing round the block roof and a family terrace. See [NEXT-CHANGES.md](NEXT-CHANGES.md); the plan code is the source.
+
 Aravind's ask on 15 Dec 2026: "steps outside of the home, and in 1st floor need a grand master bedroom with all facility
 and with work space, bay window, bathroom with wardrobe inbetween the bedroom and bathroom, water tank, solar and other
 modern utilities and house holdeing items, ac, kitchen and more please."
@@ -201,3 +203,72 @@ please".
   lines.
 - **Budget:** all in ₹128.5–179.5 lakh, ₹141.4–197.5 lakh with a 10% contingency (about ₹0.6–0.8 lakh less: a slightly
   smaller service room and no pergola). Not checked in a real browser.
+
+## 13. Beams, a wider landing, bedroom lobbies, a projector lounge, two desks (16 Dec 2026, 12:48)
+
+Aravind's notes: the structure and beams didn't feel right, the first-floor stair was too small to reach the terrace,
+the bedrooms on both floors opened straight off the living and the lounge, the work space needs a second desk and
+computer with two monitors and a PS5, and the lounge should never have a TV in the middle of the room: a projector room,
+with the screen on a wall.
+
+- **Structure:** every column now sits on one grid: lines at x = -3, 6.5, 12, 18.5 and 28 feet across lines y = 0, 12,
+  22, 34 and 46 (17 columns), so the first-floor and terrace columns come straight up from the ground. The kitchen wall
+  moved from 11' to 12' to sit on the grid, and the master bath wall upstairs moved to 18.5' to sit on the ground-floor
+  bath wall. Where an upper wall has no wall under it, an RCC beam carries it: the hall beam across the living and
+  dining, two short beams under the lounge and library walls, the portico beam (about 2' deep) and the beams round the
+  terrace block. The beams are drawn in the 3D model. No span is over about 16'. A structural engineer must still size
+  the beams, columns and footings from a soil test.
+- **Stair:** 7, 4 and 7 steps (21 risers of about 6¼"), so each floor's landing is now 3'9" wide, the same as the stair,
+  where it was 1'9". You walk from the top of one flight to the foot of the next on the flat. The UPS room under it is
+  now about 6' × 4'.
+- **Ground-floor privacy:** a 15'6" × 4' bedroom lobby with its own door off the corner of the dining. Bedroom 1, Bedroom
+  2, the common bath and the store open off it; nothing opens off the living. The kitchen is 1' wider (15' × 12') and the
+  living 1' shorter.
+- **First-floor privacy:** a 4' × 12' lobby off the stair landing. The master bedroom, the projector lounge and the
+  library open off it; the bedroom no longer opens off the lounge.
+- **Projector lounge (11' × 12'):** the screen (a 16:9 pull-down) with a soundbar, two tower speakers and a console
+  under it on the south wall, the projector on the ceiling about 8' back, a three-seat sofa facing it, blackout curtains,
+  a dimmer, its own 1 t AC on a chajja. No TV unit, no fan. The tea counter stays.
+- **Library (15' × 10'):** split off the old lounge: three bookshelves, a reading chair, a lamp, a rug.
+- **Work space (15' × 12'):** the first desk under the west window with its computer, and a second desk on the east
+  wall with a computer, two monitors and a PS5 with its controller. A data point and sockets at each desk.
+- **Budget:** all in ₹141.1–200.9 lakh, ₹155.2–221 lakh with a 10% contingency (+₹3.5–6.1 lakh: the beams, the lobby
+  walls and doors, the projector room, the computers and PS5, one more AC). Not checked in a real browser.
+
+## 14. One open projector room, a private entry to the master bedroom, the baths redone (16 Dec 2026, 13:18)
+
+Aravind's notes: no wall between the lounge and the library, one projector room, since both sit empty most of the time;
+the master bedroom still felt directly reachable and its door placement didn't feel right; the bathrooms looked "just
+placed" and should be laid out for day-to-day use.
+
+- **Projector room:** the lounge and the library are one open L-shaped room (about 15' × 10' plus 11' × 12'). The
+  screen with the console, soundbar and speakers is on the work space wall, the projector on the ceiling about 8' back,
+  the sofa facing the screen. Past the sofa is the library end: bookshelves on the stair-hall wall, a reading chair, a
+  lamp and the tea counter under the south window. Blackout curtains on both south windows, one 1.5 t AC. Its one door
+  is off the lobby (the arch became a door, the second door went).
+- **Master bedroom entry:** the bedroom door is now at the far end of the lobby, away from the stair door and on the
+  other wall from the projector room's door. It opens into a small 4' × 4'-6" entry with a console, and you turn left
+  through a wide opening into the bedroom, so the bed is never in view from the lobby. Two small beams carry the entry's
+  walls.
+- **Baths:** both now follow one line on the same wet wall, dry to wet from the door: basin, then WC, then the wet zone
+  under the window. The master bath's WC and vanity sit exactly over the common bath's, so every pipe drops straight to
+  one stack. Master bath: its door moved to the dry end; double vanity with mirrors, WC, then a frameless glass screen,
+  a rain shower and the tub, a linear drain at the screen. Common bath: door moved clear of the basin, still opening out
+  with no step; basin, WC, then the level shower with no curb or glass, a curtain on a track, the fold-down seat and five
+  grab bars.
+- **Budget:** all in ₹141.1–200.8 lakh, ₹155.2–220.9 lakh with a 10% contingency (about the same as section 13: one less
+  wall, a bigger AC, the entry's walls, a glass screen). Not checked in a real browser.
+
+## 15. No first-floor lobby; the master bedroom door at the end (16 Dec 2026, 13:32)
+
+Aravind's note: remove the first-floor lobby and the small entry, and move the master bedroom door to the end, by the
+work room, as before.
+
+- **Gone:** the lobby and the bedroom's entry, with their walls, doors and the three beams under them.
+- **Projector room:** now one 15' × 22' room, entered straight from the stair hall's landing. The screen stays on the
+  work space wall, the library end with the shelves, the reading chair and the tea counter by the stair-hall wall.
+- **Master bedroom door:** at the far end of the projector room, in the corner beside the work space door, about 20'
+  from the stair door. The bed moved 1' along the wall to clear it; it still has its head to the south wall.
+- **Kept:** the ground-floor bedroom lobby, and both baths as redone in section 14.
+- **Budget:** all in ₹140.7–200.3 lakh, ₹154.8–220.3 lakh with a 10% contingency (fewer partition walls and beams).
+  Not checked in a real browser.
