@@ -325,14 +325,14 @@ function buildWiring() {
       { kind: 'light', fitting: 'downlight', room: 'dining', level: 0, x: 26.8, y: 14, h: FFL + 7 },
       { kind: 'light', fitting: 'porch', room: 'kitchen_yard', level: 0, x: -12.35, y: 27.5, h: 8.6 },
       { kind: 'light', fitting: 'porch', room: 'laundry_court', level: 0, x: 13, y: -2.6, h: 9.4 }], { always: true });
-  circuit('L4', 'light', 'light', 'Lights and fans, first floor: the master suite, window seat, walk-in, master bath (with its exhaust fan), work space, lobby, the bedroom entry, the projector room on a dimmer, balcony',
-    [...lightsIn(['master_suite', 'bay', 'walkin', 'suite_bath', 'study', 'suite_lobby', 'suite_foyer', 'lounge', 'balcony']), { kind: 'exhaust', room: 'suite_bath', level: 1, x: 16, y: 0.5, h: CEIL1 - 0.6 }]);
+  circuit('L4', 'light', 'light', 'Lights and fans, first floor: the master suite, window seat, walk-in, master bath (with its exhaust fan), work space, the projector room on a dimmer, balcony',
+    [...lightsIn(['master_suite', 'bay', 'walkin', 'suite_bath', 'study', 'lounge', 'balcony']), { kind: 'exhaust', room: 'suite_bath', level: 1, x: 16, y: 0.5, h: CEIL1 - 0.6 }]);
   circuit('S1', 's6', 's6', '6 A sockets: living, pooja, dining, bedrooms (two by each bed, a TV point)',
     [...sock('living', 's6', [[12.4, 28], [12.4, 31], [27.6, 23]]), ...sock('pooja', 's6', [[24.4, 30.5, FFL + 4]]), ...sock('dining', 's6', [[27.6, 13.5]]),
       ...sock('master_bed', 's6', [[-2.5, 3], [-2.5, 9], [11.6, 6, FFL + 4]]), ...sock('bed2', 's6', [[27.6, 3], [27.6, 10], [18.9, 6, FFL + 4]])]);
   const sock1 = (id, kind, list) => list.map(([x, y, h = A.s6H]) => ({ kind, room: id, level: 1, x, y, h: L1F + h }));
   circuit('S5', 's6', 's6', '6 A sockets, first floor: both sides of the bed, the TV wall, both desks (the computers, the monitors, the PS5), the walk-in mirror, the projector and the screen console, the balcony',
-    [...sock1('master_suite', 's6', [[12.4, 13.6], [12.4, 21.4], [27.6, 17.75, 4]]), ...sock1('study', 's6', [[4.5, 0.4, 2.6], [7.5, 0.4, 2.6], [10.6, 0.4, 2.6], [11.6, 3.4, 2.6], [11.6, 7.0, 2.6]]),
+    [...sock1('master_suite', 's6', [[12.4, 15.3], [12.4, 22.3], [27.6, 17.75, 4]]), ...sock1('study', 's6', [[4.5, 0.4, 2.6], [7.5, 0.4, 2.6], [10.6, 0.4, 2.6], [11.6, 3.4, 2.6], [11.6, 7.0, 2.6]]),
       ...sock1('walkin', 's6', [[21.2, 11.6, 3.5]]), ...sock1('lounge', 's6', [[2.5, 12.6, 1.2], [5.1, 12.6, 1.2], [2.5, 21.4, 9.6]]), ...sock1('balcony', 's6', [[16, 34.4, 1.5]])]);
   circuit('S6', 's16', 'power', 'Projector room tea counter (kettle, coffee maker) and the master bath\'s hair-dryer socket', [...sock1('lounge', 's16', [[-2.6, 29.8, 3.9]]), ...sock1('suite_bath', 's16', [[14.6, 11.6, 4.2]])]);
   circuit('S7', 's16', 'power', 'Kitchen appliances: the dishwasher and the microwave', [...sock('kitchen', 's16', [[4.2, 34.1, FFL + 1], [7, 34.1, FFL + 4.8]])]);

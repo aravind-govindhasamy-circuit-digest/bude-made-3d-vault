@@ -1,5 +1,10 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 5 (Dec 16, built)
+
+His note: no first-floor lobby or bedroom entry; the master bedroom door at the end of the projector room, beside the work
+room door. Section 15 of FIRST-FLOOR-PLAN.md. All in ₹140.7–200.3 lakh (₹154.8–220.3 lakh with 10%).
+
 ## Round 4 (Dec 16, built)
 
 His notes on round 3: the lounge and the library as one open projector room; a private entry for the master bedroom; the

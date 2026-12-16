@@ -6,24 +6,24 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹87.6–118.1 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹87.2–117.6 lakh.
 - **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹18.9–30.4 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹8.5–13.2 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹15.9–25.5 lakh.
-- **All of it:** ₹141.1–200.8 lakh, or ₹155.2–220.9 lakh with a 10% contingency.
+- **All of it:** ₹140.7–200.3 lakh, or ₹154.8–220.3 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 78.3–103.1 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 77.9–102.6 |
 | The house's services | 7.8–12 |
 | Fitting out the house | 18.9–30.4 |
 | The farm | 8.5–13.2 |
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| **All in** | **141.1–200.8** |
-| **With 10% contingency** | **155.2–220.9** |
+| **All in** | **140.7–200.3** |
+| **With 10% contingency** | **154.8–220.3** |
 
 ## What the farm earns (estimates)
 
@@ -66,7 +66,7 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 
 ## The house, with its portico, side veranda, kitchen yard and laundry court
 
-Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the lobby, the projector room with its library end) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,480 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
+Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the projector room with its library end) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,480 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
@@ -74,8 +74,8 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Sit-out under the RCC canopy (80 sq.ft × ₹1,400–1,800) | 1.1–1.4 | assumed |
 | Portico: one corner pillar and a deep RCC beam (about 2') across the open front that carry the balcony and the service room above, no filler pillars, stone floor, three steps the full 18' width (112 sq.ft × ₹1,400–1,800) | 1.6–2 | assumed |
 | The deeper portico beam and its extra steel, for the 15' span with no middle pillars (an engineer sizes it) | 0.1–0.2 | assumed |
-| RCC frame on one column grid (17 columns, no span over 16'): the beams that show, over what the house rate assumes: the 16' hall beam between the living and the dining, the master bedroom's roof beam over it, the beams under the first-floor walls over the bedroom lobby and the kitchen, two small beams under the master bedroom's entry, the balcony's two beams under the service room (an engineer sizes them all) | 0.35–0.7 | assumed |
-| Partitions and doors for the two lobbies, the master bedroom's entry and the projector room: about 55 running ft of 6" brick wall, three flush doors, a wide opening | 0.4–0.65 | assumed |
+| RCC frame on one column grid (17 columns, no span over 16'): the beams that show, over what the house rate assumes: the 16' hall beam between the living and the dining, the master bedroom's roof beam over it, the beam under the master bedroom's wall over the bedroom lobby, the balcony's two beams under the service room (an engineer sizes them all) | 0.3–0.6 | assumed |
+| Partitions and doors for the bedroom lobby downstairs: about 20 running ft of 6" brick wall, two flush doors | 0.2–0.35 | assumed |
 | Outside steps in front of the portico: black granite treads, a steel handrail at each end, a granite apron at the foot | 0.2–0.4 | assumed |
 | Balcony over the portico, roofed by the service room: RCC slab, a pillar at its north front corner, deck tiles, a 4' parapet (192 sq.ft × ₹1,400–1,800) | 2.7–3.5 | assumed |
 | Balcony planter box and its drip | 0.1–0.2 | assumed |
@@ -92,7 +92,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Steel roof over the side veranda and the kitchen yard as one: galvanised steel pipe posts and purlins, colour-coated steel sheet with an insulated underlay against the heat (266 sq.ft × ₹250–400) | 0.7–1.1 | assumed |
 | Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest | 0.15–0.3 | assumed |
 | Kitchen utility yard: yard wall, jali screen, dish sink, cleaning trough, gas cage, grinding stone, wet floor (its roof is the veranda's steel roof) | 1–1.55 | assumed |
-| RCC lofts in every room, about 137 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.4–2.2 | assumed |
+| RCC lofts in every room, about 134 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.3–2.1 | assumed |
 | UPS room under the stair, built like a bunker: 6" RCC walls and roof in the stair's well (about 6' × 4' × 7'-6"), a steel fire door, a vent to the hall, a smoke detector, a raised floor for the battery | 0.6–1 | assumed |
 | RCC sunshades (chajjas) over six windows, each carrying an AC outdoor unit, with anchor bolts and a drain for the condensate | 0.18–0.36 | assumed |
 | Terrace safety: the parapets raised from 3'-6" to 4' all round the terrace and the balcony | 0.1–0.2 | assumed |
@@ -102,7 +102,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks | 1.25–2 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **78.3–103.1** | |
+| **Subtotal** | **77.9–102.6** | |
 
 ## The house's services
 

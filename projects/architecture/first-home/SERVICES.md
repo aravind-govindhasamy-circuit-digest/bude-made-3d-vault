@@ -18,7 +18,7 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 | L1 | Lights and fans: living, pooja, dining, kitchen, store room, pantry, sit-out, portico, side veranda | 13 | 0.78 kW | 1.5 mm² | 10 A |
 | L2 | Lights and fans: both bedrooms, the bedroom lobby and the common bath, its exhaust fan and night light | 10 | 0.60 kW | 1.5 mm² | 10 A |
 | L3 | Kept on when away: a night lamp in the dining, the stair hall (its foot and every landing), the terrace, the stair room and service room, the yard and laundry lights | 14 | 0.84 kW | 1.5 mm² | 10 A |
-| L4 | Lights and fans, first floor: the master suite, window seat, walk-in, master bath (with its exhaust fan), work space, lobby, the bedroom entry, the projector room on a dimmer, balcony | 20 | 1.20 kW | 1.5 mm² | 10 A |
+| L4 | Lights and fans, first floor: the master suite, window seat, walk-in, master bath (with its exhaust fan), work space, the projector room on a dimmer, balcony | 17 | 1.02 kW | 1.5 mm² | 10 A |
 | S1 | 6 A sockets: living, pooja, dining, bedrooms (two by each bed, a TV point) | 11 | 1.10 kW | 2.5 mm² | 16 A |
 | S5 | 6 A sockets, first floor: both sides of the bed, the TV wall, both desks (the computers, the monitors, the PS5), the walk-in mirror, the projector and the screen console, the balcony | 13 | 1.30 kW | 2.5 mm² | 16 A |
 | S6 | Projector room tea counter (kettle, coffee maker) and the master bath's hair-dryer socket | 2 | 2.00 kW | 4 mm² | 20 A |
@@ -33,7 +33,7 @@ A coordinated layout for planning and costing, not a stamped drawing: the electr
 | A3 | 1.5 t inverter split ACs, the master suite and the work space | 2 | 3.00 kW | 4 mm² | 20 A |
 | A4 | 1.5 t inverter split AC, the projector room (the lounge and the library in one) | 1 | 1.50 kW | 4 mm² | 20 A |
 
-House: connected about 28.0 kW (the six ACs and two geysers fitted), about 16.8 kW after diversity.
+House: connected about 27.8 kW (the six ACs and two geysers fitted), about 16.7 kW after diversity.
 
 ## Farm circuits (farm board in the gate building's utility room)
 
@@ -49,7 +49,7 @@ House: connected about 28.0 kW (the six ACs and two geysers fitted), about 16.8 
 | F8 | Farm controller: the ESP32 box and its UPS, the utility-room relay node, the coop door, the cow shed fan and misting pump, the drip valve box, two shed cameras | 8 | 0.80 kW | 2.5 mm² | 16 A |
 
 Farm: connected about 6.3 kW, about 3.8 kW after diversity.
-In all 62 light points, 12 fan points, 39 6 A and 11 16 A sockets, two earth pits.
+In all 61 light points, 10 fan points, 39 6 A and 11 16 A sockets, two earth pits.
 
 ## Wet fittings
 
@@ -106,7 +106,7 @@ In all 62 light points, 12 fan points, 39 6 A and 11 16 A sockets, two earth pit
 | Biogas line to the kitchen hob | 15 mm | 42 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 18 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1253 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1203 |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 346 |
 | 16 A power, kitchen and washer, 4 mm² | 4 mm² | 375 |
 | 16 A power, kitchen and washer, 4 mm² | 2.5 mm² | 426 |

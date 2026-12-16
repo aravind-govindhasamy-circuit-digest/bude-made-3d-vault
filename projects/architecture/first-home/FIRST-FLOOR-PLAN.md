@@ -258,3 +258,17 @@ placed" and should be laid out for day-to-day use.
   grab bars.
 - **Budget:** all in ₹141.1–200.8 lakh, ₹155.2–220.9 lakh with a 10% contingency (about the same as section 13: one less
   wall, a bigger AC, the entry's walls, a glass screen). Not checked in a real browser.
+
+## 15. No first-floor lobby; the master bedroom door at the end (16 Dec 2026, 13:32)
+
+Aravind's note: remove the first-floor lobby and the small entry, and move the master bedroom door to the end, by the
+work room, as before.
+
+- **Gone:** the lobby and the bedroom's entry, with their walls, doors and the three beams under them.
+- **Projector room:** now one 15' × 22' room, entered straight from the stair hall's landing. The screen stays on the
+  work space wall, the library end with the shelves, the reading chair and the tea counter by the stair-hall wall.
+- **Master bedroom door:** at the far end of the projector room, in the corner beside the work space door, about 20'
+  from the stair door. The bed moved 1' along the wall to clear it; it still has its head to the south wall.
+- **Kept:** the ground-floor bedroom lobby, and both baths as redone in section 14.
+- **Budget:** all in ₹140.7–200.3 lakh, ₹154.8–220.3 lakh with a 10% contingency (fewer partition walls and beams).
+  Not checked in a real browser.
