@@ -1,6 +1,7 @@
 # ESP32-S3-BOX Battle Tank: plan
 
-Status: **plan only.** Nothing is built, printed or flashed yet. The older
+Status: **milestone 1 firmware written** ([firmware/box_tank](firmware/box_tank/), drive only,
+compiles, not run on hardware). Bench steps: [BENCH-TEST.md](BENCH-TEST.md). Nothing printed. The older
 [ESP32 Mini Battle Tank](../esp32-mini-tank/) (ESP32-C3 SuperMini) stays as it
 is; this is a separate, bigger tank built around the ESP32-S3-BOX-3, the same
 board as the [S3-BOX 6WD rover](../esp32-s3-box-6wd-car/).
@@ -78,12 +79,12 @@ What that means for us:
 | Brain | ESP32-S3-BOX-3 on the plain DOCK | It has the pin headers. The SENSOR dock has no free header, and its radar takes GPIO 21 |
 | Motors | 2x N20 metal gear, 6 V, about 150 to 200 RPM | The tank is heavier than the mini, so it needs more torque and less speed. One motor per track |
 | Driver | TB6612FNG | Same as the rover, so it's the same wiring habit. 1.2 A continuous per channel (rover README), with one N20 per channel |
-| Power | Mi Power Bank 5 V, like the rover (**to confirm**) | One battery feeds the BOX, motors, IR and lamps. You already have the parts and know it works. Option B is below |
+| Power | Your power bank, 5 V, like the rover (decided) | One battery feeds the BOX, motors, IR and lamps. You already have the parts and know it works. Option B is below |
 | IR | 940 nm LED through an S8050 transistor, plus a TSOP38238 receiver | Same shot code as the mini tank |
 | Lamps | 2 to 3 WS2812B on one data pin | Life and hit lights. Same part and pin as the rover's headlights |
 | Control | Phone web page from the BOX's own Wi-Fi | Same idea as both earlier projects. No remote hardware |
 
-**Power option B:** two 18650 cells (2S, 7.4 V) with a 2S BMS, a 5 V 3 A buck
+**Power option B (not chosen; kept for later):** two 18650 cells (2S, 7.4 V) with a 2S BMS, a 5 V 3 A buck
 to the DOCK USB-C, and motors on 7.4 V through the TB6612 (VM up to 13.5 V).
 That's faster and lets the firmware read the battery. It's more parts, and it
 needs 12 V-class N20s or care with the 6 V ones.
@@ -119,7 +120,7 @@ needed for a second BOX tank.
 
 | Part | Qty | ₹ (est) | Notes |
 |---|---|---|---|
-| ESP32-S3-BOX-3 with DOCK | 1 | check price | You have one; it moves between the rover and the tank, or buy a second |
+| ESP32-S3-BOX-3 with DOCK | 1 | have | Yours |
 | N20 6 V metal gear motor, 150 to 200 RPM, 3 mm D shaft | 2 | 300 to 500 | |
 | TB6612FNG module | 1 | 100 to 200 | |
 | Mi Power Bank 10000 mAh (or the one you have) | 1 | have | Option A |
@@ -202,9 +203,58 @@ The same IR code means a BOX tank and a mini tank can fight.
 - **Not tested:** nothing here has run on hardware. The plan is checked only
   against Espressif's published pin list.
 
-## To decide (only you)
+## Camera: your ESP32-P4 camera board
 
-1. **Power:** Mi power bank like the rover (my default), or a 2S 18650 pack?
-2. **One BOX-3:** do you move one BOX-3 between the rover and the tank, or buy a second?
-3. **Camera:** add the rover's XIAO ESP32S3 Sense camera on the turret?
-4. **Turret:** keep it fixed, or rotate it with a servo on GPIO 42?
+You have an ESP32-P4 camera board, so it replaces the rover's XIAO.
+
+What Espressif's [ESP32-P4-EYE user guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-eye/user_guide.html) says:
+- The ESP32-P4 has no radio of its own. Wi-Fi comes from an ESP32-C6-MINI-1U
+  module on the board.
+- 2 MP MIPI-CSI camera with manual focus.
+- 1.54" 240x240 screen.
+- USB-C 5 V power, and an optional Li-ion battery connector (charges over USB).
+- A 2x10 pin header.
+- That page lists the P4-EYE as end of life. Boards with v3.x chips use the
+  ESP32-P4X-EYE guide instead.
+
+Its factory demo records and detects, but Espressif lists no ready-made Wi-Fi
+stream example. So the camera needs its own firmware.
+
+How it links up (milestone 3):
+- The camera joins the tank's Wi-Fi as a client at a fixed IP (192.168.4.200,
+  like the rover's camera) and serves an MJPEG stream.
+- The phone page shows that stream behind the joystick.
+- The BOX only passes the video along. Driving stays on its own small
+  WebSocket, so a slow video frame can't delay a stop.
+- Power: the bank has two USB-A ports, already used by the DOCK and the motor
+  pigtail. So the camera takes 5 V from the pigtail through a USB-C plug, or
+  runs on its own small Li-ion battery.
+
+Risk: P4 Wi-Fi through the C6 and its JPEG encoding take ESP-IDF-level work.
+Arduino's ESP_Video library can capture frames, but streaming has to be written.
+Start at a small frame size (QVGA or VGA) so video doesn't crowd out the
+drive link.
+
+## Milestones
+
+1. **Drive (done in code, needs your bench test):** phone joystick, STOP,
+   speed slider, brake on 300 ms signal loss, soft start.
+   - Code: [firmware/box_tank](firmware/box_tank/).
+   - Test steps: [BENCH-TEST.md](BENCH-TEST.md).
+2. **Battle:** IR shot and hits (same code as the mini tank), plus lives on
+   the BOX screen and sounds on the speaker.
+3. **Camera:** P4 stream on the phone page.
+4. **Extras:** flip stop from the IMU, then voice commands.
+
+The turret is **fixed for now**. A servo on GPIO 42 can come later if you want
+one.
+
+## Decided (Dec 16)
+
+- **Power:** your power bank.
+- **Brain:** the BOX-3 you have.
+- **Camera:** your ESP32-P4 camera board.
+- **Priority:** "the rover must move", so driving comes first.
+
+Still open: which exact P4 camera board it is (P4-EYE, P4X-EYE or another
+maker's), and whether the turret should turn.
