@@ -8,7 +8,17 @@ a play area, and one gate building on the street with the farm shop, a common ba
 
 **Open it in 3D:** [viewer/?plan=first-home](../viewer/?plan=first-home) · the farm plan: [FARM-PLAN.md](FARM-PLAN.md) ·
 the house's brief: [PLAN.md](PLAN.md) · the first floor: [FIRST-FLOOR-PLAN.md](FIRST-FLOOR-PLAN.md) · farm automation and finish options: [MODERN-OPTIONS.md](MODERN-OPTIONS.md) · plumbing, wiring and biogas: [SERVICES.md](SERVICES.md) · budget and farm
-income: [BUDGET.md](BUDGET.md)
+income: [BUDGET.md](BUDGET.md) · **print it:** [print-kit/ASSEMBLY.md](print-kit/ASSEMBLY.md)
+
+## Print kit
+
+The house as 125 small parts at 1:50 that print on an ordinary bed and slot together: slab tiles that lock with tabs,
+flat wall panels with the doors and windows cut through that stand in grooves, pillars in sockets, the two stair
+flights as solid blocks, the tank and the solar rows. Every part fits 100 × 100 × 70 mm. Files in
+[print-kit/](print-kit/): one STL per part in `stl/`, 3MF plates laid out for a 220 mm bed in `plates/`, and
+`first-home-kit.glb`, the assembled kit with every part a named object in metres, for Blender. The assembly sheet
+is [print-kit/ASSEMBLY.md](print-kit/ASSEMBLY.md). `npm run kit:first-home` cuts a new kit from plan.js after any
+change; the fit (0.2 mm) is one setting at the top of `print-kit/build-kit.mjs`.
 
 ## The house
 
@@ -91,6 +101,7 @@ Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is a
 ## To confirm
 
 - The dog's shed in the gate building (read from "do shet").
+- The print kit's fit on a real printer (0.2 mm play; nothing has been printed yet).
 - The rainfall behind the rain tank's yearly figure (about 950 mm assumed).
 - The shop on the street beside the gate.
 - The kitchen yard reached only by the side veranda (no kitchen door).
@@ -104,4 +115,5 @@ main door, the wet walls, the master suite (walk-in between bedroom and bath, th
 solar), the farm's rules (space per animal, sheds 25' from the house and 30' from the
 play area, every septic tank and the biogas plant 15 m from the borewell, the shop on the street, trees' root
 clearance from every plinth, pit and buried pipe), and that SERVICES.md and BUDGET.md are current
-(`npm run services:first-home`, `npm run budget:first-home`).
+(`npm run services:first-home`, `npm run budget:first-home`). It also runs the print kit's check: every part a closed
+solid, inside 100 × 100 × 70 mm, and no two parts overlapping once assembled.

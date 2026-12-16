@@ -1,7 +1,7 @@
 # First Home: next changes (plan, Dec 16)
 
-> **Built (Dec 16):** items 1 to 6 are now in the plan, the 3D model, SERVICES.md and BUDGET.md; the print kit (item 7)
-> follows. What came out differently from this plan:
+> **Built (Dec 16):** items 1 to 6 are now in the plan, the 3D model, SERVICES.md and BUDGET.md, and the print kit
+> (item 7) is in [print-kit/](print-kit/ASSEMBLY.md). What came out differently from this plan:
 > - **Stair hall:** its walls are real 9" outer walls, so the stair inside moved and the hall grew 2' north into the
 >   portico (15' × 12' on centre-lines). The portico, the sit-out, the balcony and the service room are each 2' narrower
 >   (16' wide). Closing it came to ₹2.0–3.0 lakh on its own line, more than the ₹1.7–2.5 lakh planned, because the walls
@@ -10,6 +10,10 @@
 > - **Gate building:** 39' × 12' from just south of the gate; the common bathroom is 5' × 7' with a small store for the
 >   shop behind it; its door has a short ramp. The mango and the sapota moved into the old worker corner to keep their
 >   roots clear of the new building.
+> - **Print kit:** 125 parts, not 60–90: the slabs are cut into 39 tiles so each fits 100 mm with its tabs. Walls stand
+>   in grooves instead of on pegs, because the 6" inner walls are only 3 mm thick at 1:50, too thin for a 3 mm peg; so
+>   there are no L-keys either. The part codes are in the file names and on the assembly drawings, not printed on the
+>   parts. No viewer button yet.
 > - **New total:** all in ₹133.1–186.6 lakh (₹146.4–205.3 lakh with 10%), up ₹4.3–6.1 lakh.
 
 Plan only (as written on Dec 16, before the build). It comes from the owner's answer to
