@@ -35,9 +35,9 @@ const catalogItems = [
     format: '3D BIM / HOME PLAN',
     polys: 'Plan Data',
     date: 'Project 07',
-    tags: ['Architecture', 'Single Storey', 'First Home', 'Farmhouse', 'Vastu'],
-    printSpecs: '952 sq.ft • 2 Bed • Village Farm',
-    desc: 'A small first home on a working village farm: two bedrooms on one floor with a portico, a kitchen yard and a laundry court, a terrace service room, a cow, goats, hens and a dog, fodder, biogas, a worker\'s home and a farm shop.',
+    tags: ['Architecture', 'G+1', 'First Home', 'Farmhouse', 'Vastu'],
+    printSpecs: 'G+1 • 3 Bed • Village Farm',
+    desc: 'A small first home on a working village farm: two bedrooms downstairs and a master suite upstairs, a portico, a kitchen yard and a laundry court, a cow, goats, hens and a dog, fodder, biogas, a worker\'s home and a farm shop.',
     sceneKey: 'villa',
     viewerUrl: 'projects/architecture/viewer/?plan=first-home'
   },
@@ -217,6 +217,16 @@ controls.maxDistance = 30;
 controls.minDistance = 1.0;
 controls.autoRotate = state.isAutoRotate;
 controls.autoRotateSpeed = 1.0;
+
+// The studio sits in a scrolling page: wheel-zoom only after the canvas is clicked,
+// so scrolling past it moves the page instead of zooming the model.
+controls.enableZoom = false;
+renderer.domElement.addEventListener('pointerdown', () => { controls.enableZoom = true; });
+renderer.domElement.addEventListener('pointerleave', () => { controls.enableZoom = false; });
+
+// Skip rendering while the studio is scrolled out of view.
+let studioVisible = true;
+new IntersectionObserver(([entry]) => { studioVisible = entry.isIntersecting; }).observe(container);
 
 // --- Lighting ---
 const ambientLight = new THREE.AmbientLight(moods[0].ambient, 1.8);
@@ -684,6 +694,7 @@ function setupDragAndDrop() {
     window.addEventListener(evtName, (e) => {
       e.preventDefault();
       e.stopPropagation();
+      if (!dropOverlay.classList.contains('active')) container.scrollIntoView({ behavior: 'smooth', block: 'center' });
       dropOverlay.classList.add('active');
     });
   });
@@ -1017,6 +1028,7 @@ const clock = new THREE.Clock();
 
 function animate() {
   requestAnimationFrame(animate);
+  if (!studioVisible) return;
 
   frames++;
   const time = performance.now();
