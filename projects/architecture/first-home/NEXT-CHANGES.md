@@ -1,5 +1,125 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 9 plan: a modern elevation that mixes Kerala, Chettinad and modern (Dec 17, plan only, not built)
+
+The ask: the elevations don't look good; make them more modern and, if possible, mix Kerala, Chettinad and a modern
+home. "Plan first", so nothing in the model changes until he says go. He shared three pictures for direction (a slim
+modern G+1 with a stone strip and a curved white frame, an older villa with hip roofs and a stepped gate, two
+Kerala-modern homes with sloped tiled roofs, box frames, a round window and a pergola). None is copied.
+
+**What stays as it is:** every floor plan and room size, his stair rules (the closed U stair hall at the front, the
+house, the portico and the stair one rectangle, nothing past the kitchen side), the services, the solar block on the
+front terrace roof, the 4' terrace walls, the one portico corner pillar, the steel roof over the south veranda and
+the kitchen yard, the 7' compound wall. Nothing below sticks out of the building: the frames are trims that stand
+6"–9" proud of the wall, the bay window stays inside.
+
+### The mix, in one line
+
+A white modern body with clean box frames, grey stone and wood slats (modern), sloped clay-tile roofs and wooden
+windows on parts of it (Kerala), and a teak door, a turned pillar, Athangudi floors and the thinnai at the entry
+(Chettinad). One idea per facade, so it reads calm, not busy.
+
+### Front (east, what you see from the gate)
+
+The front is 31' wide: the stair hall on the left (15'), the portico with the balcony and the service room over it on
+the right (16'), about 35' to the top of the solar block.
+- **Stair hall as a stone tower:** clad in grey natural stone (Krishnapuram granite strips or slate) from the plinth to
+  the top of the stair room, a tall slim window strip at the landings in place of part of the jali, and a 3' round
+  window at the top landing. Warm wall-washer lights at its foot.
+- **One white frame around the balcony and the service room:** a single deep frame (about 9" proud, 1' thick) with
+  one rounded top corner, wrapping the first-floor balcony and the service room above it. Inside the frame, a
+  wood-look slat ceiling and a slatted back panel by the balcony door.
+- **Balcony front:** either a toughened laminated glass railing on a 1'-6" kerb (more modern) or the 4' solid wall
+  as now (safer with children). His choice.
+- **Portico, Chettinad:** the one corner pillar becomes a turned Chettinad pillar (black granite base and capital,
+  white or teak-look shaft); the sit-out keeps its Athangudi floor and the floor carries to the door threshold; the
+  teak main door gets a black granite surround with a brass edge. Step lights on the portico steps.
+
+### North side (the side you drive past to the car shed)
+
+The living and the master suite.
+- Box frames round the living window and the master bay window (the bay stays inside; only the frame shows), with a
+  terracotta brick-tile panel behind the master frame.
+- **Kerala sloped tile sunshades** (2' deep, clay tiles on a steel frame) over the first-floor windows in place of
+  the flat ones. The two AC units on this side stay on a flat sunshade each, behind a slatted aluminium screen.
+
+### South side (the veranda and thinnai)
+
+The Chettinad side.
+- The thinnai gets Athangudi tops and a granite edge. The veranda's steel pipe posts are painted dark brown, and the
+  plain steel sheets become terracotta tile-profile sheets with a wood-look fascia, so the roof reads like Kerala
+  tiles.
+- First-floor south windows get box frames with vertical slats for the hard south sun.
+
+### Back (west, the laundry court)
+
+Kept plain, because only the family sees it: white with a slim grey band at each floor line, box frames on the two
+largest windows, the downpipes in a recessed channel.
+
+### Roof lines
+
+- Every parapet gets a thin projecting coping (a 2" drip edge) and a hidden warm LED line under it, which gives the
+  modern shadow line at night.
+- **A Kerala pavilion on the family terrace:** the pergola becomes a small gable roof (about 16' × 14') with clay
+  tiles on slim steel posts over the oonjal and the table, its gable end in wood slats and glass. It gives the
+  house the Kerala roof line from the road and the side without losing the terrace.
+- The front block's steel railing becomes black flat bars, and the tank gets a low slatted screen on its street and
+  north sides, kept below the panels so it never shades them.
+- The car shed already has a clay-tile roof and stays as it is.
+
+### Materials and colours (tied to the mixed finish of Dec 15)
+
+- **Body:** lime-white, as picked.
+- **Accents:** charcoal grey (frames' edges, fascias, the gate), natural grey stone (stair tower), teak and wood-look
+  (doors, slats, window frames), terracotta (roof tiles, the brick panel).
+- **Chettinad blue:** either kept inside only (the dado and the doors inside) with none outside, or kept as one thin
+  plinth band outside too. His choice.
+- **Windows:** uPVC as picked, in a wood-grain finish outside to match the Kerala wooden windows (about +₹0.2–0.4 L),
+  or plain white as now. His choice.
+- Athangudi at the sit-out, the pooja and the thinnai tops; red oxide inside, as now.
+
+### Gate and compound wall
+
+- The 7' wall: the bottom 2' faced in random rubble stone on the street face, white plaster above with a grey coping;
+  pillars every 10' or so with a granite cap and a small lamp.
+- **Main gate:** the 16' sliding gate in black steel with vertical flat bars and wood-look aluminium slats set in, a
+  wicket gate for people, the two gate pillars clad in the same stone as the stair tower with lamps on top.
+- The gate building (shop, bath, utility, worker's home) gets the same coping and band. A sloped tiled roof on it
+  is possible but costs about ₹1.6–2.8 L more, so I've left it out.
+
+### Cost (my estimates)
+
+| Item | ₹ lakh |
+|---|---|
+| Stone cladding on the stair tower and the gate pillars (about 700 sq.ft) | 1.05–2.1 |
+| The front frame and the box frames round the windows | 0.8–1.5 |
+| Wood-look slats and panels (about 250 sq.ft) | 0.9–1.5 |
+| Glass railing on the balcony (only if he picks it) | 0.4–0.65 |
+| Kerala tile sunshades over the first-floor windows | 0.55–0.9 |
+| Kerala pavilion on the terrace (net of the pergola it replaces) | 0.9–1.6 |
+| Terracotta tile-profile sheets on the veranda and the kitchen yard roof | 0.15–0.3 |
+| Chettinad pillar finish, the granite door surround | 0.5–1.0 |
+| Parapet copings and facade lighting | 0.4–0.8 |
+| AC screens, the tank screen, the round window | 0.4–0.75 |
+| Stone at the foot of the street wall, pillar caps and lamps, the gate's slats | 0.95–1.75 |
+| Wood-grain window frames (only if he picks them) | 0.2–0.4 |
+| **All of it** | **about 7.2–13.3** |
+
+All in would go from ₹145.5–209 lakh to about ₹152.7–222.3 lakh. **A lighter version** that keeps most of the look:
+the stone tower, the front frame with slats, the tile sunshades, the copings and lights and the gate, for about
+₹3.5–6.5 lakh.
+
+### His choices
+
+1. All of it (about ₹7.2–13.3 L) or the lighter version (about ₹3.5–6.5 L).
+2. The balcony front: a glass railing on a kerb, or the 4' solid wall.
+3. Chettinad blue outside: none, or one plinth band.
+4. Window frames: wood-grain or plain white.
+
+**When built:** the 3D model (the new fittings for the stone, frames, slats, tile sunshades, pavilion and gate), the
+plan's materials, BUDGET.md, check-plan (the frames stay within 9" of the wall, nothing new outside the rectangle),
+README. Not checked in a real browser; an engineer checks the frame and the pavilion's fixings.
+
 ## Round 8: a thanni thotti and a pumpset room by the kinaru (Dec 17, built)
 
 The ask: a small thanni thotti near the kinaru, with a pumpset room. The "no pump room" rule from Dec 16 was about the
