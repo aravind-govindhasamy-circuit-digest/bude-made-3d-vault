@@ -1,5 +1,24 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 13: why the rooms feel small in the walk (Dec 17)
+
+His words after trying the walk: "all rooms feels small and conjested. why".
+
+Scale is true: the figure is 5'6", eyes 5'1", doors 7', and floor to ceiling is 10' clear (8'-9" under the beams).
+
+**The viewer: fixed on main.**
+- The camera sat 7' behind the figure and 1'-2" to the side, with a 60° view. In an 11' to 12' room that put it against the back wall, so the figure filled the middle of the screen and hid the room.
+- Now it widens to 70° (78° in first person). Indoors it comes in to about 4'-5" behind a tighter shoulder, and the figure turns see-through when the camera gets close. Outside it stays at 7'.
+
+**The house: proposals, not built.** Costs are my estimates.
+1. **Inside dado:** every wall, inside and out, has a deep-blue band to 3'. Inside a room it reads as a low, dark belt all round, so the room looks lower and smaller. Keep the blue on the outside plinth, and make the inside walls plain warm white, or put a pale band if he wants one. This saves about ₹10–20k of enamel.
+2. **Lighter floors inside:** red oxide in the living, dining, lobby, bedrooms, store, pantry and the first floor is dark and soaks up light. Use cream or light-grey oxide inside, and keep red on the veranda, sit-out and terrace rooms. That adds about ₹0.2–0.5 L for the paler pigment.
+3. **The dining table:** the 6'-6" × 3'-5" six-seater with chairs is 9' × 6' in a 6'-wide dining. Its south chairs touch the lobby wall, so they can't pull out and nobody can walk behind them. Use a 5'-6" × 3' six-seater with a bench on the wall side, moved north into the hall, to leave a 3' walk. About the same cost, ±₹10k.
+4. **Bedroom 2:** a 6' king bed in a room 8'-11" wide inside. The wardrobe pokes 1'-9" out of the dressing bay, so at the bed's foot there are only about 4" beside it. Use a queen (5' × 6'-6") and set the wardrobe fully inside the bay. That saves about ₹10–20k.
+5. **The living:** 11'-6" × 11'-7" inside is on the small side for the main hall of a home this size; 12' × 15' is more usual. It is open to the dining, so the hall is about 21' × 18' in all. To grow it 3' north the house gets bigger: about ₹1–1.5 L, and the plot's side gap shrinks. Do this only if 1 to 4 aren't enough.
+
+The lofts at 7' in every room (his ask) and the 7' wardrobes also bring the eye down. They stay unless he wants fewer.
+
 ## Round 12: walk through it as a 5'6" person with a gamepad (Dec 17, built)
 
 His ask: walk through like a 5'6" person, an open-world-game feel, driven with a USB gamepad.

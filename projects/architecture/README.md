@@ -25,7 +25,7 @@ Every plan in the viewer has three buttons at the top right:
   run, Y (or View/Back) switches first and third person, Start stops (and Start also begins a walk). Keyboard: W A S D
   or the arrows walk, the mouse looks (click the view to grab it), Shift runs, V switches the view, Esc stops. Walls,
   railings, glass and furniture stop you, doors stand open, the stairs and landings carry you up and down, and the
-  camera pulls in so it never looks through a wall or slab. Press a pad button once after the page loads so the browser
+  camera pulls in so it never looks through a wall or slab (indoors it sits closer, and the figure turns see-through). Press a pad button once after the page loads so the browser
   sees the pad.
 - **3D model:** the house as a `.glb` in metres with its colours and textures, for Blender, Windows 3D Viewer or a
   phone's AR viewer.

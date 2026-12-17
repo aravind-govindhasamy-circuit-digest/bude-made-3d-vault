@@ -1676,7 +1676,7 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
 
-const DOWN = new THREE.Vector3(0, -1, 0);
+const DOWN = new THREE.Vector3(0, -1, 0), UP = new THREE.Vector3(0, 1, 0);
 
 // The walk-through figure: a plain, faceless 5'-6" person (feet at y 0, facing +z, head top at 5.5'), with its legs and
 // arms hung from pivots so walkPose() can swing them. Generic on purpose: grey-blue top, dark trousers, no face.
@@ -1725,6 +1725,20 @@ function walkPose(fig, dt, speed) {
   u.L.el.rotation.x = u.R.el.rotation.x = -(0.15 + 0.25 * k + 0.9 * run);
   u.body.position.y = 2.8 - 0.05 * a + Math.abs(c) * 0.08 * a;             // a little bob, highest as the legs pass
   u.body.rotation.x = 0.03 + 0.16 * run;                                   // lean into a run
+}
+
+// Fade the figure (k 0 hidden … 1 solid), so a camera squeezed in close behind it still shows the room.
+function fadeWalker(fig, k) {
+  k = Math.max(0, Math.min(1, k));
+  fig.visible = k > 0.02;
+  const op = 0.3 + 0.7 * k, see = op < 0.99;
+  if (fig.userData.op === op) return;
+  fig.userData.op = op;
+  fig.traverse(o => {
+    if (!o.isMesh || o.material.opacity === undefined || o.geometry.type === 'CircleGeometry') return;
+    if (o.material.transparent !== see) { o.material.transparent = see; o.material.needsUpdate = true; }
+    o.material.opacity = see ? op : 1;
+  });
 }
 
 // The first connected gamepad (any USB or Bluetooth pad; the standard layout is assumed), and a round stick deadzone.
@@ -3254,7 +3268,7 @@ class Viewer {
     this.walker = {
       view, keys: {}, t: performance.now(), ray: new THREE.Raycaster(), undo: this.hideInk(),
       pos, yaw: Math.atan2(-to.x, -to.z), pitch: -0.12, face: Math.atan2(to.x, to.z), dir: null, speed: 0, anim: 0,
-      first: false, dist: 7, fig, padSeen: byPad, prev: padNow()?.buttons.map(b => b.pressed) ?? [],
+      first: false, dist: 7, near: 0, fig, padSeen: byPad, prev: padNow()?.buttons.map(b => b.pressed) ?? [],
       boxes: this.levels.flatMap(L => L.obstacles.map(b => ({ L, b: b.clone().translate(L.furniture.getWorldPosition(new THREE.Vector3())) }))),
       walls: [this.g.base, ...this.levels.flatMap(L => [L.walls, L.arch, ...L.stairs.children.filter(o => o.userData.wall)])],
       floors: [this.g.base, this.g.site, ...this.levels.flatMap(L => [L.floors, L.stairs])],
@@ -3365,18 +3379,22 @@ class Viewer {
     if (w.dir && w.anim > 0.3) { const da = Math.atan2(w.dir.x, w.dir.z) - w.face; w.face += Math.atan2(Math.sin(da), Math.cos(da)) * Math.min(1, dt * 10); }
     w.fig.position.copy(p); w.fig.rotation.y = w.face;
     walkPose(w.fig, dt, w.anim);
-    // the camera: first person at the eyes, or behind the right shoulder, pulled in by walls and slabs
-    const fov = w.first ? 72 : 60;
+    // the camera: first person at the eyes, or behind the right shoulder, pulled in by walls and slabs. Indoors (a slab
+    // over the head) it comes in closer and tighter to the shoulder, as games do, so the room fills the view, not the figure.
+    const fov = w.first ? 78 : 70;
     if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
     cam.rotation.set(w.pitch, w.yaw, 0, 'YXZ');
-    if (w.first) { cam.position.copy(p).setY(p.y + 5.1); w.fig.visible = false; }
+    if (w.first) { cam.position.copy(p).setY(p.y + 5.1); fadeWalker(w.fig, 0); }
     else {
       const head = p.clone().setY(p.y + 5.3), back = new THREE.Vector3(Math.sin(w.yaw) * Math.cos(w.pitch), -Math.sin(w.pitch), Math.cos(w.yaw) * Math.cos(w.pitch));
-      const hs = cast(head, right, 1.45, w.cams, false), pivot = head.clone().addScaledVector(right, hs ? Math.max(0, hs.distance - 0.3) : 1.15);
-      const hb = cast(pivot, back, 7.3, w.cams, false), dist = hb ? Math.max(0.4, hb.distance - 0.3) : 7;
+      const inside = !!cast(head, UP, 8, w.floors, false);
+      w.near += ((inside ? 1 : 0) - w.near) * Math.min(1, dt * 3);
+      const reach = 7 - 2.6 * w.near, shoulder = 1.15 - 0.4 * w.near;     // 7' back outside, 4'-5" back indoors
+      const hs = cast(head, right, shoulder + 0.3, w.cams, false), pivot = head.clone().addScaledVector(right, hs ? Math.max(0, hs.distance - 0.3) : shoulder);
+      const hb = cast(pivot, back, reach + 0.3, w.cams, false), dist = hb ? Math.max(0.4, hb.distance - 0.3) : reach;
       w.dist += (dist - w.dist) * Math.min(1, dt * (dist < w.dist ? 30 : 4));   // snap in, ease back out
       cam.position.copy(pivot).addScaledVector(back, w.dist);
-      w.fig.visible = w.dist > 1.6;
+      fadeWalker(w.fig, (w.dist - 1.4) / 1.8);                              // see through the figure when the camera is close
     }
     this.dirty = true;
   }
