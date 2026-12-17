@@ -1,5 +1,25 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 12: walk through it as a 5'6" person with a gamepad (Dec 17, built)
+
+His ask: walk through like a 5'6" person, an open-world-game feel, driven with a USB gamepad.
+
+- **The figure:** a plain, faceless 5'6" mannequin (hips 2'10", shoulders about 4'5", eyes about 5'1"), with a
+  walk and a run cycle that follows how fast it really moves, a lean into the run and a soft shadow at its feet.
+- **The camera:** behind the right shoulder, about 7' back; walls and slabs pull it in so it never looks through
+  them. Y on the pad (or V) switches to first person at 5'1" eye height.
+- **The pad:** standard layout (Xbox or PlayStation style). Left stick walks (how far you push sets the pace, up to
+  about 3 mph), right stick turns the camera, hold A, RT or L3 to run (about 8 mph), Start stops. Start also begins
+  a walk from the street.
+- **Keyboard and mouse:** W A S D or arrows, mouse to look, Shift to run, V for the view, Esc to stop.
+- **Collisions:** walls, columns, railings, glass and the plinth stop you at knee and chest height, with shoulder
+  feelers that ease you round door jambs; free-standing furniture stops you by its footprint; doors stand open;
+  steps, stairs and landings carry you up and down.
+- **Checked here:** in a test run without a screen, the figure climbed the stair from the portico gate to the first
+  floor and the terrace and came back down, walked through 48 of 54 doorways both ways (the other six end in a
+  room too full to step into, like the pumpset room, or the test's end point sat inside furniture), and stopped at
+  walls. Not checked in a real browser or with a real gamepad.
+
 ## Round 11: the ground-floor bedrooms and the master bed (Dec 17, built)
 
 The ask, Aravind's words: "Bedroom 2 - extend the looby no need to cut in halfway and use that space to extend the

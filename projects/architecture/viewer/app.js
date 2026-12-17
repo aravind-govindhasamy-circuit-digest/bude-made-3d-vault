@@ -10,7 +10,6 @@
 // =============================================================================
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { PLANS } from './plans.js';
@@ -1679,6 +1678,59 @@ function download(blob, name) {
 
 const DOWN = new THREE.Vector3(0, -1, 0);
 
+// The walk-through figure: a plain, faceless 5'-6" person (feet at y 0, facing +z, head top at 5.5'), with its legs and
+// arms hung from pivots so walkPose() can swing them. Generic on purpose: grey-blue top, dark trousers, no face.
+function makeWalker() {
+  const skin = std(0xc69c74, 0.7), top = std(0x4f6d7a, 0.85), legs = std(0x3b3f4a, 0.9), shoe = std(0x2a2522, 0.8);
+  const cyl = (r0, r1, len, mat, y) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, len, 14), mat); m.position.y = y; return m; };
+  const round = (w, h, d, r, mat, y, z = 0) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), mat); m.position.set(0, y, z); return m; };
+  const g = new THREE.Group(), body = new THREE.Group(), u = { body, phase: 0, amp: 0 };
+  body.position.y = 2.8; g.add(body);                                       // hip height of a 5'-6" person
+  body.add(round(1.05, 0.45, 0.62, 0.15, legs, 0.05));                      // pelvis
+  body.add(round(1.2, 1.45, 0.66, 0.25, top, 0.95));                        // chest, shoulders at about 4'-5"
+  body.add(cyl(0.14, 0.16, 0.3, skin, 1.78));                               // neck
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 14), skin);
+  head.scale.set(0.9, 1.08, 0.95); head.position.y = 2.3; body.add(head);  // eyes about 5'-1", top of head 5'-6"
+  for (const s of [-1, 1]) {
+    const hip = new THREE.Group(), knee = new THREE.Group(), sh = new THREE.Group(), el = new THREE.Group();
+    hip.position.set(s * 0.3, 2.8, 0); g.add(hip);
+    hip.add(cyl(0.2, 0.17, 1.3, legs, -0.65));
+    knee.position.y = -1.3; hip.add(knee);
+    knee.add(cyl(0.16, 0.12, 1.25, legs, -0.625));
+    knee.add(round(0.34, 0.24, 0.85, 0.08, shoe, -1.37, 0.17));            // shoe, toe forward
+    sh.position.set(s * 0.74, 1.58, 0); sh.rotation.z = s * 0.06; body.add(sh);
+    sh.add(cyl(0.13, 0.11, 1.0, top, -0.5));
+    el.position.y = -1.0; sh.add(el);
+    el.add(cyl(0.1, 0.085, 0.9, skin, -0.45));
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), skin); hand.position.y = -0.98; el.add(hand);
+    u[s < 0 ? 'L' : 'R'] = { hip, knee, sh, el };
+  }
+  const blob = new THREE.Mesh(new THREE.CircleGeometry(0.85, 24), basic(0x000000, { transparent: true, opacity: 0.22, depthWrite: false }));
+  blob.rotation.x = -Math.PI / 2; blob.position.y = 0.04; g.add(blob);     // a soft contact shadow, no shadow-map redraws
+  g.traverse(o => { if (o.isMesh) o.castShadow = false; });              // (not userData.keep: hideInk() would hide it)
+  g.userData = u;
+  return g;
+}
+
+// Swing the figure's limbs for a ground speed in ft/s: a walk up to about 4.5, a run towards 12, standing still at 0.
+function walkPose(fig, dt, speed) {
+  const u = fig.userData, k = Math.min(1, speed / 4.5), run = Math.max(0, Math.min(1, (speed - 5) / 6));
+  u.amp += ((speed > 0.3 ? 0.3 + 0.3 * k + 0.35 * run : 0) - u.amp) * Math.min(1, dt * 8);
+  u.phase += dt * Math.PI * speed / (2.2 + 0.15 * speed);                   // one step per half cycle, longer strides when running
+  const s = Math.sin(u.phase), c = Math.cos(u.phase), a = u.amp;
+  u.L.hip.rotation.x = -s * a; u.R.hip.rotation.x = s * a;                 // legs swing opposite each other
+  u.L.knee.rotation.x = 0.05 + Math.max(0, c) * a * 1.5;                  // the knee bends as its leg swings through
+  u.R.knee.rotation.x = 0.05 + Math.max(0, -c) * a * 1.5;
+  u.L.sh.rotation.x = s * a * 0.8; u.R.sh.rotation.x = -s * a * 0.8;       // arms swing against the legs
+  u.L.el.rotation.x = u.R.el.rotation.x = -(0.15 + 0.25 * k + 0.9 * run);
+  u.body.position.y = 2.8 - 0.05 * a + Math.abs(c) * 0.08 * a;             // a little bob, highest as the legs pass
+  u.body.rotation.x = 0.03 + 0.16 * run;                                   // lean into a run
+}
+
+// The first connected gamepad (any USB or Bluetooth pad; the standard layout is assumed), and a round stick deadzone.
+const padNow = () => { const ps = [...(navigator.getGamepads?.() ?? [])].filter(p => p?.connected); return ps.find(p => p.mapping === 'standard') || ps[0] || null; };
+const stick = (x = 0, y = 0) => { const m = Math.hypot(x, y), k = Math.min(1, Math.max(0, (m - 0.15) / 0.8)); return m ? [x / m * k, y / m * k, k] : [0, 0, 0]; };
+
 class Viewer {
   constructor() {
     this.el = document.getElementById('stage');
@@ -2367,13 +2419,22 @@ class Viewer {
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
     const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'thinnai', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout', 'stepRail']), wallArt = new Set(['mural', 'relief']);
+    // walk-through: each free-standing piece's box stops the figure; thin facade dressing, curtains and lines don't
+    const open = new Set(['cladding', 'frontFrame', 'slats', 'slatCeiling', 'curtain', 'dryingLines', 'rug', 'cover', 'acScreen', 'stepLight', 'doorSurround']);
+    L.obstacles = [];
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
       if (f.lift >= WALL_H) g.traverse(m => m.isMesh && CUTS[L.id].push({ m, y0: 0, y1: f.lift, whole: true }));   // on a roof: above any plan cut
       g.position.set(wx(f.x), L.ffl + (f.lift || 0), wz(f.y));
       g.rotation.y = (f.rot || 0) * DEG;
-      (f.lived ? L.household : f.aged ? L.aged : architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture).add(g);
+      const to = f.lived ? L.household : f.aged ? L.aged : architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture;
+      if (to === L.furniture && !open.has(f.t)) {
+        const b = new THREE.Box3().setFromObject(g), z = b.getSize(new THREE.Vector3());
+        // not trees, roofs or anything room-sized, nor thin things on a wall (a doorbell, a frame), but a fence, yes
+        if (!b.isEmpty() && z.y < 9 && z.x * z.z < 120 && (Math.min(z.x, z.z) > 0.4 || f.t === 'fence')) L.obstacles.push(b);
+      }
+      to.add(g);
     }
   }
 
@@ -2894,7 +2955,12 @@ class Viewer {
     });
     dom.addEventListener('dblclick', e => { const id = this.pick(e); if (id) this.focusRoom(id); });
     window.addEventListener('keydown', e => {
-      if (this.walker) { this.walker.keys[e.code] = true; if (e.code === 'Escape') this.stopWalk(); return; }
+      if (this.walker) {
+        this.walker.keys[e.code] = true;
+        if (e.code === 'KeyV' && !e.repeat) this.walker.first = !this.walker.first;
+        if (e.code === 'Escape') this.stopWalk();
+        return;
+      }
       if (e.key === 'Escape') this.select(null);
       if (e.target.closest?.('input, textarea')) return;
       const k = Object.keys(VIEWS)[Number(e.key) - 1];
@@ -2902,8 +2968,16 @@ class Viewer {
       if (KEY_MODE[e.key]) this.setMode(KEY_MODE[e.key]);
     });
     window.addEventListener('keyup', e => { if (this.walker) this.walker.keys[e.code] = false; });
-    this.look = new PointerLockControls(this.persp, dom);
-    this.look.addEventListener('unlock', () => this.stopWalk());     // Esc
+    // walk-through mouse look: the pointer is locked to the view while walking; a gamepad walker keeps going without it
+    document.addEventListener('mousemove', e => {
+      const w = this.walker;
+      if (w && document.pointerLockElement === dom) { w.yaw -= e.movementX * 0.0024; w.pitch -= e.movementY * 0.0024; }
+    });
+    document.addEventListener('pointerlockchange', () => {
+      if (this.walker && document.pointerLockElement !== dom && !this.walker.padSeen) this.stopWalk();   // Esc
+    });
+    dom.addEventListener('click', () => { if (this.walker && document.pointerLockElement !== dom) this.lockPointer(); });
+    window.addEventListener('gamepadconnected', () => { this.hasPad = true; document.getElementById('btn-walk').hidden = false; });
   }
 
   pick(e) {
@@ -3161,29 +3235,51 @@ class Viewer {
     for (const [L, data] of files) download(new Blob([data]), `${META.id}-1to100-${L.short.toLowerCase()}.stl`);
   }
 
-  // Walk at eye height from the street: W A S D or arrows, mouse to look, Shift to run, Esc to stop. Walls,
-  // columns, railings and the plinth stop you; doors stand open; floors, steps and stairs carry you up and down.
-  walk() {
-    const view = this.view, cam = this.persp, eye = 5.25;
+  // Walk through as a 5'-6" person, starting on the street. Third person over the right shoulder, or first person at
+  // 5'-1" eye height (V, or Y / View on a pad). Gamepad (standard layout): left stick walks, right stick looks, hold A,
+  // RT or L3 to run, Start stops (Start also begins a walk). Keyboard: W A S D or arrows, mouse to look, Shift runs,
+  // Esc stops. Walls, columns, railings, glass, the plinth and furniture stop you; doors stand open; floors, steps and
+  // stairs carry you up and down; walls and slabs pull the camera in so it never looks through them.
+  walk(byPad = false) {
+    if (this.walker) return;
+    const view = this.view, cam = this.persp;
     this.select(null);
     this.setView('street', true);                                            // every floor full height
     const [x0, y0, x1, y1] = SITE.frame.whole, c = new THREE.Vector3(wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2));
     const d = new THREE.Vector3(VIEWS.street.dir[0], 0, VIEWS.street.dir[2]).normalize();
     const out = Math.min((x1 - x0) / 2 / Math.abs(d.x), (y1 - y0) / 2 / Math.abs(d.z)) + 6;   // just outside the frame, street side
+    const pos = c.clone().addScaledVector(d, out), to = c.clone().sub(pos);
+    this.scene.updateMatrixWorld();
+    const fig = makeWalker();
     this.walker = {
-      view, eye, keys: {}, t: performance.now(), ray: new THREE.Raycaster(), undo: this.hideInk(),
-      pos: c.clone().addScaledVector(d, out),
+      view, keys: {}, t: performance.now(), ray: new THREE.Raycaster(), undo: this.hideInk(),
+      pos, yaw: Math.atan2(-to.x, -to.z), pitch: -0.12, face: Math.atan2(to.x, to.z), dir: null, speed: 0, anim: 0,
+      first: false, dist: 7, fig, padSeen: byPad, prev: padNow()?.buttons.map(b => b.pressed) ?? [],
+      boxes: this.levels.flatMap(L => L.obstacles.map(b => ({ L, b: b.clone().translate(L.furniture.getWorldPosition(new THREE.Vector3())) }))),
       walls: [this.g.base, ...this.levels.flatMap(L => [L.walls, L.arch, ...L.stairs.children.filter(o => o.userData.wall)])],
       floors: [this.g.base, this.g.site, ...this.levels.flatMap(L => [L.floors, L.stairs])],
     };
+    this.walker.cams = [...this.walker.walls, ...this.walker.floors];
+    this.scene.add(fig);
     this.tween = null;
     this.controls.persp.enabled = false;
-    Object.assign(cam, { near: 0.2, fov: 70, aspect: this.el.clientWidth / this.el.clientHeight });
-    cam.clearViewOffset(); cam.updateProjectionMatrix();
-    cam.position.copy(this.walker.pos).setY(eye); cam.lookAt(c.setY(eye));
+    Object.assign(cam, { near: 0.1, aspect: this.el.clientWidth / this.el.clientHeight });
+    cam.rotation.order = 'YXZ';
+    cam.clearViewOffset();
     document.body.classList.add('walking');
-    document.getElementById('hint').textContent = 'W A S D or arrows to walk · mouse to look · Shift to run · Esc to stop';
-    this.look.lock();
+    this.walkHint();
+    if (!byPad) this.lockPointer();
+    this.walkStep();
+  }
+
+  lockPointer() {
+    try { this.renderer.domElement.requestPointerLock()?.catch?.(() => {}); } catch { /* no pointer lock: keys or a pad still walk */ }
+  }
+
+  walkHint() {
+    document.getElementById('hint').textContent = this.walker?.padSeen
+      ? 'Left stick walk · right stick look · hold A or RT to run · Y first / third person · Start to stop'
+      : 'W A S D walk · mouse look · Shift run · V first / third person · Esc stop · a gamepad works too';
   }
 
   stopWalk() {
@@ -3191,9 +3287,12 @@ class Viewer {
     if (!w) return;
     this.walker = null;
     w.undo();
+    this.scene.remove(w.fig);
+    w.fig.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
     document.body.classList.remove('walking');
-    this.persp.near = 1;
-    if (this.look.isLocked) this.look.unlock();
+    Object.assign(this.persp, { near: 1 });
+    this.persp.rotation.order = 'XYZ';
+    if (document.pointerLockElement) document.exitPointerLock();
     this.setView(w.view, true);
   }
 
@@ -3201,26 +3300,84 @@ class Viewer {
     const w = this.walker, cam = this.persp, now = performance.now(), dt = Math.min(0.1, (now - w.t) / 1000);
     w.t = now;
     const on = (...codes) => codes.some(c => w.keys[c]) ? 1 : 0;
-    const hit = (from, dir, far, targets) => {
+    const cast = (from, dir, far, targets, glass = true) => {
       w.ray.set(from, dir); w.ray.far = far;
-      return w.ray.intersectObjects(targets, true).find(h => shown(h.object) && !h.object.userData.keep && h.object.material !== M.glass);
+      return w.ray.intersectObjects(targets, true).find(h => shown(h.object) && !h.object.userData.keep && !h.object.userData.rug
+        && (glass || h.object.material !== M.glass));
     };
-    const f = cam.getWorldDirection(new THREE.Vector3()).setY(0).normalize();
-    const move = f.clone().multiplyScalar(on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown'))
-      .addScaledVector(new THREE.Vector3(-f.z, 0, f.x), on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'));
-    const knee = w.pos.clone().setY(w.pos.y + 1.2);                         // anything taller than a step stops you
-    if (move.lengthSq()) {
-      move.setLength((on('ShiftLeft', 'ShiftRight') ? 12 : 5) * dt);         // feet per second
-      for (let i = 0; i < 2 && move.lengthSq() > 1e-8; i++) {               // blocked: slide along the wall instead
-        const h = hit(knee, move.clone().normalize(), move.length() + 1, w.walls);
-        if (!h) { w.pos.add(move); break; }
-        const n = h.face.normal.clone().transformDirection(h.object.matrixWorld).setY(0).normalize();
-        move.addScaledVector(n, -move.dot(n));
-      }
+    // input: keys, then the pad's sticks and buttons where they say more
+    let mx = on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'), my = on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown');
+    let run = on('ShiftLeft', 'ShiftRight');
+    const gp = padNow();
+    if (gp) {
+      const btn = i => !!gp.buttons[i]?.pressed, tap = i => btn(i) && !w.prev[i];
+      const [lx, ly, lm] = stick(gp.axes[0], gp.axes[1]), [rx, ry, rm] = stick(gp.axes[2], gp.axes[3]);
+      if (!w.padSeen && (lm || rm || gp.buttons.some(b => b.pressed))) { w.padSeen = true; this.walkHint(); }
+      if (lm > Math.hypot(mx, my) * 0.99) { mx = lx; my = -ly; }
+      w.yaw -= rx * 2.6 * dt; w.pitch -= ry * 1.8 * dt;
+      if (btn(0) || btn(10) || (gp.buttons[7]?.value ?? 0) > 0.3) run = 1;
+      if (tap(3) || tap(8)) w.first = !w.first;
+      const stop = tap(9);
+      w.prev = gp.buttons.map(b => b.pressed);
+      if (stop) { this.stopWalk(); return; }
     }
-    const ground = hit(knee.setX(w.pos.x).setZ(w.pos.z), DOWN, Infinity, w.floors);   // step up 1'-2", drop any height
-    if (ground) w.pos.y += (ground.point.y - w.pos.y) * Math.min(1, dt * 12);
-    cam.position.copy(w.pos).setY(w.pos.y + w.eye);
+    const [lo, hi] = w.first ? [-1.35, 1.35] : [-0.9, 0.55];
+    w.pitch = Math.max(lo, Math.min(hi, w.pitch));
+    // move relative to the camera, easing in and out like a person, not a cursor
+    const fwd = new THREE.Vector3(-Math.sin(w.yaw), 0, -Math.cos(w.yaw)), right = new THREE.Vector3(Math.cos(w.yaw), 0, -Math.sin(w.yaw));
+    const dir = fwd.clone().multiplyScalar(my).addScaledVector(right, mx), push = Math.min(1, dir.length());
+    if (push > 0.01) w.dir = dir.normalize();
+    const want = push > 0.01 ? (run ? 12 : 4.5) * push : 0;                 // a 3 mph walk, an 8 mph run
+    w.speed += (want - w.speed) * Math.min(1, dt * (want > w.speed ? 6 : 9));
+    const from = w.pos.clone(), move = (w.dir ?? fwd).clone().multiplyScalar(w.speed * dt);
+    for (let i = 0; i < 3 && move.lengthSq() > 1e-10; i++) {              // blocked: slide along the wall, or ease into a doorway
+      const len = move.length(), n0 = move.clone().divideScalar(len), side = new THREE.Vector3(-n0.z, 0, n0.x);
+      let best = null, bestS = 0, mid = false;
+      for (const y of [1.2, 3.2]) for (const s of [0, 0.55, -0.55]) {       // knee and chest; the middle and both shoulders
+        const h = cast(w.pos.clone().setY(w.pos.y + y).addScaledVector(side, s), n0, len + (s ? 0.7 : 1), w.walls);
+        if (h && !s) mid = true;
+        if (h && (!best || h.distance < best.distance)) { best = h; bestS = s; }
+      }
+      if (!best) { w.pos.add(move); break; }
+      if (!mid) {                                                           // only a shoulder touches: a door jamb, so step round it
+        const away = side.clone().multiplyScalar(-Math.sign(bestS));
+        if (!cast(w.pos.clone().setY(w.pos.y + 1.2), away, 0.9, w.walls)) { w.pos.addScaledVector(away, len * 0.7).addScaledVector(n0, len * 0.4); break; }
+      }
+      const n = best.face.normal.clone().transformDirection(best.object.matrixWorld).setY(0);
+      if (n.lengthSq() < 1e-6) break;
+      n.normalize();
+      if (n.dot(n0) > 0) n.negate();
+      move.addScaledVector(n, -move.dot(n));
+    }
+    const R = 0.7, feet = w.pos.y, p = w.pos;                               // furniture: step back out of its footprint
+    for (const { L, b } of w.boxes) {
+      if (b.min.y > feet + 3 || b.max.y < feet + 0.45 || !shown(L.furniture)) continue;
+      const x0 = b.min.x - R, x1 = b.max.x + R, z0 = b.min.z - R, z1 = b.max.z + R;
+      if (p.x <= x0 || p.x >= x1 || p.z <= z0 || p.z >= z1) continue;
+      const pen = [p.x - x0, x1 - p.x, p.z - z0, z1 - p.z], i = pen.indexOf(Math.min(...pen));
+      if (i === 0) p.x = x0; else if (i === 1) p.x = x1; else if (i === 2) p.z = z0; else p.z = z1;
+    }
+    const ground = cast(p.clone().setY(feet + 1.2), DOWN, Infinity, w.floors, false);   // step up 1'-2", drop any height
+    if (ground) p.y += (ground.point.y - p.y) * Math.min(1, dt * 12);
+    // the figure: turns toward where it walks and swings its limbs at the speed it really moves
+    const moved = Math.hypot(p.x - from.x, p.z - from.z) / Math.max(dt, 1e-3);
+    w.anim += (moved - w.anim) * Math.min(1, dt * 10);
+    if (w.dir && w.anim > 0.3) { const da = Math.atan2(w.dir.x, w.dir.z) - w.face; w.face += Math.atan2(Math.sin(da), Math.cos(da)) * Math.min(1, dt * 10); }
+    w.fig.position.copy(p); w.fig.rotation.y = w.face;
+    walkPose(w.fig, dt, w.anim);
+    // the camera: first person at the eyes, or behind the right shoulder, pulled in by walls and slabs
+    const fov = w.first ? 72 : 60;
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    cam.rotation.set(w.pitch, w.yaw, 0, 'YXZ');
+    if (w.first) { cam.position.copy(p).setY(p.y + 5.1); w.fig.visible = false; }
+    else {
+      const head = p.clone().setY(p.y + 5.3), back = new THREE.Vector3(Math.sin(w.yaw) * Math.cos(w.pitch), -Math.sin(w.pitch), Math.cos(w.yaw) * Math.cos(w.pitch));
+      const hs = cast(head, right, 1.45, w.cams, false), pivot = head.clone().addScaledVector(right, hs ? Math.max(0, hs.distance - 0.3) : 1.15);
+      const hb = cast(pivot, back, 7.3, w.cams, false), dist = hb ? Math.max(0.4, hb.distance - 0.3) : 7;
+      w.dist += (dist - w.dist) * Math.min(1, dt * (dist < w.dist ? 30 : 4));   // snap in, ease back out
+      cam.position.copy(pivot).addScaledVector(back, w.dist);
+      w.fig.visible = w.dist > 1.6;
+    }
     this.dirty = true;
   }
 
@@ -3255,7 +3412,12 @@ class Viewer {
       this.dirty = true;
     }
     if (this.walker) this.walkStep();
-    else this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].update();   // update() would lookAt its target
+    else if (this.hasPad) {                                                 // Start on a gamepad begins a walk
+      const start = !!padNow()?.buttons[9]?.pressed;
+      if (start && !this.padStart) this.walk(true);
+      this.padStart = start;
+    }
+    if (!this.walker) this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].update();   // update() would lookAt its target
     if (this.pointer && this.needsPick && !this.walker) { this.needsPick = false; this.setHover(this.pick(this.pointer), this.pointer); }
     if (this.dirty) {
       this.dirty = false;
