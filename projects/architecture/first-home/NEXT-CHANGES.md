@@ -105,13 +105,14 @@ largest windows, the downpipes in a recessed channel.
 | Wood-grain window frames (only if he picks them) | 0.2–0.4 |
 | **All of it** | **about 7.2–13.3** |
 
-All in would go from ₹145.5–209 lakh to about ₹152.7–222.3 lakh. **A lighter version** that keeps most of the look:
-the stone tower, the front frame with slats, the tile sunshades, the copings and lights and the gate, for about
-₹3.5–6.5 lakh.
+All in would go from ₹145.5–209 lakh to about ₹152.7–222.3 lakh. **A lighter version** that keeps most of the look from
+the road: the stone tower (0.8–1.6), the front frame alone with its slats (0.8–1.5), the tile sunshades (0.55–0.9),
+the copings and lights (0.4–0.8) and the gate's slats with stone pillars, without the rubble wall (0.5–0.9), for
+about ₹3–5.7 lakh.
 
 ### His choices
 
-1. All of it (about ₹7.2–13.3 L) or the lighter version (about ₹3.5–6.5 L).
+1. All of it (about ₹7.2–13.3 L) or the lighter version (about ₹3–5.7 L).
 2. The balcony front: a glass railing on a kerb, or the 4' solid wall.
 3. Chettinad blue outside: none, or one plinth band.
 4. Window frames: wood-grain or plain white.
