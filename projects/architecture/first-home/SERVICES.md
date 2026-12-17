@@ -22,7 +22,7 @@ Every room's points as drawn in the 3D services view (Wiring). Switch boards sit
 | Side Veranda | Ground | 1 | — | switched from next door | 1 | — | — | — | — |
 | Living | Ground | 2 | 1 | 1 (1) | 7 | 1 | — | AC | 2 |
 | Pooja | Ground | 1 | — | 1 | 1 | — | — | — | — |
-| Dining | Ground | 3 | 1 | 1 (1) | 1 | 1 | — | — | 1 |
+| Dining | Ground | 2 | 1 | 1 (1) | 1 | 1 | — | — | 1 |
 | Bedroom Lobby | Ground | 1 | — | 3 (2) | 1 | — | — | — | — |
 | Kitchen | Ground | 4 | — | 2 | 6 | — | 7 | LED strips under the wall units | 1 |
 | Kitchen Utility Yard | Ground | 1 | — | switched from next door | 1 | — | — | motion light | — |
@@ -32,7 +32,7 @@ Every room's points as drawn in the 3D services view (Wiring). Switch boards sit
 | Pantry | Ground | 1 | — | 1 | — | — | — | — | — |
 | Bedroom 1 | Ground | 2 | 1 | 2 (2) | 3 | 2 | — | AC | 1 |
 | Common Bath | Ground | 2 | — | switched from next door | 1 | — | — | exhaust fan, geyser with a timer | 1 |
-| Bedroom 2 | Ground | 1 | 1 | 2 (2) | 2 | 2 | — | AC | 1 |
+| Bedroom 2 | Ground | 2 | 1 | 2 (2) | 2 | 2 | — | AC | 1 |
 | Master Bedroom | First | 4 | 1 | 2 (2) | 2 | 3 | — | AC | 2 |
 | Window Seat | First | 1 | — | — | — | — | — | — | — |
 | Walk-in Wardrobe | First | 1 | — | 2 | 2 | — | — | — | — |
@@ -84,9 +84,9 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 
 | Circuit | Section | Phase | What it feeds | Points | Load | Cable | MCB |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| L1 | backup | Y | Living, pooja, dining: lights and fans (the hall two-way from both ends); the sit-out and the portico | 9 + 3 boards | 0.5 kW | 1.5 mm² | 10 A |
+| L1 | backup | Y | Living, pooja, dining: lights and fans (the hall two-way from both ends); the sit-out and the portico | 8 + 3 boards | 0.5 kW | 1.5 mm² | 10 A |
 | L2 | backup | Y | Kitchen (and the LED strips under its wall units), pantry, store, the UPS room, the side veranda | 8 + 5 boards | 0.5 kW | 1.5 mm² | 10 A |
-| L5 | backup | Y | Both bedrooms, the bedroom lobby, the common bath (its exhaust fan and night light) | 9 + 7 boards | 0.5 kW | 1.5 mm² | 10 A |
+| L5 | backup | Y | Both bedrooms, the bedroom lobby, the common bath (its exhaust fan and night light) | 10 + 7 boards | 0.6 kW | 1.5 mm² | 10 A |
 | L3 | backup | Y | Kept on when away: a night lamp in the dining, the stair hall (its foot and every landing, two-way), the terrace light, the yard and laundry lights (motion sensing) | 10 + 3 boards | 0.6 kW | 1.5 mm² | 10 A |
 | L4 | backup | Y | First floor: the master suite, window seat, walk-in, master bath (its exhaust fan), the balcony | 10 + 5 boards | 0.6 kW | 1.5 mm² | 10 A |
 | L6 | backup | Y | First floor: the work space, the projector room (on a dimmer, two-way from the door and the screen end) | 7 + 3 boards | 0.4 kW | 1.5 mm² | 10 A |
@@ -230,8 +230,8 @@ In all 68 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits
 | Biogas line to the kitchen hob | 15 mm | 42 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 18 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1646 |
-| 6 A sockets, 2.5 mm² | 2.5 mm² | 780 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1644 |
+| 6 A sockets, 2.5 mm² | 2.5 mm² | 779 |
 | 16 A power, kitchen and washer, 4 mm² | 6 mm² | 21 |
 | 16 A power, kitchen and washer, 4 mm² | 4 mm² | 450 |
 | 16 A power, kitchen and washer, 4 mm² | 2.5 mm² | 426 |

@@ -48,7 +48,9 @@ and `npm test` no longer runs its check or rebuilds it.
   the master bedroom north, the work space south); none on the terrace or on the ground.
 - **Rooms:** living and dining as one hall, pooja in the
   north-east, a fitted modular kitchen in the south-east, bedroom 1 in the south-west, bedroom 2 in the
-  north-west, one common bath between them off the dining, and a store room off the dining between bedroom 1 and the kitchen.
+  north-west, one common bath between them, and a store room between bedroom 1 and the kitchen, all off a bedroom lobby
+  behind its own door. The lobby runs straight on to bedroom 2's door at its end; bedroom 2 takes the dining's old corner
+  as a 6' × 4' dressing bay with a 5'-6" wardrobe, and bedroom 1 has a 6' wardrobe on the bath wall.
 - **Common bath, made for elders:** the only bath on the ground floor (6' × 11'4" inside, off the dining; bedroom 1 no
   longer has its own): a 3' door that opens out with no threshold, a level walk-in shower with a linear drain and no curb
   or glass, a fold-down seat, five grab bars, anti-skid tiles, a comfort-height WC, lever taps, a low night light and a

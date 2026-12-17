@@ -1,5 +1,26 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 11: the ground-floor bedrooms and the master bed (Dec 17, built)
+
+The ask, Aravind's words: "Bedroom 2 - extend the looby no need to cut in halfway and use that space to extend the
+bedroom-2 and add wardrob for both bedrooms, and in master bedroom looks empty and bed is in the way of door please fix
+that to." Built on main:
+- **Bedroom lobby:** it now runs straight on to Bedroom 2's door at its far end, instead of turning into the bedroom
+  halfway along. The dining's old 6' × 4' corner beside that end is Bedroom 2's now, as a dressing bay. The dining keeps
+  its 21'-6" × 6' strip plus the living, and its north window moved 2' east, over the sideboard.
+- **Wardrobes:** Bedroom 1 a 6' one on the bath wall, clear of the door; Bedroom 2 a 5'-6" one in its dressing bay, clear
+  of the door's swing; a loft over each.
+- **Master bedroom (first floor):** the bed moved 2'-6" north, so the door swings and the way to the walk-in wardrobe are
+  clear of the bedside table. Added an upholstered bench at the bed's foot, a Tanjore-style painting over the headboard,
+  a brass uruli, a large plant and curtains on the balcony window; the TV moved to face the bed. The roof beam now
+  crosses over the bed's foot: the false ceiling with cove lights (already in the budget) hides it.
+- **Structure:** a 9'-6" beam on the column line under the walk-in wardrobe's wall, where the ground-floor wall below
+  came out for the dressing bay (an engineer sizes it).
+- **Cost:** +₹1.1–2.0 lakh. All in ₹155.4–226.7 lakh (₹170.9–249.4 lakh with 10%), my estimates.
+- **Stair "stainless steel grills not glass":** not built yet. The stair's rails are already steel and the only glass
+  on the stair is the tall window, so this is waiting on which one Aravind means.
+- Not checked in a real browser.
+
 ## Round 10: one tall glass window up the stair tower (Dec 17, built)
 
 The ask, Aravind's words: "for steps i want a single lenthy glass windows combined all floors." Built on main:

@@ -352,12 +352,12 @@ function buildWiring() {
     L2: [sw('kitchen', 11.62, 22.6, 'kitchen lights, the strips under the wall units'), sw('kitchen', -2.62, 22.9, 'the side veranda and kitchen yard lights', { serves: 'veranda kitchen_yard' }), sw('pantry', 3.8, 21.62, 'pantry light'),
       sw('store', 6.12, 15.9, 'store light'), sw('stairs', 6.0, 38.1, 'UPS room light, outside its steel door')],
     L5: [two('master_bed', 8.3, 11.62, 'by the door: light, fan'), two('master_bed', -2.62, 10.3, 'bedside: the same light and fan, a night lamp', { h: H.bedBoard }),
-      two('bed2', 22.2, 11.62, 'by the door: light, fan'), two('bed2', 18.88, 10.8, 'bedside: the same light and fan, a night lamp', { h: H.bedBoard }),
+      two('bed2', 22.38, 15.3, 'by the door: light, fan'), two('bed2', 18.88, 10.8, 'bedside: the same light and fan, a night lamp', { h: H.bedBoard }),
       two('bed_lobby', 10.6, 15.62, 'lobby light'), two('bed_lobby', 21.6, 15.62, 'lobby light, the far end'),
       sw('bed_lobby', 13.6, 12.38, 'outside the bath: its light, exhaust fan and the geyser with a red indicator', { serves: 'common_bath' })],
     L3: [two('stairs', 11.62, 41.9, 'stair foot: stair lights (two-way and intermediate with the landings)'), two('stair_upper', 11.62, 41.9, 'first-floor landing: stair lights'),
       two('stair_roof', 11.62, 41.9, 'stair top: stair lights')],
-    L4: [two('master_suite', 13.4, 12.38, 'by the door: lights, fan'), two('master_suite', 12.38, 22.6, 'bedside: the same lights and fan, the window-seat light', { h: H.bedBoard }),
+    L4: [two('master_suite', 13.4, 12.38, 'by the door: lights, fan'), two('master_suite', 12.38, 25.1, 'bedside: the same lights and fan, the window-seat light', { h: H.bedBoard }),
       sw('walkin', 25.9, 11.62, 'walk-in light, the mirror light'), sw('walkin', 18.88, 8.6, 'outside the bath: its light, exhaust and the geyser with a red indicator', { serves: 'suite_bath' }),
       sw('stair_upper', 11.62, 37.9, 'the balcony light', { serves: 'balcony' })],
     L6: [sw('study', 8.0, 11.62, 'work-space lights, fan'), two('lounge', 11.62, 32.9, 'by the door: lights, fan; a dimmer for the projector'),
@@ -375,7 +375,7 @@ function buildWiring() {
       { kind: 'light', fitting: 'downlight', room: 'common_bath', level: 0, x: 18.2, y: 7.6, h: FFL + 0.9 }, ...BOARDS_IN.L5], { backup: true });   // the night light; the call bell is a wireless push with its chime plugged in the living hall
   circuit('L3', 'light', 'light', 'Kept on when away: a night lamp in the dining, the stair hall (its foot and every landing, two-way), the terrace light, the yard and laundry lights (motion sensing)',
     [...stairLights, { kind: 'light', fitting: 'porch', room: 'terrace', level: 2, x: 18, y: 22, h: ROOF + 7 },
-      { kind: 'light', fitting: 'downlight', room: 'dining', level: 0, x: 26.8, y: 14, h: FFL + 7 },
+      { kind: 'light', fitting: 'downlight', room: 'dining', level: 0, x: 26, y: 17.5, h: FFL + 7 },
       { kind: 'light', fitting: 'flood', room: 'kitchen_yard', level: 0, x: -12.35, y: 27.5, h: 8.6, motion: true },
       { kind: 'light', fitting: 'flood', room: 'laundry_court', level: 0, x: 13, y: -2.6, h: 9.4, motion: true }, ...BOARDS_IN.L3], { always: true, backup: true });
   circuit('L4', 'light', 'light', 'First floor: the master suite, window seat, walk-in, master bath (its exhaust fan), the balcony',
@@ -391,12 +391,12 @@ function buildWiring() {
     usb('master_bed', -2.62, 2.4, H.bedside, 'bedside, USB-C'), usb('master_bed', -2.62, 9.6, H.bedside, 'bedside, USB-C'),
     usb('bed2', 18.88, 3.0, H.bedside, 'bedside, USB-C'), usb('bed2', 18.88, 10.0, H.bedside, 'bedside, USB-C')], { backup: true });
   circuit('S2', 's6', 's6', 'Ground floor, general: the living lamp, the dining sideboard and its corner, the pooja lamp, the lobby, the store, the stair hall, the UPS room', [
-    s6('living', 23.2, 33.62, H.s6, 'floor lamp, vacuum'), s6('dining', 27.62, 13.5, H.s6, 'dining corner'), usb('dining', 27.62, 20.4, H.counter - 0.9, 'sideboard: hot case, phone charging, USB-C'),
+    s6('living', 23.2, 33.62, H.s6, 'floor lamp, vacuum'), s6('dining', 27.62, 16.5, H.s6, 'dining corner'), usb('dining', 27.62, 20.4, H.counter - 0.9, 'sideboard: hot case, phone charging, USB-C'),
     s6('pooja', 24.38, 31.6, H.dressing, 'pooja lamp'), s6('bed_lobby', 14.2, 15.62, H.s6, 'vacuum, the call bell chime'), s6('store', 6.12, 12.8, H.s6, 'store'),
     s6('stairs', 11.62, 39.0, H.s6, 'stair hall: vacuum'), s6('stairs', 6.0, 40.8, H.s6, 'UPS room: service socket')]);
   circuit('S3', 's6', 's6', 'Both ground-floor bedrooms: the TVs, a dressing socket by each wardrobe, a study socket; the shaver socket in the common bath', [
-    s6('master_bed', 11.62, 6.0, H.tv, 'TV'), s6('master_bed', 11.62, 2.8, H.dressing, 'dressing: hair dryer, iron'), s6('master_bed', 5.0, 11.62, H.s6, 'study table, laptop'),
-    s6('bed2', 27.62, 8.0, H.tv, 'TV'), s6('bed2', 24.2, 11.62, H.dressing, 'dressing: hair dryer, iron'),
+    s6('master_bed', 11.62, 8.4, H.tv, 'TV'), s6('master_bed', 11.62, 7.2, H.dressing, 'beside the wardrobe: hair dryer, iron'), s6('master_bed', 5.0, 11.62, H.s6, 'study table, laptop'),
+    s6('bed2', 27.62, 8.0, H.tv, 'TV'), s6('bed2', 24.5, 15.62, H.dressing, 'dressing bay: hair dryer, iron'),
     s6('common_bath', 12.38, 11.4, H.shaver, 'shaver and toothbrush (IP44, with shutters, beside the mirror, far from the shower)')]);
   circuit('S4', 's6', 's6', 'Outside, weatherproof (IP65): the kitchen yard, the laundry court, the sit-out, the side veranda', [
     { kind: 's6', room: 'kitchen_yard', level: 0, x: -8.6, y: 22.2, h: 3.5, ground: true, what: 'kitchen yard' }, { kind: 's6', room: 'laundry_court', level: 0, x: 7.5, y: -1, h: 3.5, ground: true, what: 'laundry court' },
@@ -406,10 +406,10 @@ function buildWiring() {
     usb('study', 11.62, 2.4, H.desk, 'desk 2: USB-C'), s6('study', 11.62, 4.0, H.desk, 'desk 2: monitors'), s6('study', 11.62, 5.6, H.desk, 'desk 2: computer'), s6('study', 11.62, 7.2, H.desk, 'desk 2: PS5'),
     s6('study', 10.6, 0.38, H.desk, 'printer')], { backup: true });
   circuit('S6', 's6', 's6', 'Backed up, first floor: the master bedsides (USB-C), the projector, the AV console under the screen', [
-    usb('master_suite', 12.38, 15.3, H.bedside, 'bedside, USB-C'), usb('master_suite', 12.38, 21.7, H.bedside, 'bedside, USB-C'),
+    usb('master_suite', 12.38, 17.55, H.bedside, 'bedside, USB-C'), usb('master_suite', 12.38, 24.45, H.bedside, 'bedside, USB-C'),
     s6('lounge', 2.5, 21.4, CEIL1 - L1F - 0.4, 'projector, on the ceiling'), s6('lounge', 1.2, 12.38, H.av, 'AV console: receiver'), s6('lounge', 3.8, 12.38, H.av, 'AV console: streaming box, PS5 when it moves here')], { backup: true });
   circuit('S7', 's6', 's6', 'First floor, general: the master TV wall, the window seat (USB-C), a lamp, the walk-in mirror and iron, the projector room sofa and reading chair, a work-space reading lamp, the balcony, the landing', [
-    s6('master_suite', 27.62, 17.75, H.tv, 'TV'), usb('master_suite', 27.62, 25.2, H.sofa, 'window seat, USB-C'), s6('master_suite', 24.0, 33.62, H.s6, 'floor lamp'),
+    s6('master_suite', 27.62, 21, H.tv, 'TV'), usb('master_suite', 27.62, 25.2, H.sofa, 'window seat, USB-C'), s6('master_suite', 24.0, 33.62, H.s6, 'floor lamp'),
     s6('walkin', 21.2, 11.62, H.dressing - 0.5, 'mirror: hair dryer, straightener'), s6('walkin', 19.0, 0.38, H.dressing - 0.5, 'iron, steamer'),
     usb('lounge', -2.62, 22.6, H.sofa, 'sofa side, USB-C'), s6('lounge', 11.62, 28.6, H.s6, 'reading chair lamp'), s6('study', -2.62, 1.8, H.s6, 'reading chair lamp'),
     s6('balcony', 16, 34.38, H.outdoor, 'balcony (IP65)'), s6('stair_upper', 11.62, 39.0, H.s6, 'landing: vacuum')]);

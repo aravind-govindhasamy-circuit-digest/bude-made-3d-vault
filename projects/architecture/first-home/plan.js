@@ -107,13 +107,13 @@ export const ROOMS = [
     notes: ['North-east corner (Ishanya), off the living room; a granite shelf on the east wall, facing west',
       'A small east window high up for the morning sun'] },
   { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'oxide',
-    rects: [[6.5, 16, 28, 22], [22, 12, 28, 16]], label: [24.5, 17.2],
+    rects: [[6.5, 16, 28, 22]], label: [24.5, 17.2],
     notes: ['The middle of the house, open to the living: no bedroom opens off it any more, they open off a lobby behind a door',
       'Its south-west corner opens into the kitchen through a 3\'-9" wide arch, and the bedroom lobby\'s door is beside it, out of sight of the main door',
       'A six-seat table across the dining and the living under the hall beam, a sideboard; an RCC loft on the lobby wall'] },
   { id: 'bed_lobby', name: 'Bedroom Lobby', level: 0, group: 'Bedrooms', floor: 'oxide',
     rects: [[6.5, 12, 22, 16]], label: [17, 14], labelScale: 0.5, labelW: 5,
-    notes: ['A 3\'-6" clear lobby behind its own door, so the bedrooms and the bath never open onto the living or the dining: Bedroom 1, the common bath, Bedroom 2 and the store room open off it',
+    notes: ['A 3\'-6" clear lobby behind its own door, so the bedrooms and the bath never open onto the living or the dining: Bedroom 1, the common bath and the store room open off its sides, and it runs straight on to Bedroom 2\'s door at its far end',
       'Its door is in the dining\'s quiet corner by the kitchen arch, out of sight of the main door; a low night light along the floor for the walk to the bath',
       'An RCC loft along the bedroom wall over the doors'] },
   { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'tile',
@@ -154,7 +154,7 @@ export const ROOMS = [
   { id: 'master_bed', name: 'Bedroom 1', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'oxide',
     rects: [[-3, 0, 12, 12]], label: [4.5, 6.6],
     notes: ['South-west (Nairutya, Vastu): head to the south wall; the master suite is upstairs now, so this is the ground-floor bedroom',
-      'Windows west and south behind grills and mesh; a queen bed, a wardrobe, an RCC loft over the door wall',
+      'Windows west and south behind grills and mesh; a queen bed, a 6\' wardrobe on the bath wall, an RCC loft over the door wall',
       'The AC on the west wall, its outdoor unit on the sunshade over the west window'] },
   { id: 'common_bath', name: 'Common Bath', level: 0, group: 'Bedrooms', floor: 'wet',
     rects: [[12, 0, 18.5, 12]], label: [15.25, 8.2], labelScale: 0.55,
@@ -164,8 +164,9 @@ export const ROOMS = [
       'Anti-skid tiles, a comfort-height WC, lever taps, a low night light and a call bell that rings in the living hall; the geyser high on the wet wall; a towel rail opposite the shower',
       'High west window over the shower; exhaust fan ducted up to the terrace; a shallow RCC loft over the door for buckets and spares'] },
   { id: 'bed2', name: 'Bedroom 2', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'oxide',
-    rects: [[18.5, 0, 28, 12]], label: [23.2, 6.6],
-    notes: ['North-west (Vayavya): for parents or guests', 'Windows west and north; a queen bed, a wardrobe, an RCC loft over the wardrobe wall',
+    rects: [[18.5, 0, 28, 12], [22, 12, 28, 16]], label: [23.2, 6.6],
+    notes: ['North-west (Vayavya): for parents or guests', 'Bigger now: it takes the dining\'s old corner as a 6\' × 4\' dressing bay, entered from the end of the bedroom lobby; a 5\'-6" wardrobe on the north wall in the bay, a queen bed, an RCC loft over the wardrobe',
+      'Windows west and north',
       'The AC over the north window, its outdoor unit on the window\'s sunshade'] },
 
   // ═══════════════════════════ FIRST FLOOR: THE MASTER SUITE ═══════════════════════════════
@@ -349,6 +350,7 @@ export const HEDGES = [{ name: 'Ixora hedge', local: 'இட்லிப்ப�
 export const BEAMS = [
   { level: 1, axis: 'h', c: 22, a: 12, b: 28, d: 1.75, w: 0.75, why: 'hall beam between the living and the dining, 16\' span' },
   { level: 1, axis: 'v', c: 12, a: 12, b: 22, d: 1.25, w: 0.75, why: 'under the master bedroom\'s wall, over the lobby and the dining' },
+  { level: 1, axis: 'h', c: 12, a: 18.5, b: 28, d: 1.25, w: 0.75, why: 'under the walk-in wardrobe\'s wall, over Bedroom 2 and its dressing bay, 9\'-6" span' },
   { level: 1, axis: 'h', c: 46, a: 12, b: 28, d: 2, w: 0.875, outside: true, why: 'portico front beam, column to corner pillar, 15\' span' },
   { level: 1, axis: 'v', c: 28, a: 34, b: 46, d: 1.5, w: 0.875, outside: true, why: 'portico side beam, 12\' span' },
   { level: 2, axis: 'h', c: 22, a: 12, b: 28, d: 1.5, w: 0.75, why: 'roof beam across the master bedroom, over the hall beam' },
@@ -376,7 +378,7 @@ export const DOORS = [
   { level: 0, x: 6.5, y: 14.25, w: 2.5, type: 'single', into: 'store', hinge: 'a', name: 'Store room door' },
   { level: 0, x: 10.25, y: 12, w: 3, type: 'single', into: 'master_bed', hinge: 'a' },
   { level: 0, x: 15.75, y: 12, w: 3, type: 'single', into: 'bed_lobby', hinge: 'a', name: 'Bathroom door' },   // opens outward, no threshold
-  { level: 0, x: 20.25, y: 12, w: 3, type: 'single', into: 'bed2', hinge: 'b' },
+  { level: 0, x: 22, y: 13.65, w: 2.5, type: 'single', into: 'bed2', hinge: 'a', name: 'Bedroom 2 door' },   // at the lobby's far end, into its dressing bay
   { level: 0, x: 12, y: 43.875, w: 3, type: 'single', into: 'portico', hinge: 'a', name: 'Stair hall gate', finish: 'steel' },   // the stair's own main gate, opens out
   // first floor: the master suite
   { level: 1, x: 10, y: 12, w: 3, type: 'single', into: 'study', hinge: 'a', name: 'Work space door' },
@@ -410,7 +412,7 @@ export const WINDOWS = [
   { level: 0, x: -3, y: 14.5, w: 2, sill: 5, head: 7 },      // store room, south, high
   { level: 0, x: -3, y: 19.5, w: 2, sill: 5, head: 7 },      // pantry, south, high
   { level: 0, x: -3, y: 23.6, w: 2.5, sill: 3.5, head: 7 },  // kitchen, south, over the long return
-  { level: 0, x: 28, y: 17, w: 4, sill: 3, head: 7, frame: true },        // dining, north
+  { level: 0, x: 28, y: 19, w: 4, sill: 3, head: 7, frame: true },        // dining, north, over the sideboard
   { level: 0, x: 28, y: 25.75, w: 4, sill: 2.5, head: 7 },   // living, north
   { level: 0, x: 21.5, y: 34, w: 4, sill: 2.5, head: 7 },    // living, east
   { level: 0, x: 26, y: 34, w: 1.5, sill: 4.5, head: 7 },    // pooja, east, high
@@ -684,17 +686,17 @@ export const FURNITURE = [
   // Wi-Fi on the ceiling; the bedroom lobby behind its door: a floor night light
   L0({ t: 'diningTable', x: 19.0, y: 19.6, len: 6.5, wid: 3.4 }),
   L0({ t: 'sideboard', x: 26.875, y: 20.4, w: 2.6, rot: 270 }),
-  lived(L0({ t: 'waterCan', x: 26.9, y: 13.2 })), lived(L0({ t: 'tableSet', x: 19.0, y: 19.6, lift: 2.46 })),
+  lived(L0({ t: 'waterCan', x: 26.9, y: 16.7 })), lived(L0({ t: 'tableSet', x: 19.0, y: 19.6, lift: 2.46 })),
   L0({ t: 'ceilingFan', x: 19.0, y: 18.9 }), L0({ t: 'wifiAP', x: 15.5, y: 18.5 }),
   L0({ t: 'nightLight', x: 16.0, y: 15.69, rot: 180, y0: 1 }), L0({ t: 'smokeDetector', x: 14.5, y: 14 }),
   // bedroom 1 (ground): a queen bed with its head to the south wall (its bedside tables come with it), a wardrobe, an AC
   L0({ t: 'bed', x: 0.6, y: 6, w: 6, l: 6.5, rot: 90 }),
-  L0({ t: 'wardrobe', x: 9.95, y: 1.375, len: 3.3 }),
+  L0({ t: 'wardrobe', x: 10.6, y: 3.5, len: 6, h: 7, rot: 270 }),   // a full 6' wardrobe on the bath wall, clear of the door
   L0({ t: 'acIndoor', x: 1.8, y: 0.725, rot: 0 }), L0({ t: 'ceilingFan', x: 4.5, y: 6 }),
   lived(L0({ t: 'laundryBasket', x: 11.0, y: 8.5 })), L0({ t: 'smokeDetector', x: 8, y: 6 }),
-  // bedroom 2 (ground): the same, the wardrobe on the dining wall
+  // bedroom 2 (ground): the same bed; a 5'-6" wardrobe on the north wall in its dressing bay, clear of the door's swing
   L0({ t: 'bed', x: 22.0, y: 6.5, w: 6, l: 6.5, rot: 90 }),
-  L0({ t: 'wardrobe', x: 25.75, y: 10.75, len: 3.5, rot: 180 }),
+  L0({ t: 'wardrobe', x: 26.625, y: 13, len: 5.5, h: 7, rot: 270 }),
   L0({ t: 'acIndoor', x: 27.25, y: 6, rot: 270 }), L0({ t: 'ceilingFan', x: 23.2, y: 6.5 }),
   lived(L0({ t: 'laundryBasket', x: 27.0, y: 1.2 })),
   // common bath (elder care), in one line on the wet wall (bedroom 1's wall): the basin by the door, then the WC, then the
@@ -723,10 +725,15 @@ export const FURNITURE = [
   // ══ First floor: the master suite ══
   // master bedroom: a king bed with its head to the south wall, the TV on the north wall, a rug, an AC, a fan, a reading
   // corner by the balcony doors
-  L1({ t: 'bed', x: 15.875, y: 18.5, w: 6.5, l: 7.25, rot: 90 }),
-  L1({ t: 'rug', x: 18.6, y: 18.5, w: 6, d: 9 }),
-  L1({ t: 'tvUnit', x: 26.875, y: 17.75, w: 4.5, storage: true, rot: 270 }),
-  L1({ t: 'acIndoor', x: 27.25, y: 13.4, rot: 270 }), L1({ t: 'ceilingFan', x: 18.0, y: 18.5 }),
+  // the bed moved north, so the door swings and the walk in from it to the walk-in wardrobe stay clear of the bedside table
+  L1({ t: 'bed', x: 15.875, y: 21, w: 6.5, l: 7.25, rot: 90 }),
+  L1({ t: 'rug', x: 18.6, y: 21, w: 6, d: 9 }),
+  L1({ t: 'bench', x: 20.6, y: 21, w: 5, rot: 90 }),                     // an upholstered bench at the bed's foot
+  L1({ t: 'mural', x: 12.4, y: 21, w: 5, h: 2.5, y0: 4.6, art: 'tanjore', rot: 90 }),   // a Tanjore-style painting over the headboard
+  L1({ t: 'tvUnit', x: 26.875, y: 21, w: 4.5, storage: true, rot: 270 }),
+  L1({ t: 'curtain', x: 21, y: 33.6, w: 5, sill: 3, head: 6.9, rot: 180 }),
+  lived(L1({ t: 'plant', x: 13.0, y: 33.0, s: 1 })), lived(L1({ t: 'uruli', x: 22.8, y: 31.6 })),
+  L1({ t: 'acIndoor', x: 27.25, y: 13.4, rot: 270 }), L1({ t: 'ceilingFan', x: 18.0, y: 21 }),
   L1({ t: 'armchair', x: 23.6, y: 27.8, rot: 270 }), lived(L1({ t: 'sideTable', x: 23.8, y: 25.9 })),
   lived(L1({ t: 'floorLamp', x: 24.4, y: 29.8 })), L1({ t: 'smokeDetector', x: 21, y: 20 }),
   // window seat inside the north wall: a cushioned seat with drawers under it
@@ -835,7 +842,7 @@ export const FURNITURE = [
 
   // ══ RCC lofts over the doors and wardrobes, in every room: Indian homes keep their trunks, suitcases and festival
   // things up there ══
-  ...[[0, 'master_bed', 4.5, 10.75, 13, 180], [0, 'bed2', 23.2, 10.75, 8.5, 180], [0, 'common_bath', 15.25, 11.0, 5.5, 180, 1.5],
+  ...[[0, 'master_bed', 4.5, 10.75, 13, 180], [0, 'master_bed', 10.625, 3.5, 6, 270], [0, 'bed2', 26.625, 13, 5.5, 270], [0, 'common_bath', 15.25, 11.0, 5.5, 180, 1.5],
     [0, 'kitchen', 10.75, 27.9, 10.5, 270], [0, 'store', 5.25, 14.5, 4.5, 270], [0, 'pantry', 1.75, 18.25, 9, 0],
     [0, 'bed_lobby', 17.125, 13.25, 9.25, 0], [0, 'dining', 17.125, 17.25, 9.25, 0], [0, 'living', 13.25, 28, 10, 90], [0, 'pooja', 26, 30.5, 3.4, 0, 1.5],
     [1, 'master_suite', 18.0, 13.25, 8, 0], [1, 'walkin', 26.625, 5.75, 10.5, 270, 2, 7.75, 1.8], [1, 'suite_bath', 17.5, 7.75, 3.4, 270, 1.5],
