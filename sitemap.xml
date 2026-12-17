@@ -42,13 +42,6 @@
     <image:image><image:loc>https://SITE-URL.example/projects/architecture/duplex-villa/assets/images/duplex-villa-all-iso.png</image:loc></image:image>
   </url>
   <url>
-    <loc>https://SITE-URL.example/projects/architecture/viewer/?plan=tropical-courtyard-villa</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <image:image><image:loc>https://SITE-URL.example/projects/architecture/renders/tropical_villa_full.png</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://SITE-URL.example/projects/architecture/integrated-homestead-70cents/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>

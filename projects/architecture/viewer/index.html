@@ -78,12 +78,6 @@
             "name": "Duplex Villa",
             "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=duplex-villa",
             "description": "Interactive 3D plan of an H-shaped concrete duplex on a 33-cent walled rural plot in Tamil Nadu: grand suites, home theatre, games lounge, site plan, plan checks and a 10-year budget roadmap."
-          },
-          {
-            "@type": "CreativeWork",
-            "name": "Tropical Courtyard Villa",
-            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=tropical-courtyard-villa",
-            "description": "Interactive 3D plan of an east-facing single-storey Kerala vernacular villa: hip roof, thinnai verandah, central hall, pooja room, Vastu grid, OpenSCAD source and 3D printable STL."
           }
         ]
       },
@@ -126,7 +120,6 @@
     <button class="btn" id="btn-walk" title="Walk through as a 5'6&quot; person: a gamepad (left stick walk, right stick look, A to run, Y first person, Start to stop) or W A S D, mouse, Shift, V, Esc">Walk</button>
     <button class="btn" id="btn-glb" title="Download the house as a 3D model (.glb) for Blender, Windows 3D Viewer or a phone's AR viewer">3D model</button>
     <button class="btn" id="btn-stl" title="Download STL files at 1:100, one per floor, for a 3D printer">3D print</button>
-    <button class="btn" id="btn-refs">References</button>
     <button class="btn ink" id="btn-shot" title="Download a high-resolution PNG of the current view">Save PNG</button>
   </div>
 
@@ -245,23 +238,6 @@
   <div class="scalebar" id="scalebar" hidden><div class="bar"></div><span></span></div>
   <p class="hint" id="hint"></p>
   <div class="tooltip" id="tooltip" hidden></div>
-
-  <dialog id="refs" aria-label="Reference images">
-    <div class="refs-head">
-      <h2>References used for this plan</h2>
-      <button class="icon" data-close aria-label="Close">×</button>
-    </div>
-    <div class="refs-grid">
-      <figure><img src="../tropical-courtyard-villa/ref-images/tropical_villa_reference_facade_and_plan.jpg" alt="Kerala villa facade and original plan" loading="lazy">
-        <figcaption><b>1 · Starting point.</b> Kerala tropical villa: sloped tiled roof, thinnai seating along the left, central foyer.</figcaption></figure>
-      <figure><img src="../tropical-courtyard-villa/ref-images/vastu_purusha_mandala_reference.jpg" alt="Vastu purusha mandala" loading="lazy">
-        <figcaption><b>2 · Vastu mandala.</b> Toggle <i>Vastu grid</i> to see the nine zones over this plan.</figcaption></figure>
-      <figure><img src="../tropical-courtyard-villa/ref-images/ref_plan_3.png" alt="3D cutaway house plan with porch, stairs, hall, pooja and kitchen" loading="lazy">
-        <figcaption><b>3 · Placements &amp; view.</b> Porch with car and gate at the front-left, stairs behind it, kitchen and wash area at the rear.</figcaption></figure>
-      <figure><img src="../tropical-courtyard-villa/ref-images/ref_plan_4_bw.png" alt="Black and white CAD floor plan" loading="lazy">
-        <figcaption><b>4 · CAD style.</b> Black &amp; white line drawing, which the <i>CAD drawing</i> view reproduces.</figcaption></figure>
-    </div>
-  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>
