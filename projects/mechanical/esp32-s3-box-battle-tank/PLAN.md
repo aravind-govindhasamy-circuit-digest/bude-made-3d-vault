@@ -138,7 +138,7 @@ needed for a second BOX tank.
 | WS2812B modules + 330 R | 3 + 1 | 60 to 90 | |
 | Small slide switch on the 5 V pigtail | 1 | 10 | So you don't have to unplug cables |
 | Dupont jumpers for the Pmod headers, M3 screws, foam tape | | 80 | |
-| Filament for hull, tracks, turret | about 250 g | 250 to 350 | Shop links and checked prices: [PARTS.md](PARTS.md) |
+| Filament for hull, tracks, turret | about 400 g (1 kg spool) | 700 to 1,000 | Shop links and checked prices: [PARTS.md](PARTS.md) |
 | **Total, not counting the BOX-3 and bank** | | **about ₹1,100 to 1,700** | Estimate |
 
 ## Wiring (DOCK Pmod to parts)

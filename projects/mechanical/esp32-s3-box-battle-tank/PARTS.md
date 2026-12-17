@@ -1,57 +1,100 @@
-# BOX Tank: parts to buy (one tank)
+# BOX Tank: parts checklist (one tank)
 
-Every link below was opened on **Dec 16, 2026**. The price and stock are what
-the page showed that day. "excl. GST" means the shop adds 18% GST at checkout.
-Links marked **not checked** came from a search result and the page itself
-wasn't opened, so check it before you order.
+Tick each box as you buy, find or print it. Every shop link below was
+re-opened on **Dec 17, 2026**; the price and stock are what the page showed.
+"excl. GST" means the shop adds 18% at checkout. Lines marked **old copy**
+came back as an older saved copy of the page, and lines marked **couldn't
+open** didn't load at all, so check those on the live page before you order.
 
-You already have the **ESP32-S3-BOX-3 + DOCK**, the **power bank** and the
-**ESP32-P4 camera**, so they aren't in the list.
+Matches the model as of commit 9c7f9d0 (deck and turret sized for online
+BOX, DOCK and P4-EYE sizes with 2 mm clearance; nothing else changed).
 
 ## Must buy
 
-| # | Part | Qty | Pick this | Price seen | Stock seen | Backup |
-|---|---|---|---|---|---|---|
-| 1 | N20 6 V 200 RPM metal gear motor (3 mm D shaft, 12 mm body) | 2 (+1 spare) | [ElectronicsComp](https://www.electronicscomp.com/n20-6v-200-rpm-micro-metal-gear-motor) | ₹192 each, excl. GST | **only 2 left** | [Robocraze 150 RPM](https://robocraze.com/products/n20-150-rpm-dc-motor-for-robotics-high-torque) ₹261 (sold out), [Quartz 200 RPM](https://quartzcomponents.com/collections/dc-motors/products/n20-metal-gear-micro-mini-motor-dc-3v-6v) ₹114 (out of stock), [Robu 200 RPM](https://robu.in/?p=75011) (price not shown) |
-| 2 | TB6612FNG motor driver module | 1 | [Quartz](https://quartzcomponents.com/products/tb6612fng-dual-dc-motor-driver-module) | ₹182, excl. GST | 26 | [ElectronicsComp](https://www.electronicscomp.com/tb6612fng-dual-motor-driver-module-1a-for-arduino) ₹199 excl. GST (47 in stock) |
-| 3 | M3 screw kit (Phillips 6/8/10/12/15/25 mm, 10 each, 60 nuts, 60 washers) | **2** | [Quartz](https://quartzcomponents.com/products/bolts-and-nuts-kit-m3) | ₹252 each | 40 | Two kits give the 16 x M3x25 the wheels need |
-| 4 | 1000 uF 16 V electrolytic capacitor (2-pack) | 1 pack | [ElectronicsComp](https://www.electronicscomp.com/1000uf-16v-electrolytic-capacitor) | ₹19, excl. GST | 1,769 | |
-| 5 | Jumper wires, M-M + M-F + F-F, 40 each | 1 set | [Robocraze](https://robocraze.com/products/jumper-wire-set-m2m-m2f-f2f-40-pcs-each) | ₹164 | 356 | |
+- [ ] **N20 6 V 200 RPM metal gear motor x 2** (12 mm body, 3 mm D shaft 9 to 10 mm long):
+      [ElectronicsComp](https://www.electronicscomp.com/n20-6v-200-rpm-micro-metal-gear-motor),
+      ₹192 each excl. GST, **only 2 left**. Order these first.
+  - Every backup I re-opened is sold out:
+    [Robocraze 150 RPM](https://robocraze.com/products/n20-150-rpm-dc-motor-for-robotics-high-torque) ₹261,
+    [Quartz 200 RPM](https://quartzcomponents.com/collections/dc-motors/products/n20-metal-gear-micro-mini-motor-dc-3v-6v) ₹114,
+    [Zbotic 200 RPM](https://zbotic.in/product/n20-6v-200-rpm-micro-metal-gear-box-dc-motor/) ₹189 excl. GST,
+    [Zbotic 300 RPM](https://zbotic.in/product/n20-6v-300-rpm-micro-metal-gear-motor/) ₹251 excl. GST,
+    [TNT 200 RPM](https://www.tntecomp.com/products/n20-6v-200-rpm-micro-metal-gear-motor) ₹261 (old copy).
+    The old Robu link no longer opens the motor page.
+  - Any N20 with a 12 x 10 mm gearbox and a 3 mm D shaft fits. 150 to 300 RPM all work.
+    No spare is in stock anywhere I looked, so skip the spare for now.
+- [ ] **TB6612FNG motor driver module x 1**:
+      [Quartz](https://quartzcomponents.com/products/tb6612fng-dual-dc-motor-driver-module),
+      ₹131 (was ₹182 yesterday; the page doesn't say whether GST is included), 228 in stock.
+      Backup: [ElectronicsComp](https://www.electronicscomp.com/tb6612fng-dual-motor-driver-module-1a-for-arduino)
+      ₹199 excl. GST, 47 in stock (old copy).
+- [ ] **M3 screw kit x 2** (10 each of 6/8/10/12/15/25 mm Phillips, 60 nuts, 60 washers):
+      [Quartz](https://quartzcomponents.com/products/bolts-and-nuts-kit-m3), ₹252 each, 38 in stock.
+      Two kits give the 16 x M3x25 and 13 x M3x10 the tank uses (see BUILD.md step 4).
+- [ ] **1000 uF 16 V electrolytic capacitor, 2-pack x 1**:
+      [ElectronicsComp](https://www.electronicscomp.com/1000uf-16v-electrolytic-capacitor),
+      ₹19 excl. GST, 1,769 in stock.
+- [ ] **Jumper wire set, M-M + M-F + F-F, 40 each x 1**:
+      [Robocraze](https://robocraze.com/products/jumper-wire-set-m2m-m2f-f2f-40-pcs-each),
+      ₹164, 125 left.
 
-The motors matter most. ElectronicsComp had only 2, so order them first or
-pick a backup. **The model is drawn for a 12 x 10 mm gearbox and a 3 mm D shaft
-9 to 10 mm long.** Any N20 with those numbers fits. 150 to 300 RPM all work
-(lower is slower with more push).
+## Battle parts (milestone 2; they do nothing until the battle firmware exists)
 
-## For the battle parts (milestone 2, firmware not written yet)
+- [ ] **TSOP38238 IR receiver, 38 kHz x 2** (1 + spare):
+      [Quartz](https://quartzcomponents.com/products/tsop38238-ir-receiver-diode-38khz),
+      ₹13, 898 in stock (old copy).
+- [ ] **5 mm IR LED, 940 nm (IR333C) x 2** (1 + spare):
+      [Evelta](https://evelta.com/5-mm-round-ir-led-940nm-100ma-1-2v/),
+      ₹10.14 excl. GST, stock unclear (the page says both in stock and sold out).
+      Backup [Robocraze pair](https://robocraze.com/products/5mm-ir-transmitter-receiver-pair) ₹14, sold out.
+- [ ] **S8050 NPN transistor (TO-92) x 3**:
+      [Quartz](https://quartzcomponents.com/products/s8050-npn-transistor), ₹3 each, 1,018 in stock.
+      Backup [ElectronicsComp 5-pack](https://www.electronicscomp.com/s8050-npn-general-purpose-transistor-20v-700ma-to-92-package)
+      ₹24 excl. GST, 2,119 in stock. ([Robocraze 5-pack](https://robocraze.com/products/s8050-npn-bipolar-junction-transistor-to-92) is sold out.)
+- [ ] **WS2812B RGB LED module x 3**:
+      [Evelta 7Semi](https://evelta.com/7semi-ws2812b-digital-rgb-led-module/),
+      ₹55 each excl. GST, 83 in stock.
 
-You can wire these now; they do nothing until the battle firmware exists.
+## Small bits (any local electronics shop)
 
-| # | Part | Qty | Pick this | Price seen | Stock seen | Backup |
-|---|---|---|---|---|---|---|
-| 6 | TSOP38238 IR receiver, 38 kHz | 1 (+1 spare) | [Quartz](https://quartzcomponents.com/products/tsop38238-ir-receiver-diode-38khz) | ₹13 | 848 | |
-| 7 | 5 mm IR LED, 940 nm (IR333C) | 1 (+1 spare) | [Evelta](https://evelta.com/5-mm-round-ir-led-940nm-100ma-1-2v/) | ₹10.14, excl. GST | unclear | [Robocraze pair](https://robocraze.com/products/5mm-ir-transmitter-receiver-pair) ₹14 (sold out) |
-| 8 | S8050 NPN transistor (TO-92) | 1 (+spares) | [Quartz](https://quartzcomponents.com/products/s8050-npn-transistor) **not checked** | | | [ElectronicsComp](https://www.electronicscomp.com/s8050-npn-general-purpose-transistor-20v-700ma-to-92-package) **not checked**, [Robocraze 5-pack](https://robocraze.com/products/s8050-npn-bipolar-junction-transistor-to-92) ₹10 (sold out) |
-| 9 | WS2812B RGB LED module | 3 | [Evelta 7Semi](https://evelta.com/7semi-ws2812b-digital-rgb-led-module/) | ₹55 each, excl. GST | 83 | |
+- [ ] Resistors: 68 R, 1 k, 330 R, 100 R, one each (a small resistor kit is easiest)
+- [ ] Capacitors: 100 uF 10 V or more, 4.7 uF
+- [ ] Mini slide switch SS12D00 for the motor power wire:
+      [Robu](https://robu.in/product/1-month-warranty-255/), ₹1.61, stock not shown
+- [ ] Heat-shrink tube kit (the old Robu link **couldn't open**; any kit is fine)
+- [ ] Short USB-A to USB-C cable (bank to DOCK)
+- [ ] An old USB-A cable to cut (bank to motor power)
+- [ ] Velcro strap or zip ties (TB6612 board and the P4 camera on the turret)
+- [ ] **Foam tape, 2 to 3 mm thick, about 1 m**: pads the BOX pocket and the camera,
+      since the pockets are sized from online numbers with 2 mm room each side
+- [ ] Double-sided tape (power bank floor, if it slides)
+- [ ] **PLA or PETG filament, a 1 kg spool**: the parts need about 300 g at 3 walls
+      and 20 to 25% infill, plus about 100 g for the two quick fit tests and a reprint
+      (my estimate from the models' volume)
 
-## Small bits (any local electronics shop; no links checked)
+## Already have
 
-- Resistors: 68 R, 1 k, 330 R, 100 R (one each; a resistor kit is easiest).
-- Capacitors: 100 uF 10 V or more, 4.7 uF.
-- Mini slide switch (SS12D00 or similar) for the motor power wire. Search
-  result, **not checked**: [Robu SS12D00](https://robu.in/product/1-month-warranty-255/).
-- Heat-shrink tube kit. Search result, **not checked**:
-  [Robu 328 pcs](https://robu.in/product/328pcs-heat-shrink-tube-heat-shrink-tube-kit/).
-- Short USB-A to USB-C cable (bank to DOCK).
-- An old USB-A cable to cut (bank to motor power).
-- Velcro strap or zip ties (TB6612 board, camera), double-sided foam tape.
-- About 250 g of PLA or PETG filament.
+- [x] ESP32-S3-BOX-3 + DOCK
+- [x] Xiaomi 4i 10000 mAh power bank
+- [x] ESP32-P4 camera (P4-EYE)
 
-I couldn't find a USB-C power-only pigtail to link. The P4 camera can run on
-its own Li-ion battery, or on a normal USB-C cable from the bank's spare port.
+## Print (files in [stl/](stl/), details in BUILD.md step 3)
+
+- [ ] `box_tank_motor_cap.stl` x 2 (print one first to test the N20 fit)
+- [ ] `box_tank_wheel_set.stl` x 1 (tests the sprocket on the D shaft)
+- [ ] `box_tank_link_set.stl` x 4 plates (print one first to test the filament pins)
+- [ ] `box_tank_sleeve_set.stl` x 1
+- [ ] `box_tank_hull.stl` x 1
+- [ ] Fit test: `box_tank_deck.stl` at 10% infill, 2 walls (drop the docked BOX in)
+- [ ] Fit test: `box_tank_turret.stl` at 10% infill, supports on (strap the camera on)
+- [ ] `box_tank_deck.stl` x 1, real print
+- [ ] `box_tank_turret.stl` x 1, real print, supports on
 
 ## Rough total
 
-Must buy (1 to 5), with 3 motors, GST added: about **₹1,650**.
-Battle parts (6 to 9) and small bits: about **₹350**. Both are estimates
-from the prices above plus shipping guesses, not quotes.
+- Must buy, GST added: about **₹1,300**, plus shipping from 3 to 4 shops
+  (was about ₹1,650 with a third motor and the higher driver price).
+- Battle parts: about **₹270**; small bits about **₹200 to 300**.
+- Filament: one 1 kg spool, typically ₹700 to 1,000 (my estimate, not checked).
+
+These are my sums from the prices above, not quotes.
