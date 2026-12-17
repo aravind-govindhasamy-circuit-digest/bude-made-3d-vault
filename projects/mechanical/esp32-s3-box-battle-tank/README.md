@@ -8,8 +8,9 @@
 
 - **Overall Tank Size:** **19.3 × 14.3 × ~11.0 cm** (`193.2 × 143.4 mm` deck, `19.2 cm` over tracks, `~21.3 cm` long including barrel)
 - **Xiaomi Power Bank 4i 10000mAh 22.5W (`B0D73W5Q39`):** `147.8 × 73.9 × 15.3 mm` — **matches** `bank_l = 148`, `bank_w = 74`, `bank_h = 15.3` inside the `82 mm` hull cavity.
-- **ESP32-S3-BOX-3B (BOX-3 + plain DOCK):** Main unit is listed online as `61 × 66 × 16.6 mm` (+ DOCK base). The cradle now takes bare measured sizes (`box_meas_w/h/d`) and adds `box_gap = 1 mm` a side; defaults give a `68 × 32 mm` pocket (the DOCK depth of `30 mm` is a guess). **Measure your docked BOX-3B, set the numbers, then export `box_tank_deck.stl`.**
-- **ESP32-P4-EYE Camera:** Listed online as `47.6 × 39.6 mm` (not confirmed on Espressif's own pages). The turret now sizes itself from `cam_meas_w/d/h`: `64 × 67 mm` for the P4-EYE (was `56 × 60`), with the camera 1 mm clear of the TSOP mast and the strap slots on the flat of the roof. **Measure the camera the way it sits, then export `box_tank_turret.stl` and the deck together.**
+- **ESP32-S3-BOX-3B (BOX-3 + plain DOCK):** The BOX is `61 × 66 × 16.6 mm` on Espressif's own spec sheet. No DOCK size is published, so the cradle uses `71 × 57 mm` scaled from Espressif's DOCK drawing, plus `2 mm` clearance a side (pocket `75 × 61 mm`). Pad the gap with foam tape.
+- **ESP32-P4-EYE Camera:** Camera face listed online as `47.6 × 39.6 mm` (Espressif gives no size); thickness `25 mm` is a guess. It stands on the turret roof, lens forward; the turret is `56 × 69 mm`.
+- Nothing is measured; see [BUILD.md](BUILD.md) section 2 for every size and its source.
 
 ## 🖨️ Print Readiness (`stl/`)
 
@@ -22,8 +23,8 @@ All 12 STL files in `stl/` are valid binary STLs resting flat at `Z = 0` (except
 | [box_tank_sleeve_set.stl](stl/box_tank_sleeve_set.stl) | 1 | `41.0 × 41.0 × 17.6` | None | **Ready (16 wheel sleeves)** |
 | [box_tank_link_set.stl](stl/box_tank_link_set.stl) | **4 plates** | `74.2 × 34.4 × 24.0` | None | **Test 1 plate first** (`80` links total) |
 | [box_tank_hull.stl](stl/box_tank_hull.stl) | 1 | `193.2 × 90.0 × 36.0` | None | **Ready** (fits Xiaomi 10000mAh) |
-| [box_tank_deck.stl](stl/box_tank_deck.stl) | 1 | old file | None | **Wait:** stale; measure the docked BOX, set `box_meas_*`, export again |
-| [box_tank_turret.stl](stl/box_tank_turret.stl) | 1 | old file (`78.0 × 60.0 × 34.0`) | **Yes (ON)** | **Wait:** stale, too small for the P4-EYE; set `cam_meas_*`, export again with the deck |
+| [box_tank_deck.stl](stl/box_tank_deck.stl) | 1 | `193.2 × 143.4 × 63.1` | None | **Ready:** fit test at 10% infill first (estimated DOCK size) |
+| [box_tank_turret.stl](stl/box_tank_turret.stl) | 1 | `78.0 × 69.0 × 50.0` | **Yes (ON)** | **Ready:** fit test at 10% infill first (camera thickness guessed) |
 
 *(Individual spare parts also included in `stl/`: `box_tank_sprocket.stl`, `box_tank_idler.stl`, `box_tank_road_wheel.stl`, `box_tank_top_roller.stl`.)*
 

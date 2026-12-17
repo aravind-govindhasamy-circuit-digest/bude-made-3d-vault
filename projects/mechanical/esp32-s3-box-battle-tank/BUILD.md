@@ -49,33 +49,36 @@ instead of forcing it.
 
 Every screw hole has its screw engraved next to it, like `M3x25` or `M3x10`.
 
-## 2. Measure first (10 minutes, saves a reprint)
+## 2. Sizes used (not measured)
 
-Open [cad/box_tank.scad](cad/box_tank.scad) in OpenSCAD (free). The numbers at
-the top under "parts (measure yours)" are the only ones you should need to
-change. For the BOX and the camera, type the **bare size you measure**; the
-file adds the clearance (`box_gap`, `cam_gap`) for you.
+Nothing here was measured: you said you have no calipers, so every size
+below comes from the makers' pages or my estimate, with **2 mm of clearance on
+every side** so the parts drop in. Pad any gap with foam tape. If you get
+calipers later, type the bare sizes into the top of
+[cad/box_tank.scad](cad/box_tank.scad) (the file adds the clearance) and export
+again.
 
-| What to measure | Number in the file | Now set to | Where the number came from |
+| Size | Number in the file | Set to | Where it came from |
 |---|---|---|---|
-| BOX-3 **on its DOCK**: widest point across the screen | `box_meas_w` | 66 | Online size of the BOX alone |
-| same, height from the table to the top | `box_meas_h` | 61 | Online size of the BOX alone |
-| same, depth front to back at the DOCK's base (its deepest point) | `box_meas_d` | 30 | **A guess**; the BOX alone is 16.6 |
-| P4 camera, across the tank (left to right) as it will sit, lens forward | `cam_meas_w` | 47.6 | Online size of the ESP32-P4-EYE |
-| P4 camera, front to back as it will sit | `cam_meas_d` | 39.6 | Online size of the ESP32-P4-EYE |
-| P4 camera, height above the roof | `cam_meas_h` | 20 | **A guess**; sets the TSOP mast so its top is 2 mm above the camera (28 mm tall with 20) |
-| Power bank length, width, thickness | `bank_l`, `bank_w`, `bank_h` | 148, 74, 15.3 | Xiaomi 4i 10000 mAh listing (147.8 x 73.9 x 15.3) |
-| N20 gearbox width and height | `n20_w`, `n20_h` | 12.4, 10.4 | Seller's 12 x 10, plus 0.4 |
-| TB6612 board | `tb_l`, `tb_w` | 30, 20 | Seller's size, already has room |
+| BOX-3 alone | (for reference) | 61 x 66 x 16.6 | Espressif's own BOX-3 spec sheet in the esp-box repo |
+| BOX on its DOCK: width | `box_meas_w` | 71 | Estimate: scaled from the BOX's 66 mm in Espressif's DOCK drawing (no DOCK size is published) |
+| same, depth at the DOCK's base | `box_meas_d` | 57 | Estimate, same drawing |
+| same, height to the top of the BOX | `box_meas_h` | 70 | Estimate; only sets the cradle wall height |
+| P4-EYE camera face, width | `cam_meas_w` | 47.6 | Size listed online; Espressif's pages give none |
+| P4-EYE camera face, height (it stands up, lens forward) | `cam_meas_h` | 39.6 | Size listed online |
+| P4-EYE thickness, front to back | `cam_meas_d` | 25 | **My guess** |
+| Power bank | `bank_l`, `bank_w`, `bank_h` | 148, 74, 15.3 | Xiaomi 4i 10000 mAh listing (147.8 x 73.9 x 15.3) |
+| N20 gearbox | `n20_w`, `n20_h` | 12.4, 10.4 | Seller's 12 x 10, plus 0.4 |
+| TB6612 board | `tb_l`, `tb_w` | 30, 20 | Seller's size |
 
-The turret and the BOX cradle size themselves from these numbers: the turret
-grows to fit the camera and keeps the TSOP mast 1 mm behind it, and its front
-stays where it was. With the numbers above the turret is 64 x 67 mm (was
-56 x 60) and the BOX pocket is 68 x 32 mm. If the pocket ends up roomy, a strip
-of foam on the back wall holds the BOX still.
+With these numbers the BOX pocket is 75 x 61 mm and the turret is 56 x 69 mm.
+The P4-EYE stands on the turret roof with its lens forward and its screen
+facing you behind the tank, held by a strap through the two roof slots. The
+TSOP mast behind it is 30 mm tall; the camera is taller, so hits from straight
+in front may not register. If they don't, tape the TSOP on top of the camera.
 
-After changing a number, run `cad/export.sh` (Linux or macOS with OpenSCAD) or
-use OpenSCAD's **Export as STL** with `part` set to the part you want.
+To change a size, edit the number and run `cad/export.sh` (Linux or macOS with
+OpenSCAD), or use OpenSCAD's **Export as STL** with `part` set to the part.
 
 ## 3. Print
 
@@ -93,18 +96,17 @@ PLA or PETG, 0.2 mm layers, 3 walls, 20 to 25% infill.
 
 ### Ready to print (Dec 17)
 
-| File | Ready? | Why |
-|---|---|---|
-| `box_tank_motor_cap.stl` | **Yes**, print one first | Tests the N20 fit |
-| `box_tank_wheel_set.stl` | **Yes** | Tests the sprocket on the D shaft |
-| `box_tank_sleeve_set.stl` | **Yes** | |
-| `box_tank_link_set.stl` | **Yes**, one plate first | Tests the filament pins |
-| `box_tank_hull.stl` | **Yes** | The Xiaomi 4i bank fits; nothing in the hull changed |
-| `box_tank_deck.stl` | **No, not yet** | Measure the docked BOX, set `box_meas_*`, then export it again. The file in `stl/` is from the old 65 x 20 pocket |
-| `box_tank_turret.stl` | **No, not yet** | Measure the camera the way it will sit, set `cam_meas_*`, then export it again. The file in `stl/` is the old 56 mm turret, too small for a P4-EYE |
+All seven are exported from the current model and rendered without errors.
 
-The deck and turret must be exported together: the turret's 4 screw holes
-in the deck move when the turret changes size.
+| File | Notes |
+|---|---|
+| `box_tank_motor_cap.stl` | Print one first: checks the N20 fit |
+| `box_tank_wheel_set.stl` | Checks the sprocket on the D shaft |
+| `box_tank_sleeve_set.stl` | |
+| `box_tank_link_set.stl` | One plate first: checks the filament pins |
+| `box_tank_hull.stl` | The Xiaomi 4i bank fits |
+| `box_tank_deck.stl` | BOX pocket from estimated DOCK sizes. Quick fit test first: print it at 10% infill and 2 walls, drop the docked BOX in, then print the real one |
+| `box_tank_turret.stl` | Supports on. Same quick fit test: print at 10% infill, strap the camera on, then print the real one |
 
 **Test print first:** one `box_tank_motor_cap.stl`, one link plate, and the
 wheel set. Check that:
@@ -290,8 +292,9 @@ Do these with the tank on a box, tracks off the table.
 ## What's not checked yet
 
 - Nothing has been printed or built. Fits are from the numbers above.
-- BOX + DOCK size is from your rover's cradle, not measured on this tank.
-  The camera size is a guess.
+- No size is measured. The BOX is from Espressif's spec sheet; the DOCK is
+  estimated from Espressif's drawing; the camera face is from an online
+  listing and its thickness is a guess. Do the 10% fit tests first.
 - The TB6612 board has no mounting holes on most clones, so it's held by a zip
   tie.
 - The DOCK header orientation must be checked on your board before wiring.

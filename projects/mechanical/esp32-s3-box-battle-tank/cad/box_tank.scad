@@ -32,12 +32,15 @@ n20_flat    = 2.5;  // across the flat of the D shaft
 // Power bank (Mi Power Bank 3i 10000 mAh numbers from your rover; measure yours)
 bank_l = 148; bank_w = 74; bank_h = 15.3;
 
-// ESP32-S3-BOX-3 standing on its DOCK. MEASURE YOURS WITH IT DOCKED and type the bare sizes
-// here (no clearance); box_gap is added on every side for you.
-box_meas_w = 66;    // widest point across the screen, BOX or DOCK (66 is the BOX alone, as listed online)
-box_meas_h = 61;    // height of the docked unit, table to top (61 is the BOX alone, as listed online)
-box_meas_d = 30;    // depth front to back at the DOCK's base, its deepest point (a GUESS, the BOX alone is 16.6)
-box_gap    = 1;     // clearance each side; the pocket is roomy on purpose, pad it with foam if it rattles
+// ESP32-S3-BOX-3 standing on its DOCK: bare sizes, no clearance (box_gap is added on every side).
+// Not measured. The BOX is 61 x 66 x 16.6 mm on Espressif's own spec sheet (esp-box repo,
+// specs_for_box_3.png). Espressif gives no DOCK size, so the DOCK numbers are scaled from the
+// BOX's 66 mm width in Espressif's DOCK drawing (esp_box_3_dock_overview.png): about 71 wide,
+// 57 deep and 32 tall. Measure yours if you can and type the real numbers here.
+box_meas_w = 71;    // widest point across the screen: the DOCK, a little wider than the 66 mm BOX
+box_meas_h = 70;    // docked height, table to the top of the BOX (estimate)
+box_meas_d = 57;    // front to back at the DOCK's base, its deepest point (estimate)
+box_gap    = 2;     // clearance each side, generous because nothing is measured; pad the gap with foam tape
 box_w = box_meas_w + 2 * box_gap;
 box_h = box_meas_h + 2 * box_gap;
 box_d = box_meas_d + 2 * box_gap;
@@ -46,13 +49,13 @@ box_tilt = 15;    // screen leans back this much, faces the rear of the tank
 // TB6612FNG module (sellers list 30 x 20 mm; most clones have no mounting holes)
 tb_l = 30; tb_w = 20;
 
-// ESP32-P4 camera on the turret roof, lens to the front, held by a strap or Velcro.
-// MEASURE IT the way it will sit: cam_meas_w across the tank (left to right), cam_meas_d front to back.
-// 47.6 x 39.6 is the size listed online for the ESP32-P4-EYE (not checked on Espressif's own pages).
-cam_meas_w = 47.6;
-cam_meas_d = 39.6;
-cam_meas_h = 20;    // height above the roof, only used for the preview and the TSOP mast (a GUESS)
-cam_gap    = 1;     // clearance each side
+// ESP32-P4-EYE standing on the turret roof, lens to the front, its screen facing you behind the tank,
+// held by a strap or Velcro. 47.6 x 39.6 mm is the size of its camera face as listed online
+// (Espressif's pages give no size, so it is not confirmed). The thickness is a guess.
+cam_meas_w = 47.6;  // across the tank, left to right (the face's long side)
+cam_meas_d = 25;    // front to back: the camera's thickness (GUESS)
+cam_meas_h = 39.6;  // height above the roof (the face's short side)
+cam_gap    = 2;     // clearance each side, generous because nothing is measured
 cam_w = cam_meas_w + 2 * cam_gap;
 cam_d = cam_meas_d + 2 * cam_gap;
 
@@ -131,11 +134,12 @@ turret_w = max(60, ceil(cam_w + 2 * (3 + 1.5 + 4)));              // 67 for the 
 turret_h = 26;
 turret_front = wheelbase + 20;            // front face of the turret stays here whatever its length
 turret_x = turret_front - turret_l / 2;  // turret centre
-mast_h   = max(14, cam_meas_h + 8);       // mast top 2 mm above the camera, so the camera does not shade the TSOP (28 mm tall now)
+mast_h   = max(14, min(cam_meas_h + 8, 30));   // as tall as is sturdy (30 mm); a taller camera still shades the TSOP from the front
 turret_holes = [[-turret_l/2 + 5, turret_w/2 - 5], [-turret_l/2 + 5, -turret_w/2 + 5],
                 [turret_l/2 - 5, turret_w/2 - 5], [turret_l/2 - 5, -turret_w/2 + 5]];
 tb_x = turret_x - 5;         // TB6612 pad under the turret (board turned 90 deg: 20 along X, 30 along Y)
 cradle_x = max(24, x_rear + 4 + box_d / 2 + 2);   // BOX-3 cradle centre on the deck (rear)
+cradle_lift = (box_d / 2 + 3.5) * sin(box_tilt);  // raises the tilted pocket so its front edge sits on the deck
 dock_cable_x = cradle_x + box_d / 2 + 3.5 + box_h * 0.6 * sin(box_tilt) + 3;   // DOCK cable hole, clear of the cradle
 
 echo(str("turret ", turret_l, " x ", turret_w, "  camera space ", cam_w, " x ", cam_d,
@@ -358,11 +362,16 @@ module motor_cap() {
 
 // ================================================================ deck
 
-module on_cradle() translate([cradle_x, 0, deck_t]) rotate([0, box_tilt, 0]) children();
+module on_cradle() translate([cradle_x, 0, deck_t + cradle_lift]) rotate([0, box_tilt, 0]) children();
 
 module cradle_solid() {
-    // pocket frame: back wall 3.5 toward the front, side walls 3, lips at the rear
-    on_cradle() translate([-box_d/2 - 2, -box_w/2 - 3, 0]) cube([box_d + 5.5, box_w + 6, box_h * 0.6]);
+    // pocket frame: back wall 3.5 toward the front, side walls 3, lips at the rear,
+    // and a solid wedge under it down to the deck where the tilt lifts the rear
+    hull() {
+        on_cradle() translate([-box_d/2 - 2, -box_w/2 - 3, 0]) cube([box_d + 5.5, box_w + 6, box_h * 0.6]);
+        translate([cradle_x - (box_d/2 + 2) * cos(box_tilt), -box_w/2 - 3, 0])
+            cube([(box_d + 5.5) * cos(box_tilt), box_w + 6, deck_t]);
+    }
 }
 
 module cradle_cut() {
@@ -370,8 +379,8 @@ module cradle_cut() {
         translate([-box_d/2, -box_w/2, 3]) cube([box_d, box_w, 100]);                 // pocket
         translate([-box_d/2 - 3, -box_w/2 + 5, 12]) cube([5, box_w - 10, 100]);        // screen opening, 9 mm lip
         translate([box_d/2 - 1, -12, 3]) cube([6, 24, 16]);                            // cable notch, back wall
-        translate([-box_d/2 + 3, -12, -5]) cube([box_d - 6, 24, 10]);                  // cable drop into the hull
     }
+    translate([cradle_x - 8, -12, -1]) cube([16, 24, deck_t + cradle_lift + 8]);      // cable drop into the hull
 }
 
 module deck() {
@@ -395,7 +404,7 @@ module deck() {
         // corner screws M3x10 into the hull pads
         for (c = corner) {
             translate([c[0], c[1], -1]) cylinder(d = m3_clear, h = 10);
-            translate([c[0] + (c[0] > 0 ? -9 : 9), c[1], deck_t - 0.69]) rotate([0, 0, 90]) label("M3x10", 2.6);
+            translate([c[0] + (c[0] > 0 ? -9 : -6.5), c[1], deck_t - 0.69]) rotate([0, 0, 90]) label("M3x10", 2.6);
         }
         translate([nose[0], 0, -1]) cylinder(d = m3_clear, h = 10);
         translate([nose[0] - 6.5, 0, deck_t - 0.69]) rotate([0, 0, 90]) label("M3x10", 2.2);
@@ -450,6 +459,8 @@ module turret() {
         for (s = [-1, 1]) translate([turret_l/2 - 8 - cam_d/2 - 2, s * (cam_w/2 + 3) - 1.5, th - 4]) cube([4, 3, 10]);
         // rear opening: wires to the DOCK
         translate([-turret_l/2 - 1, -10, -eps]) cube([5, 20, 8]);
+        // notches for the deck's corner screw heads, if the turret reaches them
+        for (c = corner) translate([c[0] - turret_x, c[1], -eps]) cylinder(d = 8, h = 4);
     }
     // screw bosses (M3x10 from under the deck)
     for (h = turret_holes) translate([h[0], h[1], 0]) difference() {
