@@ -269,8 +269,14 @@ for (const [id, q] of Object.entries(PITS)) assert.ok(rectGap(q, kin) >= 49.2, `
 for (const id of ['cow_shed', 'paddock', 'goat_shed', 'goat_run', 'hen_run', 'compost_shed'])
   assert.ok(rectGap(roomById[id].rects[0], kin) >= 49.2, `${id} is under 15 m from the kinaru`);
 assert.ok(F.kinaru.parapet >= 3 && P.FURNITURE.some(f => f.t === 'kinaru' && f.h >= 3), 'the kinaru needs a 3\' parapet and its cover drawn');
-assert.ok(S.SEGMENTS.some(sg => sg.label === 'Kinaru pump to the sump') && S.CIRCUITS.some(c => c.db === 'FB' && /Kinaru pump/.test(c.name))
+assert.ok(['Kinaru suction pipe to the pumpset', 'Kinaru pumpset to the sump', 'Kinaru pumpset to the thanni thotti'].every(l => S.SEGMENTS.some(sg => sg.label === l)) && S.CIRCUITS.some(c => c.db === 'FB' && /Kinaru pump/.test(c.name))
   && S.NODES.some(n => n.kind === 'sensor' && /kinaru/.test(n.label ?? n.what ?? '')), 'the kinaru pump, its pipe to the sump and its level sensor');
+// the pumpset room and the thanni thotti beside the kinaru: small, the pump inside the room, clear of the well's parapet
+{ const pr = roomById.kinaru_pumpset, [a, b, c, d] = pr.rects[0], pump = P.FURNITURE.find(f => f.t === 'pumpSet'), T = F.thotti;
+  assert.ok(pr.outer && (c - a) * (d - b) <= 48 && pump.x > a && pump.x < c && pump.y > b && pump.y < d, 'the pumpset room is small and holds the pump');
+  assert.ok(P.DOORS.some(o => o.into === 'kinaru_pumpset') && P.FURNITURE.some(f => f.t === 'thotti') && T.w * T.d <= 25, 'the pumpset room door and a small thanni thotti');
+  assert.ok(rectGap(pr.rects[0], kin) >= 0.75 && rectGap(box(T, T.w, T.d), kin) >= 0.75 && rectGap(box(T, T.w, T.d), pr.rects[0]) >= 1.25, 'the room and the thotti crowd the kinaru');
+  assert.ok(P.FURNITURE.filter(f => f.t === 'fodder').every(f => rectGap(f.rot === 90 ? [f.x - f.d / 2, f.y - f.len / 2, f.x + f.d / 2, f.y + f.len / 2] : [f.x - f.len / 2, f.y - f.d / 2, f.x + f.len / 2, f.y + f.d / 2], kin) > 0), 'a fodder bed runs into the kinaru'); }
 const shop = roomById.shop.rects[0];
 assert.ok(shop[3] === PLOT[3] && ((shop[0] >= P.GATE.b && shop[0] - P.GATE.b <= 6) || (shop[2] <= P.GATE.a && P.GATE.a - shop[2] <= 6)), 'the shop is not on the street beside the gate');
 // one gate building: the shop, a common bathroom, the utility room and the worker's home side by side under one roof on the
@@ -278,7 +284,7 @@ assert.ok(shop[3] === PLOT[3] && ((shop[0] >= P.GATE.b && shop[0] - P.GATE.b <= 
 {
   const gb = ['shop', 'gate_bath', 'utility_room', 'worker_room', 'worker_kitchen', 'worker_bath'].map(id => roomById[id]);
   assert.ok(gb.every(r => r && r.annex === 'gatehouse' && r.outer), 'the shop, the common bathroom, the utility room and the worker\'s home are not one gate building');
-  assert.ok(!roomById.pump_room && !roomById.dog_shed && !ROOMS.some(r => r.annex === 'gate'), 'the pump room or the dog shed is still there');
+  assert.ok(!roomById.pump_room && !roomById.dog_shed && !ROOMS.some(r => r.annex === 'gate'), 'the old pump room by the gate or the dog shed is still there (the kinaru pumpset room is its own)');
   const k = roomById.kennel;
   assert.ok(k && k.grade && rectGap(k.rects[0], roomById.worker_room.rects[0]) >= 15, 'the dog\'s kennel is not on its own, 15\' or more from the worker\'s home');
   assert.ok(F.sump && F.pump[0] === F.sump.x && F.pump[1] === F.sump.y, 'the sump pump is not a submersible in the sump');

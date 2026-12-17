@@ -275,9 +275,13 @@ const FARM_ROOMS = [
       'Let out into the fodder plot and the orchard in the evening under watch',
       'An automatic coop door opens at first light and shuts at dusk; a hanging feeder and nipple drinkers hold a few days\' feed and water'] },
   { id: 'fodder_plot', name: 'Fodder Plot', local: 'தீவனப் புல்', group: 'Farm', outdoor: true, grade: true, floor: 'lawn',
-    rects: [[57, 6, 85, 90]], label: [70, 48], labelRot: 90, labelScale: 0.8,
-    notes: ['Four beds of CO-5 Napier grass on drip, 1,600 sq.ft, and two more on the north lawn: about half the animals\' green fodder (FARM-PLAN.md section 4)',
+    rects: [[57, 6, 85, 84], [57, 84, 63, 90], [69, 84, 85, 90]], label: [70, 48], labelRot: 90, labelScale: 0.8,
+    notes: ['Four beds of CO-5 Napier grass on drip, about 1,400 sq.ft (the two west beds stop short of the kinaru), and two more on the north lawn: about half the animals\' green fodder (FARM-PLAN.md section 4)',
       'Fodder trees along the north wall (agathi, subabul, gliricidia), cut back for leaf; two bee boxes in the corner'] },
+  { id: 'kinaru_pumpset', name: 'Pumpset Room', local: 'மோட்டார் அறை', group: 'Farm', annex: 'kinaru', outer: true, floor: 'oxide',
+    rects: [[63, 84, 69, 90]], label: [66, 87.6], labelScale: 0.35,
+    notes: ['A small closed room beside the kinaru: the 1 HP pumpset on its plinth, its starter with a dry-run cut-out, a light; a steel door facing the thanni thotti',
+      'Its pipe goes over the well\'s parapet into the water; it fills the sump just behind the room and the thanni thotti beside it'] },
   { id: 'kennel', name: 'Dog Kennel', local: 'நாய் கூண்டு', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
     rects: [[28.5, 76, 34.5, 84]], label: [31.5, 80.6], labelScale: 0.4,
     notes: ['The dog\'s own kennel beside the drive, between the car shed and the gate, well apart from the worker\'s home: 6\' × 8\' under a tiled lean-to, open to the drive',
@@ -392,6 +396,7 @@ export const DOORS = [
   { level: 0, x: 31, y: 98, w: 3, type: 'single', into: 'shop', hinge: 'a', name: 'Shop door' },
   { level: 0, x: 24, y: 98, w: 3, type: 'single', into: 'outside', hinge: 'a', name: 'Common bathroom door' },   // opens out
   { level: 0, x: 18, y: 98, w: 3, type: 'single', into: 'utility_room', hinge: 'a', name: 'Utility room door', finish: 'steel' },
+  { level: 0, x: 63, y: 86.6, w: 2.5, type: 'single', into: 'kinaru_pumpset', hinge: 'a', name: 'Pumpset room door', finish: 'steel' },
 ];
 
 // Windows on outer walls. sill / head: height above that level's floor.
@@ -442,7 +447,7 @@ export const TAGS = [
   ...[['MAIN GATE', 44, 112.4], ['FORECOURT', 22, 56], ['ORCHARD', 6, 86], ['NORTH LAWN', 37, 40]].map(([text, x, y]) => ({ level: 0, text, x, y, ground: true })),
   ...[['FARM TRACK', 51, 30], ['RECHARGE PIT', 31, 31.4], ['RAIN TANK 10,000 L', 36, 20.6], ['GREASE TRAP', -9.5, 38.6], ['BANANA PIT', -14.5, 43.6], ['SEPTIC TANK', 12, -17.6],
     ['SOAK PIT', 22, -25.6], ['SOAK TRENCH', 2, -20.6], ['BIOGAS 1 m³', 51, -26.4], ['SUMP 10,000 L', 66, 88.8], ['BOREWELL (NE)', 77.5, 101.6],
-    ['STREET WINDOW', 31, 112.4], ['WORKER SEPTIC', -12, 109.4], ['PASSAGE', 64, -14.2], ['KINARU (OPEN WELL)', 64, 71.6]].map(([text, x, y]) => ({ level: 0, text, x, y, small: true, ground: true })),
+    ['STREET WINDOW', 31, 112.4], ['WORKER SEPTIC', -12, 109.4], ['PASSAGE', 64, -14.2], ['KINARU (OPEN WELL)', 64, 70.6], ['THANNI THOTTI', 59.5, 83.4]].map(([text, x, y]) => ({ level: 0, text, x, y, small: true, ground: true })),
   // the overhead tanks, labelled on the roofs they stand on
   { level: 2, text: 'WATER TANK 1,500 L', x: 25.5, y: 36.6, small: true, lift: WALL_H + 0.62 },
   { level: 0, text: 'SHED TANK 500 L', x: 76.4, y: -14, small: true, lift: WALL_H + 0.62 },
@@ -459,9 +464,12 @@ export const FARM = {
   trench: { x: 2, y: -18, d: 3 }, recharge: { x: 31, y: 28, d: 3 },
   rainTank: { x: 36, y: 14, w: 6, d: 10, depth: 6.5, litres: 10000 },   // underground, on the north lawn before the recharge pit: 6' × 10' × 6'-6" inside ≈ 11,000 L gross, 10,000 L usable
   // the kinaru (open well) in the fodder plot's east end, by the sump: 8' across inside, stone-lined, about 35' deep
-  // until the water (a local well digger finds the real depth), a 3' parapet, a lockable steel mesh cover; a 1 HP pump
-  // on its parapet fills the sump, so the farm and the house draw on the well first and the borewell second
-  kinaru: { x: 64, y: 78, d: 8, wall: 1.25, depth: 35, parapet: 3, pump: [64, 83.8] },
+  // until the water (a local well digger finds the real depth), a 3' parapet, a lockable steel mesh cover; a 1 HP pumpset
+  // in a small room between the well and the sump fills the sump and the thanni thotti, so the farm and the house draw on
+  // the well first and the borewell second
+  kinaru: { x: 64, y: 77, d: 8, wall: 1.25, depth: 35, parapet: 3, pump: [66.4, 87.2] },
+  // the thanni thotti: a small open cement tank beside the pumpset room, 4' × 5' outside, 2'-6" high, about 850 L
+  thotti: { x: 59.5, y: 87, w: 4, d: 5, h: 2.5 },
 };
 
 // Lightning protection (IS/IEC 62305), heights in feet from the ground: air terminals, the roof conductor that joins them,
@@ -569,7 +577,8 @@ const OUTSIDE = [
   ...[[-17.6, 225], [-10.4, 315]].map(([y, rot]) => yard({ t: 'cctv', x: 70.7, y, rot, y0: 8 })),
   yard({ t: 'hayStack', x: 60, y: -14, r: 2.2, h: 5 }),
   // fodder: four long Napier beds in the fodder plot and two on the north lawn, bee boxes at the far end
-  ...[60, 66, 72, 78].map(x => yard({ t: 'fodder', x, y: 48.5, len: 80, d: 5, rot: 90 })),
+  ...[60, 66].map(x => yard({ t: 'fodder', x, y: 39.25, len: 61.5, d: 5, rot: 90 })),   // the two west beds stop at the kinaru
+  ...[72, 78].map(x => yard({ t: 'fodder', x, y: 48.5, len: 80, d: 5, rot: 90 })),
   yard({ t: 'fodder', x: 32, y: 8, len: 32, d: 4, rot: 90 }), yard({ t: 'fodder', x: 43.5, y: 12, len: 40, d: 4, rot: 90 }),
   yard({ t: 'beeBox', x: 82, y: 94.5 }), yard({ t: 'beeBox', x: 82, y: 98 }),
   // biogas plant on the cow dung, compost shed with two vermicompost beds
@@ -588,8 +597,9 @@ const OUTSIDE = [
   yard({ t: 'cover', x: 31, y: 28, w: 3, d: 3, round: true }),
   // the underground rain tank on the north lawn: its manhole cover, the first-flush filter drum beside it
   yard({ t: 'cover', x: 36, y: 14, w: 6, d: 10 }), yard({ t: 'rwh', x: 31.6, y: 14 }),
-  // the kinaru: its parapet, the mesh cover and the pulley frame, the pump beside it on its plinth
-  yard({ t: 'kinaru', x: 64, y: 78, d: 8, wall: 1.25, h: 3 }), yard({ t: 'pumpSet', x: 64, y: 84.6, rot: 180 }),
+  // the kinaru: its parapet, the mesh cover and the pulley frame; the pumpset in its room; the thanni thotti beside it
+  yard({ t: 'kinaru', x: 64, y: 77, d: 8, wall: 1.25, h: 3 }), yard({ t: 'pumpSet', x: 66.4, y: 87.2, rot: 180, lift: 0 }),
+  yard({ t: 'thotti', x: 59.5, y: 87, w: 4, d: 5, h: 2.5 }),
   // lightning protection: air terminals on the front block's roof corners and the terrace's back corners, two copper down
   // conductors on the front corners to their earth pits (LIGHTNING)
   ...LIGHTNING.terminals.map(([x, y, h]) => ({ level: 2, t: 'airTerminal', x, y, lift: h - LEVELS[2].ffl })),

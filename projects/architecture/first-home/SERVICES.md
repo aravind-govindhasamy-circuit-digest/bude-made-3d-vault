@@ -93,20 +93,20 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 | L7 | mains | Y | Terrace: the stair room, the service room, the pergola string lights | 5 + 2 boards | 0.3 kW | 1.5 mm² | 10 A |
 | S1 | backup | Y | Backed up, ground floor: the living TV wall, the router, both beds' bedsides (USB-C), the sofa USB-C | 8 | 0.8 kW | 2.5 mm² | 16 A |
 | S2 | mains | Y | Ground floor, general: the living lamp, the dining sideboard and its corner, the pooja lamp, the lobby, the store, the stair hall, the UPS room | 8 | 0.8 kW | 2.5 mm² | 16 A |
-| S3 | mains | B | Both ground-floor bedrooms: the TVs, a dressing socket by each wardrobe, a study socket; the shaver socket in the common bath | 6 | 0.6 kW | 2.5 mm² | 16 A |
-| S4 | mains | R | Outside, weatherproof (IP65): the kitchen yard, the laundry court, the sit-out, the side veranda | 4 | 0.4 kW | 2.5 mm² | 16 A |
+| S3 | mains | R | Both ground-floor bedrooms: the TVs, a dressing socket by each wardrobe, a study socket; the shaver socket in the common bath | 6 | 0.6 kW | 2.5 mm² | 16 A |
+| S4 | mains | B | Outside, weatherproof (IP65): the kitchen yard, the laundry court, the sit-out, the side veranda | 4 | 0.4 kW | 2.5 mm² | 16 A |
 | S5 | backup | Y | Backed up, the work space: three sockets and a USB-C at each desk (two monitors, the computer, the PS5), the printer | 9 | 0.9 kW | 2.5 mm² | 16 A |
 | S6 | backup | Y | Backed up, first floor: the master bedsides (USB-C), the projector, the AV console under the screen | 5 | 0.5 kW | 2.5 mm² | 16 A |
-| S7 | mains | B | First floor, general: the master TV wall, the window seat (USB-C), a lamp, the walk-in mirror and iron, the projector room sofa and reading chair, a work-space reading lamp, the balcony, the landing | 10 | 1.0 kW | 2.5 mm² | 16 A |
+| S7 | mains | R | First floor, general: the master TV wall, the window seat (USB-C), a lamp, the walk-in mirror and iron, the projector room sofa and reading chair, a work-space reading lamp, the balcony, the landing | 10 | 1.0 kW | 2.5 mm² | 16 A |
 | S8 | mains | R | Terrace, weatherproof (IP65): the barbecue counter, the pergola, the service room sink and iron | 4 | 0.4 kW | 2.5 mm² | 16 A |
 | K1 | backup | Y | Backed up: the fridge, the RO purifier and the gas leak detector | 3 | 0.5 kW | 4 mm² | 20 A |
-| K2 | mains | B | The induction hob and the chimney | 2 | 2.1 kW | 4 mm² | 20 A |
-| K3 | mains | R | The microwave and the OTG or air fryer | 2 | 2.7 kW | 4 mm² | 20 A |
+| K2 | mains | R | The induction hob and the chimney | 2 | 2.1 kW | 4 mm² | 20 A |
+| K3 | mains | B | The microwave and the OTG or air fryer | 2 | 2.7 kW | 4 mm² | 20 A |
 | K4 | mains | B | The dishwasher and a 16 A counter socket on the east counter | 2 | 2.8 kW | 4 mm² | 20 A |
-| K5 | mains | B | The west counter: the wet grinder (16 A), the mixie, two more counter sockets | 4 | 1.3 kW | 4 mm² | 20 A |
-| P1 | mains | R | Service room: 16 A for the washing machine, a 6 A by it | 2 | 1.1 kW | 4 mm² | 20 A |
+| K5 | mains | R | The west counter: the wet grinder (16 A), the mixie, two more counter sockets | 4 | 1.3 kW | 4 mm² | 20 A |
+| P1 | mains | B | Service room: 16 A for the washing machine, a 6 A by it | 2 | 1.1 kW | 4 mm² | 20 A |
 | P2 | mains | Y | Projector room tea counter (kettle, coffee maker) and the master bath's hair-dryer socket | 2 | 2.0 kW | 4 mm² | 20 A |
-| P3 | mains | B | Master bath: the shaver and toothbrush socket (IP44, with shutters) | 1 | 0.1 kW | 2.5 mm² | 16 A |
+| P3 | mains | Y | Master bath: the shaver and toothbrush socket (IP44, with shutters) | 1 | 0.1 kW | 2.5 mm² | 16 A |
 | A1 | mains | B | 2 t inverter split AC, Living | 1 | 2.2 kW | 4 mm² | 20 A |
 | A2 | mains | B | 1.5 t inverter split AC, Bedroom 1 | 1 | 1.6 kW | 4 mm² | 20 A |
 | A3 | mains | Y | 1.5 t inverter split AC, Bedroom 2 | 1 | 1.6 kW | 4 mm² | 20 A |
@@ -121,8 +121,8 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 ## Load and the supply
 
 - **House:** connected about 39.3 kW, about 13.8 kW at the evening peak (my demand factors: light 0.6, fan 0.6, exhaust 0.3, s6 0.1, s16 0.25, ac 0.6, geyser 0.5).
-- **Farm:** connected about 7.1 kW, about 4.0 kW at the peak.
-- **Together:** about 17.7 kW at the evening peak, within the 18 kW three-phase load planned for. Phases with that peak: R 5.9 kW, Y 5.9 kW, B 5.9 kW (the backup section on Y, the farm board on R).
+- **Farm:** connected about 7.2 kW, about 4.0 kW at the peak.
+- **Together:** about 17.8 kW at the evening peak, within the 18 kW three-phase load planned for. Phases with that peak: R 5.9 kW, Y 5.9 kW, B 5.9 kW (the backup section on Y, the farm board on R).
 - **EV:** the 3.3 kW EV point is left out of the peak: it charges after 10 PM on the charger's timer, when the ACs are the only big load. A 7.4 kW charger later needs the sanctioned load raised or a load-managed charger.
 - **Sanctioned load:** plan for 18 kW three-phase (the peak plus a margin), not the 12 kW first assumed. Applying to TNEB is the owner's own step, through a licensed electrical contractor, who works the final figure and signs the test report. The 10 mm² armoured service cable and the 63 A main switch carry it (about 28 A a phase). With the kinaru pump the peak sits close to 18 kW, though it counts both well pumps and the relay node never runs them together; ask the electrician whether 20 kW is worth the small extra fee.
 
@@ -161,7 +161,7 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 
 | Circuit | What it feeds | Points | Load | Cable | MCB |
 | --- | --- | --- | --- | --- | --- |
-| F1 | Shed lights: cow shed, goat shed, the hen coop, the compost shed | 4 | 0.24 kW | 1.5 mm² | 10 A |
+| F1 | Shed lights: cow shed, goat shed, the hen coop, the compost shed, the pumpset room | 5 | 0.30 kW | 1.5 mm² | 10 A |
 | F2 | Feed store: 16 A for the chaff cutter, a light, a 6 A socket | 3 | 1.16 kW | 4 mm² | 20 A |
 | F3 | Borewell submersible pump, 1.5 HP, with a starter and a dry-run cut-out | 1 | 1.10 kW | 4 mm² | 20 A |
 | F4 | Submersible sump pump to the house and shed tanks, with their float switches (its starter in the utility room) | 1 | 0.75 kW | 2.5 mm² | 16 A |
@@ -169,10 +169,10 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 | F6 | Worker's home and the common bathroom: lights, a fan, two sockets | 7 | 0.50 kW | 1.5 mm² | 10 A |
 | F7 | Farm shop: a light, 16 A for a fridge (milk, curd and eggs), a socket by the counter | 5 | 1.28 kW | 4 mm² | 20 A |
 | F8 | Farm controller: the ESP32 box and its UPS, the utility-room relay node, the coop door, the cow shed fan and misting pump, the drip valve box, two shed cameras | 8 | 0.80 kW | 2.5 mm² | 16 A |
-| F9 | Kinaru pump, 1 HP open-well pump on its parapet, switched by the relay node from the well and sump levels | 1 | 0.75 kW | 2.5 mm² | 16 A |
+| F9 | Kinaru pumpset, 1 HP, in its room by the well: its starter with a dry-run cut-out, switched by the relay node from the well and sump levels, and a manual switch for filling the thanni thotti | 1 | 0.75 kW | 2.5 mm² | 16 A |
 
-Farm: connected about 7.1 kW, about 4.0 kW at the peak.
-In all 67 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits.
+Farm: connected about 7.2 kW, about 4.0 kW at the peak.
+In all 68 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits.
 
 ## Wet fittings
 
@@ -201,7 +201,7 @@ In all 67 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits
 
 ## How the water goes round
 
-- **In:** the kinaru (open well) in the fodder plot's east end fills the 10,000 L sump by the gate first, with a 1 HP pump on its parapet; the borewell in the north-east corner tops the sump up when the well runs low. A submersible pump in the sump lifts it to the house tank on the roof of the stair room and service room at the front and to the 1,000 L shed tank on the feed store; the gate building (the worker's home and the common bathroom) has its own 500 L tank. A capped corporation line waits at the street for a village supply.
+- **In:** the kinaru (open well) in the fodder plot's east end fills the 10,000 L sump by the gate first, with a 1 HP pumpset in a small room between the well and the sump, which also fills a small thanni thotti (about 850 L) for washing; the borewell in the north-east corner tops the sump up when the well runs low. A submersible pump in the sump lifts it to the house tank on the roof of the stair room and service room at the front and to the 1,000 L shed tank on the feed store; the gate building (the worker's home and the common bathroom) has its own 500 L tank. A capped corporation line waits at the street for a village supply.
 - **House out:** all three baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.
 - **Gate building out:** the worker's WC, shower, basin and sink and the common bathroom's WC and basin drain to a small septic tank of their own by the street.
 - **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.
@@ -216,8 +216,9 @@ In all 67 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits
 | Cold water (CPVC) | 25 mm | 17 |
 | Cold water (CPVC) | 20 mm | 74 |
 | Hot water: the solar heater and the geysers (CPVC) | 15 mm | 32 |
-| Sump and rising main | 32 mm | 9 |
-| Sump and rising main | 25 mm | 65 |
+| Sump and rising main | 40 mm | 7 |
+| Sump and rising main | 32 mm | 7 |
+| Sump and rising main | 25 mm | 68 |
 | Corporation water line | 20 mm | 6 |
 | Soil, WC (uPVC SWR) | 110 mm | 33 |
 | Waste: floor traps, basins, sinks | 75 mm | 5 |
@@ -229,7 +230,7 @@ In all 67 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits
 | Biogas line to the kitchen hob | 15 mm | 42 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 18 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1617 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1646 |
 | 6 A sockets, 2.5 mm² | 2.5 mm² | 780 |
 | 16 A power, kitchen and washer, 4 mm² | 6 mm² | 21 |
 | 16 A power, kitchen and washer, 4 mm² | 4 mm² | 450 |
@@ -237,7 +238,7 @@ In all 67 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits
 | AC circuits, 4 mm² | 4 mm² | 83 |
 | Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 62 |
 | Geysers and the pump, 2.5 mm² | 4 mm² | 25 |
-| Geysers and the pump, 2.5 mm² | 2.5 mm² | 72 |
+| Geysers and the pump, 2.5 mm² | 2.5 mm² | 75 |
 | Earthing | — | 36 |
 | Lightning protection: air terminals, roof and down conductors, earth pits | — | 83 |
 | Data: cameras, Wi-Fi, TVs, the desks (Cat6) | 20 mm conduit | 284 |

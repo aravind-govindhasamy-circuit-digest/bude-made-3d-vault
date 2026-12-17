@@ -199,10 +199,15 @@ function buildPlumbing() {
   node('bore', 'rising', F.borewell.x, F.borewell.y, 0, 'Borewell with a 1.5 HP submersible pump, filling the sump', { d: 1 });
   run('rising', [[F.borewell.x, F.borewell.y, 0.3], [F.borewell.x, F.borewell.y, A.buried], [F.borewell.x, SUMP.y, A.buried], [SUMP.x + SUMP.w / 2, SUMP.y, A.buried], [SUMP.x + SUMP.w / 2, SUMP.y, 0]], 32, 'Borewell to the sump');
   node('sump', 'rising', SUMP.x, SUMP.y, 0, '10,000 L sump by the gate, filled by the borewell (and the corporation line where there is one)', { w: SUMP.w, d: SUMP.d });
-  // the kinaru (open well): a 1 HP open-well pump on its parapet fills the sump first; the borewell tops it up
-  const KN = F.kinaru;
+  // the kinaru (open well): a 1 HP pumpset in its small room fills the sump first (the borewell tops it up) and the thanni
+  // thotti beside the room; the thotti's tap is for washing, its overflow runs in a short channel to the fodder beds
+  const KN = F.kinaru, TT = F.thotti;
   node('well', 'rising', KN.x, KN.y, -KN.depth, `Kinaru (open well), ${KN.d}' across inside, stone-lined, about ${KN.depth}' deep to the water, a ${KN.parapet}' parapet and a lockable mesh cover`, { d: KN.d + 2 * KN.wall });
-  run('rising', [[KN.pump[0], KN.pump[1], 1], [KN.pump[0], KN.pump[1], A.buried], [KN.pump[0], SUMP.y - SUMP.d / 2, A.buried], [KN.pump[0], SUMP.y - SUMP.d / 2, 0]], 32, 'Kinaru pump to the sump');
+  run('rising', [[KN.x, KN.y + KN.d / 2 - 0.5, -10], [KN.x, KN.y + KN.d / 2 - 0.5, KN.parapet + 0.3], [KN.x, KN.y + KN.d / 2 + KN.wall + 0.6, KN.parapet + 0.3],
+    [KN.x, KN.y + KN.d / 2 + KN.wall + 0.6, 1], [KN.pump[0], KN.pump[1], 1]], 40, 'Kinaru suction pipe to the pumpset');
+  run('rising', [[KN.pump[0], KN.pump[1], 1], [KN.pump[0], SUMP.y - SUMP.d / 2, 1], [KN.pump[0], SUMP.y - SUMP.d / 2, 0]], 32, 'Kinaru pumpset to the sump');
+  run('rising', [[KN.pump[0], KN.pump[1], 1], [KN.pump[0] - 1.2, KN.pump[1], 1], [KN.pump[0] - 1.2, TT.y, 1], [TT.x, TT.y, TT.h + 0.3]], 25, 'Kinaru pumpset to the thanni thotti');
+  node('tap', 'rising', TT.x - TT.w / 2 - 0.2, TT.y, 0.9, `Thanni thotti, ${TT.w}' × ${TT.d}', 2'-6" high, about 850 L: a tap for washing, its overflow to the fodder beds`);
   node('pump', 'rising', PUMP[0], PUMP[1], -3, 'Submersible pump in the sump (no pump room needed), with float switches in the house tank and the shed tank');
   const R = [[...PUMP, -3], [...PUMP, A.buried], [56.5, PUMP[1], A.buried], [56.5, 42, A.buried], [29.2, 42, A.buried], [29.2, 14, A.buried],
     [28.6, 14, A.buried], [28.6, 14, ROOF + 0.3], [12.9, 14, ROOF + 0.3], [12.9, T.y, ROOF + 0.3], [12.9, T.y, T.base + T.height], [T.x, T.y, T.base + T.height]];
@@ -452,8 +457,8 @@ function buildWiring() {
   // the farm board: never cut by AWAY
   const fb = (id, kind, sys, name, pts) => circuit(id, kind, sys, name, pts, { db: 'FB', always: true });
   const lightAt = (room, x, y, h = 9, fitting = 'porch') => ({ kind: 'light', fitting, room, level: 0, x, y, h });
-  fb('F1', 'light', 'light', 'Shed lights: cow shed, goat shed, the hen coop, the compost shed', [lightAt('cow_shed', 78, -24, 10),
-    lightAt('goat_shed', 78, -5, 9), lightAt('hen_run', 79, 3, 7), lightAt('compost_shed', 37, -26, 8)]);
+  fb('F1', 'light', 'light', 'Shed lights: cow shed, goat shed, the hen coop, the compost shed, the pumpset room', [lightAt('cow_shed', 78, -24, 10),
+    lightAt('goat_shed', 78, -5, 9), lightAt('hen_run', 79, 3, 7), lightAt('compost_shed', 37, -26, 8), lightAt('kinaru_pumpset', 66, 85, FFL + 8, 'batten')]);
   fb('F2', 's16', 'power', 'Feed store: 16 A for the chaff cutter, a light, a 6 A socket', [lightAt('feed_store', 78, -14, FFL + 9.6, 'batten'),
     { kind: 's16', room: 'feed_store', level: 0, x: 71.6, y: -17.4, h: FFL + 3.5 }, { kind: 's6', room: 'feed_store', level: 0, x: 84.4, y: -11, h: FFL + 1 }]);
   fb('F3', 'bore', 'heavy', 'Borewell submersible pump, 1.5 HP, with a starter and a dry-run cut-out', [{ kind: 'bore', room: null, level: 0, x: F.borewell.x, y: F.borewell.y, h: 1.2, ground: true }]);
@@ -474,7 +479,7 @@ function buildWiring() {
     { kind: 's6', room: 'cow_shed', level: 0, x: 76.5, y: -19, h: 3, ground: true }, { kind: 's6', room: null, level: 0, x: 70.6, y: -12, h: 3, ground: true },
     { kind: 's6', room: null, level: 0, x: 70.7, y: -17.4, h: 8, ground: true }, { kind: 's6', room: null, level: 0, x: 70.7, y: -10.6, h: 8, ground: true }]);
   node('hub', 'data', 73.2, -17.6, FFL + 4.3, 'Farm controller (ESP32): tank levels, pumps, drip valves, soil sensors, coop door, shed fan and mister; phone alerts over Wi-Fi');
-  fb('F9', 'pump', 'heavy', 'Kinaru pump, 1 HP open-well pump on its parapet, switched by the relay node from the well and sump levels', [{ kind: 'pump', room: null, level: 0, x: F.kinaru.pump[0] + 0.6, y: F.kinaru.pump[1] + 0.4, h: 1.2, ground: true }]);
+  fb('F9', 'pump', 'heavy', 'Kinaru pumpset, 1 HP, in its room by the well: its starter with a dry-run cut-out, switched by the relay node from the well and sump levels, and a manual switch for filling the thanni thotti', [{ kind: 'pump', room: 'kinaru_pumpset', level: 0, x: 68.5, y: 86, h: FFL + 4.5 }]);
   node('hub', 'data', 15.2, 104, FFL + 4.5, 'Relay node: switches the kinaru pump, the sump pump and the borewell starter from the levels (the well first, the borewell only when the well runs low, never both at once; the dry-run cut-outs stay)');
   for (const [x, y, h, what] of [[F.kinaru.x, F.kinaru.y, 0.4, 'Level sensor, kinaru'], [SUMP.x, SUMP.y, 0.4, 'Level sensor, sump'], [A.tank.x, A.tank.y, A.tank.base + A.tank.height, 'Level sensor, house tank'], [A.farmTank.x, A.farmTank.y, A.farmTank.base + A.tank.height, 'Level sensor, shed tank']])
     node('sensor', 'farm', x, y, h, `${what} (ultrasonic, Wi-Fi)`);
@@ -687,7 +692,7 @@ export function servicesMarkdown() {
     '## Wet fittings', '', '| Fitting | Where | Cold | Hot | Drain |', '| --- | --- | --- | --- | --- |',
     ...[...FIXTURES, ...FARM_FIXTURES].map(f => `| ${f.t} | ${f.room} | yes | ${f.hot ? 'yes, solar heater and geyser' : '—'} | ${f.drain ?? '—'} |`), '',
     '## How the water goes round', '',
-    '- **In:** the kinaru (open well) in the fodder plot\'s east end fills the 10,000 L sump by the gate first, with a 1 HP pump on its parapet; the borewell in the north-east corner tops the sump up when the well runs low. A submersible pump in the sump lifts it to the house tank on the roof of the stair room and service room at the front and to the 1,000 L shed tank on the feed store; the gate building (the worker\'s home and the common bathroom) has its own 500 L tank. A capped corporation line waits at the street for a village supply.',
+    '- **In:** the kinaru (open well) in the fodder plot\'s east end fills the 10,000 L sump by the gate first, with a 1 HP pumpset in a small room between the well and the sump, which also fills a small thanni thotti (about 850 L) for washing; the borewell in the north-east corner tops the sump up when the well runs low. A submersible pump in the sump lifts it to the house tank on the roof of the stair room and service room at the front and to the 1,000 L shed tank on the feed store; the gate building (the worker\'s home and the common bathroom) has its own 500 L tank. A capped corporation line waits at the street for a village supply.',
     '- **House out:** all three baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.',
     '- **Gate building out:** the worker\'s WC, shower, basin and sink and the common bathroom\'s WC and basin drain to a small septic tank of their own by the street.',
     '- **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.',

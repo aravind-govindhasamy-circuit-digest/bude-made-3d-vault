@@ -1,5 +1,19 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 8: a thanni thotti and a pumpset room by the kinaru (Dec 17, built)
+
+The ask: a small thanni thotti near the kinaru, with a pumpset room. The "no pump room" rule from Dec 16 was about the
+old pump room by the gate; this one is only for the kinaru.
+
+- **Pumpset room:** 6' × 6' outside, a closed room between the kinaru and the sump, a steel door facing the thotti, a
+  light. The 1 HP pumpset and its starter with a dry-run cut-out sit inside; it fills the sump and the thotti.
+- **Thanni thotti:** 4' × 5' outside, 2'-6" high, about 850 L, beside the room; a tap for washing, the overflow to the
+  fodder beds.
+- **To make room:** the kinaru moved 1' south (still 15 m from every pit and animal shed), and the two west Napier beds
+  now stop short of it: the fodder area drops from about 1,900 to 1,700 sq.ft, still roughly half the green fodder.
+- **Cost:** all in ₹145.5–209 lakh (₹160.1–229.9 lakh with 10%), up ₹0.7–1.0 lakh: the room ₹0.6–0.8 L, the thotti
+  ₹0.08–0.15 L, the extra pipe a little. My estimates.
+
 ## Round 7: the wiring extras, the tanks and a kinaru (Dec 17, built)
 
 The asks: build all seven round-6 suggestions; show where the water tanks are; add a kinaru (open well).

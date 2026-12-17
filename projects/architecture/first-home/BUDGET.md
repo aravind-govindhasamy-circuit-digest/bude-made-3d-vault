@@ -8,22 +8,22 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 - **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹89–120.8 lakh.
 - **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹19–30.5 lakh.
-- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹10.7–17.6 lakh.
+- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹11.4–18.6 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹15.9–25.5 lakh.
-- **All of it:** ₹144.8–208 lakh, or ₹159.3–228.8 lakh with a 10% contingency.
+- **All of it:** ₹145.5–209 lakh, or ₹160.1–229.9 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
 | The house, with its portico, side veranda, kitchen yard and laundry court | 77.9–102.6 |
 | The house's services | 9.6–15.2 |
 | Fitting out the house | 19–30.5 |
-| The farm | 10.7–17.6 |
+| The farm | 11.4–18.6 |
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| **All in** | **144.8–208** |
-| **With 10% contingency** | **159.3–228.8** |
+| **All in** | **145.5–209** |
+| **With 10% contingency** | **160.1–229.9** |
 
 ## What the farm earns (estimates)
 
@@ -48,7 +48,7 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 | **Running costs** | **0.5–0.9** |
 | A live-in caretaker, part-time on the farm with the room free, at ₹8,000–10,000 a month | 0.96–1.2 |
 
-Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a year; after it, about ₹minus 1.3 to minus 0.1 lakh, a small loss. The family's own milk (about 1.5–2 L a day while the cow is in milk), eggs, vegetables, fruit and some cooking gas are worth about ₹0.6–0.8 lakh a year at shop prices, so the farm roughly pays for itself in food. It will not pay back the ₹10.7–17.6 lakh it costs to set up. With fewer animals the plot grows about half of their green fodder, against a tenth before.
+Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a year; after it, about ₹minus 1.3 to minus 0.1 lakh, a small loss. The family's own milk (about 1.5–2 L a day while the cow is in milk), eggs, vegetables, fruit and some cooking gas are worth about ₹0.6–0.8 lakh a year at shop prices, so the farm roughly pays for itself in food. It will not pay back the ₹11.4–18.6 lakh it costs to set up. With fewer animals the plot grows about half of their green fodder, against a tenth before.
 
 ## Rates and sources
 
@@ -114,7 +114,7 @@ What the house needs beyond the house rate, from services.js.
 | 200 L evacuated-tube solar water heater on the terrace and its hot lines to the two geysers | 0.3–0.45 | assumed |
 | Rooftop solar, 5 kW: nine panels in three rows on the stair room and service room roof, the mounting frames, a hybrid inverter, a 5 kWh lithium battery, the net meter (before any PM Surya Ghar subsidy; check eligibility) | 3.8–5.5 | assumed |
 | Three-phase supply for about 18 kW sanctioned: the TNEB application and its fees (applying is the owner's step, through a licensed contractor), the service cable, the 4-pole away isolator | 0.35–0.7 | assumed |
-| Rising main from the sump (74 m with the borewell line, buried) | 0.4–0.7 | assumed |
+| Rising main from the sump (82 m with the borewell line, buried) | 0.4–0.7 | assumed |
 | Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (125 m with chambers) | 0.3–0.5 | assumed |
 | Rain-water outlets, four downpipes and the recharge pit | 0.2–0.35 | assumed |
 | 10,000 L underground rain tank on the north lawn (RCC or ferrocement, about 6' × 10' × 6'-6" inside), a first-flush diverter and filter, a manhole and vent, a 0.5 hp pump into the farm branch for the drip lines and the shed tank, an ESP32 level sensor, the overflow to the recharge pit | 1.2–1.8 | assumed |
@@ -169,10 +169,12 @@ Sheds, feed store, fences, biogas, compost, fodder, water, equipment and the ani
 | Feed store, a closed room (112 sq.ft × ₹1,800–2,300) | 2–2.6 | assumed |
 | 500 L shed tank, troughs with float valves, farm water branch (168 m with the worker's line) | 0.25–0.4 | assumed |
 | Kinaru (open well) in the fodder plot's east end: 8' across inside, about 35' deep until the water (a local well digger finds the real depth and may need to go deeper), stone-lined, a 3' parapet, a lockable steel mesh cover and a pulley frame | 2–4 | assumed |
-| Kinaru pump: a 1 HP open-well pump on the parapet, its pipe buried to the sump, a level sensor, the farm board circuit | 0.25–0.4 | assumed |
+| Kinaru pumpset: a 1 HP open-well pump on a plinth, its starter with a dry-run cut-out, the suction pipe from the well, pipes to the sump and the thanni thotti, a level sensor, the farm board circuit | 0.27–0.44 | assumed |
+| Pumpset room beside the kinaru: a small closed room, 6' × 6' (36 sq.ft × ₹1,800–2,300), with a steel door, a vent, a light | 0.6–0.8 | assumed |
+| Thanni thotti: a small open cement tank, 4' × 5' outside and 2'-6" high, about 850 L, plastered and waterproofed inside, a tap, an overflow channel to the fodder beds | 0.08–0.15 | assumed |
 | 1 m³ fixed-dome biogas plant | 0.25–0.35 | assumed |
 | Compost shed and two vermicompost beds, first worms | 0.25–0.4 | assumed |
-| Napier slips for six beds (about 1,900 sq.ft) and 13 fodder tree saplings, bed preparation | 0.25–0.4 | assumed |
+| Napier slips for six beds (about 1,700 sq.ft) and 13 fodder tree saplings, bed preparation | 0.25–0.4 | assumed |
 | Fruit trees, coconut palms, bananas, kitchen garden beds | 0.5–0.9 | assumed |
 | Drip lines for the fodder beds, kitchen garden and trees | 0.45–0.75 | assumed |
 | Farm wiring: farm board, its feed from the gate, shed and drive lights, pump starters | 0.5–0.8 | assumed |
@@ -189,7 +191,7 @@ Sheds, feed store, fences, biogas, compost, fodder, water, equipment and the ani
 | Automatic coop door, a hanging hen feeder and nipple drinkers | 0.055–0.1 | assumed |
 | Cow shed fan and misting line on a thermostat | 0.08–0.15 | assumed |
 | Two Wi-Fi shed cameras on the house recorder | 0.06–0.1 | assumed |
-| **Subtotal** | **10.7–17.6** | |
+| **Subtotal** | **11.4–18.6** | |
 
 ## The outbuildings, kept modest
 

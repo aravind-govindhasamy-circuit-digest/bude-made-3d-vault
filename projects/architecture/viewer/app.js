@@ -855,6 +855,13 @@ const F = {
     for (const s of [-1, 1]) box(g, 0.25, 4.5, 0.25, s * (R + 0.1), h, 0, M.metal);
     box(g, 2 * R + 0.5, 0.2, 0.2, 0, h + 4.5, 0, M.metal); cyl(g, 0.4, 0.4, 0.15, 0, h + 4.0, 0, M.metal, 14);
   },
+  thotti(g, { w = 4, d = 5, h = 2.5 }) {               // thanni thotti: a small open cement tank, 4½" walls, water near the top, a tap and an overflow
+    const t = 0.375;
+    box(g, w, 0.3, d, 0, 0, 0, M.wallSide);
+    for (const [x, z, sx, sz] of [[0, -d / 2 + t / 2, w, t], [0, d / 2 - t / 2, w, t], [-w / 2 + t / 2, 0, t, d - 2 * t], [w / 2 - t / 2, 0, t, d - 2 * t]]) box(g, sx, h, sz, x, 0, z, M.wallSide);
+    box(g, w - 2 * t, 0.02, d - 2 * t, 0, h - 0.35, 0, M.water).castShadow = false;
+    cyl(g, 0.06, 0.06, 0.5, -w / 2 - 0.2, 0.9, 0, M.metal, 8); cyl(g, 0.08, 0.08, 0.6, w / 2 + 0.25, h - 0.3, d / 2 - 0.6, M.metal, 8);
+  },
   pond(g, { w = 10, d = 6 }) {                          // lotus pond: stone kerb, dark water, pads and buds
     for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.8, 0.8], [0, d / 2, w + 0.8, 0.8], [-w / 2, 0, 0.8, d], [w / 2, 0, 0.8, d]]) box(g, sx, 0.7, sz, x, 0, z, M.granite);
     box(g, w - 0.2, 0.02, d - 0.2, 0, 0.35, 0, M.pondWater).castShadow = false;
