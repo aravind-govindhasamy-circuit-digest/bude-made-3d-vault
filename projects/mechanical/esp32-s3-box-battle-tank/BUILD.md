@@ -5,6 +5,7 @@ Do the steps in order and don't skip the checks. Nothing here has been built
 yet, so if a part doesn't fit, stop and fix the number in the model (step 2)
 instead of forcing it.
 
+![End-product preview](renders/box_tank_preview.jpg)
 ![Assembly](renders/box_tank_assembly.png)
 ![Side view](renders/box_tank_side.png)
 
