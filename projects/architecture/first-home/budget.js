@@ -7,6 +7,8 @@ import * as P from './plan.js';
 import * as S from './services.js';
 
 const area = ids => P.ROOMS.filter(r => ids.includes(r.id)).reduce((s, r) => s + r.rects.reduce((t, [a, b, c, d]) => t + (c - a) * (d - b), 0), 0);
+const FLOORS = { vitrified: area(P.ROOMS.filter(r => r.level < 2 && !r.outer && r.floor === 'tile').map(r => r.id)),
+  granite: area(['kitchen', 'pantry']), cream: area(P.ROOMS.filter(r => r.floor === 'oxideLight').map(r => r.id)) };
 export const AREAS = {
   ground: area(P.ROOMS.filter(r => r.level === 0 && !r.outdoor && !r.outer && !r.stair).map(r => r.id)),   // indoor rooms, wall centre-lines (the stair hall is priced on its own line)
   first: area(P.ROOMS.filter(r => r.level === 1 && !r.outdoor && !r.stair).map(r => r.id)),                  // the first floor, the window seat included
@@ -34,7 +36,7 @@ export const RATES = [
   ['Open sheds on posts with a tiled lean-to roof', '₹500–900 per sq.ft', 'Assumed'],
   ['uPVC windows', '₹450–850 per sq.ft', '[HouseYog, 2026](https://www.houseyog.com/blog/doors-and-windows-cost-india/); the line prices only the step up from the ordinary frames in the house rate (assumed)'],
   ['Teak main door', '₹1,500–4,500 per sq.ft', 'Same source'],
-  ['Red-oxide floor', '₹60–120 per sq.ft', '[Verified.RealEstate, Tamil Nadu 2025](https://community.verified.realestate/article/best-flooring-options-for-houses-flats-in-tamil-nadu-2025-guide-with-prices/): inside the house rate, now on both floors'],
+  ['Red-oxide floor', '₹60–120 per sq.ft', '[Verified.RealEstate, Tamil Nadu 2025](https://community.verified.realestate/article/best-flooring-options-for-houses-flats-in-tamil-nadu-2025-guide-with-prices/): the floor the house rate assumes; the mixed floors (Dec 17) are priced as a premium on top of it'],
   ['Automatic cattle drinking bowl', 'about ₹1,300 each', '[Agri-Route](https://agri-route.com/products/cow-automatic-water-bowl)'],
 ];
 
@@ -57,7 +59,7 @@ export const PARTS = [
       ['RCC stair in front of the kitchen beside the portico, to the first floor and on to the terrace: a compact U of three short flights and two landings a floor, its plinth, black granite treads and risers with anti-skid nosings, steel rails on both sides of every flight, a garden-tool cupboard under the first landing (the stair room over it is in the house area)', [2.4, 3.8], 'assumed'],
       ['Closing the stair into a stair hall: about 780 sq.ft of 9" brick wall on its three open faces over two floors, plastered and painted, a 3\' steel main gate with a lock off the portico, a door from the landing into the first-floor lobby and one onto the balcony, two jali windows with grills on the south (the front\'s tall glass is in the facade lines), lights', [1.95, 2.9], 'assumed'],
       ['Store room off the bedroom lobby and a walk-in pantry opening off the kitchen, where the old inside stair was: steel shelves and a cupboard, one door, two small windows', [0.3, 0.55], 'assumed'],
-      ['Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate)', [0.25, 0.45], 'assumed'],
+      ['Master bedroom false ceiling with cove lights (the only false ceiling; light vitrified floors upstairs, in the mixed-floors line)', [0.25, 0.45], 'assumed'],
       ['uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows', [0.5, 1.0], 'assumed'],
       ['A teak main door and frame, over the house rate\'s ordinary door (flush doors inside are in the house rate)', [0.3, 0.9], 'assumed'],
       ['Master bath upgrade: bathtub, a rain shower behind a frameless glass screen with a linear drain, a vanity with two basins and mirrors, better fittings', [1.25, 2.3], 'assumed'],
@@ -74,7 +76,8 @@ export const PARTS = [
       ['Family terrace: a 14\' × 12\' steel and wood pergola with a shade cloth, an oonjal, an outdoor table and two benches, a barbecue and tea counter with a sink, raised herb and flower beds on drip, string lights and two weatherproof sockets', [1.8, 3.1], 'assumed'],
       ['Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines', [1.0, 1.6], 'assumed'],
       ['Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks', [1.25, 2.0], 'assumed'],
-      ['Athangudi tiles at the sit-out and the pooja, the blue dado band', [0.3, 0.6], 'assumed'],
+      ['Athangudi tiles at the sit-out and the pooja, the blue dado band on the outside walls only (plain plaster inside since Dec 17)', [0.2, 0.45], 'assumed'],
+      [`Mixed floors, all light, over the oxide in the house rate: 2' × 4' light vitrified in the living, dining, lobby, both bedrooms and the first floor (${sqft(FLOORS.vitrified)} sq.ft × ₹0–60 more), light granite in the kitchen and pantry (${sqft(FLOORS.granite)} sq.ft × ₹30–90 more), cream oxide in the store (${sqft(FLOORS.cream)} sq.ft × ₹10–30 more)`, [L((FLOORS.vitrified * 0 + FLOORS.granite * 30 + FLOORS.cream * 10) / 1e5), L((FLOORS.vitrified * 60 + FLOORS.granite * 90 + FLOORS.cream * 30) / 1e5)], 'assumed'],
       ['Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace', [0.6, 1.0], 'assumed'],
     ] },
   { part: 'The facade: Kerala, Chettinad and modern together', kind: P_HOUSE,
@@ -130,8 +133,8 @@ export const PARTS = [
       ['Two geysers (15 L for the common bath, 25 L for the master bath)', [0.17, 0.3], 'assumed'],
       ['Wardrobes: a 6\' one in Bedroom 1, a 5\'-6" one in Bedroom 2\'s dressing bay and the master walk-in (about 27 running ft)', [2.5, 4.0], 'assumed'],
       ['Master bedroom, so it doesn\'t look empty: an upholstered bench at the bed\'s foot, a Tanjore-style painting over the headboard, a brass uruli, a large plant, curtains on the balcony window', [0.4, 0.8], 'assumed'],
-      ['Beds, mattresses and side tables for three bedrooms', [1.2, 2.0], 'assumed'],
-      ['Sofas, dining table and chairs, coffee tables, two desks and chairs, bookshelves, armchairs, the window seat cushions, the balcony set', [2.0, 3.2], 'assumed'],
+      ['Beds, mattresses and side tables for three bedrooms (a queen in Bedroom 2)', [1.1, 1.85], 'assumed'],
+      ['Sofas, a 5\'-6" dining table with a wall bench and three chairs, coffee tables, two desks and chairs, bookshelves, armchairs, the window seat cushions, the balcony set', [2.0, 3.2], 'assumed'],
       ['Two TV units with storage: a console with drawers and shutters under each TV and a cabinet over it (living, master suite)', [0.4, 0.7], 'assumed'],
       ['TVs in the living and the master suite, a soundbar', [0.7, 1.3], 'assumed'],
       ['Projector room: a 4K home projector on a ceiling mount, a 100" fixed-frame screen, a soundbar with two tower speakers, a low console, blackout curtains, dimmers, HDMI and power in the ceiling', [1.0, 2.0], 'assumed'],

@@ -88,6 +88,7 @@ const FINISH = {
     for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(i * w / 4, 0); g.lineTo(i * w / 4 + w, h); g.moveTo(i * w / 4, h); g.lineTo(i * w / 4 + w, 0); g.stroke(); }
   } },
   oxide: { ft: 8, draw: noiseTex(168, 18) },                        // red-oxide thinnai floor
+  oxideLight: { ft: 8, draw: noiseTex(168, 18) },                   // cream oxide, the same polished lime finish, paler
   stone: { ft: 6, draw: gridTex('#cdcdcd', '#adadad', 2) },
   carpet: { ft: 4, draw: noiseTex(186, 22, 14000) },
   deck: { ft: 6, draw: plankTex(150, '#7d7d7d', 12), size: 512 },
@@ -586,11 +587,18 @@ const F = {
     box(g, 1.5, 0.02, 1.1, w * 0.28, 2.96, -0.5, M.metal);
     for (let i = 0; i < stools; i++) stool(g, -w / 2 + w / stools * (i + 0.5), d / 2 + 0.95);
   },
-  diningTable(g, { len = 8.5, wid = 3.8 }) {
+  // bench: a bench on the -z (wall) side instead of chairs, and one end chair, so the table sits close to a wall
+  diningTable(g, { len = 8.5, wid = 3.8, bench = false }) {
     rbox(g, len, 0.16, wid, 0.06, 0, 2.3, 0, M.woodDark);
     for (const s of [-1, 1]) box(g, 0.35, 2.3, wid - 0.9, s * (len / 2 - 1.2), 0, 0, M.woodDark);
-    for (const x of [-len / 3, 0, len / 3]) { chair(g, x, wid / 2 + 0.55, Math.PI); chair(g, x, -wid / 2 - 0.55, 0); }
-    chair(g, len / 2 + 0.6, 0, -Math.PI / 2); chair(g, -len / 2 - 0.6, 0, Math.PI / 2);
+    const xs = len < 6.5 ? [-len / 4, len / 4] : [-len / 3, 0, len / 3];
+    for (const x of xs) { chair(g, x, wid / 2 + 0.55, Math.PI); if (!bench) chair(g, x, -wid / 2 - 0.55, 0); }
+    if (bench) {
+      const z = -wid / 2 - 0.35;
+      rbox(g, len - 0.6, 0.14, 1.1, 0.04, 0, 1.4, z, M.woodDark);
+      for (const s of [-1, 1]) box(g, 0.14, 1.4, 0.9, s * (len / 2 - 0.7), 0, z, M.woodDark);
+      chair(g, len / 2 + 0.6, 0, -Math.PI / 2);
+    } else { chair(g, len / 2 + 0.6, 0, -Math.PI / 2); chair(g, -len / 2 - 0.6, 0, Math.PI / 2); }
     for (const x of [-len / 4, len / 4]) tall(g, 0.9, 0.7, 0.9, x, 6.2, 0, M.linen, UNIT_CYL);   // pendants
   },
   sideboard(g, { w = 6, d = 1.5 }) {
@@ -2220,10 +2228,25 @@ class Viewer {
     };
     // A THEME dado splits each piece at the band height: painted below, plaster above; a sill keeps its top symbol.
     const dado = THEME.dado?.h ?? -Infinity;
-    const cutWall = (p, mats, cad, dadoMats = M.dado) => {
+    // THEME.dado.outside: the band goes only on faces that look outdoors, so rooms stay plain plaster inside.
+    // Box faces: 0 +x, 1 -x, 4 +z (plan +y), 5 -z; an interval's plus room lies on its + side.
+    const ivs = P.wallIntervals(L.id), outdoors = id => !id || roomById[id]?.outdoor;
+    const outFaces = (axis, c, s) => {
+      const v = ivs.find(v => v.axis === axis && Math.abs(v.c - c) < 1e-6 && v.a - 1e-6 <= s && s <= v.b + 1e-6 && v.t > 0)
+        ?? ivs.find(v => v.axis === axis && Math.abs(v.c - c) < 1e-6 && v.a - 1e-6 <= s && s <= v.b + 1e-6);
+      if (!v) return [];
+      const [pf, mf] = axis === 'h' ? [4, 5] : [0, 1];
+      return [...(outdoors(v.plus) ? [pf] : []), ...(outdoors(v.minus) ? [mf] : [])];
+    };
+    const paint = (mats, faces) => mats.map((m, i) => faces.includes(i) ? M.dado[0] : m);
+    const cutWall = (p, mats, cad, dadoMats = M.dado, faces = null) => {
+      const outside = THEME.dado?.outside;
+      if (outside) faces ??= outFaces(p.axis, p.c, (p.a + p.b) / 2);
       for (const [y0, y1, low] of [[p.y0, Math.min(p.y1, dado), true], [Math.max(p.y0, dado), p.y1, false]]) {
         if (y1 - y0 < 0.01) continue;
-        const top = y1 === p.y1, m = wall({ ...p, y0, y1 }, low ? (top ? dadoMats : M.dado) : mats, top ? cad : M.cadWalls);
+        const top = y1 === p.y1;
+        const lowMats = outside ? paint(top ? mats : M.walls, faces) : top ? dadoMats : M.dado;
+        const m = wall({ ...p, y0, y1 }, low ? lowMats : mats, top ? cad : M.cadWalls);
         CUTS[L.id].push({ m, y0, y1 });
       }
     };
@@ -2233,7 +2256,8 @@ class Viewer {
       else cutWall(p, M.walls, M.cadWalls);
     }
     // RCC columns on the one grid shared by every floor: 12" square, proud of the 9" and 6" walls
-    for (const [x, y] of P.columnsOn(L.id)) cutWall({ axis: 'h', c: y, a: x - COLUMN / 2, b: x + COLUMN / 2, t: COLUMN, y0: -0.02, y1: WALL_H }, M.walls, M.cadWalls);
+    for (const [x, y] of P.columnsOn(L.id)) cutWall({ axis: 'h', c: y, a: x - COLUMN / 2, b: x + COLUMN / 2, t: COLUMN, y0: -0.02, y1: WALL_H }, M.walls, M.cadWalls,
+      M.dado, THEME.dado?.outside ? [...outFaces('h', y, x), ...outFaces('v', x, y)] : null);
     // full-height glass sliding walls round the OTS courtyard, mullions every ~4'
     for (const v of P.wallIntervals(L.id).filter(P.isGlass)) {
       const len = v.b - v.a, H = v.axis === 'h', at = s => H ? [wx(s), wz(v.c)] : [wx(v.c), wz(s)];
@@ -3163,7 +3187,7 @@ class Viewer {
     $('i-group').textContent = `${LEVELS[room.level].name} · ${room.group}${room.outdoor ? ' · outdoor' : ''}`;
     $('i-name').textContent = room.name;
     $('i-local').textContent = room.local || '';
-    const finishName = { wet: 'Anti-skid tile', tile: 'Vitrified tile', wood: 'Wood floor', marble: 'Marble', paver: 'Pavers', oxide: 'Red-oxide floor', stone: 'Granite', carpet: 'Carpet', roof: 'Weathering tiles', lawn: 'Lawn', pebble: 'Pebbles', deck: 'Deck tiles', soft: 'Rubber play tiles' }[room.floor];
+    const finishName = { wet: 'Anti-skid tile', tile: 'Vitrified tile', wood: 'Wood floor', marble: 'Marble', paver: 'Pavers', oxide: 'Red-oxide floor', oxideLight: 'Cream-oxide floor', stone: 'Granite', carpet: 'Carpet', roof: 'Weathering tiles', lawn: 'Lawn', pebble: 'Pebbles', deck: 'Deck tiles', soft: 'Rubber play tiles' }[room.floor];
     $('i-chips').innerHTML = `<span class="chip">Vastu · ${zd === 'C' ? 'Centre' : zd} ${zn}</span><span class="chip">${room.void ? 'Open void' : finishName}</span>`;
     $('i-facts').innerHTML = [
       ['Clear size', `${P.ftIn(s.w)} × ${P.ftIn(s.d)}`, `${P.metres(s.w)} × ${P.metres(s.d)} m`],

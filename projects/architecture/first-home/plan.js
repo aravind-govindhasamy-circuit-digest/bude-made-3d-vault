@@ -55,7 +55,10 @@ export const DIR = { '+x': 'North', '-x': 'South', '+y': 'East', '-y': 'West' };
 
 export const GROUPS = ['Arrival', 'Living', 'Kitchen', 'Bedrooms', 'Master Suite', 'Circulation', 'Terrace', 'Garden', 'Farm', 'Outbuildings'];
 
-// Lime-white walls with a Chettinad-blue band, blue doors and window frames, red-oxide floors.
+// Lime-white walls (the Chettinad-blue band on outside faces only), blue doors and window frames. Floors mixed by room, all light
+// (Dec 17, their words "mixed please, use them all as per need in the rooms"): light vitrified in the living, dining, lobby and
+// bedrooms; light granite in the kitchen, pantry, portico and stair; cream oxide in the store; red oxide on the thinnais, the
+// veranda and the terrace's stair room; Athangudi at the sit-out and the pooja; anti-skid ceramic in the baths, yard and service room.
 const BLUE = 0x1f4f9c;
 export const THEME = {
   colors: {
@@ -64,8 +67,8 @@ export const THEME = {
     leaf: 0x4e7d3c, palmLeaf: 0x6a9a48, trunk: 0x6b4c31, pot: 0xa5532e, soil: 0x6b4a32, tile: 0xb4552f,
     sheet: 0xa8502f,   // the veranda and kitchen-yard roofs in terracotta tile-profile sheets, so they read as Kerala tiles
   },
-  floors: { oxide: 0xb5453a, wet: 0xe4effc, tile: 0xf3efe6, stone: 0xfff1dc, paver: 0xf5c79a, roof: 0xf0a58a, pebble: 0xe8dcc4, lawn: 0x9fd47a, wood: 0xc8935a, deck: 0xb07a4f },
-  dado: { h: 3, color: BLUE },
+  floors: { oxide: 0xb5453a, oxideLight: 0xf1e6cf, wet: 0xe4effc, tile: 0xf3efe6, stone: 0xfff1dc, paver: 0xf5c79a, roof: 0xf0a58a, pebble: 0xe8dcc4, lawn: 0x9fd47a, wood: 0xc8935a, deck: 0xb07a4f },
+  dado: { h: 3, color: BLUE, outside: true },   // the blue band on outside faces only; plain warm white plaster inside (his ask, Dec 17)
 };
 
 // The stair at the front, in front of the kitchen beside the portico (see stairPlan): the compact U that was inside the
@@ -97,7 +100,7 @@ export const ROOMS = [
       'Under a steel-sheet roof on slim steel pipe posts, no RCC canopy or pillars, red-oxide floor: shade for the south wall and a dry way to the kitchen yard and the laundry court',
       'The same steel roof runs on over the kitchen utility yard beside it, so the veranda and the yard are one covered strip',
       'Steps down to the kitchen yard halfway along and to the laundry court path at the back, so the house needs no second door'] },
-  { id: 'living', name: 'Living', local: 'வரவேற்பறை', level: 0, group: 'Living', floor: 'oxide',
+  { id: 'living', name: 'Living', local: 'வரவேற்பறை', level: 0, group: 'Living', floor: 'tile',
     rects: [[12, 22, 24, 34], [24, 22, 28, 29.5]], label: [18, 27.5],
     notes: ['The room you enter from the sit-out; open to the dining behind it, so the two read as one hall',
       'Windows east and north for the morning light; a sofa facing the TV on the kitchen wall, a rug and a coffee table',
@@ -106,17 +109,17 @@ export const ROOMS = [
     rects: [[24, 29.5, 28, 34]], label: [26, 31.8], labelScale: 0.6,
     notes: ['North-east corner (Ishanya), off the living room; a granite shelf on the east wall, facing west',
       'A small east window high up for the morning sun'] },
-  { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'oxide',
+  { id: 'dining', name: 'Dining', local: 'சாப்பாட்டு அறை', level: 0, group: 'Living', floor: 'tile',
     rects: [[6.5, 16, 28, 22]], label: [24.5, 17.2],
     notes: ['The middle of the house, open to the living: no bedroom opens off it any more, they open off a lobby behind a door',
       'Its south-west corner opens into the kitchen through a 3\'-9" wide arch, and the bedroom lobby\'s door is beside it, out of sight of the main door',
       'A six-seat table across the dining and the living under the hall beam, a sideboard; an RCC loft on the lobby wall'] },
-  { id: 'bed_lobby', name: 'Bedroom Lobby', level: 0, group: 'Bedrooms', floor: 'oxide',
+  { id: 'bed_lobby', name: 'Bedroom Lobby', level: 0, group: 'Bedrooms', floor: 'tile',
     rects: [[6.5, 12, 22, 16]], label: [17, 14], labelScale: 0.5, labelW: 5,
     notes: ['A 3\'-6" clear lobby behind its own door, so the bedrooms and the bath never open onto the living or the dining: Bedroom 1, the common bath and the store room open off its sides, and it runs straight on to Bedroom 2\'s door at its far end',
       'Its door is in the dining\'s quiet corner by the kitchen arch, out of sight of the main door; a low night light along the floor for the walk to the bath',
       'An RCC loft along the bedroom wall over the doors'] },
-  { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'tile',
+  { id: 'kitchen', name: 'Kitchen', local: 'சமையலறை', level: 0, group: 'Kitchen', floor: 'stone',
     rects: [[-3, 22, 12, 34]], label: [5.5, 27.4],
     notes: ['South-east corner (Agni, Vastu): 15\' × 12\', joined with the old pantry space so it is a big kitchen with a walk-in pantry opening off it',
       'A modular kitchen: granite counter along the east wall and a long return on the south wall, the steel sink under the east window, a tall unit and the fridge on the living wall',
@@ -143,15 +146,15 @@ export const ROOMS = [
       'Jali windows with grills on the south wall on both floors for air; on the front, one tall glass window up all three floors (12 mm toughened laminated solar-control glass, a top-hung vent and a steel guard bar on each floor); the kitchen\'s east window borrows light from the hall',
       'A cupboard for garden tools under the first landing',
       'UPS room in the middle of the U, under the stair\'s well: a closed 6\' × 4\' RCC room built like a bunker (6" RCC walls and roof, a steel fire door off the stair foot, no window, a vent to the hall, a smoke detector), for the solar inverter, its battery and the main changeover: cool, dry, locked and safe from fire and theft'] },
-  { id: 'store', name: 'Store Room', level: 0, group: 'Kitchen', floor: 'oxide',
+  { id: 'store', name: 'Store Room', level: 0, group: 'Kitchen', floor: 'oxideLight',
     rects: [[-3, 12, 6.5, 17]], label: [1.75, 14.6], labelScale: 0.5,
     notes: ['A lockable store for valuables, luggage, the gas spare and the tool box while the house is shut',
       'Steel shelves on two walls and an RCC loft over the door; its door off the bedroom lobby (9\'-6" × 5\', smaller than before so the kitchen could grow)'] },
-  { id: 'pantry', name: 'Pantry', level: 0, group: 'Kitchen', floor: 'oxide',
+  { id: 'pantry', name: 'Pantry', level: 0, group: 'Kitchen', floor: 'stone',
     rects: [[-3, 17, 6.5, 22]], label: [1.75, 19.4], labelScale: 0.5,
     notes: ['A walk-in pantry opening off the kitchen through a 3\' arch, no door: rice, dal, oil and pickles, the spare appliances, a deep freezer later',
       'A small high window on the south wall; an RCC loft along the store room wall'] },
-  { id: 'master_bed', name: 'Bedroom 1', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'oxide',
+  { id: 'master_bed', name: 'Bedroom 1', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'tile',
     rects: [[-3, 0, 12, 12]], label: [4.5, 6.6],
     notes: ['South-west (Nairutya, Vastu): head to the south wall; the master suite is upstairs now, so this is the ground-floor bedroom',
       'Windows west and south behind grills and mesh; a queen bed, a 6\' wardrobe on the bath wall, an RCC loft over the door wall',
@@ -163,24 +166,24 @@ export const ROOMS = [
       'A 3\' door that opens out into the lobby with no step at the threshold, so a fallen person never blocks it; a walk-in shower with a linear drain, no curb and no glass, a curtain on a track, a fold-down seat; grab bars in the shower, beside the WC and at the basin',
       'Anti-skid tiles, a comfort-height WC, lever taps, a low night light and a call bell that rings in the living hall; the geyser high on the wet wall; a towel rail opposite the shower',
       'High west window over the shower; exhaust fan ducted up to the terrace; a shallow RCC loft over the door for buckets and spares'] },
-  { id: 'bed2', name: 'Bedroom 2', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'oxide',
+  { id: 'bed2', name: 'Bedroom 2', local: 'படுக்கை அறை', level: 0, group: 'Bedrooms', floor: 'tile',
     rects: [[18.5, 0, 28, 12], [22, 12, 28, 16]], label: [23.2, 6.6],
     notes: ['North-west (Vayavya): for parents or guests', 'Bigger now: it takes the dining\'s old corner as a 6\' × 4\' dressing bay, entered from the end of the bedroom lobby; a 5\'-6" wardrobe on the north wall in the bay, a queen bed, an RCC loft over the wardrobe',
       'Windows west and north',
       'The AC over the north window, its outdoor unit on the window\'s sunshade'] },
 
   // ═══════════════════════════ FIRST FLOOR: THE MASTER SUITE ═══════════════════════════════
-  { id: 'master_suite', name: 'Master Bedroom', local: 'படுக்கை அறை', level: 1, group: 'Master Suite', floor: 'oxide',
+  { id: 'master_suite', name: 'Master Bedroom', local: 'படுக்கை அறை', level: 1, group: 'Master Suite', floor: 'tile',
     rects: [[12, 12, 25, 34], [25, 12, 28, 24.5]], label: [20, 28.6],
     notes: ['16\' × 22\' over the dining and the living, its door at the far end of the projector room beside the work space door, away from the stair: a king bed with its head to the south wall (Vastu), the TV unit with storage on the north wall',
       'A window seat inside the north wall, not built out; a window east over the balcony (the balcony\'s one door is from the stair hall)',
       'The AC over the north window, its outdoor unit on that window\'s sunshade; an RCC loft on the walk-in wall',
       'The walk-in wardrobe is the only way to the bath, so the wardrobe sits between the bedroom and the bathroom'] },
-  { id: 'bay', name: 'Window Seat', level: 1, group: 'Master Suite', floor: 'oxide',
+  { id: 'bay', name: 'Window Seat', level: 1, group: 'Master Suite', floor: 'tile',
     rects: [[25, 24.5, 28, 34]], label: [26.4, 26.6], labelRot: 90, labelScale: 0.4, labelW: 5,
     notes: ['Inside the bedroom, within the wall line (nothing sticks out of the house): a 7\' wide low window on the north wall over a cushioned seat',
       'For reading in the soft north light; drawers under the seat'] },
-  { id: 'walkin', name: 'Walk-in Wardrobe', level: 1, group: 'Master Suite', floor: 'oxide',
+  { id: 'walkin', name: 'Walk-in Wardrobe', level: 1, group: 'Master Suite', floor: 'tile',
     rects: [[18.5, 0, 28, 12]], label: [23.5, 6.2], labelScale: 0.55,
     notes: ['Between the bedroom and the bath: full-height wardrobes on two walls, a full-length mirror and a dressing console',
       'A high west window for light; RCC lofts over the wardrobes; over bedroom 2'] },
@@ -189,7 +192,7 @@ export const ROOMS = [
     notes: ['6\' × 11\'-3" inside, entered at its dry end from the walk-in wardrobe: everything in one line on the wet wall, dry to wet, the double vanity with mirrors by the door, then the WC, then behind a frameless glass screen a rain shower and the bathtub under the window',
       'Over the ground floor\'s common bath and lined up with it, WC over WC and basin over basin, on the same soil stack; its walls stand right on the common bath\'s walls below',
       'A linear drain at the glass screen keeps the dry end dry; solar hot water with a geyser over the wet zone for cloudy days; a towel rail at the screen\'s opening; a high window and an exhaust fan; a shallow loft over the door'] },
-  { id: 'study', name: 'Work Space', level: 1, group: 'Master Suite', floor: 'oxide',
+  { id: 'study', name: 'Work Space', level: 1, group: 'Master Suite', floor: 'tile',
     rects: [[-3, 0, 12, 12]], label: [4.5, 7.6],
     notes: ['Over bedroom 1, its own door off the projector room: two desks, each with a computer, for two people working at once',
       'The desk under the west window; the second desk on the bath wall with a two-monitor setup and the PS5, a gaming chair at it',
@@ -199,7 +202,7 @@ export const ROOMS = [
     rects: [[-3, 34, 12, 46]], floorRects: [], label: [4.6, 40.2], labelScale: 0.5, labelW: 5,
     notes: ['The stair arrives on a 3\'-9" wide flat landing that runs the whole length of the portico wall: a door into the projector room, a door out onto the balcony (the balcony\'s only door), and at its far end the foot of the flight up; both doors lock',
       'The same easy U goes on up to the terrace over the first one, inside the same walls: 7, 4 and 7 steps of 6¼" by 12", two flat landings, 3\'-6" wide, rails on both sides, so nobody squeezes past the well to get up'] },
-  { id: 'lounge', name: 'Projector Room', level: 1, group: 'Master Suite', floor: 'oxide',
+  { id: 'lounge', name: 'Projector Room', level: 1, group: 'Master Suite', floor: 'tile',
     rects: [[-3, 12, 12, 34]], label: [2.6, 27.4], labelScale: 0.6,
     notes: ['The lounge and the library as one open room over the kitchen, the store, the pantry and the dining\'s corner: no wall between them, entered straight from the stair hall\'s landing; at its far end, side by side, the doors to the work space and the master bedroom',
       'A 100" screen on the work space wall with a low console, a soundbar and two tower speakers under it: no TV standing in the room; the projector on the ceiling about 8\' back, over a three-seat sofa facing the screen',
@@ -684,7 +687,7 @@ export const FURNITURE = [
   L0({ t: 'doorPhone', x: 19.0, y: 33.55, rot: 180 }), L0({ t: 'smokeDetector', x: 20, y: 31 }),
   // dining: a six-seat table across the dining and the living under the hall beam, a sideboard, the water dispenser, a fan,
   // Wi-Fi on the ceiling; the bedroom lobby behind its door: a floor night light
-  L0({ t: 'diningTable', x: 19.0, y: 19.6, len: 6.5, wid: 3.4 }),
+  L0({ t: 'diningTable', x: 17.5, y: 20.0, len: 5.5, wid: 3, bench: true }),   // six seats: two chairs, a wall bench for three, one at the end; a 3' walk on the living side
   L0({ t: 'sideboard', x: 26.875, y: 20.4, w: 2.6, rot: 270 }),
   lived(L0({ t: 'waterCan', x: 26.9, y: 16.7 })), lived(L0({ t: 'tableSet', x: 19.0, y: 19.6, lift: 2.46 })),
   L0({ t: 'ceilingFan', x: 19.0, y: 18.9 }), L0({ t: 'wifiAP', x: 15.5, y: 18.5 }),
@@ -695,8 +698,8 @@ export const FURNITURE = [
   L0({ t: 'acIndoor', x: 1.8, y: 0.725, rot: 0 }), L0({ t: 'ceilingFan', x: 4.5, y: 6 }),
   lived(L0({ t: 'laundryBasket', x: 11.0, y: 8.5 })), L0({ t: 'smokeDetector', x: 8, y: 6 }),
   // bedroom 2 (ground): the same bed; a 5'-6" wardrobe on the north wall in its dressing bay, clear of the door's swing
-  L0({ t: 'bed', x: 22.0, y: 6.5, w: 6, l: 6.5, rot: 90 }),
-  L0({ t: 'wardrobe', x: 26.625, y: 13, len: 5.5, h: 7, rot: 270 }),
+  L0({ t: 'bed', x: 22.0, y: 6.5, w: 5, l: 6.5, rot: 90 }),   // a queen (5' × 6'-6"), so there's room to walk round it
+  L0({ t: 'wardrobe', x: 26.625, y: 13.35, len: 4.5, h: 7, rot: 270 }),   // 4'-6" in the dressing bay, clear of the bed's foot; the loft over it holds the rest
   L0({ t: 'acIndoor', x: 27.25, y: 6, rot: 270 }), L0({ t: 'ceilingFan', x: 23.2, y: 6.5 }),
   lived(L0({ t: 'laundryBasket', x: 27.0, y: 1.2 })),
   // common bath (elder care), in one line on the wet wall (bedroom 1's wall): the basin by the door, then the WC, then the
@@ -842,7 +845,7 @@ export const FURNITURE = [
 
   // ══ RCC lofts over the doors and wardrobes, in every room: Indian homes keep their trunks, suitcases and festival
   // things up there ══
-  ...[[0, 'master_bed', 4.5, 10.75, 13, 180], [0, 'master_bed', 10.625, 3.5, 6, 270], [0, 'bed2', 26.625, 13, 5.5, 270], [0, 'common_bath', 15.25, 11.0, 5.5, 180, 1.5],
+  ...[[0, 'master_bed', 4.5, 10.75, 13, 180], [0, 'master_bed', 10.625, 3.5, 6, 270], [0, 'bed2', 26.625, 13.35, 4.5, 270], [0, 'common_bath', 15.25, 11.0, 5.5, 180, 1.5],
     [0, 'kitchen', 10.75, 27.9, 10.5, 270], [0, 'store', 5.25, 14.5, 4.5, 270], [0, 'pantry', 1.75, 18.25, 9, 0],
     [0, 'bed_lobby', 17.125, 13.25, 9.25, 0], [0, 'dining', 17.125, 17.25, 9.25, 0], [0, 'living', 13.25, 28, 10, 90], [0, 'pooja', 26, 30.5, 3.4, 0, 1.5],
     [1, 'master_suite', 18.0, 13.25, 8, 0], [1, 'walkin', 26.625, 5.75, 10.5, 270, 2, 7.75, 1.8], [1, 'suite_bath', 17.5, 7.75, 3.4, 270, 1.5],

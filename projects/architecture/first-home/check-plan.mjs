@@ -217,9 +217,20 @@ assert.ok(arches.some(d => joins(d, 'kitchen', 'pantry')), 'the pantry does not 
 assert.ok(arches.some(d => joins(d, 'kitchen', 'dining') && d.w >= 3.5), 'the kitchen arch from the dining is not wide');
 assert.ok(P.DOORS.every(d => !(P.doorRooms(d).includes('pantry') && !P.doorRooms(d).includes('kitchen'))), 'the pantry has a door that is not off the kitchen');
 
-// The finish Aravind picked (MODERN-OPTIONS.md section 2): red oxide on both floors (wet rooms tiled, Athangudi at the
-// sit-out and the pooja), uPVC window frames, a teak main door and flush doors inside.
-assert.ok(['living', 'dining', 'master_bed', 'bed2', 'master_suite', 'study', 'lounge', 'walkin'].every(id => roomById[id].floor === 'oxide'), 'a living room not in red oxide');
+// The finish Aravind picked (MODERN-OPTIONS.md section 2), changed on Dec 17 to light floors mixed by room (their words "mixed
+// please, use them all as per need in the rooms"): light vitrified in the living rooms and bedrooms, light granite in the kitchen,
+// pantry and stair, cream oxide in the store, red oxide on the veranda and the terrace's stair room, anti-skid ceramic in the wet
+// rooms, Athangudi at the sit-out and the pooja; the blue dado band only on outside faces, uPVC window frames, a teak main door.
+assert.ok(['living', 'dining', 'master_bed', 'bed2', 'master_suite', 'study', 'lounge', 'walkin', 'bed_lobby', 'bay'].every(id => roomById[id].floor === 'tile'), 'a living room or bedroom not in vitrified tile');
+assert.ok(['kitchen', 'pantry', 'stairs', 'stair_upper', 'portico'].every(id => roomById[id].floor === 'stone') && roomById.store.floor === 'oxideLight', 'granite or cream oxide missing where planned');
+assert.ok(roomById.veranda.floor === 'oxide' && P.THEME.dado?.outside, 'the veranda lost its red oxide, or the blue band is back inside');
+// Dec 17 congestion fixes: a six-seat table with a wall bench in the 6' dining, a queen bed in Bedroom 2, its wardrobe clear of the bed
+{
+  const t = P.FURNITURE.find(f => f.t === 'diningTable' && f.level === 0 && f.x < 28);
+  assert.ok(t.bench && t.wid <= 3 && t.y - t.wid / 2 - 1.3 > 16.375, 'the dining table is not the benched one clear of the lobby wall');
+  const b = P.FURNITURE.find(f => f.t === 'bed' && f.level === 0 && f.x > 18.5 && f.y < 12), w = P.FURNITURE.find(f => f.t === 'wardrobe' && f.x > 25 && f.y > 10 && f.level === 0);
+  assert.ok(b.w <= 5 && w.y - w.len / 2 > b.y + b.w / 2 + 1.5 && w.y + w.len / 2 <= 15.625, 'Bedroom 2: not a queen, or its wardrobe still crowds the bed');
+}
 assert.ok(['sitout', 'pooja'].every(id => roomById[id].floor === 'athangudi'), 'Athangudi gone from the sit-out or the pooja');
 assert.ok(P.FITOUT.windowFrame === 'upvc' && P.FITOUT.flushDoors && P.DOORS.find(d => d.name === 'Main door')?.finish === 'teak', 'not uPVC windows, flush doors and a teak main door');
 

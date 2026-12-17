@@ -6,26 +6,26 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹97–135.1 lakh.
-- **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹19.9–32.1 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹97–136.2 lakh.
+- **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹19.8–32 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹11.4–18.6 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹16.9–27.3 lakh.
-- **All of it:** ₹155.4–226.7 lakh, or ₹170.9–249.4 lakh with a 10% contingency.
+- **All of it:** ₹155.3–227.7 lakh, or ₹170.8–250.5 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 78.1–102.9 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 78.1–104 |
 | The facade: Kerala, Chettinad and modern together | 7.8–14 |
 | The street front | 1–1.8 |
 | The house's services | 9.6–15.2 |
-| Fitting out the house | 19.9–32.1 |
+| Fitting out the house | 19.8–32 |
 | The farm | 11.4–18.6 |
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| **All in** | **155.4–226.7** |
-| **With 10% contingency** | **170.9–249.4** |
+| **All in** | **155.3–227.7** |
+| **With 10% contingency** | **170.8–250.5** |
 
 ## What the farm earns (estimates)
 
@@ -63,7 +63,7 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 | Open sheds on posts with a tiled lean-to roof | ₹500–900 per sq.ft | Assumed |
 | uPVC windows | ₹450–850 per sq.ft | [HouseYog, 2026](https://www.houseyog.com/blog/doors-and-windows-cost-india/); the line prices only the step up from the ordinary frames in the house rate (assumed) |
 | Teak main door | ₹1,500–4,500 per sq.ft | Same source |
-| Red-oxide floor | ₹60–120 per sq.ft | [Verified.RealEstate, Tamil Nadu 2025](https://community.verified.realestate/article/best-flooring-options-for-houses-flats-in-tamil-nadu-2025-guide-with-prices/): inside the house rate, now on both floors |
+| Red-oxide floor | ₹60–120 per sq.ft | [Verified.RealEstate, Tamil Nadu 2025](https://community.verified.realestate/article/best-flooring-options-for-houses-flats-in-tamil-nadu-2025-guide-with-prices/): the floor the house rate assumes; the mixed floors (Dec 17) are priced as a premium on top of it |
 | Automatic cattle drinking bowl | about ₹1,300 each | [Agri-Route](https://agri-route.com/products/cow-automatic-water-bowl) |
 
 ## The house, with its portico, side veranda, kitchen yard and laundry court
@@ -86,7 +86,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | RCC stair in front of the kitchen beside the portico, to the first floor and on to the terrace: a compact U of three short flights and two landings a floor, its plinth, black granite treads and risers with anti-skid nosings, steel rails on both sides of every flight, a garden-tool cupboard under the first landing (the stair room over it is in the house area) | 2.4–3.8 | assumed |
 | Closing the stair into a stair hall: about 780 sq.ft of 9" brick wall on its three open faces over two floors, plastered and painted, a 3' steel main gate with a lock off the portico, a door from the landing into the first-floor lobby and one onto the balcony, two jali windows with grills on the south (the front's tall glass is in the facade lines), lights | 1.95–2.9 | assumed |
 | Store room off the bedroom lobby and a walk-in pantry opening off the kitchen, where the old inside stair was: steel shelves and a cupboard, one door, two small windows | 0.3–0.55 | assumed |
-| Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate) | 0.25–0.45 | assumed |
+| Master bedroom false ceiling with cove lights (the only false ceiling; light vitrified floors upstairs, in the mixed-floors line) | 0.25–0.45 | assumed |
 | uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows | 0.5–1 | assumed |
 | A teak main door and frame, over the house rate's ordinary door (flush doors inside are in the house rate) | 0.3–0.9 | assumed |
 | Master bath upgrade: bathtub, a rain shower behind a frameless glass screen with a linear drain, a vanity with two basins and mirrors, better fittings | 1.25–2.3 | assumed |
@@ -95,7 +95,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Steel roof over the side veranda and the kitchen yard as one: galvanised steel pipe posts and purlins, colour-coated steel sheet with an insulated underlay against the heat (266 sq.ft × ₹250–400) | 0.7–1.1 | assumed |
 | Two thinnais on the sit-out: brick platforms, sloped backrest (their Athangudi tops are in the facade lines) | 0.15–0.3 | assumed |
 | Kitchen utility yard: yard wall, jali screen, dish sink, cleaning trough, gas cage, grinding stone, wet floor (its roof is the veranda's steel roof) | 1–1.55 | assumed |
-| RCC lofts in every room, about 137 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.4–2.2 | assumed |
+| RCC lofts in every room, about 136 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.4–2.2 | assumed |
 | UPS room under the stair, built like a bunker: 6" RCC walls and roof in the stair's well (about 6' × 4' × 7'-6"), a steel fire door, a vent to the hall, a smoke detector, a raised floor for the battery | 0.6–1 | assumed |
 | RCC sunshades (chajjas) over six windows, each carrying an AC outdoor unit, with anchor bolts and a drain for the condensate | 0.18–0.36 | assumed |
 | Terrace safety: the parapets raised from 3'-6" to 4' all round the terrace and the balcony | 0.1–0.2 | assumed |
@@ -103,9 +103,10 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Family terrace: a 14' × 12' steel and wood pergola with a shade cloth, an oonjal, an outdoor table and two benches, a barbecue and tea counter with a sink, raised herb and flower beds on drip, string lights and two weatherproof sockets | 1.8–3.1 | assumed |
 | Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines | 1–1.6 | assumed |
 | Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks | 1.25–2 | assumed |
-| Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
+| Athangudi tiles at the sit-out and the pooja, the blue dado band on the outside walls only (plain plaster inside since Dec 17) | 0.2–0.45 | assumed |
+| Mixed floors, all light, over the oxide in the house rate: 2' × 4' light vitrified in the living, dining, lobby, both bedrooms and the first floor (1,659 sq.ft × ₹0–60 more), light granite in the kitchen and pantry (228 sq.ft × ₹30–90 more), cream oxide in the store (48 sq.ft × ₹10–30 more) | 0.1–1.2 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **78.1–102.9** | |
+| **Subtotal** | **78.1–104** | |
 
 ## The facade: Kerala, Chettinad and modern together
 
@@ -175,8 +176,8 @@ Mid-range brands, bought once the house is built. All figures are my assumptions
 | Two geysers (15 L for the common bath, 25 L for the master bath) | 0.17–0.3 | assumed |
 | Wardrobes: a 6' one in Bedroom 1, a 5'-6" one in Bedroom 2's dressing bay and the master walk-in (about 27 running ft) | 2.5–4 | assumed |
 | Master bedroom, so it doesn't look empty: an upholstered bench at the bed's foot, a Tanjore-style painting over the headboard, a brass uruli, a large plant, curtains on the balcony window | 0.4–0.8 | assumed |
-| Beds, mattresses and side tables for three bedrooms | 1.2–2 | assumed |
-| Sofas, dining table and chairs, coffee tables, two desks and chairs, bookshelves, armchairs, the window seat cushions, the balcony set | 2–3.2 | assumed |
+| Beds, mattresses and side tables for three bedrooms (a queen in Bedroom 2) | 1.1–1.85 | assumed |
+| Sofas, a 5'-6" dining table with a wall bench and three chairs, coffee tables, two desks and chairs, bookshelves, armchairs, the window seat cushions, the balcony set | 2–3.2 | assumed |
 | Two TV units with storage: a console with drawers and shutters under each TV and a cabinet over it (living, master suite) | 0.4–0.7 | assumed |
 | TVs in the living and the master suite, a soundbar | 0.7–1.3 | assumed |
 | Projector room: a 4K home projector on a ceiling mount, a 100" fixed-frame screen, a soundbar with two tower speakers, a low console, blackout curtains, dimmers, HDMI and power in the ceiling | 1–2 | assumed |
@@ -186,7 +187,7 @@ Mid-range brands, bought once the house is built. All figures are my assumptions
 | Smart and safety: four cameras and a recorder, a video door phone, a smart lock, two Wi-Fi points, smoke and gas detectors, an extinguisher | 0.8–1.3 | assumed |
 | Surge-protected power strips at the two desks and the AV console | 0.06–0.12 | assumed |
 | Household items: utensils, linen, bins, pooja items, indoor plants | 0.6–1 | assumed |
-| **Subtotal** | **19.9–32.1** | |
+| **Subtotal** | **19.8–32** | |
 
 ## The farm
 

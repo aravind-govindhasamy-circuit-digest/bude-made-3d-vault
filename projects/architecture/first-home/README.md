@@ -84,7 +84,7 @@ and `npm test` no longer runs its check or rebuilds it.
   table and two benches, a barbecue and tea counter with a sink on the stair room's wall, herb and flower beds along the
   west parapet, string lights, and an open deck in the south half for play, yoga and stargazing.
 - **Compound wall:** raised to 7' (from 5'6"), with the gate pillars to match.
-- **Finish:** red-oxide floors on both floors, Athangudi at the sit-out and the pooja, lime-white walls, uPVC windows
+- **Finish:** light floors mixed by room (vitrified in living rooms and bedrooms, granite in the kitchen and stair, red oxide on the thinnais and veranda, cream oxide in the store), Athangudi at the sit-out and the pooja, lime-white walls with the blue band outside only, uPVC windows
   with grills, a teak main door and flush doors inside, a false ceiling only in the master bedroom.
 - **Rain tank:** the roof and balcony downpipes run to a first-flush diverter and filter, then a 10,000 L underground tank on
   the north lawn with an ESP32 level sensor; a small pump feeds the drip lines and the shed tank, and the overflow goes to

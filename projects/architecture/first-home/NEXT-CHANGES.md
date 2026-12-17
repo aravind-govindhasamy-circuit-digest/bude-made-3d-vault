@@ -1,5 +1,23 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 14: the cramped-rooms fixes (Dec 17, built)
+
+Their words: "Do all 5" (the Round 13 proposals), then for the floors "mixed please, use them all as per need in the rooms".
+
+- **Walls:** plain warm white inside; the 3' blue band stays only on faces that look outside (the veranda, sit-out, portico and yards).
+- **Floors, all light, mixed by room:**
+  - Light 2' × 4' vitrified: living, dining, bedroom lobby, Bedroom 1, Bedroom 2, master bedroom, window seat, walk-in, work space, projector room.
+  - Light granite: kitchen and pantry (takes oil and dropped pans), portico, both stair halls.
+  - Cream oxide: store room.
+  - Red oxide: the two thinnais, the side veranda, the terrace's stair room.
+  - Athangudi: sit-out and pooja.
+  - Anti-skid ceramic: both baths, the kitchen utility yard, the service room.
+  - Deck tiles on the balcony, weathering tiles on the terrace.
+- **Dining:** a 5'-6" × 3' table with a wall bench for three, two chairs and one end chair (six seats). It sits clear of the lobby wall, with about 3' to walk on the living side.
+- **Bedroom 2:** a queen bed (5' × 6'-6") in place of the king; the wardrobe is now 4'-6" and sits inside the dressing bay, clear of the bed's foot. The loft above it shrank to match, so it covers the lost foot of storage.
+- **The living:** not built. Round 13 said it was 11'-6" square; that measured only part of it. It is about 15'-6" × 11'-6" with the pooja cut out of one corner, already close to 12' × 15', and open to the dining. Growing it means moving the sit-out, portico and stair hall about 3' east (my estimate ₹2–2.5 lakh or more, the footprint grows and the front setback needs checking), so that waits on their word.
+- No change to the beams, columns, footprint or setbacks. All in ₹155.3–227.7 lakh (₹170.8–250.5 lakh with 10%), was ₹155.4–226.7 lakh.
+
 ## Round 13: why the rooms feel small in the walk (Dec 17)
 
 His words after trying the walk: "all rooms feels small and conjested. why".
@@ -10,7 +28,7 @@ Scale is true: the figure is 5'6", eyes 5'1", doors 7', and floor to ceiling is 
 - The camera sat 7' behind the figure and 1'-2" to the side, with a 60° view. In an 11' to 12' room that put it against the back wall, so the figure filled the middle of the screen and hid the room.
 - Now it widens to 70° (78° in first person). Indoors it comes in to about 4'-5" behind a tighter shoulder, and the figure turns see-through when the camera gets close. Outside it stays at 7'.
 
-**The house: proposals, not built.** Costs are my estimates.
+**The house: proposals, built in Round 14 (except the living).** Costs are my estimates.
 1. **Inside dado:** every wall, inside and out, has a deep-blue band to 3'. Inside a room it reads as a low, dark belt all round, so the room looks lower and smaller. Keep the blue on the outside plinth, and make the inside walls plain warm white, or put a pale band if he wants one. This saves about ₹10–20k of enamel.
 2. **Lighter floors inside:** red oxide in the living, dining, lobby, bedrooms, store, pantry and the first floor is dark and soaks up light. Use cream or light-grey oxide inside, and keep red on the veranda, sit-out and terrace rooms. That adds about ₹0.2–0.5 L for the paler pigment.
 3. **The dining table:** the 6'-6" × 3'-5" six-seater with chairs is 9' × 6' in a 6'-wide dining. Its south chairs touch the lobby wall, so they can't pull out and nobody can walk behind them. Use a 5'-6" × 3' six-seater with a bench on the wall side, moved north into the hall, to leave a 3' walk. About the same cost, ±₹10k.
