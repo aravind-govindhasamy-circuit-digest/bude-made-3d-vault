@@ -3157,8 +3157,6 @@ class Viewer {
     $('btn-walk').addEventListener('click', () => this.walk());
     $('btn-glb').addEventListener('click', () => this.saveModel());
     $('btn-stl').addEventListener('click', () => this.savePrint());
-    $('btn-refs').addEventListener('click', () => $('refs').showModal());
-    $('refs').addEventListener('click', e => { if (e.target === $('refs') || e.target.closest('[data-close]')) $('refs').close(); });
     for (const [btn, panel, other] of [['btn-layers', 'panel-left', 'panel-right'], ['btn-rooms', 'panel-right', 'panel-left']]) {
       $(btn).addEventListener('click', () => { $(other).classList.remove('open'); $(panel).classList.toggle('open'); });
     }

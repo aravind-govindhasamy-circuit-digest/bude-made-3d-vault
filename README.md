@@ -18,7 +18,7 @@
 - **Farm and homestead master plans:** a 70-cent integrated agro-homestead and a 5-acre Salem–Dharmapuri farm, each with its own 3D viewer, and a drafted 2D SVG site plan for the farm.
 - **Print bed viewer:** drag an `.stl`, `.3mf`, `.glb`, `.gltf` or `.obj` onto the homepage to see it on a 256 × 256 mm build plate with a live X × Y × Z size in millimetres, a triangle count and a wireframe view.
 - **Plan checks:** every plan has a Node script that checks room overlaps, sizes against NBC 2016 minimums, Vastu zones, setbacks, water and planting numbers. `npm test` runs them all.
-- **OpenSCAD CAD:** a parametric snap-fit electronics enclosure with Customizer sliders, plus the Tropical Courtyard Villa floor plan in OpenSCAD.
+- **OpenSCAD CAD:** a parametric snap-fit electronics enclosure with Customizer sliders.
 
 ## 🏛️ Projects
 
@@ -28,7 +28,6 @@
 | [Compact Duplex Lite](projects/architecture/compact-duplex-lite/) | Courtyard duplex | 4 bedrooms | Central courtyard, oonjal hall, south-east kitchen, inside stair, Chettinad finish, [budget plan](projects/architecture/compact-duplex-lite/BUDGET-PLAN.md), [plumbing and wiring model](projects/architecture/compact-duplex-lite/SERVICES.md) | `viewer/?plan=compact-duplex-lite` |
 | [Compact Duplex Villa](projects/architecture/compact-duplex-villa/) | Courtyard duplex | 2,958 sq.ft carpet | Every room sized to its furniture and NBC 2016, OTS courtyard, lotus pond | `viewer/?plan=compact-duplex-villa` |
 | [Duplex Villa](projects/architecture/duplex-villa/) | H-shaped duplex | 33-cent plot | Grand suites, home theatre, games lounge, [10-year budget roadmap](projects/architecture/duplex-villa/budget-and-10year-investment-plan.md) | `viewer/?plan=duplex-villa` |
-| [Tropical Courtyard Villa](projects/architecture/tropical-courtyard-villa/) | Kerala villa, single storey | 4,053 sq.ft carpet | Hip roof, thinnai verandah, OpenSCAD source, printable STL | `viewer/?plan=tropical-courtyard-villa` |
 | [70-Cent Integrated Homestead](projects/architecture/integrated-homestead-70cents/) | Agro-homestead | 30,492 sq.ft | Machinery barn, dairy, aquaculture pond, polyhouse, solar, biogas | own viewer |
 | [5-Acre Salem–Dharmapuri Farm](projects/architecture/salem-dharmapuri-farm-5acres/) | Integrated farm | 5 acres | 14-guild food forest, lined pond, goats, 32 bee colonies, [2D site plan](projects/architecture/salem-dharmapuri-farm-5acres/site-plan-2d.svg) | own viewer |
 
@@ -38,7 +37,6 @@
 </p>
 <p>
   <img src="projects/architecture/compact-duplex-lite/assets/images/compact-duplex-lite-walk-living.png" alt="Eye-level walk mode inside the Compact Duplex Lite living room" width="49%">
-  <img src="projects/architecture/renders/tropical_villa_full.png" alt="3D render of the Tropical Courtyard Villa" width="49%">
 </p>
 
 ## 🚀 Quick start
@@ -77,7 +75,7 @@ Each `projects/architecture/<plan>/check-plan.mjs` uses `node:assert`, so a brok
 ## 🧵 3D printing
 
 - **Print bed viewer:** drop a file on the homepage to check it fits a 256 × 256 mm bed before slicing. STL and 3MF are read as Z-up millimetres, the same as slicers export them.
-- **House models:** the viewer's **3D print** button exports one STL per floor at 1:100 so the floors stack and lift off. The Tropical Courtyard Villa also ships ready-made STLs (in Git LFS).
+- **House models:** the viewer's **3D print** button exports one STL per floor at 1:100 so the floors stack and lift off.
 - **OpenSCAD:** `cad/openscad/parametric_enclosure.scad` is a snap-fit project box with M3 PCB bosses. Open it in OpenSCAD for the Customizer, or export from the terminal:
 
   ```bash
@@ -104,7 +102,6 @@ bude-made-3d-vault/
 │       ├── compact-duplex-lite/      # plan.js, check-plan.mjs, renders, budget plan
 │       ├── compact-duplex-villa/
 │       ├── duplex-villa/
-│       ├── tropical-courtyard-villa/ # plus OpenSCAD floor plan, STLs, SVG blueprint
 │       ├── integrated-homestead-70cents/  # own viewer
 │       ├── salem-dharmapuri-farm-5acres/  # own viewer + 2D SVG site plan
 │       └── renders/
