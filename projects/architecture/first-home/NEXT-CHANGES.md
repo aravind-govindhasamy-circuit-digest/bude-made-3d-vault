@@ -1,13 +1,27 @@
 # First Home: next changes (plan, Dec 16)
 
-## Round 9 plan: a modern elevation that mixes Kerala, Chettinad and modern (Dec 17, plan only, not built)
+## Round 9: a modern elevation that mixes Kerala, Chettinad and modern (Dec 17, built)
+
+**Built on Dec 17**, the full plan, after "do all": a glass railing on a 1'-6" kerb at the balcony front, the blue band at
+the plinth, wood-grain window frames. In the 3D model, the plan data, BUDGET.md and the checks. All in now ₹152.8–222.3
+lakh (₹168.1–244.5 lakh with 10%), up ₹7.3–13.3 lakh from Round 8. Where the build differs from the plan below:
+- The Athangudi thinnai tops went on the two thinnais at the front sit-out, beside the main door: that is where the
+  thinnais are (there are none on the south veranda).
+- The Kerala tile sunshades also went on the three first-floor windows at the back and the service room's north
+  window, so the back doesn't look plain; the box frames went on the windows that have no AC unit over them.
+- The plinth was already Chettinad blue, so the band needed no change.
+- The terrace pavilion keeps the pergola's 14' × 12' size, so its eave stays inside the north parapet.
+- Not checked in a real browser or Blender. An engineer checks the frame's and the pavilion's fixings and the glass
+  railing's spec (toughened laminated glass, its shoe and its load).
+
+### The plan as it was written
 
 The ask: the elevations don't look good; make them more modern and, if possible, mix Kerala, Chettinad and a modern
-home. "Plan first", so nothing in the model changes until he says go. He shared three pictures for direction (a slim
+home. "Plan first", so nothing in the model changed until Aravind said go. Aravind shared three pictures for direction (a slim
 modern G+1 with a stone strip and a curved white frame, an older villa with hip roofs and a stepped gate, two
 Kerala-modern homes with sloped tiled roofs, box frames, a round window and a pergola). None is copied.
 
-**What stays as it is:** every floor plan and room size, his stair rules (the closed U stair hall at the front, the
+**What stays as it is:** every floor plan and room size, Aravind's stair rules (the closed U stair hall at the front, the
 house, the portico and the stair one rectangle, nothing past the kitchen side), the services, the solar block on the
 front terrace roof, the 4' terrace walls, the one portico corner pillar, the steel roof over the south veranda and
 the kitchen yard, the 7' compound wall. Nothing below sticks out of the building: the frames are trims that stand

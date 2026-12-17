@@ -6,24 +6,26 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹89–120.8 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹95.3–132.3 lakh.
 - **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹19–30.5 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹11.4–18.6 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
-- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹15.9–25.5 lakh.
-- **All of it:** ₹145.5–209 lakh, or ₹160.1–229.9 lakh with a 10% contingency.
+- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹16.9–27.3 lakh.
+- **All of it:** ₹152.8–222.3 lakh, or ₹168.1–244.5 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
 | The house, with its portico, side veranda, kitchen yard and laundry court | 77.9–102.6 |
+| The facade: Kerala, Chettinad and modern together | 6.3–11.5 |
+| The street front | 1–1.8 |
 | The house's services | 9.6–15.2 |
 | Fitting out the house | 19–30.5 |
 | The farm | 11.4–18.6 |
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| **All in** | **145.5–209** |
-| **With 10% contingency** | **160.1–229.9** |
+| **All in** | **152.8–222.3** |
+| **With 10% contingency** | **168.1–244.5** |
 
 ## What the farm earns (estimates)
 
@@ -77,7 +79,7 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | RCC frame on one column grid (17 columns, no span over 16'): the beams that show, over what the house rate assumes: the 16' hall beam between the living and the dining, the master bedroom's roof beam over it, the beam under the master bedroom's wall over the bedroom lobby, the balcony's two beams under the service room (an engineer sizes them all) | 0.3–0.6 | assumed |
 | Partitions and doors for the bedroom lobby downstairs: about 20 running ft of 6" brick wall, two flush doors | 0.2–0.35 | assumed |
 | Outside steps in front of the portico: black granite treads, a steel handrail at each end, a granite apron at the foot | 0.2–0.4 | assumed |
-| Balcony over the portico, roofed by the service room: RCC slab, a pillar at its north front corner, deck tiles, a 4' parapet (192 sq.ft × ₹1,400–1,800) | 2.7–3.5 | assumed |
+| Balcony over the portico, roofed by the service room: RCC slab, a pillar at its north front corner, deck tiles, a 1'-6" kerb in front for the glass railing (the facade lines below) and a 4' parapet on the north (192 sq.ft × ₹1,400–1,800) | 2.7–3.5 | assumed |
 | Balcony planter box and its drip | 0.1–0.2 | assumed |
 | Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room | 0.3–0.5 | assumed |
 | RCC stair in front of the kitchen beside the portico, to the first floor and on to the terrace: a compact U of three short flights and two landings a floor, its plinth, black granite treads and risers with anti-skid nosings, steel rails on both sides of every flight, a garden-tool cupboard under the first landing (the stair room over it is in the house area) | 2.4–3.8 | assumed |
@@ -90,19 +92,47 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Elder care in the one ground-floor bath: a 3' door that opens out with no threshold, a level shower with a linear drain and a curtain track, a fold-down seat, five steel grab bars, anti-skid tiles, a comfort-height WC, lever taps, a night light and a wireless call bell | 0.2–0.4 | assumed |
 | Side veranda: red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (170 sq.ft × ₹700–900; no RCC canopy or pillars) | 1.2–1.5 | assumed |
 | Steel roof over the side veranda and the kitchen yard as one: galvanised steel pipe posts and purlins, colour-coated steel sheet with an insulated underlay against the heat (266 sq.ft × ₹250–400) | 0.7–1.1 | assumed |
-| Two thinnais on the sit-out: brick platforms, red-oxide top, sloped backrest | 0.15–0.3 | assumed |
+| Two thinnais on the sit-out: brick platforms, sloped backrest (their Athangudi tops are in the facade lines) | 0.15–0.3 | assumed |
 | Kitchen utility yard: yard wall, jali screen, dish sink, cleaning trough, gas cage, grinding stone, wet floor (its roof is the veranda's steel roof) | 1–1.55 | assumed |
 | RCC lofts in every room, about 134 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.3–2.1 | assumed |
 | UPS room under the stair, built like a bunker: 6" RCC walls and roof in the stair's well (about 6' × 4' × 7'-6"), a steel fire door, a vent to the hall, a smoke detector, a raised floor for the battery | 0.6–1 | assumed |
 | RCC sunshades (chajjas) over six windows, each carrying an AC outdoor unit, with anchor bolts and a drain for the condensate | 0.18–0.36 | assumed |
 | Terrace safety: the parapets raised from 3'-6" to 4' all round the terrace and the balcony | 0.1–0.2 | assumed |
-| A 3'-6" galvanised steel railing round the roof of the stair room and service room, where the tank and the panels are (about 84 running ft) | 0.55–0.85 | assumed |
+| A 3'-6" black powder-coated steel railing round the roof of the stair room and service room, where the tank and the panels are (about 84 running ft) | 0.55–0.85 | assumed |
 | Family terrace: a 14' × 12' steel and wood pergola with a shade cloth, an oonjal, an outdoor table and two benches, a barbecue and tea counter with a sink, raised herb and flower beds on drip, string lights and two weatherproof sockets | 1.8–3.1 | assumed |
 | Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines | 1–1.6 | assumed |
 | Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks | 1.25–2 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band | 0.3–0.6 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
 | **Subtotal** | **77.9–102.6** | |
+
+## The facade: Kerala, Chettinad and modern together
+
+NEXT-CHANGES Round 9, the full plan: what the new front, sides and roof add over the house rate. Supply and fix, Tamil Nadu 2026, my estimates; an engineer checks how the frame, the pavilion and the glass railing are fixed.
+
+| Item | ₹ lakh | Rate |
+| --- | --- | --- |
+| Grey ledge-stone cladding on the stair tower's front and south faces, three floors (about 420 sq.ft at ₹250–500 a sq.ft), cut round the windows | 1.05–2.1 | assumed |
+| The deep white front frame round the balcony and the service room (RCC or a steel frame clad in cement board, its top corner rounded) and the box frames round five windows | 0.8–1.5 | assumed |
+| Wood-look slats: the balcony ceiling, a panel on the bedroom wall, a panel on the service room front, the slatted frame on the projector room window (WPC or aluminium in wood grain) | 0.9–1.5 | assumed |
+| Glass railing on the balcony's kerb: 15'-6" of 12 mm toughened laminated glass, 2'-6" high in a steel shoe, a slim top rail | 0.4–0.65 | assumed |
+| Kerala clay-tile sunshades with black steel brackets over four windows (the back of the first floor and the service room) | 0.55–0.9 | assumed |
+| Kerala pavilion on the family terrace: the pergola gets a clay-tile gable roof on steel posts, its street gable in wood slats over glass (over what the pergola line already costs) | 0.9–1.6 | assumed |
+| Terracotta tile-profile sheets in place of the plain colour-coated sheet on the veranda and kitchen yard roof, dark brown posts and a wood-look fascia | 0.15–0.3 | assumed |
+| Chettinad pillars at the portico corner and the balcony (turned shafts, black granite bases and capitals, brass rings), a black granite surround with a brass edge round the main door, Athangudi tops on the two thinnais | 0.5–1 | assumed |
+| Copings on every parapet with a warm LED line under them, LED lights in the portico steps, their wiring and a timer | 0.4–0.8 | assumed |
+| Louvred screens in front of the six AC outdoor units, a slatted screen round the overhead tank, the round window in the stair room | 0.4–0.75 | assumed |
+| Wood-grain finish on the uPVC windows (over the white frames priced above) | 0.2–0.4 | assumed |
+| **Subtotal** | **6.3–11.5** | |
+
+## The street front
+
+NEXT-CHANGES Round 9: the compound wall and the gate as the street sees them. My estimates.
+
+| Item | ₹ lakh | Rate |
+| --- | --- | --- |
+| A 2' rubble-stone face on the street side of the compound wall, stone-clad gate pillars with granite caps and lamps, granite caps and small lamps on the wall's pillars, wood-look slats in the main gate | 0.95–1.75 | assumed |
+| **Subtotal** | **1–1.8** | |
 
 ## The house's services
 

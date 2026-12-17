@@ -409,6 +409,37 @@ for (const p of S.POINTS.filter(p => p.room)) assert.ok(roomById[p.room], `point
 const fresh = (file, text) => assert.equal(readFileSync(new URL(file, import.meta.url), 'utf8'), text + '\n', `${file} is stale: run its npm script`);
 fresh('./SERVICES.md', S.servicesMarkdown());
 
+// The facade (NEXT-CHANGES Round 9): Kerala + Chettinad + modern on the same plan. Nothing new stands past the house's
+// rectangle by more than 9"; the frame, the stone, the strip and the round window, the glass railing at 4' in all.
+{
+  const F = P.FURNITURE, of = t => F.filter(f => f.t === t), EDGE = { front: 46.375, north: 28.375, south: -3.375 }, near = (a, b) => Math.abs(a - b) < 1e-6;
+  assert.ok(P.FACADE?.coping && P.FACADE.wall?.stone >= 2 && P.FACADE.wall.gateSlats, 'the copings, the street stone or the slatted gate are missing');
+  assert.equal(P.FITOUT.windowFinish, 'wood', 'the windows are not in a wood-grain finish');
+  for (const f of of('frontFrame')) {
+    assert.ok(f.y + (f.d ?? 1.25) - EDGE.front <= 0.75 + 1e-6, 'the front frame stands more than 9" off the house');
+    assert.ok(f.x - f.w / 2 >= -3.375 && f.x + f.w / 2 <= EDGE.north + 1e-6, 'the front frame runs past the house\'s sides');
+  }
+  assert.deepEqual(of('frontFrame').map(f => f.part).sort(), ['high', 'low'], 'the front frame needs its lower and upper halves');
+  for (const c of of('cladding')) {
+    assert.ok(c.rot === 90 ? near(c.x, EDGE.north) : c.rot === 270 ? near(c.x, EDGE.south) : near(c.y, EDGE.front), `cladding off its wall face (${c.facade})`);
+    for (const o of c.holes) {
+      const [x, y, hw, hh] = o.r ? [o.x, o.y, o.r, o.r] : [o[0], o[1], o[2] / 2, o[3] / 2];
+      assert.ok(Math.abs(x) + hw < c.w / 2 && y - hh > 0 && y + hh < c.h, `a hole runs off a cladding panel (${c.facade}, level ${c.level})`);
+    }
+  }
+  assert.deepEqual(of('cladding').filter(c => c.facade === 'front').map(c => c.level).sort(), [0, 1, 2], 'the stone tower front needs a panel a floor');
+  assert.deepEqual(P.WINDOWS.filter(w => w.strip).map(w => [w.level, w.x]), [[0, 9.75], [1, 9.75], [2, 9.75]], 'the slim window strip is not one line up the stair tower');
+  assert.ok(P.WINDOWS.some(w => w.round && w.level === 2 && w.head - w.sill === w.w), 'the round window is missing or not square behind its circle');
+  for (const w of P.WINDOWS.filter(w => w.frame || w.tileShade)) assert.ok([-3, 28].includes(w.x) || [0, 46].includes(w.y), 'a window frame or tile shade on an inside wall');
+  const rail = P.GLASS_RAIL?.[0], glass = of('glassRail')[0];
+  assert.ok(rail && glass && near(glass.lift, rail.kerb) && rail.kerb + glass.h >= 4 && glass.len >= rail.b - rail.a - 1, 'the balcony\'s kerb and glass railing are under 4\' or short of its front');
+  assert.ok(P.parapets(1).some(v => v.axis === rail.axis && v.c === rail.c && v.a <= rail.a && v.b >= rail.b), 'the glass railing is not on the balcony\'s front parapet');
+  assert.ok(F.filter(f => f.t === 'pillar' && f.x === 27.25).every(f => f.style === 'chettinad'), 'the portico and balcony pillars are not Chettinad');
+  const perg = of('pergola')[0];
+  assert.ok(perg.roof === 'gable' && perg.x + perg.w / 2 + 0.8 <= EDGE.north, 'the terrace pavilion has no tile roof or its eave passes the north parapet');
+  assert.ok(F.some(f => f.t === 'doorSurround') && of('thinnai').every(f => f.top === 'athangudi') && of('acScreen').length === of('acOutdoor').length, 'the door surround, the thinnai tops or an AC screen is missing');
+}
+
 // 9. Budget: parts add up, BUDGET.md current.
 const add = ls => ls.reduce((t, x) => [t[0] + x[0], t[1] + x[1]], [0, 0]).map(v => Math.round(v * 10) / 10);
 for (const p of B.PARTS) assert.deepEqual(add(p.lines.map(l => l[1])), p.total, `${p.part} subtotal`);

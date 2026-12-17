@@ -28,6 +28,12 @@ and `npm test` no longer runs its check or rebuilds it.
 - **Size:** 31' × 34', 1,054 sq.ft built-up on each floor (nothing projects), a 16' × 12' balcony over the portico,
   roofed by the service room, and 372 sq.ft on the terrace: the stair room over the stair and the service room over the balcony. The house, the
   sit-out, the stair hall and the portico stand on one 31'9" × 46'9" rectangle of plinth; only the side veranda runs down the south side.
+- **Elevation (Kerala + Chettinad + modern):** grey ledge stone up the stair tower's front and south side with a slim
+  window strip and a round window at the top; a deep white frame round the balcony and the service room, its top corner
+  rounded, a glass railing on a 1'-6" kerb, wood-look slats; Chettinad pillars and a black granite door surround at the
+  portico; box frames and Kerala clay-tile sunshades on the side and back windows, wood-grain window frames, terracotta
+  tile-look sheets on the veranda roof; a clay-tile pavilion on the family terrace; copings with warm LED lines; a stone
+  street wall, stone gate pillars with lamps and a slatted gate. See NEXT-CHANGES Round 9.
 - **Front:** in front of the kitchen the closed stair hall (15' × 12' on wall centre-lines); beside it, in front of the living, a sit-out with a
   thinnai each side of the main door and the portico (16' × 7', out to the north corner) in front of that, under the
   balcony. The stair hall and the portico share one plinth and one front line, so there is no open gap at the front. Outside the portico three steps across its full 16' width down to the forecourt (6" risers, 15" black granite treads, a steel

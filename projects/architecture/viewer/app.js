@@ -190,6 +190,22 @@ M.cadSillV = [M.cadBlack, M.cadBlack, M.sillV[2], M.cadBlack, M.cadBlack, M.cadB
 
 // Optional palette a plan can ship (plan.js THEME): recolour shared materials, tint floor finishes (the tint multiplies
 // over the grey texture) and paint a dado band. Plans without one stay grey.
+// Facade kit (plans with a FACADE): ledge stone, brick tiles, white frames, wood slats, a warm LED line. Textures are
+// in feet (repeat 1/size), so the extruded panels' shape coordinates map straight onto them.
+Object.assign(M, {
+  cladStone: std(0xffffff, 0.85, 0, { map: (() => { const t = canvasTexture(256, 256, (g, w, h) => {   // grey ledge stone: 4' tile of thin courses
+    g.fillStyle = '#8f8f8a'; g.fillRect(0, 0, w, h);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < h; y += 16) for (let x = -rnd() * 60; x < w; ) { const l = 30 + rnd() * 70, v = 110 + rnd() * 70 | 0;
+      g.fillStyle = `rgb(${v},${v},${v - 6})`; g.fillRect(x, y + 1, l - 2, 13); x += l; }
+  }); t.repeat.set(0.25, 0.25); return t; })() }),
+  brick: std(0xffffff, 0.9, 0, { map: (() => { const t = canvasTexture(128, 128, (g, w, h) => {   // terracotta brick tiles: 2' tile, 9" × 3" bricks
+    g.fillStyle = '#e9e2d6'; g.fillRect(0, 0, w, h);
+    for (let r = 0; r < 8; r++) for (let x = (r % 2) * -24; x < w; x += 48) { g.fillStyle = r % 3 ? '#b05a36' : '#9c4a2b'; g.fillRect(x + 2, r * 16 + 2, 44, 12); }
+  }); t.repeat.set(0.5, 0.5); return t; })() }),
+  frame: std(0xffffff, 0.6), led: std(0xffd59a, 0.4, 0, { emissive: 0xffb04a, emissiveIntensity: 1.4 }),
+  slat: std(0x9a6a3c, 0.6), darkSteel: std(0x2a2a2a, 0.45, 0.5),
+});
 const THEME = P.THEME || {};
 for (const [k, hex] of Object.entries(THEME.colors || {})) M[k].color.setHex(hex);
 const finishMat = (key, rough) => std(THEME.floors?.[key] ?? 0xffffff, rough, 0, { map: finish(key) });
@@ -718,11 +734,20 @@ const F = {
       box(g, 0.5, 0.3, 0.3, sx * (W / 2 + 0.15), 2.6, 2.1, M.carBody);
     }
   },
-  gate(g, { w = 12, h = 4.5 }) {
-    for (const y of [0.3, h - 0.3]) box(g, w, 0.14, 0.14, 0, y, 0, M.door);
-    for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.45) box(g, 0.07, h - 0.6, 0.07, x, 0.3, 0, M.door);
+  gate(g, { w = 12, h = 4.5, slats = false }) {        // slats: black steel with vertical flat bars, wood-look slats set in, a wicket gate
+    const mat = slats ? M.darkSteel : M.door;
+    for (const y of [0.3, h - 0.3]) box(g, w, 0.14, 0.14, 0, y, 0, mat);
+    for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.45) box(g, 0.07, h - 0.6, 0.07, x, 0.3, 0, mat);
+    if (slats) { for (const y of [h * 0.35, h * 0.55, h * 0.75]) box(g, w - 0.4, 0.5, 0.1, 0, y, 0.08, M.slat); box(g, 0.14, h - 0.3, 0.14, w / 2 - 3.5, 0.15, 0, mat); }
   },
-  pillar(g) {
+  pillar(g, { style }) {
+    if (style === 'chettinad') {                       // a turned Chettinad pillar: black granite base and capital, a round shaft with rings
+      box(g, 1.6, 0.6, 1.6, 0, 0, 0, M.granite); box(g, 1.3, 0.35, 1.3, 0, 0.6, 0, M.granite);
+      tall(g, 0.5, WALL_H - 2.4, 0.5, 0, 0.95, 0, M.pillar, UNIT_CYL);
+      for (const y of [1.6, 2.1, WALL_H - 2.3, WALL_H - 1.8]) cyl(g, 0.62, 0.62, 0.18, 0, y, 0, M.brass, 20);
+      cyl(g, 0.5, 0.7, 0.6, 0, WALL_H - 1.45, 0, M.granite, 20); box(g, 1.5, 0.45, 1.5, 0, WALL_H - 0.85, 0, M.granite); box(g, 1.25, 0.4, 1.25, 0, WALL_H - 0.4, 0, M.granite);
+      return;
+    }
     box(g, 1.5, 0.5, 1.5, 0, 0, 0, M.granite);
     tall(g, 1.25, WALL_H - 0.5, 1.25, 0, 0.5, 0, M.pillar);
   },
@@ -808,7 +833,19 @@ const F = {
     for (const s of [-1, 1]) { box(g, 0.15, 6, 0.15, s * w / 2, 0, 0, M.metal); box(g, 0.12, 0.12, 4, s * w / 2, 5.88, 0, M.metal); }
     for (const z of [-1.8, -0.6, 0.6, 1.8]) box(g, w, 0.04, 0.04, 0, 5.94, z, M.metal);
   },
-  pergola(g, { w, d, h = 8.5 }) {
+  pergola(g, { w, d, h = 8.5, roof, rise = 4, eave = 0.8 }) {
+    if (roof === 'gable') {                            // a Kerala pavilion: slim steel posts, a clay-tile gable roof (ridge along z), the street
+      for (const sx of [-1, 1]) for (const z of [-d / 2 + 0.3, 0, d / 2 - 0.3]) box(g, 0.35, h, 0.35, sx * (w / 2 - 0.3), 0, z, M.darkSteel);   // gable end (+z) in wood slats over glass
+      for (const sx of [-1, 1]) box(g, 0.3, 0.6, d + 0.4, sx * (w / 2 - 0.3), h - 0.6, 0, M.slat);
+      const half = w / 2 + eave, slope = Math.hypot(half, rise + eave * rise / (w / 2)), a = Math.atan2(rise, w / 2);
+      const mat = M.tile.clone(); mat.map = M.tile.map.clone(); mat.map.repeat.set(slope / 4, (d + 2 * eave) / 4); mat.map.needsUpdate = true;
+      for (const sx of [-1, 1]) { const m = box(g, slope, 0.2, d + 2 * eave, sx * half / 2, h + rise / 2 - eave * Math.tan(a) / 2 - 0.1, 0, mat); m.rotation.z = -sx * a; }
+      box(g, 0.4, 0.4, d + 2 * eave, 0, h + rise - 0.1, 0, M.tile);
+      const tri = new THREE.Shape(); tri.moveTo(-w / 2, 0); tri.lineTo(w / 2, 0); tri.lineTo(0, rise); tri.closePath();
+      const gl = add(g, new THREE.ShapeGeometry(tri), M.glass, 0, h, d / 2 - 0.1); gl.castShadow = false;
+      for (let x = -w / 2 + 0.6; x < w / 2; x += 0.6) { const hh = rise * (1 - Math.abs(x) / (w / 2)); if (hh > 0.2) box(g, 0.15, hh, 0.12, x, h, d / 2, M.slat); }
+      return;
+    }
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.6, h, 0.6, sx * (w / 2 - 0.3), 0, sz * (d / 2 - 0.3), M.woodDark);
     for (const sz of [-1, 1]) box(g, w + 1, 0.6, 0.35, 0, h, sz * (d / 2 - 0.3), M.woodDark);
     for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 11) box(g, 0.25, 0.45, d + 1, x, h + 0.6, 0, M.woodMid);
@@ -862,6 +899,59 @@ const F = {
     box(g, w - 2 * t, 0.02, d - 2 * t, 0, h - 0.35, 0, M.water).castShadow = false;
     cyl(g, 0.06, 0.06, 0.5, -w / 2 - 0.2, 0.9, 0, M.metal, 8); cyl(g, 0.08, 0.08, 0.6, w / 2 + 0.25, h - 0.3, d / 2 - 0.6, M.metal, 8);
   },
+  // ---- facade kit: stone or brick cladding with openings cut, the deep front frame, slats, glass railing ----
+  // cladding panel in local x (centred) and y (0 at the group's base), t thick toward +z; holes [x, y, w, h] or {x, y, r};
+  // fills [x, y, w, h] are dark aluminium panels (the slab bands in a tall window strip); rings round the round holes
+  cladding(g, { w, h, holes = [], fills = [], mat = 'stone', t = 0.12 }) {
+    const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, h); sh.lineTo(-w / 2, h); sh.closePath();
+    for (const o of holes) {
+      const p = new THREE.Path();
+      if (o.r) p.absarc(o.x, o.y, o.r, 0, Math.PI * 2, true);
+      else { const [x, y, ww, hh] = o; p.moveTo(x - ww / 2, y - hh / 2); p.lineTo(x - ww / 2, y + hh / 2); p.lineTo(x + ww / 2, y + hh / 2); p.lineTo(x + ww / 2, y - hh / 2); p.closePath(); }
+      sh.holes.push(p);
+    }
+    add(g, new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 32 }), mat === 'brick' ? M.brick : M.cladStone);
+    for (const [x, y, ww, hh] of fills) box(g, ww, hh, 0.1, x, y - hh / 2, t / 2, M.darkSteel);
+    for (const o of holes.filter(o => o.r)) { const m = add(g, new THREE.TorusGeometry(o.r, 0.12, 8, 40), M.darkSteel, o.x, o.y, t + 0.02); m.castShadow = false; }
+  },
+  // the deep white frame round the balcony and the service room, in two storeys: `part` 'low' (the legs and the bottom
+  // bar) or 'high' (the legs and the top bar with one rounded top corner on +x), t its face width, d its depth toward +z
+  frontFrame(g, { w, h, part = 'low', t = 1, d = 1.25, r = 3.5 }) {
+    if (part === 'low') {
+      for (const x of [-w / 2 + t / 2, w / 2 - t / 2]) box(g, t, h, d, x, 0, d / 2, M.frame);
+      box(g, w, t, d, 0, 0, d / 2, M.frame);
+      return;
+    }
+    const s = new THREE.Shape(), x0 = -w / 2, x1 = w / 2, ri = Math.max(0.5, r - t);
+    s.moveTo(x0, 0); s.lineTo(x0, h); s.lineTo(x1 - r, h); s.absarc(x1 - r, h - r, r, Math.PI / 2, 0, true); s.lineTo(x1, 0);
+    s.lineTo(x1 - t, 0); s.lineTo(x1 - t, h - t - ri); s.absarc(x1 - t - ri, h - t - ri, ri, 0, Math.PI / 2, false);
+    s.lineTo(x0 + t, h - t); s.lineTo(x0 + t, 0); s.closePath();
+    add(g, new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 24 }), M.frame);
+  },
+  // wood slats: vertical battens on a dark backing (a wall panel), or horizontal ones (a screen), w wide and h tall at z = 0
+  slats(g, { w, h, gap = 0.4, horizontal = false, backing = true }) {
+    if (backing) box(g, w, h, 0.04, 0, 0, 0.02, M.darkSteel);
+    if (horizontal) for (let y = 0.15; y < h; y += gap) box(g, w, 0.15, 0.12, 0, y, 0.1, M.slat);
+    else for (let x = -w / 2 + 0.1; x < w / 2; x += gap) box(g, 0.15, h, 0.12, x, 0, 0.1, M.slat);
+  },
+  // a slatted ceiling under a slab: battens along local z, spaced along x, hanging down from y = 0
+  slatCeiling(g, { w, d, gap = 0.5 }) { for (let x = -w / 2 + 0.2; x < w / 2; x += gap) box(g, 0.2, 0.2, d, x, -0.2, 0, M.slat); },
+  // toughened laminated glass railing on a kerb: glass panes in a steel shoe, a slim top rail
+  glassRail(g, { len, h = 2.5 }) {
+    const n = Math.max(1, Math.round(len / 4));
+    for (let i = 0; i < n; i++) { const m = box(g, len / n - 0.08, h - 0.15, 0.06, -len / 2 + (i + 0.5) * len / n, 0.1, 0, M.glass); m.castShadow = false; }
+    box(g, len, 0.12, 0.25, 0, 0, 0, M.darkSteel); box(g, len, 0.08, 0.12, 0, h - 0.08, 0, M.darkSteel);
+  },
+  // the main door's surround: black granite jambs and a lintel with a stepped top, a thin brass edge (the door's own
+  // opening is w × h, the surround stands 2" off the wall)
+  doorSurround(g, { w = 3.5, h = 7 }) {
+    for (const x of [-w / 2 - 0.3, w / 2 + 0.3]) box(g, 0.6, h + 0.6, 0.18, x, 0, 0.09, M.granite);
+    box(g, w + 1.2, 0.7, 0.2, 0, h, 0.1, M.granite); box(g, w + 0.6, 0.25, 0.26, 0, h + 0.7, 0.13, M.granite);
+    for (const x of [-w / 2 - 0.02, w / 2 + 0.02]) box(g, 0.05, h, 0.2, x, 0, 0.12, M.brass);
+  },
+  stepLight(g) { box(g, 0.5, 0.25, 0.1, 0, 0, 0.05, M.darkSteel); box(g, 0.4, 0.05, 0.04, 0, 0.05, 0.11, M.led); },
+  // a slatted aluminium screen in front of an AC's outdoor unit on its sunshade (open at the sides for air)
+  acScreen(g) { for (let y = 0.2; y < 2.6; y += 0.3) box(g, 3.0, 0.08, 0.2, 0, y, 0.72, M.darkSteel); for (const x of [-1.5, 1.5]) box(g, 0.1, 2.6, 0.1, x, 0, 0.72, M.darkSteel); },
   pond(g, { w = 10, d = 6 }) {                          // lotus pond: stone kerb, dark water, pads and buds
     for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.8, 0.8], [0, d / 2, w + 0.8, 0.8], [-w / 2, 0, 0.8, d], [w / 2, 0, 0.8, d]]) box(g, sx, 0.7, sz, x, 0, z, M.granite);
     box(g, w - 0.2, 0.02, d - 0.2, 0, 0.35, 0, M.pondWater).castShadow = false;
@@ -977,9 +1067,10 @@ const F = {
     const hip = cached('skyHip', () => new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1, true).rotateY(Math.PI / 4).translate(0, 0.5, 0));
     const glass = add(g, hip, M.glass, 0, 1.2, 0); glass.scale.set(w + 0.2, 1.4, d + 0.2); glass.castShadow = false;
   },
-  thinnai(g, { w = 5, d = 3, h = 1.5 }) {               // thinnai on a sit-out: plastered platform, red-oxide top, sloped backrest on the wall (-z)
+  thinnai(g, { w = 5, d = 3, h = 1.5, top }) {          // thinnai on a sit-out: plastered platform, red-oxide (or Athangudi) top, sloped backrest on the wall (-z)
     box(g, w, h - 0.12, d, 0, 0, 0, M.stepSide);
-    box(g, w + 0.1, 0.12, d + 0.1, 0, h - 0.12, 0, M.thinnaiTop ||= std(0xb5453a, 0.75));
+    if (top === 'athangudi') box(g, w + 0.25, 0.08, d + 0.25, 0, h - 0.2, 0, M.granite);   // granite edge under the tiles
+    box(g, w + 0.1, 0.12, d + 0.1, 0, h - 0.12, 0, top === 'athangudi' ? (M.thinnaiAth ||= std(0xffffff, 0.6, 0, { map: finish('athangudi') })) : (M.thinnaiTop ||= std(0xb5453a, 0.75)));
     box(g, w, 1.5, 0.35, 0, h, -d / 2 + 0.3, M.stepSide).rotation.x = -0.28;
   },
   windowSeat(g, { w = 5.5, d = 2, h = 1.5 }) {           // thinnai under a window: a plain raised platform, inside the room
@@ -1072,11 +1163,11 @@ const F = {
   },
   // Clay-tile lean-to: wall plate along the back (-z) at h, falls `drop` to a beam on steel posts along the front (+z).
   // sheet: a steel-sheet roof on steel pipe posts in place of the tiles; posts: the posts' local x, where they must miss a step.
-  leanTo(g, { w, d, h = 8, drop = 1.2, sheet = false, posts }) {
-    const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3, r0 = sheet ? 0.2 : 0.15;
-    for (const x of posts ?? Array.from({ length: n }, (_, i) => -w / 2 + 0.2 + i * (w - 0.4) / (n - 1))) tall(g, r0, h - drop, r0, x, 0, zf, sheet ? M.metal : M.door, UNIT_CYL);
-    tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, sheet ? M.metal : M.door);
-    tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, sheet ? M.metal : M.door);
+  leanTo(g, { w, d, h = 8, drop = 1.2, sheet = false, posts, dark = false }) {   // dark: posts painted dark brown, a wood-look fascia
+    const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3, r0 = sheet ? 0.2 : 0.15, pm = dark ? M.woodDark : sheet ? M.metal : M.door, fm = dark ? M.slat : pm;
+    for (const x of posts ?? Array.from({ length: n }, (_, i) => -w / 2 + 0.2 + i * (w - 0.4) / (n - 1))) tall(g, r0, h - drop, r0, x, 0, zf, pm, UNIT_CYL);
+    tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, fm);
+    tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, fm);
     const slope = Math.hypot(d, drop);
     let mat = M.sheet;
     if (!sheet) { mat = M.tile.clone(); mat.map = M.tile.map.clone(); mat.map.rotation = Math.PI / 2; mat.map.repeat.set(w / 4, slope / 4); }
@@ -1097,10 +1188,11 @@ const F = {
     box(g, 0.08, 0.08, 0.2, door / 2 - 0.4, 3.4, d / 2 + 0.02, M.door);
   },
   // steel safety railing along local x: posts every ~4', a top rail and two middle rails
-  railing(g, { len, h = 3.5 }) {
-    const n = Math.max(1, Math.round(len / 4));
-    for (let i = 0; i <= n; i++) tall(g, 0.12, h, 0.12, -len / 2 + i * len / n, 0, 0, M.metal);
-    for (const y of [h - 0.1, h * 0.62, h * 0.3]) tall(g, len, 0.1, 0.1, 0, y, 0, M.metal);
+  railing(g, { len, h = 3.5, dark = false }) {
+    const n = Math.max(1, Math.round(len / 4)), mat = dark ? M.darkSteel : M.metal;   // dark: black flat bars
+    for (let i = 0; i <= n; i++) tall(g, 0.12, h, 0.12, -len / 2 + i * len / n, 0, 0, mat);
+    if (dark) { tall(g, len, 0.12, 0.2, 0, h - 0.12, 0, mat); for (let x = -len / 2 + 0.4; x < len / 2; x += 0.4) tall(g, 0.05, h - 0.3, 0.2, x, 0.15, 0, mat); }
+    else for (const y of [h - 0.1, h * 0.62, h * 0.3]) tall(g, len, 0.1, 0.1, 0, y, 0, mat);
   },
   coveredWalk(g, { len, w = 4.5 }) { F.leanTo(g, { w: len, d: w, h: 8.5, drop: 1 }); },   // walk along local x, house wall at -z
   // ---- kitchen side ----
@@ -1975,8 +2067,23 @@ class Viewer {
     }
     for (const [x, y] of [[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]]) pillar(x, y);
     for (const x of [P.GATE.a, P.GATE.b]) pillar(x, Y1, 1, Math.max(7.5, H + 1.5));
+    const FC = P.FACADE?.wall;
+    if (FC) {                                            // the street face: rubble stone to FC.stone ft, stone-clad gate pillars, caps and lamps
+      const stone = (x0, y0, x1, y1, h) => { const m = new THREE.Mesh(UNIT_BOX, M.cladStone); m.position.set(wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, h, y1 - y0); m.castShadow = m.receiveShadow = true; base.add(m); };
+      for (const s of P.compoundWalls().filter(s => s.axis === 'h' && s.c === Y1)) stone(s.a, Y1 + 0.37, s.b, Y1 + 0.55, FC.stone);
+      const gh = Math.max(7.5, H + 1.5);
+      for (const x of [P.GATE.a, P.GATE.b]) {
+        stone(x - 1.08, Y1 - 1.08, x + 1.08, Y1 + 1.08, gh);
+        const cap = new THREE.Group(); cap.position.set(wx(x), gh, wz(Y1)); base.add(cap);
+        box(cap, 2.6, 0.35, 2.6, 0, 0, 0, M.granite); box(cap, 0.7, 0.9, 0.7, 0, 0.35, 0, M.darkSteel); box(cap, 0.5, 0.6, 0.5, 0, 0.45, 0, M.led);
+      }
+      for (const s of P.compoundWalls().filter(s => s.axis === 'h' && s.c === Y1)) {
+        const k = Math.max(1, Math.round((s.b - s.a) / 13));
+        for (let i = 0; i <= k; i++) { const cap = new THREE.Group(); cap.position.set(wx(s.a + i * (s.b - s.a) / k), H + 0.7, wz(Y1)); base.add(cap); box(cap, 1.8, 0.25, 1.8, 0, 0, 0, M.granite); if (i % 2 === 0) box(cap, 0.4, 0.4, 0.4, 0, 0.25, 0, M.led); }
+      }
+    }
     const gate = new THREE.Group(); gate.position.set(wx((P.GATE.a + P.GATE.b) / 2), 0, wz(Y1)); base.add(gate);
-    F.gate(gate, { w: P.GATE.b - P.GATE.a - 2, h: Math.max(4.5, H - 1) });
+    F.gate(gate, { w: P.GATE.b - P.GATE.a - 2, h: Math.max(4.5, H - 1), slats: !!FC?.gateSlats });
   }
 
   // coconut palms on the south and west sides only (Vastu: tall trees away from the north-east), low shrubs and hedges
@@ -2075,7 +2182,15 @@ class Viewer {
       }
     }
     // terrace and roof parapets (always 3', never cut)
-    for (const v of P.parapets(L.id)) wall({ ...v, t: 0.5, y0: -0.02, y1: PARAPET_H }, M.walls, M.cadWalls);
+    for (const v of P.parapets(L.id)) {
+      const kerb = P.GLASS_RAIL?.find(r => r.level === L.id && r.axis === v.axis && r.c === v.c)?.kerb, top = kerb ?? PARAPET_H;
+      wall({ ...v, t: 0.5, y0: -0.02, y1: top }, M.walls, M.cadWalls);
+      if (P.FACADE?.coping && !kerb) {                  // a thin coping with a drip edge, and a warm LED line under its outer lip
+        const out = v.plus ? -1 : 1;
+        wall({ ...v, t: 0.8, y0: top, y1: top + 0.15 }, M.frame, M.cadWalls);
+        wall({ ...v, c: v.c + out * 0.36, t: 0.05, y0: top - 0.1, y1: top - 0.04 }, M.led, M.cadWalls).castShadow = false;
+      }
+    }
     for (const r of P.RAILS.filter(r => r.level === L.id)) {
       const len = r.b - r.a, mid = (r.a + r.b) / 2;
       const [cx, cz, sx, sz] = r.axis === 'h' ? [wx(mid), wz(r.c), len, 0.06] : [wx(r.c), wz(mid), 0.06, len];
@@ -2152,7 +2267,7 @@ class Viewer {
         }
         for (const s of [sp.s + 0.06, sp.e - 0.06]) {
           const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
-          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, P.FITOUT?.windowFrame === 'upvc' ? M.upvc : M.door);   // jambs: white for uPVC frames
+          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, P.FITOUT?.windowFinish === 'wood' ? M.slat : P.FITOUT?.windowFrame === 'upvc' ? M.upvc : M.door);   // jambs: white for uPVC frames
         }
       }
       // concrete sunshade (chajja) over windows that face open air, or the plan's own `shade` on a window (its depth,
@@ -2160,7 +2275,23 @@ class Viewer {
       const inside = id => { const r = id && roomById[id]; return !!r && !r.outdoor && !r.void; };
       const out = !sp.iv.plus ? 1 : !sp.iv.minus ? -1 : w.shade ? (inside(sp.iv.plus) ? -1 : 1) : 0;
       const deep = w.shade?.d ?? 1.75, off = sp.iv.t / 2 + deep / 2;
-      if (out && (w.shade || w.head <= 8.5)) {
+      if (out && (w.frame || w.tileShade)) {             // facade kit: a deep white box frame (9" proud), or a Kerala clay-tile sunshade
+        const face = sp.c + out * sp.iv.t / 2, at = (s, d) => H ? [wx(s), wz(face + out * d)] : [wx(face + out * d), wz(s)];
+        if (w.frame) {
+          const fd = 0.75, ft = 0.5, [cx, cz] = at(mid, fd / 2);
+          piece(cx, cz, H ? w.w + 2 * ft : fd, H ? fd : w.w + 2 * ft, w.head, ft, M.frame);
+          piece(cx, cz, H ? w.w + 2 * ft : fd, H ? fd : w.w + 2 * ft, w.sill - ft, ft, M.frame);
+          for (const e of [sp.s - ft / 2, sp.e + ft / 2]) { const [fx, fz] = at(e, fd / 2); piece(fx, fz, H ? ft : fd, H ? fd : ft, w.sill - ft, w.head - w.sill + 2 * ft, M.frame); }
+          if (w.frame === 'slats') for (let s2 = sp.s + 0.35; s2 < sp.e - 0.1; s2 += 0.7) { const [fx, fz] = at(s2, fd - 0.15); piece(fx, fz, H ? 0.15 : 0.2, H ? 0.2 : 0.15, w.sill, w.head - w.sill, M.slat); }
+        } else {
+          const td = 2, drop = 0.7, slope = Math.hypot(td, drop), [cx, cz] = at(mid, td / 2);
+          const m = new THREE.Mesh(UNIT_BOX, M.tile); m.scale.set(H ? w.w + 1.5 : slope, 0.18, H ? slope : w.w + 1.5);
+          m.position.set(cx, L.ffl + w.head + 0.5, cz);
+          if (H) m.rotation.x = out * Math.atan2(drop, td); else m.rotation.z = -out * Math.atan2(drop, td);
+          m.castShadow = m.receiveShadow = true; g.add(m);
+          for (const e of [sp.s - 0.4, sp.e + 0.4]) { const [bx, bz] = at(e, 0.9); piece(bx, bz, H ? 0.1 : 1.8, H ? 1.8 : 0.1, w.head + 0.1, 0.12, M.darkSteel); }
+        }
+      } else if (out && !w.noShade && (w.shade || w.head <= 8.5)) {
         const at = d => H ? [wx(mid), wz(sp.c + out * d)] : [wx(sp.c + out * d), wz(mid)];
         const [cx, cz] = at(off);
         piece(cx, cz, H ? w.w + 1 : deep, H ? deep : w.w + 1, w.head + 0.15, 0.3, M.wallSide);
