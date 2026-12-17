@@ -1,5 +1,21 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 15: the front moved 3' east (Dec 17, built)
+
+Their words: "Move the front 3'".
+
+- **Moved 3' east:** the sit-out with its thinnais, the portico and its steps, the stair hall, and above them the balcony, the service room and the stair room with the solar on top. The tall stair window, the steel grilles, the front elevation and the lightning tapes moved with them.
+- **What grew:** the house block is now 31' × 37' (was 31' × 34'), 1,147 sq.ft a floor (was 1,054).
+  - Living: about 15'-6" × 14'-6" inside (was × 11'-6"), with the pooja in its front corner. The sofa set and TV wall were re-centred.
+  - Kitchen: about 15' × 15' (was 15' × 12'); the return counter and the loft grew to match.
+  - Upstairs the projector room and the master bedroom are each 3' longer.
+- **Outside:** the car and bike shed, the forecourt, the paths, the grease trap and the drains moved 3' east with the front. The play area starts 2' later so the path to the gate clears it; the hedge moved with it.
+- **Clash check:** no clash found. The steps end about 59' from the road wall and about 47' from the gate building. The car shed stays clear of the portico, and the kennel keeps a 7' gap to it.
+- **Stair rules kept:** U-shaped stair, portico, stair and house on one rectangle of plinth (now 31'-9" × 49'-9"), nothing outside the building on the kitchen side.
+- **For the engineer:** the living, kitchen, projector room and master bedroom now span 15' between beams (was 12'), still under the 16' limit in the checks; the portico and balcony beams moved; the plinth and footings are for the bigger block.
+- All in ₹159.4–232.8 lakh (₹175.3–256.1 lakh with 10%), was ₹155.3–227.7 lakh. That is about ₹4.1–5.1 lakh more, above my ₹2–2.5 lakh guess, because the first floor and terrace grow too.
+- Tested in the headless walk (stairs up to the terrace and back, gamepad, doors). Not checked in a real browser.
+
 ## Round 14: the cramped-rooms fixes (Dec 17, built)
 
 Their words: "Do all 5" (the Round 13 proposals), then for the floors "mixed please, use them all as per need in the rooms".
@@ -15,7 +31,7 @@ Their words: "Do all 5" (the Round 13 proposals), then for the floors "mixed ple
   - Deck tiles on the balcony, weathering tiles on the terrace.
 - **Dining:** a 5'-6" × 3' table with a wall bench for three, two chairs and one end chair (six seats). It sits clear of the lobby wall, with about 3' to walk on the living side.
 - **Bedroom 2:** a queen bed (5' × 6'-6") in place of the king; the wardrobe is now 4'-6" and sits inside the dressing bay, clear of the bed's foot. The loft above it shrank to match, so it covers the lost foot of storage.
-- **The living:** not built. Round 13 said it was 11'-6" square; that measured only part of it. It is about 15'-6" × 11'-6" with the pooja cut out of one corner, already close to 12' × 15', and open to the dining. Growing it means moving the sit-out, portico and stair hall about 3' east (my estimate ₹2–2.5 lakh or more, the footprint grows and the front setback needs checking), so that waits on their word.
+- **The living:** not built. Round 13 said it was 11'-6" square; that measured only part of it. It is about 15'-6" × 11'-6" with the pooja cut out of one corner, already close to 12' × 15', and open to the dining. Growing it means moving the sit-out, portico and stair hall about 3' east (my estimate ₹2–2.5 lakh or more, the footprint grows and the front setback needs checking), so that waited (built in Round 15) on their word.
 - No change to the beams, columns, footprint or setbacks. All in ₹155.3–227.7 lakh (₹170.8–250.5 lakh with 10%), was ₹155.4–226.7 lakh.
 
 ## Round 13: why the rooms feel small in the walk (Dec 17)

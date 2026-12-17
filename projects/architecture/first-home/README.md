@@ -25,9 +25,9 @@ and `npm test` no longer runs its check or rebuilds it.
 
 ## The house
 
-- **Size:** 31' × 34', 1,054 sq.ft built-up on each floor (nothing projects), a 16' × 12' balcony over the portico,
+- **Size:** 31' × 37', 1,147 sq.ft built-up on each floor (3' deeper since 17 Dec) (nothing projects), a 16' × 12' balcony over the portico,
   roofed by the service room, and 372 sq.ft on the terrace: the stair room over the stair and the service room over the balcony. The house, the
-  sit-out, the stair hall and the portico stand on one 31'9" × 46'9" rectangle of plinth; only the side veranda runs down the south side.
+  sit-out, the stair hall and the portico stand on one 31'9" × 49'9" rectangle of plinth; only the side veranda runs down the south side.
 - **Elevation (Kerala + Chettinad + modern):** grey ledge stone up the stair tower's front and south side with one tall
   glass window from the ground floor to the terrace (5' × about 30'-6") and a round window beside its top; a deep white frame round the balcony and the service room, its top corner
   rounded, a glass railing on a 1'-6" kerb, wood-look slats; Chettinad pillars and a black granite door surround at the

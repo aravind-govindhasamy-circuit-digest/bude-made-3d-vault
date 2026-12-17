@@ -20,7 +20,7 @@ Every room's points as drawn in the 3D services view (Wiring). Switch boards sit
 | Sit-out | Ground | 1 | — | switched from next door | 1 | — | — | — | 2 |
 | Portico | Ground | 1 | — | switched from next door | — | — | — | — | — |
 | Side Veranda | Ground | 1 | — | switched from next door | 1 | — | — | — | — |
-| Living | Ground | 2 | 1 | 1 (1) | 7 | 1 | — | AC | 2 |
+| Living | Ground | 3 | 1 | 1 (1) | 7 | 1 | — | AC | 2 |
 | Pooja | Ground | 1 | — | 1 | 1 | — | — | — | — |
 | Dining | Ground | 2 | 1 | 1 (1) | 1 | 1 | — | — | 1 |
 | Bedroom Lobby | Ground | 1 | — | 3 (2) | 1 | — | — | — | — |
@@ -46,7 +46,7 @@ Every room's points as drawn in the 3D services view (Wiring). Switch boards sit
 | Open Terrace | Terrace | 2 | — | switched from next door | 2 | — | — | — | 1 |
 | Car & Bike Shed | Ground | 2 | — | — | 1 | — | — | EV point, motion light | — |
 
-In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A sockets, 12 USB-C sockets, 10 16 A sockets, 6 AC points, 2 geysers and the EV point.
+In the house: 28 switch boards (15 of them two-way), 50 lights, 7 fans, 53 6 A sockets, 12 USB-C sockets, 10 16 A sockets, 6 AC points, 2 geysers and the EV point.
 
 ## Heights from the floor
 
@@ -84,7 +84,7 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 
 | Circuit | Section | Phase | What it feeds | Points | Load | Cable | MCB |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| L1 | backup | Y | Living, pooja, dining: lights and fans (the hall two-way from both ends); the sit-out and the portico | 8 + 3 boards | 0.5 kW | 1.5 mm² | 10 A |
+| L1 | backup | Y | Living, pooja, dining: lights and fans (the hall two-way from both ends); the sit-out and the portico | 9 + 3 boards | 0.5 kW | 1.5 mm² | 10 A |
 | L2 | backup | Y | Kitchen (and the LED strips under its wall units), pantry, store, the UPS room, the side veranda | 8 + 5 boards | 0.5 kW | 1.5 mm² | 10 A |
 | L5 | backup | Y | Both bedrooms, the bedroom lobby, the common bath (its exhaust fan and night light) | 10 + 7 boards | 0.6 kW | 1.5 mm² | 10 A |
 | L3 | backup | Y | Kept on when away: a night lamp in the dining, the stair hall (its foot and every landing, two-way), the terrace light, the yard and laundry lights (motion sensing) | 10 + 3 boards | 0.6 kW | 1.5 mm² | 10 A |
@@ -92,13 +92,13 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 | L6 | backup | Y | First floor: the work space, the projector room (on a dimmer, two-way from the door and the screen end) | 7 + 3 boards | 0.4 kW | 1.5 mm² | 10 A |
 | L7 | mains | Y | Terrace: the stair room, the service room, the pergola string lights | 5 + 2 boards | 0.3 kW | 1.5 mm² | 10 A |
 | S1 | backup | Y | Backed up, ground floor: the living TV wall, the router, both beds' bedsides (USB-C), the sofa USB-C | 8 | 0.8 kW | 2.5 mm² | 16 A |
-| S2 | mains | Y | Ground floor, general: the living lamp, the dining sideboard and its corner, the pooja lamp, the lobby, the store, the stair hall, the UPS room | 8 | 0.8 kW | 2.5 mm² | 16 A |
-| S3 | mains | R | Both ground-floor bedrooms: the TVs, a dressing socket by each wardrobe, a study socket; the shaver socket in the common bath | 6 | 0.6 kW | 2.5 mm² | 16 A |
+| S2 | mains | R | Ground floor, general: the living lamp, the dining sideboard and its corner, the pooja lamp, the lobby, the store, the stair hall, the UPS room | 8 | 0.8 kW | 2.5 mm² | 16 A |
+| S3 | mains | Y | Both ground-floor bedrooms: the TVs, a dressing socket by each wardrobe, a study socket; the shaver socket in the common bath | 6 | 0.6 kW | 2.5 mm² | 16 A |
 | S4 | mains | B | Outside, weatherproof (IP65): the kitchen yard, the laundry court, the sit-out, the side veranda | 4 | 0.4 kW | 2.5 mm² | 16 A |
 | S5 | backup | Y | Backed up, the work space: three sockets and a USB-C at each desk (two monitors, the computer, the PS5), the printer | 9 | 0.9 kW | 2.5 mm² | 16 A |
 | S6 | backup | Y | Backed up, first floor: the master bedsides (USB-C), the projector, the AV console under the screen | 5 | 0.5 kW | 2.5 mm² | 16 A |
 | S7 | mains | R | First floor, general: the master TV wall, the window seat (USB-C), a lamp, the walk-in mirror and iron, the projector room sofa and reading chair, a work-space reading lamp, the balcony, the landing | 10 | 1.0 kW | 2.5 mm² | 16 A |
-| S8 | mains | R | Terrace, weatherproof (IP65): the barbecue counter, the pergola, the service room sink and iron | 4 | 0.4 kW | 2.5 mm² | 16 A |
+| S8 | mains | Y | Terrace, weatherproof (IP65): the barbecue counter, the pergola, the service room sink and iron | 4 | 0.4 kW | 2.5 mm² | 16 A |
 | K1 | backup | Y | Backed up: the fridge, the RO purifier and the gas leak detector | 3 | 0.5 kW | 4 mm² | 20 A |
 | K2 | mains | R | The induction hob and the chimney | 2 | 2.1 kW | 4 mm² | 20 A |
 | K3 | mains | B | The microwave and the OTG or air fryer | 2 | 2.7 kW | 4 mm² | 20 A |
@@ -106,7 +106,7 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 | K5 | mains | R | The west counter: the wet grinder (16 A), the mixie, two more counter sockets | 4 | 1.3 kW | 4 mm² | 20 A |
 | P1 | mains | B | Service room: 16 A for the washing machine, a 6 A by it | 2 | 1.1 kW | 4 mm² | 20 A |
 | P2 | mains | Y | Projector room tea counter (kettle, coffee maker) and the master bath's hair-dryer socket | 2 | 2.0 kW | 4 mm² | 20 A |
-| P3 | mains | Y | Master bath: the shaver and toothbrush socket (IP44, with shutters) | 1 | 0.1 kW | 2.5 mm² | 16 A |
+| P3 | mains | B | Master bath: the shaver and toothbrush socket (IP44, with shutters) | 1 | 0.1 kW | 2.5 mm² | 16 A |
 | A1 | mains | B | 2 t inverter split AC, Living | 1 | 2.2 kW | 4 mm² | 20 A |
 | A2 | mains | B | 1.5 t inverter split AC, Bedroom 1 | 1 | 1.6 kW | 4 mm² | 20 A |
 | A3 | mains | Y | 1.5 t inverter split AC, Bedroom 2 | 1 | 1.6 kW | 4 mm² | 20 A |
@@ -115,14 +115,14 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 | A6 | mains | Y | 1.5 t inverter split AC, Projector Room | 1 | 1.6 kW | 4 mm² | 20 A |
 | H1 | mains | B | 15 L geyser, Common Bath (switched outside the door, with an indicator and a 20 A timer) | 1 | 2.0 kW | 2.5 mm² | 16 A |
 | H2 | mains | Y | 25 L geyser, Master Bath (switched outside the door, with an indicator and a 20 A timer) | 1 | 2.0 kW | 2.5 mm² | 16 A |
-| E1 | mains | Y | EV-ready point in the car shed: 6 mm² buried for a 32 A wall charger later, a 16 A industrial socket (IP67) for now, on a 32 A type A RCBO | 1 | 3.3 kW | 6 mm² | 32 A RCBO, type A |
+| E1 | mains | R | EV-ready point in the car shed: 6 mm² buried for a 32 A wall charger later, a 16 A industrial socket (IP67) for now, on a 32 A type A RCBO | 1 | 3.3 kW | 6 mm² | 32 A RCBO, type A |
 | N1 | backup | Y | Kept on when away: the network box by the DB (fibre ONT, PoE switch for the cameras, the recorder), the video door phone, the energy monitor | 3 | 0.3 kW | 2.5 mm² | 16 A |
 
 ## Load and the supply
 
 - **House:** connected about 39.3 kW, about 13.8 kW at the evening peak (my demand factors: light 0.6, fan 0.6, exhaust 0.3, s6 0.1, s16 0.25, ac 0.6, geyser 0.5).
 - **Farm:** connected about 7.2 kW, about 4.0 kW at the peak.
-- **Together:** about 17.8 kW at the evening peak, within the 18 kW three-phase load planned for. Phases with that peak: R 5.9 kW, Y 5.9 kW, B 5.9 kW (the backup section on Y, the farm board on R).
+- **Together:** about 17.8 kW at the evening peak, within the 18 kW three-phase load planned for. Phases with that peak: R 5.9 kW, Y 6.0 kW, B 5.9 kW (the backup section on Y, the farm board on R).
 - **EV:** the 3.3 kW EV point is left out of the peak: it charges after 10 PM on the charger's timer, when the ACs are the only big load. A 7.4 kW charger later needs the sanctioned load raised or a load-managed charger.
 - **Sanctioned load:** plan for 18 kW three-phase (the peak plus a margin), not the 12 kW first assumed. Applying to TNEB is the owner's own step, through a licensed electrical contractor, who works the final figure and signs the test report. The 10 mm² armoured service cable and the 63 A main switch carry it (about 28 A a phase). With the kinaru pump the peak sits close to 18 kW, though it counts both well pumps and the relay node never runs them together; ask the electrician whether 20 kW is worth the small extra fee.
 
@@ -131,7 +131,7 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 - **Geyser timers:** a 20 A smart switch in place of each geyser switch outside its bath (2 in all), on a weekly schedule from the phone: half an hour before the morning baths, then off by itself.
 - **Wi-Fi to the sheds:** a pair of outdoor 5 GHz radios, one on a short mast at the terrace's north-west corner (Cat6 and PoE from the network box), one on the feed store's west wall (PoE from the farm controller's box), in sight of each other. The shed cameras and the farm controller then join the home network.
 - **Surge-protected strips:** plug-in, at both desks and the AV console (3), behind the surge arrester in the DB.
-- **Spare conduits:** 3 empty 25 mm conduits with draw wires from the DB to a pull box on each floor and the terrace (about 37 m), for cables added later.
+- **Spare conduits:** 3 empty 25 mm conduits with draw wires from the DB to a pull box on each floor and the terrace (about 38 m), for cables added later.
 - **Energy monitor:** an ESP32 inside the DB with five split-core clamp sensors (R, Y, B, the solar feed, the battery feed), on N1 so it keeps logging when the house is locked; its page shows each phase, the solar and the battery on the phone over the home Wi-Fi.
 - **Motion lights:** 5 flood lights with motion and dusk sensors: the kitchen yard, the laundry court, the two drive lights and the car shed. They glow low at night and go bright when someone moves.
 - **Kitchen strip lights:** 2 LED strips under the wall units (24 V, with a driver), on the kitchen switch board.
@@ -139,7 +139,7 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 ## Power cuts: the inverter and the battery
 
 - **Backed up:** L1, L2, L5, L3, L4, L6, S1, S5, S6, K1, N1: every light and fan, the fridge and the RO, the TV and the router, the bedsides, both desks, the projector room's console, the network box and the cameras.
-- **How long:** an evening cut draws about 1003 W (half the lights, half the fans on BLDC motors, the fridge, the network box, one desk, one TV), so the 5 kWh battery lasts about 4 hours, longer with sun on the panels (my estimate).
+- **How long:** an evening cut draws about 1011 W (half the lights, half the fans on BLDC motors, the fridge, the network box, one desk, one TV), so the 5 kWh battery lasts about 4 hours, longer with sun on the panels (my estimate).
 - **Fans:** BLDC fans (about 35 W against 75 W) double the hours on the battery. Every fan point here assumes one.
 
 ## Earthing
@@ -172,7 +172,7 @@ In the house: 28 switch boards (15 of them two-way), 49 lights, 7 fans, 53 6 A s
 | F9 | Kinaru pumpset, 1 HP, in its room by the well: its starter with a dry-run cut-out, switched by the relay node from the well and sump levels, and a manual switch for filling the thanni thotti | 1 | 0.75 kW | 2.5 mm² | 16 A |
 
 Farm: connected about 7.2 kW, about 4.0 kW at the peak.
-In all 68 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits.
+In all 69 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits.
 
 ## Wet fittings
 
@@ -213,36 +213,36 @@ In all 68 light points, 9 fan points, 78 6 A and 12 16 A sockets, two earth pits
 
 | System | Size | Metres |
 | --- | --- | --- |
-| Cold water (CPVC) | 25 mm | 17 |
-| Cold water (CPVC) | 20 mm | 74 |
+| Cold water (CPVC) | 25 mm | 18 |
+| Cold water (CPVC) | 20 mm | 76 |
 | Hot water: the solar heater and the geysers (CPVC) | 15 mm | 32 |
 | Sump and rising main | 40 mm | 7 |
 | Sump and rising main | 32 mm | 7 |
-| Sump and rising main | 25 mm | 68 |
+| Sump and rising main | 25 mm | 69 |
 | Corporation water line | 20 mm | 6 |
 | Soil, WC (uPVC SWR) | 110 mm | 33 |
 | Waste: floor traps, basins, sinks | 75 mm | 5 |
-| Waste: floor traps, basins, sinks | 50 mm | 87 |
+| Waste: floor traps, basins, sinks | 50 mm | 90 |
 | Vent stack | 75 mm | 9 |
-| Rain water to the 10,000 L rain tank, its overflow to the recharge pit | 110 mm | 77 |
+| Rain water to the 10,000 L rain tank, its overflow to the recharge pit | 110 mm | 79 |
 | Farm water: shed tank, troughs, worker's home, shop | 25 mm | 30 |
 | Farm water: shed tank, troughs, worker's home, shop | 20 mm | 138 |
-| Biogas line to the kitchen hob | 15 mm | 42 |
+| Biogas line to the kitchen hob | 15 mm | 43 |
 | Service cable, meter to DB (armoured) | 10 mm² | 38 |
 | Service cable, meter to DB (armoured) | 6 mm² | 18 |
-| Lights and fans, 1.5 mm² | 1.5 mm² | 1644 |
-| 6 A sockets, 2.5 mm² | 2.5 mm² | 779 |
-| 16 A power, kitchen and washer, 4 mm² | 6 mm² | 21 |
-| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 450 |
+| Lights and fans, 1.5 mm² | 1.5 mm² | 1677 |
+| 6 A sockets, 2.5 mm² | 2.5 mm² | 792 |
+| 16 A power, kitchen and washer, 4 mm² | 6 mm² | 22 |
+| 16 A power, kitchen and washer, 4 mm² | 4 mm² | 459 |
 | 16 A power, kitchen and washer, 4 mm² | 2.5 mm² | 426 |
 | AC circuits, 4 mm² | 4 mm² | 83 |
-| Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 62 |
+| Solar: the panels to the inverter, the inverter to the DB | 6 mm² | 63 |
 | Geysers and the pump, 2.5 mm² | 4 mm² | 25 |
 | Geysers and the pump, 2.5 mm² | 2.5 mm² | 75 |
 | Earthing | — | 36 |
-| Lightning protection: air terminals, roof and down conductors, earth pits | — | 83 |
-| Data: cameras, Wi-Fi, TVs, the desks (Cat6) | 20 mm conduit | 284 |
-| Spare empty conduits, 25 mm, from the DB to each floor and the terrace, with pull boxes | 25 mm² | 37 |
+| Lightning protection: air terminals, roof and down conductors, earth pits | — | 85 |
+| Data: cameras, Wi-Fi, TVs, the desks (Cat6) | 20 mm conduit | 288 |
+| Spare empty conduits, 25 mm, from the DB to each floor and the terrace, with pull boxes | 25 mm² | 38 |
 | Projector room: speaker cables and the HDMI to the projector, in conduit | — | 29 |
 
 ## Assumptions

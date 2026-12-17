@@ -319,7 +319,7 @@ assert.ok(['pergola', 'oonjal', 'diningTable', 'counter', 'planterBed'].every(t 
 }
 assert.ok(!P.SITE.canopy?.length && !P.FURNITURE.some(f => f.t === 'pillar' && inRoom(f, 'veranda')), 'the side veranda still has an RCC canopy or pillars');
 assert.ok(P.FURNITURE.filter(f => f.t === 'leanTo' && f.sheet).length >= 2, 'no steel-sheet roof over the veranda and the kitchen yard');
-assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.y > 44).map(f => f.x), [27.25], 'the portico has filler pillars');
+assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.y > 47).map(f => f.x), [27.25], 'the portico has filler pillars');
 // structure (Aravind, Dec 16: "the structure is not correct, beams"): one column grid going up through every floor; every
 // upper wall stands on a wall below or on a listed beam; every beam ends on a column, the portico pillar, a wall or another
 // beam, spans at most 16'-3" and is at least span / 12 deep; no beam hangs lower than 8' over a floor (door heads are 7')
@@ -329,7 +329,7 @@ assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.
   for (const L of [1, 2]) for (const p of P.columnsOn(L)) assert.ok(P.columns().includes(p), `column ${p} on level ${L} does not come up from the ground`);
   const covered = (v, lower) => lower.filter(w => w.axis === v.axis && Math.abs(w.c - v.c) < 1e-9)
     .reduce((t, w) => t + Math.max(0, Math.min(v.b, w.b) - Math.max(v.a, w.a)), 0) > v.b - v.a - 1e-6;
-  const inHouse = v => (v.axis === 'h' ? v.a : v.c) >= -3 && (v.axis === 'h' ? v.b : v.c) <= 28 && (v.axis === 'h' ? v.c : v.a) >= 0 && (v.axis === 'h' ? v.c : v.b) <= 46;
+  const inHouse = v => (v.axis === 'h' ? v.a : v.c) >= -3 && (v.axis === 'h' ? v.b : v.c) <= 28 && (v.axis === 'h' ? v.c : v.a) >= 0 && (v.axis === 'h' ? v.c : v.b) <= 49;
   for (const L of [1, 2]) for (const v of P.wallIntervals(L).filter(v => v.t > 0 && inHouse(v)))
     assert.ok(covered(v, [...P.wallIntervals(L - 1).filter(w => w.t > 0), ...P.BEAMS.filter(b => b.level === L)]), `level ${L} wall ${v.axis}${v.c} ${v.a}–${v.b} has no wall or beam under it`);
   const onRunAt = (x, y, r) => r.axis === 'h' ? Math.abs(y - r.c) < 0.6 && x >= r.a - 0.6 && x <= r.b + 0.6 : Math.abs(x - r.c) < 0.6 && y >= r.a - 0.6 && y <= r.b + 0.6;
@@ -384,7 +384,7 @@ assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).jo
     assert.ok(ps.filter(p => p.kind === 's16').length <= 2, `${c.id} has more than two 16 A sockets`);
     assert.ok(c.load / 230 <= c.mcb, `${c.id} draws ${(c.load / 230).toFixed(1)} A on a ${c.mcb} A MCB`);
   }
-  for (const b of P.FURNITURE.filter(f => f.t === 'bed' && f.level <= 1 && f.x < 28 && f.y < 34)) {
+  for (const b of P.FURNITURE.filter(f => f.t === 'bed' && f.level <= 1 && f.x < 28 && f.y < 37)) {
     const near = pts.filter(p => p.usb && p.level === b.level && Math.hypot(p.x - b.x, p.y - b.y) < 7);
     assert.ok(near.length >= 2, `the bed at (${b.x}, ${b.y}) needs a USB-C socket on each side`);
   }
@@ -423,7 +423,7 @@ fresh('./SERVICES.md', S.servicesMarkdown());
 // The facade (NEXT-CHANGES Round 9): Kerala + Chettinad + modern on the same plan. Nothing new stands past the house's
 // rectangle by more than 9"; the frame, the stone, the strip and the round window, the glass railing at 4' in all.
 {
-  const F = P.FURNITURE, of = t => F.filter(f => f.t === t), EDGE = { front: 46.375, north: 28.375, south: -3.375 }, near = (a, b) => Math.abs(a - b) < 1e-6;
+  const F = P.FURNITURE, of = t => F.filter(f => f.t === t), EDGE = { front: 49.375, north: 28.375, south: -3.375 }, near = (a, b) => Math.abs(a - b) < 1e-6;
   assert.ok(P.FACADE?.coping && P.FACADE.wall?.stone >= 2 && P.FACADE.wall.gateSlats, 'the copings, the street stone or the slatted gate are missing');
   assert.equal(P.FITOUT.windowFinish, 'wood', 'the windows are not in a wood-grain finish');
   for (const f of of('frontFrame')) {
@@ -442,13 +442,13 @@ fresh('./SERVICES.md', S.servicesMarkdown());
   // the tall glass window: one line up the stair tower's front on all three floors, each floor's panel meeting the slab
   // (the slab bands behind dark spandrels), a vent in every panel, the round window clear of it
   const tall = P.WINDOWS.filter(w => w.curtain);
-  assert.deepEqual(tall.map(w => [w.level, w.x, w.w, w.y]), [[0, 5, 5, 46], [1, 5, 5, 46], [2, 5, 5, 46]], 'the tall glass window is not one line up the stair tower');
+  assert.deepEqual(tall.map(w => [w.level, w.x, w.w, w.y]), [[0, 5, 5, 49], [1, 5, 5, 49], [2, 5, 5, 49]], 'the tall glass window is not one line up the stair tower');
   assert.ok(tall.every(w => w.vent && (w.level === 2 || w.head === P.WALL_H) && (w.level === 0 || w.sill === 0)), 'the tall glass window has a gap between floors or a panel with no vent');
   const rnd = P.WINDOWS.find(w => w.round);
   assert.ok(Math.abs(rnd.x - 5) >= (rnd.w + 5) / 2 + 0.75, 'the round window runs into the tall glass');
   assert.ok(of('cladding').filter(c => c.facade === 'front' && c.level < 2).every(c => c.fills?.length), 'the slab bands in the tall glass have no spandrel panels');
   assert.ok(P.WINDOWS.some(w => w.round && w.level === 2 && w.head - w.sill === w.w), 'the round window is missing or not square behind its circle');
-  for (const w of P.WINDOWS.filter(w => w.frame || w.tileShade)) assert.ok([-3, 28].includes(w.x) || [0, 46].includes(w.y), 'a window frame or tile shade on an inside wall');
+  for (const w of P.WINDOWS.filter(w => w.frame || w.tileShade)) assert.ok([-3, 28].includes(w.x) || [0, 49].includes(w.y), 'a window frame or tile shade on an inside wall');
   const rail = P.GLASS_RAIL?.[0], glass = of('glassRail')[0];
   assert.ok(rail && glass && near(glass.lift, rail.kerb) && rail.kerb + glass.h >= 4 && glass.len >= rail.b - rail.a - 1, 'the balcony\'s kerb and glass railing are under 4\' or short of its front');
   assert.ok(P.parapets(1).some(v => v.axis === rail.axis && v.c === rail.c && v.a <= rail.a && v.b >= rail.b), 'the glass railing is not on the balcony\'s front parapet');

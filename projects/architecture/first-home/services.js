@@ -21,14 +21,14 @@ import * as P from './plan.js';
 const { LEVELS, ROOMS, FURNITURE, WALL_H, FFL, roomById } = P;
 const L1F = LEVELS[1].ffl, ROOF = LEVELS[2].ffl;                                    // first floor; terrace floor
 const CEIL0 = FFL + WALL_H, CEIL1 = L1F + WALL_H, CEIL2 = ROOF + WALL_H, TOP = CEIL2 + 0.6, CEILS = [CEIL0, CEIL1, CEIL2];   // ceilings; service room roof
-const INV_AT = [4.2, 38.45, FFL + 4.2];                                               // the hybrid inverter in the UPS room under the stair
+const INV_AT = [4.2, 41.45, FFL + 4.2];                                               // the hybrid inverter in the UPS room under the stair
 
 export const ASSUME = {
   pipe: 'CPVC for cold and hot supply, uPVC SWR for soil, waste and vents, uPVC for rain, HDPE for the buried rising main',
   cold: 20, coldMain: 25, hot: 15, soil: 110, waste: 50, trap: 75, vent: 75, rain: 110, rising: 25, city: 20,
   branchH: 7,                                 // supply branches in the wall chase at 7' above the floor
   under: FFL - 1.0, buried: -1.5,             // drains in the plinth fill; buried runs outside
-  tank: { x: 25.5, y: 40, base: TOP + 1.0, height: 4.6, litres: 1500 },   // one 1,500 L tank on a 1' stand at the north end of the front block's roof (stair room + service room), north of the panels so it never shades them
+  tank: { x: 25.5, y: 43, base: TOP + 1.0, height: 4.6, litres: 1500 },   // one 1,500 L tank on a 1' stand at the north end of the front block's roof (stair room + service room), north of the panels so it never shades them
   farmTank: { x: 80, y: -14, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the feed store's roof: troughs and shed taps by gravity
   workerTank: { x: 0, y: 101, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the worker's home
   heater: { x: 2.5, y: 4.5, base: ROOF, litres: 200 },            // evacuated-tube solar water heater on the open terrace, back corner, below the tank
@@ -115,9 +115,9 @@ function buildPlumbing() {
   node('tank', 'cold', T.x, T.y, T.base, `${T.litres} L tank on the roof of the stair room and service room, float switch, stop valve at the outlet`);
   node('valve', 'cold', T.x, T.y - 2, T.base + 0.3, 'Stop valve: shut it when the house is locked up');
   // header: tank → over the block's terrace-side edge → down its wall to the terrace → along the terrace to the two downtakes
-  const out = [T.x, T.y - 2, T.base + 0.3], h1 = ROOF + 0.3, LINE = 33.3;
+  const out = [T.x, T.y - 2, T.base + 0.3], h1 = ROOF + 0.3, LINE = 36.3;
   run('cold', [out, [T.x, LINE, out[2]], [T.x, LINE, h1], [12.6, LINE, h1], [12.6, 6, h1]], A.coldMain, 'Tank to the bath downtake');
-  run('cold', [[12.6, LINE, h1], [2.5, LINE, h1], [2.5, 33.2, h1]], A.cold, 'Terrace line to the kitchen downtake');
+  run('cold', [[12.6, LINE, h1], [2.5, LINE, h1], [2.5, 36.2, h1]], A.cold, 'Terrace line to the kitchen downtake');
   // service room sink, straight down from the tank through the roof; its waste out through the terrace wall and along the
   // terrace in the weathering course to the soil stack, like the old service room's
   const ss = FIXTURES.find(f => f.room === 'service_room');
@@ -130,10 +130,10 @@ function buildPlumbing() {
   for (const f of FIXTURES.filter(f => f.room === 'terrace')) {
     run('cold', [[f.x, LINE, h1], [f.x, f.y, h1], [f.x, f.y, f.floor + f.tap]], A.cold, 'Terrace barbecue sink');
     node('tap', 'cold', f.x, f.y, f.floor + f.tap, 'counter (terrace)');
-    run('waste', [[f.x, f.y, f.floor + 1.5], [f.x, f.y, ROOF - 0.2], [-2.7, f.y, ROOF - 0.2], [-2.7, f.y, A.under], [-2.7, 34.6, A.under], [-2.7, 34.6, A.buried]], A.waste, 'Terrace sink to the grey drain');
+    run('waste', [[f.x, f.y, f.floor + 1.5], [f.x, f.y, ROOF - 0.2], [-2.7, f.y, ROOF - 0.2], [-2.7, f.y, A.under], [-2.7, 37.6, A.under], [-2.7, 37.6, A.buried]], A.waste, 'Terrace sink to the grey drain');
   }
   // downtakes
-  const bathDown = [12.6, 6], kitDown = [2.5, 33.2], BH = FFL + A.branchH;
+  const bathDown = [12.6, 6], kitDown = [2.5, 36.2], BH = FFL + A.branchH;
   run('cold', [[...bathDown, h1], [...bathDown, BH]], A.cold, 'Bath downtake');
   run('cold', [[...kitDown, h1], [...kitDown, BH]], A.cold, 'Kitchen downtake');
   // the first floor: the master bath off the bath downtake, the lounge's tea sink off the kitchen downtake; hot water from
@@ -145,7 +145,7 @@ function buildPlumbing() {
     node('tap', 'cold', f.x, f.y, tapH, `${f.t} (${f.room})`);
     if (f.hot) run('hot', [GZ1, [GZ1[0], GZ1[1], BH1 - 0.3], ...ortho([GZ1[0], GZ1[1]], [f.x, f.y], BH1 - 0.3).slice(1), [f.x, f.y, tapH - 0.2]], A.hot, `${f.t} hot (${f.room})`);
     if (f.room === 'lounge') {   // down a chase in the kitchen's west wall, under the floor to the grey drain
-      run('waste', [[f.x, f.y, f.floor + 1.5], [f.x, f.y, L1F - 0.6], [-2.7, f.y, L1F - 0.6], [-2.7, f.y, A.under], [-2.7, 34.6, A.under], [-2.7, 34.6, A.buried]], A.waste, 'Tea sink to the grey drain');
+      run('waste', [[f.x, f.y, f.floor + 1.5], [f.x, f.y, L1F - 0.6], [-2.7, f.y, L1F - 0.6], [-2.7, f.y, A.under], [-2.7, 37.6, A.under], [-2.7, 37.6, A.buried]], A.waste, 'Tea sink to the grey drain');
       continue;
     }
     const sys = f.drain, size = sys === 'soil' ? A.soil : f.trap ? A.trap : A.waste, lo = L1F - 0.6;
@@ -174,10 +174,10 @@ function buildPlumbing() {
       run('hot', [gz, [gz[0], gz[1], BH - 0.3], ...ortho([gz[0], gz[1]], [f.x, f.y], BH - 0.3).slice(1), [f.x, f.y, tapH - 0.2]], A.hot, `${f.t} hot`);
     }
     // drains under the floor to the chamber outside the west wall (soil by the stack, waste through a gully)
-    if (f.room === 'kitchen_yard') { run('waste', [[f.x, f.y, 0.1], [f.x, f.y, A.buried], [-13.45, f.y, A.buried], [-13.45, 34.6, A.buried], [F.grease.x, 34.6, A.buried]], A.waste, `${f.t} to the grey drain`); node('gully', 'waste', f.x, f.y, 0, `Gully trap, ${f.t}`); continue; }
+    if (f.room === 'kitchen_yard') { run('waste', [[f.x, f.y, 0.1], [f.x, f.y, A.buried], [-13.45, f.y, A.buried], [-13.45, 37.6, A.buried], [F.grease.x, 37.6, A.buried]], A.waste, `${f.t} to the grey drain`); node('gully', 'waste', f.x, f.y, 0, `Gully trap, ${f.t}`); continue; }
     if (f.room === 'laundry_court') { run('waste', [[f.x, f.y - 1, 0], [10, -4.4, A.buried], [4, -4.4, A.buried], [4, F.trench.y + F.trench.d / 2, A.buried]], A.waste, 'Washing stone to the soak trench'); node('gully', 'waste', 10, -4.4, 0, 'Gully trap at the washing stone'); continue; }
     const sys = f.drain, size = sys === 'soil' ? A.soil : f.trap ? A.trap : A.waste;
-    if (f.room === 'kitchen') { run('waste', [[f.x, f.y, f.floor + 1.5], [f.x, f.y, A.under], [f.x, 34.6, A.under], [f.x, 34.6, A.buried]], A.waste, 'Kitchen sink to the grey drain'); continue; }
+    if (f.room === 'kitchen') { run('waste', [[f.x, f.y, f.floor + 1.5], [f.x, f.y, A.under], [f.x, 37.6, A.under], [f.x, 37.6, A.buried]], A.waste, 'Kitchen sink to the grey drain'); continue; }
     run(sys, [[f.x, f.y, f.floor + (sys === 'soil' ? 0.3 : 0.1)], [f.x, f.y, A.under], [f.x, STACK[1] + 0.6, A.under], [STACK[0], STACK[1] + 0.6, A.under], [STACK[0], STACK[1], A.under]], size, `${f.t} (${f.room}) ${sys}`);
   }
   node('trap', 'waste', 15.25, 0.8, FFL, 'Linear drain across the level shower, common bath'); node('trap', 'waste', 16.0, 7.6, FFL, 'Floor trap in the dry end, common bath');
@@ -190,7 +190,7 @@ function buildPlumbing() {
   run('soil', [[SEPTIC.x + SEPTIC.w / 2, SEPTIC.y, A.buried], [SOAK.x - SOAK.d / 2, SOAK.y, A.buried]], A.soil, 'Septic tank to the soak pit');
   node('soak', 'soil', SOAK.x, SOAK.y, 0, 'Soak pit', { d: SOAK.d });
   // kitchen and yard grey water: out the front under the veranda, to the grease trap and on to the banana circle (SITE.drains)
-  run('waste', [[5.5, 34.6, A.buried], [F.grease.x, 34.6, A.buried], [F.grease.x, F.grease.y, A.buried]], A.waste, 'Grey drain: kitchen sink to the grease trap');
+  run('waste', [[5.5, 37.6, A.buried], [F.grease.x, 37.6, A.buried], [F.grease.x, F.grease.y, A.buried]], A.waste, 'Grey drain: kitchen sink to the grease trap');
   run('waste', [[F.grease.x, F.grease.y, A.buried], [F.banana.x, F.banana.y, A.buried]], A.waste, 'Grease trap to the banana circle');
   node('grease', 'waste', F.grease.x, F.grease.y, 0, 'Grease trap', { d: 2 });
   node('pit', 'waste', F.banana.x, F.banana.y, 0, 'Banana circle: a mulched pit that soaks up the kitchen water', { d: 3 });
@@ -246,7 +246,7 @@ function buildPlumbing() {
   // to a second hob on the kitchen counter (the LPG stays as the back-up)
   const B = F.biogas;
   node('pit', 'gas', B.x, B.y, 0, '1 m³ fixed-dome biogas plant on the cow\'s dung and the kitchen waste: about 40 to 60 minutes of cooking a day (estimate)', { d: B.r * 2 });
-  run('gas', [[B.x, B.y, 0.5], [B.x, B.y, A.buried], [B.x, -13.2, A.buried], [-9, -13.2, A.buried], [-9, 29, A.buried], [-3.6, 29, A.buried], [-3.6, 29, FFL + 3], [-2.4, 29, FFL + 3], [-2.4, 33.4, FFL + 3], [5.8, 33.4, FFL + 3.1]], A.gas, 'Biogas line to the kitchen hob, with a water trap at the low point, sleeved under the veranda');
+  run('gas', [[B.x, B.y, 0.5], [B.x, B.y, A.buried], [B.x, -13.2, A.buried], [-9, -13.2, A.buried], [-9, 29, A.buried], [-3.6, 29, A.buried], [-3.6, 29, FFL + 3], [-2.4, 29, FFL + 3], [-2.4, 36.4, FFL + 3], [5.8, 36.4, FFL + 3.1]], A.gas, 'Biogas line to the kitchen hob, with a water trap at the low point, sleeved under the veranda');
   node('valve', 'gas', -9, 29, 1, 'Water trap and gas valve in the kitchen yard, by the veranda');
   // rain: four outlets on the terrace and one on the balcony, downpipes outside the walls, buried along the north lawn to a
   // first-flush diverter and a filter, then the 10,000 L underground rain tank; its overflow goes to the recharge pit
@@ -257,8 +257,8 @@ function buildPlumbing() {
     node('outlet', 'rain', x, y, ROOF + 0.05, 'Rain-water outlet with a grating');
   }
   // the balcony over the portico: an outlet in its north-east corner, the pipe down the north face beside the portico pillar
-  run('rain', [[27.5, 44.2, L1F + 0.05], [28.6, 44.2, L1F + 0.05], [28.6, 44.2, A.buried], [30.4, 44.2, A.buried], [30.4, RIN[1], A.buried], [...RIN, A.buried]], A.rain, 'Balcony outlet to the rain tank');
-  node('outlet', 'rain', 27.5, 44.2, L1F + 0.03, 'Balcony rain-water outlet');
+  run('rain', [[27.5, 47.2, L1F + 0.05], [28.6, 47.2, L1F + 0.05], [28.6, 47.2, A.buried], [30.4, 47.2, A.buried], [30.4, RIN[1], A.buried], [...RIN, A.buried]], A.rain, 'Balcony outlet to the rain tank');
+  node('outlet', 'rain', 27.5, 47.2, L1F + 0.03, 'Balcony rain-water outlet');
   node('filter', 'rain', ...RIN, 0, 'First-flush diverter (throws away the first few minutes of each rain) and a mesh filter, ahead of the rain tank', { d: 2 });
   run('rain', [[...RIN, A.buried], [RT.x - RT.w / 2, RT.y, A.buried]], A.rain, 'Filter to the rain tank');
   node('tank', 'rain', RT.x, RT.y, -RT.depth, `${RT.litres.toLocaleString('en-IN')} L underground rain tank (${RT.w}' × ${RT.d}' × ${RT.depth}' deep), manhole, vent, an ESP32 level sensor`);
@@ -294,7 +294,7 @@ const fitting = r => r.outdoor ? 'porch' : r.floor === 'wet' && r.level === 0 ? 
 function buildWiring() {
   const DB = BOARDS.DB, MB = BOARDS.MB, H = A.H;
   node('meter', 'mains', MB.x, MB.y, MB.h, MB.name); node('db', 'mains', DB.x, DB.y, DB.h, DB.name);
-  run('mains', [[MB.x, MB.y, MB.h], [MB.x, MB.y, A.buried], [MB.x, 36.2, A.buried], [12.25, 36.2, A.buried], [12.25, 34.6, A.buried], [12.25, 34.6, FFL - 0.5], [12.25, 23.2, FFL - 0.5], [DB.x, DB.y, DB.h]], 10, 'Service cable to the house, 10 mm² armoured, buried from the gate');
+  run('mains', [[MB.x, MB.y, MB.h], [MB.x, MB.y, A.buried], [MB.x, 39.2, A.buried], [12.25, 39.2, A.buried], [12.25, 37.6, A.buried], [12.25, 37.6, FFL - 0.5], [12.25, 23.2, FFL - 0.5], [DB.x, DB.y, DB.h]], 10, 'Service cable to the house, 10 mm² armoured, buried from the gate');
   const FB = BOARDS.FB;
   node('db', 'mains', FB.x, FB.y, FB.h, FB.name);
   run('mains', [[MB.x, MB.y, MB.h], [MB.x, MB.y, A.buried], [MB.x, 96.6, A.buried], [FB.x, 96.6, A.buried], [FB.x, FB.y, A.buried], [FB.x, FB.y, FB.h]], 6, 'Feed to the farm board, 6 mm² armoured, buried in front of the gate building');
@@ -341,35 +341,35 @@ function buildWiring() {
   const two = (room, x, y, what, extra = {}) => sw(room, x, y, what, { twoWay: true, ...extra });
   const roomAt = (x, y, level) => ROOMS.find(r => r.level === level && !r.outer && r.rects.some(q => x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]))?.id;
   const onWall = (f, d = 0.35) => { const [bx, by] = backDir(f.rot); return [f.x + bx * d, f.y + by * d]; };
-  const stairLights = [[0, 'stairs', 10.7, 43.9, FFL + 9], [0, 'stairs', -0.9, 43.9, FFL + 4.5 + 7], [0, 'stairs', -0.9, 36.2, FFL + 7 + 7],
-    [1, 'stair_upper', 10.7, 41, L1F + 7], [1, 'stair_upper', -0.9, 43.9, L1F + 4.5 + 7], [1, 'stair_upper', -0.9, 36.2, L1F + 7 + 7]]
+  const stairLights = [[0, 'stairs', 10.7, 46.9, FFL + 9], [0, 'stairs', -0.9, 46.9, FFL + 4.5 + 7], [0, 'stairs', -0.9, 39.2, FFL + 7 + 7],
+    [1, 'stair_upper', 10.7, 44, L1F + 7], [1, 'stair_upper', -0.9, 46.9, L1F + 4.5 + 7], [1, 'stair_upper', -0.9, 39.2, L1F + 7 + 7]]
     .map(([level, room, x, y, h]) => ({ kind: 'light', fitting: 'porch', room, level, x, y, h }));
   // the switch boards: by the door, on the latch side, 4'-3" up; a second board where a room is long or a bed is far
   // from the door, two-way (the stair hall's three are two-way and intermediate, one at each floor)
   const BOARDS_IN = {
-    L1: [two('living', 14.0, 33.62, 'by the main door: hall lights and fan, the sit-out and portico lights', { serves: 'sitout portico' }), sw('pooja', 24.38, 30.4, 'pooja light and lamp'),
+    L1: [two('living', 14.0, 36.62, 'by the main door: hall lights and fan, the sit-out and portico lights', { serves: 'sitout portico' }), sw('pooja', 24.38, 33.4, 'pooja light and lamp'),
       two('dining', 10.6, 16.38, 'dining end of the hall: the same hall lights, the dining light and fan')],
     L2: [sw('kitchen', 11.62, 22.6, 'kitchen lights, the strips under the wall units'), sw('kitchen', -2.62, 22.9, 'the side veranda and kitchen yard lights', { serves: 'veranda kitchen_yard' }), sw('pantry', 3.8, 21.62, 'pantry light'),
-      sw('store', 6.12, 15.9, 'store light'), sw('stairs', 6.0, 38.1, 'UPS room light, outside its steel door')],
+      sw('store', 6.12, 15.9, 'store light'), sw('stairs', 6.0, 41.1, 'UPS room light, outside its steel door')],
     L5: [two('master_bed', 8.3, 11.62, 'by the door: light, fan'), two('master_bed', -2.62, 10.3, 'bedside: the same light and fan, a night lamp', { h: H.bedBoard }),
       two('bed2', 22.38, 15.3, 'by the door: light, fan'), two('bed2', 18.88, 10.8, 'bedside: the same light and fan, a night lamp', { h: H.bedBoard }),
       two('bed_lobby', 10.6, 15.62, 'lobby light'), two('bed_lobby', 21.6, 15.62, 'lobby light, the far end'),
       sw('bed_lobby', 13.6, 12.38, 'outside the bath: its light, exhaust fan and the geyser with a red indicator', { serves: 'common_bath' })],
-    L3: [two('stairs', 11.62, 41.9, 'stair foot: stair lights (two-way and intermediate with the landings)'), two('stair_upper', 11.62, 41.9, 'first-floor landing: stair lights'),
-      two('stair_roof', 11.62, 41.9, 'stair top: stair lights')],
+    L3: [two('stairs', 11.62, 44.9, 'stair foot: stair lights (two-way and intermediate with the landings)'), two('stair_upper', 11.62, 44.9, 'first-floor landing: stair lights'),
+      two('stair_roof', 11.62, 44.9, 'stair top: stair lights')],
     L4: [two('master_suite', 13.4, 12.38, 'by the door: lights, fan'), two('master_suite', 12.38, 25.1, 'bedside: the same lights and fan, the window-seat light', { h: H.bedBoard }),
       sw('walkin', 25.9, 11.62, 'walk-in light, the mirror light'), sw('walkin', 18.88, 8.6, 'outside the bath: its light, exhaust and the geyser with a red indicator', { serves: 'suite_bath' }),
-      sw('stair_upper', 11.62, 37.9, 'the balcony light', { serves: 'balcony' })],
-    L6: [sw('study', 8.0, 11.62, 'work-space lights, fan'), two('lounge', 11.62, 32.9, 'by the door: lights, fan; a dimmer for the projector'),
+      sw('stair_upper', 11.62, 40.9, 'the balcony light', { serves: 'balcony' })],
+    L6: [sw('study', 8.0, 11.62, 'work-space lights, fan'), two('lounge', 11.62, 35.9, 'by the door: lights, fan; a dimmer for the projector'),
       two('lounge', 11.62, 15.2, 'screen end: the same lights on the dimmer')],
-    L7: [sw('stair_roof', 7.9, 34.38, 'by the terrace door: terrace light, pergola string lights', { serves: 'terrace' }), sw('service_room', 16.9, 34.38, 'service room lights')],
+    L7: [sw('stair_roof', 7.9, 37.38, 'by the terrace door: terrace light, pergola string lights', { serves: 'terrace' }), sw('service_room', 16.9, 37.38, 'service room lights')],
   };
   // ---- lights, fans and exhausts: at most ten points to a circuit (CPWD practice), switch boards not counted
   circuit('L1', 'light', 'light', 'Living, pooja, dining: lights and fans (the hall two-way from both ends); the sit-out and the portico',
-    [...lightsIn(['living', 'dining', 'sitout', 'portico']), { kind: 'light', fitting: 'downlight', room: 'pooja', level: 0, x: 26, y: 31.75, h: CEIL0 - 0.05 }, ...BOARDS_IN.L1], { backup: true });
+    [...lightsIn(['living', 'dining', 'sitout', 'portico']), { kind: 'light', fitting: 'downlight', room: 'pooja', level: 0, x: 26, y: 34.75, h: CEIL0 - 0.05 }, ...BOARDS_IN.L1], { backup: true });
   circuit('L2', 'light', 'light', 'Kitchen (and the LED strips under its wall units), pantry, store, the UPS room, the side veranda',
-    [...lightsIn(['kitchen', 'pantry', 'store', 'veranda']), { kind: 'light', fitting: 'bath', room: 'stairs', level: 0, x: 3.9, y: 39.9, h: FFL + 7.2 },
-    { kind: 'light', fitting: 'strip', room: 'kitchen', level: 0, x: 6.3, y: 33.3, h: FFL + 4.45, what: 'LED strip under the east wall units' }, { kind: 'light', fitting: 'strip', room: 'kitchen', level: 0, x: -2.3, y: 27, h: FFL + 4.45, what: 'LED strip under the west wall units' }, ...BOARDS_IN.L2], { backup: true });
+    [...lightsIn(['kitchen', 'pantry', 'store', 'veranda']), { kind: 'light', fitting: 'bath', room: 'stairs', level: 0, x: 3.9, y: 42.9, h: FFL + 7.2 },
+    { kind: 'light', fitting: 'strip', room: 'kitchen', level: 0, x: 6.3, y: 36.3, h: FFL + 4.45, what: 'LED strip under the east wall units' }, { kind: 'light', fitting: 'strip', room: 'kitchen', level: 0, x: -2.3, y: 27, h: FFL + 4.45, what: 'LED strip under the west wall units' }, ...BOARDS_IN.L2], { backup: true });
   circuit('L5', 'light', 'light', 'Both bedrooms, the bedroom lobby, the common bath (its exhaust fan and night light)',
     [...lightsIn(['master_bed', 'bed2', 'bed_lobby', 'common_bath']), { kind: 'exhaust', room: 'common_bath', level: 0, x: 16.5, y: 0.5, h: CEIL0 - 0.6 },
       { kind: 'light', fitting: 'downlight', room: 'common_bath', level: 0, x: 18.2, y: 7.6, h: FFL + 0.9 }, ...BOARDS_IN.L5], { backup: true });   // the night light; the call bell is a wireless push with its chime plugged in the living hall
@@ -386,21 +386,21 @@ function buildWiring() {
     [...lightsIn(['stair_roof', 'service_room']), { kind: 'light', fitting: 'porch', room: 'terrace', level: 2, x: 20, y: 25, h: ROOF + 8, what: 'pergola string lights' }, ...BOARDS_IN.L7]);
   // ---- 6 A sockets, at most ten to a circuit. Backed-up ones keep the TV, the Wi-Fi, the bedsides and the desks on in a power cut
   circuit('S1', 's6', 's6', 'Backed up, ground floor: the living TV wall, the router, both beds\' bedsides (USB-C), the sofa USB-C', [
-    s6('living', 12.38, 27.4, H.tv, 'TV'), s6('living', 12.38, 26.0, H.av, 'set-top box, soundbar'), s6('living', 12.38, 29.2, H.av, 'router'),
+    s6('living', 12.38, 28.9, H.tv, 'TV'), s6('living', 12.38, 27.5, H.av, 'set-top box, soundbar'), s6('living', 12.38, 30.7, H.av, 'router'),
     usb('living', 27.62, 27.6, H.sofa, 'sofa end, USB-C'),
     usb('master_bed', -2.62, 2.4, H.bedside, 'bedside, USB-C'), usb('master_bed', -2.62, 9.6, H.bedside, 'bedside, USB-C'),
     usb('bed2', 18.88, 3.0, H.bedside, 'bedside, USB-C'), usb('bed2', 18.88, 10.0, H.bedside, 'bedside, USB-C')], { backup: true });
   circuit('S2', 's6', 's6', 'Ground floor, general: the living lamp, the dining sideboard and its corner, the pooja lamp, the lobby, the store, the stair hall, the UPS room', [
-    s6('living', 23.2, 33.62, H.s6, 'floor lamp, vacuum'), s6('dining', 27.62, 16.5, H.s6, 'dining corner'), usb('dining', 27.62, 20.4, H.counter - 0.9, 'sideboard: hot case, phone charging, USB-C'),
-    s6('pooja', 24.38, 31.6, H.dressing, 'pooja lamp'), s6('bed_lobby', 14.2, 15.62, H.s6, 'vacuum, the call bell chime'), s6('store', 6.12, 12.8, H.s6, 'store'),
-    s6('stairs', 11.62, 39.0, H.s6, 'stair hall: vacuum'), s6('stairs', 6.0, 40.8, H.s6, 'UPS room: service socket')]);
+    s6('living', 23.2, 36.62, H.s6, 'floor lamp, vacuum'), s6('dining', 27.62, 16.5, H.s6, 'dining corner'), usb('dining', 27.62, 20.4, H.counter - 0.9, 'sideboard: hot case, phone charging, USB-C'),
+    s6('pooja', 24.38, 34.6, H.dressing, 'pooja lamp'), s6('bed_lobby', 14.2, 15.62, H.s6, 'vacuum, the call bell chime'), s6('store', 6.12, 12.8, H.s6, 'store'),
+    s6('stairs', 11.62, 42, H.s6, 'stair hall: vacuum'), s6('stairs', 6.0, 43.8, H.s6, 'UPS room: service socket')]);
   circuit('S3', 's6', 's6', 'Both ground-floor bedrooms: the TVs, a dressing socket by each wardrobe, a study socket; the shaver socket in the common bath', [
     s6('master_bed', 11.62, 8.4, H.tv, 'TV'), s6('master_bed', 11.62, 7.2, H.dressing, 'beside the wardrobe: hair dryer, iron'), s6('master_bed', 5.0, 11.62, H.s6, 'study table, laptop'),
     s6('bed2', 27.62, 8.0, H.tv, 'TV'), s6('bed2', 24.5, 15.62, H.dressing, 'dressing bay: hair dryer, iron'),
     s6('common_bath', 12.38, 11.4, H.shaver, 'shaver and toothbrush (IP44, with shutters, beside the mirror, far from the shower)')]);
   circuit('S4', 's6', 's6', 'Outside, weatherproof (IP65): the kitchen yard, the laundry court, the sit-out, the side veranda', [
     { kind: 's6', room: 'kitchen_yard', level: 0, x: -8.6, y: 22.2, h: 3.5, ground: true, what: 'kitchen yard' }, { kind: 's6', room: 'laundry_court', level: 0, x: 7.5, y: -1, h: 3.5, ground: true, what: 'laundry court' },
-    s6('sitout', 27.0, 34.38, H.outdoor, 'sit-out: festival lights'), s6('veranda', -3.38, 10.0, H.outdoor, 'side veranda')]);
+    s6('sitout', 27.0, 37.38, H.outdoor, 'sit-out: festival lights'), s6('veranda', -3.38, 10.0, H.outdoor, 'side veranda')]);
   circuit('S5', 's6', 's6', 'Backed up, the work space: three sockets and a USB-C at each desk (two monitors, the computer, the PS5), the printer', [
     usb('study', 3.8, 0.38, H.desk, 'desk 1: USB-C'), s6('study', 5.3, 0.38, H.desk, 'desk 1: monitors'), s6('study', 6.8, 0.38, H.desk, 'desk 1: computer'), s6('study', 8.3, 0.38, H.desk, 'desk 1: lamp, speakers'),
     usb('study', 11.62, 2.4, H.desk, 'desk 2: USB-C'), s6('study', 11.62, 4.0, H.desk, 'desk 2: monitors'), s6('study', 11.62, 5.6, H.desk, 'desk 2: computer'), s6('study', 11.62, 7.2, H.desk, 'desk 2: PS5'),
@@ -409,26 +409,26 @@ function buildWiring() {
     usb('master_suite', 12.38, 17.55, H.bedside, 'bedside, USB-C'), usb('master_suite', 12.38, 24.45, H.bedside, 'bedside, USB-C'),
     s6('lounge', 2.5, 21.4, CEIL1 - L1F - 0.4, 'projector, on the ceiling'), s6('lounge', 1.2, 12.38, H.av, 'AV console: receiver'), s6('lounge', 3.8, 12.38, H.av, 'AV console: streaming box, PS5 when it moves here')], { backup: true });
   circuit('S7', 's6', 's6', 'First floor, general: the master TV wall, the window seat (USB-C), a lamp, the walk-in mirror and iron, the projector room sofa and reading chair, a work-space reading lamp, the balcony, the landing', [
-    s6('master_suite', 27.62, 21, H.tv, 'TV'), usb('master_suite', 27.62, 25.2, H.sofa, 'window seat, USB-C'), s6('master_suite', 24.0, 33.62, H.s6, 'floor lamp'),
+    s6('master_suite', 27.62, 21, H.tv, 'TV'), usb('master_suite', 27.62, 28.2, H.sofa, 'window seat, USB-C'), s6('master_suite', 24.0, 36.62, H.s6, 'floor lamp'),
     s6('walkin', 21.2, 11.62, H.dressing - 0.5, 'mirror: hair dryer, straightener'), s6('walkin', 19.0, 0.38, H.dressing - 0.5, 'iron, steamer'),
     usb('lounge', -2.62, 22.6, H.sofa, 'sofa side, USB-C'), s6('lounge', 11.62, 28.6, H.s6, 'reading chair lamp'), s6('study', -2.62, 1.8, H.s6, 'reading chair lamp'),
-    s6('balcony', 16, 34.38, H.outdoor, 'balcony (IP65)'), s6('stair_upper', 11.62, 39.0, H.s6, 'landing: vacuum')]);
+    s6('balcony', 16, 37.38, H.outdoor, 'balcony (IP65)'), s6('stair_upper', 11.62, 42, H.s6, 'landing: vacuum')]);
   circuit('S8', 's6', 's6', 'Terrace, weatherproof (IP65): the barbecue counter, the pergola, the service room sink and iron', [
-    s6('terrace', 5.6, 33.62, H.counter, 'barbecue and tea counter'), s6('terrace', 27.62, 25.0, H.outdoor, 'pergola, the oonjal'),
-    s6('service_room', 17.8, 34.62, H.counter, 'by the sink'), s6('service_room', 27.62, 41.0, H.washer, 'ironing')]);
+    s6('terrace', 5.6, 36.62, H.counter, 'barbecue and tea counter'), s6('terrace', 27.62, 25.0, H.outdoor, 'pergola, the oonjal'),
+    s6('service_room', 17.8, 37.62, H.counter, 'by the sink'), s6('service_room', 27.62, 44, H.washer, 'ironing')]);
   // ---- 16 A power: at most two 16 A sockets to a circuit (CPWD practice); the kitchen on five circuits so a mixie and a
   // dishwasher never share with the hob
   circuit('K1', 's16', 'power', 'Backed up: the fridge, the RO purifier and the gas leak detector', [
-    s16('kitchen', 11.62, 27.0, H.s6, 'fridge', { w: 300 }), s6('kitchen', 1.0, 33.62, H.ro, 'RO purifier, above the sink'), s6('kitchen', -2.62, 32.4, H.gasDet, 'gas leak detector, near the floor by the cylinders')], { backup: true });
+    s16('kitchen', 11.62, 27.0, H.s6, 'fridge', { w: 300 }), s6('kitchen', 1.0, 36.62, H.ro, 'RO purifier, above the sink'), s6('kitchen', -2.62, 35.4, H.gasDet, 'gas leak detector, near the floor by the cylinders')], { backup: true });
   circuit('K2', 's16', 'power', 'The induction hob and the chimney', [
-    s16('kitchen', -2.62, 30.6, H.counter, 'induction hob, beside the gas hob', { w: 2000 }), s6('kitchen', -0.64, 33.62, H.chimney, 'chimney, hidden above the hood')]);
+    s16('kitchen', -2.62, 30.6, H.counter, 'induction hob, beside the gas hob', { w: 2000 }), s6('kitchen', -0.64, 36.62, H.chimney, 'chimney, hidden above the hood')]);
   circuit('K3', 's16', 'power', 'The microwave and the OTG or air fryer', [
-    s16('kitchen', 7.0, 33.62, H.micro, 'microwave, at its shelf', { w: 1200 }), s16('kitchen', 5.6, 33.62, H.counter, 'OTG, air fryer', { w: 1500 })]);
+    s16('kitchen', 7.0, 36.62, H.micro, 'microwave, at its shelf', { w: 1200 }), s16('kitchen', 5.6, 36.62, H.counter, 'OTG, air fryer', { w: 1500 })]);
   circuit('K4', 's16', 'power', 'The dishwasher and a 16 A counter socket on the east counter', [
-    s16('kitchen', 4.2, 33.62, H.s6, 'dishwasher, under the counter', { w: 1800 }), s16('kitchen', 9.4, 33.62, H.counter, 'counter: kettle, toaster, coffee')]);
+    s16('kitchen', 4.2, 36.62, H.s6, 'dishwasher, under the counter', { w: 1800 }), s16('kitchen', 9.4, 36.62, H.counter, 'counter: kettle, toaster, coffee')]);
   circuit('K5', 's16', 'power', 'The west counter: the wet grinder (16 A), the mixie, two more counter sockets', [
-    s16('kitchen', -2.62, 26.0, H.counter, 'wet grinder'), s6('kitchen', -2.62, 27.4, H.counter, 'mixie'), s6('kitchen', -2.62, 28.8, H.counter, 'counter'), s6('kitchen', 2.6, 33.62, H.counter, 'counter, the kettle')]);
-  circuit('P1', 's16', 'power', 'Service room: 16 A for the washing machine, a 6 A by it', [s16('service_room', 24.0, 34.62, H.washer, 'washing machine'), s6('service_room', 21.0, 34.62, H.washer, 'dryer, or the iron')]);
+    s16('kitchen', -2.62, 26.0, H.counter, 'wet grinder'), s6('kitchen', -2.62, 27.4, H.counter, 'mixie'), s6('kitchen', -2.62, 28.8, H.counter, 'counter'), s6('kitchen', 2.6, 36.62, H.counter, 'counter, the kettle')]);
+  circuit('P1', 's16', 'power', 'Service room: 16 A for the washing machine, a 6 A by it', [s16('service_room', 24.0, 37.62, H.washer, 'washing machine'), s6('service_room', 21.0, 37.62, H.washer, 'dryer, or the iron')]);
   circuit('P2', 's16', 'power', 'Projector room tea counter (kettle, coffee maker) and the master bath\'s hair-dryer socket', [
     s16('lounge', -2.62, 29.8, H.counter, 'tea counter: kettle, coffee maker'), s16('suite_bath', 14.6, 11.62, H.shaver, 'hair dryer, beside the mirror, far from the shower')]);
   circuit('P3', 's6', 's6', 'Master bath: the shaver and toothbrush socket (IP44, with shutters)', [s6('suite_bath', 12.38, 11.3, H.shaver, 'shaver, toothbrush')]);
@@ -447,10 +447,10 @@ function buildWiring() {
   for (const b of POINTS.filter(p => p.kind === 'board' && /geyser/.test(p.what ?? ''))) node('timer', 'heavy', b.x, b.y, b.h - 0.6, `Geyser timer (20 A smart switch, weekly schedule, on the phone) outside the ${roomById[b.serves].name.replace(/^First floor · /, '')}`);
   // ---- EV-ready point in the car shed: wired for a 32 A (7.4 kW) charger, a 16 A industrial socket for now
   circuit('E1', 'ev', 'power', 'EV-ready point in the car shed: 6 mm² buried for a 32 A wall charger later, a 16 A industrial socket (IP67) for now, on a 32 A type A RCBO',
-    [{ kind: 'ev', room: 'parking', level: 0, x: 29.0, y: 60.0, h: H.ev, ground: true, what: 'EV point', w: 3300 }]);
+    [{ kind: 'ev', room: 'parking', level: 0, x: 29.0, y: 63, h: H.ev, ground: true, what: 'EV point', w: 3300 }]);
   // ---- the network box: the fibre ONT, the router's PoE switch, the camera recorder and the door phone stay on when away
   circuit('N1', 's6', 's6', 'Kept on when away: the network box by the DB (fibre ONT, PoE switch for the cameras, the recorder), the video door phone, the energy monitor', [
-    s6('living', 12.38, 24.6, H.netBox, 'network box: ONT, PoE switch, NVR'), s6('living', 19.0, 33.62, H.board, 'video door phone screen'), s6('living', 12.38, 22.0, H.netBox, 'energy monitor (ESP32) in the DB')], { always: true, backup: true });
+    s6('living', 12.38, 24.6, H.netBox, 'network box: ONT, PoE switch, NVR'), s6('living', 19.0, 36.62, H.board, 'video door phone screen'), s6('living', 12.38, 22.0, H.netBox, 'energy monitor (ESP32) in the DB')], { always: true, backup: true });
   // the energy monitor: an ESP32 in the DB with split-core clamp sensors on R, Y and B, the solar feed and the battery
   // feed; it reads each one every few seconds and shows them on a phone page on the home Wi-Fi
   node('sensor', 'data', 12.38, 22.0, H.netBox + FFL, 'Energy monitor: an ESP32 with five clamp sensors (R, Y, B, solar, battery), its page on the phone');
@@ -464,8 +464,8 @@ function buildWiring() {
   fb('F3', 'bore', 'heavy', 'Borewell submersible pump, 1.5 HP, with a starter and a dry-run cut-out', [{ kind: 'bore', room: null, level: 0, x: F.borewell.x, y: F.borewell.y, h: 1.2, ground: true }]);
   fb('F4', 'pump', 'heavy', 'Submersible sump pump to the house and shed tanks, with their float switches (its starter in the utility room)', [{ kind: 'pump', room: null, level: 0, x: PUMP[0], y: PUMP[1], h: 1.2, ground: true }]);
   fb('F5', 'light', 'light', 'Gate pillar light (dusk sensor), drive lights and the car shed\'s flood light (motion sensing), the car and bike shed with a socket, the dog\'s kennel and the utility room', [lightAt(null, 35.2, 110.6, 7, 'pillar'),
-    { ...lightAt(null, 52.4, 80, 9, 'flood'), motion: true }, { ...lightAt(null, 52.4, 50, 9, 'flood'), motion: true }, lightAt('parking', 36.5, 56.5, 7.6, 'batten'), { ...lightAt('parking', 28.9, 52, 8.5, 'flood'), motion: true }, lightAt('kennel', 31.5, 78.4, 6.2, 'batten'), lightAt('utility_room', 18, 104, FFL + 9.6, 'batten')].map(p => p.room ? p : { ...p, ground: true })
-    .concat([{ kind: 's6', room: 'parking', level: 0, x: 28.9, y: 47.6, h: 3.5, ground: true }]));
+    { ...lightAt(null, 52.4, 80, 9, 'flood'), motion: true }, { ...lightAt(null, 52.4, 50, 9, 'flood'), motion: true }, lightAt('parking', 36.5, 59.5, 7.6, 'batten'), { ...lightAt('parking', 28.9, 55, 8.5, 'flood'), motion: true }, lightAt('kennel', 31.5, 78.4, 6.2, 'batten'), lightAt('utility_room', 18, 104, FFL + 9.6, 'batten')].map(p => p.room ? p : { ...p, ground: true })
+    .concat([{ kind: 's6', room: 'parking', level: 0, x: 28.9, y: 50.6, h: 3.5, ground: true }]));
   fb('F6', 'light', 'light', 'Worker\'s home and the common bathroom: lights, a fan, two sockets', [...lightsIn(['worker_room', 'worker_kitchen', 'worker_bath', 'gate_bath']),
     { kind: 's6', room: 'worker_room', level: 0, x: 14.1, y: 104, h: FFL + 1 }, { kind: 's6', room: 'worker_kitchen', level: 0, x: 3.1, y: 102.5, h: FFL + 4 }]);
   fb('F7', 's16', 'power', 'Farm shop: a light, 16 A for a fridge (milk, curd and eggs), a socket by the counter', [...lightsIn(['shop']),
@@ -508,16 +508,16 @@ function buildWiring() {
   // AWAY isolator
   const INV = INV_AT;
   node('inverter', 'solar', ...INV, '5 kW hybrid inverter with a 5 kWh lithium battery, in the RCC UPS room under the stair');
-  for (const x of P.FURNITURE.filter(f => f.t === 'solarRow' && f.level === 2).map(f => f.x)) run('solar', [[x, 42, TOP + 1.2], [x, 42, TOP + 0.3], [x, 45.6, TOP + 0.3], [INV[0], 45.6, TOP + 0.3], [INV[0], 45.6, FFL - 0.3], [INV[0], INV[1], FFL - 0.3], [INV[0], INV[1], INV[2]]], 6, `Solar row at ${x}, 40 to the inverter (4 mm² DC cable in conduit)`);
+  for (const x of P.FURNITURE.filter(f => f.t === 'solarRow' && f.level === 2).map(f => f.x)) run('solar', [[x, 45, TOP + 1.2], [x, 45, TOP + 0.3], [x, 48.6, TOP + 0.3], [INV[0], 48.6, TOP + 0.3], [INV[0], 48.6, FFL - 0.3], [INV[0], INV[1], FFL - 0.3], [INV[0], INV[1], INV[2]]], 6, `Solar row at ${x}, 40 to the inverter (4 mm² DC cable in conduit)`);
   run('solar', [[INV[0], INV[1], INV[2]], [INV[0], INV[1], FFL - 0.5], [12.25, INV[1], FFL - 0.5], [12.25, DB.y, FFL - 0.5], [DB.x, DB.y, DB.h]], 6, 'Inverter to the house DB, 6 mm², under the floor');
   // data: Cat6 from a network box by the DB to the cameras, the Wi-Fi points, the TVs and the door phone
-  const DATA = [[-3.6, -0.6, CEIL0 - 0.3, 'Camera, south-west corner'], [28.6, -0.6, CEIL0 - 0.3, 'Camera, north-west corner'], [12.6, 34.6, CEIL0 - 0.3, 'Camera by the stair hall, over the sit-out and the portico'],
-    [28.6, 34.6, CEIL0 - 0.3, 'Camera, north-east corner over the sit-out'], [15.5, 18.5, CEIL0 - 0.3, 'Wi-Fi point, dining ceiling'], [12.4, 27.4, FFL + 4, 'TV point, living'],
-    [19, 34.2, FFL + 4.5, 'Video door phone by the main door'], [5, 26.5, CEIL1 - 0.3, 'Wi-Fi point, projector room ceiling'], [27.6, 17.75, L1F + 4, 'TV point, master suite'],
+  const DATA = [[-3.6, -0.6, CEIL0 - 0.3, 'Camera, south-west corner'], [28.6, -0.6, CEIL0 - 0.3, 'Camera, north-west corner'], [12.6, 37.6, CEIL0 - 0.3, 'Camera by the stair hall, over the sit-out and the portico'],
+    [28.6, 37.6, CEIL0 - 0.3, 'Camera, north-east corner over the sit-out'], [15.5, 18.5, CEIL0 - 0.3, 'Wi-Fi point, dining ceiling'], [12.4, 28.9, FFL + 4, 'TV point, living'],
+    [19, 37.2, FFL + 4.5, 'Video door phone by the main door'], [5, 26.5, CEIL1 - 0.3, 'Wi-Fi point, projector room ceiling'], [27.6, 17.75, L1F + 4, 'TV point, master suite'],
     [2.5, 21.4, CEIL1 - 0.3, 'Projector on the projector room ceiling: data and an HDMI cable down to the screen console'], [2.5, 12.6, L1F + 1.2, 'Screen console, projector room'],
     [4.5, 0.38, L1F + 3, 'Desk 1 (two ports), work space'], [11.62, 5.2, L1F + 3, 'Desk 2: the computer, work space'], [11.62, 7.2, L1F + 3, 'Desk 2: the PS5, wired for online play'],
     [11.62, 6.0, FFL + 4, 'TV point, master bedroom'], [27.62, 8.0, FFL + 4, 'TV point, bedroom 2'], [20, 24, CEIL1 - 0.3, 'Wi-Fi point, master suite ceiling'],
-    [4.5, 40, CEIL2 - 0.3, 'Wi-Fi point, stair room ceiling (the terrace and the panels\' monitor)']];
+    [4.5, 43, CEIL2 - 0.3, 'Wi-Fi point, stair room ceiling (the terrace and the panels\' monitor)']];
   for (const [x, y, h, what] of DATA) {
     node('hub', 'data', x, y, h, what);
     const up = h > CEIL0 ? [[7.6, DB.y, CEIL0 - 0.3], [7.6, 12, CEIL0 - 0.3], [7.6, 12, CEIL1 - 0.3], ...ortho([7.6, 12], [x, y], CEIL1 - 0.3).slice(1)] : ortho([DB.x, DB.y], [x, y], CEIL0 - 0.3).slice(1);
@@ -531,15 +531,15 @@ function buildWiring() {
   run('data', [[DB.x, DB.y, DB.h + 0.6], [DB.x, DB.y, CEIL0 - 0.3], [7.6, DB.y, CEIL0 - 0.3], [7.6, 12, CEIL0 - 0.3], [7.6, 12, CEIL1 - 0.3], [27.6, 12, CEIL1 - 0.3], [27.6, 0.4, CEIL1 - 0.3], [27.6, 0.4, ROOF + 5]], 20, 'Wi-Fi bridge, house end (Cat6 with PoE in 20 mm conduit)');
   node('hub', 'data', 71.4, -12.6, FFL + 9.4, 'Wi-Fi bridge, shed end: an outdoor 5 GHz radio on the feed store\'s west wall, PoE from the farm controller\'s box');
   // spare conduits: empty 25 mm pipes with a draw wire, from the DB to a pull box on each floor and on the terrace
-  for (const [x, y, h, what] of [[14.2, 14, CEIL0 - 0.3, 'ground floor, the bedroom lobby ceiling'], [7.6, 13, CEIL1 - 0.3, 'first floor, by the work space door'], [4.5, 44.5, CEIL2 - 0.3, 'terrace, the stair room ceiling']]) {
+  for (const [x, y, h, what] of [[14.2, 14, CEIL0 - 0.3, 'ground floor, the bedroom lobby ceiling'], [7.6, 13, CEIL1 - 0.3, 'first floor, by the work space door'], [4.5, 47.5, CEIL2 - 0.3, 'terrace, the stair room ceiling']]) {
     node('access', 'spare', x, y, h, `Pull box, ${what}`);
-    const up = h > CEIL0 ? [[7.6, DB.y, CEIL0 - 0.5], [7.6, 12.4, CEIL0 - 0.5], [7.6, 12.4, CEIL1 - 0.5], ...(h > CEIL1 ? [[4.5, 12.4, CEIL1 - 0.5], [4.5, 44.5, CEIL1 - 0.5]] : [[x, 12.4, CEIL1 - 0.5]])] : ortho([DB.x, DB.y], [x, y], CEIL0 - 0.5).slice(1);
+    const up = h > CEIL0 ? [[7.6, DB.y, CEIL0 - 0.5], [7.6, 12.4, CEIL0 - 0.5], [7.6, 12.4, CEIL1 - 0.5], ...(h > CEIL1 ? [[4.5, 12.4, CEIL1 - 0.5], [4.5, 47.5, CEIL1 - 0.5]] : [[x, 12.4, CEIL1 - 0.5]])] : ortho([DB.x, DB.y], [x, y], CEIL0 - 0.5).slice(1);
     run('spare', [[DB.x, DB.y, DB.h + 0.9], [DB.x, DB.y, CEIL0 - 0.5], ...up, [x, y, h]], 25, `Spare conduit to the ${what} (empty, with a draw wire)`);
   }
   // surge-protected strips: plug-in, at both desks and the AV console, behind the DB's own surge arrester
   for (const [x, y, h, what] of [[6.0, 0.6, L1F + 2.6, 'desk 1'], [11.4, 5.0, L1F + 2.6, 'desk 2'], [2.5, 12.7, L1F + 1.0, 'the AV console']]) node('valve', 'lightning', x, y, h, `Surge-protected strip (plug-in) at ${what}`);
   node('hub', 'data', MB.x, MB.y + 0.6, 8.5, 'Camera on the gate pillar (PoE, from the network box)');
-  run('data', [[DB.x, DB.y, DB.h + 0.6], [DB.x, DB.y, A.buried], [DB.x, 34.6, A.buried], [12.25, 36.0, A.buried], [MB.x, 36.0, A.buried], [MB.x, MB.y + 0.6, A.buried], [MB.x, MB.y + 0.6, 8.5]], 20, 'Gate camera (Cat6 in a 25 mm buried conduit beside the service cable)');
+  run('data', [[DB.x, DB.y, DB.h + 0.6], [DB.x, DB.y, A.buried], [DB.x, 37.6, A.buried], [12.25, 39.0, A.buried], [MB.x, 39.0, A.buried], [MB.x, MB.y + 0.6, A.buried], [MB.x, MB.y + 0.6, 8.5]], 20, 'Gate camera (Cat6 in a 25 mm buried conduit beside the service cable)');
   // the projector room: a 5.1 set, its cables from the AV console under the screen, up the wall, across the ceiling, down
   // to each speaker; an HDMI and a Cat6 up to the projector
   const CON = [2.5, 12.38, L1F + H.av], CL = CEIL1 - 0.4;

@@ -6,16 +6,16 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 ## The answer
 
-- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹97–136.2 lakh.
+- **The G+1 house with the master suite, balcony, portico, side veranda, kitchen yard and laundry court, its services, solar and approvals:** ₹101.1–141.3 lakh.
 - **Fitting it out (modular kitchen, appliances, six ACs, furniture, TVs, the projector, computers, smart and safety devices):** ₹19.8–32 lakh.
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹11.4–18.6 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹16.9–27.3 lakh.
-- **All of it:** ₹155.3–227.7 lakh, or ₹170.8–250.5 lakh with a 10% contingency.
+- **All of it:** ₹159.4–232.8 lakh, or ₹175.3–256.1 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
-| The house, with its portico, side veranda, kitchen yard and laundry court | 78.1–104 |
+| The house, with its portico, side veranda, kitchen yard and laundry court | 82.2–109.1 |
 | The facade: Kerala, Chettinad and modern together | 7.8–14 |
 | The street front | 1–1.8 |
 | The house's services | 9.6–15.2 |
@@ -24,8 +24,8 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| **All in** | **155.3–227.7** |
-| **With 10% contingency** | **170.8–250.5** |
+| **All in** | **159.4–232.8** |
+| **With 10% contingency** | **175.3–256.1** |
 
 ## What the farm earns (estimates)
 
@@ -68,11 +68,11 @@ Before the caretaker's wage the farm comes to about ₹minus 0.1 to 0.9 lakh a y
 
 ## The house, with its portico, side veranda, kitchen yard and laundry court
 
-Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the projector room with its library end) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,480 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
+Ground floor 1,147 sq.ft, first floor 1,147 sq.ft (the master suite, its walk-in, bath, window seat, the work space, the projector room with its library end) and the terrace's stair room and service room 372 sq.ft, wall centre-lines: 2,666 sq.ft built-up. The house rate covers structure, masonry, plaster, red-oxide and tile floors, doors and windows, the two baths, ordinary plumbing and wiring, the terrace waterproofing and the contractor's margin.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
-| Civil, finishes, basic plumbing and wiring, 2,480 sq.ft × ₹2,153–2,573 | 53.4–63.8 | scaled |
+| Civil, finishes, basic plumbing and wiring, 2,666 sq.ft × ₹2,153–2,573 | 57.4–68.6 | scaled |
 | Sit-out under the RCC canopy (80 sq.ft × ₹1,400–1,800) | 1.1–1.4 | assumed |
 | Portico: one corner pillar and a deep RCC beam (about 2') across the open front that carry the balcony and the service room above, no filler pillars, stone floor, three steps the full 18' width (112 sq.ft × ₹1,400–1,800) | 1.6–2 | assumed |
 | The deeper portico beam and its extra steel, for the 15' span with no middle pillars (an engineer sizes it) | 0.1–0.2 | assumed |
@@ -91,11 +91,11 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | A teak main door and frame, over the house rate's ordinary door (flush doors inside are in the house rate) | 0.3–0.9 | assumed |
 | Master bath upgrade: bathtub, a rain shower behind a frameless glass screen with a linear drain, a vanity with two basins and mirrors, better fittings | 1.25–2.3 | assumed |
 | Elder care in the one ground-floor bath: a 3' door that opens out with no threshold, a level shower with a linear drain and a curtain track, a fold-down seat, five steel grab bars, anti-skid tiles, a comfort-height WC, lever taps, a night light and a wireless call bell | 0.2–0.4 | assumed |
-| Side veranda: red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (170 sq.ft × ₹700–900; no RCC canopy or pillars) | 1.2–1.5 | assumed |
-| Steel roof over the side veranda and the kitchen yard as one: galvanised steel pipe posts and purlins, colour-coated steel sheet with an insulated underlay against the heat (266 sq.ft × ₹250–400) | 0.7–1.1 | assumed |
+| Side veranda: red-oxide floor on a raised plinth, steps at the front, to the kitchen yard and at the back (185 sq.ft × ₹700–900; no RCC canopy or pillars) | 1.3–1.7 | assumed |
+| Steel roof over the side veranda and the kitchen yard as one: galvanised steel pipe posts and purlins, colour-coated steel sheet with an insulated underlay against the heat (280 sq.ft × ₹250–400) | 0.7–1.1 | assumed |
 | Two thinnais on the sit-out: brick platforms, sloped backrest (their Athangudi tops are in the facade lines) | 0.15–0.3 | assumed |
 | Kitchen utility yard: yard wall, jali screen, dish sink, cleaning trough, gas cage, grinding stone, wet floor (its roof is the veranda's steel roof) | 1–1.55 | assumed |
-| RCC lofts in every room, about 136 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.4–2.2 | assumed |
+| RCC lofts in every room, about 139 running ft (2' deep over doors and wardrobes, 1'-6" in the baths and the pooja), with plain laminate shutters | 1.4–2.2 | assumed |
 | UPS room under the stair, built like a bunker: 6" RCC walls and roof in the stair's well (about 6' × 4' × 7'-6"), a steel fire door, a vent to the hall, a smoke detector, a raised floor for the battery | 0.6–1 | assumed |
 | RCC sunshades (chajjas) over six windows, each carrying an AC outdoor unit, with anchor bolts and a drain for the condensate | 0.18–0.36 | assumed |
 | Terrace safety: the parapets raised from 3'-6" to 4' all round the terrace and the balcony | 0.1–0.2 | assumed |
@@ -104,9 +104,9 @@ Ground floor 1,054 sq.ft, first floor 1,054 sq.ft (the master suite, its walk-in
 | Laundry court: lean-to, washing stone and its tank, low walls, paver floor, clothes lines | 1–1.6 | assumed |
 | Grills on every window of both floors, a grill safety door at the main door, insect mesh, the stair room and terrace locks | 1.25–2 | assumed |
 | Athangudi tiles at the sit-out and the pooja, the blue dado band on the outside walls only (plain plaster inside since Dec 17) | 0.2–0.45 | assumed |
-| Mixed floors, all light, over the oxide in the house rate: 2' × 4' light vitrified in the living, dining, lobby, both bedrooms and the first floor (1,659 sq.ft × ₹0–60 more), light granite in the kitchen and pantry (228 sq.ft × ₹30–90 more), cream oxide in the store (48 sq.ft × ₹10–30 more) | 0.1–1.2 | assumed |
+| Mixed floors, all light, over the oxide in the house rate: 2' × 4' light vitrified in the living, dining, lobby, both bedrooms and the first floor (1,800 sq.ft × ₹0–60 more), light granite in the kitchen and pantry (273 sq.ft × ₹30–90 more), cream oxide in the store (48 sq.ft × ₹10–30 more) | 0.1–1.3 | assumed |
 | Anti-termite treatment, drip edges on the slabs, weathering tiles on the terrace | 0.6–1 | assumed |
-| **Subtotal** | **78.1–104** | |
+| **Subtotal** | **82.2–109.1** | |
 
 ## The facade: Kerala, Chettinad and modern together
 
@@ -147,18 +147,18 @@ What the house needs beyond the house rate, from services.js.
 | 200 L evacuated-tube solar water heater on the terrace and its hot lines to the two geysers | 0.3–0.45 | assumed |
 | Rooftop solar, 5 kW: nine panels in three rows on the stair room and service room roof, the mounting frames, a hybrid inverter, a 5 kWh lithium battery, the net meter (before any PM Surya Ghar subsidy; check eligibility) | 3.8–5.5 | assumed |
 | Three-phase supply for about 18 kW sanctioned: the TNEB application and its fees (applying is the owner's step, through a licensed contractor), the service cable, the 4-pole away isolator | 0.35–0.7 | assumed |
-| Rising main from the sump (82 m with the borewell line, buried) | 0.4–0.7 | assumed |
-| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (125 m with chambers) | 0.3–0.5 | assumed |
+| Rising main from the sump (83 m with the borewell line, buried) | 0.4–0.7 | assumed |
+| Soil line to the septic tank, grey line to the grease trap, the laundry soak trench (128 m with chambers) | 0.3–0.5 | assumed |
 | Rain-water outlets, four downpipes and the recharge pit | 0.2–0.35 | assumed |
 | 10,000 L underground rain tank on the north lawn (RCC or ferrocement, about 6' × 10' × 6'-6" inside), a first-flush diverter and filter, a manhole and vent, a 0.5 hp pump into the farm branch for the drip lines and the shed tank, an ESP32 level sensor, the overflow to the recharge pit | 1.2–1.8 | assumed |
 | Lightning protection to IS/IEC 62305: six air terminals, copper tape round the front block and the terrace, two down conductors with test joints, two earth pits bonded to the house earth, the panel frames bonded, surge arresters at the DB, the inverter and the farm board | 0.3–0.5 | assumed |
-| House service cable from the gate (56 m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (284 m) | 0.6–1 | assumed |
-| Biogas line to the kitchen (42 m), water trap, a biogas hob | 0.15–0.25 | assumed |
+| House service cable from the gate (56 m armoured with the farm feed), meter board, earth pit, Cat6 to the cameras, Wi-Fi and TVs (288 m) | 0.6–1 | assumed |
+| Biogas line to the kitchen (43 m), water trap, a biogas hob | 0.15–0.25 | assumed |
 | Wiring over the house rate's basic wiring: a two-section three-phase DB (two 30 mA RCCBs, the inverter's backup section, the away isolators), 28 modular switch boards (15 two-way), 12 USB-C sockets, a circuit of its own for each AC and geyser, five kitchen circuits, a second house earth pit, the projector room's speaker cables (29 m) | 1.2–2 | assumed |
 | EV-ready point in the car shed: 6 mm² buried from the DB, a 32 A type A RCBO, a 16 A industrial socket (the 7.4 kW charger itself, about ₹25,000–50,000, later) | 0.15–0.3 | assumed |
 | Two geyser timers: 20 A smart switches with a weekly schedule, in place of the geyser switches outside the baths | 0.06–0.12 | assumed |
 | Wi-Fi bridge to the sheds: a pair of outdoor 5 GHz radios, a short mast on the terrace corner, PoE injectors, the Cat6 up to it | 0.08–0.16 | assumed |
-| Spare empty conduits from the DB to a pull box on each floor and the terrace (37 m of 25 mm with draw wires) | 0.04–0.08 | assumed |
+| Spare empty conduits from the DB to a pull box on each floor and the terrace (38 m of 25 mm with draw wires) | 0.04–0.08 | assumed |
 | Energy monitor in the DB: an ESP32, five split-core clamp sensors (three phases, the solar, the battery), a small enclosure | 0.04–0.08 | assumed |
 | Motion lights: five IP65 LED floods with motion and dusk sensors (the kitchen yard, the laundry court, the two drive lights, the car shed) | 0.12–0.22 | assumed |
 | LED strips under the kitchen wall units, about 3 m, with a 24 V driver and aluminium channels | 0.04–0.08 | assumed |
