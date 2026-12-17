@@ -2249,6 +2249,14 @@ class Viewer {
         const deep = sp.iv.t + 2.4;
         piece(x, z, H ? w.w + 0.6 : deep, H ? deep : w.w + 0.6, w.sill - 0.15, 0.15, M.granite);
         piece(x, z, H ? w.w : 0.6, H ? 0.6 : w.w, w.head - 0.55, 0.5, M.door);
+      } else if (w.curtain) {                            // a full-height glass wall, floor by floor: laminated glass in a black aluminium frame,
+        const at = (s2, d = 0) => H ? [wx(s2), wz(sp.c + d)] : [wx(sp.c + d), wz(s2)];   // a middle mullion, a transom under the
+        const inS = (id => { const r = id && roomById[id]; return !!r && !r.outdoor; })(sp.iv.plus) ? 1 : -1;   // top-hung vent, a steel
+        piece(x, z, H ? w.w : 0.08, H ? 0.08 : w.w, w.sill, w.head - w.sill, M.glass);                    // guard bar inside at 3'-2"
+        for (const s2 of [sp.s + 0.06, mid, sp.e - 0.06]) { const [jx, jz] = at(s2); piece(jx, jz, H ? 0.15 : 0.25, H ? 0.25 : 0.15, w.sill, w.head - w.sill, M.darkSteel); }
+        for (const hh of [w.sill, w.head - 1.6, w.head - 0.12]) piece(x, z, H ? w.w : 0.25, H ? 0.25 : w.w, hh, 0.12, M.darkSteel);
+        const g0 = (w.guard ?? 0) + 3.17, [gx, gz] = at(mid, inS * (sp.iv.t / 2 + 0.25));
+        if (g0 < w.head - 1.6) piece(gx, gz, H ? w.w : 0.1, H ? 0.1 : w.w, g0, 0.12, M.darkSteel);
       } else if (w.grille) {                             // open grille: vertical MS bars, no glass
         for (let s = sp.s + 0.25; s < sp.e - 0.1; s += 0.4) piece(...(H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)]), 0.08, 0.08, w.sill, w.head - w.sill, M.metal);
       } else {

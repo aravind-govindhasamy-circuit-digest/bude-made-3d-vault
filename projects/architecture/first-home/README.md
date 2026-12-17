@@ -28,8 +28,8 @@ and `npm test` no longer runs its check or rebuilds it.
 - **Size:** 31' × 34', 1,054 sq.ft built-up on each floor (nothing projects), a 16' × 12' balcony over the portico,
   roofed by the service room, and 372 sq.ft on the terrace: the stair room over the stair and the service room over the balcony. The house, the
   sit-out, the stair hall and the portico stand on one 31'9" × 46'9" rectangle of plinth; only the side veranda runs down the south side.
-- **Elevation (Kerala + Chettinad + modern):** grey ledge stone up the stair tower's front and south side with a slim
-  window strip and a round window at the top; a deep white frame round the balcony and the service room, its top corner
+- **Elevation (Kerala + Chettinad + modern):** grey ledge stone up the stair tower's front and south side with one tall
+  glass window from the ground floor to the terrace (5' × about 30'-6") and a round window beside its top; a deep white frame round the balcony and the service room, its top corner
   rounded, a glass railing on a 1'-6" kerb, wood-look slats; Chettinad pillars and a black granite door surround at the
   portico; box frames and Kerala clay-tile sunshades on the side and back windows, wood-grain window frames, terracotta
   tile-look sheets on the veranda roof; a clay-tile pavilion on the family terrace; copings with warm LED lines; a stone
@@ -60,7 +60,7 @@ and `npm test` no longer runs its check or rebuilds it.
   a tea and coffee counter, and the balcony over the portico, roofed by the service room. The lounge is entered from the stair hall's first-floor landing, and so is the balcony: its one door is from the stair hall (the master bedroom has a window onto it).
 - **Stair hall:** a closed hall in front of the kitchen, right beside the portico on its south side, inside the
   house's south wall line (nothing past the kitchen wall) and level with the portico's front, walled on its south, front and
-  portico sides with jali windows behind grills on both floors. Its own main gate is a 3' steel door with a lock off the
+  portico sides: jali windows behind grills on the south, one tall glass window up the front through all floors. Its own main gate is a 3' steel door with a lock off the
   portico; upstairs a door from the landing into the lounge and one onto the balcony; on the terrace the stair room. Inside
   is the compact U that was inside the house: from the gate 9 steps south along the front, a flat landing, 4 steps west, a flat
   landing, 6 steps north along the kitchen wall to a landing beside the balcony; the same U again over it to the stair room
@@ -134,7 +134,7 @@ Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is a
 
 ## Checks
 
-`npm test` runs [check-plan.mjs](check-plan.mjs): room sizes against NBC 2016, the compact U stair in its closed stair hall beside the portico (its own gate, doors to the lounge and the balcony, jali windows), nothing past the kitchen wall and the front making one rectangle (risers, treads, landings, handrails both sides), the one elder-care bath on the ground floor, the gate building, the rain tank and lightning protection, every room reachable from the
+`npm test` runs [check-plan.mjs](check-plan.mjs): room sizes against NBC 2016, the compact U stair in its closed stair hall beside the portico (its own gate, doors to the lounge and the balcony, jali windows and the vented tall glass), nothing past the kitchen wall and the front making one rectangle (risers, treads, landings, handrails both sides), the one elder-care bath on the ground floor, the gate building, the rain tank and lightning protection, every room reachable from the
 main door, the wet walls, the master suite (walk-in between bedroom and bath, the window seat inside the wall, balcony, ACs, TV units with storage, a fitted kitchen,
 solar, the balcony's one door from the stair hall, the AC outdoor units on window sunshades, a loft in every room,
 the UPS room with the inverter in it, the 4' parapet, the block roof railing, the family terrace, the 7' compound wall,

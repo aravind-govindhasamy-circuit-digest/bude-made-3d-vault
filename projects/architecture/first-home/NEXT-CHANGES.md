@@ -1,5 +1,23 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 10: one tall glass window up the stair tower (Dec 17, built)
+
+The ask, Aravind's words: "for steps i want a single lenthy glass windows combined all floors." Built on main:
+- **Where:** the stair tower's front (east, to the street), in place of the slim window strip and the two front jali windows.
+  Centred 5' from the tower's south corner, beside the first flight of each floor, clear of the landings.
+- **Size:** 5' wide, from 1' above the ground floor to 9'-6" above the terrace floor: about 30'-6" tall, about 150 sq.ft.
+- **Make:** one panel a floor in 12 mm (6+6) toughened laminated glass, solar-control low-E for the morning sun, in a
+  black aluminium frame with a middle mullion; a transom at each floor and dark insulated spandrel panels across the two
+  slabs, so it reads as one glass from the street; a top-hung vent in each floor's panel for air (the south jali windows
+  stay); a steel guard bar inside at 3'-2" on each floor; the stone frames it on both sides.
+- **Round window:** kept, moved to the north side of the glass's top, in the stair room.
+- **Cost:** +₹1.5–2.4 lakh (the glass ₹1.8–3 lakh, less stone and the two jali windows). All in ₹154.3–224.7 lakh
+  (₹169.7–247.2 lakh with 10%), my estimates.
+- **Engineer checks:** the glass's thickness and its use as a barrier beside the stair (laminated so it holds if it
+  breaks), the frame's fixing to the slab edges and the wind load at that height, the spandrel and fire stop at each slab,
+  and how the morning sun heats the stair (a blind can go in later if it does).
+- Not checked in a real browser.
+
 ## Round 9: a modern elevation that mixes Kerala, Chettinad and modern (Dec 17, built)
 
 **Built on Dec 17**, the full plan, after "do all": a glass railing on a 1'-6" kerb at the balcony front, the blue band at

@@ -54,7 +54,7 @@ export const PARTS = [
       ['Balcony planter box and its drip', [0.1, 0.2], 'assumed'],
       ['Window seat: a wide low window in the north wall with grills, a built-in seat with drawers inside the room', [0.3, 0.5], 'assumed'],
       ['RCC stair in front of the kitchen beside the portico, to the first floor and on to the terrace: a compact U of three short flights and two landings a floor, its plinth, black granite treads and risers with anti-skid nosings, steel rails on both sides of every flight, a garden-tool cupboard under the first landing (the stair room over it is in the house area)', [2.4, 3.8], 'assumed'],
-      ['Closing the stair into a stair hall: about 780 sq.ft of 9" brick wall on its three open faces over two floors, plastered and painted, a 3\' steel main gate with a lock off the portico, a door from the landing into the first-floor lobby and one onto the balcony, four jali windows with grills, lights', [2.0, 3.0], 'assumed'],
+      ['Closing the stair into a stair hall: about 780 sq.ft of 9" brick wall on its three open faces over two floors, plastered and painted, a 3\' steel main gate with a lock off the portico, a door from the landing into the first-floor lobby and one onto the balcony, two jali windows with grills on the south (the front\'s tall glass is in the facade lines), lights', [1.95, 2.9], 'assumed'],
       ['Store room off the bedroom lobby and a walk-in pantry opening off the kitchen, where the old inside stair was: steel shelves and a cupboard, one door, two small windows', [0.3, 0.55], 'assumed'],
       ['Master bedroom false ceiling with cove lights (the only false ceiling; red-oxide floors upstairs too, in the house rate)', [0.25, 0.45], 'assumed'],
       ['uPVC windows with the grills (about 333 sq.ft of opening at ₹450–850 a sq.ft), over the ordinary frames the house rate allows', [0.5, 1.0], 'assumed'],
@@ -79,7 +79,8 @@ export const PARTS = [
   { part: 'The facade: Kerala, Chettinad and modern together', kind: P_HOUSE,
     note: 'NEXT-CHANGES Round 9, the full plan: what the new front, sides and roof add over the house rate. Supply and fix, Tamil Nadu 2026, my estimates; an engineer checks how the frame, the pavilion and the glass railing are fixed.',
     lines: [
-      ['Grey ledge-stone cladding on the stair tower\'s front and south faces, three floors (about 420 sq.ft at ₹250–500 a sq.ft), cut round the windows', [1.05, 2.1], 'assumed'],
+      ['Grey ledge-stone cladding on the stair tower\'s front and south faces, three floors (about 320 sq.ft at ₹250–500 a sq.ft), cut round the windows and the tall glass', [0.8, 1.6], 'assumed'],
+      ['One tall glass window up the stair tower\'s front, ground floor to terrace: 5\' × about 30\'-6" (about 150 sq.ft) of 12 mm (6+6) toughened laminated solar-control low-E glass in a black aluminium frame with a middle mullion, a transom at each floor, dark insulated spandrel panels across the two slabs, a top-hung vent a floor, a steel guard bar inside at 3\'-2" on each floor, the sealing and the fixing to the slab edges (₹1,200–2,000 a sq.ft)', [1.8, 3.0], 'assumed'],
       ['The deep white front frame round the balcony and the service room (RCC or a steel frame clad in cement board, its top corner rounded) and the box frames round five windows', [0.8, 1.5], 'assumed'],
       ['Wood-look slats: the balcony ceiling, a panel on the bedroom wall, a panel on the service room front, the slatted frame on the projector room window (WPC or aluminium in wood grain)', [0.9, 1.5], 'assumed'],
       ['Glass railing on the balcony\'s kerb: 15\'-6" of 12 mm toughened laminated glass, 2\'-6" high in a steel shoe, a slim top rail', [0.4, 0.65], 'assumed'],

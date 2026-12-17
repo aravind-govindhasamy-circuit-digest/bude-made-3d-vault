@@ -115,7 +115,7 @@ for (const id of ['master_bed', 'bed2', 'common_bath'])
 assert.ok(['master_bed', 'bed2', 'common_bath'].every(id => P.access(id).includes('bed_lobby')), 'the ground-floor bedrooms and the bath do not open off the bedroom lobby');
 assert.ok(P.DOORS.some(d => d.type === 'single' && P.doorRooms(d).includes('bed_lobby') && P.doorRooms(d).includes('dining')), 'the bedroom lobby has no door of its own to the dining');
 assert.ok(P.access('master_suite').includes('lounge') && P.access('lounge').includes('stair_upper'), 'the master bedroom is not reached through the projector room from the stair hall');
-assert.ok(P.WINDOWS.filter(w => w.jali && w.level < 2 && P.openingSpan(w)?.iv && [P.openingSpan(w).iv.plus, P.openingSpan(w).iv.minus].some(id => roomById[id]?.stair)).length >= 4, 'the stair hall has no jali windows');
+assert.ok(P.WINDOWS.filter(w => (w.jali || w.vent) && w.level < 2 && P.openingSpan(w)?.iv && [P.openingSpan(w).iv.plus, P.openingSpan(w).iv.minus].some(id => roomById[id]?.stair)).length >= 4, 'the stair hall has no jali or vented windows for air');
 
 // 5. Wet rooms: one common bath on the ground floor, built for elders, and the master bath over it (one stack); no bath
 // beside or above the kitchen or the pooja.
@@ -428,7 +428,14 @@ fresh('./SERVICES.md', S.servicesMarkdown());
     }
   }
   assert.deepEqual(of('cladding').filter(c => c.facade === 'front').map(c => c.level).sort(), [0, 1, 2], 'the stone tower front needs a panel a floor');
-  assert.deepEqual(P.WINDOWS.filter(w => w.strip).map(w => [w.level, w.x]), [[0, 9.75], [1, 9.75], [2, 9.75]], 'the slim window strip is not one line up the stair tower');
+  // the tall glass window: one line up the stair tower's front on all three floors, each floor's panel meeting the slab
+  // (the slab bands behind dark spandrels), a vent in every panel, the round window clear of it
+  const tall = P.WINDOWS.filter(w => w.curtain);
+  assert.deepEqual(tall.map(w => [w.level, w.x, w.w, w.y]), [[0, 5, 5, 46], [1, 5, 5, 46], [2, 5, 5, 46]], 'the tall glass window is not one line up the stair tower');
+  assert.ok(tall.every(w => w.vent && (w.level === 2 || w.head === P.WALL_H) && (w.level === 0 || w.sill === 0)), 'the tall glass window has a gap between floors or a panel with no vent');
+  const rnd = P.WINDOWS.find(w => w.round);
+  assert.ok(Math.abs(rnd.x - 5) >= (rnd.w + 5) / 2 + 0.75, 'the round window runs into the tall glass');
+  assert.ok(of('cladding').filter(c => c.facade === 'front' && c.level < 2).every(c => c.fills?.length), 'the slab bands in the tall glass have no spandrel panels');
   assert.ok(P.WINDOWS.some(w => w.round && w.level === 2 && w.head - w.sill === w.w), 'the round window is missing or not square behind its circle');
   for (const w of P.WINDOWS.filter(w => w.frame || w.tileShade)) assert.ok([-3, 28].includes(w.x) || [0, 46].includes(w.y), 'a window frame or tile shade on an inside wall');
   const rail = P.GLASS_RAIL?.[0], glass = of('glassRail')[0];

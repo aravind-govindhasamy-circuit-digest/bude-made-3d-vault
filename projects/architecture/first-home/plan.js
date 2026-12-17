@@ -140,7 +140,7 @@ export const ROOMS = [
     notes: ['A closed stair hall in front of the kitchen beside the portico, the way Indian houses build the stair at the front, but walled on all sides: inside the house\'s south wall line and level with the portico\'s front, on the same plinth, so the house, the stair hall and the portico make one rectangle',
       'Its own main gate: a 3\' steel door with a lock off the portico; inside, the compact U: 7 steps south along the front, a flat landing, 4 steps west, a flat landing, 7 steps north along the kitchen wall to the first-floor landing',
       'Every step a full 12" granite tread with a 6¼" riser, no winders, 3\'-6" wide, steel rails on both sides, a light at the foot and every landing',
-      'Jali windows with grills on the south and the front wall on both floors for light and air; the kitchen\'s east window borrows light from the hall',
+      'Jali windows with grills on the south wall on both floors for air; on the front, one tall glass window up all three floors (12 mm toughened laminated solar-control glass, a top-hung vent and a steel guard bar on each floor); the kitchen\'s east window borrows light from the hall',
       'A cupboard for garden tools under the first landing',
       'UPS room in the middle of the U, under the stair\'s well: a closed 6\' × 4\' RCC room built like a bunker (6" RCC walls and roof, a steel fire door off the stair foot, no window, a vent to the hall, a smoke detector), for the solar inverter, its battery and the main changeover: cool, dry, locked and safe from fire and theft'] },
   { id: 'store', name: 'Store Room', level: 0, group: 'Kitchen', floor: 'oxide',
@@ -426,13 +426,14 @@ export const WINDOWS = [
   { level: 1, x: -3, y: 29, w: 4, sill: 4, head: 7 },        // projector room, south, over the tea counter (blackout curtains)
   { level: 1, x: -3, y: 19.25, w: 4, sill: 3, head: 7, frame: 'slats' },     // projector room, south, by the screen (blackout curtains)
   { level: 2, x: 28, y: 40, w: 4, sill: 3, head: 7, jali: true, tileShade: true },   // service room, north
-  { level: 2, x: 22, y: 46, w: 4, sill: 3, head: 7, jali: true, noShade: true },   // inside the front frame   // service room, east, over the front
-  { level: 2, x: -3, y: 40.2, w: 3, sill: 3.5, head: 7, noShade: true },   // in the stone cladding    // stair room, south
-  ...[0, 1].flatMap(level => [{ level, x: -3, y: 40.2, w: 3, sill: 7, head: 9.5, jali: true },   // stair hall, south, over flight B
-    { level, x: 4, y: 46, w: 3, sill: 6.5, head: 9, jali: true }]),                                // stair hall, front, over flight A
-  { level: 2, x: 3.5, y: 46, w: 3, sill: 3.5, head: 6.5, round: true, noShade: true },   // stair room, east: a round window in the stone
-  // a slim full-height window strip up the stair tower's front, one per floor, dark panels across the slabs between them
-  ...[0, 1, 2].map(level => ({ level, x: 9.75, y: 46, w: 1.25, sill: 1, head: 9.5, strip: true, noShade: true })),
+  { level: 2, x: 22, y: 46, w: 4, sill: 3, head: 7, jali: true, noShade: true },   // service room, east, inside the front frame
+  { level: 2, x: -3, y: 40.2, w: 3, sill: 3.5, head: 7, noShade: true },   // stair room, south, in the stone cladding
+  ...[0, 1].map(level => ({ level, x: -3, y: 40.2, w: 3, sill: 7, head: 9.5, jali: true })),   // stair hall, south, over flight B
+  { level: 2, x: 10, y: 46, w: 3, sill: 3.5, head: 6.5, round: true, noShade: true },   // stair room, east: a round window in the stone
+  // one tall glass window up the stair tower's front, ground floor to terrace: 5' wide, from 1' above the ground floor to
+  // 9'-6" above the terrace floor (about 30'-6" of glass), one panel a floor in 12 mm toughened laminated solar-control glass,
+  // black aluminium transoms and dark spandrel panels at the two slabs, a top-hung vent a floor, a steel guard bar inside
+  ...[[0, 1, 10], [1, 0, 10], [2, 0, 9.5]].map(([level, sill, head]) => ({ level, x: 5, y: 46, w: 5, sill, head, curtain: true, vent: true, noShade: true })),
   { level: 0, x: 85, y: -14, w: 4, sill: 5, head: 8, jali: true },   // feed store, north, high
   { level: 0, x: 12.4, y: 98, w: 3, sill: 3, head: 7 },      // worker's room, to the compound
   { level: 0, x: 9, y: 110, w: 3, sill: 5, head: 7 },        // worker's room, street, high
@@ -840,11 +841,11 @@ export const FURNITURE = [
     [1, 'master_suite', 18.0, 13.25, 8, 0], [1, 'walkin', 26.625, 5.75, 10.5, 270, 2, 7.75, 1.8], [1, 'suite_bath', 17.5, 7.75, 3.4, 270, 1.5],
     [1, 'study', 5.5, 10.75, 11, 180], [1, 'lounge', 2.5, 32.75, 10, 180], [2, 'service_room', 13.25, 41.5, 8, 90]]
     .map(([level, , x, y, len, rot, d = 2, y0 = 7.25, h = 2.4]) => ({ level, t: 'loft', x, y, len, rot, d, y0, h })),
-  // ══ Facade: grey ledge stone on the stair tower's front and south faces, one panel a floor, cut round the windows; the slim
-  // strip's slab bands in dark panels; a round window at the top. Terracotta brick tiles round the bay window on the north ══
-  ...[[0, 11, [[-0.5, 7.75, 3.1, 2.6], [5.25, 5.975, 1.35, 9.95]], [[5.25, 10.225, 1.25, 1.45]]],
-    [1, 11, [[-0.5, 7.75, 3.1, 2.6], [5.25, 5.5, 1.35, 10.9]], [[5.25, 0.525, 1.25, 0.95], [5.25, 10.225, 1.25, 1.45]]],
-    [2, 10.6, [{ x: -1, y: 5, r: 1.45 }, [5.25, 4.775, 1.35, 9.45]], [[5.25, 0.525, 1.25, 0.95]]]]
+  // ══ Facade: grey ledge stone on the stair tower's front and south faces, one panel a floor, cut round the windows; the tall
+  // glass window's slab bands in dark spandrel panels; a round window at the top. Terracotta brick tiles round the bay window on the north ══
+  ...[[0, 11, [[0.5, 5.975, 5.1, 9.95]], [[0.5, 10.475, 5, 0.95]]],
+    [1, 11, [[0.5, 5.5, 5.1, 10.9]], [[0.5, 10.475, 5, 0.95]]],
+    [2, 10.6, [[0.5, 4.775, 5.1, 9.45], { x: 5.5, y: 5, r: 1.45 }], []]]
     .map(([level, h, holes, fills]) => ({ level, t: 'cladding', x: 4.5, y: 46.375, w: 15.75, h, holes, fills, facade: 'front' })),
   ...[[0, 11, 8.25, 2.6], [1, 11, 8.25, 2.6], [2, 10.6, 5.25, 3.6]]
     .map(([level, h, cy, hh]) => ({ level, t: 'cladding', x: -3.375, y: 40.2475, w: 12.495, h, holes: [[-0.0475, cy, 3.1, hh]], rot: 270, facade: 'south' })),
