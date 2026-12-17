@@ -262,6 +262,15 @@ const PITS = { septic: box(F.septic, F.septic.w, F.septic.d), soak: box(F.soak, 
 assert.ok(rectGap(PITS.biogas, housePlinth) >= 15 && rectGap(roomById.compost_shed.rects[0], housePlinth) >= 15, 'biogas or compost under 15\' from the house');
 const bore = [F.borewell.x, F.borewell.y, F.borewell.x, F.borewell.y];
 for (const [id, q] of Object.entries(PITS)) if (id !== 'trench') assert.ok(rectGap(q, bore) >= 49.2, `${id} is under 15 m from the borewell`);
+// the kinaru (open well): 15 m from every pit and from the animal sheds and runs, a parapet and a cover drawn, its pump
+// filling the sump on a farm board circuit with a level sensor
+const kin = box(F.kinaru, F.kinaru.d + 2 * F.kinaru.wall);
+for (const [id, q] of Object.entries(PITS)) assert.ok(rectGap(q, kin) >= 49.2, `${id} is under 15 m from the kinaru`);
+for (const id of ['cow_shed', 'paddock', 'goat_shed', 'goat_run', 'hen_run', 'compost_shed'])
+  assert.ok(rectGap(roomById[id].rects[0], kin) >= 49.2, `${id} is under 15 m from the kinaru`);
+assert.ok(F.kinaru.parapet >= 3 && P.FURNITURE.some(f => f.t === 'kinaru' && f.h >= 3), 'the kinaru needs a 3\' parapet and its cover drawn');
+assert.ok(S.SEGMENTS.some(sg => sg.label === 'Kinaru pump to the sump') && S.CIRCUITS.some(c => c.db === 'FB' && /Kinaru pump/.test(c.name))
+  && S.NODES.some(n => n.kind === 'sensor' && /kinaru/.test(n.label ?? n.what ?? '')), 'the kinaru pump, its pipe to the sump and its level sensor');
 const shop = roomById.shop.rects[0];
 assert.ok(shop[3] === PLOT[3] && ((shop[0] >= P.GATE.b && shop[0] - P.GATE.b <= 6) || (shop[2] <= P.GATE.a && P.GATE.a - shop[2] <= 6)), 'the shop is not on the street beside the gate');
 // one gate building: the shop, a common bathroom, the utility room and the worker's home side by side under one roof on the
@@ -319,7 +328,7 @@ assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.
     for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] <= 16.25, `columns ${xs[i - 1]} and ${xs[i]} on line y ${y} are ${xs[i] - xs[i - 1]}' apart`); }
 }
 // tree roots: clear of every plinth, every pit and tank, every buried pipe (class M for the palms)
-const allPits = [...Object.values(PITS), box(F.sump, F.sump.w, F.sump.d), box(F.recharge, F.recharge.d), box(F.rainTank, F.rainTank.w, F.rainTank.d), bore];
+const allPits = [...Object.values(PITS), kin, box(F.sump, F.sump.w, F.sump.d), box(F.recharge, F.recharge.d), box(F.rainTank, F.rainTank.w, F.rainTank.d), bore];
 const buried = S.SEGMENTS.filter(sg => sg.a[2] < 0 && sg.b[2] < 0);
 const segGap = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
 const trees = [...P.PLANTING, ...P.PALMS.map(([x, y]) => ({ name: 'Coconut palm', cls: 'M', x, y }))];
@@ -376,6 +385,18 @@ assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).jo
   const ph = Object.values(S.PHASES);
   assert.ok(Math.max(...ph) - Math.min(...ph) <= 0.2 * Math.max(...ph), 'the three phases are out of balance');
   assert.ok(S.NODES.filter(n => n.kind === 'earthPit' && n.sys === 'earth').length >= 3, 'two house earth pits and the farm\'s');
+}
+// the extras: geyser timers, surge strips, spare conduits, motion lights, kitchen strips, the energy monitor, the Wi-Fi
+// bridge to the sheds, the sanctioned load above the peak, and the overhead tanks drawn on their roofs
+{
+  const pts = S.POINTS, nd = k => S.NODES.filter(n => n.kind === k), txt = n => n.label ?? n.what ?? '';
+  assert.equal(nd('timer').length, P.FURNITURE.filter(f => f.t === 'geyser' && f.level <= 1).length, 'a timer on every geyser');
+  assert.ok(S.NODES.filter(n => /surge/i.test(txt(n))).length >= 3, 'surge strips at the two desks and the AV console');
+  assert.equal(S.SEGMENTS.filter(sg => sg.sys === 'spare').map(sg => sg.label).filter((l, i, a) => a.indexOf(l) === i).length, 3, 'three spare conduits');
+  assert.ok(pts.filter(p => p.motion).length >= 5 && pts.filter(p => p.fitting === 'strip').length >= 2, 'motion lights and the kitchen strips');
+  assert.ok(nd('sensor').some(n => /Energy monitor/.test(txt(n))) && S.NODES.filter(n => /bridge/i.test(txt(n))).length >= 2, 'the energy monitor and both ends of the Wi-Fi bridge');
+  assert.ok(S.ASSUME.sanctioned * 1000 >= S.dbLoad('DB').demand + S.dbLoad('FB').demand, 'the sanctioned load is under the peak');
+  assert.ok(P.FURNITURE.filter(f => f.t === 'waterTank').length >= 3, 'the overhead tanks are not drawn');
 }
 assert.ok(S.BOARDS.FB && S.CIRCUITS.filter(c => c.db === 'FB').every(c => c.always), 'the farm board is cut by AWAY');
 for (const p of S.POINTS.filter(p => p.room)) assert.ok(roomById[p.room], `point in unknown room ${p.room}`);

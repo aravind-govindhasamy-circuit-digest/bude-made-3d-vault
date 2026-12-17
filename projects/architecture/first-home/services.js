@@ -32,7 +32,7 @@ export const ASSUME = {
   farmTank: { x: 80, y: -14, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the feed store's roof: troughs and shed taps by gravity
   workerTank: { x: 0, y: 101, base: FFL + WALL_H + 0.6 + 1.0, litres: 500 },   // on the worker's home
   heater: { x: 2.5, y: 4.5, base: ROOF, litres: 200 },            // evacuated-tube solar water heater on the open terrace, back corner, below the tank
-  supply: 'three-phase 415 V from the street pole at the gate (TNEB); about 12 kW sanctioned for six ACs, two geysers, the borewell and the farm (my estimate), with the rooftop solar on net metering',
+  supply: 'three-phase 415 V from the street pole at the gate (TNEB); about 18 kW sanctioned for six ACs, two geysers, the kitchen, the borewell, the kinaru pump and the farm (my estimate of the peak plus a margin; applying to TNEB is the owner\'s own step, through a licensed electrical contractor), with the rooftop solar on net metering',
   solar: '5 kW: nine 550 W panels (about 2.28 m × 1.13 m each, three to a row) in three rows on the roof of the stair room and service room, tilted to the south, which is all that roof holds beside the tank; a 5 kW hybrid inverter and a 5 kWh lithium battery in the RCC UPS room under the stair keep the lights, fans, fridge and Wi-Fi on in a power cut (sizes are my estimate)',
   design: { light: 60, fan: 60, exhaust: 60, s6: 100, s16: 1000, ac: 1500, geyser: 2000, pump: 750, bore: 1100, ev: 3300, board: 0 },
   cable: { light: 1.5, s6: 2.5, s16: 4, ac: 4, geyser: 2.5, pump: 2.5, bore: 4, ev: 6 }, mcb: { light: 10, s6: 16, s16: 20, ac: 20, geyser: 16, pump: 16, bore: 20, ev: 32 },
@@ -42,7 +42,7 @@ export const ASSUME = {
   // heights from the room's own finished floor, in feet (common Indian practice; the electrician marks them on site)
   H: { board: 4.25, bedBoard: 2.5, s6: 1, bedside: 2, tv: 4, sofa: 1.5, av: 1.2, desk: 3, counter: 3.9, micro: 4.8, ro: 5, chimney: 6.9, gasDet: 1,
     dressing: 4, shaver: 4.2, washer: 3.5, outdoor: 1.5, netBox: 5, ac: 7.2, geyser: 6.9, ev: 4 },
-  inverter: { kw: 5, kwh: 5, usable: 0.9 },
+  inverter: { kw: 5, kwh: 5, usable: 0.9 }, sanctioned: 18,
   diversity: 0.6, boardH: 4.25, s6H: 1, gas: 15,
   away: 'a 4-pole 63 A isolator on the house DB marked AWAY, with a 2-pole one on the backup section: they cut every house circuit but L3 (the stair hall, a night lamp, the terrace, the yard lights) and N1 (the network box, the cameras, the door phone). The farm board is fed separately from the meter and is never cut, because the animals need water and light every day. The solar inverter sits before the DB, so it keeps exporting to the grid while the house is shut',
 };
@@ -69,6 +69,7 @@ export const SYS = {
   earth:  { group: 'wiring', name: 'Earthing', color: 0x2e7d32 },
   lightning: { group: 'wiring', name: 'Lightning protection: air terminals, roof and down conductors, earth pits', color: 0xb87333 },
   data:   { group: 'wiring', name: 'Data: cameras, Wi-Fi, TVs, the desks (Cat6)', color: 0x5c6bc0 },
+  spare:  { group: 'wiring', name: 'Spare empty conduits, 25 mm, from the DB to each floor and the terrace, with pull boxes', color: 0x9e9e9e },
   av:     { group: 'wiring', name: 'Projector room: speaker cables and the HDMI to the projector, in conduit', color: 0x9c27b0 },
 };
 
@@ -198,6 +199,10 @@ function buildPlumbing() {
   node('bore', 'rising', F.borewell.x, F.borewell.y, 0, 'Borewell with a 1.5 HP submersible pump, filling the sump', { d: 1 });
   run('rising', [[F.borewell.x, F.borewell.y, 0.3], [F.borewell.x, F.borewell.y, A.buried], [F.borewell.x, SUMP.y, A.buried], [SUMP.x + SUMP.w / 2, SUMP.y, A.buried], [SUMP.x + SUMP.w / 2, SUMP.y, 0]], 32, 'Borewell to the sump');
   node('sump', 'rising', SUMP.x, SUMP.y, 0, '10,000 L sump by the gate, filled by the borewell (and the corporation line where there is one)', { w: SUMP.w, d: SUMP.d });
+  // the kinaru (open well): a 1 HP open-well pump on its parapet fills the sump first; the borewell tops it up
+  const KN = F.kinaru;
+  node('well', 'rising', KN.x, KN.y, -KN.depth, `Kinaru (open well), ${KN.d}' across inside, stone-lined, about ${KN.depth}' deep to the water, a ${KN.parapet}' parapet and a lockable mesh cover`, { d: KN.d + 2 * KN.wall });
+  run('rising', [[KN.pump[0], KN.pump[1], 1], [KN.pump[0], KN.pump[1], A.buried], [KN.pump[0], SUMP.y - SUMP.d / 2, A.buried], [KN.pump[0], SUMP.y - SUMP.d / 2, 0]], 32, 'Kinaru pump to the sump');
   node('pump', 'rising', PUMP[0], PUMP[1], -3, 'Submersible pump in the sump (no pump room needed), with float switches in the house tank and the shed tank');
   const R = [[...PUMP, -3], [...PUMP, A.buried], [56.5, PUMP[1], A.buried], [56.5, 42, A.buried], [29.2, 42, A.buried], [29.2, 14, A.buried],
     [28.6, 14, A.buried], [28.6, 14, ROOF + 0.3], [12.9, 14, ROOF + 0.3], [12.9, T.y, ROOF + 0.3], [12.9, T.y, T.base + T.height], [T.x, T.y, T.base + T.height]];
@@ -273,6 +278,8 @@ export const FITTINGS = {
   bath: { name: 'LED ceiling light, IP44, 12 W', w: 12, shape: 'disc' },
   porch: { name: 'LED ceiling light, IP54, 12 W', w: 12, shape: 'disc' },
   pillar: { name: 'LED gate pillar light with a dusk sensor, 9 W', w: 9, shape: 'pillar' },
+  flood: { name: 'LED flood light with a motion sensor (PIR) and a dusk sensor, IP65, 20 W', w: 20, shape: 'disc' },
+  strip: { name: 'LED strip under the kitchen wall units, 24 V, about 10 W a metre, with its driver', w: 30, shape: 'batten' },
 };
 export const CIRCUITS = [], POINTS = [];
 const centre = q => [(q[0] + q[2]) / 2, (q[1] + q[3]) / 2];
@@ -337,7 +344,7 @@ function buildWiring() {
   const BOARDS_IN = {
     L1: [two('living', 14.0, 33.62, 'by the main door: hall lights and fan, the sit-out and portico lights', { serves: 'sitout portico' }), sw('pooja', 24.38, 30.4, 'pooja light and lamp'),
       two('dining', 10.6, 16.38, 'dining end of the hall: the same hall lights, the dining light and fan')],
-    L2: [sw('kitchen', 11.62, 22.6, 'kitchen lights, the chimney'), sw('kitchen', -2.62, 22.9, 'the side veranda and kitchen yard lights', { serves: 'veranda kitchen_yard' }), sw('pantry', 3.8, 21.62, 'pantry light'),
+    L2: [sw('kitchen', 11.62, 22.6, 'kitchen lights, the strips under the wall units'), sw('kitchen', -2.62, 22.9, 'the side veranda and kitchen yard lights', { serves: 'veranda kitchen_yard' }), sw('pantry', 3.8, 21.62, 'pantry light'),
       sw('store', 6.12, 15.9, 'store light'), sw('stairs', 6.0, 38.1, 'UPS room light, outside its steel door')],
     L5: [two('master_bed', 8.3, 11.62, 'by the door: light, fan'), two('master_bed', -2.62, 10.3, 'bedside: the same light and fan, a night lamp', { h: H.bedBoard }),
       two('bed2', 22.2, 11.62, 'by the door: light, fan'), two('bed2', 18.88, 10.8, 'bedside: the same light and fan, a night lamp', { h: H.bedBoard }),
@@ -355,16 +362,17 @@ function buildWiring() {
   // ---- lights, fans and exhausts: at most ten points to a circuit (CPWD practice), switch boards not counted
   circuit('L1', 'light', 'light', 'Living, pooja, dining: lights and fans (the hall two-way from both ends); the sit-out and the portico',
     [...lightsIn(['living', 'dining', 'sitout', 'portico']), { kind: 'light', fitting: 'downlight', room: 'pooja', level: 0, x: 26, y: 31.75, h: CEIL0 - 0.05 }, ...BOARDS_IN.L1], { backup: true });
-  circuit('L2', 'light', 'light', 'Kitchen, pantry, store, the UPS room, the side veranda',
-    [...lightsIn(['kitchen', 'pantry', 'store', 'veranda']), { kind: 'light', fitting: 'bath', room: 'stairs', level: 0, x: 3.9, y: 39.9, h: FFL + 7.2 }, ...BOARDS_IN.L2], { backup: true });
+  circuit('L2', 'light', 'light', 'Kitchen (and the LED strips under its wall units), pantry, store, the UPS room, the side veranda',
+    [...lightsIn(['kitchen', 'pantry', 'store', 'veranda']), { kind: 'light', fitting: 'bath', room: 'stairs', level: 0, x: 3.9, y: 39.9, h: FFL + 7.2 },
+    { kind: 'light', fitting: 'strip', room: 'kitchen', level: 0, x: 6.3, y: 33.3, h: FFL + 4.45, what: 'LED strip under the east wall units' }, { kind: 'light', fitting: 'strip', room: 'kitchen', level: 0, x: -2.3, y: 27, h: FFL + 4.45, what: 'LED strip under the west wall units' }, ...BOARDS_IN.L2], { backup: true });
   circuit('L5', 'light', 'light', 'Both bedrooms, the bedroom lobby, the common bath (its exhaust fan and night light)',
     [...lightsIn(['master_bed', 'bed2', 'bed_lobby', 'common_bath']), { kind: 'exhaust', room: 'common_bath', level: 0, x: 16.5, y: 0.5, h: CEIL0 - 0.6 },
       { kind: 'light', fitting: 'downlight', room: 'common_bath', level: 0, x: 18.2, y: 7.6, h: FFL + 0.9 }, ...BOARDS_IN.L5], { backup: true });   // the night light; the call bell is a wireless push with its chime plugged in the living hall
-  circuit('L3', 'light', 'light', 'Kept on when away: a night lamp in the dining, the stair hall (its foot and every landing, two-way), the terrace light, the yard and laundry lights',
+  circuit('L3', 'light', 'light', 'Kept on when away: a night lamp in the dining, the stair hall (its foot and every landing, two-way), the terrace light, the yard and laundry lights (motion sensing)',
     [...stairLights, { kind: 'light', fitting: 'porch', room: 'terrace', level: 2, x: 18, y: 22, h: ROOF + 7 },
       { kind: 'light', fitting: 'downlight', room: 'dining', level: 0, x: 26.8, y: 14, h: FFL + 7 },
-      { kind: 'light', fitting: 'porch', room: 'kitchen_yard', level: 0, x: -12.35, y: 27.5, h: 8.6 },
-      { kind: 'light', fitting: 'porch', room: 'laundry_court', level: 0, x: 13, y: -2.6, h: 9.4 }, ...BOARDS_IN.L3], { always: true, backup: true });
+      { kind: 'light', fitting: 'flood', room: 'kitchen_yard', level: 0, x: -12.35, y: 27.5, h: 8.6, motion: true },
+      { kind: 'light', fitting: 'flood', room: 'laundry_court', level: 0, x: 13, y: -2.6, h: 9.4, motion: true }, ...BOARDS_IN.L3], { always: true, backup: true });
   circuit('L4', 'light', 'light', 'First floor: the master suite, window seat, walk-in, master bath (its exhaust fan), the balcony',
     [...lightsIn(['master_suite', 'bay', 'walkin', 'suite_bath', 'balcony']), { kind: 'exhaust', room: 'suite_bath', level: 1, x: 16, y: 0.5, h: CEIL1 - 0.6 }, ...BOARDS_IN.L4], { backup: true });
   circuit('L6', 'light', 'light', 'First floor: the work space, the projector room (on a dimmer, two-way from the door and the screen end)',
@@ -427,14 +435,20 @@ function buildWiring() {
   });
   FURNITURE.filter(f => f.t === 'geyser' && f.level <= 1).forEach((f, i) => {
     const room = roomAt(f.x, f.y, f.level), [x, y] = onWall(f, 0.45);
-    circuit(`H${i + 1}`, 'geyser', 'heavy', `${f.level ? '25' : '15'} L geyser, ${roomById[room].name.replace(/^First floor · /, '')} (switched outside the door, with an indicator)`, [at('geyser', room, x, y, H.geyser, { what: 'geyser' })]);
+    circuit(`H${i + 1}`, 'geyser', 'heavy', `${f.level ? '25' : '15'} L geyser, ${roomById[room].name.replace(/^First floor · /, '')} (switched outside the door, with an indicator and a 20 A timer)`, [at('geyser', room, x, y, H.geyser, { what: 'geyser', timer: true })]);
   });
+  // the geyser timers: a 20 A smart switch (Wi-Fi, on the phone and a weekly schedule) in place of each geyser switch outside
+  // its bath; on for half an hour before the morning baths, off by itself, all off when the AWAY isolator is down
+  for (const b of POINTS.filter(p => p.kind === 'board' && /geyser/.test(p.what ?? ''))) node('timer', 'heavy', b.x, b.y, b.h - 0.6, `Geyser timer (20 A smart switch, weekly schedule, on the phone) outside the ${roomById[b.serves].name.replace(/^First floor · /, '')}`);
   // ---- EV-ready point in the car shed: wired for a 32 A (7.4 kW) charger, a 16 A industrial socket for now
   circuit('E1', 'ev', 'power', 'EV-ready point in the car shed: 6 mm² buried for a 32 A wall charger later, a 16 A industrial socket (IP67) for now, on a 32 A type A RCBO',
     [{ kind: 'ev', room: 'parking', level: 0, x: 29.0, y: 60.0, h: H.ev, ground: true, what: 'EV point', w: 3300 }]);
   // ---- the network box: the fibre ONT, the router's PoE switch, the camera recorder and the door phone stay on when away
-  circuit('N1', 's6', 's6', 'Kept on when away: the network box by the DB (fibre ONT, PoE switch for the cameras, the recorder), the video door phone', [
-    s6('living', 12.38, 24.6, H.netBox, 'network box: ONT, PoE switch, NVR'), s6('living', 19.0, 33.62, H.board, 'video door phone screen')], { always: true, backup: true });
+  circuit('N1', 's6', 's6', 'Kept on when away: the network box by the DB (fibre ONT, PoE switch for the cameras, the recorder), the video door phone, the energy monitor', [
+    s6('living', 12.38, 24.6, H.netBox, 'network box: ONT, PoE switch, NVR'), s6('living', 19.0, 33.62, H.board, 'video door phone screen'), s6('living', 12.38, 22.0, H.netBox, 'energy monitor (ESP32) in the DB')], { always: true, backup: true });
+  // the energy monitor: an ESP32 in the DB with split-core clamp sensors on R, Y and B, the solar feed and the battery
+  // feed; it reads each one every few seconds and shows them on a phone page on the home Wi-Fi
+  node('sensor', 'data', 12.38, 22.0, H.netBox + FFL, 'Energy monitor: an ESP32 with five clamp sensors (R, Y, B, solar, battery), its page on the phone');
   // the farm board: never cut by AWAY
   const fb = (id, kind, sys, name, pts) => circuit(id, kind, sys, name, pts, { db: 'FB', always: true });
   const lightAt = (room, x, y, h = 9, fitting = 'porch') => ({ kind: 'light', fitting, room, level: 0, x, y, h });
@@ -444,8 +458,8 @@ function buildWiring() {
     { kind: 's16', room: 'feed_store', level: 0, x: 71.6, y: -17.4, h: FFL + 3.5 }, { kind: 's6', room: 'feed_store', level: 0, x: 84.4, y: -11, h: FFL + 1 }]);
   fb('F3', 'bore', 'heavy', 'Borewell submersible pump, 1.5 HP, with a starter and a dry-run cut-out', [{ kind: 'bore', room: null, level: 0, x: F.borewell.x, y: F.borewell.y, h: 1.2, ground: true }]);
   fb('F4', 'pump', 'heavy', 'Submersible sump pump to the house and shed tanks, with their float switches (its starter in the utility room)', [{ kind: 'pump', room: null, level: 0, x: PUMP[0], y: PUMP[1], h: 1.2, ground: true }]);
-  fb('F5', 'light', 'light', 'Gate pillar light (dusk sensor), drive lights, the car and bike shed with a socket, the dog\'s kennel and the utility room', [lightAt(null, 35.2, 110.6, 7, 'pillar'),
-    lightAt(null, 52.4, 80, 9, 'pillar'), lightAt(null, 52.4, 50, 9, 'pillar'), lightAt('parking', 36.5, 56.5, 7.6, 'batten'), lightAt('kennel', 31.5, 78.4, 6.2, 'batten'), lightAt('utility_room', 18, 104, FFL + 9.6, 'batten')].map(p => p.room ? p : { ...p, ground: true })
+  fb('F5', 'light', 'light', 'Gate pillar light (dusk sensor), drive lights and the car shed\'s flood light (motion sensing), the car and bike shed with a socket, the dog\'s kennel and the utility room', [lightAt(null, 35.2, 110.6, 7, 'pillar'),
+    { ...lightAt(null, 52.4, 80, 9, 'flood'), motion: true }, { ...lightAt(null, 52.4, 50, 9, 'flood'), motion: true }, lightAt('parking', 36.5, 56.5, 7.6, 'batten'), { ...lightAt('parking', 28.9, 52, 8.5, 'flood'), motion: true }, lightAt('kennel', 31.5, 78.4, 6.2, 'batten'), lightAt('utility_room', 18, 104, FFL + 9.6, 'batten')].map(p => p.room ? p : { ...p, ground: true })
     .concat([{ kind: 's6', room: 'parking', level: 0, x: 28.9, y: 47.6, h: 3.5, ground: true }]));
   fb('F6', 'light', 'light', 'Worker\'s home and the common bathroom: lights, a fan, two sockets', [...lightsIn(['worker_room', 'worker_kitchen', 'worker_bath', 'gate_bath']),
     { kind: 's6', room: 'worker_room', level: 0, x: 14.1, y: 104, h: FFL + 1 }, { kind: 's6', room: 'worker_kitchen', level: 0, x: 3.1, y: 102.5, h: FFL + 4 }]);
@@ -460,8 +474,9 @@ function buildWiring() {
     { kind: 's6', room: 'cow_shed', level: 0, x: 76.5, y: -19, h: 3, ground: true }, { kind: 's6', room: null, level: 0, x: 70.6, y: -12, h: 3, ground: true },
     { kind: 's6', room: null, level: 0, x: 70.7, y: -17.4, h: 8, ground: true }, { kind: 's6', room: null, level: 0, x: 70.7, y: -10.6, h: 8, ground: true }]);
   node('hub', 'data', 73.2, -17.6, FFL + 4.3, 'Farm controller (ESP32): tank levels, pumps, drip valves, soil sensors, coop door, shed fan and mister; phone alerts over Wi-Fi');
-  node('hub', 'data', 15.2, 104, FFL + 4.5, 'Relay node: switches the sump pump and the borewell starter from the tank levels (the dry-run cut-out stays)');
-  for (const [x, y, h, what] of [[SUMP.x, SUMP.y, 0.4, 'Level sensor, sump'], [A.tank.x, A.tank.y, A.tank.base + A.tank.height, 'Level sensor, house tank'], [A.farmTank.x, A.farmTank.y, A.farmTank.base + A.tank.height, 'Level sensor, shed tank']])
+  fb('F9', 'pump', 'heavy', 'Kinaru pump, 1 HP open-well pump on its parapet, switched by the relay node from the well and sump levels', [{ kind: 'pump', room: null, level: 0, x: F.kinaru.pump[0] + 0.6, y: F.kinaru.pump[1] + 0.4, h: 1.2, ground: true }]);
+  node('hub', 'data', 15.2, 104, FFL + 4.5, 'Relay node: switches the kinaru pump, the sump pump and the borewell starter from the levels (the well first, the borewell only when the well runs low, never both at once; the dry-run cut-outs stay)');
+  for (const [x, y, h, what] of [[F.kinaru.x, F.kinaru.y, 0.4, 'Level sensor, kinaru'], [SUMP.x, SUMP.y, 0.4, 'Level sensor, sump'], [A.tank.x, A.tank.y, A.tank.base + A.tank.height, 'Level sensor, house tank'], [A.farmTank.x, A.farmTank.y, A.farmTank.base + A.tank.height, 'Level sensor, shed tank']])
     node('sensor', 'farm', x, y, h, `${what} (ultrasonic, Wi-Fi)`);
   ['fodder beds', 'kitchen garden', 'fruit trees', 'north lawn beds'].forEach((z, i) => node('mvalve', 'farm', 70.6, -13.2 + i * 0.8, 1.5, `Drip valve: ${z} (in the valve box on the feed store wall)`));
   for (const [x, y, z] of [[70, 30, 'fodder beds'], [-11, 8, 'kitchen garden'], [6, 86, 'orchard'], [37, 40, 'north lawn beds']])
@@ -504,6 +519,20 @@ function buildWiring() {
     run('data', [[DB.x, DB.y, DB.h + 0.6], [DB.x, DB.y, CEIL0 - 0.3], ...up, [x, y, h]], 20, `${what} (Cat6 in 20 mm conduit)`);
   }
   // the gate: a camera on the gate pillar, Cat6 in its own conduit in the service cable's trench
+  // the Wi-Fi bridge to the sheds: a pair of outdoor 5 GHz radios, one on a short mast at the terrace's north-west corner
+  // (fed by Cat6 and PoE from the network box), one on the feed store's west wall (PoE from the farm controller's box), in
+  // sight of each other; the shed cameras and the farm controller then sit on the home network
+  node('hub', 'data', 27.6, 0.4, ROOF + 5, 'Wi-Fi bridge, house end: an outdoor 5 GHz radio on a short mast at the terrace corner, aimed at the feed store');
+  run('data', [[DB.x, DB.y, DB.h + 0.6], [DB.x, DB.y, CEIL0 - 0.3], [7.6, DB.y, CEIL0 - 0.3], [7.6, 12, CEIL0 - 0.3], [7.6, 12, CEIL1 - 0.3], [27.6, 12, CEIL1 - 0.3], [27.6, 0.4, CEIL1 - 0.3], [27.6, 0.4, ROOF + 5]], 20, 'Wi-Fi bridge, house end (Cat6 with PoE in 20 mm conduit)');
+  node('hub', 'data', 71.4, -12.6, FFL + 9.4, 'Wi-Fi bridge, shed end: an outdoor 5 GHz radio on the feed store\'s west wall, PoE from the farm controller\'s box');
+  // spare conduits: empty 25 mm pipes with a draw wire, from the DB to a pull box on each floor and on the terrace
+  for (const [x, y, h, what] of [[14.2, 14, CEIL0 - 0.3, 'ground floor, the bedroom lobby ceiling'], [7.6, 13, CEIL1 - 0.3, 'first floor, by the work space door'], [4.5, 44.5, CEIL2 - 0.3, 'terrace, the stair room ceiling']]) {
+    node('access', 'spare', x, y, h, `Pull box, ${what}`);
+    const up = h > CEIL0 ? [[7.6, DB.y, CEIL0 - 0.5], [7.6, 12.4, CEIL0 - 0.5], [7.6, 12.4, CEIL1 - 0.5], ...(h > CEIL1 ? [[4.5, 12.4, CEIL1 - 0.5], [4.5, 44.5, CEIL1 - 0.5]] : [[x, 12.4, CEIL1 - 0.5]])] : ortho([DB.x, DB.y], [x, y], CEIL0 - 0.5).slice(1);
+    run('spare', [[DB.x, DB.y, DB.h + 0.9], [DB.x, DB.y, CEIL0 - 0.5], ...up, [x, y, h]], 25, `Spare conduit to the ${what} (empty, with a draw wire)`);
+  }
+  // surge-protected strips: plug-in, at both desks and the AV console, behind the DB's own surge arrester
+  for (const [x, y, h, what] of [[6.0, 0.6, L1F + 2.6, 'desk 1'], [11.4, 5.0, L1F + 2.6, 'desk 2'], [2.5, 12.7, L1F + 1.0, 'the AV console']]) node('valve', 'lightning', x, y, h, `Surge-protected strip (plug-in) at ${what}`);
   node('hub', 'data', MB.x, MB.y + 0.6, 8.5, 'Camera on the gate pillar (PoE, from the network box)');
   run('data', [[DB.x, DB.y, DB.h + 0.6], [DB.x, DB.y, A.buried], [DB.x, 34.6, A.buried], [12.25, 36.0, A.buried], [MB.x, 36.0, A.buried], [MB.x, MB.y + 0.6, A.buried], [MB.x, MB.y + 0.6, 8.5]], 20, 'Gate camera (Cat6 in a 25 mm buried conduit beside the service cable)');
   // the projector room: a 5.1 set, its cables from the AV console under the screen, up the wall, across the ceiling, down
@@ -571,7 +600,7 @@ export function roomPoints() {
   const order = ROOMS.filter(r => !r.outer && POINTS.some(p => p.room === r.id)).concat(ROOMS.filter(r => r.outer && POINTS.some(p => p.room === r.id) && r.id === 'parking'));
   return order.map(r => {
     const ps = POINTS.filter(p => p.room === r.id), n = f => ps.filter(f).length;
-    const fixed = ps.filter(p => ['ac', 'geyser', 'ev', 'exhaust'].includes(p.kind)).map(p => ({ ac: 'AC', geyser: 'geyser', ev: 'EV point', exhaust: 'exhaust fan' })[p.kind]);
+    const fixed = ps.filter(p => ['ac', 'geyser', 'ev', 'exhaust'].includes(p.kind)).map(p => ({ ac: 'AC', geyser: 'geyser with a timer', ev: 'EV point', exhaust: 'exhaust fan' })[p.kind]).concat(ps.filter(p => p.motion).map(() => 'motion light'), ps.filter(p => p.fitting === 'strip').length ? ['LED strips under the wall units'] : []);
     const data = NODES.filter(n => n.sys === 'data' && n.kind === 'hub' && n.level === r.level && r.rects.some(q => n.x >= q[0] - 0.5 && n.x <= q[2] + 0.5 && n.y >= q[1] - 0.5 && n.y <= q[3] + 0.5)).length;
     return { id: r.id, name: r.name, level: r.level, lights: n(p => p.kind === 'light'), fans: n(p => p.kind === 'fan'), boards: n(p => p.kind === 'board'), outside: POINTS.filter(p => p.kind === 'board' && p.serves?.split(' ').includes(r.id)).length, twoWay: n(p => p.twoWay),
       s6: n(p => p.kind === 's6' && !p.usb), usb: n(p => p.usb), s16: n(p => p.kind === 's16'), fixed, data };
@@ -588,7 +617,7 @@ const ftin = v => { const f = Math.floor(v + 1e-6), i = Math.round((v - f) * 12)
 export function electricalMarkdown() {
   const Hs = dbLoad('DB'), Fm = dbLoad('FB'), tot = Hs.demand + Fm.demand, ev = CIRCUITS.find(c => c.kind === 'ev');
   const house = CIRCUITS.filter(c => c.db === 'DB'), rows = roomPoints(), lv = ['Ground', 'First', 'Terrace'];
-  const kw = w => (w / 1000).toFixed(1), sanction = Math.ceil(tot / 1000 + 1);
+  const kw = w => (w / 1000).toFixed(1);
   const cnt = k => POINTS.filter(p => p.circuit && CIRCUITS.find(c => c.id === p.circuit)?.db === 'DB' && k(p)).length;
   return [
     '## Electrical layout, room by room', '',
@@ -610,9 +639,17 @@ export function electricalMarkdown() {
     '## Load and the supply', '',
     `- **House:** connected about ${kw(Hs.connected)} kW, about ${kw(Hs.demand)} kW at the evening peak (my demand factors: ${Object.entries(A.demand).filter(([k, v]) => v && v !== 1).map(([k, v]) => `${k} ${v}`).join(', ')}).`,
     `- **Farm:** connected about ${kw(Fm.connected)} kW, about ${kw(Fm.demand)} kW at the peak.`,
-    `- **Together:** about ${kw(tot)} kW at the evening peak, against about 12 kW sanctioned. Phases with that peak: R ${kw(PHASES.R)} kW, Y ${kw(PHASES.Y)} kW, B ${kw(PHASES.B)} kW (the backup section on ${CIRCUITS.find(c => c.backup).phase}, the farm board on ${CIRCUITS.find(c => c.db === 'FB').phase}).`,
+    `- **Together:** about ${kw(tot)} kW at the evening peak, within the ${A.sanctioned} kW three-phase load planned for. Phases with that peak: R ${kw(PHASES.R)} kW, Y ${kw(PHASES.Y)} kW, B ${kw(PHASES.B)} kW (the backup section on ${CIRCUITS.find(c => c.backup).phase}, the farm board on ${CIRCUITS.find(c => c.db === 'FB').phase}).`,
     `- **EV:** the ${kw(ev.load)} kW EV point is left out of the peak: it charges after 10 PM on the charger's timer, when the ACs are the only big load. A 7.4 kW charger later needs the sanctioned load raised or a load-managed charger.`,
-    `- **So:** apply for about ${sanction} kW three-phase (the peak plus a margin), not 12 kW. The licensed electrical contractor works the real figure and signs the TNEB test report.`, '',
+    `- **Sanctioned load:** plan for ${A.sanctioned} kW three-phase (the peak plus a margin), not the 12 kW first assumed. Applying to TNEB is the owner's own step, through a licensed electrical contractor, who works the final figure and signs the test report. The 10 mm² armoured service cable and the 63 A main switch carry it (about ${Math.round(A.sanctioned * 1000 / (Math.sqrt(3) * 415 * 0.9))} A a phase).${tot > 0.95 * A.sanctioned * 1000 ? ` With the kinaru pump the peak sits close to ${A.sanctioned} kW, though it counts both well pumps and the relay node never runs them together; ask the electrician whether 20 kW is worth the small extra fee.` : ''}`, '',
+    '## The extras', '',
+    `- **Geyser timers:** a 20 A smart switch in place of each geyser switch outside its bath (${NODES.filter(n => n.kind === 'timer').length} in all), on a weekly schedule from the phone: half an hour before the morning baths, then off by itself.`,
+    '- **Wi-Fi to the sheds:** a pair of outdoor 5 GHz radios, one on a short mast at the terrace\'s north-west corner (Cat6 and PoE from the network box), one on the feed store\'s west wall (PoE from the farm controller\'s box), in sight of each other. The shed cameras and the farm controller then join the home network.',
+    `- **Surge-protected strips:** plug-in, at both desks and the AV console (${NODES.filter(n => /Surge-protected strip/.test(n.label)).length}), behind the surge arrester in the DB.`,
+    `- **Spare conduits:** ${RUNS.filter(r => r.sys === 'spare').length} empty 25 mm conduits with draw wires from the DB to a pull box on each floor and the terrace (about ${schedule().filter(s => s.sys === 'spare').reduce((t, s) => t + s.m, 0)} m), for cables added later.`,
+    '- **Energy monitor:** an ESP32 inside the DB with five split-core clamp sensors (R, Y, B, the solar feed, the battery feed), on N1 so it keeps logging when the house is locked; its page shows each phase, the solar and the battery on the phone over the home Wi-Fi.',
+    `- **Motion lights:** ${POINTS.filter(p => p.motion).length} flood lights with motion and dusk sensors: the kitchen yard, the laundry court, the two drive lights and the car shed. They glow low at night and go bright when someone moves.`,
+    `- **Kitchen strip lights:** ${POINTS.filter(p => p.fitting === 'strip').length} LED strips under the wall units (24 V, with a driver), on the kitchen switch board.`, '',
     '## Power cuts: the inverter and the battery', '',
     `- **Backed up:** ${BACKUP.circuits.join(', ')}: every light and fan, the fridge and the RO, the TV and the router, the bedsides, both desks, the projector room\'s console, the network box and the cameras.`,
     `- **How long:** an evening cut draws about ${BACKUP.draw} W (half the lights, half the fans on BLDC motors, the fridge, the network box, one desk, one TV), so the ${A.inverter.kwh} kWh battery lasts about ${Math.floor(BACKUP.hours)} hours, longer with sun on the panels (my estimate).`,
@@ -622,7 +659,8 @@ export function electricalMarkdown() {
     '- **Farm board:** its own earth pit by the gate building. **Lightning:** two pits of its own, bonded to the house earth.',
     '- **Test:** the electrician measures each pit (aim under 1 ohm for the house earth, as is common practice) and writes the value on the pit cover.', '',
     '## What the electrician must confirm on site', '',
-    '- The sanctioned load and the three-phase application with TNEB, and the phase each circuit lands on.',
+    `- The ${A.sanctioned} kW sanctioned load for the TNEB application, and the phase each circuit lands on.`,
+    '- The geyser timers\' rating (20 A, for a 2 kW heater), the clamp sensors\' fitting inside the DB, and a clear line of sight for the Wi-Fi bridge once the trees grow.',
     '- Cable sizes against the real run lengths (voltage drop), above all the buried EV and gate runs and the farm feed.',
     '- The RCCB split, the EV charger\'s own protection (type A RCBO, and an open-PEN device if the charger has none), and the inverter\'s changeover wiring to the backup section.',
     '- The bathroom zones (IS 732 / IEC 60364-7-701): no socket within 0.6 m of the shower, IP44 fittings in the baths, the geyser switches outside.',
@@ -649,7 +687,7 @@ export function servicesMarkdown() {
     '## Wet fittings', '', '| Fitting | Where | Cold | Hot | Drain |', '| --- | --- | --- | --- | --- |',
     ...[...FIXTURES, ...FARM_FIXTURES].map(f => `| ${f.t} | ${f.room} | yes | ${f.hot ? 'yes, solar heater and geyser' : '—'} | ${f.drain ?? '—'} |`), '',
     '## How the water goes round', '',
-    '- **In:** the borewell in the north-east corner fills the 10,000 L sump by the gate. A submersible pump in the sump lifts it to the house tank on the roof of the stair room and service room at the front and to the 1,000 L shed tank on the feed store; the gate building (the worker\'s home and the common bathroom) has its own 500 L tank. A capped corporation line waits at the street for a village supply.',
+    '- **In:** the kinaru (open well) in the fodder plot\'s east end fills the 10,000 L sump by the gate first, with a 1 HP pump on its parapet; the borewell in the north-east corner tops the sump up when the well runs low. A submersible pump in the sump lifts it to the house tank on the roof of the stair room and service room at the front and to the 1,000 L shed tank on the feed store; the gate building (the worker\'s home and the common bathroom) has its own 500 L tank. A capped corporation line waits at the street for a village supply.',
     '- **House out:** all three baths drain to one soil stack outside the west wall, straight through the laundry court to the septic tank behind it and on to its soak pit. The kitchen sink, the dish sink and the cleaning trough drain to the grease trap and on to the banana circle. The washing stone drains to its own soak trench, so no soap reaches the bananas.',
     '- **Gate building out:** the worker\'s WC, shower, basin and sink and the common bathroom\'s WC and basin drain to a small septic tank of their own by the street.',
     '- **Farm:** the shed tank feeds the troughs (float valves) and a tap in each shed by gravity. Cow-shed wash water and dung go to the biogas plant; its slurry goes to the vermicompost beds and the fodder plot.',

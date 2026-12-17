@@ -442,7 +442,11 @@ export const TAGS = [
   ...[['MAIN GATE', 44, 112.4], ['FORECOURT', 22, 56], ['ORCHARD', 6, 86], ['NORTH LAWN', 37, 40]].map(([text, x, y]) => ({ level: 0, text, x, y, ground: true })),
   ...[['FARM TRACK', 51, 30], ['RECHARGE PIT', 31, 31.4], ['RAIN TANK 10,000 L', 36, 20.6], ['GREASE TRAP', -9.5, 38.6], ['BANANA PIT', -14.5, 43.6], ['SEPTIC TANK', 12, -17.6],
     ['SOAK PIT', 22, -25.6], ['SOAK TRENCH', 2, -20.6], ['BIOGAS 1 m³', 51, -26.4], ['SUMP 10,000 L', 66, 88.8], ['BOREWELL (NE)', 77.5, 101.6],
-    ['STREET WINDOW', 31, 112.4], ['WORKER SEPTIC', -12, 109.4], ['PASSAGE', 64, -14.2]].map(([text, x, y]) => ({ level: 0, text, x, y, small: true, ground: true })),
+    ['STREET WINDOW', 31, 112.4], ['WORKER SEPTIC', -12, 109.4], ['PASSAGE', 64, -14.2], ['KINARU (OPEN WELL)', 64, 71.6]].map(([text, x, y]) => ({ level: 0, text, x, y, small: true, ground: true })),
+  // the overhead tanks, labelled on the roofs they stand on
+  { level: 2, text: 'WATER TANK 1,500 L', x: 25.5, y: 36.6, small: true, lift: WALL_H + 0.62 },
+  { level: 0, text: 'SHED TANK 500 L', x: 76.4, y: -14, small: true, lift: WALL_H + 0.62 },
+  { level: 0, text: 'TANK 500 L', x: 0, y: 98.6, small: true, lift: WALL_H + 0.62 },
   ...[['THINNAI', 21.25, 38.4], ['THINNAI', 12.1, 38.4]].map(([text, x, y]) => ({ level: 0, room: 'sitout', text, x, y, small: true })),
 ];
 
@@ -454,6 +458,10 @@ export const FARM = {
   biogas: { x: 51, y: -21, r: 3.2 }, grease: { x: -9.5, y: 36.5 }, banana: { x: -14.5, y: 40 },
   trench: { x: 2, y: -18, d: 3 }, recharge: { x: 31, y: 28, d: 3 },
   rainTank: { x: 36, y: 14, w: 6, d: 10, depth: 6.5, litres: 10000 },   // underground, on the north lawn before the recharge pit: 6' × 10' × 6'-6" inside ≈ 11,000 L gross, 10,000 L usable
+  // the kinaru (open well) in the fodder plot's east end, by the sump: 8' across inside, stone-lined, about 35' deep
+  // until the water (a local well digger finds the real depth), a 3' parapet, a lockable steel mesh cover; a 1 HP pump
+  // on its parapet fills the sump, so the farm and the house draw on the well first and the borewell second
+  kinaru: { x: 64, y: 78, d: 8, wall: 1.25, depth: 35, parapet: 3, pump: [64, 83.8] },
 };
 
 // Lightning protection (IS/IEC 62305), heights in feet from the ground: air terminals, the roof conductor that joins them,
@@ -580,6 +588,8 @@ const OUTSIDE = [
   yard({ t: 'cover', x: 31, y: 28, w: 3, d: 3, round: true }),
   // the underground rain tank on the north lawn: its manhole cover, the first-flush filter drum beside it
   yard({ t: 'cover', x: 36, y: 14, w: 6, d: 10 }), yard({ t: 'rwh', x: 31.6, y: 14 }),
+  // the kinaru: its parapet, the mesh cover and the pulley frame, the pump beside it on its plinth
+  yard({ t: 'kinaru', x: 64, y: 78, d: 8, wall: 1.25, h: 3 }), yard({ t: 'pumpSet', x: 64, y: 84.6, rot: 180 }),
   // lightning protection: air terminals on the front block's roof corners and the terrace's back corners, two copper down
   // conductors on the front corners to their earth pits (LIGHTNING)
   ...LIGHTNING.terminals.map(([x, y, h]) => ({ level: 2, t: 'airTerminal', x, y, lift: h - LEVELS[2].ffl })),
@@ -764,6 +774,10 @@ export const FURNITURE = [
   // the 200 L solar water heater on the open terrace, in the back corner, below the tank that feeds it
   L2({ t: 'solarHeater', x: 2.5, y: 4.5, rot: 270 }),
   L2({ t: 'ladder', x: 25.0, y: 33.55, h: WALL_H + 1.8, rot: 180 }),
+  // the 1,500 L overhead tank on the block's roof, north of the panels, on a 1' pad (SERVICES: ASSUME.tank)
+  L2({ t: 'waterTank', x: 25.5, y: 40, r: 1.95, h: 4.6, lift: WALL_H + 0.6 }),
+  // the 500 L tanks on the feed store (troughs and shed taps) and on the worker's home
+  L0({ t: 'waterTank', x: 80, y: -14, r: 1.4, h: 3.6, lift: WALL_H + 0.6 }), L0({ t: 'waterTank', x: 0, y: 101, r: 1.4, h: 3.6, lift: WALL_H + 0.6 }),
   // about 5 kW of panels on the stair room and service room's roof: three rows tilted south, the tank north of them
   ...[0.8, 9.3, 17.8].map(x => L2({ t: 'solarRow', x, y: 40, len: 11, rot: 270, lift: WALL_H + 0.6 })),
   // a 3'-6" steel railing round the block's roof (a solid wall would shade the panels), a gap where the ladder arrives

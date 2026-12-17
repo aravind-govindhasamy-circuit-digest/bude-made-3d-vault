@@ -757,6 +757,12 @@ const F = {
     const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
     for (let x = -len / 2 + 1.2; x < len / 2 - 0.8; x += 2.4) add(g, ico, M.leaf, x, 1.5, 0).scale.set(0.95, 0.8, Math.min(1.1, d / 2.6));
   },
+  // One plastic water tank on a 1' pad (an overhead tank on a roof): the body and its lid.
+  waterTank(g, { r = 1.7, h = 4.6, stand = 1 }) {
+    box(g, r * 2 + 0.4, stand, r * 2 + 0.4, 0, 0, 0, M.wallSide);
+    cyl(g, r, r, h, 0, stand, 0, M.tank, 28);
+    cyl(g, r * 0.32, r * 0.34, 0.35, 0, stand + h, 0, M.tank, 18);
+  },
   // Two 2,000 L tanks on an RCC stand, `leg` feet high.
   tankStand(g, { leg = 4 }) {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.75, leg, 0.75, sx * 4.6, 0, sz * 2.3, M.wallSide);
@@ -836,6 +842,18 @@ const F = {
   rwh(g) {                                              // rain-water filter drum on the downpipe
     cyl(g, 1.1, 1.1, 2.4, 0, 0, 0, M.tank, 24);
     cyl(g, 0.16, 0.16, 3.4, 0.7, 0, 0.7, M.metal, 10);
+  },
+  kinaru(g, { d = 8, wall = 1.25, h = 3 }) {           // open well: a stone parapet ring, dark water inside, a lockable steel mesh cover, a pulley frame
+    const R = d / 2 + wall / 2, n = 20, seg = 2 * Math.PI * R / n + 0.1;
+    for (let i = 0; i < n; i++) {
+      const a = (i + 0.5) / n * 2 * Math.PI;
+      box(g, seg, h, wall, Math.cos(a) * R, 0, Math.sin(a) * R, M.stone, -a + Math.PI / 2);
+    }
+    cyl(g, d / 2, d / 2, 0.02, 0, -1.2, 0, M.water, 28).castShadow = false;
+    for (let x = -d / 2 + 0.5; x < d / 2; x += 0.75) box(g, 0.06, 0.06, 2 * Math.sqrt(Math.max(0, (d / 2) ** 2 - x * x)), x, h, 0, M.metal);
+    box(g, d + 0.2, 0.08, 0.1, 0, h, 0, M.metal);
+    for (const s of [-1, 1]) box(g, 0.25, 4.5, 0.25, s * (R + 0.1), h, 0, M.metal);
+    box(g, 2 * R + 0.5, 0.2, 0.2, 0, h + 4.5, 0, M.metal); cyl(g, 0.4, 0.4, 0.15, 0, h + 4.0, 0, M.metal, 14);
   },
   pond(g, { w = 10, d = 6 }) {                          // lotus pond: stone kerb, dark water, pads and buds
     for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.8, 0.8], [0, d / 2, w + 0.8, 0.8], [-w / 2, 0, 0.8, d], [w / 2, 0, 0.8, d]]) box(g, sx, 0.7, sz, x, 0, z, M.granite);
@@ -1729,7 +1747,7 @@ class Viewer {
       if (n.kind === 'heater') eq(lv(n.h), new THREE.CylinderGeometry(0.8, 0.8, 6, 14).rotateX(Math.PI / 2).translate(0, 0.8, 0), [n.x, n.y, n.h], 0xe02020);
       if (n.kind === 'pump') eq(lv(n.h), new THREE.BoxGeometry(1.2, 0.9, 0.8).translate(0, 0.45, 0), [n.x, n.y, n.h], SV.SYS[n.sys].color);
       if (['sump', 'septic'].includes(n.kind)) eq(0, new THREE.BoxGeometry(n.w || 4, 3, n.d || 4).translate(0, -1.5, 0), [n.x, n.y, 0.01], n.kind === 'sump' ? 0x0b2f7a : 0x6b3a1e);
-      if (['soak', 'recharge', 'bore', 'pit', 'grease', 'filter', 'greyTank'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
+      if (['soak', 'recharge', 'bore', 'well', 'pit', 'grease', 'filter', 'greyTank'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
       if (n.kind === 'treat') for (const [dx, c] of [[-1.3, 0x1f4e9e], [0, 0x2e6fd0], [1.3, 0x9aa7b8]]) eq(0, new THREE.CylinderGeometry(0.5, 0.5, 4.2, 14).translate(0, 2.1, 0), [n.x + dx, n.y + 1.0, n.h], c);
       if (n.kind === 'pv') eq(lv(n.h), new THREE.BoxGeometry(13.2, 0.15, 8).translate(0, 0.1, 0), [n.x, n.y, n.h], 0x1d2a44);
       if (n.kind === 'dish') eq(lv(n.h), new THREE.SphereGeometry(0.9, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2.4).rotateZ(-Math.PI / 2), [n.x, n.y, n.h], 0xcccccc);
@@ -2382,7 +2400,7 @@ class Viewer {
     }
     for (const t of P.TAGS.filter(t => t.level === L.id)) {
       const m = textMesh([{ text: t.text, size: /^(UP|DN|MAIN GATE|GATE)/.test(t.text) ? 0.9 : t.small ? 0.55 : 0.62, color: '#222' }]);
-      m.position.set(wx(t.x), t.ground ? 0.06 : L.ffl + 0.05, wz(t.y));
+      m.position.set(wx(t.x), t.ground ? 0.06 : L.ffl + (t.lift ?? 0) + 0.05, wz(t.y));
       L.labels.add(m);
     }
   }

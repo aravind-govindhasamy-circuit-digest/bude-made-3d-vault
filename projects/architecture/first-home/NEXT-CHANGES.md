@@ -1,5 +1,24 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 7: the wiring extras, the tanks and a kinaru (Dec 17, built)
+
+The asks: build all seven round-6 suggestions; show where the water tanks are; add a kinaru (open well).
+
+- **Sanctioned load:** planned for about 18 kW three-phase (the evening peak is now about 17.7 kW with the kinaru pump;
+  the two well pumps never run together). Applying to TNEB is the owner's own step, through a licensed contractor.
+- **Geyser timers** on both geysers; **surge-protected strips** at both desks and the AV console; **an energy monitor**
+  (an ESP32 with five clamps: R, Y, B, solar, battery) in the DB; **an outdoor Wi-Fi bridge** from the house roof to
+  the feed store; **three spare conduits** from the DB to the ground floor, the first floor and the terrace; **motion
+  lights** in the kitchen yard, the laundry court, the drive and the car shed; **LED strips** under the kitchen wall units.
+- **Tanks drawn and labelled in the 3D model:** the 1,500 L house tank on the front block's roof beside the panels
+  (before, it showed only in the services view), the 500 L tanks on the feed store and the worker's home. The 10,000 L
+  sump by the gate, the borewell in the north-east corner and the 10,000 L rain tank under the north lawn were already there.
+- **Kinaru** in the fodder plot's east end by the sump: 8' across inside, stone-lined, about 35' deep until the water,
+  a 3' parapet, a lockable mesh cover and a pulley frame; a 1 HP pump fills the sump first, the borewell second.
+  FARM-PLAN.md section 5. check-plan holds it 15 m from every pit and animal shed.
+- **Cost:** all in ₹144.8–208 lakh (₹159.3–228.8 lakh with 10%), up ₹2.7–5.3 lakh: the kinaru and its pump ₹2.25–4.4 L,
+  the extras about ₹0.5–1.0 L. Every figure is my estimate; the well's depth is the big unknown.
+
 ## Round 6: wiring, room by room (Dec 16, built)
 
 The ask: the wiring, the sockets and every electrical point, extra sockets where daily use needs them, and suggestions.
@@ -12,7 +31,7 @@ three phases balanced, the heights from the floor. Two bedroom-2 sockets were on
 All in ₹142.1–202.7 lakh (₹156.3–223 lakh with 10%). The evening peak is about 16.9 kW, so the TNEB application wants
 about 18 kW, not 12 kW (my estimate; the licensed contractor works the real figure).
 
-Suggestions, not built, best first:
+Suggestions, best first (all seven built in round 7):
 
 1. **Apply for the higher load now.** Raising it later means a new application and maybe a bigger service cable.
 2. **Timers on the two geysers** (a smart switch or an ESP32 relay): on for 30 minutes before the bath, off when away.
