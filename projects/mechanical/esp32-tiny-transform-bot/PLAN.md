@@ -17,6 +17,13 @@ changes.
 This is an original design. It doesn't copy any maker's product, parts or
 branding.
 
+**Update Dec 18:** Aravind sent 7 screenshots of the short. What they show is
+written up in [ref/README.md](ref/README.md): a palm-sized two-wheel bot, OLED
+eyes in a white octagon face, big wheels driven through an internal ring gear,
+orange roll-cage bars, USB-C board on top. No transform shows in those frames.
+The plan below keeps my C3 + OLED version and adds an
+[S3-BOX version](#s3-box-version-dec-18) after it.
+
 ## What it is
 
 A desk buddy about the size of a toy car, much smaller than the mini
@@ -158,3 +165,148 @@ Your Dec 16 rule says no more 3D prints or STL exports, so this plan has
    sweep on the bench.
 3. Drive on the bench with the wheels off the table, then on the floor.
 4. Run time is unknown; time a full charge on the first build.
+
+
+---
+
+## S3-BOX version (Dec 18)
+
+Aravind's ask: use the **ESP32-S3-BOX-3** he already has instead of a
+C3 SuperMini + OLED. The C3 version above stays as it is. This section is
+plan only too: no CAD, no STLs, no firmware.
+
+### What changes
+
+- **Face:** the BOX-3's own 2.4 in 320 x 240 touch screen is the face. Big,
+  colour eyes, much richer than a 0.96 in OLED. It stands upright at the front,
+  where the reference has its white octagon frame.
+- **Brain:** the BOX-3 (ESP32-S3, 16 MB flash, 16 MB PSRAM) on its **plain
+  DOCK**, because only the DOCK has the Pmod pin headers. Same as the
+  [BOX tank](../esp32-s3-box-battle-tank/PLAN.md).
+- **Transform:** with a BOX face, a servo head-lift isn't practical (the BOX +
+  DOCK is far heavier and bigger than an OLED). The plan uses a **screen
+  transform** instead: robot mode shows eyes and idles like a desk pet; car
+  mode swaps the screen to a dashboard (speed, battery, headlight graphic) and
+  unlocks full speed. No moving parts. If the video turns out to have a real
+  mechanism, we can revisit.
+
+### Size: it gets bigger
+
+The BOX-3 is about **61 x 66 x 16.6 mm** (Espressif's spec image, the same
+number the BOX tank uses). The DOCK under it is about 71 x 57 x 32 mm, which is
+**my estimate** scaled from Espressif's drawing, not measured.
+
+Rough bot size with the BOX on its DOCK at the front, two N20s, 34 mm wheels and
+a 1S battery behind:
+
+- **About 95 mm wide** over the wheels (body about 72 mm to clear the DOCK)
+- **About 75 mm long**
+- **About 80 mm tall** (the BOX stands on the DOCK)
+
+That's about the size of the mini tank (97 x 86 x 55 mm), so **not "much
+small"** any more. The C3 + OLED version stays the small one (about 60 x 60 x
+32 mm). All sizes are estimates until the parts are measured.
+
+### DOCK pins
+
+Free DOCK pins (from the BOX tank's pin study of the esp-box-3 BSP): 9, 10,
+11, 12, 13, 14, 21, 38, 39, 42, and 40/41 if the DOCK's I2C isn't needed.
+Never 19/20 (USB) or 43/44 (serial).
+
+| DOCK GPIO | Header | Goes to | Notes |
+|---|---|---|---|
+| 11 | PMOD2 | DRV8833 **AIN1** | Left motor |
+| 12 | PMOD2 | DRV8833 **AIN2** | Left motor |
+| 13 | PMOD2 | DRV8833 **BIN1** | Right motor |
+| 14 | PMOD2 | DRV8833 **BIN2** | Right motor |
+| 9 | PMOD2 | Battery sense, middle of 100k / 100k from BAT to GND | GPIO 9 is on ADC1, which works with Wi-Fi on |
+| 21 | PMOD1 | Spare: 1 to 2 WS2812B headlights, later | |
+| 3V3 | either | DRV8833 EEP/SLP pin (if the module has one) | |
+| GND | either | DRV8833 GND, battery GND | One common ground |
+
+All four motor wires sit on one header (PMOD2), so one short harness does it.
+The BOX's own GPIOs (screen, audio, touch, IMU, buttons) are inside and not
+touched.
+
+### Power
+
+| Option | Parts | Good | Bad |
+|---|---|---|---|
+| **A: small LiPo (my pick)** | 1S LiPo about 1000 to 1200 mAh (about 50 x 34 x 10 mm), TP4056 USB-C with protection, 5 V boost (MT3608 class, set to 5.0 V) into the DOCK's USB-C, DRV8833 straight on the cell | Fits in the body, charges by USB-C, firmware can read the battery | More parts; boost must handle the BOX's current plus Wi-Fi peaks |
+| B: power bank | Your bank's USB-A to the DOCK USB-C (5 V only), DRV8833 on the same 5 V | No charger, no boost, parts you have | Your banks are about 148 x 74 mm and up: bigger than the whole bot. Only a very small bank would fit |
+
+The BOX + Wi-Fi current hasn't been measured; run time on option A is unknown
+until the first build (estimate: under an hour on 1000 mAh, not measured).
+The DOCK's USB-C is **5 V input only**, so never feed the battery voltage
+into it directly.
+
+### What the BOX's extras add
+
+- **Speaker:** beeps, engine sounds in car mode, little voices in robot mode.
+  Short WAV clips from flash through I2S (amp enable on GPIO 46).
+- **Two mics:** voice commands with Espressif's ESP_SR (wake word, then
+  English commands like "go forward", "turn left", "stop", "car mode", "robot
+  mode"). Offline, on the BOX. This is the riskiest part on Arduino because the
+  BOX-3's audio chips need setting up; the BOX tank plan notes the same and
+  suggests ESP-IDF with the esp-box-3 BSP if Arduino gets painful.
+- **Touch screen:** tap the face to "pet" it (happy eyes); tap to switch modes
+  without the phone.
+- **IMU:** picked up = surprised face and motors stop; tipped over = motors
+  stop.
+- **Phone page:** same Wi-Fi page as the other projects (joystick, mode
+  button, moods), plus a "say" box later.
+
+### Parts (S3-BOX version)
+
+| Part | Qty | ₹ (est) | Notes |
+|---|---|---|---|
+| ESP32-S3-BOX-3 + DOCK | 1 | have | Yours. If the BOX tank keeps it, a second kit is needed (price not checked) |
+| N20 6 V 300 RPM gear motor | 2 | 300 to 512* | |
+| N20 wheels, 34 mm or larger | 1 pair | 60 to 120 | Bigger wheels look closer to the reference |
+| DRV8833 module | 1 | 80 to 150 | |
+| 1S LiPo 1000 to 1200 mAh | 1 | 250 to 400 | Option A |
+| TP4056 USB-C with DW01 protection | 1 | 25 to 45 | Option A |
+| 5 V boost, set to 5.0 V | 1 | 43* to 100 | Option A |
+| USB-C plug pigtail or short cable for the DOCK | 1 | 50 to 100 | Boost to DOCK |
+| Slide switch, 100k x2, wire, heat-shrink | | 60 | |
+| Skid or mini ball caster | 1 | 0 to 60 | The reference seems to use skids |
+| Body | 1 | open | Same question as the C3 version |
+| **Total** | | **about ₹870 to 1,550** | Estimate, BOX + DOCK and body not counted |
+
+### Wiring overview (S3-BOX version)
+
+```
+ LiPo + --- TP4056 B+     TP4056 OUT+ --- switch ---+--- BAT (3.0 to 4.2 V)
+ LiPo - --- TP4056 B-     TP4056 OUT- --------------+--- GND (common)
+
+ BAT --- DRV8833 VCC/VM           BAT --- boost IN, boost OUT 5.0 V --- DOCK USB-C (5 V in)
+ DOCK GPIO11 --- DRV8833 AIN1     AOUT1/AOUT2 --- left motor
+ DOCK GPIO12 --- DRV8833 AIN2
+ DOCK GPIO13 --- DRV8833 BIN1     BOUT1/BOUT2 --- right motor
+ DOCK GPIO14 --- DRV8833 BIN2
+ BAT --- 100k ---+--- 100k --- GND
+                 +--- DOCK GPIO9 (battery sense)
+ DOCK GND --- common GND
+```
+
+Flash the BOX over its own USB-C with the bot's switch OFF, so the boost and
+the computer don't both feed 5 V.
+
+### S3-BOX vs C3 + OLED for this bot (honest)
+
+| | S3-BOX-3 | C3 SuperMini + OLED |
+|---|---|---|
+| Size | About 95 x 75 x 80 mm, same class as the mini tank | About 60 x 60 x 32 mm, palm-sized like the reference |
+| Face | 2.4 in colour touch screen, big expressive eyes | 0.96 in mono OLED, like the reference |
+| Sound and voice | Speaker + 2 mics: sounds and offline voice commands | Buzzer beeps only |
+| Sensors | Touch, IMU (pick-up / tip-over) built in | None unless added |
+| Cost | ₹870 to 1,550 if you reuse your BOX (est) | ₹1,300 to 2,100 all in (est) |
+| Power | Needs about 5 V for the BOX, bigger battery, shorter run time (not measured) | Small 300 mAh cell is enough |
+| Weight and speed | Heavier, so slower on N20s | Light and quick |
+| Firmware effort | More: LCD, audio chips, voice; Arduino audio setup on BOX-3 is hard | Less: mostly reuses the mini tank code |
+| Transform | Screen-only (robot face vs car dashboard) | Real head-lift with a micro servo |
+| Parts you have | BOX-3 + DOCK already | All new, cheap |
+
+**My take:** the S3-BOX version is the more fun desk pet (colour face, voice,
+touch, sounds) and uses a board you already own, but it gives up the "much
+small" size. The C3 version is the one that matches the reference's size.
