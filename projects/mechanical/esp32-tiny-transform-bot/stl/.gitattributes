@@ -1,0 +1,4 @@
+# These STLs are small (about 5 MB together), so they are stored as normal Git
+# files instead of Git LFS. That way GitHub's site hosting serves the real
+# files and anyone can download them straight from GitHub.
+*.stl -filter -diff -merge binary

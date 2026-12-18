@@ -310,3 +310,96 @@ the computer don't both feed 5 V.
 **My take:** the S3-BOX version is the more fun desk pet (colour face, voice,
 touch, sounds) and uses a board you already own, but it gives up the "much
 small" size. The C3 version is the one that matches the reference's size.
+
+## S3-BOX version: printed base (Dec 18, later)
+
+Aravind's ask: "Need to make that do the parts 3d prints and parts components
+needed... bottom of the parts also 3d print top will be box." So the bottom is
+printed and the BOX-3 on its DOCK is the top. This replaces "plan only, no CAD"
+above for the S3-BOX version (the text above is kept as it was). Parts list:
+[PARTS.md](PARTS.md). CAD: [cad/box_bot.scad](cad/box_bot.scad), STLs in
+[stl/](stl/), pictures in [renders/](renders/).
+
+![Assembly, front](renders/box_bot_assembly.png)
+
+### What I changed from the reference (the "better idea" part)
+
+- **Direct drive, no ring gear.** The reference drives each wheel through a
+  pinion and an internal ring gear. That needs a precise print and adds
+  friction. Here the N20 shaft goes straight into a printed spoked wheel
+  (D-shaped bore). Simpler, quieter, nothing to wear out.
+- **O-ring tyres.** Each wheel has two grooves for 36 x 3 mm NBR O-rings: good
+  grip, cheap, no TPU needed. A TPU tyre STL is there if you'd rather print one.
+- **Skids, not a caster.** A front skid carries the weight under the DOCK; a
+  rear skid sits 1.5 mm off the floor and only stops it tipping back. No caster
+  to snag on carpet edges.
+- **Strap, not a fitted pocket.** The DOCK's exact shape isn't measured, so it
+  sits in an open well (75 x 61 mm, 2 mm clearance each side on my estimate)
+  and a 20 mm Velcro strap through two pairs of ears holds it down. Any small
+  size error doesn't stop it fitting.
+- **Orange cage bars.** Two printed bars over the rear bay, like the
+  reference's orange frame. They also hold the lid and work as a handle.
+
+### Layout (side view, screen faces forward)
+
+```
+           BOX-3 screen
+          +-----------+
+          |  BOX-3    |
+          +-----------+        cage bars
+          |   DOCK    |     ___________
+  front   |  (strap)  |    |  battery  |  lid      rear
+  ========+===========+====+===========+=====  <- body top
+  skid    |  well     | div| N20 + caps |  TP4056 USB-C -> back wall
+          |           |    | DRV8833, boost on the floor
+  --------+-----------+----+--(wheel)--+------- floor
+```
+
+- **Rear bay** (behind the DOCK): the two N20s back to back on one axle line,
+  held by printed caps on pedestals. The battery (103450 class, up to
+  11 x 37 x 52 mm) rests on ledges above the motors. The DRV8833 and the 5 V
+  boost sit flat on the floor under the motors, on foam tape.
+- **TP4056** sits on the floor against the rear wall, its USB-C through a window
+  in the back so you charge without opening it. The slide switch goes in a slot
+  next to it.
+- **Wheels** are at the rear bay, the DOCK's weight sits forward on the front
+  skid, so the bot sits on 3 points.
+- **Cables** to the DOCK go through a notch in the divider: the 4 motor wires +
+  battery sense into PMOD2, and the boost's USB-C plug into the DOCK.
+
+### Size (from the CAD)
+
+About **108 mm long x 103 mm wide over the wheels x 78 mm tall** with the BOX on
+the DOCK. The height uses my DOCK estimate (about 32 mm docked depth, about
+70 mm docked height); the base itself is 41 mm tall at the rear bay. That's a
+bit bigger than the 95 x 75 x 80 estimate above, mostly because the battery
+sits behind the DOCK instead of under it.
+
+### What changed in parts
+
+- Battery is now **103450 class (about 1,800 to 2,000 mAh)**, not 1,000 to
+  1,200 mAh: it fits the bay and gives more run time (still not measured).
+- Wheels are **printed**, not bought N20 wheels.
+- **Skids** (printed) instead of a ball caster.
+- Pins and wiring are **the same** as the table and diagram above: GPIO 11/12
+  left motor, 13/14 right motor, 9 battery sense, 21 spare.
+
+### Build order
+
+1. Print **one motor cap** first and check an N20 gearbox fits under it.
+2. Print **one wheel** and push it on the shaft. If loose, a drop of glue; if
+   too tight, drill the bore with a 3 mm bit.
+3. Print the **hull at 10% infill** as a fit test with the DOCK. If the DOCK is
+   bigger than my estimate, change `dock_w` / `dock_d` at the top of
+   `cad/box_bot.scad` and run `cad/export.sh`.
+4. Print the rest at normal settings, wire as above, flash, test.
+
+### Guesses to check
+
+- DOCK footprint (71 x 57 mm) and height: scaled from Espressif's drawing, not
+  measured. Also where the DOCK's USB-C and Pmod headers sit: the well is open
+  at the top so cables can come up, but the plug may need room I didn't plan.
+- N20 shaft length (about 10 mm assumed) and gearbox size (12 x 10 mm).
+- Battery size: 103450 cells vary by a mm or two.
+- O-ring fit: 36 x 3 assumed on a 40 mm rim with 1.6 mm grooves.
+- Nothing has been printed or test-fitted.

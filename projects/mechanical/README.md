@@ -13,7 +13,7 @@ CAD engineering, robotics mechanisms, kinematic linkages, and high-precision ass
 - **[ESP32 Mini Battle Tank](esp32-mini-tank/)**: tracked desk tank with an ESP32-C3 brain, phone joystick over Wi-Fi and IR battle mode. OpenSCAD parts, STLs and firmware; not yet built or tested.
 - **[ESP32-S3-BOX Battle Tank](esp32-s3-box-battle-tank/)**: bigger two-track battle tank with the ESP32-S3-BOX-3 as brain, screen and speaker. Plan, milestone 1 drive firmware (compiles, not yet run on hardware), 3D models with every screw hole labelled, parts with buy links and a fresher build guide (not printed yet).
 - **[ESP32 Mini Monster Tank](esp32-mini-monster-tank/)**: 190 mm RC tank on 2S 18650 cells with an ESP32-C3 brain, phone control and a turret that spins endlessly (motor in the hull, no slip ring). Plan only.
-- **[ESP32 Tiny Transform Bot](esp32-tiny-transform-bot/)**: palm-sized desk robot (about 60 x 60 x 32 mm) that turns into a two-wheel RC car; ESP32-C3 brain, OLED eyes, micro servo head, phone control. Also an S3-BOX-3 version (colour face, voice, bigger). Plan only.
+- **[ESP32 Tiny Transform Bot](esp32-tiny-transform-bot/)**: palm-sized desk robot (about 60 x 60 x 32 mm) that turns into a two-wheel RC car; ESP32-C3 brain, OLED eyes, micro servo head, phone control. Also an S3-BOX-3 version (colour face, voice, bigger) with a printed base: STLs + parts checklist, not printed yet.
 - **Robotic Servo Joint (M3 Tap)**: High-torque bracket mount with reinforced gussets.
 - **Cycloidal Gearbox**: Compact zero-backlash speed reducer for robotic articulation.
 - **Linear Rail Carriage**: Belt-driven MGN12H sliding block mount.
