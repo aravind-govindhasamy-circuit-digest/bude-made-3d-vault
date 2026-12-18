@@ -226,8 +226,9 @@ older [wiring.svg](wiring.svg) are kept as they were.
 
 On each L298N, the same as option B: **5V-EN jumper on**, **"+5V" terminal
 empty**, **ENA and ENB jumpers off**. Logic pins (10/11/12 left, 13/14/21
-right), motors (front on OUT1/OUT2, rear on OUT3/OUT4), RC522 and IR pins are
-all the same as option B.
+right), motors (front on OUT1/OUT2, rear on OUT3/OUT4) and IR pins are all the
+same as option B. The option C picture leaves the RC522 out (Dec 18); the
+firmware runs fine without it and just prints "no reader found" at boot.
 
 **If 9 V drops out.** Many banks switch every port back to 5 V when two things
 are plugged in at once. If the trigger board's LED or the tank's speed shows
