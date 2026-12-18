@@ -54,4 +54,10 @@
     <priority>0.8</priority>
     <image:image><image:loc>https://SITE-URL.example/projects/architecture/salem-dharmapuri-farm-5acres/assets/images/salem-farm-iso.png</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://SITE-URL.example/projects/mechanical/viewer/?project=esp32-s3-box-battle-tank</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
