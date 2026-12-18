@@ -37,6 +37,7 @@ All 12 STL files in `stl/` are valid binary STLs resting flat at `Z = 0` (except
 - **[cad/box_tank.scad](cad/box_tank.scad)** — Parametric OpenSCAD source
 - **[firmware/box_tank/](firmware/box_tank/)** — Milestone 1 drive firmware (compiles, pending hardware test)
 - **[CHASSIS-4WD.md](CHASSIS-4WD.md)** — Second option (Dec 18): the office 4WD acrylic chassis with 4 TT motors, 2 x TB6612 and an RFID-RC522, no printing
+- **[wiring-4wd-l298n.svg](wiring-4wd-l298n.svg)** — Wiring picture for the 4WD chassis with your 2 L298Ns and the XL6009 boost
 - **[firmware/box_tank_4wd/](firmware/box_tank_4wd/)** — Drive + RC522 firmware for the 4WD chassis (not compiled yet, not run on hardware)
 
 ## 🖥️ CAD Renders

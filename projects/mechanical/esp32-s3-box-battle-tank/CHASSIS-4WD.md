@@ -113,6 +113,12 @@ get about 3 V. A small XL6009 boost module raises the bank's 5 V to about 8 V
 first, so the motors get about 6 V, the top of what TT motors are usually
 rated for. Everything above (the TB6612 way) still stands; pick one.
 
+**Wiring picture for option B:** [wiring-4wd-l298n.svg](wiring-4wd-l298n.svg)
+(power bank, switch, XL6009, both L298Ns, the 4 motors, RC522 and the optional
+IR parts). The older [wiring.svg](wiring.svg) is the printed tank with one TB6612.
+
+![4WD wiring with L298N and XL6009](wiring-4wd-l298n.svg)
+
 | | TB6612 (option A) | L298N + XL6009 (option B) |
 |---|---|---|
 | To buy | 2 x TB6612, about ₹262 | 1 x XL6009, ₹79 |
