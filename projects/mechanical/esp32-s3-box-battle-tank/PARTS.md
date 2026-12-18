@@ -36,6 +36,21 @@ WS2812B lamps**: this variant has no pin left for them.
 Rough total for the variant: about **₹450** plus shipping (2 drivers ₹262,
 jumpers ₹164, capacitors about ₹22). My sum from the Dec 17 prices, not a quote.
 
+### Option B: your 2 L298N boards instead of TB6612s (added Dec 18)
+
+Details in [CHASSIS-4WD.md](CHASSIS-4WD.md), "Option B". With this you skip the 2 TB6612s.
+
+- [x] **L298N motor driver x 2** (yours)
+- [ ] **XL6009 step-up (boost) module x 1**:
+      [Tomson Electronics](https://www.tomsonelectronics.com/products/xl-6009-dc-dc-step-up-converter),
+      ₹79 incl. tax, 155 in stock on their website on Dec 18. That's the website's
+      stock, so call the shop before you go.
+- [ ] **A way to set it to 8 V**: a basic digital multimeter, or ask the shop to set it for you
+- [ ] Capacitors, jumpers, switch and cables as in the list above
+
+Rough total for option B: about **₹265** (XL6009 ₹79, jumpers ₹164, capacitors
+about ₹22), plus a multimeter if you buy one. My sum, not a quote.
+
 ---
 
 The rest of this file is the printed two-track tank (unchanged).

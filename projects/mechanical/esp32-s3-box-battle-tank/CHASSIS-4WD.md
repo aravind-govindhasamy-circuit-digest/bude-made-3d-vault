@@ -17,6 +17,7 @@ printed two-track version (N20 motors, `cad/`, `stl/`, BUILD.md, PARTS.md
 | RFID-RC522 reader | Office | 3.3 V only. 8-pin header: SDA, SCK, MOSI, MISO, IRQ, GND, RST, 3.3V |
 | ESP32-S3-BOX-3 + DOCK, Mi power bank, ESP32-P4 camera | Yours | Same as the printed tank |
 | TB6612FNG x 2 | Buy (one more than the printed tank) | Your choice over the L298N: the L298N loses about 2 V, which leaves too little from a 5 V bank |
+| L298N x 2 (red boards) | Yours, on hand | Option B below: use these instead of buying TB6612s, with an XL6009 boost module in front of them |
 
 ## How it drives
 
@@ -103,6 +104,82 @@ Power off (motor switch off, bank unplugged) while you wire.
 
 **Before power on:** check nothing touches GPIO 19, 20, 43 or 44, and that VM
 goes to the bank's 5 V and never to the DOCK's 3V3.
+
+## Option B: your 2 L298N boards + an XL6009 boost (added Dec 18)
+
+Uses the two L298N boards you already have instead of buying TB6612s. The
+L298N loses about 2 V inside, so on the bank's plain 5 V the motors would only
+get about 3 V. A small XL6009 boost module raises the bank's 5 V to about 8 V
+first, so the motors get about 6 V, the top of what TT motors are usually
+rated for. Everything above (the TB6612 way) still stands; pick one.
+
+| | TB6612 (option A) | L298N + XL6009 (option B) |
+|---|---|---|
+| To buy | 2 x TB6612, about ₹262 | 1 x XL6009, ₹79 |
+| Setting up | None | Set the XL6009 to 8 V **before** wiring the motors (needs a multimeter) |
+| Heat and weight | Small, cool | Bigger boards with heatsinks, they get warm |
+| Speed on the bank | Motors get about 4.5 V | Motors get about 6 V, so a bit faster |
+
+### Power for option B
+
+1. Bank USB-A port 1 to the DOCK USB-C, as before (the BOX stays on plain 5 V).
+2. Bank USB-A port 2 to the cut USB cable: red through the SS12D00 switch to
+   XL6009 **IN+**, black to **IN-**.
+3. **Set the XL6009 output to 8 V before anything else is connected to it.**
+   A new module can come set to anything up to its 35 V maximum. Turn the
+   little brass screw on its blue trimmer while a multimeter reads OUT+ and
+   OUT-. You don't have a meter, so either buy a basic digital multimeter or
+   ask the shop to set it to 8 V for you. If the tank is too slow, 9 V is the
+   most I'd go; that pushes the TT motors past their usual 6 V.
+4. XL6009 **OUT+** to the **12V** (VMS) terminal on both L298N boards, **OUT-**
+   to **GND** on both.
+5. One 1000 uF capacitor across 12V and GND on each L298N, stripe to GND
+   (the boards' own 220 uF capacitors stay).
+6. A jumper from a DOCK GND pin to an L298N GND, so everything shares ground.
+
+On each L298N:
+- **Keep the 5V-EN jumper on** (the small jumper next to the 3-pin power
+  terminal). With 8 to 9 V coming in, the board's own regulator then makes
+  the 5 V the L298N chip needs.
+- **Leave the "+5V" terminal empty.** Never connect it to the DOCK or the bank.
+- **Pull off the ENA and ENB jumpers** (if fitted), so the BOX controls speed.
+
+### Logic for option B (same 6 GPIOs)
+
+| DOCK GPIO | Left L298N | Right L298N |
+|---|---|---|
+| 10 | ENA and ENB (joined) | |
+| 11 | IN1 and IN3 (joined) | |
+| 12 | IN2 and IN4 (joined) | |
+| 13 | | ENA and ENB (joined) |
+| 14 | | IN1 and IN3 (joined) |
+| 21 | | IN2 and IN4 (joined) |
+
+Motors: front motor of each side on **OUT1/OUT2**, rear motor on **OUT3/OUT4**.
+The RC522 and IR pins don't change.
+
+The BOX's 3.3 V signals are enough for the L298N's inputs: the L298 datasheet
+counts anything from 2.3 V up as high.
+
+### Firmware for option B
+
+In `firmware/box_tank_4wd/box_tank_4wd.ino`, change
+`#define MOTOR_DRIVER_L298N 0` to `1`. That:
+- drops the motor PWM to 1 kHz, because the L298N is too slow for 20 kHz
+  (you'll hear a faint whine while driving),
+- raises the starting duty to 450 (a guess, tune it on the bench),
+- brakes properly on stop. The L298N only brakes with EN held high; with EN
+  low the wheels just coast.
+
+### Current, roughly (my estimates, not measured)
+
+Boosting 5 V to 8 V costs extra current from the bank: every 1 A the motors
+take is close to 2 A out of the bank's USB port. Four TT motors cruising take
+very roughly 1 A together, so about 2 A from the bank. When they start or push
+against something, each can briefly want more than 1 A, which is more than
+the XL6009 (4 A peak, 2.5 to 3 A steady on Tomson's page) or the bank port can
+give. The firmware's soft start helps. If the BOX restarts or the bank cuts
+out when you drive, lower the XL6009 to 7 V or keep the speed slider lower.
 
 ## Where things sit (no printing needed)
 

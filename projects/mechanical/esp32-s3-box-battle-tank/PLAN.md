@@ -286,4 +286,6 @@ Still open:
 - **Pins:** the same 6 motor GPIOs (each now drives two TB6612 inputs), RC522 on
   9/40/41/42, IR on 38/39. The WS2812B lamps and the GPIO 42 servo idea are dropped
   for this variant, as all 12 free pins are used.
+- **Option B (Dec 18, your ask):** your 2 L298N boards fed about 8 V from an XL6009 boost module (₹79, Tomson
+  Electronics) instead of buying TB6612s. Same 6 pins; set `MOTOR_DRIVER_L298N` to 1 in the firmware.
 - Details: [CHASSIS-4WD.md](CHASSIS-4WD.md). Still open: what an RFID card does in the game.

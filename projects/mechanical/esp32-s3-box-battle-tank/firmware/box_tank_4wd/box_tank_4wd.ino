@@ -43,13 +43,25 @@
 #endif
 
 // ======================= settings you may want to change ===================
+// Which motor driver you wired (see CHASSIS-4WD.md):
+//   0 = 2 x TB6612FNG on the bank's 5 V (default)
+//   1 = 2 x L298N on about 8 V from an XL6009 boost module
+// Same 6 pins either way. Setting 1 drops the PWM to 1 kHz (the L298N's old
+// transistors are too slow for 20 kHz; you'll hear a faint whine), raises the
+// starting duty, and brakes by holding EN high with IN1 = IN2 = HIGH.
+#define MOTOR_DRIVER_L298N 0
+
 static const char *AP_PASSWORD = "battle123";   // 8+ characters
 
 static const uint32_t FAILSAFE_MS = 300;        // brake if the phone goes quiet
 static const bool  INVERT_LEFT  = false;        // flip if a track runs backwards
 static const bool  INVERT_RIGHT = false;
 static const bool  SWAP_SIDES   = false;        // flip if left/right are swapped
+#if MOTOR_DRIVER_L298N
+static const int   MIN_DUTY     = 450;          // of 1023: L298N + TT motors, a guess (tune on the bench)
+#else
 static const int   MIN_DUTY     = 350;          // of 1023: below this TT motors just hum on 5 V (tune on the bench)
+#endif
 static const float TURN_GAIN    = 0.7f;         // how hard sideways stick turns
 static const int   RAMP_STEP    = 25;           // duty change per 10 ms: 0 -> full in ~0.4 s (4 motors start gently)
 
@@ -67,7 +79,11 @@ static const int PIN_PWMB = 13;   // PMOD2 -> right TB6612 PWMA + PWMB (right si
 static const int PIN_BIN1 = 14;   // PMOD2 -> right TB6612 AIN1 + BIN1
 static const int PIN_BIN2 = 21;   // PMOD1 -> right TB6612 AIN2 + BIN2
 
+#if MOTOR_DRIVER_L298N
+static const uint32_t MOTOR_FREQ = 1000;        // 1 kHz: what the L298N handles well
+#else
 static const uint32_t MOTOR_FREQ = 20000;       // 20 kHz: above hearing
+#endif
 static const uint8_t  MOTOR_RES  = 10;
 static const int      MAXD       = 1023;
 
@@ -97,7 +113,9 @@ void setMotor(int pwm, int in1, int in2, int duty) {
   duty = constrain(duty, -MAXD, MAXD);
   if (duty > 0)      { digitalWrite(in1, HIGH); digitalWrite(in2, LOW);  ledcWrite(pwm, duty); }
   else if (duty < 0) { digitalWrite(in1, LOW);  digitalWrite(in2, HIGH); ledcWrite(pwm, -duty); }
-  else               { digitalWrite(in1, HIGH); digitalWrite(in2, HIGH); ledcWrite(pwm, 0); }
+  // Stop = brake. The TB6612 brakes with IN1 = IN2 = HIGH whatever PWM says; the
+  // L298N only brakes with EN high too (EN low just lets the wheels coast).
+  else               { digitalWrite(in1, HIGH); digitalWrite(in2, HIGH); ledcWrite(pwm, MOTOR_DRIVER_L298N ? MAXD : 0); }
 }
 
 void applyMotors(int l, int r) {
