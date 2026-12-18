@@ -9,6 +9,37 @@ open** didn't load at all, so check those on the live page before you order.
 Matches the model as of commit 9c7f9d0 (deck and turret sized for online
 BOX, DOCK and P4-EYE sizes with 2 mm clearance; nothing else changed).
 
+## 4WD chassis variant (Dec 18): what you need
+
+Only for the office 4WD acrylic chassis build in [CHASSIS-4WD.md](CHASSIS-4WD.md).
+The printed two-track lists further down are kept unchanged; for this variant
+the N20 motors, the M3 screw kits, the filament and everything under **Print**
+aren't needed. Prices are the Dec 17 figures from the lists below, not re-checked.
+
+On hand:
+- [x] 4WD smart car chassis: 2 acrylic plates, standoffs, 4 TT gear motors, 4 x 65 mm wheels (office)
+- [x] RFID-RC522 reader (office). Check it came with a card or key tag to test with
+- [x] ESP32-S3-BOX-3 + DOCK, Xiaomi 4i power bank, ESP32-P4 camera (yours)
+
+Buy:
+- [ ] **TB6612FNG motor driver module x 2** (one per side):
+      [Quartz](https://quartzcomponents.com/products/tb6612fng-dual-dc-motor-driver-module),
+      ₹131 each on Dec 17 (GST not stated). Backup ElectronicsComp, see Must buy below.
+- [ ] **1000 uF 16 V capacitor, 2-pack x 1** (one on each driver's VM), see Must buy below
+- [ ] **Jumper wire set, M-M + M-F + F-F x 1**, see Must buy below. The RC522 alone needs 8
+- [ ] Mini slide switch SS12D00, short USB-A to USB-C cable, an old USB-A cable to cut,
+      zip ties and foam tape, see Small bits below
+
+Battle parts (later): the same TSOP, IR LED and S8050 as below. **Skip the
+WS2812B lamps**: this variant has no pin left for them.
+
+Rough total for the variant: about **₹450** plus shipping (2 drivers ₹262,
+jumpers ₹164, capacitors about ₹22). My sum from the Dec 17 prices, not a quote.
+
+---
+
+The rest of this file is the printed two-track tank (unchanged).
+
 ## Must buy
 
 - [ ] **N20 6 V 200 RPM metal gear motor x 2** (12 mm body, 3 mm D shaft 9 to 10 mm long):
