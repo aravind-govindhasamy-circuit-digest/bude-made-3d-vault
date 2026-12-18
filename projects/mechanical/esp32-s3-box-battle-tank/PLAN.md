@@ -288,4 +288,7 @@ Still open:
   for this variant, as all 12 free pins are used.
 - **Option B (Dec 18, your ask):** your 2 L298N boards fed about 8 V from an XL6009 boost module (₹79, Tomson
   Electronics) instead of buying TB6612s. Same 6 pins; set `MOTOR_DRIVER_L298N` to 1 in the firmware.
+- **Option C (Dec 18, your ask):** the same 2 L298N boards on 9 V straight from your Portronics Luxcell
+  Bind 20k's built-in USB-C cable through a USB-C PD trigger board, no booster. The BOX stays on the bank's
+  USB-A port. Same 6 pins and firmware setting as option B. Picture: [wiring-4wd-l298n-pd9v.svg](wiring-4wd-l298n-pd9v.svg).
 - Details: [CHASSIS-4WD.md](CHASSIS-4WD.md). Still open: what an RFID card does in the game.

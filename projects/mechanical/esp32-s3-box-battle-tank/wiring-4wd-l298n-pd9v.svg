@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1790" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1000" height="1790" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
+<text x="30" y="46" font-size="30" text-anchor="start" font-weight="bold" fill="#111" >BOX Tank 4WD wiring: L298N, no booster (Option C)</text>
+<text x="30" y="80" font-size="20" text-anchor="start" font-weight="normal" fill="#444" >Red = power, black = ground, orange = 3V3. Same colour = same wire.</text>
+<text x="30" y="106" font-size="20" text-anchor="start" font-weight="normal" fill="#444" >Not tested on hardware. Go by the GPIO numbers printed on your DOCK.</text>
+<rect x="30" y="135" width="260" height="150" rx="10" fill="#dbe7ff" stroke="#3060c0" stroke-width="2" />
+<text x="160" y="175" font-size="26" text-anchor="middle" font-weight="bold" fill="#111" >Power bank</text>
+<text x="160" y="203" font-size="17" text-anchor="middle" font-weight="normal" fill="#333" >Portronics Luxcell Bind 20k</text>
+<rect x="262" y="225" width="40" height="26" rx="3" fill="#fff" stroke="#333" stroke-width="2" />
+<text x="250" y="244" font-size="18" text-anchor="end" font-weight="normal" fill="#111" >USB-A 5 V</text>
+<rect x="55" y="262" width="50" height="26" rx="3" fill="#555" stroke="#333" stroke-width="2" />
+<text x="100" y="322" font-size="16" text-anchor="start" font-weight="normal" fill="#111" >bank's built-in USB-C cable</text>
+<rect x="440" y="135" width="530" height="545" rx="10" fill="#f2f2f2" stroke="#333" stroke-width="2" />
+<text x="705.0" y="171" font-size="26" text-anchor="middle" font-weight="bold" fill="#111" >ESP32-S3-BOX-3 on DOCK</text>
+<rect x="426" y="222" width="40" height="34" rx="4" fill="#fff" stroke="#333" stroke-width="2" />
+<text x="476" y="246" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >USB-C (power in only)</text>
+<polyline points="302,238 426,238" fill="none" stroke="#777777" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="364" y="222" font-size="15" text-anchor="middle" font-weight="normal" fill="#555" >A-to-C cable</text>
+<text x="460" y="292" font-size="21" text-anchor="start" font-weight="bold" fill="#111" >DOCK header pins</text>
+<polyline points="460,318 510,318" fill="none" stroke="#1f9d3a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="325" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 10</text>
+<text x="625" y="325" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >Left L298N  ENA + ENB  (speed)</text>
+<polyline points="460,345 510,345" fill="none" stroke="#1f5fd6" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="352" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 11</text>
+<text x="625" y="352" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >Left L298N  IN1 + IN3</text>
+<polyline points="460,372 510,372" fill="none" stroke="#8a2be2" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="379" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 12</text>
+<text x="625" y="379" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >Left L298N  IN2 + IN4</text>
+<polyline points="460,399 510,399" fill="none" stroke="#c99700" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="406" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 13</text>
+<text x="625" y="406" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >Right L298N  ENA + ENB  (speed)</text>
+<polyline points="460,426 510,426" fill="none" stroke="#00a3a3" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="433" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 14</text>
+<text x="625" y="433" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >Right L298N  IN1 + IN3</text>
+<polyline points="460,453 510,453" fill="none" stroke="#8b4513" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="460" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 21</text>
+<text x="625" y="460" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >Right L298N  IN2 + IN4</text>
+<polyline points="460,480 510,480" fill="none" stroke="#e0479e" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="487" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 9</text>
+<text x="625" y="487" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >RC522  SDA</text>
+<polyline points="460,507 510,507" fill="none" stroke="#0099e6" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="514" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 40</text>
+<text x="625" y="514" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >RC522  SCK</text>
+<polyline points="460,534 510,534" fill="none" stroke="#6b8e23" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="541" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 41</text>
+<text x="625" y="541" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >RC522  MOSI</text>
+<polyline points="460,561 510,561" fill="none" stroke="#2c2c99" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="568" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 42</text>
+<text x="625" y="568" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >RC522  MISO</text>
+<polyline points="460,588 510,588" fill="none" stroke="#888888" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,6"/>
+<text x="522" y="595" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 38</text>
+<text x="625" y="595" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >IR LED via S8050 (optional)</text>
+<polyline points="460,615 510,615" fill="none" stroke="#888888" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,6"/>
+<text x="522" y="622" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GPIO 39</text>
+<text x="625" y="622" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >IR receiver OUT (optional)</text>
+<polyline points="460,642 510,642" fill="none" stroke="#f08c00" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="649" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >3V3</text>
+<text x="625" y="649" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >RC522 3.3V + RST</text>
+<polyline points="460,669 510,669" fill="none" stroke="#111111" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="522" y="676" font-size="20" text-anchor="start" font-weight="bold" fill="#111" >GND</text>
+<text x="625" y="676" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >common ground (see below)</text>
+<text x="460" y="711" font-size="19" text-anchor="start" font-weight="bold" fill="#d62020" >Never use GPIO 19, 20, 43, 44</text>
+<polyline points="80,288 80,350" fill="none" stroke="#555555" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="30" y="350" width="370" height="170" rx="10" fill="#2e8b57" stroke="#1b5e3a" stroke-width="2" />
+<rect x="60" y="346" width="40" height="24" rx="4" fill="#ddd" stroke="#333" stroke-width="2" />
+<text x="112" y="368" font-size="15" text-anchor="start" font-weight="bold" fill="#fff" >USB-C in</text>
+<text x="215.0" y="420" font-size="23" text-anchor="middle" font-weight="bold" fill="#fff" >USB-C PD trigger board</text>
+<text x="215.0" y="450" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >set to (or fixed at) 9 V</text>
+<text x="50" y="482" font-size="14" text-anchor="start" font-weight="normal" fill="#fff" >its jumper, switch or pads</text>
+<text x="50" y="502" font-size="14" text-anchor="start" font-weight="normal" fill="#fff" >pick 9 V (see its marks)</text>
+<rect x="270" y="490" width="110" height="30" rx="4" fill="#2a6fd6" stroke="#123" stroke-width="2" />
+<circle cx="300" cy="505" r="10" fill="#ccc" stroke="#333"/>
+<circle cx="355" cy="505" r="10" fill="#ccc" stroke="#333"/>
+<text x="300" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" >OUT+</text>
+<text x="355" y="540" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" >OUT-</text>
+<polyline points="300,520 300,560" fill="none" stroke="#d62020" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="258" y="560" width="84" height="58" rx="6" fill="#ffffff" stroke="#333" stroke-width="2" />
+<text x="300" y="586" font-size="16" text-anchor="middle" font-weight="bold" fill="#111" >switch</text>
+<text x="300" y="606" font-size="13" text-anchor="middle" font-weight="normal" fill="#555" >SS12D00</text>
+<text x="250" y="586" font-size="16" text-anchor="end" font-weight="normal" fill="#111" >red wire</text>
+<text x="250" y="606" font-size="16" text-anchor="end" font-weight="normal" fill="#111" >only</text>
+<polyline points="300,618 300,690 400,690" fill="none" stroke="#d62020" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="355,520 355,712 400,712" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="328" y="682" font-size="16" text-anchor="middle" font-weight="bold" fill="#d62020" >9 V</text>
+<rect x="30" y="640" width="215" height="170" rx="8" fill="#fffbe6" stroke="#b58900" stroke-width="2" stroke-dasharray="10,6"/>
+<text x="42" y="664" font-size="17" text-anchor="start" font-weight="bold" fill="#7a5c00" >If 9 V drops out</text>
+<text x="42" y="688" font-size="15" text-anchor="start" font-weight="normal" fill="#5a4500" >Some banks go to 5 V on</text>
+<text x="42" y="708" font-size="15" text-anchor="start" font-weight="normal" fill="#5a4500" >all ports with 2 plugs in.</text>
+<text x="42" y="728" font-size="15" text-anchor="start" font-weight="normal" fill="#5a4500" >Then: use only the cable,</text>
+<text x="42" y="748" font-size="15" text-anchor="start" font-weight="normal" fill="#5a4500" >feed the BOX from 9 V via</text>
+<text x="42" y="768" font-size="15" text-anchor="start" font-weight="normal" fill="#5a4500" >an XL4016 set to 5 V</text>
+<text x="42" y="788" font-size="15" text-anchor="start" font-weight="normal" fill="#5a4500" >(needs a meter once).</text>
+<polyline points="400,690 425,690 425,835 150,835 150,885" fill="none" stroke="#d62020" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="425,835 640,835 640,885" fill="none" stroke="#d62020" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="425" cy="835" r="6" fill="#d62020"/>
+<polyline points="400,712 410,712 410,850 230,850 230,885" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="410,850 720,850 720,885" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="410" cy="850" r="6" fill="#111111"/>
+<polyline points="905,680 905,850 720,850" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14,8"/>
+<text x="893" y="780" font-size="17" text-anchor="end" font-weight="normal" fill="#111" >DOCK GND</text>
+<text x="893" y="800" font-size="17" text-anchor="end" font-weight="normal" fill="#111" >jumper</text>
+<rect x="30" y="860" width="450" height="360" rx="10" fill="#d23a2a" stroke="#8a1f14" stroke-width="2" />
+<text x="255.0" y="1010" font-size="28" text-anchor="middle" font-weight="bold" fill="#fff" >Left L298N</text>
+<rect x="110" y="885" width="240" height="52" rx="4" fill="#2a6fd6" stroke="#123" stroke-width="2" />
+<circle cx="150" cy="911" r="14" fill="#ccc" stroke="#333"/>
+<text x="150" y="960" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >12V</text>
+<circle cx="230" cy="911" r="14" fill="#ccc" stroke="#333"/>
+<text x="230" y="960" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >GND</text>
+<circle cx="310" cy="911" r="14" fill="#ccc" stroke="#333"/>
+<text x="310" y="960" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >+5V</text>
+<text x="380" y="908" font-size="14" text-anchor="start" font-weight="normal" fill="#fff" >+5V: leave</text>
+<text x="380" y="928" font-size="15" text-anchor="start" font-weight="bold" fill="#fff" >EMPTY</text>
+<rect x="110" y="1025" width="150" height="34" rx="4" fill="#f5d000" stroke="#333" stroke-width="2" />
+<text x="185" y="1048" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" >5V-EN jumper ON</text>
+<text x="255.0" y="1100" font-size="15" text-anchor="middle" font-weight="normal" fill="#fff" >+1000uF across 12V-GND (stripe to GND)</text>
+<rect x="18" y="980" width="34" height="80" rx="4" fill="#2a6fd6" stroke="#123" stroke-width="2" />
+<text x="60" y="1010" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >OUT1</text>
+<text x="60" y="1050" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >OUT2</text>
+<rect x="458" y="980" width="34" height="80" rx="4" fill="#2a6fd6" stroke="#123" stroke-width="2" />
+<text x="450" y="1010" font-size="15" text-anchor="end" font-weight="normal" fill="#fff" >OUT3</text>
+<text x="450" y="1050" font-size="15" text-anchor="end" font-weight="normal" fill="#fff" >OUT4</text>
+<rect x="89" y="1180" width="22" height="22" fill="#222"/>
+<text x="100" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >ENA</text>
+<rect x="151" y="1180" width="22" height="22" fill="#222"/>
+<text x="162" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >IN1</text>
+<rect x="213" y="1180" width="22" height="22" fill="#222"/>
+<text x="224" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >IN2</text>
+<rect x="275" y="1180" width="22" height="22" fill="#222"/>
+<text x="286" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >IN3</text>
+<rect x="337" y="1180" width="22" height="22" fill="#222"/>
+<text x="348" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >IN4</text>
+<rect x="399" y="1180" width="22" height="22" fill="#222"/>
+<text x="410" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >ENB</text>
+<text x="470" y="1142" font-size="15" text-anchor="end" font-weight="bold" fill="#fff" >ENA/ENB jumpers OFF</text>
+<polyline points="100,1202 100,1280 410,1280 410,1202" fill="none" stroke="#1f9d3a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="255,1280 255,1308" fill="none" stroke="#1f9d3a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="255" y="1330" font-size="18" text-anchor="middle" font-weight="bold" fill="#1f9d3a" >GPIO 10</text>
+<polyline points="162,1202 162,1240 286,1240 286,1202" fill="none" stroke="#1f5fd6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="132,1240 132,1304" fill="none" stroke="#1f5fd6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="162,1240 132,1240" fill="none" stroke="#1f5fd6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="132" y="1326" font-size="18" text-anchor="middle" font-weight="bold" fill="#1f5fd6" >GPIO 11</text>
+<polyline points="224,1202 224,1258 348,1258 348,1202" fill="none" stroke="#8a2be2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="378,1258 378,1304" fill="none" stroke="#8a2be2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="348,1258 378,1258" fill="none" stroke="#8a2be2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="378" y="1326" font-size="18" text-anchor="middle" font-weight="bold" fill="#8a2be2" >GPIO 12</text>
+<rect x="25" y="1350" width="180" height="70" rx="12" fill="#f7d300" stroke="#a08800" stroke-width="2" />
+<text x="115" y="1380" font-size="19" text-anchor="middle" font-weight="bold" fill="#111" >Left front</text>
+<text x="115" y="1405" font-size="17" text-anchor="middle" font-weight="normal" fill="#111" >TT motor</text>
+<rect x="305" y="1350" width="180" height="70" rx="12" fill="#f7d300" stroke="#a08800" stroke-width="2" />
+<text x="395" y="1380" font-size="19" text-anchor="middle" font-weight="bold" fill="#111" >Left rear</text>
+<text x="395" y="1405" font-size="17" text-anchor="middle" font-weight="normal" fill="#111" >TT motor</text>
+<polyline points="18,1005 8,1005 8,1370 25,1370" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="18,1045 14,1045 14,1400 25,1400" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="492,1005 502,1005 502,1370 485,1370" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="492,1045 496,1045 496,1400 485,1400" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="520" y="860" width="450" height="360" rx="10" fill="#d23a2a" stroke="#8a1f14" stroke-width="2" />
+<text x="745.0" y="1010" font-size="28" text-anchor="middle" font-weight="bold" fill="#fff" >Right L298N</text>
+<rect x="600" y="885" width="240" height="52" rx="4" fill="#2a6fd6" stroke="#123" stroke-width="2" />
+<circle cx="640" cy="911" r="14" fill="#ccc" stroke="#333"/>
+<text x="640" y="960" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >12V</text>
+<circle cx="720" cy="911" r="14" fill="#ccc" stroke="#333"/>
+<text x="720" y="960" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >GND</text>
+<circle cx="800" cy="911" r="14" fill="#ccc" stroke="#333"/>
+<text x="800" y="960" font-size="19" text-anchor="middle" font-weight="bold" fill="#fff" >+5V</text>
+<text x="870" y="908" font-size="14" text-anchor="start" font-weight="normal" fill="#fff" >+5V: leave</text>
+<text x="870" y="928" font-size="15" text-anchor="start" font-weight="bold" fill="#fff" >EMPTY</text>
+<rect x="600" y="1025" width="150" height="34" rx="4" fill="#f5d000" stroke="#333" stroke-width="2" />
+<text x="675" y="1048" font-size="15" text-anchor="middle" font-weight="bold" fill="#111" >5V-EN jumper ON</text>
+<text x="745.0" y="1100" font-size="15" text-anchor="middle" font-weight="normal" fill="#fff" >+1000uF across 12V-GND (stripe to GND)</text>
+<rect x="508" y="980" width="34" height="80" rx="4" fill="#2a6fd6" stroke="#123" stroke-width="2" />
+<text x="550" y="1010" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >OUT1</text>
+<text x="550" y="1050" font-size="15" text-anchor="start" font-weight="normal" fill="#fff" >OUT2</text>
+<rect x="948" y="980" width="34" height="80" rx="4" fill="#2a6fd6" stroke="#123" stroke-width="2" />
+<text x="940" y="1010" font-size="15" text-anchor="end" font-weight="normal" fill="#fff" >OUT3</text>
+<text x="940" y="1050" font-size="15" text-anchor="end" font-weight="normal" fill="#fff" >OUT4</text>
+<rect x="579" y="1180" width="22" height="22" fill="#222"/>
+<text x="590" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >ENA</text>
+<rect x="641" y="1180" width="22" height="22" fill="#222"/>
+<text x="652" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >IN1</text>
+<rect x="703" y="1180" width="22" height="22" fill="#222"/>
+<text x="714" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >IN2</text>
+<rect x="765" y="1180" width="22" height="22" fill="#222"/>
+<text x="776" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >IN3</text>
+<rect x="827" y="1180" width="22" height="22" fill="#222"/>
+<text x="838" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >IN4</text>
+<rect x="889" y="1180" width="22" height="22" fill="#222"/>
+<text x="900" y="1172" font-size="16" text-anchor="middle" font-weight="bold" fill="#fff" >ENB</text>
+<text x="960" y="1142" font-size="15" text-anchor="end" font-weight="bold" fill="#fff" >ENA/ENB jumpers OFF</text>
+<polyline points="590,1202 590,1280 900,1280 900,1202" fill="none" stroke="#c99700" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="745,1280 745,1308" fill="none" stroke="#c99700" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="745" y="1330" font-size="18" text-anchor="middle" font-weight="bold" fill="#c99700" >GPIO 13</text>
+<polyline points="652,1202 652,1240 776,1240 776,1202" fill="none" stroke="#00a3a3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="622,1240 622,1304" fill="none" stroke="#00a3a3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="652,1240 622,1240" fill="none" stroke="#00a3a3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="622" y="1326" font-size="18" text-anchor="middle" font-weight="bold" fill="#00a3a3" >GPIO 14</text>
+<polyline points="714,1202 714,1258 838,1258 838,1202" fill="none" stroke="#8b4513" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="868,1258 868,1304" fill="none" stroke="#8b4513" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="838,1258 868,1258" fill="none" stroke="#8b4513" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="868" y="1326" font-size="18" text-anchor="middle" font-weight="bold" fill="#8b4513" >GPIO 21</text>
+<rect x="515" y="1350" width="180" height="70" rx="12" fill="#f7d300" stroke="#a08800" stroke-width="2" />
+<text x="605" y="1380" font-size="19" text-anchor="middle" font-weight="bold" fill="#111" >Right front</text>
+<text x="605" y="1405" font-size="17" text-anchor="middle" font-weight="normal" fill="#111" >TT motor</text>
+<rect x="795" y="1350" width="180" height="70" rx="12" fill="#f7d300" stroke="#a08800" stroke-width="2" />
+<text x="885" y="1380" font-size="19" text-anchor="middle" font-weight="bold" fill="#111" >Right rear</text>
+<text x="885" y="1405" font-size="17" text-anchor="middle" font-weight="normal" fill="#111" >TT motor</text>
+<polyline points="508,1005 498,1005 498,1370 515,1370" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="508,1045 504,1045 504,1400 515,1400" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="982,1005 992,1005 992,1370 975,1370" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="982,1045 986,1045 986,1400 975,1400" fill="none" stroke="#555" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="500.0" y="1446" font-size="19" text-anchor="middle" font-weight="normal" fill="#444" >If one wheel turns the wrong way, swap that motor's two wires.</text>
+<rect x="30" y="1470" width="450" height="230" rx="10" fill="#1f4fa8" stroke="#0d2a66" stroke-width="2" />
+<text x="255" y="1508" font-size="23" text-anchor="middle" font-weight="bold" fill="#fff" >RFID-RC522 (3.3 V only)</text>
+<text x="60" y="1546" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >SDA</text>
+<polyline points="120,1540 210,1540" fill="none" stroke="#e0479e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="1546" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >GPIO 9</text>
+<text x="60" y="1565" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >SCK</text>
+<polyline points="120,1559 210,1559" fill="none" stroke="#0099e6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="1565" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >GPIO 40</text>
+<text x="60" y="1584" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >MOSI</text>
+<polyline points="120,1578 210,1578" fill="none" stroke="#6b8e23" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="1584" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >GPIO 41</text>
+<text x="60" y="1603" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >MISO</text>
+<polyline points="120,1597 210,1597" fill="none" stroke="#2c2c99" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="1603" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >GPIO 42</text>
+<text x="60" y="1622" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >IRQ</text>
+<polyline points="120,1616 210,1616" fill="none" stroke="#999" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,6"/>
+<text x="220" y="1622" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >not used</text>
+<text x="60" y="1641" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >GND</text>
+<polyline points="120,1635 210,1635" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="1641" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >GND</text>
+<text x="60" y="1660" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >RST</text>
+<polyline points="120,1654 210,1654" fill="none" stroke="#f08c00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="1660" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >3V3</text>
+<text x="60" y="1679" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >3.3V</text>
+<polyline points="120,1673 210,1673" fill="none" stroke="#f08c00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="220" y="1679" font-size="16" text-anchor="start" font-weight="bold" fill="#fff" >3V3</text>
+<text x="470" y="1685" font-size="16" text-anchor="end" font-weight="bold" fill="#ffd0d0" >Never give it 5 V</text>
+<rect x="520" y="1470" width="450" height="230" rx="10" fill="#f4f4f4" stroke="#999" stroke-width="2" stroke-dasharray="10,8"/>
+<text x="745" y="1508" font-size="22" text-anchor="middle" font-weight="bold" fill="#555" >IR battle parts (optional, later)</text>
+<text x="545" y="1550" font-size="18" text-anchor="start" font-weight="normal" fill="#555" >GPIO 38 -&gt; 1k -&gt; S8050 base</text>
+<text x="545" y="1578" font-size="18" text-anchor="start" font-weight="normal" fill="#555" >5 V -&gt; 68R -&gt; IR LED -&gt; S8050 -&gt; GND</text>
+<text x="545" y="1616" font-size="18" text-anchor="start" font-weight="normal" fill="#555" >GPIO 39 &lt;- TSOP38238 OUT</text>
+<text x="545" y="1644" font-size="18" text-anchor="start" font-weight="normal" fill="#555" >TSOP on 3V3 with 100R + 4.7uF</text>
+<text x="545" y="1680" font-size="17" text-anchor="start" font-weight="normal" fill="#777" >Same circuit as BUILD.md</text>
+<text x="30" y="1737" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >Common ground: trigger OUT-, both L298N GND and DOCK GND all join.</text>
+<text x="30" y="1767" font-size="19" text-anchor="start" font-weight="normal" fill="#111" >BOX on the USB-A port (5 V). Motors get about 7 V at full slider, ~6 V at 70% (estimate).</text>
+</svg>

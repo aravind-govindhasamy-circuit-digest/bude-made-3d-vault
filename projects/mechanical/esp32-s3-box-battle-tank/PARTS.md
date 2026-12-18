@@ -51,6 +51,24 @@ Details in [CHASSIS-4WD.md](CHASSIS-4WD.md), "Option B". With this you skip the 
 Rough total for option B: about **₹265** (XL6009 ₹79, jumpers ₹164, capacitors
 about ₹22), plus a multimeter if you buy one. My sum, not a quote.
 
+### Option C: your 2 L298N boards on 9 V from the bank, no booster (added Dec 18)
+
+Details in [CHASSIS-4WD.md](CHASSIS-4WD.md), "Option C". For your Portronics
+Luxcell Bind 20k, which gives 9 V on its built-in USB-C cable. With this you skip
+the 2 TB6612s, the XL6009 and the cable to cut.
+
+- [x] **L298N motor driver x 2** (yours)
+- [x] **Portronics Luxcell Bind 20k power bank** (yours)
+- [ ] **USB-C PD trigger board x 1**, one that can be set to 9 V (jumper, switch or
+      pads) or a fixed 9 V version, with screw terminals. I didn't find one on
+      Tomson's site; price not checked, so ask the shop
+- [ ] **USB-A to USB-C cable** for the BOX, if you don't have a spare
+- [ ] Capacitors (2 x 1000 uF), jumpers and the SS12D00 switch as in the list above
+- [ ] Only if 9 V drops out with both plugs in: your XL4016 step-down set to 5 V
+      for the BOX, plus a meter (or the shop) to set it once
+
+No total yet, because the trigger board price isn't checked.
+
 ---
 
 The rest of this file is the printed two-track tank (unchanged).

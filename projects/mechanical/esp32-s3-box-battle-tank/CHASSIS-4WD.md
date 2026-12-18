@@ -187,6 +187,76 @@ the XL6009 (4 A peak, 2.5 to 3 A steady on Tomson's page) or the bank port can
 give. The firmware's soft start helps. If the BOX restarts or the bank cuts
 out when you drive, lower the XL6009 to 7 V or keep the speed slider lower.
 
+## Option C: your 2 L298N boards on 9 V straight from the bank, no booster (added Dec 18)
+
+Your new bank, the Portronics Luxcell Bind 20k (POR 2255), can give 9 V by
+itself. Its label (from your photo) lists for the **built-in USB-C cable**:
+5 V 3 A, 9 V 2.22 A, 12 V 1.67 A; for the **USB-A port**: 5 V 3 A, 9 V 2 A,
+10 V 2.25 A, 12 V 1.5 A; and **22.5 W total** across all outputs. A bank only
+gives 9 V when the plugged-in device asks for it, so a small **USB-C PD trigger
+board** does the asking and hands out 9 V on screw terminals. That replaces the
+XL6009 and the cut USB cable. Options A and B above still stand; pick one.
+
+**Wiring picture for option C:** [wiring-4wd-l298n-pd9v.svg](wiring-4wd-l298n-pd9v.svg).
+The option B picture ([wiring-4wd-l298n.svg](wiring-4wd-l298n.svg)) and the
+older [wiring.svg](wiring.svg) are kept as they were.
+
+![4WD wiring with L298N on 9 V from the bank](wiring-4wd-l298n-pd9v.svg)
+
+| | Option B (XL6009) | Option C (PD trigger, 9 V) |
+|---|---|---|
+| To buy | XL6009 ₹79 + a USB cable to cut | 1 x USB-C PD trigger board set to 9 V (price not checked) |
+| Setting up | Set the XL6009 to 8 V with a meter | Pick 9 V on the trigger board (jumper, switch or pads; or buy a fixed 9 V one) |
+| Motors get | About 6 V | About 7 V at full slider, about 6 V at 70% (estimate) |
+| Bank current | About 2 A at 5 V (boost costs extra) | About 1 A at 9 V cruising (estimate) |
+
+### Power for option C
+
+1. **BOX:** bank **USB-A** port to the DOCK USB-C with a normal A-to-C cable
+   (plain 5 V, as before).
+2. **Motors:** bank's **built-in USB-C cable** into the trigger board's USB-C
+   socket.
+3. Set the trigger board to **9 V** before wiring the L298Ns. Most have a small
+   jumper, slide switch or solder pads marked 5/9/12/15/20 V; some come fixed
+   at one voltage. Check the marks on your board, and never pick 12 V or more.
+4. Trigger **OUT+** through the SS12D00 switch (red wire only) to the **12V**
+   (VMS) terminal on both L298N boards. Trigger **OUT-** to **GND** on both.
+5. One 1000 uF capacitor across 12V and GND on each L298N, stripe to GND.
+6. A jumper from a DOCK GND pin to an L298N GND, so everything shares ground.
+
+On each L298N, the same as option B: **5V-EN jumper on**, **"+5V" terminal
+empty**, **ENA and ENB jumpers off**. Logic pins (10/11/12 left, 13/14/21
+right), motors (front on OUT1/OUT2, rear on OUT3/OUT4), RC522 and IR pins are
+all the same as option B.
+
+**If 9 V drops out.** Many banks switch every port back to 5 V when two things
+are plugged in at once. If the trigger board's LED or the tank's speed shows
+it falling back to 5 V when the BOX is also plugged in, use only the built-in
+USB-C cable: feed the BOX from the 9 V side through your XL4016 step-down set
+to 5 V (into a USB-C lead to the DOCK). The XL4016 has to be set to 5 V with a
+meter once, before the BOX goes on it. Try the two-plug way first; it may just
+work.
+
+### Firmware for option C
+
+Same as option B: `#define MOTOR_DRIVER_L298N 1` in
+`firmware/box_tank_4wd/box_tank_4wd.ino`. Nothing else has to change.
+- At 9 V the motors get about 7 V with the slider at 100%, a bit over the
+  usual 6 V TT rating. The phone page starts at 70%, which works out to about
+  6 V (my estimate). Keep it at 70% or below for long runs; short bursts at
+  100% should be fine.
+- `MIN_DUTY` 450 stays as a starting guess. With more volts the motors may
+  start lower, so try 400 on the bench if the first notch of the joystick
+  jumps.
+
+### Current, roughly (my estimates, not measured)
+
+Four TT motors cruising take very roughly 1 A together, about 9 W at 9 V. The
+BOX takes a few watts more from USB-A. That fits inside the label's 2.22 A on
+the cable and 22.5 W total. Starting or pushing against a wall can briefly ask
+for more than 2.22 A; the firmware's soft start helps. If the bank cuts out
+when you drive off, keep the slider lower.
+
 ## Where things sit (no printing needed)
 
 The kit's plates are full of holes, so everything mounts with M3 screws,
@@ -256,3 +326,7 @@ If you download one and its licence allows sharing, put it in a new
 - Firmware: not compiled and never run. `rfid.h` was syntax-checked against
   the MFRC522 library's own header only.
 - What a card does in the game: not decided.
+- Option C (added Dec 18): whether your bank keeps 9 V on the USB-C cable
+  while the USB-A port also powers the BOX; the trigger board's price; the
+  motor and current figures (my estimates). The wiring picture was checked
+  only with my own preview renderer, not in a browser.
