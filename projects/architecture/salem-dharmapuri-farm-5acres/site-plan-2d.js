@@ -266,7 +266,7 @@ function legend(plants, patches) {
   g += `<text x="${x}" y="84" font-size="12" fill="#333">Integrated farm &amp; food forest · Site plan (2D layout)</text>`;
   g += `<text x="${x}" y="106" font-size="10" font-family="${MONO}" fill="#555">5.00 acres · 217,800 sq.ft · 330' × 660' · road on the north</text>`;
   g += `<text x="${x}" y="124" font-size="10" font-family="${MONO}" fill="#555">Salem–Dharmapuri belt, Tamil Nadu · red loam · 850–950 mm rain</text>`;
-  g += `<text x="${x}" y="144" font-size="9" font-family="${MONO}" fill="#888">BUDE MADE Homes · Project 06 · drawn from plan.js</text>`;
+  g += `<text x="${x}" y="144" font-size="9" font-family="${MONO}" fill="#888">BUDE MADE Homestead · Project 06 · drawn from plan.js</text>`;
   y = 180;
 
   title('ZONES');

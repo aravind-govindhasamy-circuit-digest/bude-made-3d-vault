@@ -1,6 +1,6 @@
 # 🏛️ Architecture & Building Projects
 
-This folder contains all residential, homestead, and architectural building projects in BUDE MADE Homes.
+This folder contains all residential, homestead, and architectural building projects in BUDE MADE Homestead.
 
 ## 📋 Catalog of Buildings
 

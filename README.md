@@ -1,4 +1,4 @@
-# BUDE MADE Homes: interactive 3D house and farm plans
+# BUDE MADE Homestead: interactive 3D house and farm plans
 
 > Interactive Three.js house plans for Tamil Nadu homes, plus farm and homestead master plans. Everything runs as a static site with no build step.
 
@@ -14,6 +14,7 @@
 
 - **Home plans 3D viewer:** four complete house plans in one viewer with wall cuts, stacked floors, real door and window openings, furniture, stairs, a Vastu grid, room schedule, CAD linework, studio, morning and night light, an eye-level walk mode, GLB export and 1:100 STL export for 3D printing.
 - **Farm and homestead master plans:** a 70-cent integrated agro-homestead and a 5-acre Salem–Dharmapuri farm, each with its own 3D viewer, and a drafted 2D SVG site plan for the farm.
+- **Homestead game:** a 3D farm life game at `/play/`, built from [its own repository](https://github.com/aravind-govindhasamy/homestead).
 - **Plan checks:** every plan has a Node script that checks room overlaps, sizes against NBC 2016 minimums, Vastu zones, setbacks, water and planting numbers. `npm test` runs them all.
 
 ## 🏛️ Projects
@@ -92,7 +93,9 @@ bude-made-3d-vault/
 │       ├── salem-dharmapuri-farm-5acres/  # own viewer + 2D SVG site plan
 │       └── renders/
 ├── assets/                           # favicon and app icons, social share card
+├── play/                             # the built Homestead game; don't edit by hand
 ├── scripts/build-pages.mjs          # writes the homepage, house pages and sitemap
+├── scripts/build-play.mjs           # builds the game into play/
 ├── wrangler.jsonc, .assetsignore     # Cloudflare hosting
 ├── robots.txt, sitemap.xml, site.webmanifest
 └── package.json                      # npm start, npm test
@@ -100,9 +103,11 @@ bude-made-3d-vault/
 
 ## 🌐 Hosting and SEO
 
-The site is set up for `https://homes.budeglobal.in/` on Cloudflare Workers static assets. Deploy with `npx wrangler deploy`, from a clone where `git lfs pull` has run, or the print kit uploads as small pointer files.
+The site is set up for `https://homestead.budeglobal.in/` on Cloudflare Workers static assets. Deploy with `npx wrangler deploy`, from a clone where `git lfs pull` has run, or the print kit uploads as small pointer files.
 
 `npm run pages` writes the homepage, the 404 page, a page for each house (with its room sizes from `plan.js`) and `sitemap.xml`. Edit `scripts/build-pages.mjs`, not the HTML. `npm test` fails if a page no longer matches its plan.
+
+`npm run play` rebuilds the game into `play/` from a clone of the homestead repository next to this one (run `npm install` there first), and adds this site's search tags and the link back to the plans.
 
 ## 🎨 Brand
 

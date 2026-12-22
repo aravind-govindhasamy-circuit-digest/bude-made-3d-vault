@@ -3100,7 +3100,7 @@ class Viewer {
   initUI() {
     const $ = id => document.getElementById(id);
     // which house: title, picker (keys [ and ] step through the plans), and the controls this house needs
-    document.title = `${META.name}: 3D House Plan | BUDE MADE Homes`;
+    document.title = `${META.name}: 3D House Plan | BUDE MADE Homestead`;
     // the plan's own page (../<id>/) is the one search engines should index
     const setTag = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
     const tagBase = document.querySelector('link[rel="canonical"]')?.href.replace(/viewer\/.*$/, '');

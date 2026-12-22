@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
-export const SITE = 'https://homes.budeglobal.in/';
+export const SITE = 'https://homestead.budeglobal.in/';
 const REPO = 'https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault';
 const ARCH = 'projects/architecture/';
 const root = new URL('../', import.meta.url);
@@ -74,14 +74,14 @@ const ORG = {
   parentOrganization: { '@type': 'Organization', name: 'Bude Global Enterprise', url: 'https://www.budeglobal.in/',
     sameAs: ['https://github.com/BUDEGlobalEnterprise', 'https://linkedin.com/company/budeglobal', 'https://www.instagram.com/budeglobal', 'https://www.youtube.com/@BudeGlobalEnterprise', 'https://x.com/budeglobalerp'] },
 };
-const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}#website`, name: 'BUDE MADE Homes', url: SITE, inLanguage: 'en-IN', publisher: { '@id': ORG['@id'] } };
+const WEBSITE = { '@type': 'WebSite', '@id': `${SITE}#website`, name: 'BUDE MADE Homestead', url: SITE, inLanguage: 'en-IN', publisher: { '@id': ORG['@id'] } };
 const AUTHOR = { '@type': 'Person', name: 'Aravind Govindhasamy' };
 
-const lockup = (up, mark) => `<a class="lockup" href="${up || './'}" aria-label="BUDE MADE Homes, home page"><img src="${up}assets/brand/mark-${mark}.png" alt="" width="${mark === 'royal' ? 149 : 148}" height="160"><span class="wordmark"><span>Bude</span><span>Made</span></span><span class="product">Homes</span></a>`;
+const lockup = (up, mark) => `<a class="lockup" href="${up || './'}" aria-label="BUDE MADE Homestead, home page"><img src="${up}assets/brand/mark-${mark}.png" alt="" width="${mark === 'royal' ? 149 : 148}" height="160"><span class="wordmark"><span>Bude</span><span>Made</span></span><span class="product">Homestead</span></a>`;
 
 // `up` is the path back to the site root, '' on the homepage and '/' on the 404 page (which is served at any depth)
 function page({ up, path, title, desc, image, alt, graph, body, noindex }) {
-  const full = `${title} | BUDE MADE Homes`, url = SITE + path, img = `${SITE}assets/og/${image}`;
+  const full = `${title} | BUDE MADE Homestead`, url = SITE + path, img = `${SITE}assets/og/${image}`;
   return `<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -92,7 +92,7 @@ function page({ up, path, title, desc, image, alt, graph, body, noindex }) {
   <meta name="description" content="${esc(desc)}">
 ${noindex ? '  <meta name="robots" content="noindex">' : `  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="${url}">
-  <meta property="og:site_name" content="BUDE MADE Homes">
+  <meta property="og:site_name" content="BUDE MADE Homestead">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
   <meta property="og:title" content="${esc(title)}">
@@ -120,7 +120,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1)
   <header class="site-header">
     <div class="wrap">
       ${lockup(up, 'royal')}
-      <nav class="nav" aria-label="Main"><a href="${up}#houses">Houses</a><a href="${up}#farms">Farms</a><a href="${up}#faq">FAQ</a></nav>
+      <nav class="nav" aria-label="Main"><a href="${up}#houses">Houses</a><a href="${up}#farms">Farms</a><a href="${up}play/">Game</a><a href="${up}#faq">FAQ</a></nav>
       <a class="btn" href="${up}${ARCH}viewer/">Open the planner</a>
     </div>
   </header>
@@ -133,7 +133,7 @@ ${body}
         <div>${lockup(up, 'white')}<p>3D house and farm plans for Tamil Nadu, open in your browser.</p></div>
         <nav aria-label="Houses"><h2>Houses</h2>${HOUSES.map(h => `<a href="${up}${ARCH}${h.id}/">${h.name}</a>`).join('')}</nav>
         <nav aria-label="Farms"><h2>Farms</h2>${FARMS.map(f => `<a href="${up}${ARCH}${f.id}/">${f.name}</a>`).join('')}</nav>
-        <nav aria-label="More"><h2>More</h2><a href="${up}${ARCH}viewer/">Home planner</a><a href="${REPO}">Source on GitHub</a><a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-prints">3D print projects</a><a href="https://www.budeglobal.in/">Bude Global</a></nav>
+        <nav aria-label="More"><h2>More</h2><a href="${up}${ARCH}viewer/">Home planner</a><a href="${up}play/">Homestead game</a><a href="${REPO}">Source on GitHub</a><a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-prints">3D print projects</a><a href="https://www.budeglobal.in/">Bude Global</a></nav>
       </div>
       <div class="legal"><span>BUDE MADE — A Bude Global project</span><span>Concept plans, not construction drawings. © 2026 Bude Global Enterprise</span></div>
     </div>
@@ -163,6 +163,15 @@ function home() {
       <div class="head"><h2>Farm and homestead plans</h2><p>Whole-site layouts with animals, water, crops and buildings in place.</p></div>
       <div class="cards">${FARMS.map(f => card('', f)).join('\n')}</div>
     </div></section>
+    <section id="game"><div class="wrap split">
+      <div>
+        <h2>Play the Homestead game</h2>
+        <p class="lede">Grow crops, shape the land, put up walls and roofs, and walk through a duplex villa while your neighbours go about their day.</p>
+        <p class="note">Free in your browser. You need a keyboard or a gamepad to move around, so play it on a computer.</p>
+        <div class="btns"><a class="btn" href="play/">Play the game</a></div>
+      </div>
+      <a class="shot" href="play/"><img src="assets/img/play.webp" alt="The Homestead game from above: a villa, a red-roofed house, a windmill, crop plots and a stream" width="1200" height="675" loading="lazy" decoding="async"></a>
+    </div></section>
     <section class="royal"><div class="wrap">
       <div class="head"><h2>What you can do in the planner</h2></div>
       <ul class="points">
@@ -178,7 +187,7 @@ function home() {
       <div class="head"><h2>Questions</h2></div>
       <div class="faq">${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('\n')}</div>
     </div></section>`;
-  return page({ up: '', path: '', title: '3D House and Farm Plans for Tamil Nadu', image: 'home.jpg', alt: 'BUDE MADE Homes: 3D house and farm plans',
+  return page({ up: '', path: '', title: '3D House and Farm Plans for Tamil Nadu', image: 'home.jpg', alt: 'BUDE MADE Homestead: 3D house and farm plans',
     desc: 'Free 3D house and farm plans for Tamil Nadu. Check room sizes, switch on the Vastu grid and walk through each home at eye level in your browser.',
     graph: [ORG, WEBSITE,
       { '@type': 'ItemList', name: 'House and farm plans', itemListElement: [...HOUSES, ...FARMS].map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `${SITE}${ARCH}${p.id}/` })) },
@@ -232,7 +241,7 @@ const notFound = () => page({ up: '/', path: '', title: 'Page not found', desc: 
 
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[['', 'home.jpg'], [`${ARCH}viewer/`, 'compact-duplex-lite.jpg'], ...[...HOUSES, ...FARMS].map(p => [`${ARCH}${p.id}/`, `${p.id}.jpg`])]
+${[['', 'home.jpg'], [`${ARCH}viewer/`, 'compact-duplex-lite.jpg'], ['play/', 'play.jpg'], ...[...HOUSES, ...FARMS].map(p => [`${ARCH}${p.id}/`, `${p.id}.jpg`])]
     .map(([u, i]) => `  <url><loc>${SITE}${u}</loc><lastmod>${UPDATED}</lastmod><image:image><image:loc>${SITE}assets/og/${i}</image:loc></image:image></url>`).join('\n')}
 </urlset>
 `;
