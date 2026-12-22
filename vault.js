@@ -250,13 +250,13 @@ function createPrintBed() {
 
   // Border frame
   const borderGeo = new THREE.EdgesGeometry(plateGeo);
-  const borderMat = new THREE.LineBasicMaterial({ color: 0x00f2fe, linewidth: 2 });
+  const borderMat = new THREE.LineBasicMaterial({ color: 0xf2683a, linewidth: 2 });
   const border = new THREE.LineSegments(borderGeo, borderMat);
   border.position.y = -0.04;
   group.add(border);
 
   // Surface grid lines
-  const grid = new THREE.GridHelper(bedWidth, 16, 0x00f2fe, 0x243247);
+  const grid = new THREE.GridHelper(bedWidth, 16, 0xf2683a, 0x2e2a26);
   grid.position.y = 0.001;
   group.add(grid);
 
@@ -636,6 +636,15 @@ function setupDragAndDrop() {
       handleIncomingFile(files[0]);
     }
   });
+
+  // The hero's "Choose a file" button takes the same path as a drop (phones cannot drag files).
+  document.getElementById('file-input')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    handleIncomingFile(file);
+    e.target.value = '';
+  });
 }
 
 function handleIncomingFile(file) {
@@ -651,7 +660,7 @@ function handleIncomingFile(file) {
         const loader = new STLLoader();
         const geometry = loader.parse(e.target.result);
         const material = new THREE.MeshStandardMaterial({
-          color: 0x00f2fe,
+          color: 0xc9e46a,
           roughness: 0.35,
           metalness: 0.15,
           wireframe: state.isWireframe
@@ -936,7 +945,7 @@ let toastTimeout;
 function showToast(message, isError = false) {
   const toast = document.getElementById('toast');
   toast.textContent = message;
-  toast.style.borderColor = isError ? '#f72585' : '#00f2fe';
+  toast.style.borderColor = isError ? '#f2683a' : '#c9e46a';
   toast.classList.remove('hidden');
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => {

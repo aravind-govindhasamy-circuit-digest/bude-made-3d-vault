@@ -9,7 +9,7 @@
   <meta name="keywords" content="3D house plans, Three.js, WebGL, interactive 3D floor plan, Indian house plans, Tamil Nadu architecture, Vastu, 3D printing, OpenSCAD, STL viewer, 3MF viewer, Fusion 360, Bambu Studio, OrcaSlicer, build plate">
   <meta name="author" content="Aravind Govindhasamy">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f1ede3">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://SITE-URL.example/">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -159,7 +159,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 
   <!-- Import map for Three.js & Loaders -->
@@ -174,6 +174,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <a class="announce-bar" href="projects/architecture/viewer/?plan=second-home">
+    <span class="announce-tag">New</span>
+    Second Home: the First Home on a 2-acre farm, in 3D
+    <span aria-hidden="true">→</span>
+  </a>
 
   <!-- ===== Header ===== -->
   <header class="site-header">
@@ -195,7 +201,7 @@
         <a class="icon-link" href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault" rel="noopener" target="_blank" aria-label="Source on GitHub">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
         </a>
-        <a href="projects/architecture/viewer/" class="btn btn-primary btn-sm">Open Home Planner</a>
+        <a href="projects/architecture/viewer/" class="btn btn-primary btn-sm">Open Home Planner <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <button class="menu-btn" popovertarget="mobile-nav" aria-label="Open menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -218,30 +224,61 @@
     <!-- ===== Hero ===== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
-        <a class="announce" href="projects/architecture/viewer/?plan=second-home">
-          <span class="announce-tag">New</span>
-          Second Home: the First Home on a 2-acre farm, in 3D
-          <span aria-hidden="true">→</span>
-        </a>
-        <h1 id="hero-title">Walk through 3D house plans. <span class="grad">Measure prints to the millimetre.</span></h1>
-        <p class="hero-sub">Interactive Three.js plans for Tamil Nadu homes and farms, with Vastu grids, room schedules and 1:100 STL export. Drop an STL, 3MF, GLB or OBJ to see if it fits a 256&nbsp;×&nbsp;256&nbsp;mm plate. All in the browser, nothing to install.</p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="blk blk-blue blk-wide">Walk through</span>
+          <span class="blk blk-lime">3D house</span>
+          <span class="hero-row"><svg class="hero-pill" viewBox="0 0 64 112" aria-hidden="true"><rect width="64" height="112" rx="32" fill="#1b1916"/><path d="M24 30c0 18 6 28 16 36m0 0-12 2m12-2 2-12" fill="none" stroke="#f2683a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="blk blk-orange">plans</span></span>
+        </h1>
+
+        <div class="hero-card">
+          <p class="hero-card-title">Tamil Nadu homes and farms, open in your browser.</p>
+          <p class="hero-sub">Vastu grids, room schedules, an eye-level walk and 1:100 STL export. Nothing to install.</p>
+          <ul class="hero-chips" aria-label="In every plan"><li>Vastu grid</li><li>Walk mode</li><li>1:100 STL</li></ul>
+        </div>
+
+        <div class="drop-card">
+          <svg class="hero-arrow" viewBox="0 0 160 120" aria-hidden="true"><path d="M8 44h84V12l60 48-60 48V76H8z" fill="#f7cb15" stroke="#1b1916" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"/><g fill="#1b1916" fill-opacity=".22"><circle cx="22" cy="52" r="4"/><circle cx="22" cy="68" r="4"/><circle cx="100" cy="26" r="4"/><circle cx="100" cy="94" r="4"/></g></svg>
+          <p class="drop-card-title">Measure prints to the millimetre.</p>
+          <p class="drop-card-text">Drop an STL, 3MF, GLB or OBJ anywhere on this page to see if it fits a 256&nbsp;×&nbsp;256&nbsp;mm plate. The file stays on your device.</p>
+          <div class="drop-card-foot">
+            <ul class="format-row" aria-label="Supported formats">
+              <li>.STL</li><li>.3MF</li><li>.GLB</li><li>.GLTF</li><li>.OBJ</li>
+            </ul>
+            <label class="file-btn">
+              <input type="file" id="file-input" class="visually-hidden" accept=".stl,.3mf,.glb,.gltf,.obj">
+              Choose a file
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </label>
+          </div>
+        </div>
+
         <div class="hero-ctas">
           <a href="projects/architecture/viewer/" class="btn btn-primary btn-lg">
             Open the Home Planner
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a href="#studio" class="btn btn-ghost btn-lg">Check a print file</a>
+          <a href="#plans" class="btn btn-ghost btn-lg">Browse the plans</a>
         </div>
-        <ul class="format-row" aria-label="Supported formats">
-          <li>.STL</li><li>.3MF</li><li>.GLB</li><li>.GLTF</li><li>.OBJ</li>
-        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="stats" aria-label="At a glance">
+      <div class="container stats-grid">
+        <div class="stat"><strong>7</strong><span>house &amp; farm plans</span></div>
+        <div class="stat"><strong>5</strong><span>mesh formats</span></div>
+        <div class="stat"><strong>256&nbsp;mm</strong><span>build plate check</span></div>
+        <div class="stat"><strong>0</strong><span>installs or sign-ups</span></div>
       </div>
     </section>
 
     <!-- ===== Live studio (vault.js) ===== -->
     <section id="studio" class="studio-section" aria-labelledby="studio-title">
       <div class="container">
-        <h2 id="studio-title" class="visually-hidden">Print Bed Studio</h2>
+        <header class="section-head section-head-left">
+          <p class="eyebrow">Print bed studio</p>
+          <h2 id="studio-title">Check a part on a 256&nbsp;mm plate</h2>
+        </header>
         <div class="app-window">
           <div class="app-titlebar">
             <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -368,20 +405,10 @@
       </div>
     </section>
 
-    <!-- ===== Stats ===== -->
-    <section class="stats" aria-label="At a glance">
-      <div class="container stats-grid">
-        <div class="stat"><strong>6</strong><span>house &amp; farm plans</span></div>
-        <div class="stat"><strong>5</strong><span>mesh formats</span></div>
-        <div class="stat"><strong>256&nbsp;mm</strong><span>build plate check</span></div>
-        <div class="stat"><strong>0</strong><span>installs or sign-ups</span></div>
-      </div>
-    </section>
-
     <!-- ===== Plans ===== -->
-    <section id="plans" class="section" aria-labelledby="plans-title">
+    <section id="plans" class="section section-lime" aria-labelledby="plans-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head section-head-left">
           <p class="eyebrow">Home &amp; farm plans</p>
           <h2 id="plans-title">Plans you can open right now</h2>
           <p class="lede">Each one opens in 3D with real door and window cuts, furniture and stairs. Orbit it, walk it at eye level, then export it.</p>
@@ -540,32 +567,32 @@
 
         <div class="bento">
           <div class="feature feature-lg">
-            <div class="feature-icon" aria-hidden="true">🏛️</div>
+            <span class="feature-tag blk blk-blue" aria-hidden="true">3D</span>
             <h3>Real 3D floor plans</h3>
             <p>Door and window cuts, furniture, stairs and CAD linework for every floor. Step through floors and views, or jump straight to one with a link like <code>?plan=duplex-villa&amp;floor=1</code>.</p>
           </div>
           <div class="feature">
-            <div class="feature-icon" aria-hidden="true">🚶</div>
+            <span class="feature-tag blk blk-lime" aria-hidden="true">Walk</span>
             <h3>Walk it at eye level</h3>
             <p>Walk through the rooms as a 5'6" person, with keyboard or gamepad.</p>
           </div>
           <div class="feature">
-            <div class="feature-icon" aria-hidden="true">🧭</div>
+            <span class="feature-tag blk blk-orange" aria-hidden="true">Vastu</span>
             <h3>Vastu grid &amp; room schedule</h3>
             <p>See each room's zone and size beside the model.</p>
           </div>
           <div class="feature">
-            <div class="feature-icon" aria-hidden="true">✅</div>
+            <span class="feature-tag blk blk-yellow" aria-hidden="true">Checked</span>
             <h3>Checked plans</h3>
             <p>Scripted checks catch room overlaps, undersized rooms, setbacks, Vastu zones and carpet areas.</p>
           </div>
           <div class="feature">
-            <div class="feature-icon" aria-hidden="true">🖨️</div>
+            <span class="feature-tag blk blk-blue" aria-hidden="true">1:100</span>
             <h3>1:100 STL &amp; GLB export</h3>
             <p>Print a scale model of the house, or take it into another 3D tool.</p>
           </div>
           <div class="feature feature-lg">
-            <div class="feature-icon" aria-hidden="true">📏</div>
+            <span class="feature-tag blk blk-lime" aria-hidden="true">mm</span>
             <h3>Print bed check, in millimetres</h3>
             <p>Drop an STL, 3MF, GLB, GLTF or OBJ and read its X × Y × Z size live against a 256 × 256 mm plate. Toggle wireframe, count triangles, save a snapshot. Files never leave your device.</p>
           </div>
@@ -582,17 +609,17 @@
         </header>
         <ol class="steps">
           <li>
-            <span class="step-badge">1</span>
+            <p class="step-label" aria-hidden="true"><span>Step 1</span><span class="blk blk-blue">Pick</span></p>
             <h3>Pick a plan or drop a file</h3>
             <p>Open any house or farm plan, or drag your own mesh onto the studio above.</p>
           </li>
           <li>
-            <span class="step-badge">2</span>
+            <p class="step-label" aria-hidden="true"><span>Step 2</span><span class="blk blk-lime">Walk</span></p>
             <h3>Orbit, walk and measure</h3>
             <p>Check rooms floor by floor, walk the plan at eye level, or read your part's size in mm.</p>
           </li>
           <li>
-            <span class="step-badge">3</span>
+            <p class="step-label" aria-hidden="true"><span>Step 3</span><span class="blk blk-orange">Print</span></p>
             <h3>Export and print</h3>
             <p>Export a 1:100 STL or GLB, then slice it in Bambu Studio, OrcaSlicer or your usual slicer.</p>
           </li>
@@ -642,7 +669,7 @@
         <h2 id="cta-title">Ready to walk through your next home?</h2>
         <p>Open the planner, pick a house and press walk.</p>
         <div class="hero-ctas">
-          <a href="projects/architecture/viewer/" class="btn btn-primary btn-lg">Open the Home Planner</a>
+          <a href="projects/architecture/viewer/" class="btn btn-ink btn-lg">Open the Home Planner</a>
           <a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault" class="btn btn-ghost btn-lg" rel="noopener" target="_blank">View source on GitHub</a>
         </div>
       </div>
@@ -651,6 +678,7 @@
 
   <!-- ===== Footer ===== -->
   <footer class="site-footer">
+    <p class="container footer-wordmark" aria-hidden="true">Bude Made</p>
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="./" class="logo">
@@ -683,6 +711,7 @@
         <a href="sitemap.xml">Sitemap</a>
       </nav>
     </div>
+    <p class="container footer-sticker" aria-hidden="true"><span class="blk blk-lime">Walk it</span><span class="blk blk-lime">before you</span><span class="blk blk-lime">build it</span></p>
     <div class="container footer-bottom">
       <span>© 2026 Aravind Govindhasamy. Concept plans, not construction drawings.</span>
       <span>Made in Tamil Nadu</span>
