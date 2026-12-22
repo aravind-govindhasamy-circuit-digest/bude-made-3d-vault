@@ -27,6 +27,8 @@ export const AREAS = {
   compost: P.FURNITURE.filter(f => f.t === 'leanTo' && f.x === 185).reduce((s, f) => s + f.w * f.d, 0),
   fodder: area(['fodder_n', 'fodder_w']), fodderAll: area(['fodder_n', 'fodder_w', 'fodder_plot']), forest: area(['forest_main', 'forest_west']),
   forestTrees: P.PLANTING.length - F.PLANTING.length,
+  azolla: area(['azolla_beds']), azollaBeds: P.FURNITURE.filter(f => f.t === 'azollaBed').length,
+  rainRoof: area(P.FARM.rainRoofs),
 };
 
 const P_FIRST = 'first', P_SITE = 'site', P_SHEDS = 'sheds', P_ANIMALS = 'animals', P_CROPS = 'crops';
@@ -44,6 +46,8 @@ export const PARTS = [
       [`Gravel (WBM) farm road, fodder lane and yard paths (${sqft(AREAS.gravel)} sq.ft × ₹40–70)`, rate(AREAS.gravel, 40, 70), 'assumed'],
       ['Farm borewell in the north-east corner with a 3 HP submersible pump', [1.8, 3.0], 'assumed'],
       ['Farm pipelines: borewell to the pond, the dairy tank, the troughs and the drip mains', [1.0, 2.0], 'assumed'],
+      [`Gutters, downpipes and first-flush filters on the dairy, dairy store, hay, goat and duck roofs (${sqft(AREAS.rainRoof)} sq.ft of roof)`, [0.4, 0.7], 'assumed'],
+      [`${P.FARM.rainTank2.litres.toLocaleString('en-IN')} L underground rain tank beside the goat shed (RCC or ferrocement, 12' × 8' × 7'-6" inside), a manhole, a 0.5 hp pump to the dairy tank, the overflow pipe to the pond (about 145 ft)`, [1.8, 2.8], 'scaled'],
     ] },
   { part: 'Livestock buildings', kind: P_SHEDS,
     note: 'Open sheds under tiled lean-to roofs at the First Home\'s rate (₹500–900 per sq.ft), the dairy store at its small-outbuilding rate (₹1,800–2,300).',
@@ -56,7 +60,7 @@ export const PARTS = [
       [`Country chicken house (${sqft(AREAS.chicken)} sq.ft × ₹500–900), three coops with automatic doors, feeders`, [L(AREAS.chicken * 500 / 1e5 + 0.3), L(AREAS.chicken * 900 / 1e5 + 0.5)], 'assumed'],
       [`Duck house (${sqft(AREAS.duck)} sq.ft × ₹500–900)`, rate(AREAS.duck, 500, 900), 'assumed'],
       [`Compost shed (${sqft(AREAS.compost)} sq.ft × ₹500–900) and three vermicompost beds`, [L(AREAS.compost * 500 / 1e5 + 0.2), L(AREAS.compost * 900 / 1e5 + 0.4)], 'assumed'],
-      ['2 m³ biogas plant on the dairy\'s dung', [0.5, 0.9], 'assumed'],
+      [`${P.FARM.biogas2.m3} m³ fixed-dome biogas plant on the dairy\'s dung, the gas line and a two-burner stove in the dairy store`, [0.7, 1.2], 'assumed'],
       [`Fences round the paddock and the runs (${sqft(AREAS.farmFence)} running ft × ₹250–450)`, rate(AREAS.farmFence, 250, 450), 'assumed'],
     ] },
   { part: 'Animals and their kit', kind: P_ANIMALS,
@@ -66,12 +70,14 @@ export const PARTS = [
       [`${P.HERD.goats.n} goats (12 does and a buck) at ₹8,000–15,000`, [L(P.HERD.goats.n * 0.08), L(P.HERD.goats.n * 0.15)], 'assumed'],
       [`${P.HERD.chickens.n} country chicken pullets and ${P.HERD.ducks.n} ducklings at ₹300–500, fish seed for the pond`, [0.25, 0.43], 'assumed'],
       ['Chaff cutter, milk cans, a 2,000 L tank on a stand, troughs, the second farm controller node', [1.0, 1.9], 'assumed'],
+      ['Silage bags for about 3 t and a tarpaulin (the first season; later seasons\' bags are in the feed line)', [0.1, 0.2], 'assumed'],
     ] },
   { part: 'Food forest, fodder, bees and the pond', kind: P_CROPS,
     note: 'Planting and setting up; the trees take three to five years to bear.',
     lines: [
       ['Lined farm pond, about 46\' × 56\' × 8\', with its bund and a duck ramp', [2.5, 4.5], 'assumed'],
       [`Fodder: Napier slips, beds and drip (${sqft(AREAS.fodder)} sq.ft)`, [1.0, 1.8], 'assumed'],
+      [`${AREAS.azollaBeds} azolla beds, 2 m × 2 m, lined, under a shade net on a pipe frame (${sqft(AREAS.azolla)} sq.ft)`, [0.3, 0.6], 'assumed'],
       [`Food forest and west orchard: ${AREAS.forestTrees} trees and palms, bananas, pits, mulch, drip (${sqft(AREAS.forest)} sq.ft)`, [1.5, 3.0], 'assumed'],
       [`Apiary: ${P.HERD.bees.indian} Indian bee boxes with colonies, ${P.HERD.bees.stingless} stingless bee boxes, stands, suits, an extractor`, [1.6, 2.5], 'assumed'],
       ['Bee-flower beds and the sapling nursery', [0.2, 0.4], 'assumed'],
@@ -101,7 +107,7 @@ export const INCOME = [
   ['The First Home\'s own small farm (its BUDGET.md)', FB.NET.gross],
 ];
 export const RUNNING = [
-  ['Dairy feed: concentrate (2–3 kg a cow a day), bought straw, and the green fodder the plot does not grow (about 40–50 tonnes a year)', [2.0, 3.6]],
+  ['Dairy feed: concentrate (2–3 kg a cow a day), bought straw, and the green fodder the plot does not grow (about 40–50 tonnes a year, part of it bought in the monsoon for silage), silage bags', [2.0, 3.6]],
   ['Goat feed and minerals', [0.3, 0.6]],
   ['Chicken and duck feed', [0.6, 1.1]],
   ['Vet, vaccines, insurance, AI', [0.3, 0.6]],
@@ -126,6 +132,15 @@ export const FODDER = (() => {
   return { ha: Math.round(ha * 1000) / 1000, grown, need, share: grown.map(g => Math.round(g / need * 100)) };
 })();
 
+// Rain off the shed roofs, against the animals' water (my planning figures: about 900 mm of rain a year, which is
+// roughly Tamil Nadu's average, so check the district's; 80% of it off a tiled roof; 900–1,300 L a day for the animals)
+export const RAIN = (() => {
+  const mm = 900, runoff = 0.8, needL = [900, 1300];
+  const m3 = Math.round(AREAS.rainRoof * 0.09290304 * mm / 1000 * runoff);
+  const needM3 = needL.map(l => Math.round(l * 365 / 1000));
+  return { mm, m3, needM3, share: [Math.round(m3 / needM3[1] * 100), Math.round(m3 / needM3[0] * 100)] };
+})();
+
 export function budgetMarkdown() {
   const sign = v => (v < 0 ? `minus ${-v}` : `${v}`);
   const out = [
@@ -144,12 +159,14 @@ export function budgetMarkdown() {
     '| Running cost | ₹ lakh a year |', '| --- | --- |', ...RUNNING.map(([t, v]) => `| ${t} | ${f(v)} |`), `| **Running costs** | **${f(run)}** |`,
     ...WAGES.map(([t, v]) => `| ${t} | ${f(v)} |`), `| **Wages** | **${f(wage)}** |`, '',
     `After feed, running costs and wages the farm comes to about ₹${sign(NET.net[0])} to ${sign(NET.net[1])} lakh a year; the middle case is about ₹${NET.middle} lakh. At that rate the ₹${f(EXTENSION)} lakh extension pays back in roughly ${Math.round(EXTENSION[0] / NET.middle)}–${Math.round(EXTENSION[1] / NET.middle)} years, before any subsidy and not counting the land or the family\'s own milk, eggs and fruit. Milk sold direct is the biggest line, so where the milk is sold matters more than anything else here.`, '',
-    `**Fodder.** The fodder field and beds with the First Home's fodder plot (${sqft(AREAS.fodderAll)} sq.ft, about ${FODDER.ha} ha) grow about ${f(FODDER.grown)} tonnes of green fodder a year at 120–180 tonnes a hectare (my planning yield for CO-5 Napier on drip), against about ${FODDER.need} tonnes a year that the cows, young stock and goats eat (20 kg a cow a day, 8 kg a calf, 3 kg a goat, with straw and concentrate on top). That is about ${FODDER.share[0]}–${FODDER.share[1]}%; the rest is bought green fodder, priced in the dairy feed line with the straw and the concentrate.`, '',
+    `**Fodder.** The fodder field and beds with the First Home's fodder plot (${sqft(AREAS.fodderAll)} sq.ft, about ${FODDER.ha} ha) grow about ${f(FODDER.grown)} tonnes of green fodder a year at 120–180 tonnes a hectare (my planning yield for CO-5 Napier on drip), against about ${FODDER.need} tonnes a year that the cows, young stock and goats eat (20 kg a cow a day, 8 kg a calf, 3 kg a goat, with straw and concentrate on top). That is about ${FODDER.share[0]}–${FODDER.share[1]}%; the rest is bought green fodder, priced in the dairy feed line with the straw and the concentrate. Buying it is the plan (their call, 22 Dec): growing it all would take about ${L(FODDER.need / 180)}–${L(FODDER.need / 120)} ha of Napier against the ${FODDER.ha} ha it has, so the whole food forest and more. Some is bought or cut cheap in the monsoon and kept as silage for the dry months, and ${AREAS.azollaBeds} azolla beds add a protein top-up; neither saving is counted.`, '',
+    `**Rain.** The dairy, dairy store, hay, goat and duck roofs (${sqft(AREAS.rainRoof)} sq.ft) shed about ${RAIN.m3} m³ of rain a year at ${RAIN.mm} mm (my assumption; check the district's average), against about ${RAIN.needM3[0]}–${RAIN.needM3[1]} m³ the animals drink and their sheds use: about ${RAIN.share[0]}–${RAIN.share[1]}%. The rain tank feeds the troughs first; what it cannot hold goes to the pond. The water saved is not counted.`, '',
   ];
   for (const p of PARTS) out.push(`## ${p.part}`, '', p.note, '', '| Item | ₹ lakh | Rate |', '| --- | --- | --- |',
     ...p.lines.map(([t, v, s]) => `| ${t} | ${f(v)} | ${s} |`), `| **Subtotal** | **${f(p.total)}** | |`, '');
   out.push('## Left out', '', '- Land, loan interest, the TNEB connection deposit and price rises during the build.',
     '- Any subsidy for drip, the pond, solar or the sheds: every line is the full price.',
-    '- The first year\'s bought feed before the fodder beds yield, and losses while the herd settles in.', '');
+    '- The first year\'s bought feed before the fodder beds yield, and losses while the herd settles in.',
+    '- What silage, the azolla, the roof rain and the bigger biogas plant save: the running costs are not lowered for them.', '');
   return out.join('\n');
 }

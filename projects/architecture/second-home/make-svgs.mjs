@@ -32,6 +32,7 @@ function site() {
   o.push(rect([F.BLOCK[0], F.BLOCK[1], F.BLOCK[2], 49], 'none', '#5b4320', 1.6));
   // pond water, kinaru, trees, bee boxes, gates
   const pd = P.FARM.pond; o.push(rect([pd.x - pd.w / 2, pd.y - pd.d / 2, pd.x + pd.w / 2, pd.y + pd.d / 2], '#a9d3ec', '#5d8fb0', 0.8));
+  const rt = P.FARM.rainTank2; o.push(rect([rt.x - rt.w / 2, rt.y - rt.d / 2, rt.x + rt.w / 2, rt.y + rt.d / 2], '#a9d3ec', '#5d8fb0', 0.8, 'stroke-dasharray="3 2"'));
   const circ = (x, y, r, fill, st = 'none') => `<circle cx="${X(y)}" cy="${Y(x)}" r="${(r * s).toFixed(1)}" fill="${fill}" stroke="${st}"/>`;
   o.push(circ(F.FARM.kinaru.x, F.FARM.kinaru.y, 4, '#a9d3ec', '#555'));
   for (const t of P.PLANTING) o.push(circ(t.x, t.y, Math.min(t.r, 6) * 0.8, t.cls === 'L' ? '#4f8f4f' : '#79b36a', '#3d6d3d'));
@@ -60,7 +61,7 @@ function site() {
   const lx = +X(Y1) + 50;
   o.push(`<g transform="translate(${lx + 30},${oy + 20})"><path d="M0,-18 L8,10 L0,4 L-8,10 Z" fill="#333"/><text x="0" y="26" font-size="12" text-anchor="middle" font-weight="bold">N</text></g>`);
   const leg = [['#f6d7a7', 'The First Home\'s house'], ['#f3e3c3', 'Animal sheds'], ['#efe6d2', 'Paddock and runs'], ['#e5f0c8', 'Fodder'], ['#cfe8c0', 'Food forest, apiary'],
-    ['#a9d3ec', 'Water: pond, kinaru'], ['#d6d0c2', 'Paved drive'], ['#e6dcc4', 'Gravel farm roads'], ['#f2b705', 'Bee boxes'], ['#4f8f4f', 'Trees (darker: tall)']];
+    ['#a9d3ec', 'Water: pond, kinaru, rain tank (dashed: underground)'], ['#d6d0c2', 'Paved drive'], ['#e6dcc4', 'Gravel farm roads'], ['#f2b705', 'Bee boxes'], ['#4f8f4f', 'Trees (darker: tall)']];
   leg.forEach(([c, t], i) => o.push(`<rect x="${lx}" y="${oy + 60 + i * 20}" width="14" height="12" fill="${c}" stroke="#555"/><text x="${lx + 20}" y="${oy + 70 + i * 20}" font-size="10">${esc(t)}</text>`));
   [`Herd (extra to the First Home's):`, `${P.HERD.cows.n} cows + young stock`, `${P.HERD.goats.n} goats`, `${P.HERD.chickens.n} country chickens`, `${P.HERD.ducks.n} ducks`, `${P.HERD.bees.indian} + ${P.HERD.bees.stingless} bee boxes`].forEach((t, i) =>
     o.push(`<text x="${lx}" y="${oy + 290 + i * 15}" font-size="10"${i ? '' : ' font-weight="bold"'}>${esc(t)}</text>`));

@@ -7,18 +7,18 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 ## The answer
 
 - **The First Home, built as it is (house, fit-out, its farm, the gate building, its site):** ₹159.4–232.8 lakh.
-- **The 2-acre extension (wall, gates, roads, the livestock sheds, the animals, the pond, the food forest, the bees):** ₹48.9–83.9 lakh.
-- **All of it:** ₹208.3–316.7 lakh, or ₹229.1–348.4 lakh with a 10% contingency.
+- **The 2-acre extension (wall, gates, roads, the livestock sheds, the animals, the pond, the food forest, the bees):** ₹51.7–88.5 lakh.
+- **All of it:** ₹211.1–321.3 lakh, or ₹232.2–353.4 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
 | The First Home, as it is | 159.4–232.8 |
-| The bigger plot: wall, gates, roads, water | 18.7–30.8 |
-| Livestock buildings | 18.2–30.8 |
-| Animals and their kit | 4.3–8.3 |
-| Food forest, fodder, bees and the pond | 7.7–14 |
-| **All in** | **208.3–316.7** |
-| **With 10% contingency** | **229.1–348.4** |
+| The bigger plot: wall, gates, roads, water | 20.9–34.3 |
+| Livestock buildings | 18.4–31.1 |
+| Animals and their kit | 4.4–8.5 |
+| Food forest, fodder, bees and the pond | 8–14.6 |
+| **All in** | **211.1–321.3** |
+| **With 10% contingency** | **232.2–353.4** |
 
 ## What the farm earns (estimates)
 
@@ -40,7 +40,7 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 
 | Running cost | ₹ lakh a year |
 | --- | --- |
-| Dairy feed: concentrate (2–3 kg a cow a day), bought straw, and the green fodder the plot does not grow (about 40–50 tonnes a year) | 2–3.6 |
+| Dairy feed: concentrate (2–3 kg a cow a day), bought straw, and the green fodder the plot does not grow (about 40–50 tonnes a year, part of it bought in the monsoon for silage), silage bags | 2–3.6 |
 | Goat feed and minerals | 0.3–0.6 |
 | Chicken and duck feed | 0.6–1.1 |
 | Vet, vaccines, insurance, AI | 0.3–0.6 |
@@ -52,9 +52,11 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 | A part-time helper at milking time, at ₹5,000–10,000 a month | 0.6–1.2 |
 | **Wages** | **2–3.4** |
 
-After feed, running costs and wages the farm comes to about ₹minus 3.5 to 12 lakh a year; the middle case is about ₹4.3 lakh. At that rate the ₹48.9–83.9 lakh extension pays back in roughly 11–20 years, before any subsidy and not counting the land or the family's own milk, eggs and fruit. Milk sold direct is the biggest line, so where the milk is sold matters more than anything else here.
+After feed, running costs and wages the farm comes to about ₹minus 3.5 to 12 lakh a year; the middle case is about ₹4.3 lakh. At that rate the ₹51.7–88.5 lakh extension pays back in roughly 12–21 years, before any subsidy and not counting the land or the family's own milk, eggs and fruit. Milk sold direct is the biggest line, so where the milk is sold matters more than anything else here.
 
-**Fodder.** The fodder field and beds with the First Home's fodder plot (15,636 sq.ft, about 0.145 ha) grow about 17.4–26.1 tonnes of green fodder a year at 120–180 tonnes a hectare (my planning yield for CO-5 Napier on drip), against about 65.7 tonnes a year that the cows, young stock and goats eat (20 kg a cow a day, 8 kg a calf, 3 kg a goat, with straw and concentrate on top). That is about 26–40%; the rest is bought green fodder, priced in the dairy feed line with the straw and the concentrate.
+**Fodder.** The fodder field and beds with the First Home's fodder plot (15,636 sq.ft, about 0.145 ha) grow about 17.4–26.1 tonnes of green fodder a year at 120–180 tonnes a hectare (my planning yield for CO-5 Napier on drip), against about 65.7 tonnes a year that the cows, young stock and goats eat (20 kg a cow a day, 8 kg a calf, 3 kg a goat, with straw and concentrate on top). That is about 26–40%; the rest is bought green fodder, priced in the dairy feed line with the straw and the concentrate. Buying it is the plan (their call, 22 Dec): growing it all would take about 0.4–0.5 ha of Napier against the 0.145 ha it has, so the whole food forest and more. Some is bought or cut cheap in the monsoon and kept as silage for the dry months, and 8 azolla beds add a protein top-up; neither saving is counted.
+
+**Rain.** The dairy, dairy store, hay, goat and duck roofs (1,972 sq.ft) shed about 132 m³ of rain a year at 900 mm (my assumption; check the district's average), against about 329–475 m³ the animals drink and their sheds use: about 28–40%. The rain tank feeds the troughs first; what it cannot hold goes to the pond. The water saved is not counted.
 
 ## The First Home, as it is
 
@@ -78,7 +80,9 @@ The 7' wall moves out to the 2-acre line, the First Home's old line becomes a fa
 | Gravel (WBM) farm road, fodder lane and yard paths (3,944 sq.ft × ₹40–70) | 1.6–2.8 | assumed |
 | Farm borewell in the north-east corner with a 3 HP submersible pump | 1.8–3 | assumed |
 | Farm pipelines: borewell to the pond, the dairy tank, the troughs and the drip mains | 1–2 | assumed |
-| **Subtotal** | **18.7–30.8** | |
+| Gutters, downpipes and first-flush filters on the dairy, dairy store, hay, goat and duck roofs (1,972 sq.ft of roof) | 0.4–0.7 | assumed |
+| 20,000 L underground rain tank beside the goat shed (RCC or ferrocement, 12' × 8' × 7'-6" inside), a manhole, a 0.5 hp pump to the dairy tank, the overflow pipe to the pond (about 145 ft) | 1.8–2.8 | scaled |
+| **Subtotal** | **20.9–34.3** | |
 
 ## Livestock buildings
 
@@ -94,9 +98,9 @@ Open sheds under tiled lean-to roofs at the First Home's rate (₹500–900 per 
 | Country chicken house (324 sq.ft × ₹500–900), three coops with automatic doors, feeders | 1.9–3.4 | assumed |
 | Duck house (196 sq.ft × ₹500–900) | 1–1.8 | assumed |
 | Compost shed (128 sq.ft × ₹500–900) and three vermicompost beds | 0.8–1.6 | assumed |
-| 2 m³ biogas plant on the dairy's dung | 0.5–0.9 | assumed |
+| 3 m³ fixed-dome biogas plant on the dairy's dung, the gas line and a two-burner stove in the dairy store | 0.7–1.2 | assumed |
 | Fences round the paddock and the runs (370 running ft × ₹250–450) | 0.9–1.7 | assumed |
-| **Subtotal** | **18.2–30.8** | |
+| **Subtotal** | **18.4–31.1** | |
 
 ## Animals and their kit
 
@@ -108,7 +112,8 @@ The business herd on top of the First Home's own cow, goats and hens. Animal pri
 | 13 goats (12 does and a buck) at ₹8,000–15,000 | 1–2 | assumed |
 | 50 country chicken pullets and 25 ducklings at ₹300–500, fish seed for the pond | 0.25–0.43 | assumed |
 | Chaff cutter, milk cans, a 2,000 L tank on a stand, troughs, the second farm controller node | 1–1.9 | assumed |
-| **Subtotal** | **4.3–8.3** | |
+| Silage bags for about 3 t and a tarpaulin (the first season; later seasons' bags are in the feed line) | 0.1–0.2 | assumed |
+| **Subtotal** | **4.4–8.5** | |
 
 ## Food forest, fodder, bees and the pond
 
@@ -118,16 +123,18 @@ Planting and setting up; the trees take three to five years to bear.
 | --- | --- | --- |
 | Lined farm pond, about 46' × 56' × 8', with its bund and a duck ramp | 2.5–4.5 | assumed |
 | Fodder: Napier slips, beds and drip (13,320 sq.ft) | 1–1.8 | assumed |
+| 8 azolla beds, 2 m × 2 m, lined, under a shade net on a pipe frame (544 sq.ft) | 0.3–0.6 | assumed |
 | Food forest and west orchard: 86 trees and palms, bananas, pits, mulch, drip (23,918 sq.ft) | 1.5–3 | assumed |
 | Apiary: 30 Indian bee boxes with colonies, 10 stingless bee boxes, stands, suits, an extractor | 1.6–2.5 | assumed |
 | Bee-flower beds and the sapling nursery | 0.2–0.4 | assumed |
 | ESP32 farm automation for the extension: soil sensors and drip valves, pond level, hive scales, the dairy fans | 0.6–1.2 | assumed |
 | Approvals for the farm buildings, a food licence (FSSAI) to sell milk, eggs and honey | 0.3–0.6 | assumed |
-| **Subtotal** | **7.7–14** | |
+| **Subtotal** | **8–14.6** | |
 
 ## Left out
 
 - Land, loan interest, the TNEB connection deposit and price rises during the build.
 - Any subsidy for drip, the pond, solar or the sheds: every line is the full price.
 - The first year's bought feed before the fodder beds yield, and losses while the herd settles in.
+- What silage, the azolla, the roof rain and the bigger biogas plant save: the running costs are not lowered for them.
 

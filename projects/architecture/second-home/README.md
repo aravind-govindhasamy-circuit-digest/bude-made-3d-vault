@@ -2,8 +2,9 @@
 
 The First Home, duplicated as it stands, in the south-west corner of a 2-acre farm (264' × 330', roads assumed on the
 north and east), with a business farm on the rest: a dairy for 4 cows, a goat shed, 50 country chickens, 25 ducks on a
-farm pond, an apiary with 40 bee boxes, a layered food forest, fodder fields, a biogas plant, internal roads, a main gate
-on the east road and a farm gate on the north road. Laid out by whole-plot vastu.
+farm pond, an apiary with 40 bee boxes, a layered food forest, fodder fields, a 3 m³ biogas plant, the shed roofs' rain
+into a 20,000 L tank, silage and azolla beds, internal roads, a main gate on the east road and a farm gate on the north
+road. Laid out by whole-plot vastu.
 
 - **3D view:** [viewer/?plan=second-home](../viewer/?plan=second-home); locally `npm start`, then
   `http://localhost:3000/projects/architecture/second-home/`. The Site view shows the whole farm.

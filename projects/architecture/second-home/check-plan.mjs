@@ -111,7 +111,16 @@ for (const [id, r] of [['house', houseBox], ['play area', roomById.play_area.rec
 assert.ok(Y1 - api[3] >= 30, 'the apiary is within 30\' of the east road wall');
 assert.ok(gap(box('duck_house'), box('farm_pond')) <= 30, 'the duck house is not by the pond');
 
-// 7. Fodder and the budget.
+// 7. The loops (PLAN.md 4): the biogas plant big enough for the dairy's dung (50 kg a day for a 2 m³ fixed-dome plant,
+// 75 kg for 3 m³: 25 kg a m³), the rain tank clear of the roads and the rooms, every rain roof a real shed.
+assert.ok(FARM.biogas2.m3 * 25 >= 75, `a ${FARM.biogas2.m3} m³ biogas plant is too small for 75 kg of dung a day`);
+const RT = FARM.rainTank2, rainBox = [RT.x - RT.w / 2, RT.y - RT.d / 2, RT.x + RT.w / 2, RT.y + RT.d / 2];
+assert.ok(Math.abs(RT.w * RT.d * RT.depth * 28.3168 - RT.litres) / RT.litres < 0.05, 'the rain tank\'s size does not give its litres');
+for (const r of P.ROADS) assert.ok(overlap(rainBox, r.rect) < 1e-9, `the rain tank is under ${r.id}`);
+for (const r of ROOMS.filter(o => o.level === 0)) for (const q of r.rects) assert.ok(overlap(rainBox, q) < 1e-9, `the rain tank is under ${r.id}`);
+assert.ok(FARM.rainRoofs.every(id => roomById[id]), 'a rain roof is not a room');
+
+// 8. Fodder and the budget.
 assert.ok(B.FODDER.share[0] >= 20, `the plot grows only ${B.FODDER.share[0]}% of the green fodder`);
 assert.equal(readFileSync(new URL('./BUDGET.md', import.meta.url), 'utf8'), B.budgetMarkdown() + '\n', 'BUDGET.md is stale: run npm run budget:second-home');
 
@@ -119,4 +128,5 @@ const septicQuad = quad(F.FARM.septic.x, F.FARM.septic.y);
 console.log(`✓ Second Home: the First Home (${F.ROOMS.length} rooms, ${F.FURNITURE.length} fittings) unchanged in the south-west of a ${acres.toFixed(2)}-acre plot; ${NEW.length} new farm rooms, ${NEW_TREES.length} new trees and palms, ${P.ROADS.length} road pieces`);
 console.log(`  gates: main on the east wall pada ${padE}, farm on the north wall pada ${padN}; herd ${HERD.cows.n} cows, ${HERD.goats.n} goats, ${HERD.chickens.n} chickens, ${HERD.ducks.n} ducks, ${HERD.bees.indian + HERD.bees.stingless} bee boxes (plus the First Home's own)`);
 console.log(`  fodder ${B.FODDER.grown.join('–')} t a year against ${B.FODDER.need} t needed (${B.FODDER.share.join('–')}%); budget ₹${B.ALL.join('–')} lakh all in, ₹${B.EXTENSION.join('–')} lakh for the extension; farm net ₹${B.NET.net.join(' to ')} lakh a year (middle ₹${B.NET.middle} lakh)`);
-if (septicQuad === 'SW') console.log('  note: the First Home\'s house septic tank stays where it was, in the plot\'s south-west quadrant (kept as asked; PLAN.md suggests a vastu move)');
+console.log(`  loops: ${FARM.biogas2.m3} m³ biogas; the shed roofs' rain about ${B.RAIN.m3} m³ a year (${B.RAIN.share.join('–')}% of the animals' water); ${B.AREAS.azollaBeds} azolla beds; silage in the hay shed`);
+if (septicQuad === 'SW') console.log('  note: the First Home\'s house septic tank stays where it was, in the plot\'s south-west quadrant (no room for it in the home compound\'s north-west without moving a First Home shed; PLAN.md 7)');

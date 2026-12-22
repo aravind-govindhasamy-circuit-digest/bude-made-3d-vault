@@ -379,19 +379,26 @@ const FARM2_ROOMS = [
     notes: ['28\' × 48\' fenced yard in front of the shed, a water trough, a gate to the animal yard path'] },
   { id: 'dairy_store', name: 'Dairy Store', local: 'பால் அறை', group: 'Farm', annex: 'dairy', outer: true, floor: 'oxide',
     rects: [[232, 22, 246, 38]], label: [239, 30], labelScale: 0.6,
-    notes: ['Feed bins, the chaff cutter, a milk-can rack and a sink for washing the cans; a 2,000 L tank on a stand beside it for the troughs',
+    notes: ['Feed bins, the chaff cutter, a milk-can rack and a sink for washing the cans; a 2,000 L tank on a stand beside it for the troughs, filled from the rain tank first and the farm borewell second',
+      'A two-burner biogas stove for hot water to wash the cans and the udders',
       'A second farm controller node for the dairy and goat sheds'] },
-  { id: 'hay_shed', name: 'Hay & Straw Shed', local: 'வைக்கோல் கொட்டகை', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
+  { id: 'hay_shed', name: 'Hay, Straw & Silage Shed', local: 'வைக்கோல் கொட்டகை', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
     rects: [[206, 26, 226, 42]], label: [216, 34], labelScale: 0.6,
-    notes: ['Bought paddy straw for the dry season (the plot grows about a third to a half of the green fodder; PLAN.md)'] },
+    notes: ['Bought paddy straw for the dry season (the plot grows about a quarter to two-fifths of the green fodder; the rest is bought, PLAN.md)',
+      'Silage bags beside the straw: about 3 t a season of Napier or maize, cut or bought cheap in the monsoon, chopped on the chaff cutter, packed and sealed, fed in the dry months (my planning figure: 10 kg a cow a day for about two months)'] },
   { id: 'biogas_yard', name: 'Biogas & Compost Yard', local: 'எரிவாயு', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[176, -26, 194, 14]], label: [185, 11], labelScale: 0.6,
-    notes: ['A 2 m³ biogas plant on the dairy\'s dung (my size estimate for about 50 kg of dung a day), its slurry to three vermicompost beds under a lean-to',
-      'Compost for the fodder and the food forest; the surplus sold'] },
+    notes: ['A 3 m³ fixed-dome (Deenbandhu) biogas plant on the dairy\'s dung: about 50–75 kg a day, and the usual figure is 50 kg a day for a 2 m³ plant, 75 kg for a 3 m³ one; the gas to the dairy store\'s stove',
+      'Its slurry to three vermicompost beds under a lean-to; compost for the fodder and the food forest, the surplus sold'] },
+  { id: 'azolla_beds', name: 'Azolla Beds', local: 'அசோலா', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
+    rects: [[177, 22, 193, 56]], label: [185, 38], labelRot: 90, labelScale: 0.5,
+    notes: ['Eight shallow beds, 2 m × 2 m × 20 cm, lined, under a 50% shade net, beside the animal yard path; topped up from the rain tank',
+      'A protein top-up for the cows, goats and poultry, not a fodder replacement: sources give 0.5–2 kg a bed a day, so about 4–8 kg a day here; 1.5–2 kg a cow a day is the usual feeding rate'] },
   // goats beside the dairy, by the farm gate
   { id: 'goat_shed2', name: 'Goat Shed', local: 'ஆட்டுக் கொட்டகை', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
     rects: [[232, 42, 246, 82]], label: [235, 62], labelScale: 0.8,
-    notes: ['12 does and a buck on two slatted decks 3\' up, about 12 sq.ft a head, kids alongside; a ramp down to the run', 'Under a tiled lean-to on the north wall'] },
+    notes: ['12 does and a buck on two slatted decks 3\' up, about 12 sq.ft a head, kids alongside; a ramp down to the run', 'Under a tiled lean-to on the north wall',
+      'The roof\'s rain, with the dairy shed\'s, the dairy store\'s and the hay shed\'s, goes by gutters and first-flush filters to a 20,000 L rain tank beside the goat shed; the tank feeds the dairy tank and the troughs, and its overflow runs in a buried pipe to the farm pond'] },
   { id: 'goat_run2', name: 'Goat Run', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[206, 46, 232, 82]], label: [219, 64], labelScale: 0.8,
     notes: ['26\' × 36\' fenced run with a trough; cut fodder-tree leaf is fed here'] },
@@ -405,7 +412,7 @@ const FARM2_ROOMS = [
   // ducks on the farm pond in the north-east (water in Ishanya)
   { id: 'duck_house', name: 'Duck House', local: 'வாத்து', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
     rects: [[192, 216, 206, 230]], label: [199, 223], labelScale: 0.5,
-    notes: ['25 egg ducks: a 14\' × 14\' lean-to with straw nests, shut in at night'] },
+    notes: ['25 egg ducks: a 14\' × 14\' lean-to with straw nests, shut in at night', 'Its roof\'s gutter spills straight into the pond'] },
   { id: 'duck_run', name: 'Duck Run', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[206, 216, 236, 232]], label: [221, 224], labelScale: 0.5,
     notes: ['Fenced run from the duck house down to the pond\'s edge'] },
@@ -809,10 +816,13 @@ const OUTSIDE = [
 
 // ---- the extension's fittings (Second Home), all on the ground ----
 Object.assign(FARM, {
-  biogas2: { x: 185, y: 4, r: 4.2, m3: 2 },
+  biogas2: { x: 185, y: 4, r: 4.8, m3: 3 },     // 3 m³ for the dairy's 50–75 kg of dung a day (50 kg suits 2 m³, 75 kg 3 m³)
   pond: { x: 213, y: 264, w: 46, d: 56, depth: 8 },
   borewell2: { x: 243, y: 297 },                 // the farm borewell in the plot's north-east corner, for the pond, the fodder and the sheds
   dairyTank: { x: 228.5, y: 40.5, litres: 2000 },
+  // the shed roofs' rain: underground beside the goat shed, 12' × 8' × 7'-6" inside ≈ 20,000 L; overflow to the pond
+  rainTank2: { x: 222, y: 86.5, w: 12, d: 8, depth: 7.5, litres: 20000 },
+  rainRoofs: ['dairy_shed', 'dairy_store', 'hay_shed', 'goat_shed2', 'duck_house'],   // the duck house's gutter goes straight to the pond
   apiary: [0, 224, 40, 264],
 });
 const hfence = (x0, x1, y) => yard({ t: 'fence', x: (x0 + x1) / 2, y, len: x1 - x0 });            // a fence along x at y
@@ -842,8 +852,15 @@ const EXTENSION = [
   // the hay and straw shed
   yard({ t: 'leanTo', x: 216, y: 34, w: 16, d: 20, h: 10, drop: 1.5, rot: 270 }),
   yard({ t: 'hayStack', x: 212, y: 34, r: 3.4, h: 7 }), yard({ t: 'hayStack', x: 220, y: 34, r: 3.4, h: 7 }),
+  // silage bags along both long sides of the hay shed
+  ...[210, 215, 220].flatMap(x => [28.2, 40.2].map(y => yard({ t: 'sacks', x, y }))),
+  // the roofs' rain: first-flush filter drums at the dairy shed's, the goat shed's and the hay shed's low corners, the rain tank's cover
+  ...[[230, 23.5], [230.5, 84.5], [205, 43.8]].map(([x, y]) => yard({ t: 'rwh', x, y })),
+  yard({ t: 'cover', x: FARM.rainTank2.x, y: FARM.rainTank2.y, w: FARM.rainTank2.w, d: FARM.rainTank2.d }),
+  // azolla beds beside the animal yard path
+  ...[181, 189].flatMap(x => [26, 34, 42, 50].map(y => yard({ t: 'azollaBed', x, y, w: 6.5, d: 6.5 }))),
   // biogas plant and the compost shed with three vermicompost beds
-  yard({ t: 'biogas', x: 185, y: 4, r: 4.2, rot: 0 }),
+  yard({ t: 'biogas', x: FARM.biogas2.x, y: FARM.biogas2.y, r: FARM.biogas2.r, rot: 0 }),
   yard({ t: 'leanTo', x: 185, y: -21, w: 16, d: 8, h: 8.5, drop: 1.2 }),
   ...[179.5, 185, 190.5].map(x => yard({ t: 'compostBin', x, y: -22.5 })),
   yard({ t: 'sacks', x: 185, y: -15.5 }),

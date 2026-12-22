@@ -1597,6 +1597,10 @@ const F = {
     box(g, w, 0.02, d, 0, 0.6, 0, M.pondWater).castShadow = false;
     const ramp = box(g, 3, 0.15, 6, -w / 2 + 1.5, 0.6, -d / 2 + 4, M.woodMid); ramp.rotation.x = 0.12;
   },
+  azollaBed(g, { w = 6.5, d = 6.5 }) {                  // shallow azolla bed: a low brick kerb, the green fern mat on the water
+    for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.6, 0.6], [0, d / 2, w + 0.6, 0.6], [-w / 2, 0, 0.6, d], [w / 2, 0, 0.6, d]]) box(g, sx, 0.8, sz, x, 0, z, M.stepSide);
+    box(g, w - 0.2, 0.02, d - 0.2, 0, 0.6, 0, M.leaf).castShadow = false;
+  },
 };
 M.duckFeather = std(0xefece4, 0.9); M.duckBill = std(0xc98a2e, 0.8);
 M.cowHide = std(0xe4e0d8, 0.95); M.cowDark = std(0x3a3a3a, 0.9); M.goatHide = std(0x4a4440, 0.95);
