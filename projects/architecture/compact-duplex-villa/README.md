@@ -264,7 +264,7 @@ The check prints the room schedule side by side with the duplex.
 
 | File | |
 | --- | --- |
-| `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-villa`](../../viewer/?plan=compact-duplex-villa) |
+| `index.html` | Opens this plan in the shared viewer, [`viewer/?plan=compact-duplex-villa`](../viewer/?plan=compact-duplex-villa) |
 | `plan.js` | Plot, rooms, doors, windows, furniture and derived geometry for all three levels, and the viewer's `SITE` block |
 | `check-plan.mjs` | Rule check, NBC and furniture-fit checks, and the side-by-side schedule |
 | `assets/images/` | The renders above |

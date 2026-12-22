@@ -1,0 +1,5 @@
+# Cloudflare static asset headers. The notes are for GitHub readers, not search results.
+/*.md
+  X-Robots-Tag: noindex
+/assets/*
+  Cache-Control: public, max-age=86400

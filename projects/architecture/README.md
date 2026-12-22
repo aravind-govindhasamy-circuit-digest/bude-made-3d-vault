@@ -1,6 +1,6 @@
 # 🏛️ Architecture & Building Projects
 
-This folder contains all residential, homestead, and architectural building projects in the vault.
+This folder contains all residential, homestead, and architectural building projects in BUDE MADE Homes.
 
 ## 📋 Catalog of Buildings
 
@@ -8,7 +8,7 @@ This folder contains all residential, homestead, and architectural building proj
 | :--- | :--- | :--- | :--- | :--- |
 | **First Home** | 3-Bedroom G+1 | 1,054 + 1,054 sq.ft built-up + a 372 sq.ft stair room and service room | Master suite with walk-in and window seat, compact U stair in a closed stair hall beside the portico, fitted kitchen, the stair room and service room as one block with solar on its roof, portico, kitchen yard, laundry court, on a village farm with a cow, goats, hens, a dog, biogas, a worker's home and a farm shop | [Open 3D Plan](./viewer/?plan=first-home) |
 | **Second Home** | The First Home on a 2-acre farm | 264' × 330' plot (2 acres) | The First Home unchanged in the south-west; a dairy, goat shed, country chickens, ducks on a farm pond, an apiary, a food forest, fodder, biogas, internal roads, a main gate and a farm gate | [Open 3D Plan](./viewer/?plan=second-home) · [Plan](./second-home/PLAN.md) · [Site SVG](./second-home/site-plan.svg) |
-| **Compact Duplex Lite** | 3-Bedroom Villa | 4,066 sq.ft carpet | Central courtyard, oonjal hall, Kerala tiled portico, car shed, roof service room | [Open 3D Plan](./viewer/?plan=compact-duplex-lite) |
+| **Compact Duplex Lite** | 4-Bedroom Villa | 4,066 sq.ft carpet | Central courtyard, oonjal hall, Kerala tiled portico, car shed, roof service room | [Open 3D Plan](./viewer/?plan=compact-duplex-lite) |
 | **Compact Duplex Villa** | Courtyard Duplex | 2,958 sq.ft carpet | Central OTS courtyard, lotus pond, NBC optimized | [Open 3D Plan](./viewer/?plan=compact-duplex-villa) |
 | **Duplex Villa** | Luxury Duplex | 4,651 sq.ft carpet | H-plan, home theatre, games lounge, private suites | [Open 3D Plan](./viewer/?plan=duplex-villa) |
 | **70-Cent Agro-Homestead** | Integrated Homestead | 30,492 sq.ft plot | Permaculture zones, 231kL fish pond, 10kWp solar | [Open Master Plan](./integrated-homestead-70cents/) |

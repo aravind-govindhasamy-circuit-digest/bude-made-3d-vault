@@ -1,77 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Second Home · Interactive 3D House Plan | Bude Made 3D Vault</title>
-  <!-- SEO: set the real site address with `npm run seo:url -- <url>` (scripts/set-site-url.mjs) -->
-  <meta name="description" content="Interactive 3D plan of the Second Home: the First Home's G+1 farmhouse, unchanged, in the south-west corner of a 2-acre farm with roads on the north and east, a dairy for four cows, a goat shed, country chickens, egg ducks on a farm pond, an apiary, a layered food forest, fodder fields, a biogas plant, internal roads, a main gate and a farm gate.">
-  <meta name="keywords" content="3D house plans, Three.js, WebGL, interactive 3D floor plan, Indian house plans, Tamil Nadu architecture, Vastu, 3D printing, OpenSCAD, STL viewer, 3MF viewer, G+1 house plan, 2 acre farm, dairy, goat shed, country chicken, ducks, farm pond, apiary, food forest, vastu farm layout">
-  <meta name="author" content="Aravind Govindhasamy">
+  <!-- Written by scripts/build-pages.mjs (npm run pages): edit that file, not this one. -->
+  <title>Second Home: 2-Acre Farmhouse and Farm Layout in 3D | BUDE MADE Homes</title>
+  <meta name="description" content="A 2-acre farm layout for Tamil Nadu with a 3-bedroom farmhouse, dairy, goat shed, duck pond, apiary and food forest. Explore the plan in 3D.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#07090e">
-  <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://SITE-URL.example/projects/architecture/viewer/?plan=second-home">
+  <link rel="canonical" href="https://homes.budeglobal.in/projects/architecture/second-home/">
+  <meta property="og:site_name" content="BUDE MADE Homes">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Second Home: 2-Acre Farmhouse and Farm Layout in 3D">
+  <meta property="og:description" content="A 2-acre farm layout for Tamil Nadu with a 3-bedroom farmhouse, dairy, goat shed, duck pond, apiary and food forest. Explore the plan in 3D.">
+  <meta property="og:url" content="https://homes.budeglobal.in/projects/architecture/second-home/">
+  <meta property="og:image" content="https://homes.budeglobal.in/assets/og/second-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="View from above of the 2-acre Second Home farm: the house, animal yards, fodder fields, food forest and pond">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#4169e1">
   <link rel="icon" href="../../../favicon.ico" sizes="any">
-  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="../../../site.webmanifest">
-  <meta property="og:site_name" content="Bude Made 3D Vault">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Second Home · Interactive 3D House Plan | Bude Made 3D Vault">
-  <meta property="og:description" content="Interactive 3D plan of the Second Home: the First Home's G+1 farmhouse, unchanged, in the south-west corner of a 2-acre farm with roads on the north and east, a dairy for four cows, a goat shed, country chickens, egg ducks on a farm pond, an apiary, a layered food forest, fodder fields, a biogas plant, internal roads, a main gate and a farm gate.">
-  <meta property="og:url" content="https://SITE-URL.example/projects/architecture/viewer/?plan=second-home">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Second Home · Interactive 3D House Plan | Bude Made 3D Vault">
-  <meta name="twitter:description" content="Interactive 3D plan of the Second Home: the First Home's G+1 farmhouse, unchanged, in the south-west corner of a 2-acre farm with roads on the north and east, a dairy for four cows, a goat shed, country chickens, egg ducks on a farm pond, an apiary, a layered food forest, fodder fields, a biogas plant, internal roads, a main gate and a farm gate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../../style.css">
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CreativeWork",
-        "name": "Second Home",
-        "description": "Interactive 3D plan of the Second Home: the First Home's G+1 farmhouse, unchanged, in the south-west corner of a 2-acre farm with roads on the north and east, a dairy for four cows, a goat shed, country chickens, egg ducks on a farm pond, an apiary, a layered food forest, fodder fields, a biogas plant, internal roads, a main gate and a farm gate.",
-        "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=second-home",
-        "genre": "Architectural house plan",
-        "author": {
-          "@type": "Person",
-          "name": "Aravind Govindhasamy"
-        },
-        "isPartOf": {
-          "@id": "https://SITE-URL.example/#website"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Bude Made 3D Vault",
-            "item": "https://SITE-URL.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Home Plans 3D Viewer",
-            "item": "https://SITE-URL.example/projects/architecture/viewer/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Second Home",
-            "item": "https://SITE-URL.example/projects/architecture/viewer/?plan=second-home"
-          }
-        ]
-      }
+   "@type": "Organization",
+   "@id": "https://homes.budeglobal.in/#org",
+   "name": "BUDE MADE",
+   "url": "https://homes.budeglobal.in/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://homes.budeglobal.in/assets/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "Bude Global Enterprise",
+    "url": "https://www.budeglobal.in/",
+    "sameAs": [
+     "https://github.com/BUDEGlobalEnterprise",
+     "https://linkedin.com/company/budeglobal",
+     "https://www.instagram.com/budeglobal",
+     "https://www.youtube.com/@BudeGlobalEnterprise",
+     "https://x.com/budeglobalerp"
     ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://homes.budeglobal.in/#website",
+   "name": "BUDE MADE Homes",
+   "url": "https://homes.budeglobal.in/",
+   "inLanguage": "en-IN",
+   "publisher": {
+    "@id": "https://homes.budeglobal.in/#org"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://homes.budeglobal.in/projects/architecture/second-home/#plan",
+   "name": "Second Home",
+   "headline": "Second Home: 2-Acre Farmhouse and Farm Layout in 3D",
+   "description": "A 2-acre farm layout for Tamil Nadu with a 3-bedroom farmhouse, dairy, goat shed, duck pond, apiary and food forest. Explore the plan in 3D.",
+   "url": "https://homes.budeglobal.in/projects/architecture/second-home/",
+   "image": "https://homes.budeglobal.in/assets/og/second-home.jpg",
+   "genre": "Architectural house plan",
+   "dateModified": "2026-12-22",
+   "inLanguage": "en-IN",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Aravind Govindhasamy"
+   },
+   "publisher": {
+    "@id": "https://homes.budeglobal.in/#org"
+   },
+   "isPartOf": {
+    "@id": "https://homes.budeglobal.in/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://homes.budeglobal.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Second Home",
+     "item": "https://homes.budeglobal.in/projects/architecture/second-home/"
+    }
+   ]
   }
+ ]
+}
   </script>
-  <script>location.replace('../viewer/?plan=second-home' + location.search.replace('?', '&'));</script>
 </head>
-<body><a href="../viewer/?plan=second-home">Open the 3D plan viewer</a></body>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="lockup" href="../../../" aria-label="BUDE MADE Homes, home page"><img src="../../../assets/brand/mark-royal.png" alt="" width="149" height="160"><span class="wordmark"><span>Bude</span><span>Made</span></span><span class="product">Homes</span></a>
+      <nav class="nav" aria-label="Main"><a href="../../../#houses">Houses</a><a href="../../../#farms">Farms</a><a href="../../../#faq">FAQ</a></nav>
+      <a class="btn" href="../../../projects/architecture/viewer/">Open the planner</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero"><div class="wrap">
+      <div>
+        <h1>Second Home</h1>
+        <p class="lede">The First Home on a 2-acre farm with a dairy, goats, ducks on a pond, bees and a food forest.</p>
+        <div class="btns"><a class="btn" href="../viewer/?plan=second-home">Open in 3D</a><a class="btn btn-line" href="../viewer/?plan=second-home&amp;view=cad">See the floor plan</a></div>
+      </div>
+      <a class="shot" href="../viewer/?plan=second-home"><img src="../../../assets/img/second-home.webp" alt="View from above of the 2-acre Second Home farm: the house, animal yards, fodder fields, food forest and pond" width="1200" height="675" fetchpriority="high"></a>
+    </div></div>
+    <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../../../">Home</a> / <a href="../../../#houses">House plans</a> / Second Home</nav>
+    <section><div class="wrap">
+      <div class="head prose"><h2>About this plan</h2><p>Second Home puts the First Home, unchanged, in the south-west corner of a 2-acre farm with roads on the north and east.</p><p>The farm has a dairy for four cows, a goat shed, country chickens, ducks on a farm pond, an apiary, a food forest, fodder fields and a biogas plant. Internal roads link a main gate and a farm gate.</p></div>
+      <dl class="facts"><div><dt>Carpet area, house</dt><dd>2,745 sq.ft</dd></div><div><dt>Ground floor</dt><dd>1,189 sq.ft</dd></div><div><dt>First floor</dt><dd>1,222 sq.ft</dd></div><div><dt>Terrace</dt><dd>335 sq.ft</dd></div><div><dt>Plot</dt><dd>264' × 330'</dd></div><div><dt>Facing</dt><dd>East</dd></div></dl>
+      <p class="note">More detail: <a class="more" href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault/blob/main/projects/architecture/second-home/PLAN.md">Farm plan</a>, <a class="more" href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault/blob/main/projects/architecture/second-home/BUDGET.md">Budget</a>, <a class="more" href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault/blob/main/projects/architecture/second-home/site-plan.svg">Site plan (SVG)</a></p>
+    </div></section>
+    <section class="soft"><div class="wrap">
+      <div class="head"><h2>Room sizes</h2><p>Clear sizes inside the walls, in feet and inches, taken from the 3D model.</p></div>
+      <div class="floors"><table><caption>Ground floor</caption><thead><tr><th scope="col">Room</th><th scope="col">Size</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Living</th><td>11'-6&quot; × 14'-7½&quot;</td><td>205 sq.ft</td></tr><tr><th scope="row">Pooja</th><td>3'-4½&quot; × 3'-10½&quot;</td><td>13 sq.ft</td></tr><tr><th scope="row">Dining</th><td>20'-10½&quot; × 5'-6&quot;</td><td>115 sq.ft</td></tr><tr><th scope="row">Bedroom Lobby</th><td>15'-0&quot; × 3'-6&quot;</td><td>53 sq.ft</td></tr><tr><th scope="row">Kitchen</th><td>14'-4½&quot; × 14'-6&quot;</td><td>208 sq.ft</td></tr><tr><th scope="row">Stair Hall</th><td>14'-3&quot; × 11'-4½&quot;</td><td>162 sq.ft</td></tr><tr><th scope="row">Store Room</th><td>8'-10½&quot; × 4'-6&quot;</td><td>40 sq.ft</td></tr><tr><th scope="row">Pantry</th><td>8'-10½&quot; × 4'-6&quot;</td><td>40 sq.ft</td></tr><tr><th scope="row">Bedroom 1</th><td>14'-4½&quot; × 11'-4½&quot;</td><td>164 sq.ft</td></tr><tr><th scope="row">Common Bath</th><td>6'-0&quot; × 11'-4½&quot;</td><td>68 sq.ft</td></tr><tr><th scope="row">Bedroom 2</th><td>8'-10½&quot; × 11'-4½&quot;</td><td>121 sq.ft</td></tr></tbody></table>
+<table><caption>First floor</caption><thead><tr><th scope="col">Room</th><th scope="col">Size</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Master Bedroom</th><td>12'-9&quot; × 24'-4½&quot;</td><td>351 sq.ft</td></tr><tr><th scope="row">Window Seat</th><td>2'-7½&quot; × 9'-1½&quot;</td><td>24 sq.ft</td></tr><tr><th scope="row">Walk-in Wardrobe</th><td>8'-10½&quot; × 11'-4½&quot;</td><td>101 sq.ft</td></tr><tr><th scope="row">Master Bath</th><td>6'-0&quot; × 11'-4½&quot;</td><td>68 sq.ft</td></tr><tr><th scope="row">Work Space</th><td>14'-4½&quot; × 11'-4½&quot;</td><td>164 sq.ft</td></tr><tr><th scope="row">Stair Hall</th><td>14'-3&quot; × 11'-4½&quot;</td><td>162 sq.ft</td></tr><tr><th scope="row">Projector Room</th><td>14'-4½&quot; × 24'-6&quot;</td><td>352 sq.ft</td></tr></tbody></table>
+<table><caption>Terrace</caption><thead><tr><th scope="col">Room</th><th scope="col">Size</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Stair Room</th><td>14'-4½&quot; × 11'-3&quot;</td><td>162 sq.ft</td></tr><tr><th scope="row">Service Room</th><td>15'-4½&quot; × 11'-3&quot;</td><td>173 sq.ft</td></tr></tbody></table>
+<table><caption>Outbuildings</caption><thead><tr><th scope="col">Room</th><th scope="col">Size</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Feed Store</th><td>13'-3&quot; × 7'-3&quot;</td><td>96 sq.ft</td></tr><tr><th scope="row">Pumpset Room</th><td>5'-3&quot; × 5'-3&quot;</td><td>28 sq.ft</td></tr><tr><th scope="row">Farm Shop</th><td>8'-4½&quot; × 11'-3&quot;</td><td>115 sq.ft</td></tr><tr><th scope="row">Common Bathroom</th><td>4'-6&quot; × 6'-4½&quot;</td><td>29 sq.ft</td></tr><tr><th scope="row">Utility Room</th><td>6'-6&quot; × 11'-3&quot;</td><td>73 sq.ft</td></tr><tr><th scope="row">Worker's Room</th><td>10'-6&quot; × 11'-3&quot;</td><td>118 sq.ft</td></tr><tr><th scope="row">Kitchen</th><td>6'-4½&quot; × 5'-4½&quot;</td><td>34 sq.ft</td></tr><tr><th scope="row">Bath</th><td>6'-4½&quot; × 5'-4½&quot;</td><td>34 sq.ft</td></tr><tr><th scope="row">Dairy Store</th><td>13'-3&quot; × 15'-3&quot;</td><td>202 sq.ft</td></tr></tbody></table></div>
+      <p class="note">This is a concept plan. A licensed architect and a structural engineer must approve drawings for your plot before you build.</p>
+    </div></section>
+    <section><div class="wrap">
+      <div class="head"><h2>More plans</h2></div>
+      <div class="cards"><a class="card" href="../../../projects/architecture/compact-duplex-lite/"><img src="../../../assets/img/compact-duplex-lite.webp" alt="Street view of the Compact Duplex Lite, a blue-and-white courtyard duplex with a tiled portico" width="1200" height="675" loading="lazy" decoding="async"><div><p class="spec">4 bedrooms · courtyard</p><h3>Compact Duplex Lite</h3><p>A central courtyard, an oonjal hall and a south-east kitchen, in a Chettinad blue-and-white finish.</p><span class="more">See the plan</span></div></a>
+<a class="card" href="../../../projects/architecture/first-home/"><img src="../../../assets/img/first-home.webp" alt="Street view of the First Home, a two-storey farmhouse with a stone-clad stair hall and a tiled car shed" width="1200" height="675" loading="lazy" decoding="async"><div><p class="spec">3 bedrooms · village farm</p><h3>First Home</h3><p>Two bedrooms downstairs and a master suite upstairs, on a working farm with a cow, goats, hens and biogas.</p><span class="more">See the plan</span></div></a>
+<a class="card" href="../../../projects/architecture/compact-duplex-villa/"><img src="../../../assets/img/compact-duplex-villa.webp" alt="Street view of the Compact Duplex Villa" width="1200" height="675" loading="lazy" decoding="async"><div><p class="spec">Courtyard · lotus pond</p><h3>Compact Duplex Villa</h3><p>Every room sized to its furniture and to NBC 2016 minimums, around an open courtyard with a lotus pond.</p><span class="more">See the plan</span></div></a></div>
+    </div></section>
+    <script>/* old links such as ?floor=1 meant the viewer */ if (location.search.match(/[?&](floor|view|room|services|sim|years)=/)) location.replace('../viewer/?plan=second-home&' + location.search.slice(1));</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div><a class="lockup" href="../../../" aria-label="BUDE MADE Homes, home page"><img src="../../../assets/brand/mark-white.png" alt="" width="148" height="160"><span class="wordmark"><span>Bude</span><span>Made</span></span><span class="product">Homes</span></a><p>3D house and farm plans for Tamil Nadu, open in your browser.</p></div>
+        <nav aria-label="Houses"><h2>Houses</h2><a href="../../../projects/architecture/compact-duplex-lite/">Compact Duplex Lite</a><a href="../../../projects/architecture/first-home/">First Home</a><a href="../../../projects/architecture/second-home/">Second Home</a><a href="../../../projects/architecture/compact-duplex-villa/">Compact Duplex Villa</a><a href="../../../projects/architecture/duplex-villa/">Duplex Villa</a></nav>
+        <nav aria-label="Farms"><h2>Farms</h2><a href="../../../projects/architecture/salem-dharmapuri-farm-5acres/">5-Acre Salem–Dharmapuri Farm</a><a href="../../../projects/architecture/integrated-homestead-70cents/">70-Cent Integrated Homestead</a></nav>
+        <nav aria-label="More"><h2>More</h2><a href="../../../projects/architecture/viewer/">Home planner</a><a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault">Source on GitHub</a><a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-prints">3D print projects</a><a href="https://www.budeglobal.in/">Bude Global</a></nav>
+      </div>
+      <div class="legal"><span>BUDE MADE — A Bude Global project</span><span>Concept plans, not construction drawings. © 2026 Bude Global Enterprise</span></div>
+    </div>
+  </footer>
+</body>
 </html>
-
-

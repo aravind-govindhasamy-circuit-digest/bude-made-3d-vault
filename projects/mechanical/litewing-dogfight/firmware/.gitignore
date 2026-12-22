@@ -1,7 +1,0 @@
-# Built by embed_game.py from ../index.html and ../game
-src/web_assets_game.cpp
-# Schematik's own game files, if you add them (see the README). Do not publish them here.
-skyflight/
-# Your Wi-Fi name and password
-include/secrets.h
-.pio/

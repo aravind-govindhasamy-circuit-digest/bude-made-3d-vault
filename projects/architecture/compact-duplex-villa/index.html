@@ -1,84 +1,163 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compact Duplex Villa · Interactive 3D House Plan | Bude Made 3D Vault</title>
-  <!-- SEO: set the real site address with `npm run seo:url -- <url>` (scripts/set-site-url.mjs) -->
-  <meta name="description" content="Interactive 3D plan of a 2,958 sq.ft carpet courtyard duplex with every room sized to its furniture and NBC 2016 minimums: central OTS courtyard, lotus pond, Vastu grid and room schedule.">
-  <meta name="keywords" content="3D house plans, Three.js, WebGL, interactive 3D floor plan, Indian house plans, Tamil Nadu architecture, Vastu, 3D printing, OpenSCAD, STL viewer, 3MF viewer, compact duplex villa">
-  <meta name="author" content="Aravind Govindhasamy">
+  <!-- Written by scripts/build-pages.mjs (npm run pages): edit that file, not this one. -->
+  <title>Compact Duplex Villa: Courtyard Duplex House Plan in 3D | BUDE MADE Homes</title>
+  <meta name="description" content="A courtyard duplex house plan with a lotus pond, sized room by room to its furniture and NBC 2016 minimums. See every room size and walk it in 3D.">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#07090e">
-  <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-villa">
+  <link rel="canonical" href="https://homes.budeglobal.in/projects/architecture/compact-duplex-villa/">
+  <meta property="og:site_name" content="BUDE MADE Homes">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="Compact Duplex Villa: Courtyard Duplex House Plan in 3D">
+  <meta property="og:description" content="A courtyard duplex house plan with a lotus pond, sized room by room to its furniture and NBC 2016 minimums. See every room size and walk it in 3D.">
+  <meta property="og:url" content="https://homes.budeglobal.in/projects/architecture/compact-duplex-villa/">
+  <meta property="og:image" content="https://homes.budeglobal.in/assets/og/compact-duplex-villa.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Street view of the Compact Duplex Villa">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#4169e1">
   <link rel="icon" href="../../../favicon.ico" sizes="any">
-  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="../../../site.webmanifest">
-  <meta property="og:site_name" content="Bude Made 3D Vault">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Compact Duplex Villa · Interactive 3D House Plan | Bude Made 3D Vault">
-  <meta property="og:description" content="Interactive 3D plan of a 2,958 sq.ft carpet courtyard duplex with every room sized to its furniture and NBC 2016 minimums: central OTS courtyard, lotus pond, Vastu grid and room schedule.">
-  <meta property="og:url" content="https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-villa">
-  <meta property="og:image" content="https://SITE-URL.example/projects/architecture/compact-duplex-villa/assets/images/compact-duplex-villa-all-iso.png">
-  <meta property="og:image:width" content="1904">
-  <meta property="og:image:height" content="929">
-  <meta property="og:image:alt" content="3D view of the Compact Duplex Villa plan">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Compact Duplex Villa · Interactive 3D House Plan | Bude Made 3D Vault">
-  <meta name="twitter:description" content="Interactive 3D plan of a 2,958 sq.ft carpet courtyard duplex with every room sized to its furniture and NBC 2016 minimums: central OTS courtyard, lotus pond, Vastu grid and room schedule.">
-  <meta name="twitter:image" content="https://SITE-URL.example/projects/architecture/compact-duplex-villa/assets/images/compact-duplex-villa-all-iso.png">
-  <meta name="twitter:image:alt" content="3D view of the Compact Duplex Villa plan">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../../style.css">
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CreativeWork",
-        "name": "Compact Duplex Villa",
-        "description": "Interactive 3D plan of a 2,958 sq.ft carpet courtyard duplex with every room sized to its furniture and NBC 2016 minimums: central OTS courtyard, lotus pond, Vastu grid and room schedule.",
-        "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-villa",
-        "genre": "Architectural house plan",
-        "image": "https://SITE-URL.example/projects/architecture/compact-duplex-villa/assets/images/compact-duplex-villa-all-iso.png",
-        "author": {
-          "@type": "Person",
-          "name": "Aravind Govindhasamy"
-        },
-        "isPartOf": {
-          "@id": "https://SITE-URL.example/#website"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Bude Made 3D Vault",
-            "item": "https://SITE-URL.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Home Plans 3D Viewer",
-            "item": "https://SITE-URL.example/projects/architecture/viewer/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Compact Duplex Villa",
-            "item": "https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-villa"
-          }
-        ]
-      }
+   "@type": "Organization",
+   "@id": "https://homes.budeglobal.in/#org",
+   "name": "BUDE MADE",
+   "url": "https://homes.budeglobal.in/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://homes.budeglobal.in/assets/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "Bude Global Enterprise",
+    "url": "https://www.budeglobal.in/",
+    "sameAs": [
+     "https://github.com/BUDEGlobalEnterprise",
+     "https://linkedin.com/company/budeglobal",
+     "https://www.instagram.com/budeglobal",
+     "https://www.youtube.com/@BudeGlobalEnterprise",
+     "https://x.com/budeglobalerp"
     ]
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://homes.budeglobal.in/#website",
+   "name": "BUDE MADE Homes",
+   "url": "https://homes.budeglobal.in/",
+   "inLanguage": "en-IN",
+   "publisher": {
+    "@id": "https://homes.budeglobal.in/#org"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://homes.budeglobal.in/projects/architecture/compact-duplex-villa/#plan",
+   "name": "Compact Duplex Villa",
+   "headline": "Compact Duplex Villa: Courtyard Duplex House Plan in 3D",
+   "description": "A courtyard duplex house plan with a lotus pond, sized room by room to its furniture and NBC 2016 minimums. See every room size and walk it in 3D.",
+   "url": "https://homes.budeglobal.in/projects/architecture/compact-duplex-villa/",
+   "image": "https://homes.budeglobal.in/assets/og/compact-duplex-villa.jpg",
+   "genre": "Architectural house plan",
+   "dateModified": "2026-12-22",
+   "inLanguage": "en-IN",
+   "isAccessibleForFree": true,
+   "author": {
+    "@type": "Person",
+    "name": "Aravind Govindhasamy"
+   },
+   "publisher": {
+    "@id": "https://homes.budeglobal.in/#org"
+   },
+   "isPartOf": {
+    "@id": "https://homes.budeglobal.in/#website"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://homes.budeglobal.in/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Compact Duplex Villa",
+     "item": "https://homes.budeglobal.in/projects/architecture/compact-duplex-villa/"
+    }
+   ]
   }
+ ]
+}
   </script>
-  <script>location.replace('../viewer/?plan=compact-duplex-villa' + location.search.replace('?', '&'));</script>
 </head>
-<body><a href="../viewer/?plan=compact-duplex-villa">Open the 3D plan viewer</a></body>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="lockup" href="../../../" aria-label="BUDE MADE Homes, home page"><img src="../../../assets/brand/mark-royal.png" alt="" width="149" height="160"><span class="wordmark"><span>Bude</span><span>Made</span></span><span class="product">Homes</span></a>
+      <nav class="nav" aria-label="Main"><a href="../../../#houses">Houses</a><a href="../../../#farms">Farms</a><a href="../../../#faq">FAQ</a></nav>
+      <a class="btn" href="../../../projects/architecture/viewer/">Open the planner</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero"><div class="wrap">
+      <div>
+        <h1>Compact Duplex Villa</h1>
+        <p class="lede">Every room sized to its furniture and to NBC 2016 minimums, around an open courtyard with a lotus pond.</p>
+        <div class="btns"><a class="btn" href="../viewer/?plan=compact-duplex-villa">Open in 3D</a><a class="btn btn-line" href="../viewer/?plan=compact-duplex-villa&amp;view=cad">See the floor plan</a></div>
+      </div>
+      <a class="shot" href="../viewer/?plan=compact-duplex-villa"><img src="../../../assets/img/compact-duplex-villa.webp" alt="Street view of the Compact Duplex Villa" width="1200" height="675" fetchpriority="high"></a>
+    </div></div>
+    <nav class="wrap crumbs" aria-label="Breadcrumb"><a href="../../../">Home</a> / <a href="../../../#houses">House plans</a> / Compact Duplex Villa</nav>
+    <section><div class="wrap">
+      <div class="head prose"><h2>About this plan</h2><p>Every room in this duplex is sized to the furniture it holds and to the minimums in the National Building Code of India (NBC 2016).</p><p>The rooms sit around an open-to-sky courtyard with a lotus pond.</p></div>
+      <dl class="facts"><div><dt>Carpet area, house</dt><dd>2,958 sq.ft</dd></div><div><dt>Ground floor</dt><dd>1,587 sq.ft</dd></div><div><dt>First floor</dt><dd>1,277 sq.ft</dd></div><div><dt>Roof terrace</dt><dd>94 sq.ft</dd></div><div><dt>Plot</dt><dd>103' × 140'</dd></div><div><dt>Facing</dt><dd>East</dd></div></dl>
+    </div></section>
+    <section class="soft"><div class="wrap">
+      <div class="head"><h2>Room sizes</h2><p>Clear sizes inside the walls, in feet and inches, taken from the 3D model.</p></div>
+      <div class="floors"><table><caption>Ground floor</caption><thead><tr><th scope="col">Room</th><th scope="col">Size</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Entrance Foyer</th><td>7'-9&quot; × 6'-4½&quot;</td><td>49 sq.ft</td></tr><tr><th scope="row">Formal Living</th><td>15'-6&quot; × 13'-1½&quot;</td><td>203 sq.ft</td></tr><tr><th scope="row">Family Hall</th><td>11'-1½&quot; × 14'-7½&quot;</td><td>251 sq.ft</td></tr><tr><th scope="row">Pooja Room</th><td>5'-10½&quot; × 6'-4½&quot;</td><td>37 sq.ft</td></tr><tr><th scope="row">Dining</th><td>15'-7½&quot; × 13'-3&quot;</td><td>207 sq.ft</td></tr><tr><th scope="row">Open Kitchen</th><td>11'-1½&quot; × 9'-6&quot;</td><td>106 sq.ft</td></tr><tr><th scope="row">Closed Kitchen</th><td>9'-1½&quot; × 7'-10½&quot;</td><td>72 sq.ft</td></tr><tr><th scope="row">Store</th><td>3'-10½&quot; × 9'-6&quot;</td><td>37 sq.ft</td></tr><tr><th scope="row">Utility &amp; Wash</th><td>5'-10½&quot; × 7'-10½&quot;</td><td>46 sq.ft</td></tr><tr><th scope="row">Common Bath</th><td>5'-10½&quot; × 5'-10½&quot;</td><td>35 sq.ft</td></tr><tr><th scope="row">Bedroom Lobby</th><td>12'-6&quot; × 5'-10½&quot;</td><td>73 sq.ft</td></tr><tr><th scope="row">Staircase</th><td>10'-1½&quot; × 10'-1½&quot;</td><td>103 sq.ft</td></tr><tr><th scope="row">Bedroom 2</th><td>13'-6&quot; × 12'-0&quot;</td><td>162 sq.ft</td></tr><tr><th scope="row">Suite 2 Wardrobe</th><td>4'-9&quot; × 20'-6&quot;</td><td>97 sq.ft</td></tr><tr><th scope="row">Suite 2 Bath</th><td>13'-6&quot; × 8'-0&quot;</td><td>108 sq.ft</td></tr></tbody></table>
+<table><caption>First floor</caption><thead><tr><th scope="col">Room</th><th scope="col">Size</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Master Bedroom</th><td>13'-6&quot; × 12'-0&quot;</td><td>162 sq.ft</td></tr><tr><th scope="row">Walk-in Wardrobe</th><td>4'-9&quot; × 20'-6&quot;</td><td>97 sq.ft</td></tr><tr><th scope="row">Master Bath</th><td>13'-6&quot; × 8'-0&quot;</td><td>108 sq.ft</td></tr><tr><th scope="row">Linen Store</th><td>5'-10½&quot; × 5'-10½&quot;</td><td>35 sq.ft</td></tr><tr><th scope="row">Upper Lobby</th><td>12'-6&quot; × 5'-10½&quot;</td><td>73 sq.ft</td></tr><tr><th scope="row">Stairwell</th><td>10'-1½&quot; × 10'-1½&quot;</td><td>103 sq.ft</td></tr><tr><th scope="row">Upper Lounge</th><td>11'-1½&quot; × 13'-10½&quot;</td><td>291 sq.ft</td></tr><tr><th scope="row">Work Studio</th><td>15'-7½&quot; × 13'-1½&quot;</td><td>205 sq.ft</td></tr><tr><th scope="row">Game &amp; Theatre</th><td>15'-6&quot; × 13'-1½&quot;</td><td>203 sq.ft</td></tr></tbody></table>
+<table><caption>Roof terrace</caption><thead><tr><th scope="col">Room</th><th scope="col">Size</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Stair Cabin</th><td>9'-7½&quot; × 9'-9&quot;</td><td>94 sq.ft</td></tr></tbody></table>
+<table><caption>Outbuildings</caption><thead><tr><th scope="col">Room</th><th scope="col">Size</th><th scope="col">Area</th></tr></thead><tbody><tr><th scope="row">Car Garage</th><td>19'-4½&quot; × 13'-4½&quot;</td><td>259 sq.ft</td></tr><tr><th scope="row">Store Room</th><td>7'-4½&quot; × 13'-4½&quot;</td><td>99 sq.ft</td></tr><tr><th scope="row">Worker Room</th><td>12'-6&quot; × 11'-4½&quot;</td><td>142 sq.ft</td></tr><tr><th scope="row">Worker Kitchen</th><td>8'-4½&quot; × 11'-4½&quot;</td><td>95 sq.ft</td></tr><tr><th scope="row">Outside Bath</th><td>8'-3&quot; × 8'-3&quot;</td><td>68 sq.ft</td></tr><tr><th scope="row">Worker Bath</th><td>5'-4½&quot; × 11'-4½&quot;</td><td>61 sq.ft</td></tr><tr><th scope="row">Shop · Street Window</th><td>8'-3&quot; × 8'-3&quot;</td><td>68 sq.ft</td></tr><tr><th scope="row">Motor Room</th><td>3'-10½&quot; × 8'-3&quot;</td><td>32 sq.ft</td></tr><tr><th scope="row">Wash Store</th><td>3'-10½&quot; × 8'-3&quot;</td><td>32 sq.ft</td></tr><tr><th scope="row">Dog Room</th><td>8'-3&quot; × 8'-3&quot;</td><td>68 sq.ft</td></tr></tbody></table></div>
+      <p class="note">This is a concept plan. A licensed architect and a structural engineer must approve drawings for your plot before you build.</p>
+    </div></section>
+    <section><div class="wrap">
+      <div class="head"><h2>More plans</h2></div>
+      <div class="cards"><a class="card" href="../../../projects/architecture/compact-duplex-lite/"><img src="../../../assets/img/compact-duplex-lite.webp" alt="Street view of the Compact Duplex Lite, a blue-and-white courtyard duplex with a tiled portico" width="1200" height="675" loading="lazy" decoding="async"><div><p class="spec">4 bedrooms · courtyard</p><h3>Compact Duplex Lite</h3><p>A central courtyard, an oonjal hall and a south-east kitchen, in a Chettinad blue-and-white finish.</p><span class="more">See the plan</span></div></a>
+<a class="card" href="../../../projects/architecture/first-home/"><img src="../../../assets/img/first-home.webp" alt="Street view of the First Home, a two-storey farmhouse with a stone-clad stair hall and a tiled car shed" width="1200" height="675" loading="lazy" decoding="async"><div><p class="spec">3 bedrooms · village farm</p><h3>First Home</h3><p>Two bedrooms downstairs and a master suite upstairs, on a working farm with a cow, goats, hens and biogas.</p><span class="more">See the plan</span></div></a>
+<a class="card" href="../../../projects/architecture/second-home/"><img src="../../../assets/img/second-home.webp" alt="View from above of the 2-acre Second Home farm: the house, animal yards, fodder fields, food forest and pond" width="1200" height="675" loading="lazy" decoding="async"><div><p class="spec">3 bedrooms · 2 acres</p><h3>Second Home</h3><p>The First Home on a 2-acre farm with a dairy, goats, ducks on a pond, bees and a food forest.</p><span class="more">See the plan</span></div></a></div>
+    </div></section>
+    <script>/* old links such as ?floor=1 meant the viewer */ if (location.search.match(/[?&](floor|view|room|services|sim|years)=/)) location.replace('../viewer/?plan=compact-duplex-villa&' + location.search.slice(1));</script>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot">
+        <div><a class="lockup" href="../../../" aria-label="BUDE MADE Homes, home page"><img src="../../../assets/brand/mark-white.png" alt="" width="148" height="160"><span class="wordmark"><span>Bude</span><span>Made</span></span><span class="product">Homes</span></a><p>3D house and farm plans for Tamil Nadu, open in your browser.</p></div>
+        <nav aria-label="Houses"><h2>Houses</h2><a href="../../../projects/architecture/compact-duplex-lite/">Compact Duplex Lite</a><a href="../../../projects/architecture/first-home/">First Home</a><a href="../../../projects/architecture/second-home/">Second Home</a><a href="../../../projects/architecture/compact-duplex-villa/">Compact Duplex Villa</a><a href="../../../projects/architecture/duplex-villa/">Duplex Villa</a></nav>
+        <nav aria-label="Farms"><h2>Farms</h2><a href="../../../projects/architecture/salem-dharmapuri-farm-5acres/">5-Acre Salem–Dharmapuri Farm</a><a href="../../../projects/architecture/integrated-homestead-70cents/">70-Cent Integrated Homestead</a></nav>
+        <nav aria-label="More"><h2>More</h2><a href="../../../projects/architecture/viewer/">Home planner</a><a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault">Source on GitHub</a><a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-prints">3D print projects</a><a href="https://www.budeglobal.in/">Bude Global</a></nav>
+      </div>
+      <div class="legal"><span>BUDE MADE — A Bude Global project</span><span>Concept plans, not construction drawings. © 2026 Bude Global Enterprise</span></div>
+    </div>
+  </footer>
+</body>
 </html>
-
-

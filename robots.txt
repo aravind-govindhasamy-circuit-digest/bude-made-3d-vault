@@ -1,5 +1,4 @@
-# Bude Made 3D Vault
 User-agent: *
 Allow: /
 
-Sitemap: https://SITE-URL.example/sitemap.xml
+Sitemap: https://homes.budeglobal.in/sitemap.xml

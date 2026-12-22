@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bude-made-homes",
+  "account_id": "eef0077bcc0fc0def48e1e2b37f997f9",
+  "compatibility_date": "2026-12-22",
+  // one public address only, so search engines don't see a duplicate on workers.dev
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": ".", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "homes.budeglobal.in", "custom_domain": true }]
+}
