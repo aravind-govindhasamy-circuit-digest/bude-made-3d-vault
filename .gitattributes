@@ -32,3 +32,6 @@
 *.psd filter=lfs diff=lfs merge=lfs -text
 *.mp4 filter=lfs diff=lfs merge=lfs -text
 *.mov filter=lfs diff=lfs merge=lfs -text
+
+# --- Markdown: LF on every checkout, so generated files (BUDGET.md, SERVICES.md, ISSUES.md) match their generators on Windows ---
+*.md text eol=lf

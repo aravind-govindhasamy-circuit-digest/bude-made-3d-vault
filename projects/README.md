@@ -11,12 +11,12 @@ projects/
 │   ├── compact-duplex-lite/          # 4-bedroom H-plan duplex, south-east kitchen & inside stair
 │   ├── compact-duplex-villa/         # Compact courtyard duplex (2,958 sq.ft carpet, OTS pond)
 │   ├── duplex-villa/                 # Grand H-shaped duplex villa with theatre & studios
-│   ├── tropical-courtyard-villa/     # Single-storey Kerala vernacular courtyard villa
 │   ├── integrated-homestead-70cents/ # 70-Cent (30,492 sq.ft) mechanized agro-homestead
 │   └── salem-dharmapuri-farm-5acres/ # 5-Acre semi-arid farm: 14-guild food forest, pond, goats & apiary
 │
 ├── mechanical/               # Mechanical engineering & robotics CAD
 │   ├── esp32-mini-tank/              # Palm-sized IR battle tank: ESP32-C3, phone control, printed tracks
+│   ├── litewing-dogfight/            # Browser dogfight game, steered by tilting a LiteWing in your hand
 │   ├── robotic-arm-joint/            # High-torque servo joint & cycloidal drive assemblies
 │   └── README.md                     # Standards for STEP, Fusion 360 & tolerance engineering
 │

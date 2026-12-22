@@ -56,7 +56,7 @@
           "Vastu grid overlay",
           "Room schedule and inspector",
           "CAD line drawing mode",
-          "Walk mode",
+          "Third-person walk-through with gamepad support",
           "GLB and STL export",
           "High-resolution PNG export"
         ],
@@ -78,12 +78,6 @@
             "name": "Duplex Villa",
             "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=duplex-villa",
             "description": "Interactive 3D plan of an H-shaped concrete duplex on a 33-cent walled rural plot in Tamil Nadu: grand suites, home theatre, games lounge, site plan, plan checks and a 10-year budget roadmap."
-          },
-          {
-            "@type": "CreativeWork",
-            "name": "Tropical Courtyard Villa",
-            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=tropical-courtyard-villa",
-            "description": "Interactive 3D plan of an east-facing single-storey Kerala vernacular villa: hip roof, thinnai verandah, central hall, pooja room, Vastu grid, OpenSCAD source and 3D printable STL."
           }
         ]
       },
@@ -119,14 +113,14 @@
 </head>
 <body>
   <div id="stage" aria-label="3D floor plan"></div>
+  <div class="loading" id="loading" role="status"><span>Building the 3D house…</span></div>
 
   <div class="actions" id="actions">
     <button class="btn mobile-only" id="btn-layers">Layers</button>
     <button class="btn mobile-only" id="btn-rooms">Rooms</button>
-    <button class="btn" id="btn-walk" title="Walk through the house at eye height: W A S D, mouse to look, Esc to stop">Walk</button>
+    <button class="btn" id="btn-walk" title="Walk through as a 5'6&quot; person: a gamepad (left stick walk, right stick look, A to run, Y first person, Start to stop) or W A S D, mouse, Shift, V, Esc">Walk</button>
     <button class="btn" id="btn-glb" title="Download the house as a 3D model (.glb) for Blender, Windows 3D Viewer or a phone's AR viewer">3D model</button>
     <button class="btn" id="btn-stl" title="Download STL files at 1:100, one per floor, for a 3D printer">3D print</button>
-    <button class="btn" id="btn-refs">References</button>
     <button class="btn ink" id="btn-shot" title="Download a high-resolution PNG of the current view">Save PNG</button>
   </div>
 
@@ -143,6 +137,7 @@
   </header>
 
   <aside class="side left card" id="panel-left" aria-label="View controls">
+    <button class="collapse" data-collapse aria-expanded="true" title="Collapse panel">‹</button>
     <section id="floor-sec">
       <h2>Floor</h2>
       <div class="seg" id="floor-switch"></div>
@@ -246,23 +241,19 @@
   <p class="hint" id="hint"></p>
   <div class="tooltip" id="tooltip" hidden></div>
 
-  <dialog id="refs" aria-label="Reference images">
-    <div class="refs-head">
-      <h2>References used for this plan</h2>
-      <button class="icon" data-close aria-label="Close">×</button>
-    </div>
-    <div class="refs-grid">
-      <figure><img src="../tropical-courtyard-villa/ref-images/tropical_villa_reference_facade_and_plan.jpg" alt="Kerala villa facade and original plan" loading="lazy">
-        <figcaption><b>1 · Starting point.</b> Kerala tropical villa: sloped tiled roof, thinnai seating along the left, central foyer.</figcaption></figure>
-      <figure><img src="../tropical-courtyard-villa/ref-images/vastu_purusha_mandala_reference.jpg" alt="Vastu purusha mandala" loading="lazy">
-        <figcaption><b>2 · Vastu mandala.</b> Toggle <i>Vastu grid</i> to see the nine zones over this plan.</figcaption></figure>
-      <figure><img src="../tropical-courtyard-villa/ref-images/ref_plan_3.png" alt="3D cutaway house plan with porch, stairs, hall, pooja and kitchen" loading="lazy">
-        <figcaption><b>3 · Placements &amp; view.</b> Porch with car and gate at the front-left, stairs behind it, kitchen and wash area at the rear.</figcaption></figure>
-      <figure><img src="../tropical-courtyard-villa/ref-images/ref_plan_4_bw.png" alt="Black and white CAD floor plan" loading="lazy">
-        <figcaption><b>4 · CAD style.</b> Black &amp; white line drawing, which the <i>CAD drawing</i> view reproduces.</figcaption></figure>
-    </div>
-  </dialog>
-
-  <script type="module" src="app.js"></script>
+  <script>
+    // If the viewer cannot start (the three.js CDN unreachable, a script error), say so instead of leaving a blank page.
+    function viewerFailed(msg) {
+      const box = document.getElementById('loading');
+      if (!box || window.villa) return;
+      box.classList.add('failed');
+      const btn = Object.assign(document.createElement('button'), { className: 'btn ink', textContent: 'Reload' });
+      btn.onclick = () => location.reload();
+      box.replaceChildren(Object.assign(document.createElement('span'), { textContent: 'The 3D viewer could not start: ' + msg + '. Check the connection and reload.' }), btn);
+    }
+    addEventListener('error', e => viewerFailed(e.message || 'a script did not load'));
+    addEventListener('unhandledrejection', e => viewerFailed(e.reason?.message || String(e.reason)));
+  </script>
+  <script type="module" src="app.js" onerror="viewerFailed('a script it needs did not load')"></script>
 </body>
 </html>

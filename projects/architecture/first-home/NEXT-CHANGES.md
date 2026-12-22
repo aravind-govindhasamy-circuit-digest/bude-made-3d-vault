@@ -1,5 +1,285 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 15: the front moved 3' east (Dec 17, built)
+
+Their words: "Move the front 3'".
+
+- **Moved 3' east:** the sit-out with its thinnais, the portico and its steps, the stair hall, and above them the balcony, the service room and the stair room with the solar on top. The tall stair window, the steel grilles, the front elevation and the lightning tapes moved with them.
+- **What grew:** the house block is now 31' × 37' (was 31' × 34'), 1,147 sq.ft a floor (was 1,054).
+  - Living: about 15'-6" × 14'-6" inside (was × 11'-6"), with the pooja in its front corner. The sofa set and TV wall were re-centred.
+  - Kitchen: about 15' × 15' (was 15' × 12'); the return counter and the loft grew to match.
+  - Upstairs the projector room and the master bedroom are each 3' longer.
+- **Outside:** the car and bike shed, the forecourt, the paths, the grease trap and the drains moved 3' east with the front. The play area starts 2' later so the path to the gate clears it; the hedge moved with it.
+- **Clash check:** no clash found. The steps end about 59' from the road wall and about 47' from the gate building. The car shed stays clear of the portico, and the kennel keeps a 7' gap to it.
+- **Stair rules kept:** U-shaped stair, portico, stair and house on one rectangle of plinth (now 31'-9" × 49'-9"), nothing outside the building on the kitchen side.
+- **For the engineer:** the living, kitchen, projector room and master bedroom now span 15' between beams (was 12'), still under the 16' limit in the checks; the portico and balcony beams moved; the plinth and footings are for the bigger block.
+- All in ₹159.4–232.8 lakh (₹175.3–256.1 lakh with 10%), was ₹155.3–227.7 lakh. That is about ₹4.1–5.1 lakh more, above my ₹2–2.5 lakh guess, because the first floor and terrace grow too.
+- Tested in the headless walk (stairs up to the terrace and back, gamepad, doors). Not checked in a real browser.
+
+## Round 14: the cramped-rooms fixes (Dec 17, built)
+
+Their words: "Do all 5" (the Round 13 proposals), then for the floors "mixed please, use them all as per need in the rooms".
+
+- **Walls:** plain warm white inside; the 3' blue band stays only on faces that look outside (the veranda, sit-out, portico and yards).
+- **Floors, all light, mixed by room:**
+  - Light 2' × 4' vitrified: living, dining, bedroom lobby, Bedroom 1, Bedroom 2, master bedroom, window seat, walk-in, work space, projector room.
+  - Light granite: kitchen and pantry (takes oil and dropped pans), portico, both stair halls.
+  - Cream oxide: store room.
+  - Red oxide: the two thinnais, the side veranda, the terrace's stair room.
+  - Athangudi: sit-out and pooja.
+  - Anti-skid ceramic: both baths, the kitchen utility yard, the service room.
+  - Deck tiles on the balcony, weathering tiles on the terrace.
+- **Dining:** a 5'-6" × 3' table with a wall bench for three, two chairs and one end chair (six seats). It sits clear of the lobby wall, with about 3' to walk on the living side.
+- **Bedroom 2:** a queen bed (5' × 6'-6") in place of the king; the wardrobe is now 4'-6" and sits inside the dressing bay, clear of the bed's foot. The loft above it shrank to match, so it covers the lost foot of storage.
+- **The living:** not built. Round 13 said it was 11'-6" square; that measured only part of it. It is about 15'-6" × 11'-6" with the pooja cut out of one corner, already close to 12' × 15', and open to the dining. Growing it means moving the sit-out, portico and stair hall about 3' east (my estimate ₹2–2.5 lakh or more, the footprint grows and the front setback needs checking), so that waited (built in Round 15) on their word.
+- No change to the beams, columns, footprint or setbacks. All in ₹155.3–227.7 lakh (₹170.8–250.5 lakh with 10%), was ₹155.4–226.7 lakh.
+
+## Round 13: why the rooms feel small in the walk (Dec 17)
+
+His words after trying the walk: "all rooms feels small and conjested. why".
+
+Scale is true: the figure is 5'6", eyes 5'1", doors 7', and floor to ceiling is 10' clear (8'-9" under the beams).
+
+**The viewer: fixed on main.**
+- The camera sat 7' behind the figure and 1'-2" to the side, with a 60° view. In an 11' to 12' room that put it against the back wall, so the figure filled the middle of the screen and hid the room.
+- Now it widens to 70° (78° in first person). Indoors it comes in to about 4'-5" behind a tighter shoulder, and the figure turns see-through when the camera gets close. Outside it stays at 7'.
+
+**The house: proposals, built in Round 14 (except the living).** Costs are my estimates.
+1. **Inside dado:** every wall, inside and out, has a deep-blue band to 3'. Inside a room it reads as a low, dark belt all round, so the room looks lower and smaller. Keep the blue on the outside plinth, and make the inside walls plain warm white, or put a pale band if he wants one. This saves about ₹10–20k of enamel.
+2. **Lighter floors inside:** red oxide in the living, dining, lobby, bedrooms, store, pantry and the first floor is dark and soaks up light. Use cream or light-grey oxide inside, and keep red on the veranda, sit-out and terrace rooms. That adds about ₹0.2–0.5 L for the paler pigment.
+3. **The dining table:** the 6'-6" × 3'-5" six-seater with chairs is 9' × 6' in a 6'-wide dining. Its south chairs touch the lobby wall, so they can't pull out and nobody can walk behind them. Use a 5'-6" × 3' six-seater with a bench on the wall side, moved north into the hall, to leave a 3' walk. About the same cost, ±₹10k.
+4. **Bedroom 2:** a 6' king bed in a room 8'-11" wide inside. The wardrobe pokes 1'-9" out of the dressing bay, so at the bed's foot there are only about 4" beside it. Use a queen (5' × 6'-6") and set the wardrobe fully inside the bay. That saves about ₹10–20k.
+5. **The living:** 11'-6" × 11'-7" inside is on the small side for the main hall of a home this size; 12' × 15' is more usual. It is open to the dining, so the hall is about 21' × 18' in all. To grow it 3' north the house gets bigger: about ₹1–1.5 L, and the plot's side gap shrinks. Do this only if 1 to 4 aren't enough.
+
+The lofts at 7' in every room (his ask) and the 7' wardrobes also bring the eye down. They stay unless he wants fewer.
+
+## Round 12: walk through it as a 5'6" person with a gamepad (Dec 17, built)
+
+His ask: walk through like a 5'6" person, an open-world-game feel, driven with a USB gamepad.
+
+- **The figure:** a plain, faceless 5'6" mannequin (hips 2'10", shoulders about 4'5", eyes about 5'1"), with a
+  walk and a run cycle that follows how fast it really moves, a lean into the run and a soft shadow at its feet.
+- **The camera:** behind the right shoulder, about 7' back; walls and slabs pull it in so it never looks through
+  them. Y on the pad (or V) switches to first person at 5'1" eye height.
+- **The pad:** standard layout (Xbox or PlayStation style). Left stick walks (how far you push sets the pace, up to
+  about 3 mph), right stick turns the camera, hold A, RT or L3 to run (about 8 mph), Start stops. Start also begins
+  a walk from the street.
+- **Keyboard and mouse:** W A S D or arrows, mouse to look, Shift to run, V for the view, Esc to stop.
+- **Collisions:** walls, columns, railings, glass and the plinth stop you at knee and chest height, with shoulder
+  feelers that ease you round door jambs; free-standing furniture stops you by its footprint; doors stand open;
+  steps, stairs and landings carry you up and down.
+- **Checked here:** in a test run without a screen, the figure climbed the stair from the portico gate to the first
+  floor and the terrace and came back down, walked through 48 of 54 doorways both ways (the other six end in a
+  room too full to step into, like the pumpset room, or the test's end point sat inside furniture), and stopped at
+  walls. Not checked in a real browser or with a real gamepad.
+
+## Round 11: the ground-floor bedrooms and the master bed (Dec 17, built)
+
+The ask, Aravind's words: "Bedroom 2 - extend the looby no need to cut in halfway and use that space to extend the
+bedroom-2 and add wardrob for both bedrooms, and in master bedroom looks empty and bed is in the way of door please fix
+that to." Built on main:
+- **Bedroom lobby:** it now runs straight on to Bedroom 2's door at its far end, instead of turning into the bedroom
+  halfway along. The dining's old 6' × 4' corner beside that end is Bedroom 2's now, as a dressing bay. The dining keeps
+  its 21'-6" × 6' strip plus the living, and its north window moved 2' east, over the sideboard.
+- **Wardrobes:** Bedroom 1 a 6' one on the bath wall, clear of the door; Bedroom 2 a 5'-6" one in its dressing bay, clear
+  of the door's swing; a loft over each.
+- **Master bedroom (first floor):** the bed moved 2'-6" north, so the door swings and the way to the walk-in wardrobe are
+  clear of the bedside table. Added an upholstered bench at the bed's foot, a Tanjore-style painting over the headboard,
+  a brass uruli, a large plant and curtains on the balcony window; the TV moved to face the bed. The roof beam now
+  crosses over the bed's foot: the false ceiling with cove lights (already in the budget) hides it.
+- **Structure:** a 9'-6" beam on the column line under the walk-in wardrobe's wall, where the ground-floor wall below
+  came out for the dressing bay (an engineer sizes it).
+- **Cost:** +₹1.1–2.0 lakh. All in ₹155.4–226.7 lakh (₹170.9–249.4 lakh with 10%), my estimates.
+- **Stair "stainless steel grills not glass":** not built yet. The stair's rails are already steel and the only glass
+  on the stair is the tall window, so this is waiting on which one Aravind means.
+- Not checked in a real browser.
+
+## Round 10: one tall glass window up the stair tower (Dec 17, built)
+
+The ask, Aravind's words: "for steps i want a single lenthy glass windows combined all floors." Built on main:
+- **Where:** the stair tower's front (east, to the street), in place of the slim window strip and the two front jali windows.
+  Centred 5' from the tower's south corner, beside the first flight of each floor, clear of the landings.
+- **Size:** 5' wide, from 1' above the ground floor to 9'-6" above the terrace floor: about 30'-6" tall, about 150 sq.ft.
+- **Make:** one panel a floor in 12 mm (6+6) toughened laminated glass, solar-control low-E for the morning sun, in a
+  black aluminium frame with a middle mullion; a transom at each floor and dark insulated spandrel panels across the two
+  slabs, so it reads as one glass from the street; a top-hung vent in each floor's panel for air (the south jali windows
+  stay); a steel guard bar inside at 3'-2" on each floor; the stone frames it on both sides.
+- **Round window:** kept, moved to the north side of the glass's top, in the stair room.
+- **Cost:** +₹1.5–2.4 lakh (the glass ₹1.8–3 lakh, less stone and the two jali windows). All in ₹154.3–224.7 lakh
+  (₹169.7–247.2 lakh with 10%), my estimates.
+- **Engineer checks:** the glass's thickness and its use as a barrier beside the stair (laminated so it holds if it
+  breaks), the frame's fixing to the slab edges and the wind load at that height, the spandrel and fire stop at each slab,
+  and how the morning sun heats the stair (a blind can go in later if it does).
+- Not checked in a real browser.
+
+## Round 9: a modern elevation that mixes Kerala, Chettinad and modern (Dec 17, built)
+
+**Built on Dec 17**, the full plan, after "do all": a glass railing on a 1'-6" kerb at the balcony front, the blue band at
+the plinth, wood-grain window frames. In the 3D model, the plan data, BUDGET.md and the checks. All in now ₹152.8–222.3
+lakh (₹168.1–244.5 lakh with 10%), up ₹7.3–13.3 lakh from Round 8. Where the build differs from the plan below:
+- The Athangudi thinnai tops went on the two thinnais at the front sit-out, beside the main door: that is where the
+  thinnais are (there are none on the south veranda).
+- The Kerala tile sunshades also went on the three first-floor windows at the back and the service room's north
+  window, so the back doesn't look plain; the box frames went on the windows that have no AC unit over them.
+- The plinth was already Chettinad blue, so the band needed no change.
+- The terrace pavilion keeps the pergola's 14' × 12' size, so its eave stays inside the north parapet.
+- Not checked in a real browser or Blender. An engineer checks the frame's and the pavilion's fixings and the glass
+  railing's spec (toughened laminated glass, its shoe and its load).
+
+### The plan as it was written
+
+The ask: the elevations don't look good; make them more modern and, if possible, mix Kerala, Chettinad and a modern
+home. "Plan first", so nothing in the model changed until Aravind said go. Aravind shared three pictures for direction (a slim
+modern G+1 with a stone strip and a curved white frame, an older villa with hip roofs and a stepped gate, two
+Kerala-modern homes with sloped tiled roofs, box frames, a round window and a pergola). None is copied.
+
+**What stays as it is:** every floor plan and room size, Aravind's stair rules (the closed U stair hall at the front, the
+house, the portico and the stair one rectangle, nothing past the kitchen side), the services, the solar block on the
+front terrace roof, the 4' terrace walls, the one portico corner pillar, the steel roof over the south veranda and
+the kitchen yard, the 7' compound wall. Nothing below sticks out of the building: the frames are trims that stand
+6"–9" proud of the wall, the bay window stays inside.
+
+### The mix, in one line
+
+A white modern body with clean box frames, grey stone and wood slats (modern), sloped clay-tile roofs and wooden
+windows on parts of it (Kerala), and a teak door, a turned pillar, Athangudi floors and the thinnai at the entry
+(Chettinad). One idea per facade, so it reads calm, not busy.
+
+### Front (east, what you see from the gate)
+
+The front is 31' wide: the stair hall on the left (15'), the portico with the balcony and the service room over it on
+the right (16'), about 35' to the top of the solar block.
+- **Stair hall as a stone tower:** clad in grey natural stone (Krishnapuram granite strips or slate) from the plinth to
+  the top of the stair room, a tall slim window strip at the landings in place of part of the jali, and a 3' round
+  window at the top landing. Warm wall-washer lights at its foot.
+- **One white frame around the balcony and the service room:** a single deep frame (about 9" proud, 1' thick) with
+  one rounded top corner, wrapping the first-floor balcony and the service room above it. Inside the frame, a
+  wood-look slat ceiling and a slatted back panel by the balcony door.
+- **Balcony front:** either a toughened laminated glass railing on a 1'-6" kerb (more modern) or the 4' solid wall
+  as now (safer with children). His choice.
+- **Portico, Chettinad:** the one corner pillar becomes a turned Chettinad pillar (black granite base and capital,
+  white or teak-look shaft); the sit-out keeps its Athangudi floor and the floor carries to the door threshold; the
+  teak main door gets a black granite surround with a brass edge. Step lights on the portico steps.
+
+### North side (the side you drive past to the car shed)
+
+The living and the master suite.
+- Box frames round the living window and the master bay window (the bay stays inside; only the frame shows), with a
+  terracotta brick-tile panel behind the master frame.
+- **Kerala sloped tile sunshades** (2' deep, clay tiles on a steel frame) over the first-floor windows in place of
+  the flat ones. The two AC units on this side stay on a flat sunshade each, behind a slatted aluminium screen.
+
+### South side (the veranda and thinnai)
+
+The Chettinad side.
+- The thinnai gets Athangudi tops and a granite edge. The veranda's steel pipe posts are painted dark brown, and the
+  plain steel sheets become terracotta tile-profile sheets with a wood-look fascia, so the roof reads like Kerala
+  tiles.
+- First-floor south windows get box frames with vertical slats for the hard south sun.
+
+### Back (west, the laundry court)
+
+Kept plain, because only the family sees it: white with a slim grey band at each floor line, box frames on the two
+largest windows, the downpipes in a recessed channel.
+
+### Roof lines
+
+- Every parapet gets a thin projecting coping (a 2" drip edge) and a hidden warm LED line under it, which gives the
+  modern shadow line at night.
+- **A Kerala pavilion on the family terrace:** the pergola becomes a small gable roof (about 16' × 14') with clay
+  tiles on slim steel posts over the oonjal and the table, its gable end in wood slats and glass. It gives the
+  house the Kerala roof line from the road and the side without losing the terrace.
+- The front block's steel railing becomes black flat bars, and the tank gets a low slatted screen on its street and
+  north sides, kept below the panels so it never shades them.
+- The car shed already has a clay-tile roof and stays as it is.
+
+### Materials and colours (tied to the mixed finish of Dec 15)
+
+- **Body:** lime-white, as picked.
+- **Accents:** charcoal grey (frames' edges, fascias, the gate), natural grey stone (stair tower), teak and wood-look
+  (doors, slats, window frames), terracotta (roof tiles, the brick panel).
+- **Chettinad blue:** either kept inside only (the dado and the doors inside) with none outside, or kept as one thin
+  plinth band outside too. His choice.
+- **Windows:** uPVC as picked, in a wood-grain finish outside to match the Kerala wooden windows (about +₹0.2–0.4 L),
+  or plain white as now. His choice.
+- Athangudi at the sit-out, the pooja and the thinnai tops; red oxide inside, as now.
+
+### Gate and compound wall
+
+- The 7' wall: the bottom 2' faced in random rubble stone on the street face, white plaster above with a grey coping;
+  pillars every 10' or so with a granite cap and a small lamp.
+- **Main gate:** the 16' sliding gate in black steel with vertical flat bars and wood-look aluminium slats set in, a
+  wicket gate for people, the two gate pillars clad in the same stone as the stair tower with lamps on top.
+- The gate building (shop, bath, utility, worker's home) gets the same coping and band. A sloped tiled roof on it
+  is possible but costs about ₹1.6–2.8 L more, so I've left it out.
+
+### Cost (my estimates)
+
+| Item | ₹ lakh |
+|---|---|
+| Stone cladding on the stair tower and the gate pillars (about 700 sq.ft) | 1.05–2.1 |
+| The front frame and the box frames round the windows | 0.8–1.5 |
+| Wood-look slats and panels (about 250 sq.ft) | 0.9–1.5 |
+| Glass railing on the balcony (only if he picks it) | 0.4–0.65 |
+| Kerala tile sunshades over the first-floor windows | 0.55–0.9 |
+| Kerala pavilion on the terrace (net of the pergola it replaces) | 0.9–1.6 |
+| Terracotta tile-profile sheets on the veranda and the kitchen yard roof | 0.15–0.3 |
+| Chettinad pillar finish, the granite door surround | 0.5–1.0 |
+| Parapet copings and facade lighting | 0.4–0.8 |
+| AC screens, the tank screen, the round window | 0.4–0.75 |
+| Stone at the foot of the street wall, pillar caps and lamps, the gate's slats | 0.95–1.75 |
+| Wood-grain window frames (only if he picks them) | 0.2–0.4 |
+| **All of it** | **about 7.2–13.3** |
+
+All in would go from ₹145.5–209 lakh to about ₹152.7–222.3 lakh. **A lighter version** that keeps most of the look from
+the road: the stone tower (0.8–1.6), the front frame alone with its slats (0.8–1.5), the tile sunshades (0.55–0.9),
+the copings and lights (0.4–0.8) and the gate's slats with stone pillars, without the rubble wall (0.5–0.9), for
+about ₹3–5.7 lakh.
+
+### His choices
+
+1. All of it (about ₹7.2–13.3 L) or the lighter version (about ₹3–5.7 L).
+2. The balcony front: a glass railing on a kerb, or the 4' solid wall.
+3. Chettinad blue outside: none, or one plinth band.
+4. Window frames: wood-grain or plain white.
+
+**When built:** the 3D model (the new fittings for the stone, frames, slats, tile sunshades, pavilion and gate), the
+plan's materials, BUDGET.md, check-plan (the frames stay within 9" of the wall, nothing new outside the rectangle),
+README. Not checked in a real browser; an engineer checks the frame and the pavilion's fixings.
+
+## Round 8: a thanni thotti and a pumpset room by the kinaru (Dec 17, built)
+
+The ask: a small thanni thotti near the kinaru, with a pumpset room. The "no pump room" rule from Dec 16 was about the
+old pump room by the gate; this one is only for the kinaru.
+
+- **Pumpset room:** 6' × 6' outside, a closed room between the kinaru and the sump, a steel door facing the thotti, a
+  light. The 1 HP pumpset and its starter with a dry-run cut-out sit inside; it fills the sump and the thotti.
+- **Thanni thotti:** 4' × 5' outside, 2'-6" high, about 850 L, beside the room; a tap for washing, the overflow to the
+  fodder beds.
+- **To make room:** the kinaru moved 1' south (still 15 m from every pit and animal shed), and the two west Napier beds
+  now stop short of it: the fodder area drops from about 1,900 to 1,700 sq.ft, still roughly half the green fodder.
+- **Cost:** all in ₹145.5–209 lakh (₹160.1–229.9 lakh with 10%), up ₹0.7–1.0 lakh: the room ₹0.6–0.8 L, the thotti
+  ₹0.08–0.15 L, the extra pipe a little. My estimates.
+
+## Round 7: the wiring extras, the tanks and a kinaru (Dec 17, built)
+
+The asks: build all seven round-6 suggestions; show where the water tanks are; add a kinaru (open well).
+
+- **Sanctioned load:** planned for about 18 kW three-phase (the evening peak is now about 17.7 kW with the kinaru pump;
+  the two well pumps never run together). Applying to TNEB is the owner's own step, through a licensed contractor.
+- **Geyser timers** on both geysers; **surge-protected strips** at both desks and the AV console; **an energy monitor**
+  (an ESP32 with five clamps: R, Y, B, solar, battery) in the DB; **an outdoor Wi-Fi bridge** from the house roof to
+  the feed store; **three spare conduits** from the DB to the ground floor, the first floor and the terrace; **motion
+  lights** in the kitchen yard, the laundry court, the drive and the car shed; **LED strips** under the kitchen wall units.
+- **Tanks drawn and labelled in the 3D model:** the 1,500 L house tank on the front block's roof beside the panels
+  (before, it showed only in the services view), the 500 L tanks on the feed store and the worker's home. The 10,000 L
+  sump by the gate, the borewell in the north-east corner and the 10,000 L rain tank under the north lawn were already there.
+- **Kinaru** in the fodder plot's east end by the sump: 8' across inside, stone-lined, about 35' deep until the water,
+  a 3' parapet, a lockable mesh cover and a pulley frame; a 1 HP pump fills the sump first, the borewell second.
+  FARM-PLAN.md section 5. check-plan holds it 15 m from every pit and animal shed.
+- **Cost:** all in ₹144.8–208 lakh (₹159.3–228.8 lakh with 10%), up ₹2.7–5.3 lakh: the kinaru and its pump ₹2.25–4.4 L,
+  the extras about ₹0.5–1.0 L. Every figure is my estimate; the well's depth is the big unknown.
+
 ## Round 6: wiring, room by room (Dec 16, built)
 
 The ask: the wiring, the sockets and every electrical point, extra sockets where daily use needs them, and suggestions.
@@ -12,7 +292,7 @@ three phases balanced, the heights from the floor. Two bedroom-2 sockets were on
 All in ₹142.1–202.7 lakh (₹156.3–223 lakh with 10%). The evening peak is about 16.9 kW, so the TNEB application wants
 about 18 kW, not 12 kW (my estimate; the licensed contractor works the real figure).
 
-Suggestions, not built, best first:
+Suggestions, best first (all seven built in round 7):
 
 1. **Apply for the higher load now.** Raising it later means a new application and maybe a bigger service cable.
 2. **Timers on the two geysers** (a smart switch or an ESP32 relay): on for 30 minutes before the bath, off when away.

@@ -1,6 +1,6 @@
 # First Home: the village farm plan
 
-> **Later changes (Dec 16):** no pump room (submersible pumps; the farm board is in the gate building's utility room), the dog in its own kennel by the drive, a 7' compound wall, and the veranda under a steel roof. See [NEXT-CHANGES.md](NEXT-CHANGES.md); the plan code is the source.
+> **Later changes (Dec 16–17):** a kinaru (open well) by the sump as the first water source (section 5); no pump room (submersible pumps; the farm board is in the gate building's utility room), the dog in its own kennel by the drive, a 7' compound wall, and the veranda under a steel roof. See [NEXT-CHANGES.md](NEXT-CHANGES.md); the plan code is the source.
 
 The brief, in the owner's words: "here need portico and steps outside please and the same kitchen outer utility please
 and the laundry court straight back side of the home. Make the whole plot as like a farm house in the village with
@@ -54,6 +54,7 @@ x south → north, y west → east; the house is [0, 0, 28, 34].
 | Shop and pump room | On the street north of the gate, [54, 100, 69, 110] | A street window sells the farm's milk, curd, eggs and vegetables; the pump room beside it over the sump |
 | Dog kennel | Beside the gate on the south, [26, 103, 34, 110] | The dog guards the gate by day and runs the compound at night |
 | Borewell and sump | North-east, by the pump room | Water in the north-east (Vastu); 15 m or more from every septic tank and the biogas plant |
+| Kinaru (open well), pumpset room, thanni thotti | The fodder plot's east end, the well centred at (64, 77), the room and the thotti between it and the sump | Dec 17: the first water source, its pump filling the sump; 15 m or more from every pit and animal shed; parapet and lockable cover |
 | Back strip | West wall, behind the laundry court | The house septic tank and soak pit, the vermicompost shed, the biogas plant, a neem and coconut palms |
 
 ## 3. Animals
@@ -75,19 +76,31 @@ Kept small enough for a part-time caretaker and the family, and so the 33 cents 
 - **Need:** about 15 kg of green fodder a day for a native cow, about 2 kg a day for her calf averaged over the year
   (it is sold or weaned young), 4 kg for each doe and about 5 kg a day for the kids: about 33 kg a day, or 12 tonnes
   a year, plus dry straw and 1–2 kg of concentrate a day while the cow is in milk.
-- **Grown here:** four Napier beds of 80' × 5' in the fodder plot and two of 4' wide on the north lawn, about 1,900
-  sq.ft (0.0175 ha); first cut 75–90 days after planting, then every 45–60 days. At an assumed 200–300 tonnes per
-  hectare a year that is 3.5–5 tonnes. Thirteen fodder trees on the north wall (agathi, subabul, gliricidia) add
+- **Grown here:** four Napier beds 5' wide in the fodder plot (the two west ones stop short of the kinaru) and two of
+  4' wide on the north lawn, about 1,700 sq.ft (0.016 ha); first cut 75–90 days after planting, then every 45–60 days.
+  At an assumed 200–300 tonnes per hectare a year that is 3.2–4.7 tonnes. Thirteen fodder trees on the north wall (agathi, subabul, gliricidia) add
   perhaps 1.5–2.5 tonnes of leaf, mostly for the goats.
-- **So:** the plot grows about 5–7.5 tonnes, roughly half of the green fodder (it was a tenth with the bigger herd).
+- **So:** the plot grows about 4.7–7.2 tonnes, roughly half of the green fodder (it was a tenth with the bigger herd).
   The rest is bought green fodder and paddy straw, with a little concentrate. Leasing land nearby would still close
   the gap; it is not in this plan.
 
 ## 5. Water, gas and the dung loop
 
-- **Water:** the borewell fills a 10,000 L sump; the pump room lifts it to the house's 1,500 L tank on the service
-  room and to the 500 L shed tank on the feed store, which feeds the troughs and a wash tap. Drip lines water the
-  fodder beds, the kitchen garden and the fruit trees. The house's terrace rain goes to its recharge pit, as before.
+- **Water:** two sources fill the 10,000 L sump by the gate. The **kinaru** (open well) in the fodder plot's east end
+  comes first: 8' across inside, stone-lined, about 35' deep until the water (a local well digger finds the real depth),
+  a 3' stone parapet, a lockable steel mesh cover and a pulley frame. A 1 HP pumpset in a small **pumpset room** (6' × 6',
+  between the well and the sump, with its starter and dry-run cut-out) fills the sump through a short pipe, and a small
+  **thanni thotti** beside the room (4' × 5', 2'-6" high, about 850 L) for washing tools, vessels and feet, with a tap; its
+  overflow runs in a short channel to the fodder beds. The **borewell** in the north-east corner tops the sump up only when the well runs low; a
+  relay node runs the two pumps one at a time from level sensors in the well and the sump. A submersible pump in the
+  sump lifts the water to the house's 1,500 L tank on the stair room and service room roof and to the 500 L shed tank
+  on the feed store, which feeds the troughs and a wash tap. Drip lines water the fodder beds, the kitchen garden and
+  the fruit trees, rain water first from the 10,000 L tank under the north lawn. The overflow goes to the recharge pit.
+- **Why the kinaru sits there:** more than 15 m (49') from every septic tank, soak pit and the biogas plant, and from the
+  cow shed, the goat shed and runs, the hen run and the compost shed, so dung and soil water stay away from it; next
+  to the sump, so its pipe is short; inside the fenced fodder plot, away from the play area, and covered, so a child
+  or an animal cannot fall in. A well that is open to the sky collects leaves, so keep the cover on and clean it out
+  before the monsoon.
 - **Daily water (assumed):** the cow and shed washing about 120 L, goats and hens about 35 L, the house about 400 L,
   drip watering 700–1,100 L in the dry months: 1,250–1,650 L a day at the peak.
 - **Biogas:** one native cow's dung, about 10–12 kg a day, with the kitchen waste, feeds a 1 m³ fixed-dome plant
@@ -190,6 +203,8 @@ milking and the animals a daily look, so the caretaker stays.
 - Animal pens and sheds are at least 25' from the house's plinth and 30' from the play area; the biogas plant and the
   compost beds at least 15' from the house.
 - Every septic tank and soak pit, and the biogas plant, at least 15 m (49') from the borewell.
+- The kinaru at least 15 m (49') from every septic tank, soak pit and the biogas plant, and from the animal sheds,
+  runs and the compost shed; a 3' parapet and a cover; its pump, its pipe to the sump and its level sensor all drawn.
 - The shop is on the street, beside the gate, with a street window.
 - Trees keep the root clearance the Compact Duplex Lite uses: from every building's plinth, every pit and tank, and
   every buried pipe.

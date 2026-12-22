@@ -28,7 +28,7 @@ replaced by [FARM-PLAN.md](FARM-PLAN.md); the house itself is as this file descr
 | Baths | 2: the master's and a common bath, 6' × 5'-6" clear (3 m², over the NBC 2.8 m² for a bath with a WC) | One for guests, so no one walks through the master |
 | House | One storey, about 28' × 34' (952 sq.ft built-up) | Small, one slab, one set of foundations |
 | Terrace | An inside stair to a stair cabin and a closed service room (12' × 12') over the master | Washing, rainy-day drying, storage; the water tanks sit on its roof (south-west, Vastu) |
-| Finish | Red-oxide floors (on both floors since 15 Dec), lime-white walls with a blue band, Athangudi tiles only at the sit-out and the pooja; uPVC windows with grills, a teak main door, flush doors inside, a false ceiling only in the master bedroom (MODERN-OPTIONS.md) | Beautiful and cheap to keep; nothing to polish |
+| Finish | Light floors mixed by room (since 17 Dec): light vitrified in the living, dining, lobby and bedrooms, light granite in the kitchen, pantry, portico and stair, cream oxide in the store, red oxide on the thinnais, veranda and terrace stair room, anti-skid ceramic in the baths, yard and service room, Athangudi at the sit-out and the pooja; lime-white walls with the blue band on outside faces only; uPVC windows with grills, a teak main door, flush doors inside, a false ceiling only in the master bedroom (MODERN-OPTIONS.md) | Beautiful and cheap to keep; nothing to polish |
 | Parking | A tiled car and bike shed on the forecourt (the farmhouse plan, 15 Dec) | See FARM-PLAN.md |
 | Water | From the Lite's sump corner: the motor room pumps the 10,000 L sump to a 1,500 L tank on the service room | The sump and borewell are part of the outer space |
 

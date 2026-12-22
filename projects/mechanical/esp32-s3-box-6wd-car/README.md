@@ -2,6 +2,8 @@
 
 > **A Mars-rover-style 6-wheel rover you print yourself.** Rockers, bogies and a differential bar keep all six wheels on the ground over bumps. Six N20 motors drive bought 43 mm wheels. An ESP32-S3-BOX-3 on its DOCK sits on the nose, a XIAO ESP32S3 Sense streams FPV video, and a Mi Power Bank slides in from the rear. Every printed part bolts together with M3 hardware.
 
+![ESP32-S3-BOX 6WD Rocker-Bogie FPV Rover end-product preview](renders/rover_6wd_preview.jpg)
+
 ## ✨ What's special
 
 - **Rocker-bogie suspension.** Each side has a rocker (front wheel) and a bogie (mid + rear wheel). A seesaw differential bar on the deck links the two rockers: when one side climbs, the other side pushes down and the body takes the average angle.
@@ -42,30 +44,30 @@
 
 Set these at the top of [rover_6wd.scad](rover_6wd.scad), then run the export. Everything resizes around them.
 
-| Knob | What | Default |
-| :--- | :--- | :--- |
-| `n20_w`, `n20_h` | N20 gearbox + 0.2 mm | `12.2`, `10.2` |
-| `n20_len` | Back of the motor can to the gearbox face | `24.5` |
-| `wheel_d`, `wheel_w` | Your wheels | `43`, `19` |
-| `bank_l/w/h` | Your power bank | `147.8 × 73.9 × 15.3` |
-| `box_w`, `box_d` | BOX-3 on its DOCK: width and depth + clearance | `65`, `20` |
-| `cam_lens_z` | Camera lens height in the body | `18` |
+| Knob | What | Default | Verified Hardware Notes |
+| :--- | :--- | :--- | :--- |
+| `n20_w`, `n20_h` | N20 gearbox + 0.2 mm | `12.2`, `10.2` | Standard `12 × 10 mm` N20 gearbox |
+| `n20_len` | Back of the motor can to the gearbox face | `24.5` | Measure your motor batch |
+| `wheel_d`, `wheel_w` | Your wheels | `43`, `19` | Bought `43 mm` rubber wheels |
+| `bank_l/w/h` | Your power bank | `147.8 × 73.9 × 15.3` | **Exact match** for Xiaomi Power Bank 4i 10000mAh 22.5W (`B0D73W5Q39`) |
+| `box_w`, `box_d` | BOX-3 on its DOCK: width and depth + clearance | `65`, `20` | BOX-3B includes the plain DOCK; unit is `61 × 66 × 16.6 mm` (+ DOCK). **Measure docked width/depth before printing `deck.stl`** |
+| `cam_lens_z` | Camera lens height in the body | `18` | Fits Seeed XIAO ESP32S3 Sense (`21 × 17.5 × 15 mm`) |
 
 ## 🖨️ Print
 
-PETG or PLA, 0.2 mm layers, 4 walls, 25–30 % infill. Print the parts as exported; no supports are needed.
+PETG or PLA, 0.2 mm layers, 4 walls, 25–30 % infill. All 11 STLs are valid binary STLs checked to fit a **220 × 220 mm** bed with **no supports needed** (`diff_bar.stl` and `diff_links_x2.stl` are Z-centered and auto-drop onto the plate in slicers).
 
-| File | Print | Notes |
-| :--- | :--- | :--- |
-| [fit_test.stl](fit_test.stl) | **1, first** | ~15 min. One motor pod + cap, the body's nyloc trap and the rocker's head pocket |
-| [body.stl](body.stl) | 1 | Floor down |
-| [deck.stl](deck.stl) | 1 | With the BOX-3 cradle and the diff bar clevis |
-| [rocker_L.stl](rocker_L.stl), [rocker_R.stl](rocker_R.stl) | 1 each | Plate down, pod up |
-| [bogie_L.stl](bogie_L.stl), [bogie_R.stl](bogie_R.stl) | 1 each | Plate down, pods up |
-| [diff_bar.stl](diff_bar.stl) | 1 | |
-| [diff_links_x2.stl](diff_links_x2.stl) | 1 plate | Both links |
-| [motor_caps_x6.stl](motor_caps_x6.stl) | 1 plate | All six caps |
-| [headlight_lenses_x2.stl](headlight_lenses_x2.stl) | 1 plate | Clear PETG or natural PLA |
+| File | Print | Size (`X × Y × Z mm`) | Notes |
+| :--- | :--- | :--- | :--- |
+| [fit_test.stl](fit_test.stl) | **1, first** | `61.9 × 51.8 × 29.5` | ~15 min. One motor pod + cap, the body's nyloc trap and the rocker's head pocket |
+| [body.stl](body.stl) | 1 | `169.5 × 97.7 × 31.3` | Floor down (**ready for Xiaomi 10000mAh**) |
+| [deck.stl](deck.stl) | 1 | `166.0 × 91.7 × 72.5` | **Verify `box_w`/`box_d` on your BOX-3B + DOCK first** |
+| [rocker_L.stl](rocker_L.stl), [rocker_R.stl](rocker_R.stl) | 1 each | `117.4 × 53.4 × 35.5` | Plate down, pod up |
+| [bogie_L.stl](bogie_L.stl), [bogie_R.stl](bogie_R.stl) | 1 each | `90.8 × 39.4 × 29.5` | Plate down, pods up |
+| [diff_bar.stl](diff_bar.stl) | 1 | `8.0 × 129.7 × 10.0` | |
+| [diff_links_x2.stl](diff_links_x2.stl) | 1 plate | `22.0 × 31.1 × 8.0` | Both links |
+| [motor_caps_x6.stl](motor_caps_x6.stl) | 1 plate | `85.8 × 51.8 × 2.0` | All six caps |
+| [headlight_lenses_x2.stl](headlight_lenses_x2.stl) | 1 plate | `48.0 × 20.0 × 2.5` | Clear PETG or natural PLA |
 
 **Fit test:** the N20 should slide into the pod snugly, the cap screws should bite, an M3 nyloc should press into the hex trap, and a socket head should sit flush in the round pocket. If the motor is loose or tight, change `n20_w` / `n20_h`. If it rattles end to end, change `n20_len`.
 

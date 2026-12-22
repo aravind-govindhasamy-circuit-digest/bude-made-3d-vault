@@ -10,7 +10,6 @@
 // =============================================================================
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { PLANS } from './plans.js';
@@ -89,6 +88,7 @@ const FINISH = {
     for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(i * w / 4, 0); g.lineTo(i * w / 4 + w, h); g.moveTo(i * w / 4, h); g.lineTo(i * w / 4 + w, 0); g.stroke(); }
   } },
   oxide: { ft: 8, draw: noiseTex(168, 18) },                        // red-oxide thinnai floor
+  oxideLight: { ft: 8, draw: noiseTex(168, 18) },                   // cream oxide, the same polished lime finish, paler
   stone: { ft: 6, draw: gridTex('#cdcdcd', '#adadad', 2) },
   carpet: { ft: 4, draw: noiseTex(186, 22, 14000) },
   deck: { ft: 6, draw: plankTex(150, '#7d7d7d', 12), size: 512 },
@@ -190,6 +190,22 @@ M.cadSillV = [M.cadBlack, M.cadBlack, M.sillV[2], M.cadBlack, M.cadBlack, M.cadB
 
 // Optional palette a plan can ship (plan.js THEME): recolour shared materials, tint floor finishes (the tint multiplies
 // over the grey texture) and paint a dado band. Plans without one stay grey.
+// Facade kit (plans with a FACADE): ledge stone, brick tiles, white frames, wood slats, a warm LED line. Textures are
+// in feet (repeat 1/size), so the extruded panels' shape coordinates map straight onto them.
+Object.assign(M, {
+  cladStone: std(0xffffff, 0.85, 0, { map: (() => { const t = canvasTexture(256, 256, (g, w, h) => {   // grey ledge stone: 4' tile of thin courses
+    g.fillStyle = '#8f8f8a'; g.fillRect(0, 0, w, h);
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < h; y += 16) for (let x = -rnd() * 60; x < w; ) { const l = 30 + rnd() * 70, v = 110 + rnd() * 70 | 0;
+      g.fillStyle = `rgb(${v},${v},${v - 6})`; g.fillRect(x, y + 1, l - 2, 13); x += l; }
+  }); t.repeat.set(0.25, 0.25); return t; })() }),
+  brick: std(0xffffff, 0.9, 0, { map: (() => { const t = canvasTexture(128, 128, (g, w, h) => {   // terracotta brick tiles: 2' tile, 9" × 3" bricks
+    g.fillStyle = '#e9e2d6'; g.fillRect(0, 0, w, h);
+    for (let r = 0; r < 8; r++) for (let x = (r % 2) * -24; x < w; x += 48) { g.fillStyle = r % 3 ? '#b05a36' : '#9c4a2b'; g.fillRect(x + 2, r * 16 + 2, 44, 12); }
+  }); t.repeat.set(0.5, 0.5); return t; })() }),
+  frame: std(0xffffff, 0.6), led: std(0xffd59a, 0.4, 0, { emissive: 0xffb04a, emissiveIntensity: 1.4 }),
+  slat: std(0x9a6a3c, 0.6), darkSteel: std(0x2a2a2a, 0.45, 0.5),
+});
 const THEME = P.THEME || {};
 for (const [k, hex] of Object.entries(THEME.colors || {})) M[k].color.setHex(hex);
 const finishMat = (key, rough) => std(THEME.floors?.[key] ?? 0xffffff, rough, 0, { map: finish(key) });
@@ -571,11 +587,18 @@ const F = {
     box(g, 1.5, 0.02, 1.1, w * 0.28, 2.96, -0.5, M.metal);
     for (let i = 0; i < stools; i++) stool(g, -w / 2 + w / stools * (i + 0.5), d / 2 + 0.95);
   },
-  diningTable(g, { len = 8.5, wid = 3.8 }) {
+  // bench: a bench on the -z (wall) side instead of chairs, and one end chair, so the table sits close to a wall
+  diningTable(g, { len = 8.5, wid = 3.8, bench = false }) {
     rbox(g, len, 0.16, wid, 0.06, 0, 2.3, 0, M.woodDark);
     for (const s of [-1, 1]) box(g, 0.35, 2.3, wid - 0.9, s * (len / 2 - 1.2), 0, 0, M.woodDark);
-    for (const x of [-len / 3, 0, len / 3]) { chair(g, x, wid / 2 + 0.55, Math.PI); chair(g, x, -wid / 2 - 0.55, 0); }
-    chair(g, len / 2 + 0.6, 0, -Math.PI / 2); chair(g, -len / 2 - 0.6, 0, Math.PI / 2);
+    const xs = len < 6.5 ? [-len / 4, len / 4] : [-len / 3, 0, len / 3];
+    for (const x of xs) { chair(g, x, wid / 2 + 0.55, Math.PI); if (!bench) chair(g, x, -wid / 2 - 0.55, 0); }
+    if (bench) {
+      const z = -wid / 2 - 0.35;
+      rbox(g, len - 0.6, 0.14, 1.1, 0.04, 0, 1.4, z, M.woodDark);
+      for (const s of [-1, 1]) box(g, 0.14, 1.4, 0.9, s * (len / 2 - 0.7), 0, z, M.woodDark);
+      chair(g, len / 2 + 0.6, 0, -Math.PI / 2);
+    } else { chair(g, len / 2 + 0.6, 0, -Math.PI / 2); chair(g, -len / 2 - 0.6, 0, Math.PI / 2); }
     for (const x of [-len / 4, len / 4]) tall(g, 0.9, 0.7, 0.9, x, 6.2, 0, M.linen, UNIT_CYL);   // pendants
   },
   sideboard(g, { w = 6, d = 1.5 }) {
@@ -718,11 +741,20 @@ const F = {
       box(g, 0.5, 0.3, 0.3, sx * (W / 2 + 0.15), 2.6, 2.1, M.carBody);
     }
   },
-  gate(g, { w = 12, h = 4.5 }) {
-    for (const y of [0.3, h - 0.3]) box(g, w, 0.14, 0.14, 0, y, 0, M.door);
-    for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.45) box(g, 0.07, h - 0.6, 0.07, x, 0.3, 0, M.door);
+  gate(g, { w = 12, h = 4.5, slats = false }) {        // slats: black steel with vertical flat bars, wood-look slats set in, a wicket gate
+    const mat = slats ? M.darkSteel : M.door;
+    for (const y of [0.3, h - 0.3]) box(g, w, 0.14, 0.14, 0, y, 0, mat);
+    for (let x = -w / 2; x <= w / 2 + 0.01; x += 0.45) box(g, 0.07, h - 0.6, 0.07, x, 0.3, 0, mat);
+    if (slats) { for (const y of [h * 0.35, h * 0.55, h * 0.75]) box(g, w - 0.4, 0.5, 0.1, 0, y, 0.08, M.slat); box(g, 0.14, h - 0.3, 0.14, w / 2 - 3.5, 0.15, 0, mat); }
   },
-  pillar(g) {
+  pillar(g, { style }) {
+    if (style === 'chettinad') {                       // a turned Chettinad pillar: black granite base and capital, a round shaft with rings
+      box(g, 1.6, 0.6, 1.6, 0, 0, 0, M.granite); box(g, 1.3, 0.35, 1.3, 0, 0.6, 0, M.granite);
+      tall(g, 0.5, WALL_H - 2.4, 0.5, 0, 0.95, 0, M.pillar, UNIT_CYL);
+      for (const y of [1.6, 2.1, WALL_H - 2.3, WALL_H - 1.8]) cyl(g, 0.62, 0.62, 0.18, 0, y, 0, M.brass, 20);
+      cyl(g, 0.5, 0.7, 0.6, 0, WALL_H - 1.45, 0, M.granite, 20); box(g, 1.5, 0.45, 1.5, 0, WALL_H - 0.85, 0, M.granite); box(g, 1.25, 0.4, 1.25, 0, WALL_H - 0.4, 0, M.granite);
+      return;
+    }
     box(g, 1.5, 0.5, 1.5, 0, 0, 0, M.granite);
     tall(g, 1.25, WALL_H - 0.5, 1.25, 0, 0.5, 0, M.pillar);
   },
@@ -756,6 +788,12 @@ const F = {
     box(g, len - 0.4, 0.05, d - 0.4, 0, 0.88, 0, M.soil);
     const ico = cached('ico', () => new THREE.IcosahedronGeometry(1, 0));
     for (let x = -len / 2 + 1.2; x < len / 2 - 0.8; x += 2.4) add(g, ico, M.leaf, x, 1.5, 0).scale.set(0.95, 0.8, Math.min(1.1, d / 2.6));
+  },
+  // One plastic water tank on a 1' pad (an overhead tank on a roof): the body and its lid.
+  waterTank(g, { r = 1.7, h = 4.6, stand = 1 }) {
+    box(g, r * 2 + 0.4, stand, r * 2 + 0.4, 0, 0, 0, M.wallSide);
+    cyl(g, r, r, h, 0, stand, 0, M.tank, 28);
+    cyl(g, r * 0.32, r * 0.34, 0.35, 0, stand + h, 0, M.tank, 18);
   },
   // Two 2,000 L tanks on an RCC stand, `leg` feet high.
   tankStand(g, { leg = 4 }) {
@@ -802,7 +840,19 @@ const F = {
     for (const s of [-1, 1]) { box(g, 0.15, 6, 0.15, s * w / 2, 0, 0, M.metal); box(g, 0.12, 0.12, 4, s * w / 2, 5.88, 0, M.metal); }
     for (const z of [-1.8, -0.6, 0.6, 1.8]) box(g, w, 0.04, 0.04, 0, 5.94, z, M.metal);
   },
-  pergola(g, { w, d, h = 8.5 }) {
+  pergola(g, { w, d, h = 8.5, roof, rise = 4, eave = 0.8 }) {
+    if (roof === 'gable') {                            // a Kerala pavilion: slim steel posts, a clay-tile gable roof (ridge along z), the street
+      for (const sx of [-1, 1]) for (const z of [-d / 2 + 0.3, 0, d / 2 - 0.3]) box(g, 0.35, h, 0.35, sx * (w / 2 - 0.3), 0, z, M.darkSteel);   // gable end (+z) in wood slats over glass
+      for (const sx of [-1, 1]) box(g, 0.3, 0.6, d + 0.4, sx * (w / 2 - 0.3), h - 0.6, 0, M.slat);
+      const half = w / 2 + eave, slope = Math.hypot(half, rise + eave * rise / (w / 2)), a = Math.atan2(rise, w / 2);
+      const mat = M.tile.clone(); mat.map = M.tile.map.clone(); mat.map.repeat.set(slope / 4, (d + 2 * eave) / 4); mat.map.needsUpdate = true;
+      for (const sx of [-1, 1]) { const m = box(g, slope, 0.2, d + 2 * eave, sx * half / 2, h + rise / 2 - eave * Math.tan(a) / 2 - 0.1, 0, mat); m.rotation.z = -sx * a; }
+      box(g, 0.4, 0.4, d + 2 * eave, 0, h + rise - 0.1, 0, M.tile);
+      const tri = new THREE.Shape(); tri.moveTo(-w / 2, 0); tri.lineTo(w / 2, 0); tri.lineTo(0, rise); tri.closePath();
+      const gl = add(g, new THREE.ShapeGeometry(tri), M.glass, 0, h, d / 2 - 0.1); gl.castShadow = false;
+      for (let x = -w / 2 + 0.6; x < w / 2; x += 0.6) { const hh = rise * (1 - Math.abs(x) / (w / 2)); if (hh > 0.2) box(g, 0.15, hh, 0.12, x, h, d / 2, M.slat); }
+      return;
+    }
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 0.6, h, 0.6, sx * (w / 2 - 0.3), 0, sz * (d / 2 - 0.3), M.woodDark);
     for (const sz of [-1, 1]) box(g, w + 1, 0.6, 0.35, 0, h, sz * (d / 2 - 0.3), M.woodDark);
     for (let x = -w / 2; x <= w / 2 + 0.01; x += w / 11) box(g, 0.25, 0.45, d + 1, x, h + 0.6, 0, M.woodMid);
@@ -837,6 +887,78 @@ const F = {
     cyl(g, 1.1, 1.1, 2.4, 0, 0, 0, M.tank, 24);
     cyl(g, 0.16, 0.16, 3.4, 0.7, 0, 0.7, M.metal, 10);
   },
+  kinaru(g, { d = 8, wall = 1.25, h = 3 }) {           // open well: a stone parapet ring, dark water inside, a lockable steel mesh cover, a pulley frame
+    const R = d / 2 + wall / 2, n = 20, seg = 2 * Math.PI * R / n + 0.1;
+    for (let i = 0; i < n; i++) {
+      const a = (i + 0.5) / n * 2 * Math.PI;
+      box(g, seg, h, wall, Math.cos(a) * R, 0, Math.sin(a) * R, M.stone, -a + Math.PI / 2);
+    }
+    cyl(g, d / 2, d / 2, 0.02, 0, -1.2, 0, M.water, 28).castShadow = false;
+    for (let x = -d / 2 + 0.5; x < d / 2; x += 0.75) box(g, 0.06, 0.06, 2 * Math.sqrt(Math.max(0, (d / 2) ** 2 - x * x)), x, h, 0, M.metal);
+    box(g, d + 0.2, 0.08, 0.1, 0, h, 0, M.metal);
+    for (const s of [-1, 1]) box(g, 0.25, 4.5, 0.25, s * (R + 0.1), h, 0, M.metal);
+    box(g, 2 * R + 0.5, 0.2, 0.2, 0, h + 4.5, 0, M.metal); cyl(g, 0.4, 0.4, 0.15, 0, h + 4.0, 0, M.metal, 14);
+  },
+  thotti(g, { w = 4, d = 5, h = 2.5 }) {               // thanni thotti: a small open cement tank, 4½" walls, water near the top, a tap and an overflow
+    const t = 0.375;
+    box(g, w, 0.3, d, 0, 0, 0, M.wallSide);
+    for (const [x, z, sx, sz] of [[0, -d / 2 + t / 2, w, t], [0, d / 2 - t / 2, w, t], [-w / 2 + t / 2, 0, t, d - 2 * t], [w / 2 - t / 2, 0, t, d - 2 * t]]) box(g, sx, h, sz, x, 0, z, M.wallSide);
+    box(g, w - 2 * t, 0.02, d - 2 * t, 0, h - 0.35, 0, M.water).castShadow = false;
+    cyl(g, 0.06, 0.06, 0.5, -w / 2 - 0.2, 0.9, 0, M.metal, 8); cyl(g, 0.08, 0.08, 0.6, w / 2 + 0.25, h - 0.3, d / 2 - 0.6, M.metal, 8);
+  },
+  // ---- facade kit: stone or brick cladding with openings cut, the deep front frame, slats, glass railing ----
+  // cladding panel in local x (centred) and y (0 at the group's base), t thick toward +z; holes [x, y, w, h] or {x, y, r};
+  // fills [x, y, w, h] are dark aluminium panels (the slab bands in a tall window strip); rings round the round holes
+  cladding(g, { w, h, holes = [], fills = [], mat = 'stone', th: t = 0.12 }) {   // th, not t: a fitting's t is its type name
+    const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, h); sh.lineTo(-w / 2, h); sh.closePath();
+    for (const o of holes) {
+      const p = new THREE.Path();
+      if (o.r) p.absarc(o.x, o.y, o.r, 0, Math.PI * 2, true);
+      else { const [x, y, ww, hh] = o; p.moveTo(x - ww / 2, y - hh / 2); p.lineTo(x - ww / 2, y + hh / 2); p.lineTo(x + ww / 2, y + hh / 2); p.lineTo(x + ww / 2, y - hh / 2); p.closePath(); }
+      sh.holes.push(p);
+    }
+    add(g, new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 32 }), mat === 'brick' ? M.brick : M.cladStone);
+    for (const [x, y, ww, hh] of fills) box(g, ww, hh, 0.1, x, y - hh / 2, t / 2, M.darkSteel);
+    for (const o of holes.filter(o => o.r)) { const m = add(g, new THREE.TorusGeometry(o.r, 0.12, 8, 40), M.darkSteel, o.x, o.y, t + 0.02); m.castShadow = false; }
+  },
+  // the deep white frame round the balcony and the service room, in two storeys: `part` 'low' (the legs and the bottom
+  // bar) or 'high' (the legs and the top bar with one rounded top corner on +x), t its face width, d its depth toward +z
+  frontFrame(g, { w, h, part = 'low', th: t = 1, d = 1.25, r = 3.5 }) {
+    if (part === 'low') {
+      for (const x of [-w / 2 + t / 2, w / 2 - t / 2]) box(g, t, h, d, x, 0, d / 2, M.frame);
+      box(g, w, t, d, 0, 0, d / 2, M.frame);
+      return;
+    }
+    const s = new THREE.Shape(), x0 = -w / 2, x1 = w / 2, ri = Math.max(0.5, r - t);
+    s.moveTo(x0, 0); s.lineTo(x0, h); s.lineTo(x1 - r, h); s.absarc(x1 - r, h - r, r, Math.PI / 2, 0, true); s.lineTo(x1, 0);
+    s.lineTo(x1 - t, 0); s.lineTo(x1 - t, h - t - ri); s.absarc(x1 - t - ri, h - t - ri, ri, 0, Math.PI / 2, false);
+    s.lineTo(x0 + t, h - t); s.lineTo(x0 + t, 0); s.closePath();
+    add(g, new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: 24 }), M.frame);
+  },
+  // wood slats: vertical battens on a dark backing (a wall panel), or horizontal ones (a screen), w wide and h tall at z = 0
+  slats(g, { w, h, gap = 0.4, horizontal = false, backing = true }) {
+    if (backing) box(g, w, h, 0.04, 0, 0, 0.02, M.darkSteel);
+    if (horizontal) for (let y = 0.15; y < h; y += gap) box(g, w, 0.15, 0.12, 0, y, 0.1, M.slat);
+    else for (let x = -w / 2 + 0.1; x < w / 2; x += gap) box(g, 0.15, h, 0.12, x, 0, 0.1, M.slat);
+  },
+  // a slatted ceiling under a slab: battens along local z, spaced along x, hanging down from y = 0
+  slatCeiling(g, { w, d, gap = 0.5 }) { for (let x = -w / 2 + 0.2; x < w / 2; x += gap) box(g, 0.2, 0.2, d, x, -0.2, 0, M.slat); },
+  // toughened laminated glass railing on a kerb: glass panes in a steel shoe, a slim top rail
+  glassRail(g, { len, h = 2.5 }) {
+    const n = Math.max(1, Math.round(len / 4));
+    for (let i = 0; i < n; i++) { const m = box(g, len / n - 0.08, h - 0.15, 0.06, -len / 2 + (i + 0.5) * len / n, 0.1, 0, M.glass); m.castShadow = false; }
+    box(g, len, 0.12, 0.25, 0, 0, 0, M.darkSteel); box(g, len, 0.08, 0.12, 0, h - 0.08, 0, M.darkSteel);
+  },
+  // the main door's surround: black granite jambs and a lintel with a stepped top, a thin brass edge (the door's own
+  // opening is w × h, the surround stands 2" off the wall)
+  doorSurround(g, { w = 3.5, h = 7 }) {
+    for (const x of [-w / 2 - 0.3, w / 2 + 0.3]) box(g, 0.6, h + 0.6, 0.18, x, 0, 0.09, M.granite);
+    box(g, w + 1.2, 0.7, 0.2, 0, h, 0.1, M.granite); box(g, w + 0.6, 0.25, 0.26, 0, h + 0.7, 0.13, M.granite);
+    for (const x of [-w / 2 - 0.02, w / 2 + 0.02]) box(g, 0.05, h, 0.2, x, 0, 0.12, M.brass);
+  },
+  stepLight(g) { box(g, 0.5, 0.25, 0.1, 0, 0, 0.05, M.darkSteel); box(g, 0.4, 0.05, 0.04, 0, 0.05, 0.11, M.led); },
+  // a slatted aluminium screen in front of an AC's outdoor unit on its sunshade (open at the sides for air)
+  acScreen(g) { for (let y = 0.2; y < 2.6; y += 0.3) box(g, 3.0, 0.08, 0.2, 0, y, 0.72, M.darkSteel); for (const x of [-1.5, 1.5]) box(g, 0.1, 2.6, 0.1, x, 0, 0.72, M.darkSteel); },
   pond(g, { w = 10, d = 6 }) {                          // lotus pond: stone kerb, dark water, pads and buds
     for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.8, 0.8], [0, d / 2, w + 0.8, 0.8], [-w / 2, 0, 0.8, d], [w / 2, 0, 0.8, d]]) box(g, sx, 0.7, sz, x, 0, z, M.granite);
     box(g, w - 0.2, 0.02, d - 0.2, 0, 0.35, 0, M.pondWater).castShadow = false;
@@ -952,9 +1074,10 @@ const F = {
     const hip = cached('skyHip', () => new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1, true).rotateY(Math.PI / 4).translate(0, 0.5, 0));
     const glass = add(g, hip, M.glass, 0, 1.2, 0); glass.scale.set(w + 0.2, 1.4, d + 0.2); glass.castShadow = false;
   },
-  thinnai(g, { w = 5, d = 3, h = 1.5 }) {               // thinnai on a sit-out: plastered platform, red-oxide top, sloped backrest on the wall (-z)
+  thinnai(g, { w = 5, d = 3, h = 1.5, top }) {          // thinnai on a sit-out: plastered platform, red-oxide (or Athangudi) top, sloped backrest on the wall (-z)
     box(g, w, h - 0.12, d, 0, 0, 0, M.stepSide);
-    box(g, w + 0.1, 0.12, d + 0.1, 0, h - 0.12, 0, M.thinnaiTop ||= std(0xb5453a, 0.75));
+    if (top === 'athangudi') box(g, w + 0.25, 0.08, d + 0.25, 0, h - 0.2, 0, M.granite);   // granite edge under the tiles
+    box(g, w + 0.1, 0.12, d + 0.1, 0, h - 0.12, 0, top === 'athangudi' ? (M.thinnaiAth ||= std(0xffffff, 0.6, 0, { map: finish('athangudi') })) : (M.thinnaiTop ||= std(0xb5453a, 0.75)));
     box(g, w, 1.5, 0.35, 0, h, -d / 2 + 0.3, M.stepSide).rotation.x = -0.28;
   },
   windowSeat(g, { w = 5.5, d = 2, h = 1.5 }) {           // thinnai under a window: a plain raised platform, inside the room
@@ -1047,11 +1170,11 @@ const F = {
   },
   // Clay-tile lean-to: wall plate along the back (-z) at h, falls `drop` to a beam on steel posts along the front (+z).
   // sheet: a steel-sheet roof on steel pipe posts in place of the tiles; posts: the posts' local x, where they must miss a step.
-  leanTo(g, { w, d, h = 8, drop = 1.2, sheet = false, posts }) {
-    const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3, r0 = sheet ? 0.2 : 0.15;
-    for (const x of posts ?? Array.from({ length: n }, (_, i) => -w / 2 + 0.2 + i * (w - 0.4) / (n - 1))) tall(g, r0, h - drop, r0, x, 0, zf, sheet ? M.metal : M.door, UNIT_CYL);
-    tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, sheet ? M.metal : M.door);
-    tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, sheet ? M.metal : M.door);
+  leanTo(g, { w, d, h = 8, drop = 1.2, sheet = false, posts, dark = false }) {   // dark: posts painted dark brown, a wood-look fascia
+    const n = Math.max(2, Math.round(w / 7) + 1), zf = d / 2 - 0.3, r0 = sheet ? 0.2 : 0.15, pm = dark ? M.woodDark : sheet ? M.metal : M.door, fm = dark ? M.slat : pm;
+    for (const x of posts ?? Array.from({ length: n }, (_, i) => -w / 2 + 0.2 + i * (w - 0.4) / (n - 1))) tall(g, r0, h - drop, r0, x, 0, zf, pm, UNIT_CYL);
+    tall(g, w, 0.35, 0.2, 0, h - drop - 0.35, zf, fm);
+    tall(g, w, 0.3, 0.25, 0, h - 0.3, -d / 2 + 0.15, fm);
     const slope = Math.hypot(d, drop);
     let mat = M.sheet;
     if (!sheet) { mat = M.tile.clone(); mat.map = M.tile.map.clone(); mat.map.rotation = Math.PI / 2; mat.map.repeat.set(w / 4, slope / 4); }
@@ -1072,10 +1195,11 @@ const F = {
     box(g, 0.08, 0.08, 0.2, door / 2 - 0.4, 3.4, d / 2 + 0.02, M.door);
   },
   // steel safety railing along local x: posts every ~4', a top rail and two middle rails
-  railing(g, { len, h = 3.5 }) {
-    const n = Math.max(1, Math.round(len / 4));
-    for (let i = 0; i <= n; i++) tall(g, 0.12, h, 0.12, -len / 2 + i * len / n, 0, 0, M.metal);
-    for (const y of [h - 0.1, h * 0.62, h * 0.3]) tall(g, len, 0.1, 0.1, 0, y, 0, M.metal);
+  railing(g, { len, h = 3.5, dark = false }) {
+    const n = Math.max(1, Math.round(len / 4)), mat = dark ? M.darkSteel : M.metal;   // dark: black flat bars
+    for (let i = 0; i <= n; i++) tall(g, 0.12, h, 0.12, -len / 2 + i * len / n, 0, 0, mat);
+    if (dark) { tall(g, len, 0.12, 0.2, 0, h - 0.12, 0, mat); for (let x = -len / 2 + 0.4; x < len / 2; x += 0.4) tall(g, 0.05, h - 0.3, 0.2, x, 0.15, 0, mat); }
+    else for (const y of [h - 0.1, h * 0.62, h * 0.3]) tall(g, len, 0.1, 0.1, 0, y, 0, mat);
   },
   coveredWalk(g, { len, w = 4.5 }) { F.leanTo(g, { w: len, d: w, h: 8.5, drop: 1 }); },   // walk along local x, house wall at -z
   // ---- kitchen side ----
@@ -1460,7 +1584,25 @@ const F = {
     const roof = box(g, w + 0.8, 0.15, d + 1.2, 0, 6.6, 0, M.tile); roof.rotation.x = -0.18;
     const ramp = box(g, 1.2, 0.1, 3.2, -w / 4, 1.0, d / 2 + 1.4, M.woodMid); ramp.rotation.x = 0.68;
   },
+  duck(g, { s = 1, swim = false }) {                    // a duck (swim: sitting on a farm pond's water): body, neck and head, a bill; legs on land
+    const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14)), y = swim ? 0.25 : 0.45;
+    add(g, sph, M.duckFeather, 0, y + 0.35 * s, 0).scale.set(0.6 * s, 0.32 * s, 0.36 * s);
+    add(g, sph, M.duckFeather, 0.45 * s, y + 0.8 * s, 0).scale.setScalar(0.2 * s);
+    add(g, sph, M.duckBill, 0.68 * s, y + 0.76 * s, 0).scale.set(0.14 * s, 0.05 * s, 0.09 * s);
+    if (!swim) for (const z of [-0.12, 0.12]) cyl(g, 0.03 * s, 0.03 * s, 0.45 * s, 0, 0, z * s, M.duckBill, 6);
+  },
+  farmPond(g, { w = 40, d = 50 }) {                     // lined farm pond: an earth bund round it, dark water a little below the bund's top, a ramp for the ducks
+    const b = 3;
+    for (const [x, z, sx, sz] of [[0, -d / 2 - b / 2, w + 2 * b, b], [0, d / 2 + b / 2, w + 2 * b, b], [-w / 2 - b / 2, 0, b, d], [w / 2 + b / 2, 0, b, d]]) box(g, sx, 1.2, sz, x, 0, z, M.soil);
+    box(g, w, 0.02, d, 0, 0.6, 0, M.pondWater).castShadow = false;
+    const ramp = box(g, 3, 0.15, 6, -w / 2 + 1.5, 0.6, -d / 2 + 4, M.woodMid); ramp.rotation.x = 0.12;
+  },
+  azollaBed(g, { w = 6.5, d = 6.5 }) {                  // shallow azolla bed: a low brick kerb, the green fern mat on the water
+    for (const [x, z, sx, sz] of [[0, -d / 2, w + 0.6, 0.6], [0, d / 2, w + 0.6, 0.6], [-w / 2, 0, 0.6, d], [w / 2, 0, 0.6, d]]) box(g, sx, 0.8, sz, x, 0, z, M.stepSide);
+    box(g, w - 0.2, 0.02, d - 0.2, 0, 0.6, 0, M.leaf).castShadow = false;
+  },
 };
+M.duckFeather = std(0xefece4, 0.9); M.duckBill = std(0xc98a2e, 0.8);
 M.cowHide = std(0xe4e0d8, 0.95); M.cowDark = std(0x3a3a3a, 0.9); M.goatHide = std(0x4a4440, 0.95);
 M.henFeather = std(0x9a6a44, 0.95); M.dogCoat = std(0xb79063, 0.95); M.hay = std(0xc9b26a, 1);
 
@@ -1560,7 +1702,74 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
 
-const DOWN = new THREE.Vector3(0, -1, 0);
+const DOWN = new THREE.Vector3(0, -1, 0), UP = new THREE.Vector3(0, 1, 0);
+
+// The walk-through figure: a plain, faceless 5'-6" person (feet at y 0, facing +z, head top at 5.5'), with its legs and
+// arms hung from pivots so walkPose() can swing them. Generic on purpose: grey-blue top, dark trousers, no face.
+function makeWalker() {
+  const skin = std(0xc69c74, 0.7), top = std(0x4f6d7a, 0.85), legs = std(0x3b3f4a, 0.9), shoe = std(0x2a2522, 0.8);
+  const cyl = (r0, r1, len, mat, y) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, len, 14), mat); m.position.y = y; return m; };
+  const round = (w, h, d, r, mat, y, z = 0) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), mat); m.position.set(0, y, z); return m; };
+  const g = new THREE.Group(), body = new THREE.Group(), u = { body, phase: 0, amp: 0 };
+  body.position.y = 2.8; g.add(body);                                       // hip height of a 5'-6" person
+  body.add(round(1.05, 0.45, 0.62, 0.15, legs, 0.05));                      // pelvis
+  body.add(round(1.2, 1.45, 0.66, 0.25, top, 0.95));                        // chest, shoulders at about 4'-5"
+  body.add(cyl(0.14, 0.16, 0.3, skin, 1.78));                               // neck
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 14), skin);
+  head.scale.set(0.9, 1.08, 0.95); head.position.y = 2.3; body.add(head);  // eyes about 5'-1", top of head 5'-6"
+  for (const s of [-1, 1]) {
+    const hip = new THREE.Group(), knee = new THREE.Group(), sh = new THREE.Group(), el = new THREE.Group();
+    hip.position.set(s * 0.3, 2.8, 0); g.add(hip);
+    hip.add(cyl(0.2, 0.17, 1.3, legs, -0.65));
+    knee.position.y = -1.3; hip.add(knee);
+    knee.add(cyl(0.16, 0.12, 1.25, legs, -0.625));
+    knee.add(round(0.34, 0.24, 0.85, 0.08, shoe, -1.37, 0.17));            // shoe, toe forward
+    sh.position.set(s * 0.74, 1.58, 0); sh.rotation.z = s * 0.06; body.add(sh);
+    sh.add(cyl(0.13, 0.11, 1.0, top, -0.5));
+    el.position.y = -1.0; sh.add(el);
+    el.add(cyl(0.1, 0.085, 0.9, skin, -0.45));
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), skin); hand.position.y = -0.98; el.add(hand);
+    u[s < 0 ? 'L' : 'R'] = { hip, knee, sh, el };
+  }
+  const blob = new THREE.Mesh(new THREE.CircleGeometry(0.85, 24), basic(0x000000, { transparent: true, opacity: 0.22, depthWrite: false }));
+  blob.rotation.x = -Math.PI / 2; blob.position.y = 0.04; g.add(blob);     // a soft contact shadow, no shadow-map redraws
+  g.traverse(o => { if (o.isMesh) o.castShadow = false; });              // (not userData.keep: hideInk() would hide it)
+  g.userData = u;
+  return g;
+}
+
+// Swing the figure's limbs for a ground speed in ft/s: a walk up to about 4.5, a run towards 12, standing still at 0.
+function walkPose(fig, dt, speed) {
+  const u = fig.userData, k = Math.min(1, speed / 4.5), run = Math.max(0, Math.min(1, (speed - 5) / 6));
+  u.amp += ((speed > 0.3 ? 0.3 + 0.3 * k + 0.35 * run : 0) - u.amp) * Math.min(1, dt * 8);
+  u.phase += dt * Math.PI * speed / (2.2 + 0.15 * speed);                   // one step per half cycle, longer strides when running
+  const s = Math.sin(u.phase), c = Math.cos(u.phase), a = u.amp;
+  u.L.hip.rotation.x = -s * a; u.R.hip.rotation.x = s * a;                 // legs swing opposite each other
+  u.L.knee.rotation.x = 0.05 + Math.max(0, c) * a * 1.5;                  // the knee bends as its leg swings through
+  u.R.knee.rotation.x = 0.05 + Math.max(0, -c) * a * 1.5;
+  u.L.sh.rotation.x = s * a * 0.8; u.R.sh.rotation.x = -s * a * 0.8;       // arms swing against the legs
+  u.L.el.rotation.x = u.R.el.rotation.x = -(0.15 + 0.25 * k + 0.9 * run);
+  u.body.position.y = 2.8 - 0.05 * a + Math.abs(c) * 0.08 * a;             // a little bob, highest as the legs pass
+  u.body.rotation.x = 0.03 + 0.16 * run;                                   // lean into a run
+}
+
+// Fade the figure (k 0 hidden … 1 solid), so a camera squeezed in close behind it still shows the room.
+function fadeWalker(fig, k) {
+  k = Math.max(0, Math.min(1, k));
+  fig.visible = k > 0.02;
+  const op = 0.3 + 0.7 * k, see = op < 0.99;
+  if (fig.userData.op === op) return;
+  fig.userData.op = op;
+  fig.traverse(o => {
+    if (!o.isMesh || o.material.opacity === undefined || o.geometry.type === 'CircleGeometry') return;
+    if (o.material.transparent !== see) { o.material.transparent = see; o.material.needsUpdate = true; }
+    o.material.opacity = see ? op : 1;
+  });
+}
+
+// The first connected gamepad (any USB or Bluetooth pad; the standard layout is assumed), and a round stick deadzone.
+const padNow = () => { const ps = [...(navigator.getGamepads?.() ?? [])].filter(p => p?.connected); return ps.find(p => p.mapping === 'standard') || ps[0] || null; };
+const stick = (x = 0, y = 0) => { const m = Math.hypot(x, y), k = Math.min(1, Math.max(0, (m - 0.15) / 0.8)); return m ? [x / m * k, y / m * k, k] : [0, 0, 0]; };
 
 class Viewer {
   constructor() {
@@ -1622,7 +1831,8 @@ class Viewer {
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2);
     this.sun = new THREE.DirectionalLight(0xffffff, 2.3);
     this.sun.castShadow = true;
-    Object.assign(this.sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 500 });
+    const SR = SITE.shadow ?? 80;                       // a big site (the Second Home's two acres) widens the sun's shadow box
+    Object.assign(this.sun.shadow.camera, { left: -SR, right: SR, top: SR, bottom: -SR, near: SR > 80 ? -2 * SR : 1, far: Math.max(500, 3 * SR) });
     this.sun.shadow.mapSize.set(4096, 4096);
     this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.03;
     this.fill = new THREE.DirectionalLight(0xffffff, 0.5);
@@ -1729,7 +1939,7 @@ class Viewer {
       if (n.kind === 'heater') eq(lv(n.h), new THREE.CylinderGeometry(0.8, 0.8, 6, 14).rotateX(Math.PI / 2).translate(0, 0.8, 0), [n.x, n.y, n.h], 0xe02020);
       if (n.kind === 'pump') eq(lv(n.h), new THREE.BoxGeometry(1.2, 0.9, 0.8).translate(0, 0.45, 0), [n.x, n.y, n.h], SV.SYS[n.sys].color);
       if (['sump', 'septic'].includes(n.kind)) eq(0, new THREE.BoxGeometry(n.w || 4, 3, n.d || 4).translate(0, -1.5, 0), [n.x, n.y, 0.01], n.kind === 'sump' ? 0x0b2f7a : 0x6b3a1e);
-      if (['soak', 'recharge', 'bore', 'pit', 'grease', 'filter', 'greyTank'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
+      if (['soak', 'recharge', 'bore', 'well', 'pit', 'grease', 'filter', 'greyTank'].includes(n.kind)) eq(0, new THREE.CylinderGeometry((n.d || 2) / 2, (n.d || 2) / 2, 2.5, 14).translate(0, -1.25, 0), [n.x, n.y, 0.01], SV.SYS[n.sys].color);
       if (n.kind === 'treat') for (const [dx, c] of [[-1.3, 0x1f4e9e], [0, 0x2e6fd0], [1.3, 0x9aa7b8]]) eq(0, new THREE.CylinderGeometry(0.5, 0.5, 4.2, 14).translate(0, 2.1, 0), [n.x + dx, n.y + 1.0, n.h], c);
       if (n.kind === 'pv') eq(lv(n.h), new THREE.BoxGeometry(13.2, 0.15, 8).translate(0, 0.1, 0), [n.x, n.y, n.h], 0x1d2a44);
       if (n.kind === 'dish') eq(lv(n.h), new THREE.SphereGeometry(0.9, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2.4).rotateZ(-Math.PI / 2), [n.x, n.y, n.h], 0xcccccc);
@@ -1950,8 +2160,29 @@ class Viewer {
     }
     for (const [x, y] of [[X0, Y0], [X1, Y0], [X0, Y1], [X1, Y1]]) pillar(x, y);
     for (const x of [P.GATE.a, P.GATE.b]) pillar(x, Y1, 1, Math.max(7.5, H + 1.5));
+    const FC = P.FACADE?.wall;
+    if (FC) {                                            // the street face: rubble stone to FC.stone ft, stone-clad gate pillars, caps and lamps
+      const stone = (x0, y0, x1, y1, h) => { const m = new THREE.Mesh(UNIT_BOX, M.cladStone); m.position.set(wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2)); m.scale.set(x1 - x0, h, y1 - y0); m.castShadow = m.receiveShadow = true; base.add(m); };
+      for (const s of P.compoundWalls().filter(s => s.axis === 'h' && s.c === Y1)) stone(s.a, Y1 + 0.37, s.b, Y1 + 0.55, FC.stone);
+      const gh = Math.max(7.5, H + 1.5);
+      for (const x of [P.GATE.a, P.GATE.b]) {
+        stone(x - 1.08, Y1 - 1.08, x + 1.08, Y1 + 1.08, gh);
+        const cap = new THREE.Group(); cap.position.set(wx(x), gh, wz(Y1)); base.add(cap);
+        box(cap, 2.6, 0.35, 2.6, 0, 0, 0, M.granite); box(cap, 0.7, 0.9, 0.7, 0, 0.35, 0, M.darkSteel); box(cap, 0.5, 0.6, 0.5, 0, 0.45, 0, M.led);
+      }
+      for (const s of P.compoundWalls().filter(s => s.axis === 'h' && s.c === Y1)) {
+        const k = Math.max(1, Math.round((s.b - s.a) / 13));
+        for (let i = 0; i <= k; i++) { const cap = new THREE.Group(); cap.position.set(wx(s.a + i * (s.b - s.a) / k), H + 0.7, wz(Y1)); base.add(cap); box(cap, 1.8, 0.25, 1.8, 0, 0, 0, M.granite); if (i % 2 === 0) box(cap, 0.4, 0.4, 0.4, 0, 0.25, 0, M.led); }
+      }
+    }
     const gate = new THREE.Group(); gate.position.set(wx((P.GATE.a + P.GATE.b) / 2), 0, wz(Y1)); base.add(gate);
-    F.gate(gate, { w: P.GATE.b - P.GATE.a - 2, h: Math.max(4.5, H - 1) });
+    F.gate(gate, { w: P.GATE.b - P.GATE.a - 2, h: Math.max(4.5, H - 1), slats: !!FC?.gateSlats });
+    for (const eg of P.EXTRA_GATES || []) {             // more gates in the compound wall (axis 'h': on a y line, 'v': on an x line)
+      const at = t => eg.axis === 'h' ? [t, eg.c] : [eg.c, t], gh = Math.max(7.5, H + 1.5);
+      for (const t of [eg.a, eg.b]) pillar(...at(t), 1, gh);
+      const g2 = new THREE.Group(), [mx, my] = at((eg.a + eg.b) / 2); g2.position.set(wx(mx), 0, wz(my)); if (eg.axis === 'v') g2.rotation.y = Math.PI / 2; base.add(g2);
+      F.gate(g2, { w: eg.b - eg.a - 2, h: Math.max(4.5, H - 1), slats: !!FC?.gateSlats });
+    }
   }
 
   // coconut palms on the south and west sides only (Vastu: tall trees away from the north-east), low shrubs and hedges
@@ -2022,10 +2253,25 @@ class Viewer {
     };
     // A THEME dado splits each piece at the band height: painted below, plaster above; a sill keeps its top symbol.
     const dado = THEME.dado?.h ?? -Infinity;
-    const cutWall = (p, mats, cad, dadoMats = M.dado) => {
+    // THEME.dado.outside: the band goes only on faces that look outdoors, so rooms stay plain plaster inside.
+    // Box faces: 0 +x, 1 -x, 4 +z (plan +y), 5 -z; an interval's plus room lies on its + side.
+    const ivs = P.wallIntervals(L.id), outdoors = id => !id || roomById[id]?.outdoor;
+    const outFaces = (axis, c, s) => {
+      const v = ivs.find(v => v.axis === axis && Math.abs(v.c - c) < 1e-6 && v.a - 1e-6 <= s && s <= v.b + 1e-6 && v.t > 0)
+        ?? ivs.find(v => v.axis === axis && Math.abs(v.c - c) < 1e-6 && v.a - 1e-6 <= s && s <= v.b + 1e-6);
+      if (!v) return [];
+      const [pf, mf] = axis === 'h' ? [4, 5] : [0, 1];
+      return [...(outdoors(v.plus) ? [pf] : []), ...(outdoors(v.minus) ? [mf] : [])];
+    };
+    const paint = (mats, faces) => mats.map((m, i) => faces.includes(i) ? M.dado[0] : m);
+    const cutWall = (p, mats, cad, dadoMats = M.dado, faces = null) => {
+      const outside = THEME.dado?.outside;
+      if (outside) faces ??= outFaces(p.axis, p.c, (p.a + p.b) / 2);
       for (const [y0, y1, low] of [[p.y0, Math.min(p.y1, dado), true], [Math.max(p.y0, dado), p.y1, false]]) {
         if (y1 - y0 < 0.01) continue;
-        const top = y1 === p.y1, m = wall({ ...p, y0, y1 }, low ? (top ? dadoMats : M.dado) : mats, top ? cad : M.cadWalls);
+        const top = y1 === p.y1;
+        const lowMats = outside ? paint(top ? mats : M.walls, faces) : top ? dadoMats : M.dado;
+        const m = wall({ ...p, y0, y1 }, low ? lowMats : mats, top ? cad : M.cadWalls);
         CUTS[L.id].push({ m, y0, y1 });
       }
     };
@@ -2035,7 +2281,8 @@ class Viewer {
       else cutWall(p, M.walls, M.cadWalls);
     }
     // RCC columns on the one grid shared by every floor: 12" square, proud of the 9" and 6" walls
-    for (const [x, y] of P.columnsOn(L.id)) cutWall({ axis: 'h', c: y, a: x - COLUMN / 2, b: x + COLUMN / 2, t: COLUMN, y0: -0.02, y1: WALL_H }, M.walls, M.cadWalls);
+    for (const [x, y] of P.columnsOn(L.id)) cutWall({ axis: 'h', c: y, a: x - COLUMN / 2, b: x + COLUMN / 2, t: COLUMN, y0: -0.02, y1: WALL_H }, M.walls, M.cadWalls,
+      M.dado, THEME.dado?.outside ? [...outFaces('h', y, x), ...outFaces('v', x, y)] : null);
     // full-height glass sliding walls round the OTS courtyard, mullions every ~4'
     for (const v of P.wallIntervals(L.id).filter(P.isGlass)) {
       const len = v.b - v.a, H = v.axis === 'h', at = s => H ? [wx(s), wz(v.c)] : [wx(v.c), wz(s)];
@@ -2050,7 +2297,15 @@ class Viewer {
       }
     }
     // terrace and roof parapets (always 3', never cut)
-    for (const v of P.parapets(L.id)) wall({ ...v, t: 0.5, y0: -0.02, y1: PARAPET_H }, M.walls, M.cadWalls);
+    for (const v of P.parapets(L.id)) {
+      const kerb = P.GLASS_RAIL?.find(r => r.level === L.id && r.axis === v.axis && r.c === v.c)?.kerb, top = kerb ?? PARAPET_H;
+      wall({ ...v, t: 0.5, y0: -0.02, y1: top }, M.walls, M.cadWalls);
+      if (P.FACADE?.coping && !kerb) {                  // a thin coping with a drip edge, and a warm LED line under its outer lip
+        const out = v.plus ? -1 : 1;
+        wall({ ...v, t: 0.8, y0: top, y1: top + 0.15 }, M.frame, M.cadWalls);
+        wall({ ...v, c: v.c + out * 0.36, t: 0.05, y0: top - 0.1, y1: top - 0.04 }, M.led, M.cadWalls).castShadow = false;
+      }
+    }
     for (const r of P.RAILS.filter(r => r.level === L.id)) {
       const len = r.b - r.a, mid = (r.a + r.b) / 2;
       const [cx, cz, sx, sz] = r.axis === 'h' ? [wx(mid), wz(r.c), len, 0.06] : [wx(r.c), wz(mid), 0.06, len];
@@ -2109,6 +2364,14 @@ class Viewer {
         const deep = sp.iv.t + 2.4;
         piece(x, z, H ? w.w + 0.6 : deep, H ? deep : w.w + 0.6, w.sill - 0.15, 0.15, M.granite);
         piece(x, z, H ? w.w : 0.6, H ? 0.6 : w.w, w.head - 0.55, 0.5, M.door);
+      } else if (w.curtain) {                            // a full-height glass wall, floor by floor: laminated glass in a black aluminium frame,
+        const at = (s2, d = 0) => H ? [wx(s2), wz(sp.c + d)] : [wx(sp.c + d), wz(s2)];   // a middle mullion, a transom under the
+        const inS = (id => { const r = id && roomById[id]; return !!r && !r.outdoor; })(sp.iv.plus) ? 1 : -1;   // top-hung vent, a steel
+        piece(x, z, H ? w.w : 0.08, H ? 0.08 : w.w, w.sill, w.head - w.sill, M.glass);                    // guard bar inside at 3'-2"
+        for (const s2 of [sp.s + 0.06, mid, sp.e - 0.06]) { const [jx, jz] = at(s2); piece(jx, jz, H ? 0.15 : 0.25, H ? 0.25 : 0.15, w.sill, w.head - w.sill, M.darkSteel); }
+        for (const hh of [w.sill, w.head - 1.6, w.head - 0.12]) piece(x, z, H ? w.w : 0.25, H ? 0.25 : w.w, hh, 0.12, M.darkSteel);
+        const g0 = (w.guard ?? 0) + 3.17, [gx, gz] = at(mid, inS * (sp.iv.t / 2 + 0.25));
+        if (g0 < w.head - 1.6) piece(gx, gz, H ? w.w : 0.1, H ? 0.1 : w.w, g0, 0.12, M.darkSteel);
       } else if (w.grille) {                             // open grille: vertical MS bars, no glass
         for (let s = sp.s + 0.25; s < sp.e - 0.1; s += 0.4) piece(...(H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)]), 0.08, 0.08, w.sill, w.head - w.sill, M.metal);
       } else {
@@ -2127,7 +2390,7 @@ class Viewer {
         }
         for (const s of [sp.s + 0.06, sp.e - 0.06]) {
           const [jx, jz] = H ? [wx(s), wz(sp.c)] : [wx(sp.c), wz(s)];
-          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, P.FITOUT?.windowFrame === 'upvc' ? M.upvc : M.door);   // jambs: white for uPVC frames
+          piece(jx, jz, H ? 0.12 : 0.2, H ? 0.2 : 0.12, w.sill, w.head - w.sill, P.FITOUT?.windowFinish === 'wood' ? M.slat : P.FITOUT?.windowFrame === 'upvc' ? M.upvc : M.door);   // jambs: white for uPVC frames
         }
       }
       // concrete sunshade (chajja) over windows that face open air, or the plan's own `shade` on a window (its depth,
@@ -2135,7 +2398,23 @@ class Viewer {
       const inside = id => { const r = id && roomById[id]; return !!r && !r.outdoor && !r.void; };
       const out = !sp.iv.plus ? 1 : !sp.iv.minus ? -1 : w.shade ? (inside(sp.iv.plus) ? -1 : 1) : 0;
       const deep = w.shade?.d ?? 1.75, off = sp.iv.t / 2 + deep / 2;
-      if (out && (w.shade || w.head <= 8.5)) {
+      if (out && (w.frame || w.tileShade)) {             // facade kit: a deep white box frame (9" proud), or a Kerala clay-tile sunshade
+        const face = sp.c + out * sp.iv.t / 2, at = (s, d) => H ? [wx(s), wz(face + out * d)] : [wx(face + out * d), wz(s)];
+        if (w.frame) {
+          const fd = 0.75, ft = 0.5, [cx, cz] = at(mid, fd / 2);
+          piece(cx, cz, H ? w.w + 2 * ft : fd, H ? fd : w.w + 2 * ft, w.head, ft, M.frame);
+          piece(cx, cz, H ? w.w + 2 * ft : fd, H ? fd : w.w + 2 * ft, w.sill - ft, ft, M.frame);
+          for (const e of [sp.s - ft / 2, sp.e + ft / 2]) { const [fx, fz] = at(e, fd / 2); piece(fx, fz, H ? ft : fd, H ? fd : ft, w.sill - ft, w.head - w.sill + 2 * ft, M.frame); }
+          if (w.frame === 'slats') for (let s2 = sp.s + 0.35; s2 < sp.e - 0.1; s2 += 0.7) { const [fx, fz] = at(s2, fd - 0.15); piece(fx, fz, H ? 0.15 : 0.2, H ? 0.2 : 0.15, w.sill, w.head - w.sill, M.slat); }
+        } else {
+          const td = 2, drop = 0.7, slope = Math.hypot(td, drop), [cx, cz] = at(mid, td / 2);
+          const m = new THREE.Mesh(UNIT_BOX, M.tile); m.scale.set(H ? w.w + 1.5 : slope, 0.18, H ? slope : w.w + 1.5);
+          m.position.set(cx, L.ffl + w.head + 0.5, cz);
+          if (H) m.rotation.x = out * Math.atan2(drop, td); else m.rotation.z = -out * Math.atan2(drop, td);
+          m.castShadow = m.receiveShadow = true; g.add(m);
+          for (const e of [sp.s - 0.4, sp.e + 0.4]) { const [bx, bz] = at(e, 0.9); piece(bx, bz, H ? 0.1 : 1.8, H ? 1.8 : 0.1, w.head + 0.1, 0.12, M.darkSteel); }
+        }
+      } else if (out && !w.noShade && (w.shade || w.head <= 8.5)) {
         const at = d => H ? [wx(mid), wz(sp.c + out * d)] : [wx(sp.c + out * d), wz(mid)];
         const [cx, cz] = at(off);
         piece(cx, cz, H ? w.w + 1 : deep, H ? deep : w.w + 1, w.head + 0.15, 0.3, M.wallSide);
@@ -2203,13 +2482,22 @@ class Viewer {
   /* -------------------------------------------------------- furniture --- */
   buildFurniture(L) {
     const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'thinnai', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout', 'stepRail']), wallArt = new Set(['mural', 'relief']);
+    // walk-through: each free-standing piece's box stops the figure; thin facade dressing, curtains and lines don't
+    const open = new Set(['cladding', 'frontFrame', 'slats', 'slatCeiling', 'curtain', 'dryingLines', 'rug', 'cover', 'acScreen', 'stepLight', 'doorSurround']);
+    L.obstacles = [];
     for (const f of P.FURNITURE.filter(f => f.level === L.id)) {
       const g = new THREE.Group();
       F[f.t](g, f);
       if (f.lift >= WALL_H) g.traverse(m => m.isMesh && CUTS[L.id].push({ m, y0: 0, y1: f.lift, whole: true }));   // on a roof: above any plan cut
       g.position.set(wx(f.x), L.ffl + (f.lift || 0), wz(f.y));
       g.rotation.y = (f.rot || 0) * DEG;
-      (f.lived ? L.household : f.aged ? L.aged : architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture).add(g);
+      const to = f.lived ? L.household : f.aged ? L.aged : architecture.has(f.t) ? L.arch : wallArt.has(f.t) ? L.art : L.furniture;
+      if (to === L.furniture && !open.has(f.t)) {
+        const b = new THREE.Box3().setFromObject(g), z = b.getSize(new THREE.Vector3());
+        // not trees, roofs or anything room-sized, nor thin things on a wall (a doorbell, a frame), but a fence, yes
+        if (!b.isEmpty() && z.y < 9 && z.x * z.z < 120 && (Math.min(z.x, z.z) > 0.4 || f.t === 'fence')) L.obstacles.push(b);
+      }
+      to.add(g);
     }
   }
 
@@ -2382,7 +2670,7 @@ class Viewer {
     }
     for (const t of P.TAGS.filter(t => t.level === L.id)) {
       const m = textMesh([{ text: t.text, size: /^(UP|DN|MAIN GATE|GATE)/.test(t.text) ? 0.9 : t.small ? 0.55 : 0.62, color: '#222' }]);
-      m.position.set(wx(t.x), t.ground ? 0.06 : L.ffl + 0.05, wz(t.y));
+      m.position.set(wx(t.x), t.ground ? 0.06 : L.ffl + (t.lift ?? 0) + 0.05, wz(t.y));
       L.labels.add(m);
     }
   }
@@ -2596,11 +2884,11 @@ class Viewer {
     const area = { x0: 0, y0: 0, x1: W, y1: H };
     const rect = id => { const el = document.getElementById(id); return el && getComputedStyle(el).display !== 'none' && !el.classList.contains('collapsed') ? el.getBoundingClientRect() : null; };
     if (W > 820) {
-      const l = rect('leftcol'), r = rect('panel-right');
+      const l = rect('panel-left'), r = rect('panel-right');               // the panel, not its column: collapsed, the view takes the left side
       if (l) area.x0 = l.right + pad;
       if (r) area.x1 = r.left - pad;
     }
-    for (const id of ['titleblock', 'actions']) {
+    for (const id of W > 820 ? ['actions'] : ['titleblock', 'actions']) {   // wide, the title card is a corner box, not a band
       const b = rect(id);
       if (b && b.right > area.x0 && b.left < area.x1) area.y0 = Math.max(area.y0, b.bottom + pad);
     }
@@ -2730,7 +3018,12 @@ class Viewer {
     });
     dom.addEventListener('dblclick', e => { const id = this.pick(e); if (id) this.focusRoom(id); });
     window.addEventListener('keydown', e => {
-      if (this.walker) { this.walker.keys[e.code] = true; if (e.code === 'Escape') this.stopWalk(); return; }
+      if (this.walker) {
+        this.walker.keys[e.code] = true;
+        if (e.code === 'KeyV' && !e.repeat) this.walker.first = !this.walker.first;
+        if (e.code === 'Escape') this.stopWalk();
+        return;
+      }
       if (e.key === 'Escape') this.select(null);
       if (e.target.closest?.('input, textarea')) return;
       const k = Object.keys(VIEWS)[Number(e.key) - 1];
@@ -2738,8 +3031,16 @@ class Viewer {
       if (KEY_MODE[e.key]) this.setMode(KEY_MODE[e.key]);
     });
     window.addEventListener('keyup', e => { if (this.walker) this.walker.keys[e.code] = false; });
-    this.look = new PointerLockControls(this.persp, dom);
-    this.look.addEventListener('unlock', () => this.stopWalk());     // Esc
+    // walk-through mouse look: the pointer is locked to the view while walking; a gamepad walker keeps going without it
+    document.addEventListener('mousemove', e => {
+      const w = this.walker;
+      if (w && document.pointerLockElement === dom) { w.yaw -= e.movementX * 0.0024; w.pitch -= e.movementY * 0.0024; }
+    });
+    document.addEventListener('pointerlockchange', () => {
+      if (this.walker && document.pointerLockElement !== dom && !this.walker.padSeen) this.stopWalk();   // Esc
+    });
+    dom.addEventListener('click', () => { if (this.walker && document.pointerLockElement !== dom) this.lockPointer(); });
+    window.addEventListener('gamepadconnected', () => { this.hasPad = true; document.getElementById('btn-walk').hidden = false; });
   }
 
   pick(e) {
@@ -2881,8 +3182,6 @@ class Viewer {
     $('btn-walk').addEventListener('click', () => this.walk());
     $('btn-glb').addEventListener('click', () => this.saveModel());
     $('btn-stl').addEventListener('click', () => this.savePrint());
-    $('btn-refs').addEventListener('click', () => $('refs').showModal());
-    $('refs').addEventListener('click', e => { if (e.target === $('refs') || e.target.closest('[data-close]')) $('refs').close(); });
     for (const [btn, panel, other] of [['btn-layers', 'panel-left', 'panel-right'], ['btn-rooms', 'panel-right', 'panel-left']]) {
       $(btn).addEventListener('click', () => { $(other).classList.remove('open'); $(panel).classList.toggle('open'); });
     }
@@ -2911,7 +3210,7 @@ class Viewer {
     $('i-group').textContent = `${LEVELS[room.level].name} · ${room.group}${room.outdoor ? ' · outdoor' : ''}`;
     $('i-name').textContent = room.name;
     $('i-local').textContent = room.local || '';
-    const finishName = { wet: 'Anti-skid tile', tile: 'Vitrified tile', wood: 'Wood floor', marble: 'Marble', paver: 'Pavers', oxide: 'Red-oxide floor', stone: 'Granite', carpet: 'Carpet', roof: 'Weathering tiles', lawn: 'Lawn', pebble: 'Pebbles', deck: 'Deck tiles', soft: 'Rubber play tiles' }[room.floor];
+    const finishName = { wet: 'Anti-skid tile', tile: 'Vitrified tile', wood: 'Wood floor', marble: 'Marble', paver: 'Pavers', oxide: 'Red-oxide floor', oxideLight: 'Cream-oxide floor', stone: 'Granite', carpet: 'Carpet', roof: 'Weathering tiles', lawn: 'Lawn', pebble: 'Pebbles', deck: 'Deck tiles', soft: 'Rubber play tiles' }[room.floor];
     $('i-chips').innerHTML = `<span class="chip">Vastu · ${zd === 'C' ? 'Centre' : zd} ${zn}</span><span class="chip">${room.void ? 'Open void' : finishName}</span>`;
     $('i-facts').innerHTML = [
       ['Clear size', `${P.ftIn(s.w)} × ${P.ftIn(s.d)}`, `${P.metres(s.w)} × ${P.metres(s.d)} m`],
@@ -2997,29 +3296,51 @@ class Viewer {
     for (const [L, data] of files) download(new Blob([data]), `${META.id}-1to100-${L.short.toLowerCase()}.stl`);
   }
 
-  // Walk at eye height from the street: W A S D or arrows, mouse to look, Shift to run, Esc to stop. Walls,
-  // columns, railings and the plinth stop you; doors stand open; floors, steps and stairs carry you up and down.
-  walk() {
-    const view = this.view, cam = this.persp, eye = 5.25;
+  // Walk through as a 5'-6" person, starting on the street. Third person over the right shoulder, or first person at
+  // 5'-1" eye height (V, or Y / View on a pad). Gamepad (standard layout): left stick walks, right stick looks, hold A,
+  // RT or L3 to run, Start stops (Start also begins a walk). Keyboard: W A S D or arrows, mouse to look, Shift runs,
+  // Esc stops. Walls, columns, railings, glass, the plinth and furniture stop you; doors stand open; floors, steps and
+  // stairs carry you up and down; walls and slabs pull the camera in so it never looks through them.
+  walk(byPad = false) {
+    if (this.walker) return;
+    const view = this.view, cam = this.persp;
     this.select(null);
     this.setView('street', true);                                            // every floor full height
     const [x0, y0, x1, y1] = SITE.frame.whole, c = new THREE.Vector3(wx((x0 + x1) / 2), 0, wz((y0 + y1) / 2));
     const d = new THREE.Vector3(VIEWS.street.dir[0], 0, VIEWS.street.dir[2]).normalize();
     const out = Math.min((x1 - x0) / 2 / Math.abs(d.x), (y1 - y0) / 2 / Math.abs(d.z)) + 6;   // just outside the frame, street side
+    const pos = c.clone().addScaledVector(d, out), to = c.clone().sub(pos);
+    this.scene.updateMatrixWorld();
+    const fig = makeWalker();
     this.walker = {
-      view, eye, keys: {}, t: performance.now(), ray: new THREE.Raycaster(), undo: this.hideInk(),
-      pos: c.clone().addScaledVector(d, out),
+      view, keys: {}, t: performance.now(), ray: new THREE.Raycaster(), undo: this.hideInk(),
+      pos, yaw: Math.atan2(-to.x, -to.z), pitch: -0.12, face: Math.atan2(to.x, to.z), dir: null, speed: 0, anim: 0,
+      first: false, dist: 7, near: 0, fig, padSeen: byPad, prev: padNow()?.buttons.map(b => b.pressed) ?? [],
+      boxes: this.levels.flatMap(L => L.obstacles.map(b => ({ L, b: b.clone().translate(L.furniture.getWorldPosition(new THREE.Vector3())) }))),
       walls: [this.g.base, ...this.levels.flatMap(L => [L.walls, L.arch, ...L.stairs.children.filter(o => o.userData.wall)])],
       floors: [this.g.base, this.g.site, ...this.levels.flatMap(L => [L.floors, L.stairs])],
     };
+    this.walker.cams = [...this.walker.walls, ...this.walker.floors];
+    this.scene.add(fig);
     this.tween = null;
     this.controls.persp.enabled = false;
-    Object.assign(cam, { near: 0.2, fov: 70, aspect: this.el.clientWidth / this.el.clientHeight });
-    cam.clearViewOffset(); cam.updateProjectionMatrix();
-    cam.position.copy(this.walker.pos).setY(eye); cam.lookAt(c.setY(eye));
+    Object.assign(cam, { near: 0.1, aspect: this.el.clientWidth / this.el.clientHeight });
+    cam.rotation.order = 'YXZ';
+    cam.clearViewOffset();
     document.body.classList.add('walking');
-    document.getElementById('hint').textContent = 'W A S D or arrows to walk · mouse to look · Shift to run · Esc to stop';
-    this.look.lock();
+    this.walkHint();
+    if (!byPad) this.lockPointer();
+    this.walkStep();
+  }
+
+  lockPointer() {
+    try { this.renderer.domElement.requestPointerLock()?.catch?.(() => {}); } catch { /* no pointer lock: keys or a pad still walk */ }
+  }
+
+  walkHint() {
+    document.getElementById('hint').textContent = this.walker?.padSeen
+      ? 'Left stick walk · right stick look · hold A or RT to run · Y first / third person · Start to stop'
+      : 'W A S D walk · mouse look · Shift run · V first / third person · Esc stop · a gamepad works too';
   }
 
   stopWalk() {
@@ -3027,9 +3348,12 @@ class Viewer {
     if (!w) return;
     this.walker = null;
     w.undo();
+    this.scene.remove(w.fig);
+    w.fig.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); } });
     document.body.classList.remove('walking');
-    this.persp.near = 1;
-    if (this.look.isLocked) this.look.unlock();
+    Object.assign(this.persp, { near: 1 });
+    this.persp.rotation.order = 'XYZ';
+    if (document.pointerLockElement) document.exitPointerLock();
     this.setView(w.view, true);
   }
 
@@ -3037,26 +3361,88 @@ class Viewer {
     const w = this.walker, cam = this.persp, now = performance.now(), dt = Math.min(0.1, (now - w.t) / 1000);
     w.t = now;
     const on = (...codes) => codes.some(c => w.keys[c]) ? 1 : 0;
-    const hit = (from, dir, far, targets) => {
+    const cast = (from, dir, far, targets, glass = true) => {
       w.ray.set(from, dir); w.ray.far = far;
-      return w.ray.intersectObjects(targets, true).find(h => shown(h.object) && !h.object.userData.keep && h.object.material !== M.glass);
+      return w.ray.intersectObjects(targets, true).find(h => shown(h.object) && !h.object.userData.keep && !h.object.userData.rug
+        && (glass || h.object.material !== M.glass));
     };
-    const f = cam.getWorldDirection(new THREE.Vector3()).setY(0).normalize();
-    const move = f.clone().multiplyScalar(on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown'))
-      .addScaledVector(new THREE.Vector3(-f.z, 0, f.x), on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'));
-    const knee = w.pos.clone().setY(w.pos.y + 1.2);                         // anything taller than a step stops you
-    if (move.lengthSq()) {
-      move.setLength((on('ShiftLeft', 'ShiftRight') ? 12 : 5) * dt);         // feet per second
-      for (let i = 0; i < 2 && move.lengthSq() > 1e-8; i++) {               // blocked: slide along the wall instead
-        const h = hit(knee, move.clone().normalize(), move.length() + 1, w.walls);
-        if (!h) { w.pos.add(move); break; }
-        const n = h.face.normal.clone().transformDirection(h.object.matrixWorld).setY(0).normalize();
-        move.addScaledVector(n, -move.dot(n));
-      }
+    // input: keys, then the pad's sticks and buttons where they say more
+    let mx = on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'), my = on('KeyW', 'ArrowUp') - on('KeyS', 'ArrowDown');
+    let run = on('ShiftLeft', 'ShiftRight');
+    const gp = padNow();
+    if (gp) {
+      const btn = i => !!gp.buttons[i]?.pressed, tap = i => btn(i) && !w.prev[i];
+      const [lx, ly, lm] = stick(gp.axes[0], gp.axes[1]), [rx, ry, rm] = stick(gp.axes[2], gp.axes[3]);
+      if (!w.padSeen && (lm || rm || gp.buttons.some(b => b.pressed))) { w.padSeen = true; this.walkHint(); }
+      if (lm > Math.hypot(mx, my) * 0.99) { mx = lx; my = -ly; }
+      w.yaw -= rx * 2.6 * dt; w.pitch -= ry * 1.8 * dt;
+      if (btn(0) || btn(10) || (gp.buttons[7]?.value ?? 0) > 0.3) run = 1;
+      if (tap(3) || tap(8)) w.first = !w.first;
+      const stop = tap(9);
+      w.prev = gp.buttons.map(b => b.pressed);
+      if (stop) { this.stopWalk(); return; }
     }
-    const ground = hit(knee.setX(w.pos.x).setZ(w.pos.z), DOWN, Infinity, w.floors);   // step up 1'-2", drop any height
-    if (ground) w.pos.y += (ground.point.y - w.pos.y) * Math.min(1, dt * 12);
-    cam.position.copy(w.pos).setY(w.pos.y + w.eye);
+    const [lo, hi] = w.first ? [-1.35, 1.35] : [-0.9, 0.55];
+    w.pitch = Math.max(lo, Math.min(hi, w.pitch));
+    // move relative to the camera, easing in and out like a person, not a cursor
+    const fwd = new THREE.Vector3(-Math.sin(w.yaw), 0, -Math.cos(w.yaw)), right = new THREE.Vector3(Math.cos(w.yaw), 0, -Math.sin(w.yaw));
+    const dir = fwd.clone().multiplyScalar(my).addScaledVector(right, mx), push = Math.min(1, dir.length());
+    if (push > 0.01) w.dir = dir.normalize();
+    const want = push > 0.01 ? (run ? 12 : 4.5) * push : 0;                 // a 3 mph walk, an 8 mph run
+    w.speed += (want - w.speed) * Math.min(1, dt * (want > w.speed ? 6 : 9));
+    const from = w.pos.clone(), move = (w.dir ?? fwd).clone().multiplyScalar(w.speed * dt);
+    for (let i = 0; i < 3 && move.lengthSq() > 1e-10; i++) {              // blocked: slide along the wall, or ease into a doorway
+      const len = move.length(), n0 = move.clone().divideScalar(len), side = new THREE.Vector3(-n0.z, 0, n0.x);
+      let best = null, bestS = 0, mid = false;
+      for (const y of [1.2, 3.2]) for (const s of [0, 0.55, -0.55]) {       // knee and chest; the middle and both shoulders
+        const h = cast(w.pos.clone().setY(w.pos.y + y).addScaledVector(side, s), n0, len + (s ? 0.7 : 1), w.walls);
+        if (h && !s) mid = true;
+        if (h && (!best || h.distance < best.distance)) { best = h; bestS = s; }
+      }
+      if (!best) { w.pos.add(move); break; }
+      if (!mid) {                                                           // only a shoulder touches: a door jamb, so step round it
+        const away = side.clone().multiplyScalar(-Math.sign(bestS));
+        if (!cast(w.pos.clone().setY(w.pos.y + 1.2), away, 0.9, w.walls)) { w.pos.addScaledVector(away, len * 0.7).addScaledVector(n0, len * 0.4); break; }
+      }
+      const n = best.face.normal.clone().transformDirection(best.object.matrixWorld).setY(0);
+      if (n.lengthSq() < 1e-6) break;
+      n.normalize();
+      if (n.dot(n0) > 0) n.negate();
+      move.addScaledVector(n, -move.dot(n));
+    }
+    const R = 0.7, feet = w.pos.y, p = w.pos;                               // furniture: step back out of its footprint
+    for (const { L, b } of w.boxes) {
+      if (b.min.y > feet + 3 || b.max.y < feet + 0.45 || !shown(L.furniture)) continue;
+      const x0 = b.min.x - R, x1 = b.max.x + R, z0 = b.min.z - R, z1 = b.max.z + R;
+      if (p.x <= x0 || p.x >= x1 || p.z <= z0 || p.z >= z1) continue;
+      const pen = [p.x - x0, x1 - p.x, p.z - z0, z1 - p.z], i = pen.indexOf(Math.min(...pen));
+      if (i === 0) p.x = x0; else if (i === 1) p.x = x1; else if (i === 2) p.z = z0; else p.z = z1;
+    }
+    const ground = cast(p.clone().setY(feet + 1.2), DOWN, Infinity, w.floors, false);   // step up 1'-2", drop any height
+    if (ground) p.y += (ground.point.y - p.y) * Math.min(1, dt * 12);
+    // the figure: turns toward where it walks and swings its limbs at the speed it really moves
+    const moved = Math.hypot(p.x - from.x, p.z - from.z) / Math.max(dt, 1e-3);
+    w.anim += (moved - w.anim) * Math.min(1, dt * 10);
+    if (w.dir && w.anim > 0.3) { const da = Math.atan2(w.dir.x, w.dir.z) - w.face; w.face += Math.atan2(Math.sin(da), Math.cos(da)) * Math.min(1, dt * 10); }
+    w.fig.position.copy(p); w.fig.rotation.y = w.face;
+    walkPose(w.fig, dt, w.anim);
+    // the camera: first person at the eyes, or behind the right shoulder, pulled in by walls and slabs. Indoors (a slab
+    // over the head) it comes in closer and tighter to the shoulder, as games do, so the room fills the view, not the figure.
+    const fov = w.first ? 78 : 70;
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    cam.rotation.set(w.pitch, w.yaw, 0, 'YXZ');
+    if (w.first) { cam.position.copy(p).setY(p.y + 5.1); fadeWalker(w.fig, 0); }
+    else {
+      const head = p.clone().setY(p.y + 5.3), back = new THREE.Vector3(Math.sin(w.yaw) * Math.cos(w.pitch), -Math.sin(w.pitch), Math.cos(w.yaw) * Math.cos(w.pitch));
+      const inside = !!cast(head, UP, 8, w.floors, false);
+      w.near += ((inside ? 1 : 0) - w.near) * Math.min(1, dt * 3);
+      const reach = 7 - 2.6 * w.near, shoulder = 1.15 - 0.4 * w.near;     // 7' back outside, 4'-5" back indoors
+      const hs = cast(head, right, shoulder + 0.3, w.cams, false), pivot = head.clone().addScaledVector(right, hs ? Math.max(0, hs.distance - 0.3) : shoulder);
+      const hb = cast(pivot, back, reach + 0.3, w.cams, false), dist = hb ? Math.max(0.4, hb.distance - 0.3) : reach;
+      w.dist += (dist - w.dist) * Math.min(1, dt * (dist < w.dist ? 30 : 4));   // snap in, ease back out
+      cam.position.copy(pivot).addScaledVector(back, w.dist);
+      fadeWalker(w.fig, (w.dist - 1.4) / 1.8);                              // see through the figure when the camera is close
+    }
     this.dirty = true;
   }
 
@@ -3091,7 +3477,12 @@ class Viewer {
       this.dirty = true;
     }
     if (this.walker) this.walkStep();
-    else this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].update();   // update() would lookAt its target
+    else if (this.hasPad) {                                                 // Start on a gamepad begins a walk
+      const start = !!padNow()?.buttons[9]?.pressed;
+      if (start && !this.padStart) this.walk(true);
+      this.padStart = start;
+    }
+    if (!this.walker) this.controls[this.camera === this.ortho ? 'ortho' : 'persp'].update();   // update() would lookAt its target
     if (this.pointer && this.needsPick && !this.walker) { this.needsPick = false; this.setHover(this.pick(this.pointer), this.pointer); }
     if (this.dirty) {
       this.dirty = false;
@@ -3105,4 +3496,4 @@ class Viewer {
 
 // Labels are drawn into canvases, so wait (briefly) for the web fonts first.
 const fonts = ['700 40px "Plus Jakarta Sans"', '500 40px "JetBrains Mono"', '600 40px "JetBrains Mono"'].map(f => document.fonts.load(f));
-Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 2500))]).finally(() => { window.villa = new Viewer(); });
+Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 2500))]).finally(() => { window.villa = new Viewer(); document.getElementById('loading')?.remove(); });

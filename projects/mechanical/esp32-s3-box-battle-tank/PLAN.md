@@ -8,6 +8,12 @@ step-by-step build and wiring guide in [BUILD.md](BUILD.md) (Dec 16). Nothing pr
 is; this is a separate, bigger tank built around the ESP32-S3-BOX-3, the same
 board as the [S3-BOX 6WD rover](../esp32-s3-box-6wd-car/).
 
+**Second option, added Dec 18:** an old 4WD acrylic chassis from the office
+(4 TT motors, 65 mm wheels) with 2 x TB6612 and an RFID-RC522. Plan, pin table,
+wiring and firmware: [CHASSIS-4WD.md](CHASSIS-4WD.md) and
+[firmware/box_tank_4wd](firmware/box_tank_4wd/). Everything below is still the
+printed two-track tank and stays as it is.
+
 The no-3D-print rule (Dec 16) is lifted for this tank only, at your ask for 3D
 models, motor mounts and screw places.
 
@@ -138,7 +144,7 @@ needed for a second BOX tank.
 | WS2812B modules + 330 R | 3 + 1 | 60 to 90 | |
 | Small slide switch on the 5 V pigtail | 1 | 10 | So you don't have to unplug cables |
 | Dupont jumpers for the Pmod headers, M3 screws, foam tape | | 80 | |
-| Filament for hull, tracks, turret | about 250 g | 250 to 350 | Shop links and checked prices: [PARTS.md](PARTS.md) |
+| Filament for hull, tracks, turret | about 400 g (1 kg spool) | 700 to 1,000 | Shop links and checked prices: [PARTS.md](PARTS.md) |
 | **Total, not counting the BOX-3 and bank** | | **about ₹1,100 to 1,700** | Estimate |
 
 ## Wiring (DOCK Pmod to parts)
@@ -272,3 +278,17 @@ one.
 Still open:
 - Your camera's exact stream address and format (MJPEG or not).
 - Whether the turret should turn.
+
+## Added Dec 18: 4WD chassis variant
+
+- You found an old 4WD acrylic chassis (4 TT motors) and an RFID-RC522 at the office.
+- **Driver:** 2 x TB6612 (your pick over an L298N, which loses about 2 V on a 5 V bank).
+- **Pins:** the same 6 motor GPIOs (each now drives two TB6612 inputs), RC522 on
+  9/40/41/42, IR on 38/39. The WS2812B lamps and the GPIO 42 servo idea are dropped
+  for this variant, as all 12 free pins are used.
+- **Option B (Dec 18, your ask):** your 2 L298N boards fed about 8 V from an XL6009 boost module (₹79, Tomson
+  Electronics) instead of buying TB6612s. Same 6 pins; set `MOTOR_DRIVER_L298N` to 1 in the firmware.
+- **Option C (Dec 18, your ask):** the same 2 L298N boards on 9 V straight from your Portronics Luxcell
+  Bind 20k's built-in USB-C cable through a USB-C PD trigger board, no booster. The BOX stays on the bank's
+  USB-A port. Same 6 pins and firmware setting as option B. Picture: [wiring-4wd-l298n-pd9v.svg](wiring-4wd-l298n-pd9v.svg).
+- Details: [CHASSIS-4WD.md](CHASSIS-4WD.md). Still open: what an RFID card does in the game.

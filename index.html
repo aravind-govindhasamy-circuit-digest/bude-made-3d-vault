@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bude Made 3D Vault | Interactive 3D House Plans, Farm Plans &amp; 3D Print Bed Viewer</title>
+  <title>3D House Plans &amp; Print Bed Viewer | Bude Made 3D Vault</title>
   <!-- SEO: set the real site address with `npm run seo:url -- <url>` (scripts/set-site-url.mjs) -->
-  <meta name="description" content="Open-source 3D vault: interactive Three.js house plans for Tamil Nadu homes, farm and homestead master plans, OpenSCAD CAD, and a print bed viewer that measures STL, 3MF, GLB and OBJ files in millimetres.">
+  <meta name="description" content="Walk through free 3D house and farm plans for Tamil Nadu homes in your browser, and check STL, 3MF, GLB or OBJ prints against a 256 mm build plate.">
   <meta name="keywords" content="3D house plans, Three.js, WebGL, interactive 3D floor plan, Indian house plans, Tamil Nadu architecture, Vastu, 3D printing, OpenSCAD, STL viewer, 3MF viewer, Fusion 360, Bambu Studio, OrcaSlicer, build plate">
   <meta name="author" content="Aravind Govindhasamy">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#07090e">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#f1ede3">
+  <meta name="color-scheme" content="light">
   <link rel="canonical" href="https://SITE-URL.example/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -19,16 +19,16 @@
   <meta property="og:site_name" content="Bude Made 3D Vault">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Bude Made 3D Vault | Interactive 3D House Plans, Farm Plans &amp; 3D Print Bed Viewer">
-  <meta property="og:description" content="Open-source 3D vault: interactive Three.js house plans for Tamil Nadu homes, farm and homestead master plans, OpenSCAD CAD, and a print bed viewer that measures STL, 3MF, GLB and OBJ files in millimetres.">
+  <meta property="og:title" content="Bude Made 3D Vault: 3D House Plans &amp; Print Bed Viewer">
+  <meta property="og:description" content="Walk through free 3D house and farm plans for Tamil Nadu homes in your browser, and check STL, 3MF, GLB or OBJ prints against a 256 mm build plate.">
   <meta property="og:url" content="https://SITE-URL.example/">
   <meta property="og:image" content="https://SITE-URL.example/assets/og/vault-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Bude Made 3D Vault: interactive 3D house plans and print bed viewer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bude Made 3D Vault | Interactive 3D House Plans, Farm Plans &amp; 3D Print Bed Viewer">
-  <meta name="twitter:description" content="Open-source 3D vault: interactive Three.js house plans for Tamil Nadu homes, farm and homestead master plans, OpenSCAD CAD, and a print bed viewer that measures STL, 3MF, GLB and OBJ files in millimetres.">
+  <meta name="twitter:title" content="Bude Made 3D Vault: 3D House Plans &amp; Print Bed Viewer">
+  <meta name="twitter:description" content="Walk through free 3D house and farm plans for Tamil Nadu homes in your browser, and check STL, 3MF, GLB or OBJ prints against a 256 mm build plate.">
   <meta name="twitter:image" content="https://SITE-URL.example/assets/og/vault-card.png">
   <meta name="twitter:image:alt" content="Bude Made 3D Vault: interactive 3D house plans and print bed viewer">
   <script type="application/ld+json">
@@ -41,27 +41,34 @@
         "name": "Bude Made 3D Vault",
         "url": "https://SITE-URL.example/",
         "inLanguage": "en-IN",
-        "author": {
-          "@type": "Person",
-          "name": "Aravind Govindhasamy"
-        }
+        "author": { "@id": "https://SITE-URL.example/#author" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://SITE-URL.example/#author",
+        "name": "Aravind Govindhasamy"
       },
       {
         "@type": "CollectionPage",
         "@id": "https://SITE-URL.example/#vault",
         "name": "Bude Made 3D Vault",
         "url": "https://SITE-URL.example/",
-        "description": "Open-source 3D vault: interactive Three.js house plans for Tamil Nadu homes, farm and homestead master plans, OpenSCAD CAD, and a print bed viewer that measures STL, 3MF, GLB and OBJ files in millimetres.",
-        "isPartOf": {
-          "@id": "https://SITE-URL.example/#website"
-        },
-        "about": [
-          "3D printing",
-          "CAD",
-          "Architecture",
-          "3D visualisation"
-        ],
+        "description": "Walk through free 3D house and farm plans for Tamil Nadu homes in your browser, and check STL, 3MF, GLB or OBJ prints against a 256 mm build plate.",
+        "isPartOf": { "@id": "https://SITE-URL.example/#website" },
+        "about": ["3D printing", "CAD", "Architecture", "3D visualisation"],
         "hasPart": [
+          {
+            "@type": "CreativeWork",
+            "name": "Second Home",
+            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=second-home",
+            "description": "Interactive 3D plan of the First Home's G+1 farmhouse, unchanged, in the south-west of a 2-acre farm: a dairy, goats, country chickens, ducks on a farm pond, an apiary, a food forest, fodder fields, internal roads and two gates."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "First Home",
+            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=first-home",
+            "description": "Interactive 3D plan of a small G+1 first home on a working village farm: two bedrooms downstairs, a master suite upstairs, portico, kitchen yard, laundry court, animals, biogas and a farm shop."
+          },
           {
             "@type": "CreativeWork",
             "name": "Compact Duplex Lite",
@@ -82,26 +89,22 @@
           },
           {
             "@type": "CreativeWork",
-            "name": "Tropical Courtyard Villa",
-            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=tropical-courtyard-villa",
-            "description": "Interactive 3D plan of an east-facing single-storey Kerala vernacular villa: hip roof, thinnai verandah, central hall, pooja room, Vastu grid, OpenSCAD source and 3D printable STL."
-          },
-          {
-            "@type": "CreativeWork",
             "name": "70-Cent Integrated Homestead",
-            "url": "https://SITE-URL.example/projects/architecture/integrated-homestead-70cents/"
+            "url": "https://SITE-URL.example/projects/architecture/integrated-homestead-70cents/",
+            "description": "Interactive 3D master plan of a 70-cent (30,492 sq.ft) integrated agro-homestead: machinery barn, dairy cattle, goats, poultry, aquaculture pond, polyhouse, food forest, solar and biogas."
           },
           {
             "@type": "CreativeWork",
             "name": "5-Acre Salem–Dharmapuri Farm",
-            "url": "https://SITE-URL.example/projects/architecture/salem-dharmapuri-farm-5acres/"
+            "url": "https://SITE-URL.example/projects/architecture/salem-dharmapuri-farm-5acres/",
+            "description": "Interactive 3D and 2D master plan of a 5-acre integrated farm: roadside farm shop, lined rainwater pond, goat shed, polyhouse, 14-guild food forest and 32 Indian bee colonies."
           }
         ]
       },
       {
         "@type": "WebApplication",
         "name": "Print Bed Viewer",
-        "url": "https://SITE-URL.example/",
+        "url": "https://SITE-URL.example/#studio",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Any (web browser with WebGL)",
         "browserRequirements": "Requires JavaScript and WebGL",
@@ -112,19 +115,53 @@
           "Wireframe mode and triangle count"
         ],
         "isAccessibleForFree": true,
-        "author": {
-          "@type": "Person",
-          "name": "Aravind Govindhasamy"
-        }
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "author": { "@id": "https://SITE-URL.example/#author" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://SITE-URL.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Bude Made 3D Vault free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every plan and the print bed viewer run in your browser with no sign-up, and the source is on GitHub." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which 3D file formats can I check on the print bed?",
+            "acceptedAnswer": { "@type": "Answer", "text": "STL, 3MF, GLB, GLTF and OBJ. Drop a file on the page to see its X × Y × Z size in millimetres on a 256 × 256 mm build plate, with a wireframe view and triangle count." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are my 3D files uploaded anywhere?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The viewer reads the file inside your browser. Nothing is sent to a server." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I 3D print the house plans?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The home plans viewer exports a 1:100 STL for 3D printing and a GLB for other 3D tools." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I build a house straight from these plans?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Treat them as concept plans. The house plans are checked by script for room sizes, overlaps, Vastu zones, setbacks and carpet area, but a licensed architect and structural engineer must check and approve drawings for your plot before you build." }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I need to open the plans?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A current web browser with JavaScript and WebGL. Nothing to install." }
+          }
+        ]
       }
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  
+
   <!-- Import map for Three.js & Loaders -->
   <script type="importmap">
     {
@@ -136,241 +173,607 @@
   </script>
 </head>
 <body>
-  <div class="app-layout">
-    <!-- Top Navigation Bar -->
-    <header class="top-nav">
-      <div class="brand">
-        <div class="brand-cube">
-          <div class="cube-inner"></div>
-        </div>
-        <div class="brand-text">
-          <div class="brand-tags">
-            <span class="vault-badge">VAULT v1.1</span>
-            <span class="vault-badge cad">FUSION 360 &bull; OPENSCAD</span>
-          </div>
-          <h1>BUDE MADE <span>3D VAULT</span></h1>
-        </div>
-      </div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-      <div class="nav-metrics">
-        <div class="metric-item">
-          <span class="metric-dot live"></span>
-          <span class="metric-label">Print Bed:</span>
-          <span class="metric-val" id="bed-status">256×256 mm</span>
-        </div>
-        <div class="metric-item">
-          <span class="metric-label">Dimensions:</span>
-          <span class="metric-val highlight" id="dim-counter">-- &times; -- &times; -- mm</span>
-        </div>
-        <div class="metric-item">
-          <span class="metric-label">Triangles:</span>
-          <span class="metric-val" id="poly-counter">0</span>
-        </div>
-        <div class="metric-item">
-          <span class="metric-label">FPS:</span>
-          <span class="metric-val" id="fps-counter">60</span>
-        </div>
-      </div>
+  <a class="announce-bar" href="projects/architecture/viewer/?plan=second-home">
+    <span class="announce-tag">New</span>
+    Second Home: the First Home on a 2-acre farm, in 3D
+    <span aria-hidden="true">→</span>
+  </a>
 
-      <div class="nav-actions">
-        <a href="projects/architecture/viewer/" class="btn btn-primary" style="background: linear-gradient(135deg, #00e5a3, #00f2fe); color: #07090e; font-weight: 800; border: none; box-shadow: 0 0 15px rgba(0, 229, 163, 0.4);" title="Open Unified Dynamic 3D Home Architecture Viewer">
-          🏛️ Dynamic Home Planner
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./" class="logo" aria-label="Bude Made 3D Vault home">
+        <span class="brand-cube" aria-hidden="true"><span class="cube-inner"></span></span>
+        <span class="logo-text">Bude Made <span>3D Vault</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <a href="#studio">Studio</a>
+        <a href="#plans">Plans</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-link" href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault" rel="noopener" target="_blank" aria-label="Source on GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
         </a>
-        <a href="projects/architecture/viewer/?plan=compact-duplex-lite" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Compact Duplex Lite in Dynamic Viewer">
-          ✂️ Duplex Lite
-        </a>
-        <a href="projects/architecture/viewer/?plan=compact-duplex-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Compact Duplex in Dynamic Viewer">
-          ✨ Compact Duplex
-        </a>
-        <a href="projects/architecture/viewer/?plan=duplex-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Duplex Villa in Dynamic Viewer">
-          🏠 Duplex Villa
-        </a>
-        <a href="projects/architecture/viewer/?plan=tropical-courtyard-villa" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore Tropical Villa in Dynamic Viewer">
-          🌴 Tropical Villa
-        </a>
-        <a href="projects/architecture/integrated-homestead-70cents/" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore 70-Cent Agro-Homestead">
-          🌿 70¢ Homestead
-        </a>
-        <a href="projects/architecture/salem-dharmapuri-farm-5acres/" class="btn btn-secondary" style="border-color: #00e5a3; color: #00e5a3;" title="Explore 5-Acre Salem–Dharmapuri Farm">
-          🥭 5-Acre Farm
-        </a>
-        <button id="btn-snapshot" class="btn btn-secondary" title="Capture High-Res Viewport Snapshot">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          Snapshot
+        <a href="projects/architecture/viewer/" class="btn btn-primary btn-sm">Open Home Planner <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="menu-btn" popovertarget="mobile-nav" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <button id="btn-guide-modal" class="btn btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-          CAD & Print Guide
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Workspace -->
-    <main class="main-content">
-      <!-- 3D Interactive Stage / Viewport -->
-      <section class="viewport-section">
-        <div id="canvas-container" class="canvas-container">
-          <!-- Drop Zone Overlay -->
-          <div id="drop-overlay" class="drop-overlay">
-            <div class="drop-box">
-              <div class="drop-icon-row">
-                <span class="format-pill">.STL</span>
-                <span class="format-pill">.3MF</span>
-                <span class="format-pill">.GLB</span>
-                <span class="format-pill">.GLTF</span>
-                <span class="format-pill">.OBJ</span>
-              </div>
-              <h3>Drop your 3D Print or CAD Mesh</h3>
-              <p>Instant print bed inspection, dimensions (mm), and wireframe check</p>
-            </div>
-          </div>
-
-          <!-- Scene Overlay Controls -->
-          <div class="viewport-overlay-controls">
-            <!-- Scene switcher buttons -->
-            <div class="scene-selector-pill">
-              <button class="scene-btn active" data-scene="enclosure">
-                <span class="dot"></span> OpenSCAD Case
-              </button>
-              <button class="scene-btn" data-scene="bracket">
-                <span class="dot"></span> Fusion 360 Bracket
-              </button>
-              <button class="scene-btn" data-scene="villa">
-                <span class="dot"></span> Tropical Villa
-              </button>
-              <button class="scene-btn" data-scene="tank">
-                <span class="dot"></span> ESP32 Mini Tank
-              </button>
-              <button class="scene-btn" data-scene="crystal">
-                <span class="dot"></span> Cyber Crystal
-              </button>
-              <button class="scene-btn" data-scene="nebula">
-                <span class="dot"></span> Particle Nebula
-              </button>
-            </div>
-
-            <!-- Floating Viewport Tools -->
-            <div class="floating-tools">
-              <button id="tool-bed" class="tool-btn active" title="Toggle 3D Print Build Plate">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                <span>Print Bed</span>
-              </button>
-              <button id="tool-wireframe" class="tool-btn" title="Toggle Wireframe">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                <span>Wireframe</span>
-              </button>
-              <button id="tool-autorotate" class="tool-btn active" title="Toggle Turntable Rotation">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                <span>Rotate</span>
-              </button>
-              <button id="tool-theme" class="tool-btn" title="Change Environment Mood">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                <span>Lighting</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Bottom Camera Instructions & Bed Dimension Badge -->
-          <div class="viewport-footer-hint">
-            <span>🖱️ <strong>Left Click + Drag</strong> to Orbit</span>
-            <span>•</span>
-            <span><strong>Right Click + Drag</strong> to Pan</span>
-            <span>•</span>
-            <span><strong>Scroll</strong> to Zoom</span>
-            <span>•</span>
-            <span><strong>Drop .STL / .3MF / .GLB</strong> to Inspect in mm</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Vault Catalog / Sidebar Explorer -->
-      <aside class="vault-catalog">
-        <div class="catalog-header">
-          <div class="catalog-title-row">
-            <h2>Vault Index</h2>
-            <span class="catalog-count-pill" id="catalog-count">10 Items</span>
-          </div>
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="catalog-search" placeholder="Search CAD, 3D prints, shaders...">
-          </div>
-          <div class="category-filters" id="category-filters">
-            <button class="filter-pill active" data-filter="all">All</button>
-            <button class="filter-pill" data-filter="architecture">Architecture</button>
-            <button class="filter-pill" data-filter="printing">3D Printing</button>
-            <button class="filter-pill" data-filter="cad">CAD / Code</button>
-            <button class="filter-pill" data-filter="experiments">Experiments</button>
-          </div>
-        </div>
-
-        <div class="catalog-list" id="catalog-list">
-          <!-- Dynamic cards rendered by vault.js -->
-        </div>
-
-        <div class="catalog-footer">
-          <div class="repo-tip">
-            <div class="tip-icon">🖨️</div>
-            <div class="tip-content">
-              <strong>Fusion 360 & OpenSCAD Ready</strong>
-              <p>Store <code>.scad</code> in <code>cad/openscad/</code> & <code>.f3d/.step</code> in <code>cad/fusion360/</code></p>
-            </div>
-          </div>
-        </div>
-      </aside>
-    </main>
-
-    <!-- Modal for Adding Assets & 3D Print / CAD Guide -->
-    <div id="modal-guide" class="modal-backdrop hidden">
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <h3>⚡ 3D Printing & CAD Workflow Guide</h3>
-          <button id="modal-close" class="modal-close-btn">&times;</button>
-        </div>
-        <div class="modal-body">
-          <div class="guide-step">
-            <div class="step-num">1</div>
-            <div class="step-text">
-              <h4>Autodesk Fusion 360 Workflow</h4>
-              <p>Save parametric archives as <code>.f3d</code> in <code>cad/fusion360/projects/</code>. Export high-precision <strong>STEP</strong> (<code>.step</code>) for modern slicers (Bambu Studio / OrcaSlicer) and drop in <code>cad/fusion360/step/</code>.</p>
-            </div>
-          </div>
-
-          <div class="guide-step">
-            <div class="step-num">2</div>
-            <div class="step-text">
-              <h4>OpenSCAD Parametric Scripts</h4>
-              <p>Save code-based models (<code>.scad</code>) in <code>cad/openscad/</code>. Keep parameters grouped at the top for the Customizer. You can export directly to STL using:
-              <pre class="code-snippet"><code>openscad -o collections/3d-printing/my_part.stl cad/openscad/my_part.scad</code></pre>
-              </p>
-            </div>
-          </div>
-
-          <div class="guide-step">
-            <div class="step-num">3</div>
-            <div class="step-text">
-              <h4>Print Bed Inspection (.STL / .3MF / .GLB)</h4>
-              <p>Drag any <code>.stl</code>, <code>.3mf</code>, <code>.glb</code> or <code>.obj</code> file directly into the main viewport to inspect dimensions in millimeters against the 256&times;256 mm build plate.</p>
-            </div>
-          </div>
-
-          <div class="guide-step">
-            <div class="step-num">4</div>
-            <div class="step-text">
-              <h4>Git & Git LFS Auto-Tracking</h4>
-              <p>Git LFS automatically tracks binary <code>.stl</code>, <code>.3mf</code>, <code>.step</code>, and <code>.f3d</code>, while plain text <code>.scad</code> files have full Git diffing.</p>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button id="modal-ok-btn" class="btn btn-primary">Understood</button>
-        </div>
       </div>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="toast hidden"></div>
+    <!-- ponytail: native popover = light-dismiss + Esc for free, no menu JS -->
+    <nav id="mobile-nav" class="mobile-nav" popover aria-label="Mobile">
+      <a href="#studio">Studio</a>
+      <a href="#plans">Plans</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault" rel="noopener" target="_blank">GitHub ↗</a>
+      <a href="projects/architecture/viewer/" class="btn btn-primary">Open Home Planner</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <h1 id="hero-title" class="hero-title">
+          <span class="blk blk-blue blk-wide">Walk through</span>
+          <span class="blk blk-lime">3D house</span>
+          <span class="hero-row"><svg class="hero-pill" viewBox="0 0 64 112" aria-hidden="true"><rect width="64" height="112" rx="32" fill="#1b1916"/><path d="M24 30c0 18 6 28 16 36m0 0-12 2m12-2 2-12" fill="none" stroke="#f2683a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="blk blk-orange">plans</span></span>
+        </h1>
+
+        <div class="hero-card">
+          <p class="hero-card-title">Tamil Nadu homes and farms, open in your browser.</p>
+          <p class="hero-sub">Vastu grids, room schedules, an eye-level walk and 1:100 STL export. Nothing to install.</p>
+          <ul class="hero-chips" aria-label="In every plan"><li>Vastu grid</li><li>Walk mode</li><li>1:100 STL</li></ul>
+        </div>
+
+        <div class="drop-card">
+          <svg class="hero-arrow" viewBox="0 0 160 120" aria-hidden="true"><path d="M8 44h84V12l60 48-60 48V76H8z" fill="#f7cb15" stroke="#1b1916" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"/><g fill="#1b1916" fill-opacity=".22"><circle cx="22" cy="52" r="4"/><circle cx="22" cy="68" r="4"/><circle cx="100" cy="26" r="4"/><circle cx="100" cy="94" r="4"/></g></svg>
+          <p class="drop-card-title">Measure prints to the millimetre.</p>
+          <p class="drop-card-text">Drop an STL, 3MF, GLB or OBJ anywhere on this page to see if it fits a 256&nbsp;×&nbsp;256&nbsp;mm plate. The file stays on your device.</p>
+          <div class="drop-card-foot">
+            <ul class="format-row" aria-label="Supported formats">
+              <li>.STL</li><li>.3MF</li><li>.GLB</li><li>.GLTF</li><li>.OBJ</li>
+            </ul>
+            <label class="file-btn">
+              <input type="file" id="file-input" class="visually-hidden" accept=".stl,.3mf,.glb,.gltf,.obj">
+              Choose a file
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </label>
+          </div>
+        </div>
+
+        <div class="hero-ctas">
+          <a href="projects/architecture/viewer/" class="btn btn-primary btn-lg">
+            Open the Home Planner
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#plans" class="btn btn-ghost btn-lg">Browse the plans</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="stats" aria-label="At a glance">
+      <div class="container stats-grid">
+        <div class="stat"><strong>7</strong><span>house &amp; farm plans</span></div>
+        <div class="stat"><strong>5</strong><span>mesh formats</span></div>
+        <div class="stat"><strong>256&nbsp;mm</strong><span>build plate check</span></div>
+        <div class="stat"><strong>0</strong><span>installs or sign-ups</span></div>
+      </div>
+    </section>
+
+    <!-- ===== Live studio (vault.js) ===== -->
+    <section id="studio" class="studio-section" aria-labelledby="studio-title">
+      <div class="container">
+        <header class="section-head section-head-left">
+          <p class="eyebrow">Print bed studio</p>
+          <h2 id="studio-title">Check a part on a 256&nbsp;mm plate</h2>
+        </header>
+        <div class="app-window">
+          <div class="app-titlebar">
+            <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="app-name">Print Bed Studio</span>
+            <div class="nav-metrics" aria-live="polite">
+              <div class="metric-item">
+                <span class="metric-dot live"></span>
+                <span class="metric-label">Bed</span>
+                <span class="metric-val" id="bed-status">256×256 mm</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Size</span>
+                <span class="metric-val highlight" id="dim-counter">-- &times; -- &times; -- mm</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Tris</span>
+                <span class="metric-val" id="poly-counter">0</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">FPS</span>
+                <span class="metric-val" id="fps-counter">60</span>
+              </div>
+            </div>
+            <div class="app-actions">
+              <button id="btn-snapshot" class="btn btn-ghost btn-sm" title="Save a PNG of the viewport">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                Snapshot
+              </button>
+              <button id="btn-guide-modal" class="btn btn-ghost btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>
+                CAD &amp; Print Guide
+              </button>
+            </div>
+          </div>
+
+          <div class="main-content">
+            <!-- 3D Interactive Stage / Viewport -->
+            <div class="viewport-section">
+              <div id="canvas-container" class="canvas-container">
+                <noscript><p class="noscript">The 3D studio needs JavaScript and WebGL.</p></noscript>
+                <!-- Drop Zone Overlay -->
+                <div id="drop-overlay" class="drop-overlay">
+                  <div class="drop-box">
+                    <div class="drop-icon-row">
+                      <span class="format-pill">.STL</span>
+                      <span class="format-pill">.3MF</span>
+                      <span class="format-pill">.GLB</span>
+                      <span class="format-pill">.GLTF</span>
+                      <span class="format-pill">.OBJ</span>
+                    </div>
+                    <h3>Drop your 3D print or CAD mesh</h3>
+                    <p>Size in mm, build plate fit and wireframe check. The file stays on your device.</p>
+                  </div>
+                </div>
+
+                <!-- Scene Overlay Controls -->
+                <div class="viewport-overlay-controls">
+                  <div class="scene-selector-pill" role="group" aria-label="Demo scenes">
+                    <button class="scene-btn active" data-scene="enclosure"><span class="dot"></span> OpenSCAD Case</button>
+                    <button class="scene-btn" data-scene="bracket"><span class="dot"></span> Fusion 360 Bracket</button>
+                    <button class="scene-btn" data-scene="tank"><span class="dot"></span> ESP32 Mini Tank</button>
+                    <button class="scene-btn" data-scene="crystal"><span class="dot"></span> Cyber Crystal</button>
+                    <button class="scene-btn" data-scene="nebula"><span class="dot"></span> Particle Nebula</button>
+                  </div>
+
+                  <div class="floating-tools" role="group" aria-label="Viewport tools">
+                    <button id="tool-bed" class="tool-btn active" title="Toggle 3D print build plate">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                      <span>Bed</span>
+                    </button>
+                    <button id="tool-wireframe" class="tool-btn" title="Toggle wireframe">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                      <span>Wire</span>
+                    </button>
+                    <button id="tool-autorotate" class="tool-btn active" title="Toggle turntable rotation">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                      <span>Rotate</span>
+                    </button>
+                    <button id="tool-theme" class="tool-btn" title="Change lighting mood">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                      <span>Light</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="viewport-footer-hint">
+                  <span><strong>Drag</strong> to orbit</span>
+                  <span aria-hidden="true">•</span>
+                  <span><strong>Right-drag</strong> to pan</span>
+                  <span aria-hidden="true">•</span>
+                  <span><strong>Click, then scroll</strong> to zoom</span>
+                  <span aria-hidden="true">•</span>
+                  <span><strong>Drop a file</strong> anywhere</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vault Catalog -->
+            <aside class="vault-catalog" aria-label="Vault index">
+              <div class="catalog-header">
+                <div class="catalog-title-row">
+                  <h3>Vault Index</h3>
+                  <span class="catalog-count-pill" id="catalog-count">12 Items</span>
+                </div>
+                <label class="search-box">
+                  <span class="visually-hidden">Search the vault</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" id="catalog-search" placeholder="Search CAD, 3D prints, shaders...">
+                </label>
+                <div class="category-filters" id="category-filters">
+                  <button class="filter-pill active" data-filter="all">All</button>
+                  <button class="filter-pill" data-filter="architecture">Architecture</button>
+                  <button class="filter-pill" data-filter="printing">3D Printing</button>
+                  <button class="filter-pill" data-filter="cad">CAD / Code</button>
+                  <button class="filter-pill" data-filter="experiments">Experiments</button>
+                </div>
+              </div>
+              <div class="catalog-list" id="catalog-list">
+                <!-- Dynamic cards rendered by vault.js -->
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Plans ===== -->
+    <section id="plans" class="section section-lime" aria-labelledby="plans-title">
+      <div class="container">
+        <header class="section-head section-head-left">
+          <p class="eyebrow">Home &amp; farm plans</p>
+          <h2 id="plans-title">Plans you can open right now</h2>
+          <p class="lede">Each one opens in 3D with real door and window cuts, furniture and stairs. Orbit it, walk it at eye level, then export it.</p>
+        </header>
+
+        <!-- Only real renders of the models: no placeholders, no concept photos -->
+        <div class="plan-featured">
+          <article class="plan-card">
+            <a href="projects/architecture/viewer/?plan=compact-duplex-lite" class="plan-link">
+              <div class="plan-media"><img src="projects/architecture/compact-duplex-lite/assets/images/compact-duplex-lite-day-street.png" alt="Street view of the Compact Duplex Lite, a blue-and-white courtyard duplex with a tiled portico" width="1904" height="930" loading="lazy" decoding="async"></div>
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">4 bed</span><span class="tag">Courtyard</span><span class="tag">Chettinad</span></div>
+                <h3>Compact Duplex Lite</h3>
+                <p>Central courtyard, oonjal hall, south-east kitchen, inside stair and a skylit reading nook in a Chettinad blue-and-white finish.</p>
+                <span class="plan-cta">Open in 3D →</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="plan-card">
+            <a href="projects/architecture/salem-dharmapuri-farm-5acres/" class="plan-link">
+              <div class="plan-media"><img src="projects/architecture/salem-dharmapuri-farm-5acres/assets/images/salem-farm-iso.png" alt="Colour isometric 3D view of the 5-acre Salem–Dharmapuri farm plan" width="1584" height="905" loading="lazy" decoding="async"></div>
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">5 acres</span><span class="tag">3D + 2D</span><span class="tag">Food forest</span></div>
+                <h3>5-Acre Salem–Dharmapuri Farm</h3>
+                <p>Semi-arid red-soil farm with a roadside shop, lined rain pond, goat shed, polyhouse, a 14-guild food forest and 32 Indian bee colonies.</p>
+                <span class="plan-cta">Open master plan →</span>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <div class="plan-grid">
+          <article class="plan-card">
+            <a href="projects/architecture/viewer/?plan=second-home" class="plan-link">
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag tag-new">New</span><span class="tag">2 acres</span><span class="tag">Dairy, bees, food forest</span></div>
+                <h3>Second Home</h3>
+                <p>The First Home as it is, in the south-west of a 2-acre farm with a dairy, goats, country chickens, ducks on a pond, an apiary, a food forest and two gates.</p>
+                <span class="plan-cta">Open in 3D →</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="plan-card">
+            <a href="projects/architecture/viewer/?plan=first-home" class="plan-link">
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">G+1</span><span class="tag">Village farm</span></div>
+                <h3>First Home</h3>
+                <p>Two bedrooms downstairs and a master suite upstairs, with a portico, kitchen yard, laundry court, a cow, goats, hens, biogas and a farm shop.</p>
+                <span class="plan-cta">Open in 3D →</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="plan-card">
+            <a href="projects/architecture/viewer/?plan=compact-duplex-villa" class="plan-link">
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">2,958 sq.ft</span><span class="tag">NBC 2016</span><span class="tag">OTS pond</span></div>
+                <h3>Compact Duplex Villa</h3>
+                <p>Every room sized to its furniture and NBC 2016 minimums, around an open-to-sky courtyard with a lotus pond.</p>
+                <span class="plan-cta">Open in 3D →</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="plan-card">
+            <a href="projects/architecture/viewer/?plan=duplex-villa" class="plan-link">
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">H-plan</span><span class="tag">33-cent plot</span><span class="tag">Home theatre</span></div>
+                <h3>Duplex Villa</h3>
+                <p>H-shaped concrete duplex on a walled rural plot: grand suites, home theatre, games lounge and a 10-year budget roadmap.</p>
+                <span class="plan-cta">Open in 3D →</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="plan-card">
+            <a href="projects/architecture/integrated-homestead-70cents/" class="plan-link">
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">30,492 sq.ft</span><span class="tag">Agro-homestead</span></div>
+                <h3>70-Cent Integrated Homestead</h3>
+                <p>A homestead for a six-member family: machinery barn, dairy, goats, poultry, fish pond, polyhouse, food forest, solar and biogas.</p>
+                <span class="plan-cta">Open master plan →</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="plan-card plan-card-cta">
+            <a href="projects/architecture/viewer/" class="plan-link">
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">All houses</span><span class="tag">[ ] to switch</span></div>
+                <h3>Every house in one viewer</h3>
+                <p>Open the Home Planner and step through all five houses, floor by floor, with the Vastu grid and room schedule beside each.</p>
+                <span class="plan-cta">Open the Home Planner →</span>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <h3 class="sub-head">Robotics &amp; product design</h3>
+        <div class="plan-featured">
+          <article class="plan-card">
+            <a href="projects/mechanical/esp32-s3-box-6wd-car/" class="plan-link">
+              <div class="plan-media has-badge"><img src="projects/mechanical/esp32-s3-box-6wd-car/renders/rover_6wd_preview.jpg" alt="Concept render of the ESP32-S3-BOX 6WD rocker-bogie rover" width="1152" height="864" loading="lazy" decoding="async"><span class="media-badge">Concept render</span></div>
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">ESP32-S3-BOX-3</span><span class="tag">6WD</span><span class="tag">FPV</span></div>
+                <h3>ESP32-S3-BOX Rocker-Bogie Rover</h3>
+                <p>6-wheel Mars-style printable rover with rocker-bogie suspension, a XIAO ESP32S3 Sense camera and a collision-checked STL export.</p>
+                <span class="plan-cta">Open 3D viewer →</span>
+              </div>
+            </a>
+          </article>
+
+          <article class="plan-card">
+            <a href="projects/mechanical/viewer/?project=esp32-s3-box-battle-tank" class="plan-link">
+              <div class="plan-media has-badge"><img src="projects/mechanical/esp32-s3-box-battle-tank/renders/box_tank_preview.jpg" alt="Concept render of the ESP32-S3-BOX battle tank with tracks and turret" width="1152" height="864" loading="lazy" decoding="async"><span class="media-badge">Concept render</span></div>
+              <div class="plan-body">
+                <div class="plan-tags"><span class="tag">ESP32-S3-BOX-3</span><span class="tag">Tracked</span><span class="tag">Not printed yet</span></div>
+                <h3>ESP32-S3-BOX Battle Tank</h3>
+                <p>Two-track IR battle tank using the BOX-3 screen for lives and QR join, speaker sound effects and an ESP32-P4 turret camera.</p>
+                <span class="plan-cta">Open 3D parts viewer →</span>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <div class="mini-grid mini-grid-2">
+          <a class="mini-card" href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault/tree/main/projects/mechanical/esp32-mini-tank" rel="noopener" target="_blank">
+            <span class="mini-icon" aria-hidden="true">🎯</span>
+            <span><strong>ESP32 Mini Battle Tank</strong><small>Palm-sized IR battle tank, phone control. Design, not yet built</small></span>
+          </a>
+          <a class="mini-card" href="projects/mechanical/litewing-dogfight/">
+            <span class="mini-icon" aria-hidden="true">✈️</span>
+            <span><strong>LiteWing Dogfight</strong><small>3D browser game, steered by keyboard or by tilting a LiteWing</small></span>
+          </a>
+          <a class="mini-card" href="projects/mechanical/mechanical-iris-toy/">
+            <span class="mini-icon" aria-hidden="true">⚙️</span>
+            <span><strong>Mechanical Iris Toy</strong><small>8-blade printable iris with a live kinematics simulator</small></span>
+          </a>
+          <a class="mini-card" href="projects/mechanical/tesseract-gyro-reactor/">
+            <span class="mini-icon" aria-hidden="true">🌀</span>
+            <span><strong>Tesseract Gyro-Reactor</strong><small>Print-in-place 3-axis gimbal with a 4D hypercube core</small></span>
+          </a>
+          <a class="mini-card" href="projects/product-design/enclosure-studio/">
+            <span class="mini-icon" aria-hidden="true">📦</span>
+            <span><strong>Enclosure Studio</strong><small>Parametric electronics enclosures with instant STL export</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section id="features" class="section section-alt" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2 id="features-title">Everything a plan needs, in one browser tab</h2>
+        </header>
+
+        <div class="bento">
+          <div class="feature feature-lg">
+            <span class="feature-tag blk blk-blue" aria-hidden="true">3D</span>
+            <h3>Real 3D floor plans</h3>
+            <p>Door and window cuts, furniture, stairs and CAD linework for every floor. Step through floors and views, or jump straight to one with a link like <code>?plan=duplex-villa&amp;floor=1</code>.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-tag blk blk-lime" aria-hidden="true">Walk</span>
+            <h3>Walk it at eye level</h3>
+            <p>Walk through the rooms as a 5'6" person, with keyboard or gamepad.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-tag blk blk-orange" aria-hidden="true">Vastu</span>
+            <h3>Vastu grid &amp; room schedule</h3>
+            <p>See each room's zone and size beside the model.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-tag blk blk-yellow" aria-hidden="true">Checked</span>
+            <h3>Checked plans</h3>
+            <p>Scripted checks catch room overlaps, undersized rooms, setbacks, Vastu zones and carpet areas.</p>
+          </div>
+          <div class="feature">
+            <span class="feature-tag blk blk-blue" aria-hidden="true">1:100</span>
+            <h3>1:100 STL &amp; GLB export</h3>
+            <p>Print a scale model of the house, or take it into another 3D tool.</p>
+          </div>
+          <div class="feature feature-lg">
+            <span class="feature-tag blk blk-lime" aria-hidden="true">mm</span>
+            <h3>Print bed check, in millimetres</h3>
+            <p>Drop an STL, 3MF, GLB, GLTF or OBJ and read its X × Y × Z size live against a 256 × 256 mm plate. Toggle wireframe, count triangles, save a snapshot. Files never leave your device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section id="how" class="section" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">From idea to print in three steps</h2>
+        </header>
+        <ol class="steps">
+          <li>
+            <p class="step-label" aria-hidden="true"><span>Step 1</span><span class="blk blk-blue">Pick</span></p>
+            <h3>Pick a plan or drop a file</h3>
+            <p>Open any house or farm plan, or drag your own mesh onto the studio above.</p>
+          </li>
+          <li>
+            <p class="step-label" aria-hidden="true"><span>Step 2</span><span class="blk blk-lime">Walk</span></p>
+            <h3>Orbit, walk and measure</h3>
+            <p>Check rooms floor by floor, walk the plan at eye level, or read your part's size in mm.</p>
+          </li>
+          <li>
+            <p class="step-label" aria-hidden="true"><span>Step 3</span><span class="blk blk-orange">Print</span></p>
+            <h3>Export and print</h3>
+            <p>Export a 1:100 STL or GLB, then slice it in Bambu Studio, OrcaSlicer or your usual slicer.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="section section-alt" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <header class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions, answered</h2>
+        </header>
+        <div class="faq">
+          <details name="faq" open>
+            <summary>Is Bude Made 3D Vault free?</summary>
+            <p>Yes. Every plan and the print bed viewer run in your browser with no sign-up, and the source is on <a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault" rel="noopener" target="_blank">GitHub</a>.</p>
+          </details>
+          <details name="faq">
+            <summary>Which 3D file formats can I check on the print bed?</summary>
+            <p>STL, 3MF, GLB, GLTF and OBJ. Drop a file on the page to see its X × Y × Z size in millimetres on a 256 × 256 mm build plate, with a wireframe view and triangle count.</p>
+          </details>
+          <details name="faq">
+            <summary>Are my 3D files uploaded anywhere?</summary>
+            <p>No. The viewer reads the file inside your browser. Nothing is sent to a server.</p>
+          </details>
+          <details name="faq">
+            <summary>Can I 3D print the house plans?</summary>
+            <p>Yes. The home plans viewer exports a 1:100 STL for 3D printing and a GLB for other 3D tools.</p>
+          </details>
+          <details name="faq">
+            <summary>Can I build a house straight from these plans?</summary>
+            <p>Treat them as concept plans. The house plans are checked by script for room sizes, overlaps, Vastu zones, setbacks and carpet area, but a licensed architect and structural engineer must check and approve drawings for your plot before you build.</p>
+          </details>
+          <details name="faq">
+            <summary>What do I need to open the plans?</summary>
+            <p>A current web browser with JavaScript and WebGL. Nothing to install.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <h2 id="cta-title">Ready to walk through your next home?</h2>
+        <p>Open the planner, pick a house and press walk.</p>
+        <div class="hero-ctas">
+          <a href="projects/architecture/viewer/" class="btn btn-ink btn-lg">Open the Home Planner</a>
+          <a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault" class="btn btn-ghost btn-lg" rel="noopener" target="_blank">View source on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p class="container footer-wordmark" aria-hidden="true">Bude Made</p>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="./" class="logo">
+          <span class="brand-cube" aria-hidden="true"><span class="cube-inner"></span></span>
+          <span class="logo-text">Bude Made <span>3D Vault</span></span>
+        </a>
+        <p>Interactive 3D house plans, farm master plans and a print bed viewer. Built with Three.js, OpenSCAD and Fusion 360.</p>
+      </div>
+      <nav class="footer-col" aria-label="House plans">
+        <h3>House plans</h3>
+        <a href="projects/architecture/viewer/?plan=second-home">Second Home</a>
+        <a href="projects/architecture/viewer/?plan=first-home">First Home</a>
+        <a href="projects/architecture/viewer/?plan=compact-duplex-lite">Compact Duplex Lite</a>
+        <a href="projects/architecture/viewer/?plan=compact-duplex-villa">Compact Duplex Villa</a>
+        <a href="projects/architecture/viewer/?plan=duplex-villa">Duplex Villa</a>
+      </nav>
+      <nav class="footer-col" aria-label="Farms and tools">
+        <h3>Farms &amp; tools</h3>
+        <a href="projects/architecture/integrated-homestead-70cents/">70-Cent Homestead</a>
+        <a href="projects/architecture/salem-dharmapuri-farm-5acres/">5-Acre Farm</a>
+        <a href="projects/architecture/viewer/">Home Planner</a>
+        <a href="#studio">Print Bed Studio</a>
+        <a href="projects/product-design/enclosure-studio/">Enclosure Studio</a>
+      </nav>
+      <nav class="footer-col" aria-label="Project">
+        <h3>Project</h3>
+        <a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault" rel="noopener" target="_blank">GitHub</a>
+        <a href="https://github.com/BUDEGlobalEnterprise/bude-made-3d-vault/issues" rel="noopener" target="_blank">Report an issue</a>
+        <a href="#faq">FAQ</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+    <p class="container footer-sticker" aria-hidden="true"><span class="blk blk-lime">Walk it</span><span class="blk blk-lime">before you</span><span class="blk blk-lime">build it</span></p>
+    <div class="container footer-bottom">
+      <span>© 2026 Aravind Govindhasamy. Concept plans, not construction drawings.</span>
+      <span>Made in Tamil Nadu</span>
+    </div>
+  </footer>
+
+  <!-- Modal: 3D Print / CAD Guide -->
+  <div id="modal-guide" class="modal-backdrop hidden">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">3D Printing &amp; CAD Workflow Guide</h3>
+        <button id="modal-close" class="modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="guide-step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Autodesk Fusion 360 Workflow</h4>
+            <p>Save parametric archives as <code>.f3d</code> in <code>cad/fusion360/projects/</code>. Export high-precision <strong>STEP</strong> (<code>.step</code>) for modern slicers (Bambu Studio / OrcaSlicer) and drop in <code>cad/fusion360/step/</code>.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>OpenSCAD Parametric Scripts</h4>
+            <p>Save code-based models (<code>.scad</code>) in <code>cad/openscad/</code>. Keep parameters grouped at the top for the Customizer. Export directly to STL with:</p>
+            <pre class="code-snippet"><code>openscad -o collections/3d-printing/my_part.stl cad/openscad/my_part.scad</code></pre>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Print Bed Inspection (.STL / .3MF / .GLB)</h4>
+            <p>Drag any <code>.stl</code>, <code>.3mf</code>, <code>.glb</code> or <code>.obj</code> file onto the page to inspect its size in millimetres against the 256&times;256 mm build plate.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <h4>Git &amp; Git LFS Auto-Tracking</h4>
+            <p>Git LFS tracks binary <code>.stl</code>, <code>.3mf</code>, <code>.step</code> and <code>.f3d</code>, while plain-text <code>.scad</code> files get full Git diffs.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-ok-btn" class="btn btn-primary">Understood</button>
+      </div>
+    </div>
   </div>
 
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+    // Close the mobile menu after a link is chosen (Esc and outside clicks close it natively).
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileNav.addEventListener('click', (e) => { if (e.target.closest('a')) mobileNav.hidePopover?.(); });
+  </script>
   <script type="module" src="vault.js"></script>
 </body>
 </html>

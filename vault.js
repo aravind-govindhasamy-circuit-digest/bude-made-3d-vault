@@ -35,10 +35,9 @@ const catalogItems = [
     format: '3D BIM / HOME PLAN',
     polys: 'Plan Data',
     date: 'Project 07',
-    tags: ['Architecture', 'Single Storey', 'First Home', 'Farmhouse', 'Vastu'],
-    printSpecs: '952 sq.ft • 2 Bed • Village Farm',
-    desc: 'A small first home on a working village farm: two bedrooms on one floor with a portico, a kitchen yard and a laundry court, a terrace service room, a cow, goats, hens and a dog, fodder, biogas, a worker\'s home and a farm shop.',
-    sceneKey: 'villa',
+    tags: ['Architecture', 'G+1', 'First Home', 'Farmhouse', 'Vastu'],
+    printSpecs: 'G+1 • 3 Bed • Village Farm',
+    desc: 'A small first home on a working village farm: two bedrooms downstairs and a master suite upstairs, a portico, a kitchen yard and a laundry court, a cow, goats, hens and a dog, fodder, biogas, a worker\'s home and a farm shop.',
     viewerUrl: 'projects/architecture/viewer/?plan=first-home'
   },
   {
@@ -51,7 +50,6 @@ const catalogItems = [
     tags: ['Architecture', 'Duplex', 'Chettinad', 'Courtyard', 'Kerala Roof', 'H-Plan'],
     printSpecs: '4,066 sq.ft Carpet • 3 Bed • Courtyard',
     desc: 'Open-to-sky courtyard at the centre with an oonjal hall, Vastu south-east kitchen that sees the family TV, Kerala tiled portico with elephants, car shed and a roof service room.',
-    sceneKey: 'villa',
     viewerUrl: 'projects/architecture/viewer/?plan=compact-duplex-lite'
   },
   {
@@ -64,7 +62,6 @@ const catalogItems = [
     tags: ['Architecture', 'Courtyard', 'OTS Pond', 'NBC Code'],
     printSpecs: '2,958 sq.ft Carpet • −36% Cost Optimized',
     desc: 'Central open-to-sky courtyard with lotus pond, natural cross-ventilation, and strict NBC clearance adherence.',
-    sceneKey: 'villa',
     viewerUrl: 'projects/architecture/viewer/?plan=compact-duplex-villa'
   },
   {
@@ -77,21 +74,7 @@ const catalogItems = [
     tags: ['Architecture', 'Luxury Duplex', 'Home Theatre', 'Vastu'],
     printSpecs: '4,651 sq.ft Carpet • 5 Balconies • Solar Deck',
     desc: 'Grand H-shaped concrete duplex with private master suites, home theatre, games lounge, and rooftop terrace.',
-    sceneKey: 'villa',
     viewerUrl: 'projects/architecture/viewer/?plan=duplex-villa'
-  },
-  {
-    id: 'arch-tropical-courtyard-villa',
-    title: 'Tropical Courtyard Villa',
-    category: 'architecture',
-    format: '3D CAD / STL / OPENSCAD',
-    polys: '10,800 Polys',
-    date: 'Project 01',
-    tags: ['Architecture', 'Kerala Vernacular', 'OpenSCAD', 'Printable STL'],
-    printSpecs: '4,053 sq.ft Carpet • 1:100 Scale STL Ready',
-    desc: 'Traditional Kerala tropical courtyard home with sloped roof, thinnai verandah, OpenSCAD CAD and 3D printable STL.',
-    sceneKey: 'villa',
-    viewerUrl: 'projects/architecture/viewer/?plan=tropical-courtyard-villa'
   },
   {
     id: 'arch-integrated-homestead',
@@ -103,7 +86,6 @@ const catalogItems = [
     tags: ['Permaculture', 'Agro-Homestead', 'Aquaculture', 'Solar 10kWp'],
     printSpecs: '30,492 sq.ft Land • 6 Zones • 186% Calorie Surplus',
     desc: 'Mechanized food & energy autonomous homestead with cattle dairy, 231kL fish pond, polyhouse, and living green wall.',
-    sceneKey: 'villa',
     viewerUrl: 'projects/architecture/integrated-homestead-70cents/'
   },
   {
@@ -116,7 +98,6 @@ const catalogItems = [
     tags: ['Food Forest', 'Integrated Farm', 'Apiary', 'Rainwater Pond'],
     printSpecs: '5 Acres • 14 Forest Guilds • 47 Species',
     desc: 'Semi-arid red-soil farm with roadside shop, lined rain pond, elevated goat shed, polyhouse, a 14-guild food forest and 32 Indian bee colonies.',
-    sceneKey: 'villa',
     viewerUrl: 'projects/architecture/salem-dharmapuri-farm-5acres/'
   },
   {
@@ -218,6 +199,16 @@ controls.minDistance = 1.0;
 controls.autoRotate = state.isAutoRotate;
 controls.autoRotateSpeed = 1.0;
 
+// The studio sits in a scrolling page: wheel-zoom only after the canvas is clicked,
+// so scrolling past it moves the page instead of zooming the model.
+controls.enableZoom = false;
+renderer.domElement.addEventListener('pointerdown', () => { controls.enableZoom = true; });
+renderer.domElement.addEventListener('pointerleave', () => { controls.enableZoom = false; });
+
+// Skip rendering while the studio is scrolled out of view.
+let studioVisible = true;
+new IntersectionObserver(([entry]) => { studioVisible = entry.isIntersecting; }).observe(container);
+
 // --- Lighting ---
 const ambientLight = new THREE.AmbientLight(moods[0].ambient, 1.8);
 scene.add(ambientLight);
@@ -259,13 +250,13 @@ function createPrintBed() {
 
   // Border frame
   const borderGeo = new THREE.EdgesGeometry(plateGeo);
-  const borderMat = new THREE.LineBasicMaterial({ color: 0x00f2fe, linewidth: 2 });
+  const borderMat = new THREE.LineBasicMaterial({ color: 0xf2683a, linewidth: 2 });
   const border = new THREE.LineSegments(borderGeo, borderMat);
   border.position.y = -0.04;
   group.add(border);
 
   // Surface grid lines
-  const grid = new THREE.GridHelper(bedWidth, 16, 0x00f2fe, 0x243247);
+  const grid = new THREE.GridHelper(bedWidth, 16, 0xf2683a, 0x2e2a26);
   grid.position.y = 0.001;
   group.add(grid);
 
@@ -490,63 +481,7 @@ function createNebulaScene() {
   return group;
 }
 
-// 5. Tropical Courtyard Villa (Architecture STL & Massing)
-function createVillaScene() {
-  const group = new THREE.Group();
-  const loader = new STLLoader();
-
-  // Temporary sleek massing while STL loads
-  const baseGeo = new THREE.BoxGeometry(4.2, 0.5, 3.8);
-  const baseMat = new THREE.MeshStandardMaterial({
-    color: 0x1e293b,
-    roughness: 0.6,
-    metalness: 0.2,
-    wireframe: state.isWireframe
-  });
-  const placeholder = new THREE.Mesh(baseGeo, baseMat);
-  placeholder.position.y = 0.25;
-  placeholder.castShadow = true;
-  placeholder.receiveShadow = true;
-  group.add(placeholder);
-
-  loader.load(
-    'projects/architecture/tropical-courtyard-villa/tropical_villa_printable_solid.stl',
-    (geometry) => {
-      group.remove(placeholder);
-      const material = new THREE.MeshStandardMaterial({
-        color: 0xe2e8f0,
-        roughness: 0.45,
-        metalness: 0.1,
-        wireframe: state.isWireframe
-      });
-      const mesh = new THREE.Mesh(geometry, material);
-      mesh.rotation.x = -Math.PI / 2;
-      mesh.scale.set(0.019, 0.019, 0.019);
-
-      const box = new THREE.Box3().setFromObject(mesh);
-      const center = box.getCenter(new THREE.Vector3());
-      mesh.position.x = -center.x;
-      mesh.position.z = -center.z;
-      mesh.position.y = -box.min.y;
-
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      group.add(mesh);
-
-      updateModelStats(group, { x: 215, y: 55, z: 195 });
-    },
-    undefined,
-    (err) => {
-      console.warn('Fallback to procedural villa massing:', err);
-      updateModelStats(group, { x: 215, y: 55, z: 195 });
-    }
-  );
-
-  updateModelStats(group, { x: 215, y: 55, z: 195 });
-  return group;
-}
-
-// 6. ESP32 Mini Battle Tank (printable assembly preview)
+// 5. ESP32 Mini Battle Tank (printable assembly preview)
 function createTankScene() {
   const group = new THREE.Group();
   const loader = new STLLoader();
@@ -650,8 +585,6 @@ function loadScene(sceneKey) {
     currentObject = createEnclosureScene();
   } else if (sceneKey === 'bracket') {
     currentObject = createBracketScene();
-  } else if (sceneKey === 'villa') {
-    currentObject = createVillaScene();
   } else if (sceneKey === 'tank') {
     currentObject = createTankScene();
   } else if (sceneKey === 'crystal') {
@@ -684,6 +617,7 @@ function setupDragAndDrop() {
     window.addEventListener(evtName, (e) => {
       e.preventDefault();
       e.stopPropagation();
+      if (!dropOverlay.classList.contains('active')) container.scrollIntoView({ behavior: 'smooth', block: 'center' });
       dropOverlay.classList.add('active');
     });
   });
@@ -702,6 +636,15 @@ function setupDragAndDrop() {
       handleIncomingFile(files[0]);
     }
   });
+
+  // The hero's "Choose a file" button takes the same path as a drop (phones cannot drag files).
+  document.getElementById('file-input')?.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    handleIncomingFile(file);
+    e.target.value = '';
+  });
 }
 
 function handleIncomingFile(file) {
@@ -717,7 +660,7 @@ function handleIncomingFile(file) {
         const loader = new STLLoader();
         const geometry = loader.parse(e.target.result);
         const material = new THREE.MeshStandardMaterial({
-          color: 0x00f2fe,
+          color: 0xc9e46a,
           roughness: 0.35,
           metalness: 0.15,
           wireframe: state.isWireframe
@@ -854,8 +797,8 @@ function renderCatalog() {
 
   filtered.forEach(item => {
     const card = document.createElement('div');
-    card.className = `catalog-item-card ${state.currentScene === item.sceneKey ? 'active-item' : ''}`;
-    card.dataset.scene = item.sceneKey;
+    card.className = `catalog-item-card ${item.sceneKey && state.currentScene === item.sceneKey ? 'active-item' : ''}`;
+    if (item.sceneKey) card.dataset.scene = item.sceneKey;
 
     card.innerHTML = `
       <div class="card-top">
@@ -882,7 +825,8 @@ function renderCatalog() {
 
     card.addEventListener('click', (e) => {
       if (e.target.closest('a')) return;
-      loadScene(item.sceneKey);
+      if (item.sceneKey) loadScene(item.sceneKey);
+      else if (item.viewerUrl) window.location.href = item.viewerUrl;
     });
 
     listEl.appendChild(card);
@@ -1001,7 +945,7 @@ let toastTimeout;
 function showToast(message, isError = false) {
   const toast = document.getElementById('toast');
   toast.textContent = message;
-  toast.style.borderColor = isError ? '#f72585' : '#00f2fe';
+  toast.style.borderColor = isError ? '#f2683a' : '#c9e46a';
   toast.classList.remove('hidden');
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => {
@@ -1017,6 +961,7 @@ const clock = new THREE.Clock();
 
 function animate() {
   requestAnimationFrame(animate);
+  if (!studioVisible) return;
 
   frames++;
   const time = performance.now();

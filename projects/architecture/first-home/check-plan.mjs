@@ -115,7 +115,7 @@ for (const id of ['master_bed', 'bed2', 'common_bath'])
 assert.ok(['master_bed', 'bed2', 'common_bath'].every(id => P.access(id).includes('bed_lobby')), 'the ground-floor bedrooms and the bath do not open off the bedroom lobby');
 assert.ok(P.DOORS.some(d => d.type === 'single' && P.doorRooms(d).includes('bed_lobby') && P.doorRooms(d).includes('dining')), 'the bedroom lobby has no door of its own to the dining');
 assert.ok(P.access('master_suite').includes('lounge') && P.access('lounge').includes('stair_upper'), 'the master bedroom is not reached through the projector room from the stair hall');
-assert.ok(P.WINDOWS.filter(w => w.jali && w.level < 2 && P.openingSpan(w)?.iv && [P.openingSpan(w).iv.plus, P.openingSpan(w).iv.minus].some(id => roomById[id]?.stair)).length >= 4, 'the stair hall has no jali windows');
+assert.ok(P.WINDOWS.filter(w => (w.jali || w.vent) && w.level < 2 && P.openingSpan(w)?.iv && [P.openingSpan(w).iv.plus, P.openingSpan(w).iv.minus].some(id => roomById[id]?.stair)).length >= 4, 'the stair hall has no jali or vented windows for air');
 
 // 5. Wet rooms: one common bath on the ground floor, built for elders, and the master bath over it (one stack); no bath
 // beside or above the kitchen or the pooja.
@@ -217,9 +217,20 @@ assert.ok(arches.some(d => joins(d, 'kitchen', 'pantry')), 'the pantry does not 
 assert.ok(arches.some(d => joins(d, 'kitchen', 'dining') && d.w >= 3.5), 'the kitchen arch from the dining is not wide');
 assert.ok(P.DOORS.every(d => !(P.doorRooms(d).includes('pantry') && !P.doorRooms(d).includes('kitchen'))), 'the pantry has a door that is not off the kitchen');
 
-// The finish Aravind picked (MODERN-OPTIONS.md section 2): red oxide on both floors (wet rooms tiled, Athangudi at the
-// sit-out and the pooja), uPVC window frames, a teak main door and flush doors inside.
-assert.ok(['living', 'dining', 'master_bed', 'bed2', 'master_suite', 'study', 'lounge', 'walkin'].every(id => roomById[id].floor === 'oxide'), 'a living room not in red oxide');
+// The finish Aravind picked (MODERN-OPTIONS.md section 2), changed on Dec 17 to light floors mixed by room (their words "mixed
+// please, use them all as per need in the rooms"): light vitrified in the living rooms and bedrooms, light granite in the kitchen,
+// pantry and stair, cream oxide in the store, red oxide on the veranda and the terrace's stair room, anti-skid ceramic in the wet
+// rooms, Athangudi at the sit-out and the pooja; the blue dado band only on outside faces, uPVC window frames, a teak main door.
+assert.ok(['living', 'dining', 'master_bed', 'bed2', 'master_suite', 'study', 'lounge', 'walkin', 'bed_lobby', 'bay'].every(id => roomById[id].floor === 'tile'), 'a living room or bedroom not in vitrified tile');
+assert.ok(['kitchen', 'pantry', 'stairs', 'stair_upper', 'portico'].every(id => roomById[id].floor === 'stone') && roomById.store.floor === 'oxideLight', 'granite or cream oxide missing where planned');
+assert.ok(roomById.veranda.floor === 'oxide' && P.THEME.dado?.outside, 'the veranda lost its red oxide, or the blue band is back inside');
+// Dec 17 congestion fixes: a six-seat table with a wall bench in the 6' dining, a queen bed in Bedroom 2, its wardrobe clear of the bed
+{
+  const t = P.FURNITURE.find(f => f.t === 'diningTable' && f.level === 0 && f.x < 28);
+  assert.ok(t.bench && t.wid <= 3 && t.y - t.wid / 2 - 1.3 > 16.375, 'the dining table is not the benched one clear of the lobby wall');
+  const b = P.FURNITURE.find(f => f.t === 'bed' && f.level === 0 && f.x > 18.5 && f.y < 12), w = P.FURNITURE.find(f => f.t === 'wardrobe' && f.x > 25 && f.y > 10 && f.level === 0);
+  assert.ok(b.w <= 5 && w.y - w.len / 2 > b.y + b.w / 2 + 1.5 && w.y + w.len / 2 <= 15.625, 'Bedroom 2: not a queen, or its wardrobe still crowds the bed');
+}
 assert.ok(['sitout', 'pooja'].every(id => roomById[id].floor === 'athangudi'), 'Athangudi gone from the sit-out or the pooja');
 assert.ok(P.FITOUT.windowFrame === 'upvc' && P.FITOUT.flushDoors && P.DOORS.find(d => d.name === 'Main door')?.finish === 'teak', 'not uPVC windows, flush doors and a teak main door');
 
@@ -262,6 +273,21 @@ const PITS = { septic: box(F.septic, F.septic.w, F.septic.d), soak: box(F.soak, 
 assert.ok(rectGap(PITS.biogas, housePlinth) >= 15 && rectGap(roomById.compost_shed.rects[0], housePlinth) >= 15, 'biogas or compost under 15\' from the house');
 const bore = [F.borewell.x, F.borewell.y, F.borewell.x, F.borewell.y];
 for (const [id, q] of Object.entries(PITS)) if (id !== 'trench') assert.ok(rectGap(q, bore) >= 49.2, `${id} is under 15 m from the borewell`);
+// the kinaru (open well): 15 m from every pit and from the animal sheds and runs, a parapet and a cover drawn, its pump
+// filling the sump on a farm board circuit with a level sensor
+const kin = box(F.kinaru, F.kinaru.d + 2 * F.kinaru.wall);
+for (const [id, q] of Object.entries(PITS)) assert.ok(rectGap(q, kin) >= 49.2, `${id} is under 15 m from the kinaru`);
+for (const id of ['cow_shed', 'paddock', 'goat_shed', 'goat_run', 'hen_run', 'compost_shed'])
+  assert.ok(rectGap(roomById[id].rects[0], kin) >= 49.2, `${id} is under 15 m from the kinaru`);
+assert.ok(F.kinaru.parapet >= 3 && P.FURNITURE.some(f => f.t === 'kinaru' && f.h >= 3), 'the kinaru needs a 3\' parapet and its cover drawn');
+assert.ok(['Kinaru suction pipe to the pumpset', 'Kinaru pumpset to the sump', 'Kinaru pumpset to the thanni thotti'].every(l => S.SEGMENTS.some(sg => sg.label === l)) && S.CIRCUITS.some(c => c.db === 'FB' && /Kinaru pump/.test(c.name))
+  && S.NODES.some(n => n.kind === 'sensor' && /kinaru/.test(n.label ?? n.what ?? '')), 'the kinaru pump, its pipe to the sump and its level sensor');
+// the pumpset room and the thanni thotti beside the kinaru: small, the pump inside the room, clear of the well's parapet
+{ const pr = roomById.kinaru_pumpset, [a, b, c, d] = pr.rects[0], pump = P.FURNITURE.find(f => f.t === 'pumpSet'), T = F.thotti;
+  assert.ok(pr.outer && (c - a) * (d - b) <= 48 && pump.x > a && pump.x < c && pump.y > b && pump.y < d, 'the pumpset room is small and holds the pump');
+  assert.ok(P.DOORS.some(o => o.into === 'kinaru_pumpset') && P.FURNITURE.some(f => f.t === 'thotti') && T.w * T.d <= 25, 'the pumpset room door and a small thanni thotti');
+  assert.ok(rectGap(pr.rects[0], kin) >= 0.75 && rectGap(box(T, T.w, T.d), kin) >= 0.75 && rectGap(box(T, T.w, T.d), pr.rects[0]) >= 1.25, 'the room and the thotti crowd the kinaru');
+  assert.ok(P.FURNITURE.filter(f => f.t === 'fodder').every(f => rectGap(f.rot === 90 ? [f.x - f.d / 2, f.y - f.len / 2, f.x + f.d / 2, f.y + f.len / 2] : [f.x - f.len / 2, f.y - f.d / 2, f.x + f.len / 2, f.y + f.d / 2], kin) > 0), 'a fodder bed runs into the kinaru'); }
 const shop = roomById.shop.rects[0];
 assert.ok(shop[3] === PLOT[3] && ((shop[0] >= P.GATE.b && shop[0] - P.GATE.b <= 6) || (shop[2] <= P.GATE.a && P.GATE.a - shop[2] <= 6)), 'the shop is not on the street beside the gate');
 // one gate building: the shop, a common bathroom, the utility room and the worker's home side by side under one roof on the
@@ -269,7 +295,7 @@ assert.ok(shop[3] === PLOT[3] && ((shop[0] >= P.GATE.b && shop[0] - P.GATE.b <= 
 {
   const gb = ['shop', 'gate_bath', 'utility_room', 'worker_room', 'worker_kitchen', 'worker_bath'].map(id => roomById[id]);
   assert.ok(gb.every(r => r && r.annex === 'gatehouse' && r.outer), 'the shop, the common bathroom, the utility room and the worker\'s home are not one gate building');
-  assert.ok(!roomById.pump_room && !roomById.dog_shed && !ROOMS.some(r => r.annex === 'gate'), 'the pump room or the dog shed is still there');
+  assert.ok(!roomById.pump_room && !roomById.dog_shed && !ROOMS.some(r => r.annex === 'gate'), 'the old pump room by the gate or the dog shed is still there (the kinaru pumpset room is its own)');
   const k = roomById.kennel;
   assert.ok(k && k.grade && rectGap(k.rects[0], roomById.worker_room.rects[0]) >= 15, 'the dog\'s kennel is not on its own, 15\' or more from the worker\'s home');
   assert.ok(F.sump && F.pump[0] === F.sump.x && F.pump[1] === F.sump.y, 'the sump pump is not a submersible in the sump');
@@ -293,7 +319,7 @@ assert.ok(['pergola', 'oonjal', 'diningTable', 'counter', 'planterBed'].every(t 
 }
 assert.ok(!P.SITE.canopy?.length && !P.FURNITURE.some(f => f.t === 'pillar' && inRoom(f, 'veranda')), 'the side veranda still has an RCC canopy or pillars');
 assert.ok(P.FURNITURE.filter(f => f.t === 'leanTo' && f.sheet).length >= 2, 'no steel-sheet roof over the veranda and the kitchen yard');
-assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.y > 44).map(f => f.x), [27.25], 'the portico has filler pillars');
+assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.y > 47).map(f => f.x), [27.25], 'the portico has filler pillars');
 // structure (Aravind, Dec 16: "the structure is not correct, beams"): one column grid going up through every floor; every
 // upper wall stands on a wall below or on a listed beam; every beam ends on a column, the portico pillar, a wall or another
 // beam, spans at most 16'-3" and is at least span / 12 deep; no beam hangs lower than 8' over a floor (door heads are 7')
@@ -303,7 +329,7 @@ assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.
   for (const L of [1, 2]) for (const p of P.columnsOn(L)) assert.ok(P.columns().includes(p), `column ${p} on level ${L} does not come up from the ground`);
   const covered = (v, lower) => lower.filter(w => w.axis === v.axis && Math.abs(w.c - v.c) < 1e-9)
     .reduce((t, w) => t + Math.max(0, Math.min(v.b, w.b) - Math.max(v.a, w.a)), 0) > v.b - v.a - 1e-6;
-  const inHouse = v => (v.axis === 'h' ? v.a : v.c) >= -3 && (v.axis === 'h' ? v.b : v.c) <= 28 && (v.axis === 'h' ? v.c : v.a) >= 0 && (v.axis === 'h' ? v.c : v.b) <= 46;
+  const inHouse = v => (v.axis === 'h' ? v.a : v.c) >= -3 && (v.axis === 'h' ? v.b : v.c) <= 28 && (v.axis === 'h' ? v.c : v.a) >= 0 && (v.axis === 'h' ? v.c : v.b) <= 49;
   for (const L of [1, 2]) for (const v of P.wallIntervals(L).filter(v => v.t > 0 && inHouse(v)))
     assert.ok(covered(v, [...P.wallIntervals(L - 1).filter(w => w.t > 0), ...P.BEAMS.filter(b => b.level === L)]), `level ${L} wall ${v.axis}${v.c} ${v.a}–${v.b} has no wall or beam under it`);
   const onRunAt = (x, y, r) => r.axis === 'h' ? Math.abs(y - r.c) < 0.6 && x >= r.a - 0.6 && x <= r.b + 0.6 : Math.abs(x - r.c) < 0.6 && y >= r.a - 0.6 && y <= r.b + 0.6;
@@ -319,7 +345,7 @@ assert.deepEqual(P.FURNITURE.filter(f => f.t === 'pillar' && f.level === 0 && f.
     for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] <= 16.25, `columns ${xs[i - 1]} and ${xs[i]} on line y ${y} are ${xs[i] - xs[i - 1]}' apart`); }
 }
 // tree roots: clear of every plinth, every pit and tank, every buried pipe (class M for the palms)
-const allPits = [...Object.values(PITS), box(F.sump, F.sump.w, F.sump.d), box(F.recharge, F.recharge.d), box(F.rainTank, F.rainTank.w, F.rainTank.d), bore];
+const allPits = [...Object.values(PITS), kin, box(F.sump, F.sump.w, F.sump.d), box(F.recharge, F.recharge.d), box(F.rainTank, F.rainTank.w, F.rainTank.d), bore];
 const buried = S.SEGMENTS.filter(sg => sg.a[2] < 0 && sg.b[2] < 0);
 const segGap = (x, y, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l)) : 0; return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); };
 const trees = [...P.PLANTING, ...P.PALMS.map(([x, y]) => ({ name: 'Coconut palm', cls: 'M', x, y }))];
@@ -358,7 +384,7 @@ assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).jo
     assert.ok(ps.filter(p => p.kind === 's16').length <= 2, `${c.id} has more than two 16 A sockets`);
     assert.ok(c.load / 230 <= c.mcb, `${c.id} draws ${(c.load / 230).toFixed(1)} A on a ${c.mcb} A MCB`);
   }
-  for (const b of P.FURNITURE.filter(f => f.t === 'bed' && f.level <= 1 && f.x < 28 && f.y < 34)) {
+  for (const b of P.FURNITURE.filter(f => f.t === 'bed' && f.level <= 1 && f.x < 28 && f.y < 37)) {
     const near = pts.filter(p => p.usb && p.level === b.level && Math.hypot(p.x - b.x, p.y - b.y) < 7);
     assert.ok(near.length >= 2, `the bed at (${b.x}, ${b.y}) needs a USB-C socket on each side`);
   }
@@ -377,10 +403,60 @@ assert.equal(S.CIRCUITS.filter(c => c.db === 'DB' && c.always).map(c => c.id).jo
   assert.ok(Math.max(...ph) - Math.min(...ph) <= 0.2 * Math.max(...ph), 'the three phases are out of balance');
   assert.ok(S.NODES.filter(n => n.kind === 'earthPit' && n.sys === 'earth').length >= 3, 'two house earth pits and the farm\'s');
 }
+// the extras: geyser timers, surge strips, spare conduits, motion lights, kitchen strips, the energy monitor, the Wi-Fi
+// bridge to the sheds, the sanctioned load above the peak, and the overhead tanks drawn on their roofs
+{
+  const pts = S.POINTS, nd = k => S.NODES.filter(n => n.kind === k), txt = n => n.label ?? n.what ?? '';
+  assert.equal(nd('timer').length, P.FURNITURE.filter(f => f.t === 'geyser' && f.level <= 1).length, 'a timer on every geyser');
+  assert.ok(S.NODES.filter(n => /surge/i.test(txt(n))).length >= 3, 'surge strips at the two desks and the AV console');
+  assert.equal(S.SEGMENTS.filter(sg => sg.sys === 'spare').map(sg => sg.label).filter((l, i, a) => a.indexOf(l) === i).length, 3, 'three spare conduits');
+  assert.ok(pts.filter(p => p.motion).length >= 5 && pts.filter(p => p.fitting === 'strip').length >= 2, 'motion lights and the kitchen strips');
+  assert.ok(nd('sensor').some(n => /Energy monitor/.test(txt(n))) && S.NODES.filter(n => /bridge/i.test(txt(n))).length >= 2, 'the energy monitor and both ends of the Wi-Fi bridge');
+  assert.ok(S.ASSUME.sanctioned * 1000 >= S.dbLoad('DB').demand + S.dbLoad('FB').demand, 'the sanctioned load is under the peak');
+  assert.ok(P.FURNITURE.filter(f => f.t === 'waterTank').length >= 3, 'the overhead tanks are not drawn');
+}
 assert.ok(S.BOARDS.FB && S.CIRCUITS.filter(c => c.db === 'FB').every(c => c.always), 'the farm board is cut by AWAY');
 for (const p of S.POINTS.filter(p => p.room)) assert.ok(roomById[p.room], `point in unknown room ${p.room}`);
 const fresh = (file, text) => assert.equal(readFileSync(new URL(file, import.meta.url), 'utf8'), text + '\n', `${file} is stale: run its npm script`);
 fresh('./SERVICES.md', S.servicesMarkdown());
+
+// The facade (NEXT-CHANGES Round 9): Kerala + Chettinad + modern on the same plan. Nothing new stands past the house's
+// rectangle by more than 9"; the frame, the stone, the strip and the round window, the glass railing at 4' in all.
+{
+  const F = P.FURNITURE, of = t => F.filter(f => f.t === t), EDGE = { front: 49.375, north: 28.375, south: -3.375 }, near = (a, b) => Math.abs(a - b) < 1e-6;
+  assert.ok(P.FACADE?.coping && P.FACADE.wall?.stone >= 2 && P.FACADE.wall.gateSlats, 'the copings, the street stone or the slatted gate are missing');
+  assert.equal(P.FITOUT.windowFinish, 'wood', 'the windows are not in a wood-grain finish');
+  for (const f of of('frontFrame')) {
+    assert.ok(f.y + (f.d ?? 1.25) - EDGE.front <= 0.75 + 1e-6, 'the front frame stands more than 9" off the house');
+    assert.ok(f.x - f.w / 2 >= -3.375 && f.x + f.w / 2 <= EDGE.north + 1e-6, 'the front frame runs past the house\'s sides');
+  }
+  assert.deepEqual(of('frontFrame').map(f => f.part).sort(), ['high', 'low'], 'the front frame needs its lower and upper halves');
+  for (const c of of('cladding')) {
+    assert.ok(c.rot === 90 ? near(c.x, EDGE.north) : c.rot === 270 ? near(c.x, EDGE.south) : near(c.y, EDGE.front), `cladding off its wall face (${c.facade})`);
+    for (const o of c.holes) {
+      const [x, y, hw, hh] = o.r ? [o.x, o.y, o.r, o.r] : [o[0], o[1], o[2] / 2, o[3] / 2];
+      assert.ok(Math.abs(x) + hw < c.w / 2 && y - hh > 0 && y + hh < c.h, `a hole runs off a cladding panel (${c.facade}, level ${c.level})`);
+    }
+  }
+  assert.deepEqual(of('cladding').filter(c => c.facade === 'front').map(c => c.level).sort(), [0, 1, 2], 'the stone tower front needs a panel a floor');
+  // the tall glass window: one line up the stair tower's front on all three floors, each floor's panel meeting the slab
+  // (the slab bands behind dark spandrels), a vent in every panel, the round window clear of it
+  const tall = P.WINDOWS.filter(w => w.curtain);
+  assert.deepEqual(tall.map(w => [w.level, w.x, w.w, w.y]), [[0, 5, 5, 49], [1, 5, 5, 49], [2, 5, 5, 49]], 'the tall glass window is not one line up the stair tower');
+  assert.ok(tall.every(w => w.vent && (w.level === 2 || w.head === P.WALL_H) && (w.level === 0 || w.sill === 0)), 'the tall glass window has a gap between floors or a panel with no vent');
+  const rnd = P.WINDOWS.find(w => w.round);
+  assert.ok(Math.abs(rnd.x - 5) >= (rnd.w + 5) / 2 + 0.75, 'the round window runs into the tall glass');
+  assert.ok(of('cladding').filter(c => c.facade === 'front' && c.level < 2).every(c => c.fills?.length), 'the slab bands in the tall glass have no spandrel panels');
+  assert.ok(P.WINDOWS.some(w => w.round && w.level === 2 && w.head - w.sill === w.w), 'the round window is missing or not square behind its circle');
+  for (const w of P.WINDOWS.filter(w => w.frame || w.tileShade)) assert.ok([-3, 28].includes(w.x) || [0, 49].includes(w.y), 'a window frame or tile shade on an inside wall');
+  const rail = P.GLASS_RAIL?.[0], glass = of('glassRail')[0];
+  assert.ok(rail && glass && near(glass.lift, rail.kerb) && rail.kerb + glass.h >= 4 && glass.len >= rail.b - rail.a - 1, 'the balcony\'s kerb and glass railing are under 4\' or short of its front');
+  assert.ok(P.parapets(1).some(v => v.axis === rail.axis && v.c === rail.c && v.a <= rail.a && v.b >= rail.b), 'the glass railing is not on the balcony\'s front parapet');
+  assert.ok(F.filter(f => f.t === 'pillar' && f.x === 27.25).every(f => f.style === 'chettinad'), 'the portico and balcony pillars are not Chettinad');
+  const perg = of('pergola')[0];
+  assert.ok(perg.roof === 'gable' && perg.x + perg.w / 2 + 0.8 <= EDGE.north, 'the terrace pavilion has no tile roof or its eave passes the north parapet');
+  assert.ok(F.some(f => f.t === 'doorSurround') && of('thinnai').every(f => f.top === 'athangudi') && of('acScreen').length === of('acOutdoor').length, 'the door surround, the thinnai tops or an AC screen is missing');
+}
 
 // 9. Budget: parts add up, BUDGET.md current.
 const add = ls => ls.reduce((t, x) => [t[0] + x[0], t[1] + x[1]], [0, 0]).map(v => Math.round(v * 10) / 10);
