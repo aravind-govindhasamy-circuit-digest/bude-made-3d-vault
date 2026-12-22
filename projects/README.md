@@ -16,6 +16,7 @@ projects/
 │
 ├── mechanical/               # Mechanical engineering & robotics CAD
 │   ├── esp32-mini-tank/              # Palm-sized IR battle tank: ESP32-C3, phone control, printed tracks
+│   ├── litewing-dogfight/            # Browser dogfight game, steered by tilting a LiteWing in your hand
 │   ├── robotic-arm-joint/            # High-torque servo joint & cycloidal drive assemblies
 │   └── README.md                     # Standards for STEP, Fusion 360 & tolerance engineering
 │
