@@ -1,36 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home Plans 3D Viewer | Interactive Indian House Plans with Vastu Grid · Bude Made 3D Vault</title>
-  <!-- SEO: set the real site address with `npm run seo:url -- <url>` (scripts/set-site-url.mjs) -->
-  <meta name="description" content="Interactive 3D plans of every house in the vault: real door and window cuts, furniture, stairs, Vastu grid, room schedules, CAD linework, eye-level walk mode, GLB export and 1:100 STL export for 3D printing.">
-  <meta name="keywords" content="3D house plans, Three.js, WebGL, interactive 3D floor plan, Indian house plans, Tamil Nadu architecture, Vastu, 3D printing, OpenSCAD, STL viewer, 3MF viewer, floor plan viewer, room schedule, CAD linework, walkthrough">
+  <title>Home Planner: Walk Through 3D House Plans | BUDE MADE Homestead</title>
+  <meta name="description" content="Open five Tamil Nadu house plans in 3D. Walk inside, check Vastu and room sizes, see CAD floor plans, and export a GLB or a 1:100 STL.">
   <meta name="author" content="Aravind Govindhasamy">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#07090e">
+  <meta name="theme-color" content="#4169e1">
   <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://SITE-URL.example/projects/architecture/viewer/">
+  <link rel="canonical" href="https://homestead.budeglobal.in/projects/architecture/viewer/">
   <link rel="icon" href="../../../favicon.ico" sizes="any">
-  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../../assets/icons/apple-touch-icon.png">
   <link rel="manifest" href="../../../site.webmanifest">
-  <meta property="og:site_name" content="Bude Made 3D Vault">
+  <meta property="og:site_name" content="BUDE MADE Homestead">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Home Plans 3D Viewer | Interactive Indian House Plans with Vastu Grid · Bude Made 3D Vault">
-  <meta property="og:description" content="Interactive 3D plans of every house in the vault: real door and window cuts, furniture, stairs, Vastu grid, room schedules, CAD linework, eye-level walk mode, GLB export and 1:100 STL export for 3D printing.">
-  <meta property="og:url" content="https://SITE-URL.example/projects/architecture/viewer/">
-  <meta property="og:image" content="https://SITE-URL.example/projects/architecture/compact-duplex-lite/assets/images/compact-duplex-lite-all-iso.png">
-  <meta property="og:image:width" content="1904">
-  <meta property="og:image:height" content="930">
-  <meta property="og:image:alt" content="Isometric 3D view of the Compact Duplex Lite plan">
+  <meta property="og:title" content="Home Planner: Walk Through 3D House Plans">
+  <meta property="og:description" content="Open five Tamil Nadu house plans in 3D. Walk inside, check Vastu and room sizes, see CAD floor plans, and export a GLB or a 1:100 STL.">
+  <meta property="og:url" content="https://homestead.budeglobal.in/projects/architecture/viewer/">
+  <meta property="og:image" content="https://homestead.budeglobal.in/assets/og/compact-duplex-lite.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Street view of the Compact Duplex Lite house plan">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Home Plans 3D Viewer | Interactive Indian House Plans with Vastu Grid · Bude Made 3D Vault">
-  <meta name="twitter:description" content="Interactive 3D plans of every house in the vault: real door and window cuts, furniture, stairs, Vastu grid, room schedules, CAD linework, eye-level walk mode, GLB export and 1:100 STL export for 3D printing.">
-  <meta name="twitter:image" content="https://SITE-URL.example/projects/architecture/compact-duplex-lite/assets/images/compact-duplex-lite-all-iso.png">
-  <meta name="twitter:image:alt" content="Isometric 3D view of the Compact Duplex Lite plan">
+  <meta name="twitter:title" content="Home Planner: Walk Through 3D House Plans">
+  <meta name="twitter:description" content="Open five Tamil Nadu house plans in 3D. Walk inside, check Vastu and room sizes, see CAD floor plans, and export a GLB or a 1:100 STL.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,14 +33,14 @@
       {
         "@type": "WebApplication",
         "name": "Home Plans 3D Viewer",
-        "url": "https://SITE-URL.example/projects/architecture/viewer/",
-        "description": "Interactive 3D plans of every house in the vault: real door and window cuts, furniture, stairs, Vastu grid, room schedules, CAD linework, eye-level walk mode, GLB export and 1:100 STL export for 3D printing.",
+        "url": "https://homestead.budeglobal.in/projects/architecture/viewer/",
+        "description": "Interactive 3D plans of every BUDE MADE Homestead house: real door and window cuts, furniture, stairs, Vastu grid, room schedules, CAD linework, eye-level walk mode, GLB export and 1:100 STL export for 3D printing.",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Any (web browser with WebGL)",
         "browserRequirements": "Requires JavaScript and WebGL",
         "isAccessibleForFree": true,
         "isPartOf": {
-          "@id": "https://SITE-URL.example/#website"
+          "@id": "https://homestead.budeglobal.in/#website"
         },
         "author": {
           "@type": "Person",
@@ -64,19 +59,19 @@
           {
             "@type": "CreativeWork",
             "name": "Compact Duplex Lite",
-            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-lite",
+            "url": "https://homestead.budeglobal.in/projects/architecture/compact-duplex-lite/",
             "description": "Interactive 3D plan of a 4-bedroom courtyard duplex for a Tamil Nadu plot: central courtyard, oonjal hall, south-east kitchen, inside stair, skylit reading nook, Chettinad blue-and-white finish, walk mode and 1:100 STL export."
           },
           {
             "@type": "CreativeWork",
             "name": "Compact Duplex Villa",
-            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=compact-duplex-villa",
+            "url": "https://homestead.budeglobal.in/projects/architecture/compact-duplex-villa/",
             "description": "Interactive 3D plan of a 2,958 sq.ft carpet courtyard duplex with every room sized to its furniture and NBC 2016 minimums: central OTS courtyard, lotus pond, Vastu grid and room schedule."
           },
           {
             "@type": "CreativeWork",
             "name": "Duplex Villa",
-            "url": "https://SITE-URL.example/projects/architecture/viewer/?plan=duplex-villa",
+            "url": "https://homestead.budeglobal.in/projects/architecture/duplex-villa/",
             "description": "Interactive 3D plan of an H-shaped concrete duplex on a 33-cent walled rural plot in Tamil Nadu: grand suites, home theatre, games lounge, site plan, plan checks and a 10-year budget roadmap."
           }
         ]
@@ -87,14 +82,14 @@
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Bude Made 3D Vault",
-            "item": "https://SITE-URL.example/"
+            "name": "BUDE MADE Homestead",
+            "item": "https://homestead.budeglobal.in/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "Home Plans 3D Viewer",
-            "item": "https://SITE-URL.example/projects/architecture/viewer/"
+            "item": "https://homestead.budeglobal.in/projects/architecture/viewer/"
           }
         ]
       }
@@ -103,7 +98,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
     { "imports": {
@@ -127,8 +122,9 @@
   <!-- ============================== LEFT: title + view controls ============================== -->
   <div class="leftcol" id="leftcol">
   <header class="titleblock card" id="titleblock">
+    <a class="brand" href="../../../" aria-label="BUDE MADE Homestead, home page"><img src="../../../assets/brand/mark-royal.png" alt="" width="149" height="160"><span>BUDE MADE</span> Homestead</a>
     <div class="tb-top">
-      <a class="back" href="../../../index.html" title="Back to the vault" aria-label="Back to the vault">←</a>
+      <a class="back" href="../../../index.html" title="Back to all plans" aria-label="Back to all plans">←</a>
       <p class="eyebrow" id="tb-eyebrow"></p>
     </div>
     <h1 id="tb-title"></h1>

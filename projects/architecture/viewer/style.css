@@ -3,14 +3,14 @@
    Black & white drafting style: white cards, hairline borders, ink accents.
 ============================================================================= */
 :root {
-  --ink: #111;
-  --ink-2: #3d3d3d;
-  --muted: #6e6e6e;
-  --line: #d6d6d6;
-  --line-2: #ececec;
+  --ink: #111827;
+  --ink-2: #374151;
+  --muted: #5b6779;
+  --line: #d5dce6;
+  --line-2: #e9edf3;
   --card: rgba(255, 255, 255, 0.95);
   --bg: #e6e6e6;
-  --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --r: 10px;
   --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 10px 30px rgba(0, 0, 0, .08);
@@ -39,6 +39,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+/* BUDE MADE lockup: mark + Poppins Bold caps (bude-made-brand/brand/logo/logo-system.md) */
+.brand { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: inherit; text-decoration: none; font: 600 12px/1 'Poppins', var(--font); }
+.brand img { width: auto; height: 24px; }
+.brand span { font-weight: 700; letter-spacing: .15em; }
+.titleblock h1 { font-family: 'Poppins', var(--font); }
 .eyebrow {
   font-family: var(--mono);
   font-size: 10px;
@@ -102,7 +107,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-top: 1px solid var(--line);
 }
 .tb-stats dt { font-family: var(--mono); font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-.tb-stats dd { font-family: var(--mono); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.tb-stats dd { font-family: var(--mono); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
 
 /* ------------------------------------------------------------------ buttons */
 .actions {

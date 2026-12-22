@@ -1,4 +1,0 @@
-# These STLs are small (about 4 MB together), so they are stored as normal Git
-# files instead of Git LFS. That way GitHub's site hosting serves the real
-# files and the homepage viewer can load the tank preview.
-*.stl -filter -diff -merge binary

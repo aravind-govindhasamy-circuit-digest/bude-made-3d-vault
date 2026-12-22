@@ -3100,16 +3100,16 @@ class Viewer {
   initUI() {
     const $ = id => document.getElementById(id);
     // which house: title, picker (keys [ and ] step through the plans), and the controls this house needs
-    document.title = `${META.name} · Plan`;
-    // keep the share and canonical tags on the plan being shown
+    document.title = `${META.name}: 3D House Plan | BUDE MADE Homestead`;
+    // the plan's own page (../<id>/) is the one search engines should index
     const setTag = (sel, attr, val) => document.querySelector(sel)?.setAttribute(attr, val);
-    const tagBase = document.querySelector('link[rel="canonical"]')?.href.split('?')[0];
+    const tagBase = document.querySelector('link[rel="canonical"]')?.href.replace(/viewer\/.*$/, '');
     if (tagBase) {
-      setTag('link[rel="canonical"]', 'href', `${tagBase}?plan=${META.id}`);
-      setTag('meta[property="og:url"]', 'content', `${tagBase}?plan=${META.id}`);
+      setTag('link[rel="canonical"]', 'href', `${tagBase}${META.id}/`);
+      setTag('meta[property="og:url"]', 'content', `${tagBase}${META.id}/`);
     }
-    setTag('meta[property="og:title"]', 'content', `${META.name} · Interactive 3D House Plan | Bude Made 3D Vault`);
-    setTag('meta[name="twitter:title"]', 'content', `${META.name} · Interactive 3D House Plan | Bude Made 3D Vault`);
+    setTag('meta[property="og:title"]', 'content', `${META.name}: 3D House Plan`);
+    setTag('meta[name="twitter:title"]', 'content', `${META.name}: 3D House Plan`);
     $('tb-eyebrow').textContent = META.eyebrow;
     $('tb-title').textContent = META.name;
     $('stage').setAttribute('aria-label', `3D floor plan of the ${META.name}`);

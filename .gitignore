@@ -1,5 +1,5 @@
 # ==========================================
-# Bude Made 3D Vault - Git Ignore Rules
+# BUDE MADE Homestead - Git Ignore Rules
 # CAD, 3D Printing & Digital Art Workflows
 # ==========================================
 
@@ -85,3 +85,4 @@ npm-debug.log*
 yarn-debug.log*
 .env
 .env.local
+.wrangler/

@@ -39,7 +39,7 @@ The design balances modern RCC architecture, rural Tamil Nadu living patterns, a
 
 ## 🖥️ What the Viewer Shows
 
-The shared WebGL viewer ([`viewer/`](../../viewer/?plan=duplex-villa), Three.js r160) renders architectural 3D plans, CAD drawings, and real-time lighting straight from a single parametric definition (`plan.js`).
+The shared WebGL viewer ([`viewer/`](../viewer/?plan=duplex-villa), Three.js r160) renders architectural 3D plans, CAD drawings, and real-time lighting straight from a single parametric definition (`plan.js`).
 
 | View | Hotkey | Camera | Description |
 | --- | :---: | :---: | --- |
@@ -338,7 +338,7 @@ The script automatically fails and throws an error if:
 
 | File | Purpose |
 | --- | --- |
-| [`index.html`](index.html) | Opens this plan in the shared viewer, [`viewer/?plan=duplex-villa`](../../viewer/?plan=duplex-villa) |
+| [`index.html`](index.html) | Opens this plan in the shared viewer, [`viewer/?plan=duplex-villa`](../viewer/?plan=duplex-villa) |
 | [`plan.js`](plan.js) | Single source of truth: 2D/3D coordinates, room definitions, doors, windows, furniture, Vastu zones, and the viewer's `SITE` block |
 | [`check-plan.mjs`](check-plan.mjs) | Automated architectural rule checker and schedule compiler (Node.js ES module) |
 | [`budget-and-10year-investment-plan.md`](budget-and-10year-investment-plan.md) | Per-sq.ft construction budget estimation (2026 baseline), 10-year inflation projection (2036), and Step-up SIP investment roadmap |

@@ -1,0 +1,13 @@
+.git
+.gitattributes
+.gitignore
+.assetsignore
+.wrangler
+.env*
+.dev.vars*
+node_modules
+dist
+checks
+/scripts
+wrangler.jsonc
+package.json
