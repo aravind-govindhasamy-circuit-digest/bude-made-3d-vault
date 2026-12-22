@@ -909,7 +909,7 @@ const F = {
   // ---- facade kit: stone or brick cladding with openings cut, the deep front frame, slats, glass railing ----
   // cladding panel in local x (centred) and y (0 at the group's base), t thick toward +z; holes [x, y, w, h] or {x, y, r};
   // fills [x, y, w, h] are dark aluminium panels (the slab bands in a tall window strip); rings round the round holes
-  cladding(g, { w, h, holes = [], fills = [], mat = 'stone', t = 0.12 }) {
+  cladding(g, { w, h, holes = [], fills = [], mat = 'stone', th: t = 0.12 }) {   // th, not t: a fitting's t is its type name
     const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, h); sh.lineTo(-w / 2, h); sh.closePath();
     for (const o of holes) {
       const p = new THREE.Path();
@@ -923,7 +923,7 @@ const F = {
   },
   // the deep white frame round the balcony and the service room, in two storeys: `part` 'low' (the legs and the bottom
   // bar) or 'high' (the legs and the top bar with one rounded top corner on +x), t its face width, d its depth toward +z
-  frontFrame(g, { w, h, part = 'low', t = 1, d = 1.25, r = 3.5 }) {
+  frontFrame(g, { w, h, part = 'low', th: t = 1, d = 1.25, r = 3.5 }) {
     if (part === 'low') {
       for (const x of [-w / 2 + t / 2, w / 2 - t / 2]) box(g, t, h, d, x, 0, d / 2, M.frame);
       box(g, w, t, d, 0, 0, d / 2, M.frame);
@@ -2884,11 +2884,11 @@ class Viewer {
     const area = { x0: 0, y0: 0, x1: W, y1: H };
     const rect = id => { const el = document.getElementById(id); return el && getComputedStyle(el).display !== 'none' && !el.classList.contains('collapsed') ? el.getBoundingClientRect() : null; };
     if (W > 820) {
-      const l = rect('leftcol'), r = rect('panel-right');
+      const l = rect('panel-left'), r = rect('panel-right');               // the panel, not its column: collapsed, the view takes the left side
       if (l) area.x0 = l.right + pad;
       if (r) area.x1 = r.left - pad;
     }
-    for (const id of ['titleblock', 'actions']) {
+    for (const id of W > 820 ? ['actions'] : ['titleblock', 'actions']) {   // wide, the title card is a corner box, not a band
       const b = rect(id);
       if (b && b.right > area.x0 && b.left < area.x1) area.y0 = Math.max(area.y0, b.bottom + pad);
     }
@@ -3496,4 +3496,4 @@ class Viewer {
 
 // Labels are drawn into canvases, so wait (briefly) for the web fonts first.
 const fonts = ['700 40px "Plus Jakarta Sans"', '500 40px "JetBrains Mono"', '600 40px "JetBrains Mono"'].map(f => document.fonts.load(f));
-Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 2500))]).finally(() => { window.villa = new Viewer(); });
+Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 2500))]).finally(() => { window.villa = new Viewer(); document.getElementById('loading')?.remove(); });

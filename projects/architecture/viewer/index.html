@@ -113,6 +113,7 @@
 </head>
 <body>
   <div id="stage" aria-label="3D floor plan"></div>
+  <div class="loading" id="loading" role="status"><span>Building the 3D house…</span></div>
 
   <div class="actions" id="actions">
     <button class="btn mobile-only" id="btn-layers">Layers</button>
@@ -136,6 +137,7 @@
   </header>
 
   <aside class="side left card" id="panel-left" aria-label="View controls">
+    <button class="collapse" data-collapse aria-expanded="true" title="Collapse panel">‹</button>
     <section id="floor-sec">
       <h2>Floor</h2>
       <div class="seg" id="floor-switch"></div>
@@ -239,6 +241,19 @@
   <p class="hint" id="hint"></p>
   <div class="tooltip" id="tooltip" hidden></div>
 
-  <script type="module" src="app.js"></script>
+  <script>
+    // If the viewer cannot start (the three.js CDN unreachable, a script error), say so instead of leaving a blank page.
+    function viewerFailed(msg) {
+      const box = document.getElementById('loading');
+      if (!box || window.villa) return;
+      box.classList.add('failed');
+      const btn = Object.assign(document.createElement('button'), { className: 'btn ink', textContent: 'Reload' });
+      btn.onclick = () => location.reload();
+      box.replaceChildren(Object.assign(document.createElement('span'), { textContent: 'The 3D viewer could not start: ' + msg + '. Check the connection and reload.' }), btn);
+    }
+    addEventListener('error', e => viewerFailed(e.message || 'a script did not load'));
+    addEventListener('unhandledrejection', e => viewerFailed(e.reason?.message || String(e.reason)));
+  </script>
+  <script type="module" src="app.js" onerror="viewerFailed('a script it needs did not load')"></script>
 </body>
 </html>

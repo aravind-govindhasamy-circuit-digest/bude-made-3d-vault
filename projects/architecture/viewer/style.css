@@ -146,7 +146,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   overscroll-behavior: contain;
   scrollbar-width: thin;
 }
-.side.left { min-height: 0; flex: 0 1 auto; }
+.side.left { position: relative; min-height: 0; flex: 0 1 auto; }
 .side.right { position: fixed; top: 62px; right: var(--gap); width: 292px; bottom: 84px; }
 .side section { padding: 14px 16px; border-bottom: 1px solid var(--line-2); }
 .side section:last-child { border-bottom: 0; }
@@ -405,12 +405,46 @@ input[type=range]:disabled { opacity: .4; }
   bottom: 66px;
   transform: translateX(-50%);
   z-index: 3;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .85);       /* readable over trees and roofs, not just over the floor */
   font-size: 11.5px;
-  color: var(--muted);
+  color: var(--ink-2);
   white-space: nowrap;
   pointer-events: none;
 }
-body.night .hint { color: #bbb; }
+.hint:empty { display: none; }
+body.night .hint { color: #ddd; background: rgba(0, 0, 0, .55); }
+
+/* while the scene builds (a few seconds on a phone or a slow line), and if it cannot */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: center;
+  pointer-events: none;
+}
+.loading::before {
+  content: '';
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading::before { animation: spin .8s linear infinite; }      /* a transform: keeps turning while the main thread builds */
+}
+@keyframes spin { to { transform: rotate(1turn); } }
+.loading.failed { pointer-events: auto; color: #a01818; }
+.loading.failed::before { display: none; }
 /* walk mode: the scene and the key hint, nothing else */
 body.walking > :not(#stage, #hint) { display: none !important; }
 body.walking .hint { color: #fff; background: rgba(0, 0, 0, .55); padding: 6px 12px; border-radius: 6px; }
@@ -468,8 +502,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .55); }
   .titleblock { position: fixed; top: calc(var(--gap) + 44px); left: var(--gap); right: var(--gap); padding: 8px 12px 8px 8px; z-index: 5; }
   .titleblock h1 { font-size: 15px; }
   .tb-stats { display: none; }
-  .actions { left: var(--gap); justify-content: flex-end; flex-wrap: wrap; }
+  .actions { left: var(--gap); overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }   /* one row that scrolls: a second row hid under the title */
   .btn { padding: 7px 10px; }
+  .actions .btn { flex-shrink: 0; }
   .side, .side.left, .side.right {
     display: none;
     position: fixed;
