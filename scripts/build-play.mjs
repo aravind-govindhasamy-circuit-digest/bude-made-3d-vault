@@ -9,7 +9,7 @@ const root = fileURLToPath(new URL('..', import.meta.url)), game = resolve(proce
 execFileSync(process.execPath, [resolve(game, 'node_modules/vite/bin/vite.js'), 'build', '--base=./', `--outDir=${out}`, '--emptyOutDir', '--logLevel=warn'], { cwd: game, stdio: 'inherit' });
 
 const SITE = 'https://homestead.budeglobal.in/', url = `${SITE}play/`, title = 'Homestead, a 3D Farm Life Game', img = `${SITE}assets/og/play.jpg`;
-const desc = 'A free 3D game in your browser. Grow crops, shape the land, build with walls and roofs, and walk through a duplex villa. Nothing to install.';
+const desc = 'A free 3D game in your browser. Grow crops, look after cows and hens, and walk through every room of a real house plan. Nothing to install.';
 const head = `<title>${title} | BUDE MADE Homestead</title>
   <meta name="description" content="${desc}">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -22,7 +22,7 @@ const head = `<title>${title} | BUDE MADE Homestead</title>
   <meta property="og:image" content="${img}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Homestead game from above: a villa, a red-roofed house, a windmill, crop plots and a stream">
+  <meta property="og:image:alt" content="The Homestead game from above: crop beds, a stream with a wooden bridge, a red-roofed house and the Compact Duplex Lite behind its compound wall">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
@@ -35,7 +35,8 @@ let html = readFileSync(resolve(out, 'index.html'), 'utf8');
 for (const [from, to] of [
   [/<title>[^<]*<\/title>/g, head],
   [/\s*<link rel="icon" href="data:,"\s*\/?>/g, ''],
-  [/<div id="hud" class="panel">/g, '$&\n    <a href="../" style="display:inline-block;margin-bottom:8px;color:var(--text-main);font-size:12px">← House and farm plans</a>'],
+  [/<p>Your farm saves itself every 20 seconds, in this browser\.<\/p>/g, '$&\n    <p><a href="../">← House and farm plans</a></p>'],
+  [/<p id="loading-text">[^<]*<\/p>/g, '$&\n  <p><a href="../">House and farm plans</a></p>'],
 ]) {
   const n = (html.match(from) || []).length;
   if (n !== 1) throw new Error(`play/index.html: expected ${from} once, found ${n}`);
