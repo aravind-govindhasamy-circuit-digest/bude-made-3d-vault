@@ -1,6 +1,7 @@
 // Every home plan in the vault, newest first. The viewer loads ../<id>/plan.js;
 // a plan with its own viewer (href) is opened there instead.
 export const PLANS = [
+  { id: 'second-home', name: 'Second Home', eyebrow: 'Project 08 · Second Home', form: 'G+1' },
   { id: 'first-home', name: 'First Home', eyebrow: 'Project 07 · First Home', form: 'G+1' },
   { id: 'compact-duplex-lite', name: 'Compact Duplex Lite', eyebrow: 'Project 04 · Duplex Lite', form: 'H-plan' },
   { id: 'compact-duplex-villa', name: 'Compact Duplex Villa', eyebrow: 'Project 03 · Compact Duplex', form: 'H-plan' },

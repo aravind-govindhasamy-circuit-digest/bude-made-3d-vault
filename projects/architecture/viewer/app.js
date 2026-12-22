@@ -1584,7 +1584,21 @@ const F = {
     const roof = box(g, w + 0.8, 0.15, d + 1.2, 0, 6.6, 0, M.tile); roof.rotation.x = -0.18;
     const ramp = box(g, 1.2, 0.1, 3.2, -w / 4, 1.0, d / 2 + 1.4, M.woodMid); ramp.rotation.x = 0.68;
   },
+  duck(g, { s = 1, swim = false }) {                    // a duck (swim: sitting on a farm pond's water): body, neck and head, a bill; legs on land
+    const sph = cached('sph', () => new THREE.SphereGeometry(1, 20, 14)), y = swim ? 0.25 : 0.45;
+    add(g, sph, M.duckFeather, 0, y + 0.35 * s, 0).scale.set(0.6 * s, 0.32 * s, 0.36 * s);
+    add(g, sph, M.duckFeather, 0.45 * s, y + 0.8 * s, 0).scale.setScalar(0.2 * s);
+    add(g, sph, M.duckBill, 0.68 * s, y + 0.76 * s, 0).scale.set(0.14 * s, 0.05 * s, 0.09 * s);
+    if (!swim) for (const z of [-0.12, 0.12]) cyl(g, 0.03 * s, 0.03 * s, 0.45 * s, 0, 0, z * s, M.duckBill, 6);
+  },
+  farmPond(g, { w = 40, d = 50 }) {                     // lined farm pond: an earth bund round it, dark water a little below the bund's top, a ramp for the ducks
+    const b = 3;
+    for (const [x, z, sx, sz] of [[0, -d / 2 - b / 2, w + 2 * b, b], [0, d / 2 + b / 2, w + 2 * b, b], [-w / 2 - b / 2, 0, b, d], [w / 2 + b / 2, 0, b, d]]) box(g, sx, 1.2, sz, x, 0, z, M.soil);
+    box(g, w, 0.02, d, 0, 0.6, 0, M.pondWater).castShadow = false;
+    const ramp = box(g, 3, 0.15, 6, -w / 2 + 1.5, 0.6, -d / 2 + 4, M.woodMid); ramp.rotation.x = 0.12;
+  },
 };
+M.duckFeather = std(0xefece4, 0.9); M.duckBill = std(0xc98a2e, 0.8);
 M.cowHide = std(0xe4e0d8, 0.95); M.cowDark = std(0x3a3a3a, 0.9); M.goatHide = std(0x4a4440, 0.95);
 M.henFeather = std(0x9a6a44, 0.95); M.dogCoat = std(0xb79063, 0.95); M.hay = std(0xc9b26a, 1);
 
@@ -1813,7 +1827,8 @@ class Viewer {
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x8a8a8a, 2);
     this.sun = new THREE.DirectionalLight(0xffffff, 2.3);
     this.sun.castShadow = true;
-    Object.assign(this.sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, near: 1, far: 500 });
+    const SR = SITE.shadow ?? 80;                       // a big site (the Second Home's two acres) widens the sun's shadow box
+    Object.assign(this.sun.shadow.camera, { left: -SR, right: SR, top: SR, bottom: -SR, near: SR > 80 ? -2 * SR : 1, far: Math.max(500, 3 * SR) });
     this.sun.shadow.mapSize.set(4096, 4096);
     this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.03;
     this.fill = new THREE.DirectionalLight(0xffffff, 0.5);
@@ -2158,6 +2173,12 @@ class Viewer {
     }
     const gate = new THREE.Group(); gate.position.set(wx((P.GATE.a + P.GATE.b) / 2), 0, wz(Y1)); base.add(gate);
     F.gate(gate, { w: P.GATE.b - P.GATE.a - 2, h: Math.max(4.5, H - 1), slats: !!FC?.gateSlats });
+    for (const eg of P.EXTRA_GATES || []) {             // more gates in the compound wall (axis 'h': on a y line, 'v': on an x line)
+      const at = t => eg.axis === 'h' ? [t, eg.c] : [eg.c, t], gh = Math.max(7.5, H + 1.5);
+      for (const t of [eg.a, eg.b]) pillar(...at(t), 1, gh);
+      const g2 = new THREE.Group(), [mx, my] = at((eg.a + eg.b) / 2); g2.position.set(wx(mx), 0, wz(my)); if (eg.axis === 'v') g2.rotation.y = Math.PI / 2; base.add(g2);
+      F.gate(g2, { w: eg.b - eg.a - 2, h: Math.max(4.5, H - 1), slats: !!FC?.gateSlats });
+    }
   }
 
   // coconut palms on the south and west sides only (Vastu: tall trees away from the north-east), low shrubs and hedges
