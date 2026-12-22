@@ -55,7 +55,7 @@ const NEW_TREES = P.PLANTING.slice(F.PLANTING.length);
 for (const t of NEW_TREES) {
   assert.ok(!within(t.x, t.y, roomById.brahmasthan.rects[0]), `${t.name} at (${t.x}, ${t.y}) is in the Brahmasthan`);
   if (t.cls === 'L') assert.notEqual(quad(t.x, t.y), 'NE', `tall ${t.name} at (${t.x}, ${t.y}) in the north-east`);
-  const okRooms = ['forest_main', 'forest_west', 'fodder_n', 'forage_ne'];
+  const okRooms = ['forest_main', 'forest_west', 'fodder_n', 'forage_ne', 'dairy_paddock', 'goat_run2', 'chicken_run'];
   assert.ok(okRooms.some(id => roomById[id].rects.some(q => within(t.x, t.y, q))), `${t.name} at (${t.x}, ${t.y}) is not in the food forest, orchard or fodder`);
   assert.ok(!P.ROADS.some(r => gap(pt(t.x, t.y), r.rect) < Math.min(t.r, 3)), `${t.name} at (${t.x}, ${t.y}) stands on a road`);
 }
@@ -119,6 +119,18 @@ assert.ok(Math.abs(RT.w * RT.d * RT.depth * 28.3168 - RT.litres) / RT.litres < 0
 for (const r of P.ROADS) assert.ok(overlap(rainBox, r.rect) < 1e-9, `the rain tank is under ${r.id}`);
 for (const r of ROOMS.filter(o => o.level === 0)) for (const q of r.rects) assert.ok(overlap(rainBox, q) < 1e-9, `the rain tank is under ${r.id}`);
 assert.ok(FARM.rainRoofs.every(id => roomById[id]), 'a rain roof is not a room');
+// shade: a tree in the paddock, the goat run and the chicken run, bananas in the duck run; every new tree clear of the
+// farm sheds' floors and the pits by its root class (P.CLEARANCE)
+const inRoom = (o, id) => roomById[id].rects.some(q => within(o.x, o.y, q));
+for (const id of ['dairy_paddock', 'goat_run2', 'chicken_run']) assert.ok(NEW_TREES.some(t => inRoom(t, id)), `no shade tree in ${id}`);
+assert.ok(P.FURNITURE.some(f => f.t === 'banana' && inRoom(f, 'duck_run')), 'no shade in the duck run');
+const SHEDS = ['dairy_shed', 'dairy_store', 'hay_shed', 'goat_shed2', 'chicken_house', 'duck_house'];
+for (const t of NEW_TREES) {
+  const c = P.CLEARANCE[t.cls], at = `${t.name} at (${t.x}, ${t.y})`;
+  for (const id of SHEDS) assert.ok(gap(pt(t.x, t.y), box(id)) >= c.plinth, `${at} is within ${c.plinth}' of ${id}`);
+  assert.ok(Math.hypot(t.x - FARM.biogas2.x, t.y - FARM.biogas2.y) - FARM.biogas2.r >= c.pit, `${at} is within ${c.pit}' of the biogas plant`);
+  assert.ok(gap(pt(t.x, t.y), rainBox) >= c.pit, `${at} is within ${c.pit}' of the rain tank`);
+}
 
 // 8. Fodder and the budget.
 assert.ok(B.FODDER.share[0] >= 20, `the plot grows only ${B.FODDER.share[0]}% of the green fodder`);
@@ -128,5 +140,5 @@ const septicQuad = quad(F.FARM.septic.x, F.FARM.septic.y);
 console.log(`✓ Second Home: the First Home (${F.ROOMS.length} rooms, ${F.FURNITURE.length} fittings) unchanged in the south-west of a ${acres.toFixed(2)}-acre plot; ${NEW.length} new farm rooms, ${NEW_TREES.length} new trees and palms, ${P.ROADS.length} road pieces`);
 console.log(`  gates: main on the east wall pada ${padE}, farm on the north wall pada ${padN}; herd ${HERD.cows.n} cows, ${HERD.goats.n} goats, ${HERD.chickens.n} chickens, ${HERD.ducks.n} ducks, ${HERD.bees.indian + HERD.bees.stingless} bee boxes (plus the First Home's own)`);
 console.log(`  fodder ${B.FODDER.grown.join('–')} t a year against ${B.FODDER.need} t needed (${B.FODDER.share.join('–')}%); budget ₹${B.ALL.join('–')} lakh all in, ₹${B.EXTENSION.join('–')} lakh for the extension; farm net ₹${B.NET.net.join(' to ')} lakh a year (middle ₹${B.NET.middle} lakh)`);
-console.log(`  loops: ${FARM.biogas2.m3} m³ biogas; the shed roofs' rain about ${B.RAIN.m3} m³ a year (${B.RAIN.share.join('–')}% of the animals' water); ${B.AREAS.azollaBeds} azolla beds; silage in the hay shed`);
+console.log(`  loops: ${FARM.biogas2.m3} m³ biogas; the shed roofs' rain about ${B.RAIN.m3} m³ a year (${B.RAIN.share.join('–')}% of the animals' water); ${B.AREAS.azollaBeds} azolla beds; silage in the hay shed; ${B.AREAS.shadeTrees.length} shade trees in the yards`);
 if (septicQuad === 'SW') console.log('  note: the First Home\'s house septic tank stays where it was, in the plot\'s south-west quadrant (no room for it in the home compound\'s north-west without moving a First Home shed; PLAN.md 7)');

@@ -7,18 +7,18 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 ## The answer
 
 - **The First Home, built as it is (house, fit-out, its farm, the gate building, its site):** ₹159.4–232.8 lakh.
-- **The 2-acre extension (wall, gates, roads, the livestock sheds, the animals, the pond, the food forest, the bees):** ₹51.7–88.5 lakh.
-- **All of it:** ₹211.1–321.3 lakh, or ₹232.2–353.4 lakh with a 10% contingency.
+- **The 2-acre extension (wall, gates, roads, the livestock sheds, the animals, the pond, the food forest, the bees):** ₹51.8–88.8 lakh.
+- **All of it:** ₹211.2–321.6 lakh, or ₹232.3–353.8 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
 | The First Home, as it is | 159.4–232.8 |
 | The bigger plot: wall, gates, roads, water | 20.9–34.3 |
-| Livestock buildings | 18.4–31.1 |
+| Livestock buildings | 18.5–31.4 |
 | Animals and their kit | 4.4–8.5 |
 | Food forest, fodder, bees and the pond | 8–14.6 |
-| **All in** | **211.1–321.3** |
-| **With 10% contingency** | **232.2–353.4** |
+| **All in** | **211.2–321.6** |
+| **With 10% contingency** | **232.3–353.8** |
 
 ## What the farm earns (estimates)
 
@@ -52,7 +52,7 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 | A part-time helper at milking time, at ₹5,000–10,000 a month | 0.6–1.2 |
 | **Wages** | **2–3.4** |
 
-After feed, running costs and wages the farm comes to about ₹minus 3.5 to 12 lakh a year; the middle case is about ₹4.3 lakh. At that rate the ₹51.7–88.5 lakh extension pays back in roughly 12–21 years, before any subsidy and not counting the land or the family's own milk, eggs and fruit. Milk sold direct is the biggest line, so where the milk is sold matters more than anything else here.
+After feed, running costs and wages the farm comes to about ₹minus 3.5 to 12 lakh a year; the middle case is about ₹4.3 lakh. At that rate the ₹51.8–88.8 lakh extension pays back in roughly 12–21 years, before any subsidy and not counting the land or the family's own milk, eggs and fruit. Milk sold direct is the biggest line, so where the milk is sold matters more than anything else here.
 
 **Fodder.** The fodder field and beds with the First Home's fodder plot (15,636 sq.ft, about 0.145 ha) grow about 17.4–26.1 tonnes of green fodder a year at 120–180 tonnes a hectare (my planning yield for CO-5 Napier on drip), against about 65.7 tonnes a year that the cows, young stock and goats eat (20 kg a cow a day, 8 kg a calf, 3 kg a goat, with straw and concentrate on top). That is about 26–40%; the rest is bought green fodder, priced in the dairy feed line with the straw and the concentrate. Buying it is the plan (their call, 22 Dec): growing it all would take about 0.4–0.5 ha of Napier against the 0.145 ha it has, so the whole food forest and more. Some is bought or cut cheap in the monsoon and kept as silage for the dry months, and 8 azolla beds add a protein top-up; neither saving is counted.
 
@@ -100,7 +100,8 @@ Open sheds under tiled lean-to roofs at the First Home's rate (₹500–900 per 
 | Compost shed (128 sq.ft × ₹500–900) and three vermicompost beds | 0.8–1.6 | assumed |
 | 3 m³ fixed-dome biogas plant on the dairy's dung, the gas line and a two-burner stove in the dairy store | 0.7–1.2 | assumed |
 | Fences round the paddock and the runs (370 running ft × ₹250–450) | 0.9–1.7 | assumed |
-| **Subtotal** | **18.4–31.1** | |
+| Shade in the yards: 3 neem and 3 mulberry saplings in steel tree guards, 3 banana clumps in the duck run | 0.15–0.3 | assumed |
+| **Subtotal** | **18.5–31.4** | |
 
 ## Animals and their kit
 

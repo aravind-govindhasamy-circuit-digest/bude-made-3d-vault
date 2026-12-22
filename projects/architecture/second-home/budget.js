@@ -26,7 +26,8 @@ export const AREAS = {
   chicken: area(['chicken_house']), chickenRun: area(['chicken_run']), duck: area(['duck_house']),
   compost: P.FURNITURE.filter(f => f.t === 'leanTo' && f.x === 185).reduce((s, f) => s + f.w * f.d, 0),
   fodder: area(['fodder_n', 'fodder_w']), fodderAll: area(['fodder_n', 'fodder_w', 'fodder_plot']), forest: area(['forest_main', 'forest_west']),
-  forestTrees: P.PLANTING.length - F.PLANTING.length,
+  forestTrees: P.PLANTING.slice(F.PLANTING.length).filter(t => !t.shade).length,
+  shadeTrees: P.PLANTING.filter(t => t.shade),
   azolla: area(['azolla_beds']), azollaBeds: P.FURNITURE.filter(f => f.t === 'azollaBed').length,
   rainRoof: area(P.FARM.rainRoofs),
 };
@@ -62,6 +63,7 @@ export const PARTS = [
       [`Compost shed (${sqft(AREAS.compost)} sq.ft × ₹500–900) and three vermicompost beds`, [L(AREAS.compost * 500 / 1e5 + 0.2), L(AREAS.compost * 900 / 1e5 + 0.4)], 'assumed'],
       [`${P.FARM.biogas2.m3} m³ fixed-dome biogas plant on the dairy\'s dung, the gas line and a two-burner stove in the dairy store`, [0.7, 1.2], 'assumed'],
       [`Fences round the paddock and the runs (${sqft(AREAS.farmFence)} running ft × ₹250–450)`, rate(AREAS.farmFence, 250, 450), 'assumed'],
+      [`Shade in the yards: ${AREAS.shadeTrees.filter(t => t.name === 'Neem').length} neem and ${AREAS.shadeTrees.filter(t => t.name === 'Mulberry').length} mulberry saplings in steel tree guards, 3 banana clumps in the duck run`, [0.15, 0.3], 'assumed'],
     ] },
   { part: 'Animals and their kit', kind: P_ANIMALS,
     note: 'The business herd on top of the First Home\'s own cow, goats and hens. Animal prices vary a great deal by breed and market.',

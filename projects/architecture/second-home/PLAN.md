@@ -67,7 +67,8 @@ south-west quarter (question 1).
 
 Distances the checks hold: every new shed and run 60' or more from the house and the play area; the kinaru and both
 borewells 15 m (49') or more from every shed, run and pit; the apiary 50' or more from the animals, the house, the play
-area and the drives, and 30' or more from the road wall; the duck house beside the pond.
+area and the drives, and 30' or more from the road wall; the duck house beside the pond; every new tree clear of the
+sheds' floors and the pits by its root class (section 4).
 
 **Feed, water, manure, labour (my estimates).**
 - **Feed:** the fodder field, the fodder beds and the First Home's fodder plot (about 15,600 sq.ft) grow about 17–26
@@ -108,6 +109,18 @@ area and the drives, and 30' or more from the road wall; the duck house beside t
   goats and poultry. Published yields range from 0.5 to 2 kg a bed a day, so about 4–8 kg a day here, against the usual
   1.5–2 kg a cow a day. It is a top-up, not fodder: it does not close the fodder gap.
 - **Biogas, 3 m³** (above), the gas to a two-burner stove in the dairy store for hot water to wash the cans.
+- **Shade in the yards (added 22 Dec, their idea, to keep the animals cool).** The sheds have roofs, fans and a mister,
+  but the paddock and the runs, where the animals stand through the day, had no shade. The hot-season sun here is near
+  overhead and the worst heat comes from the west in the afternoon; the compound wall is only 4' west of the sheds, so
+  the trees stand inside the yards, toward their west side, and their shadows fall across the yards:
+  - two neem in the cow paddock and one in the goat run: bitter, so the animals mostly leave them alone, and evergreen;
+  - three mulberry in the chicken run: shade, fallen fruit for the hens, leaf for the goats and cows;
+  - three banana clumps along the duck run's west fence (the north-east stays low planting).
+
+  Each tree goes in a steel tree guard until it is out of the animals' reach, and stands 20' (neem) or 10' (mulberry)
+  or more from the sheds' floors and 15' or 10' from the biogas plant and the rain tank, so roots do not lift them
+  (checked). The bananas shade in their first year and the mulberry in two or three; the neem take several years, so the
+  fans and the mister carry the dairy until then.
 
 None of these lowers the running costs in [BUDGET.md](BUDGET.md): what they save is not counted.
 
@@ -117,15 +130,15 @@ None of these lowers the running costs in [BUDGET.md](BUDGET.md): what they save
 | --- | --- |
 | The First Home, as it is (its own BUDGET.md) | 159.4–232.8 |
 | The bigger plot: wall, gates, roads, water (with the roof rain and its tank) | 20.9–34.3 |
-| Livestock buildings (with the 3 m³ biogas plant) | 18.4–31.1 |
+| Livestock buildings (with the 3 m³ biogas plant and the yards' shade trees) | 18.5–31.4 |
 | Animals and their kit (with silage bags) | 4.4–8.5 |
 | Food forest, fodder, bees and the pond (with the azolla beds) | 8–14.6 |
-| **All in, without land** | **211.1–321.3** |
-| **With 10% contingency** | **232.2–353.4** |
+| **All in, without land** | **211.2–321.6** |
+| **With 10% contingency** | **232.3–353.8** |
 
 From year four or five the whole farm may bring in about ₹7.9–18.3 lakh a year (milk is the biggest line, then goats,
 fruit and honey), with running costs of ₹4.3–8 lakh and wages of ₹2–3.4 lakh. That leaves about minus ₹3.5 to plus ₹12
-lakh a year, with a middle case of about ₹4.3 lakh. At the middle case the ₹51.7–88.5 lakh extension pays back in
+lakh a year, with a middle case of about ₹4.3 lakh. At the middle case the ₹51.8–88.8 lakh extension pays back in
 roughly 12–21 years, before any subsidy. Selling the milk direct, not to a collection centre, matters more than anything
 else for that number.
 
@@ -135,7 +148,8 @@ else for that number.
   gate; the roads; every new shed with its roof, manger, decks, coops, fences, troughs and tank; cows, goats, chickens
   and ducks (a new duck model) on the land and the pond (a new farm pond model); the fodder beds; the food forest's
   trees, bananas and palms; the timber line; 40 bee boxes; the biogas plant and compost shed; the rain tank's cover and
-  the first-flush filter drums at the sheds; silage bags in the hay shed; the eight azolla beds.
+  the first-flush filter drums at the sheds; silage bags in the hay shed; the eight azolla beds; the shade trees in the
+  paddock, the goat run and the chicken run, and the bananas in the duck run (the trees drawn full-grown).
 - Not yet: the Services panel shows the First Home's pipes and cables only, not the farm's new pipes and power (the
   gutters, the rain tank's pipes and its overflow to the pond are not drawn either), and the azolla beds' shade net is
   left off so the beds can be seen. The

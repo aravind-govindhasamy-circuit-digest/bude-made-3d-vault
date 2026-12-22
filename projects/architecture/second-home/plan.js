@@ -376,7 +376,7 @@ const FARM2_ROOMS = [
       'Drinking bowls along the manger, two fans and a misting line on the farm controller, a camera'] },
   { id: 'dairy_paddock', name: 'Cow Paddock', local: 'மாட்டுத் தொழுவம்', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[204, -26, 232, 22]], label: [216, -2], labelScale: 0.9,
-    notes: ['28\' × 48\' fenced yard in front of the shed, a water trough, a gate to the animal yard path'] },
+    notes: ['28\' × 48\' fenced yard in front of the shed, a water trough, a gate to the animal yard path', 'Two neem trees for shade, in tree guards'] },
   { id: 'dairy_store', name: 'Dairy Store', local: 'பால் அறை', group: 'Farm', annex: 'dairy', outer: true, floor: 'oxide',
     rects: [[232, 22, 246, 38]], label: [239, 30], labelScale: 0.6,
     notes: ['Feed bins, the chaff cutter, a milk-can rack and a sink for washing the cans; a 2,000 L tank on a stand beside it for the troughs, filled from the rain tank first and the farm borewell second',
@@ -401,21 +401,21 @@ const FARM2_ROOMS = [
       'The roof\'s rain, with the dairy shed\'s, the dairy store\'s and the hay shed\'s, goes by gutters and first-flush filters to a 20,000 L rain tank beside the goat shed; the tank feeds the dairy tank and the troughs, and its overflow runs in a buried pipe to the farm pond'] },
   { id: 'goat_run2', name: 'Goat Run', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[206, 46, 232, 82]], label: [219, 64], labelScale: 0.8,
-    notes: ['26\' × 36\' fenced run with a trough; cut fodder-tree leaf is fed here'] },
+    notes: ['26\' × 36\' fenced run with a trough; cut fodder-tree leaf is fed here', 'A neem tree for shade, in a tree guard'] },
   // poultry west of the yard, well away from the house, the well and the bees
   { id: 'chicken_house', name: 'Country Chicken House', local: 'நாட்டுக் கோழி', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
     rects: [[152, -26, 170, -8]], label: [161, -12], labelScale: 0.55,
     notes: ['50 country chickens: three night coops with nest boxes under an 18\' × 18\' lean-to, automatic coop doors, feeders and nipple drinkers'] },
   { id: 'chicken_run', name: 'Chicken Run', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[120, -26, 152, 14], [152, -8, 170, 14]], label: [136, -6], labelScale: 0.8,
-    notes: ['Fenced run of about 1,700 sq.ft (about 34 sq.ft a bird); let out into the west orchard under watch'] },
+    notes: ['Fenced run of about 1,700 sq.ft (about 34 sq.ft a bird); let out into the west orchard under watch', 'Three mulberry trees for shade; the hens eat the fallen fruit'] },
   // ducks on the farm pond in the north-east (water in Ishanya)
   { id: 'duck_house', name: 'Duck House', local: 'வாத்து', group: 'Farm', outdoor: true, grade: true, floor: 'stone',
     rects: [[192, 216, 206, 230]], label: [199, 223], labelScale: 0.5,
     notes: ['25 egg ducks: a 14\' × 14\' lean-to with straw nests, shut in at night', 'Its roof\'s gutter spills straight into the pond'] },
   { id: 'duck_run', name: 'Duck Run', group: 'Farm', outdoor: true, grade: true, floor: 'pebble',
     rects: [[206, 216, 236, 232]], label: [221, 224], labelScale: 0.5,
-    notes: ['Fenced run from the duck house down to the pond\'s edge'] },
+    notes: ['Fenced run from the duck house down to the pond\'s edge', 'Three banana clumps along its west fence for shade (low planting: the north-east stays low)'] },
   { id: 'farm_pond', name: 'Farm Pond', local: 'பண்ணைக் குட்டை', group: 'Farm', outdoor: true, grade: true, floor: 'lawn',
     rects: [[186, 232, 240, 296]], label: [190, 264], labelRot: 90, labelScale: 0.8,
     notes: ['Lined pond about 46\' × 56\' × 8\' deep on an earth bund, filled by rain and the farm borewell in the north-east corner',
@@ -516,6 +516,20 @@ for (let i = 0; i < 7; i++) {
   FOREST_TREES.push({ name, local, form: 'round', cls: 'L', x: -15.5, y: 143 + i * 24, h: 20, r: 3.5, why: 'timber on the south wall, a long-term asset' });
 }
 PLANTING.push(...FOREST_TREES);
+// shade trees in the animals' yards (the sheds have roofs, fans and a mister; the yards had no shade). The hot-season sun
+// is near overhead and the worst heat comes from the west in the afternoon, so the trees stand in the yards' west parts
+// and their shadows fall across the yards. Neem where cows and goats are (bitter, so mostly left alone; evergreen);
+// mulberry where the hens are (fruit for them, leaf for the goats and cows). Every one behind a steel tree guard until it
+// is out of reach. Clear of the sheds' floors and the pits by its root class (checked).
+const SHADE_TREES = [
+  ['Neem', 'வேம்பு', 'neem', 'L', 212, -18, 15, 7.5, 'shade on the cow paddock\'s west end'],
+  ['Neem', 'வேம்பு', 'neem', 'L', 212, 4, 15, 7.5, 'shade on the cow paddock\'s middle'],
+  ['Neem', 'வேம்பு', 'neem', 'L', 211, 63, 15, 7.5, 'shade in the goat run'],
+  ['Mulberry', 'மல்பெரி', 'round', 'M', 130, -14, 8, 4.5, 'shade in the chicken run; fruit for the hens, leaf for the goats'],
+  ['Mulberry', 'மல்பெரி', 'round', 'M', 142, 6, 8, 4.5, 'shade in the chicken run; fruit for the hens, leaf for the goats'],
+  ['Mulberry', 'மல்பெரி', 'round', 'M', 161, 5, 8, 4.5, 'shade in the chicken run by the chicken house'],
+].map(([name, local, form, cls, x, y, h, r, why]) => ({ name, local, form, cls, x, y, h, r, why, shade: true }));
+PLANTING.push(...SHADE_TREES);
 PALMS.push(...[0, 1, 2, 3, 4, 5, 6].map(i => [-9, 132 + i * 24, 28 + (i % 3), [0.08, -0.06, 0.1][i % 3]]));
 
 // Beams that carry something with no wall under it, on the column grid. level: the floor whose walls or slab sit on the
@@ -870,7 +884,7 @@ const EXTENSION = [
   ...[[242, 47, 180], [241, 55, 20], [242, 68, 200], [241, 77, 10]].map(([x, y, rot]) => yard({ t: 'goat', x, y, rot, lift: -FFL + 3 })),
   ...[[214, 54, 90], [222, 60, 200], [216, 72, 30], [226, 76, 160]].map(([x, y, rot]) => yard({ t: 'goat', x, y, rot })),
   ...[[218, 57, 250], [224, 66, 120], [212, 64, 300]].map(([x, y, rot]) => yard({ t: 'goat', x, y, s: 0.6, rot })),
-  yard({ t: 'trough', x: 208.5, y: 64, len: 4, rot: 90 }),
+  yard({ t: 'trough', x: 208.5, y: 74, len: 4, rot: 90 }),
   ...[50, 70].map(y => yard({ t: 'bowl', x: 245, y, lift: -FFL + 4.2 })),
   vfence(46, 60, 206), vfence(64, 82, 206), hfence(206, 232, 46), hfence(206, 232, 82),
   // country chickens: lean-to over three night coops, feeders, hens in the run, the run's fence
@@ -884,10 +898,11 @@ const EXTENSION = [
   // ducks: lean-to, the run's fence, ducks on the land and on the pond; the farm pond itself
   yard({ t: 'leanTo', x: 199, y: 223, w: 14, d: 14, h: 7.5, drop: 1.2 }),
   hfence(206, 236, 216), vfence(216, 232, 236),
-  ...[[210, 220, 30], [214, 226, 200], [222, 219, 90], [228, 228, 300], [201, 220, 150], [218, 230, 60]].map(([x, y, rot]) => yard({ t: 'duck', x, y, rot })),
+  ...[[210, 222, 30], [214, 226, 200], [224, 223, 90], [228, 228, 300], [201, 220, 150], [218, 230, 60]].map(([x, y, rot]) => yard({ t: 'duck', x, y, rot })),
   yard({ t: 'farmPond', x: 213, y: 264, w: 46, d: 56, depth: 8 }),
   ...[[200, 250, 20], [206, 262, 110], [214, 248, 200], [222, 270, 300], [210, 280, 80], [228, 256, 160], [218, 288, 240]].map(([x, y, rot]) => yard({ t: 'duck', x, y, rot, swim: true })),
   yard({ t: 'trough', x: 210, y: 230, len: 3 }),
+  ...[211, 221, 231].map((x, i) => yard({ t: 'banana', x, y: 218.4, h: 9, rot: i * 80 })),   // shade in the duck run
   // the farm borewell in the north-east corner, its cover
   yard({ t: 'cover', x: 243, y: 297, w: 2, d: 2, pipe: true }),
   // fodder beds on drip
