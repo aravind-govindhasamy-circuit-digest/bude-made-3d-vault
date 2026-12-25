@@ -65,6 +65,8 @@ export const THEME = {
     wallSide: 0xf6f3ea, ceiling: 0xf6f3ea, door: BLUE, plinth: BLUE, stepTop: 0x3a3836,   // black granite treads on the outside steps
     woodDark: 0x5b3a1f, woodMid: 0x8a5a2b, woodLight: 0xc49a6c, cabinet: 0xf3efe6, brass: 0xc9a14a, brassIn: 0xc9a14a,
     leaf: 0x4e7d3c, palmLeaf: 0x6a9a48, trunk: 0x6b4c31, pot: 0xa5532e, soil: 0x6b4a32, tile: 0xb4552f,
+    fabricDark: 0x4c6274, fabric: 0xb08c62, linenGrey: 0xe2d6c1, rug: 0xd3c0a2, rugBorder: 0x8e5a3c, stepSide: 0xc4b59c,   // indigo-grey sofas, tan chairs, cream covers and curtains, a jute rug, lime-plaster thinnais
+    play: 0xd98a35, bloomRed: 0xc4323a,   // the children's play area; pomegranate flowers
     sheet: 0xa8502f,   // the veranda and kitchen-yard roofs in terracotta tile-profile sheets, so they read as Kerala tiles
   },
   floors: { oxide: 0xb5453a, oxideLight: 0xf1e6cf, wet: 0xe4effc, tile: 0xf3efe6, stone: 0xfff1dc, paver: 0xf5c79a, roof: 0xf0a58a, pebble: 0xe8dcc4, lawn: 0x9fd47a, wood: 0xc8935a, deck: 0xb07a4f },
@@ -75,7 +77,7 @@ export const THEME = {
 // house, moved out, now in its own closed stair hall with a steel main gate off the portico. Made for an older person: 21 risers of 6¼" and treads of 12" a floor, in three short straight
 // flights (7, 4 and 7 steps) with a flat landing at each turn, no winders, 3'-6" wide, handrails on both sides. Each floor's
 // arrival is a 3'-9" wide flat landing along the whole portico wall, so the walk to the next flight up is as wide as the flights.
-export const STAIR = { rooms: ['stairs', 'stair_upper'], riser: 11 / 21, treads: 7, tread: 1 };
+export const STAIR = { rooms: ['stairs', 'stair_upper'], riser: 11 / 21, treads: 7, tread: 1, bars: true };   // bars: stainless steel railings with upright bars, no glass
 // The stair's outline: the block [x0, y0, x1, y1] inside the stair hall's walls, from the kitchen wall's face (x0, y0) to
 // the hall's portico wall (x1) and its front wall (y1); the front lane from ya to y1, the lane on the kitchen wall from y0 to yc, the landings and
 // the middle flight between x0 and xl, the middle flight from ya down to ya2.
@@ -864,6 +866,30 @@ export const FURNITURE = [
   ...OUTSIDE,
 ];
 
+// ══ Finishing touches (NEXT-CHANGES Round 16) ══
+// Suggested on Dec 17, added on Dec 25. Kept apart from FURNITURE so the Second Home, which copies the First Home's fit-out
+// piece by piece, stays as it is until its owner wants them there too. The viewer draws them like any other fitting.
+export const TOUCHES = [
+  // dressing tables: Bedroom 1 on the lobby wall between the bed and the door, its stool tucked under; Bedroom 2 a slim
+  // 10" one with a mirror on the dressing bay's end wall, clear of the door and the wardrobe (the walk-in upstairs has its own)
+  L0({ t: 'dressingTable', x: 5.6, y: 11.05, w: 3, d: 1.4, rot: 180 }),
+  L0({ t: 'dressingTable', x: 23.75, y: 15.33, w: 2.6, d: 0.83, stool: false, rot: 180 }),
+  // a louvred shoe cabinet on the portico's south wall, between the small thinnai and the stair hall's gate (not by the pooja wall)
+  L0({ t: 'shoeCabinet', x: 12.95, y: 42.95, w: 3, d: 1.1, louvred: true, rot: 90 }),
+  // a kolam inlaid flush in the portico floor, in line with the main door
+  L0({ t: 'kolam', x: 16.5, y: 44.9, r: 1.75 }),
+  // a brass uruli with flowers in the sit-out's north corner, clear of the walk to the door
+  L0({ t: 'uruli', x: 26.1, y: 40.1 }),
+  // a lamp niche (maadam) in the front wall beside the main door, over the small thinnai
+  L0({ t: 'lampNiche', x: 13.25, y: 37.375 }),
+  // the tulsi madam on the forecourt, straight out from the main door, in the morning sun
+  yard({ t: 'tulsi', x: 16.5, y: 59.5 }),
+  // four hooks for an oonjal, cast into the living room's slab by the north window, behind the sofa (the swing itself is not drawn)
+  L0({ t: 'oonjalHooks', x: 25.6, y: 28.6, w: 4.6, d: 1.4, rot: 90 }),
+];
+// The pooja's doors: teak panels with rows of small brass bells in place of the plain flush pair (same opening, see DOORS)
+export const BELL_DOORS = [{ level: 0, x: 26, y: 32.5 }];
+
 // =============================================================================
 // DERIVED GEOMETRY (per level)
 // =============================================================================
@@ -1171,7 +1197,9 @@ export const SITE = (() => {
     // the balcony's slab roofs the sit-out and the portico
     dims: [[-3.375, -6, 28.375, -6, 31.75, 5.6], [33, -0.375, 33, 37.375, 37.75, 3.1]],   // [ax, ay, bx, by, length, extension]
     north: [44, 20],
-    frame: { whole: [-12, -14, 36, 53], plan: [-16, -16, 44, 55] },     // camera framing: street view, plan views
+    // camera framing: street view, plan views; the street view stands over the drive, north of east, so no tree hides the entrance
+    frame: { whole: [-12, -14, 36, 53], plan: [-16, -16, 44, 55], street: { dir: [0.5, 0.2, 1] } },
+    walk: { from: [44.5, 95], to: [16, 46] },   // the walk starts on the drive just inside the gate, looking at the front door
     lamps: ['living', 'dining', 'kitchen', 'master_bed', 'bed2', 'sitout', 'veranda', 'pooja', 'master_suite', 'study', 'lounge', 'balcony'],
   };
 })();
@@ -1182,6 +1210,9 @@ export const SIM = false;                       // no simulations for this plan
 // parapet is a 1'-6" kerb with a 2'-6" glass railing on it (4' in all).
 export const FACADE = { coping: true, wall: { stone: 2, gateSlats: true } };
 export const GLASS_RAIL = [{ level: 1, axis: 'h', c: 49, a: 12, b: 28, kerb: 1.5, glass: 2.5 }];
+// The outdoor look of the street, back and walk views: sky, country ground, the road along the east wall (its place and width
+// are my assumption, for scenery only), morning sun on the front from the south-east, rooms a little brighter when you walk in.
+export const LOOK = { sky: { top: '#5f9fd6', horizon: '#e3edf2' }, land: 0xa9b877, road: [118, 140], sun: [-55, 85, 80], indoor: 1.2, leafy: true, trees: 110 };
 export const FITOUT = { insectMesh: true, windowGrills: true, grillGap: 1 / 3, windowFrame: 'upvc', windowFinish: 'wood', flushDoors: true };   // uPVC frames in a wood-grain finish   // grills and mesh on every window; uPVC frames; flush doors inside, a teak main door
 export const SERVICES = true;                   // the viewer loads ./services.js and shows the Services panel
 // Rain-water outlets on the terrace [x, y]: two on the west parapet, two on the north; down to the recharge pit. The

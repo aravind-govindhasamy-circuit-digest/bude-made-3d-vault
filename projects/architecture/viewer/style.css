@@ -446,8 +446,25 @@ body.night .hint { color: #ddd; background: rgba(0, 0, 0, .55); }
 .loading.failed { pointer-events: auto; color: #a01818; }
 .loading.failed::before { display: none; }
 /* walk mode: the scene and the key hint, nothing else */
-body.walking > :not(#stage, #hint) { display: none !important; }
+body.walking > :not(#stage, #hint, #touchwalk) { display: none !important; }
 body.walking .hint { color: #fff; background: rgba(0, 0, 0, .55); padding: 6px 12px; border-radius: 6px; }
+.touchwalk { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.tw-stick {
+  position: absolute;
+  left: 26px;
+  top: calc(100% - 160px - env(safe-area-inset-bottom, 0px));
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .75);
+  background: rgba(0, 0, 0, .22);
+  opacity: .7;
+}
+.tw-stick.live { opacity: 1; }
+.tw-stick i { position: absolute; left: 32px; top: 32px; width: 52px; height: 52px; border-radius: 50%; background: rgba(255, 255, 255, .85); }
+.tw-btns { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 10px; display: flex; gap: 8px; }
+.tw-btns .btn { pointer-events: auto; min-height: 40px; }
+.tw-btns .btn.on { background: var(--ink); color: #fff; }
 body.night .btn.ink { background: #fff; color: var(--ink); border-color: #fff; }
 .tooltip {
   position: fixed;
@@ -520,7 +537,8 @@ dialog::backdrop { background: rgba(0, 0, 0, .55); }
   .side.right .schedule h2, .side.right .inspector .insp-head { padding-left: 0; }
   .viewbar { max-width: calc(100vw - 2 * var(--gap)); overflow-x: auto; }
   .viewbar button { padding: 8px 10px; }
-  .hint { display: none; }
+  body:not(.walking) .hint { display: none; }
+  body.walking .hint { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: auto; right: 10px; transform: none; font-size: 11px; }
   .scalebar { left: var(--gap); bottom: 70px; }
   .compass { bottom: 70px; }
 }

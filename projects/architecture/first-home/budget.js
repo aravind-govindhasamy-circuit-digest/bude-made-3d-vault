@@ -219,7 +219,22 @@ export const FITOUT = tot(PARTS.filter(p => p.kind === P_FIT));
 export const FARM = tot(PARTS.filter(p => p.kind === P_FARM));
 export const OUTBUILDINGS = tot(PARTS.filter(p => p.kind === P_OUT));
 export const SITE = tot(PARTS.filter(p => p.kind === P_SITE));
-export const ALL = tot(PARTS);
+export const ALL = tot(PARTS);                               // without the finishing touches: the Second Home's budget starts from this
+// The finishing touches (plan.js TOUCHES and BELL_DOORS), kept as their own part because the Second Home does not have them.
+export const TOUCHES = { part: 'Finishing touches', kind: 'touches',
+  note: 'NEXT-CHANGES Round 16: suggested on Dec 17, added on Dec 25. My estimates, supplied and fixed.',
+  lines: [
+    ['Two dressing tables with mirrors: a 3\' one with a stool in Bedroom 1, a slim 10" deep one in Bedroom 2\'s dressing bay (the walk-in upstairs already has its console and mirror)', [0.15, 0.35], 'assumed'],
+    ['Louvred shoe cabinet for outdoors on the portico, 3\' wide on a granite kerb', [0.08, 0.18], 'assumed'],
+    ['Kolam inlaid flush in the portico floor, 3\'-6" across, in line with the main door', [0.1, 0.25], 'assumed'],
+    ['Tulsi madam on the forecourt: a plastered masonry pedestal with a lamp shelf', [0.12, 0.3], 'assumed'],
+    ['Four stainless oonjal hooks cast into the living room slab, with extra steel round them (an engineer sizes it; the swing is not included)', [0.03, 0.08], 'assumed'],
+    ['Lamp niche beside the main door: a 4" recess in the 9" wall, an arched plaster frame, a brass lamp', [0.04, 0.1], 'assumed'],
+    ['Teak panel doors with brass bells at the pooja, over the flush pair in the house rate', [0.15, 0.4], 'assumed'],
+    ['Brass uruli for the sit-out', [0.05, 0.15], 'assumed'],
+  ] };
+TOUCHES.total = [sum(TOUCHES.lines, 0), sum(TOUCHES.lines, 1)];
+export const ALL_IN = [L(ALL[0] + TOUCHES.total[0]), L(ALL[1] + TOUCHES.total[1])];
 const plus10 = ([a, b]) => [L(a * 1.1), L(b * 1.1)];
 const f = ([a, b]) => `${a}–${b}`;
 
@@ -254,9 +269,10 @@ export function budgetMarkdown() {
     `- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹${f(FARM)} lakh.`,
     `- **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹${f(OUTBUILDINGS)} lakh.`,
     `- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹${f(SITE)} lakh.`,
-    `- **All of it:** ₹${f(ALL)} lakh, or ₹${f(plus10(ALL))} lakh with a 10% contingency.`, '',
-    '| Part | ₹ lakh |', '| --- | --- |', ...PARTS.map(p => `| ${p.part} | ${f(p.total)} |`),
-    `| **All in** | **${f(ALL)}** |`, `| **With 10% contingency** | **${f(plus10(ALL))}** |`, '',
+    `- **Finishing touches (dressing tables, shoe cabinet, kolam, tulsi madam, lamp niche, pooja doors, uruli, oonjal hooks):** ₹${f(TOUCHES.total)} lakh.`,
+    `- **All of it:** ₹${f(ALL_IN)} lakh, or ₹${f(plus10(ALL_IN))} lakh with a 10% contingency.`, '',
+    '| Part | ₹ lakh |', '| --- | --- |', ...[...PARTS, TOUCHES].map(p => `| ${p.part} | ${f(p.total)} |`),
+    `| **All in** | **${f(ALL_IN)}** |`, `| **With 10% contingency** | **${f(plus10(ALL_IN))}** |`, '',
     '## What the farm earns (estimates)', '',
     '₹ lakh a year, once everything is running (the second year on). Not sourced: my planning figures.', '',
     '| Line | ₹ lakh a year |', '| --- | --- |', ...INCOME.map(([t, v]) => `| ${t} | ${f(v)} |`), `| **Gross** | **${f(gross)}** |`, '',
@@ -265,7 +281,7 @@ export function budgetMarkdown() {
     `Before the caretaker's wage the farm comes to about ₹${sign(NET.beforeWage[0])} to ${sign(NET.beforeWage[1])} lakh a year; after it, about ₹${sign(NET.afterWage[0])} to ${sign(NET.afterWage[1])} lakh, a small loss. The family's own milk (about 1.5–2 L a day while the cow is in milk), eggs, vegetables, fruit and some cooking gas are worth about ₹0.6–0.8 lakh a year at shop prices, so the farm roughly pays for itself in food. It will not pay back the ₹${f(FARM)} lakh it costs to set up. With fewer animals the plot grows about half of their green fodder, against a tenth before.`, '',
     '## Rates and sources', '', '| Rate | Figure used | Source |', '| --- | --- | --- |', ...RATES.map(r => `| ${r.join(' | ')} |`), '',
   ];
-  for (const p of PARTS) out.push(`## ${p.part}`, '', p.note, '', '| Item | ₹ lakh | Rate |', '| --- | --- | --- |',
+  for (const p of [...PARTS, TOUCHES]) out.push(`## ${p.part}`, '', p.note, '', '| Item | ₹ lakh | Rate |', '| --- | --- | --- |',
     ...p.lines.map(([t, v, s]) => `| ${t} | ${f(v)} | ${s} |`), `| **Subtotal** | **${f(p.total)}** | |`, '');
   out.push('## Left out', '', '- Land, loan interest, the TNEB connection deposit and price rises during the build.',
     '- Premium brands, designer lighting, a home theatre, a lift.',

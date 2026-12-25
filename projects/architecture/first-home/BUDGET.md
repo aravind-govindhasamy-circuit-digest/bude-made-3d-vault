@@ -11,7 +11,8 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹11.4–18.6 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹16.9–27.3 lakh.
-- **All of it:** ₹159.4–232.8 lakh, or ₹175.3–256.1 lakh with a 10% contingency.
+- **Finishing touches (dressing tables, shoe cabinet, kolam, tulsi madam, lamp niche, pooja doors, uruli, oonjal hooks):** ₹0.7–1.8 lakh.
+- **All of it:** ₹160.1–234.6 lakh, or ₹176.1–258.1 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
@@ -24,8 +25,9 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| **All in** | **159.4–232.8** |
-| **With 10% contingency** | **175.3–256.1** |
+| Finishing touches | 0.7–1.8 |
+| **All in** | **160.1–234.6** |
+| **With 10% contingency** | **176.1–258.1** |
 
 ## What the farm earns (estimates)
 
@@ -270,6 +272,22 @@ Plan approval, structural design, soil test, a quantity estimate (BOQ) and site 
 | Plan approval, structural design for G+1, soil test, BOQ, supervision | 1.2–2.4 | assumed |
 | Outbuildings' approvals, the shop's licence, the borewell permission | 0.3–0.6 | assumed |
 | **Subtotal** | **1.5–3** | |
+
+## Finishing touches
+
+NEXT-CHANGES Round 16: suggested on Dec 17, added on Dec 25. My estimates, supplied and fixed.
+
+| Item | ₹ lakh | Rate |
+| --- | --- | --- |
+| Two dressing tables with mirrors: a 3' one with a stool in Bedroom 1, a slim 10" deep one in Bedroom 2's dressing bay (the walk-in upstairs already has its console and mirror) | 0.15–0.35 | assumed |
+| Louvred shoe cabinet for outdoors on the portico, 3' wide on a granite kerb | 0.08–0.18 | assumed |
+| Kolam inlaid flush in the portico floor, 3'-6" across, in line with the main door | 0.1–0.25 | assumed |
+| Tulsi madam on the forecourt: a plastered masonry pedestal with a lamp shelf | 0.12–0.3 | assumed |
+| Four stainless oonjal hooks cast into the living room slab, with extra steel round them (an engineer sizes it; the swing is not included) | 0.03–0.08 | assumed |
+| Lamp niche beside the main door: a 4" recess in the 9" wall, an arched plaster frame, a brass lamp | 0.04–0.1 | assumed |
+| Teak panel doors with brass bells at the pooja, over the flush pair in the house rate | 0.15–0.4 | assumed |
+| Brass uruli for the sit-out | 0.05–0.15 | assumed |
+| **Subtotal** | **0.7–1.8** | |
 
 ## Left out
 

@@ -1,5 +1,35 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 16: a proper look at it, fixes and finishing touches (Dec 25, built)
+
+Their words: "Improve the first home". Every room, both fronts, the farm and the walk were drawn from the real page with a
+graphics engine and looked at, for the first time. No round before this had been seen, only calculated.
+
+**What was wrong, fixed (viewer):**
+- **The blue band:** Round 14 says white inside, blue outside. The drawing did the opposite on one side: the north rooms had it inside, and the east, south and west faces had none outside. It is now on the outside of the ground floor all round, never inside, and the upper floors are plain white.
+- **Flicker:** blue and white stripes along the top of the living room's front wall and the sit-out, where a beam and a wall shared one face.
+- **Ceilings:** the service room, the gate building and the feed store had a dark blue ceiling.
+- **Outside the wall** there was only white. The street, back and walk views now have a sky, country ground, a road along the east wall, leafy trees and palms, and morning sun on the front. The road's place and width are assumed, for scenery only. The plan views keep their paper look.
+- **The street view** had a tree standing in front of the entrance. It now looks from over the drive, and the walk starts just inside the gate.
+- **Walk on a phone:** the button was hidden there. Now the left thumb walks, the right thumb looks round, with buttons for run, first person and exit. An upright phone starts in first person.
+- **Colours:** sofas, chairs, covers, rugs and the play area were all grey. Indigo-grey, tan, cream and orange now.
+- **Small ones:** the Athangudi tiles on the thinnais were stretched, mirrors were black, and the sit-out's floor read "undefined" in the room panel.
+
+**Added** (suggested on Dec 17; `TOUCHES` in plan.js, the checks keep them clear of walls, doorways and door swings):
+- **Dressing tables:** a 3' one with a stool in Bedroom 1, a slim 10" one with a mirror in Bedroom 2's dressing bay. The walk-in upstairs already has its own.
+- **At the entrance:** a louvred shoe cabinet on the portico's south wall (away from the pooja wall), a kolam inlaid flush in the floor in line with the main door, a lamp niche beside the door, a brass uruli in the sit-out's north corner.
+- **Tulsi madam** on the forecourt, straight out from the main door, clear of the buried pipes.
+- **Pooja doors:** teak panels with small brass bells.
+- **Oonjal hooks:** four in the living room ceiling by the north window, behind the sofa. That spot suits a gentle sway, not a full swing. They must go in before the slab is cast, and an engineer checks the load.
+
+**Cost (my estimates):** ₹0.7–1.8 lakh. All in ₹160.1–234.6 lakh (₹176.1–258.1 lakh with 10%), was ₹159.4–232.8 lakh.
+
+**The Second Home** uses the same viewer, so the band, flicker, ceiling, tile and phone-walk fixes show there too. It has none of the finishing touches, the colours or the sky, and its files and budget are unchanged.
+
+**The steps' grilles** ("stainless steel grils not glass", Dec 17): the plan always had steel rails, but the drawing showed them as see-through sheets that look like glass. They are now drawn as stainless steel: a round handrail and upright bars at 4". The stair's concrete posts are white, not blue. The tall front window stays glass, as asked the same day.
+
+Not checked: the page in a real browser, a real phone's touch and speed. The drawings came from the page's own code and Three.js, not from Chrome.
+
 ## Round 15: the front moved 3' east (Dec 17, built)
 
 Their words: "Move the front 3'".

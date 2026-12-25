@@ -34,6 +34,9 @@ and `npm test` no longer runs its check or rebuilds it.
   portico; box frames and Kerala clay-tile sunshades on the side and back windows, wood-grain window frames, terracotta
   tile-look sheets on the veranda roof; a clay-tile pavilion on the family terrace; copings with warm LED lines; a stone
   street wall, stone gate pillars with lamps and a slatted gate. See NEXT-CHANGES Round 9.
+- **Finishing touches (Dec 25):** two dressing tables, a louvred shoe cabinet, an inlaid kolam, a lamp niche and an uruli at
+  the entrance, a tulsi madam on the forecourt, teak pooja doors with brass bells, hooks for an oonjal in the living room's slab
+  (`TOUCHES` in plan.js, NEXT-CHANGES Round 16). A blue band runs round the outside of the ground floor only.
 - **Front:** in front of the kitchen the closed stair hall (15' × 12' on wall centre-lines); beside it, in front of the living, a sit-out with a
   thinnai each side of the main door and the portico (16' × 7', out to the north corner) in front of that, under the
   balcony. The stair hall and the portico share one plinth and one front line, so there is no open gap at the front. Outside the portico three steps across its full 16' width down to the forecourt (6" risers, 15" black granite treads, a steel

@@ -458,16 +458,46 @@ fresh('./SERVICES.md', S.servicesMarkdown());
   assert.ok(F.some(f => f.t === 'doorSurround') && of('thinnai').every(f => f.top === 'athangudi') && of('acScreen').length === of('acOutdoor').length, 'the door surround, the thinnai tops or an AC screen is missing');
 }
 
+// 8b. Finishing touches (Round 16): all there, each on its own floor space, clear of walls, doorways, door swings and the
+// other fittings; the tulsi madam's footing clear of every buried pipe and pit; the Second Home's fit-out list left alone.
+{
+  const T = P.TOUCHES, size = { dressingTable: f => [f.w, f.d], shoeCabinet: f => [f.w, f.d], uruli: () => [3.2, 3.2], tulsi: () => [2.4, 2.4] };
+  for (const [t, n] of [['dressingTable', 2], ['shoeCabinet', 1], ['kolam', 1], ['uruli', 1], ['lampNiche', 1], ['tulsi', 1], ['oonjalHooks', 1]])
+    assert.equal(T.filter(f => f.t === t).length, n, `finishing touch missing: ${t}`);
+  assert.ok(T.every(f => !P.FURNITURE.includes(f)), 'a finishing touch is in FURNITURE, which the Second Home copies');
+  const foot = (f, [w, d]) => { const [a, b] = (f.rot ?? 0) % 180 ? [d, w] : [w, d]; return [f.x - a / 2, f.y - b / 2, f.x + a / 2, f.y + b / 2]; };
+  const hit = ([a, b, c, d], [e, g, h, i]) => Math.min(c, h) - Math.max(a, e) > 0.01 && Math.min(d, i) - Math.max(b, g) > 0.01;
+  const others = { bed: f => [f.w + 4.2, f.l], wardrobe: f => [f.len, f.d ?? 2], thinnai: f => [f.w, f.d], laundryBasket: () => [1.4, 1.4], floorLamp: () => [1.2, 1.2] };
+  for (const f of T.filter(f => size[f.t])) {
+    const q = foot(f, size[f.t](f)), lv = f.level;
+    for (const w of P.wallRuns(lv)) assert.ok(!hit(q, w.axis === 'h' ? [w.a, w.c - w.t / 2, w.b, w.c + w.t / 2] : [w.c - w.t / 2, w.a, w.c + w.t / 2, w.b]), `${f.t} at (${f.x}, ${f.y}) stands in a wall`);
+    for (const d of P.DOORS.filter(d => d.level === lv)) {
+      const o = P.openingSpan(d), H = o.axis === 'h', side = o.iv.plus === d.into ? 1 : -1, leaf = d.type === 'arch' ? 0 : d.type === 'double' ? d.w / 2 : d.w;
+      const way = H ? [o.s, o.c - 1.5, o.e, o.c + 1.5] : [o.c - 1.5, o.s, o.c + 1.5, o.e];                 // 1'-6" clear on both sides of a doorway
+      assert.ok(!hit(q, way), `${f.t} at (${f.x}, ${f.y}) stands in front of the door at (${d.x}, ${d.y})`);
+      const at = (d.hinge ?? 'a') === 'a' ? o.s : o.e, far = o.c + side * (o.iv.t / 2 + leaf), open = H ? [at - 0.15, Math.min(o.c, far), at + 0.15, Math.max(o.c, far)] : [Math.min(o.c, far), at - 0.15, Math.max(o.c, far), at + 0.15];
+      if (leaf) assert.ok(!hit(q, open), `${f.t} at (${f.x}, ${f.y}) is hit by the open door at (${d.x}, ${d.y})`);
+    }
+    for (const o of P.FURNITURE.filter(o => (o.level ?? 0) === lv && others[o.t])) assert.ok(!hit(q, foot(o, others[o.t](o))), `${f.t} at (${f.x}, ${f.y}) overlaps the ${o.t} at (${o.x}, ${o.y})`);
+  }
+  const tl = T.find(f => f.t === 'tulsi'), door = P.DOORS.find(d => d.name === 'Main door');
+  assert.equal(tl.x, door.x, 'the tulsi madam is not in line with the main door');
+  for (const sg of buried) assert.ok(segGap(tl.x, tl.y, sg.a, sg.b) >= 1.7, `the tulsi madam stands on ${sg.label}`);
+  assert.ok(P.BELL_DOORS.every(b => P.DOORS.some(d => d.level === b.level && d.x === b.x && d.y === b.y && d.into === 'pooja')), 'the bell doors are not the pooja\'s');
+}
+
 // 9. Budget: parts add up, BUDGET.md current.
 const add = ls => ls.reduce((t, x) => [t[0] + x[0], t[1] + x[1]], [0, 0]).map(v => Math.round(v * 10) / 10);
 for (const p of B.PARTS) assert.deepEqual(add(p.lines.map(l => l[1])), p.total, `${p.part} subtotal`);
 for (const [k, v] of [['house', B.HOUSE], ['fitout', B.FITOUT], ['farm', B.FARM], ['outbuildings', B.OUTBUILDINGS], ['site', B.SITE]])
   assert.deepEqual(add(B.PARTS.filter(p => p.kind === k).map(p => p.total)), v, `${k} total`);
 assert.deepEqual(add(B.PARTS.map(p => p.total)), B.ALL, 'all-in total');
+assert.deepEqual(add(B.TOUCHES.lines.map(l => l[1])), B.TOUCHES.total, 'finishing touches subtotal');
+assert.deepEqual(add([B.ALL, B.TOUCHES.total]), B.ALL_IN, 'total with the finishing touches');
 fresh('./BUDGET.md', B.budgetMarkdown());
 
 // Schedule
 console.log('First Home: rooms (clear size, m²)');
 for (const r of house.filter(r => !r.outdoor)) { const { w, d } = P.roomSize(r); console.log(`  ${r.name.padEnd(16)} ${P.ftIn(w)} × ${P.ftIn(d)}  ${m2(r).toFixed(1)} m²`); }
-console.log(`  built-up ${B.AREAS.ground} sq.ft ground + ${B.AREAS.first} sq.ft first floor + ${B.AREAS.roof} sq.ft stair room and service room; budget ₹${B.HOUSE.join('–')} lakh (house), ₹${B.ALL.join('–')} lakh all in with the farm`);
+console.log(`  built-up ${B.AREAS.ground} sq.ft ground + ${B.AREAS.first} sq.ft first floor + ${B.AREAS.roof} sq.ft stair room and service room; budget ₹${B.HOUSE.join('–')} lakh (house), ₹${B.ALL_IN.join('–')} lakh all in with the farm`);
 console.log('First Home: all checks pass');

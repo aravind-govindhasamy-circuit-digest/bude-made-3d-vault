@@ -118,7 +118,7 @@
   <div class="actions" id="actions">
     <button class="btn mobile-only" id="btn-layers">Layers</button>
     <button class="btn mobile-only" id="btn-rooms">Rooms</button>
-    <button class="btn" id="btn-walk" title="Walk through as a 5'6&quot; person: a gamepad (left stick walk, right stick look, A to run, Y first person, Start to stop) or W A S D, mouse, Shift, V, Esc">Walk</button>
+    <button class="btn" id="btn-walk" title="Walk through as a 5'6&quot; person: a gamepad (left stick walk, right stick look, A to run, Y first person, Start to stop) or W A S D, mouse, Shift, V, Esc; on a phone, left thumb walks and right thumb looks">Walk</button>
     <button class="btn" id="btn-glb" title="Download the house as a 3D model (.glb) for Blender, Windows 3D Viewer or a phone's AR viewer">3D model</button>
     <button class="btn" id="btn-stl" title="Download STL files at 1:100, one per floor, for a 3D printer">3D print</button>
     <button class="btn ink" id="btn-shot" title="Download a high-resolution PNG of the current view">Save PNG</button>
@@ -239,6 +239,14 @@
   <div class="compass" title="North arrow — the main door faces east"><div class="rose" id="rose"><i></i><b>N</b></div></div>
   <div class="scalebar" id="scalebar" hidden><div class="bar"></div><span></span></div>
   <p class="hint" id="hint"></p>
+  <div class="touchwalk" id="touchwalk" hidden>
+    <div class="tw-stick" id="tw-stick"><i></i></div>
+    <div class="tw-btns">
+      <button class="btn" id="tw-run">Run</button>
+      <button class="btn" id="tw-view">First person</button>
+      <button class="btn ink" id="tw-exit">Exit walk</button>
+    </div>
+  </div>
   <div class="tooltip" id="tooltip" hidden></div>
 
   <script>
