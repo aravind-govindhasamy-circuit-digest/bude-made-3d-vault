@@ -37,6 +37,8 @@ and `npm test` no longer runs its check or rebuilds it.
 - **Finishing touches (Dec 25):** two dressing tables, a louvred shoe cabinet, an inlaid kolam, a lamp niche and an uruli at
   the entrance, a tulsi madam on the forecourt, teak pooja doors with brass bells, hooks for an oonjal in the living room's slab
   (`TOUCHES` in plan.js, NEXT-CHANGES Round 16). A blue band runs round the outside of the ground floor only.
+- **Kitchen (Dec 25):** leaf-green base units, cream wall units, brass pulls and glazed Athangudi-pattern wall tiles (`FITTED` and
+  `SPLASH` in plan.js, NEXT-CHANGES Round 17).
 - **Front:** in front of the kitchen the closed stair hall (15' × 12' on wall centre-lines); beside it, in front of the living, a sit-out with a
   thinnai each side of the main door and the portico (16' × 7', out to the north corner) in front of that, under the
   balcony. The stair hall and the portico share one plinth and one front line, so there is no open gap at the front. Outside the portico three steps across its full 16' width down to the forecourt (6" risers, 15" black granite treads, a steel
@@ -120,9 +122,7 @@ every day. The 1 m³ biogas plant runs on the cow's dung and the kitchen waste a
 
 ## Budget and income
 
-All in about ₹137.6–194.8 lakh (₹151.4–214.3 lakh with a 10% contingency): the G+1 house with its stair hall, elder-care bath, lofts, UPS room, family terrace, rain tank, lightning protection, services, solar
-and approvals ₹86.8–116.6 lakh, fitting it out ₹16.2–25.9 lakh, the farm with its automation ₹8.5–13.2 lakh, the gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel ₹10.2–13.6 lakh, the site (with the car
-and bike shed and the 7' wall) ₹15.9–25.5 lakh. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
+All in about ₹160.6–235.7 lakh (₹176.7–259.3 lakh with a 10% contingency), part by part in BUDGET.md. The farm earns an estimated ₹0.8–1.4 lakh a year gross; after feed, the vet and a part-time live-in caretaker
 it runs at a small loss (₹0.1–1.3 lakh a year), about what the family's own milk, eggs and vegetables are worth.
 Every line is in [BUDGET.md](BUDGET.md), and every animal and income figure is an estimate to check locally.
 

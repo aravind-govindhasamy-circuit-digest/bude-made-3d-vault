@@ -110,6 +110,19 @@ const FINISH = {
     }
   } },
 };
+// Glazed 6" kitchen wall tiles in an Athangudi pattern: leaf-green petals and a brick-red bud on cream, four tiles to a flower.
+FINISH.kitchenTile = { ft: 1, draw: (g, w) => {
+  const t = w / 2;
+  g.fillStyle = '#f7f1e2'; g.fillRect(0, 0, w, w);
+  const petal = (x, y, a, r, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x + Math.cos(a) * r, y + Math.sin(a) * r, r, r * 0.36, a, 0, 7); g.fill(); };
+  for (let k = 0; k < 4; k++) petal(t, t, Math.PI / 4 + k * Math.PI / 2, t * 0.42, '#7f9e88');
+  for (const [x, y] of [[0, 0], [w, 0], [0, w], [w, w]]) {
+    for (let k = 0; k < 4; k++) petal(x, y, k * Math.PI / 2, t * 0.3, '#e0c48d');
+    g.fillStyle = '#bd6b4e'; g.beginPath(); g.arc(x, y, t * 0.17, 0, 7); g.fill();
+  }
+  g.fillStyle = '#bd6b4e'; g.beginPath(); g.arc(t, t, t * 0.15, 0, 7); g.fill();
+  g.fillStyle = '#ddd3bd'; for (const q of [0, t]) { g.fillRect(q, 0, 2, w); g.fillRect(0, q, w, 2); }
+} };
 const finishTex = {};
 function finish(key) {
   if (!finishTex[key]) { const f = FINISH[key]; finishTex[key] = canvasTexture(f.size || 256, f.size || 256, f.draw); }
@@ -424,6 +437,19 @@ const tiledBox = (w, h, d, ft) => cached(`t${w}|${h}|${d}|${ft}`, () => {
   [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]].forEach(([a, b], f) => { for (let i = f * 4; i < f * 4 + 4; i++) uv.setXY(i, uv.getX(i) * a / ft, uv.getY(i) * b / ft); });
   return g;
 });
+// One panel of wall tiles as a unit box, its pattern running on from the wall's own origin, so panels round a window line up.
+const tilePanel = (x0, x1, y0, y1, ft) => cached(`tp${x0}|${x1}|${y0}|${y1}|${ft}`, () => {
+  const g = BOX6.clone(), uv = g.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setXY(i, (x0 + uv.getX(i) * (x1 - x0)) / ft, (y0 + uv.getY(i) * (y1 - y0)) / ft);
+  return g;
+});
+// A framed (shaker) cabinet door in colour `c`: the raised frame is drawn, so a door is one mesh.
+const doorMat = c => cached(`door${c}`, () => std(c, 0.5, 0, { map: canvasTexture(128, 256, (g, w, h) => {
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#ececec'; g.fillRect(22, 24, w - 44, h - 48);
+  g.fillStyle = '#b9b9b9'; g.fillRect(22, 24, w - 44, 4); g.fillRect(22, 24, 3, h - 48);
+  g.strokeStyle = '#a9a9a9'; g.lineWidth = 3; g.strokeRect(0, 0, w, h);
+}, false) }));
 const UNIT_CYL = new THREE.CylinderGeometry(1, 1, 1, 20).translate(0, 0.5, 0), UNIT_BELL = new THREE.CylinderGeometry(0.25, 0.55, 1, 10).translate(0, 0.5, 0);
 
 function add(g, geo, mat, x = 0, y = 0, z = 0, ry = 0) {
@@ -629,13 +655,29 @@ const F = {
     const n = Math.max(2, Math.round(len / 2.2));
     for (let i = 1; i < n; i++) tall(g, 0.05, h - 0.4, 0.05, -len / 2 + i * len / n, 0.2, d / 2 + 0.02, M.linenGrey);
   },
-  counter(g, { len, d = 2, sink = [], hob = [], upper = false }) {
-    box(g, len, 2.8, d - 0.12, 0, 0, -0.06, M.cabinet);
+  // A row of cabinet doors from x = a to b, `n` of them, their backs at z: `drawers` splits each into three, brass pulls.
+  _doors(g, { a, b, n, y0, h, z, color, drawers = false, low = false }) {
+    const w = (b - a) / n, mat = doorMat(color);
+    for (let i = 0; i < n; i++) {
+      const x = a + (i + 0.5) * w, rows = drawers ? 3 : 1, dh = h / rows;
+      for (let k = 0; k < rows; k++) {
+        tall(g, w - 0.04, dh - 0.04, 0.06, x, y0 + k * dh + 0.02, z + 0.03, mat);
+        if (drawers) box(g, 0.45, 0.05, 0.07, x, y0 + (k + 0.72) * dh, z + 0.09, M.brass);
+        else tall(g, 0.05, 0.4, 0.07, x + (i % 2 ? -1 : 1) * (w / 2 - 0.16), low ? y0 + 0.2 : y0 + h - 0.65, z + 0.09, M.brass);
+      }
+    }
+  },
+  counter(g, { len, d = 2, sink = [], hob = [], upper = false, color, fronts, hoods = true }) {
+    if (fronts) {                                       // coloured fronts over a dark toe-kick (plan.js FITTED)
+      box(g, len, 0.35, d - 0.4, 0, 0, -0.2, M.stone);
+      box(g, len, 2.45, d - 0.12, 0, 0.35, -0.06, cached(`carcass${color}`, () => std(color, 0.55)));
+      for (const [a, b, n, drawers] of fronts) F._doors(g, { a, b, n, drawers, y0: 0.35, h: 2.4, z: d / 2 - 0.12, color });
+    } else box(g, len, 2.8, d - 0.12, 0, 0, -0.06, M.cabinet);
     box(g, len, 0.14, d, 0, 2.8, 0, M.stone);
     for (const s of sink) { box(g, 1.9, 0.02, 1.3, s, 2.94, 0.08, M.metal); cyl(g, 0.05, 0.05, 1.0, s, 2.94, -d / 2 + 0.25, M.metal); }
     for (const h of hob) {
       box(g, 2.1, 0.02, 1.6, h, 2.94, 0.05, M.screen); burners(g, h, 2.96, 0.05);
-      tall(g, 2.6, 1.8, 1.8, h, 5.4, -d / 2 + 0.9, M.metal);
+      if (hoods) tall(g, 2.6, 1.8, 1.8, h, 5.4, -d / 2 + 0.9, M.metal);
     }
     if (upper) tall(g, len, 2.3, 1.1, 0, 5.2, -d / 2 + 0.55, M.cabinet);
   },
@@ -1371,8 +1413,13 @@ const F = {
   cctv(g, { y0 = 9 }) { box(g, 0.2, 0.3, 0.2, 0, y0, -0.15, M.porcelain); box(g, 0.28, 0.28, 0.6, 0, y0 - 0.3, 0.2, M.porcelain); box(g, 0.2, 0.2, 0.02, 0, y0 - 0.26, 0.51, M.screen); },
   evCharger(g) { rbox(g, 0.9, 4.2, 0.6, 0.08, 0, 0, 0, M.porcelain); box(g, 0.5, 0.35, 0.02, 0, 3.2, 0.31, M.screen); cyl(g, 0.12, 0.12, 0.15, 0, 2.3, 0.35, M.screen, 10); },
   // ---- daily-use items: a modern kitchen and the everyday things of each room ----
-  wallCabinet(g, { len = 4, y0 = 5.2, d = 1.1 }) {
+  wallCabinet(g, { len = 4, y0 = 5.2, d = 1.1, color, doors = 2, hood = false }) {
     tall(g, len, 2.3, d, 0, y0, 0, M.cabinet);
+    if (color !== undefined) {
+      F._doors(g, { a: -len / 2, b: len / 2, n: doors, y0: y0 + (hood ? 0.3 : 0), h: hood ? 2 : 2.3, z: d / 2, color, low: true });
+      if (hood) tall(g, 2.2, 0.28, d + 0.3, 0, y0 - 0.02, 0.15, M.metal);   // slim hood built into the cabinet over a second hob
+      return;
+    }
     for (let i = 1; i < Math.round(len / 1.5); i++) tall(g, 0.04, 2.2, 0.04, -len / 2 + i * len / Math.round(len / 1.5), y0 + 0.05, d / 2 + 0.01, M.metal);
   },
   spiceRack(g, { y0 = 4.3, w = 2 }) { box(g, w, 0.06, 0.4, 0, y0, 0, M.woodMid); for (let i = 0; i < 6; i++) cyl(g, 0.09, 0.09, 0.3, -w / 2 + 0.2 + i * (w - 0.4) / 5, y0 + 0.06, 0, M.glass, 10); },
@@ -1553,7 +1600,18 @@ const F = {
     tall(g, len, h, d, 0, y0, 0, M.cabinet);
     for (let i = 1; i < Math.round(len / 1.8); i++) tall(g, 0.04, h - 0.1, 0.04, -len / 2 + i * len / Math.round(len / 1.8), y0 + 0.05, d / 2 + 0.01, M.linenGrey);
   },
-  cupboard(g, { w = 3, d = 2, h = 6.5 }) {              // closed cupboard (under the stair), doors on its front
+  // Wall tiles behind a counter: panels [x0, x1, y0, y1] on the wall at z = 0, a thin trim on the open top edges (trim: [x0, x1, y]).
+  backsplash(g, { panels, trim = [], tile = 'kitchenTile', color = 0xffffff }) {
+    const mat = cached(`splash${tile}`, () => std(0xffffff, 0.25, 0, { map: finish(tile) }));
+    for (const [x0, x1, y0, y1] of panels) tall(g, x1 - x0, y1 - y0, 0.04, (x0 + x1) / 2, y0, 0.02, mat, tilePanel(x0, x1, y0, y1, FINISH[tile].ft));
+    for (const [x0, x1, y] of trim) tall(g, x1 - x0, 0.06, 0.06, (x0 + x1) / 2, y, 0.03, cached(`carcass${color}`, () => std(color, 0.55)));
+  },
+  cupboard(g, { w = 3, d = 2, h = 6.5, color }) {       // closed cupboard (under the stair), doors on its front
+    if (color !== undefined) {                          // a kitchen tall unit: two pairs of doors in the units' colour
+      tall(g, w, h, d, 0, 0, 0, cached(`carcass${color}`, () => std(color, 0.55)));
+      F._doors(g, { a: -w / 2, b: w / 2, n: 2, y0: 0.35, h: 4.1, z: d / 2, color }); F._doors(g, { a: -w / 2, b: w / 2, n: 2, y0: 4.5, h: h - 4.55, z: d / 2, color, low: true });
+      return;
+    }
     tall(g, w, h, d, 0, 0, 0, M.cabinet);
     tall(g, 0.04, h - 0.3, 0.04, 0, 0.15, d / 2 + 0.01, M.linenGrey);
     for (const sx of [-1, 1]) box(g, 0.05, 0.4, 0.05, sx * 0.15, h / 2, d / 2 + 0.04, M.metal);
@@ -2665,11 +2723,12 @@ class Viewer {
   buildFurniture(L) {
     const architecture = new Set(['pillar', 'keralaColumn', 'charupadi', 'thinnai', 'carport', 'ladder', 'yardWall', 'jaliWall', 'leanTo', 'coveredWalk', 'downpipe', 'spout', 'stepRail']), wallArt = new Set(['mural', 'relief']);
     // walk-through: each free-standing piece's box stops the figure; thin facade dressing, curtains and lines don't
-    const open = new Set(['cladding', 'frontFrame', 'slats', 'slatCeiling', 'curtain', 'dryingLines', 'rug', 'cover', 'acScreen', 'stepLight', 'doorSurround', 'kolam', 'oonjalHooks', 'lampNiche']);
+    const open = new Set(['cladding', 'frontFrame', 'slats', 'slatCeiling', 'curtain', 'dryingLines', 'rug', 'cover', 'acScreen', 'stepLight', 'doorSurround', 'kolam', 'oonjalHooks', 'lampNiche', 'backsplash']);
+    const fitted = f => { const k = P.FITTED?.find(k => k.level === f.level && k.t === f.t && k.x === f.x && k.y === f.y); return k ? { ...f, ...k } : f; };   // FITTED: colours and fronts for pieces already in the fit-out
     L.obstacles = [];
     for (const f of [...P.FURNITURE, ...(P.TOUCHES ?? [])].filter(f => f.level === L.id)) {   // TOUCHES: a plan's finishing touches, kept apart from its fit-out
       const g = new THREE.Group();
-      F[f.t](g, f);
+      F[f.t](g, fitted(f));
       if (f.lift >= WALL_H) g.traverse(m => m.isMesh && CUTS[L.id].push({ m, y0: 0, y1: f.lift, whole: true }));   // on a roof: above any plan cut
       g.position.set(wx(f.x), L.ffl + (f.lift || 0), wz(f.y));
       g.rotation.y = (f.rot || 0) * DEG;

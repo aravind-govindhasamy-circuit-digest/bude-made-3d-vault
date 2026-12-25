@@ -222,7 +222,7 @@ export const SITE = tot(PARTS.filter(p => p.kind === P_SITE));
 export const ALL = tot(PARTS);                               // without the finishing touches: the Second Home's budget starts from this
 // The finishing touches (plan.js TOUCHES and BELL_DOORS), kept as their own part because the Second Home does not have them.
 export const TOUCHES = { part: 'Finishing touches', kind: 'touches',
-  note: 'NEXT-CHANGES Round 16: suggested on Dec 17, added on Dec 25. My estimates, supplied and fixed.',
+  note: 'NEXT-CHANGES Round 16: suggested on Dec 17, added on Dec 25, with the kitchen tiles and colours from Round 17. My estimates, supplied and fixed.',
   lines: [
     ['Two dressing tables with mirrors: a 3\' one with a stool in Bedroom 1, a slim 10" deep one in Bedroom 2\'s dressing bay (the walk-in upstairs already has its console and mirror)', [0.15, 0.35], 'assumed'],
     ['Louvred shoe cabinet for outdoors on the portico, 3\' wide on a granite kerb', [0.08, 0.18], 'assumed'],
@@ -232,6 +232,9 @@ export const TOUCHES = { part: 'Finishing touches', kind: 'touches',
     ['Lamp niche beside the main door: a 4" recess in the 9" wall, an arched plaster frame, a brass lamp', [0.04, 0.1], 'assumed'],
     ['Teak panel doors with brass bells at the pooja, over the flush pair in the house rate', [0.15, 0.4], 'assumed'],
     ['Brass uruli for the sit-out', [0.05, 0.15], 'assumed'],
+    ['Kitchen wall tiles: about 45 sq.ft with wastage of glazed 6" tiles in an Athangudi pattern, laid and grouted with an oil-resistant grout', [0.1, 0.25], 'assumed'],
+    ['Kitchen fronts in leaf green and cream: framed doors and drawers with brass pulls (about 65 sq.ft), the extra over plain white ones', [0.25, 0.6], 'assumed'],
+    ['Slim hood with a filter, built into the wall unit over the biogas hob', [0.08, 0.2], 'assumed'],
   ] };
 TOUCHES.total = [sum(TOUCHES.lines, 0), sum(TOUCHES.lines, 1)];
 export const ALL_IN = [L(ALL[0] + TOUCHES.total[0]), L(ALL[1] + TOUCHES.total[1])];
@@ -269,7 +272,7 @@ export function budgetMarkdown() {
     `- **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹${f(FARM)} lakh.`,
     `- **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹${f(OUTBUILDINGS)} lakh.`,
     `- **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹${f(SITE)} lakh.`,
-    `- **Finishing touches (dressing tables, shoe cabinet, kolam, tulsi madam, lamp niche, pooja doors, uruli, oonjal hooks):** ₹${f(TOUCHES.total)} lakh.`,
+    `- **Finishing touches (dressing tables, shoe cabinet, kolam, tulsi madam, lamp niche, pooja doors, uruli, oonjal hooks, the kitchen's tiles and colours):** ₹${f(TOUCHES.total)} lakh.`,
     `- **All of it:** ₹${f(ALL_IN)} lakh, or ₹${f(plus10(ALL_IN))} lakh with a 10% contingency.`, '',
     '| Part | ₹ lakh |', '| --- | --- |', ...[...PARTS, TOUCHES].map(p => `| ${p.part} | ${f(p.total)} |`),
     `| **All in** | **${f(ALL_IN)}** |`, `| **With 10% contingency** | **${f(plus10(ALL_IN))}** |`, '',

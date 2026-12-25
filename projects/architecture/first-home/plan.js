@@ -127,6 +127,7 @@ export const ROOMS = [
     notes: ['South-east corner (Agni, Vastu): 15\' × 15\' since the front moved 3\' east (Dec 17), joined with the old pantry space so it is a big kitchen with a walk-in pantry opening off it',
       'A modular kitchen: granite counter along the east wall and a long return on the south wall, the steel sink under the east window, a tall unit and the fridge on the living wall',
       'The LPG hob under a chimney and the biogas hob, wall cabinets, a fridge, a microwave, a dishwasher under the counter, an RO purifier, mixie and wet grinder',
+      'Leaf-green base units and tall unit, cream wall units, brass pulls; glazed 6" wall tiles in an Athangudi pattern from the granite up to the wall units, higher behind the gas hob (Dec 25)',
       'One wide arch (3\'-9") from the dining, no door to swing; the kitchen yard is reached by the side veranda',
       'An RCC loft over the fridge and the tall unit on the living wall'] },
   { id: 'kitchen_yard', name: 'Kitchen Utility Yard', local: 'பாத்திரம் கழுவும் இடம்', level: 0, group: 'Kitchen', outdoor: true, grade: true, floor: 'wet',
@@ -889,6 +890,27 @@ export const TOUCHES = [
 ];
 // The pooja's doors: teak panels with rows of small brass bells in place of the plain flush pair (same opening, see DOORS)
 export const BELL_DOORS = [{ level: 0, x: 26, y: 32.5 }];
+
+// The kitchen's finish (Dec 25, "Do the kitchen"): leaf-green base units and tall unit, cream wall units, brass pulls, and
+// glazed 6" wall tiles in an Athangudi pattern. Change the two colours here. FITTED dresses pieces that are already in
+// FURNITURE (matched by type and place), so nothing moves; SPLASH is the tiles, from the granite to the wall units, round the windows.
+const GREEN = 0x587b68, CREAM = 0xf4ead2;
+export const FITTED = [
+  { level: 0, t: 'counter', x: 2.56, y: 35.625, color: GREEN, hoods: false, fronts: [[-5.17, -2.64, 2, true], [-0.64, 3.18, 2, false]] },   // drawers by the biogas hob, the dishwasher, doors under the sink
+  { level: 0, t: 'counter', x: -1.625, y: 29.4, color: GREEN, fronts: [[-5.2, -0.05, 3, false], [-0.05, 3.4, 2, true], [3.4, 5.2, 1, false]] },
+  { level: 0, t: 'wallCabinet', x: 6.3, y: 36.075, color: CREAM, hood: true },   // a slim hood for the biogas hob, in the cabinet (the big one was drawn through it)
+  { level: 0, t: 'wallCabinet', x: -2.075, y: 27.0, color: CREAM },
+  { level: 0, t: 'cupboard', x: 10.75, y: 34.45, color: GREEN },
+];
+export const SPLASH = [
+  // east wall (x runs north → south from 2.56): under and beside the sink window, up to the chimney behind the gas hob
+  { level: 0, t: 'backsplash', x: 2.56, y: 36.625, rot: 180, color: GREEN,
+    panels: [[-5.19, 5.185, 2.94, 3.5], [-5.19, -1.94, 3.5, 5.2], [2.06, 5.185, 3.5, 5.2], [2.06, 4.7, 5.2, 6.3]], trim: [[4.7, 5.185, 5.2]] },
+  // south wall (y runs from 29.4, east at minus): between and beside its two windows
+  { level: 0, t: 'backsplash', x: -2.625, y: 29.4, rot: 90, color: GREEN,
+    panels: [[-7.225, 5.225, 2.94, 3.5], [0.25, 4.55, 3.5, 5.2], [-7.225, -2.25, 3.5, 5.2]], trim: [[-7.225, -2.25, 5.2], [0.25, 0.9, 5.2], [3.9, 4.55, 5.2]] },
+];
+TOUCHES.push(...SPLASH);
 
 // =============================================================================
 // DERIVED GEOMETRY (per level)

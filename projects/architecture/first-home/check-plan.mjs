@@ -461,7 +461,20 @@ fresh('./SERVICES.md', S.servicesMarkdown());
 // 8b. Finishing touches (Round 16): all there, each on its own floor space, clear of walls, doorways, door swings and the
 // other fittings; the tulsi madam's footing clear of every buried pipe and pit; the Second Home's fit-out list left alone.
 {
-  const T = P.TOUCHES, size = { dressingTable: f => [f.w, f.d], shoeCabinet: f => [f.w, f.d], uruli: () => [3.2, 3.2], tulsi: () => [2.4, 2.4] };
+  // the kitchen's finish: every FITTED look belongs to a piece in the fit-out, its fronts stay on that piece, and no tile covers a window
+  for (const k of P.FITTED) {
+    const f = P.FURNITURE.find(f => f.level === k.level && f.t === k.t && f.x === k.x && f.y === k.y);
+    assert.ok(f, `no ${k.t} at ${k.x}, ${k.y} for its finish`);
+    for (const [a, b] of k.fronts ?? []) assert.ok(a < b && Math.max(-a, b) <= f.len / 2 + 0.02, `the ${k.t}'s fronts run past its ends`);
+  }
+  for (const s of P.SPLASH) for (const [a, b, lo, hi] of s.panels) {
+    const south = s.rot === 90, along = south ? [s.y - b, s.y - a] : [s.x - b, s.x - a];
+    for (const w of P.WINDOWS.filter(w => w.level === 0 && (south ? w.x === -3 : w.y === 37))) {
+      const c = south ? w.y : w.x;
+      assert.ok(along[1] <= c - w.w / 2 + 1e-6 || along[0] >= c + w.w / 2 - 1e-6 || hi <= w.sill + 1e-6 || lo >= w.head - 1e-6, 'kitchen wall tiles cover a window');
+    }
+  }
+  const T = P.TOUCHES.filter(f => f.t !== 'backsplash'), size = { dressingTable: f => [f.w, f.d], shoeCabinet: f => [f.w, f.d], uruli: () => [3.2, 3.2], tulsi: () => [2.4, 2.4] };
   for (const [t, n] of [['dressingTable', 2], ['shoeCabinet', 1], ['kolam', 1], ['uruli', 1], ['lampNiche', 1], ['tulsi', 1], ['oonjalHooks', 1]])
     assert.equal(T.filter(f => f.t === t).length, n, `finishing touch missing: ${t}`);
   assert.ok(T.every(f => !P.FURNITURE.includes(f)), 'a finishing touch is in FURNITURE, which the Second Home copies');

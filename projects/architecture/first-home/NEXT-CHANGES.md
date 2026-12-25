@@ -1,5 +1,17 @@
 # First Home: next changes (plan, Dec 16)
 
+## Round 17: the kitchen's colours and tiles (Dec 25, built)
+
+Their words: "Do the kitchen" (my idea after Round 16: it was still plain white).
+
+- **Cabinets:** leaf-green base units and tall unit, cream wall units, framed doors and drawers, brass pulls, a black toe-kick. The green goes with the light granite floor and the black granite counter, and keeps the blue for the outside.
+- **Wall tiles:** glazed 6" tiles in an Athangudi pattern (green petals, brick-red buds on cream), from the counter up to the wall units, round the windows and up to the chimney behind the gas hob. Glazed, not real Athangudi cement tiles, because cement tiles soak up oil.
+- **Hoods:** the drawing had a second big hood running through the wall unit over the biogas hob. It is now a slim one built into that unit.
+- **Not moved:** the room, windows, arches, pantry, counters, hobs, sink and appliances.
+- **To change a colour:** `GREEN` and `CREAM` in plan.js (`FITTED`, `SPLASH`).
+- **Cost (my estimates):** about ₹0.4–1.1 lakh. All in ₹160.6–235.7 lakh (₹176.7–259.3 lakh with 10%), was ₹160.1–234.6 lakh.
+- The Second Home's kitchen is unchanged. Seen in drawings from the page's own code, not in a real browser.
+
 ## Round 16: a proper look at it, fixes and finishing touches (Dec 25, built)
 
 Their words: "Improve the first home". Every room, both fronts, the farm and the walk were drawn from the real page with a

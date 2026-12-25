@@ -11,8 +11,8 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 - **The farm (sheds, feed store, biogas, fodder, water, equipment, animals):** ₹11.4–18.6 lakh.
 - **The gate building (shop, common bathroom, utility room, worker's home) and the dog's kennel:** ₹10.2–13.6 lakh.
 - **The site (wall, gate, car and bike shed, paving, borewell, sump, septic tank, play area):** ₹16.9–27.3 lakh.
-- **Finishing touches (dressing tables, shoe cabinet, kolam, tulsi madam, lamp niche, pooja doors, uruli, oonjal hooks):** ₹0.7–1.8 lakh.
-- **All of it:** ₹160.1–234.6 lakh, or ₹176.1–258.1 lakh with a 10% contingency.
+- **Finishing touches (dressing tables, shoe cabinet, kolam, tulsi madam, lamp niche, pooja doors, uruli, oonjal hooks, the kitchen's tiles and colours):** ₹1.2–2.9 lakh.
+- **All of it:** ₹160.6–235.7 lakh, or ₹176.7–259.3 lakh with a 10% contingency.
 
 | Part | ₹ lakh |
 | --- | --- |
@@ -25,9 +25,9 @@ All figures are **₹ lakh, low to high, for rural Tamil Nadu**, December 2026. 
 | The outbuildings, kept modest | 10.2–13.6 |
 | The site | 15.9–25.5 |
 | Approvals and design | 1.5–3 |
-| Finishing touches | 0.7–1.8 |
-| **All in** | **160.1–234.6** |
-| **With 10% contingency** | **176.1–258.1** |
+| Finishing touches | 1.2–2.9 |
+| **All in** | **160.6–235.7** |
+| **With 10% contingency** | **176.7–259.3** |
 
 ## What the farm earns (estimates)
 
@@ -275,7 +275,7 @@ Plan approval, structural design, soil test, a quantity estimate (BOQ) and site 
 
 ## Finishing touches
 
-NEXT-CHANGES Round 16: suggested on Dec 17, added on Dec 25. My estimates, supplied and fixed.
+NEXT-CHANGES Round 16: suggested on Dec 17, added on Dec 25, with the kitchen tiles and colours from Round 17. My estimates, supplied and fixed.
 
 | Item | ₹ lakh | Rate |
 | --- | --- | --- |
@@ -287,7 +287,10 @@ NEXT-CHANGES Round 16: suggested on Dec 17, added on Dec 25. My estimates, suppl
 | Lamp niche beside the main door: a 4" recess in the 9" wall, an arched plaster frame, a brass lamp | 0.04–0.1 | assumed |
 | Teak panel doors with brass bells at the pooja, over the flush pair in the house rate | 0.15–0.4 | assumed |
 | Brass uruli for the sit-out | 0.05–0.15 | assumed |
-| **Subtotal** | **0.7–1.8** | |
+| Kitchen wall tiles: about 45 sq.ft with wastage of glazed 6" tiles in an Athangudi pattern, laid and grouted with an oil-resistant grout | 0.1–0.25 | assumed |
+| Kitchen fronts in leaf green and cream: framed doors and drawers with brass pulls (about 65 sq.ft), the extra over plain white ones | 0.25–0.6 | assumed |
+| Slim hood with a filter, built into the wall unit over the biogas hob | 0.08–0.2 | assumed |
+| **Subtotal** | **1.2–2.9** | |
 
 ## Left out
 
