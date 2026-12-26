@@ -268,6 +268,11 @@ Wi-Fi. Options A, B and C above still stand.
 
 ![Work in progress: one L298N on the 4WD chassis with the BOX DOCK](photos/4wd-one-l298n-dec26.jpg)
 
+![Second photo: signal wires on the DOCK and 5 V from a USB-to-TTL board](photos/4wd-wiring-usb-ttl-5v-dec26.jpg)
+
+*Second photo, before first power-on: a USB-to-TTL board stands in for the USB-A
+breakout. Wiring not confirmed yet, so follow the tables, not the photo.*
+
 **Wiring picture for option D:** [wiring-4wd-1x-l298n-5v.svg](wiring-4wd-1x-l298n-5v.svg)
 (also as [PNG](wiring-4wd-1x-l298n-5v.png))
 
