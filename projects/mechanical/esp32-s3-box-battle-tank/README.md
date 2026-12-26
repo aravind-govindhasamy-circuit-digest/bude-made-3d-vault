@@ -39,6 +39,7 @@ All 12 STL files in `stl/` are valid binary STLs resting flat at `Z = 0` (except
 - **[CHASSIS-4WD.md](CHASSIS-4WD.md)** — Second option (Dec 18): the office 4WD acrylic chassis with 4 TT motors, 2 x TB6612 and an RFID-RC522, no printing
 - **[wiring-4wd-l298n.svg](wiring-4wd-l298n.svg)** — Wiring picture for the 4WD chassis with your 2 L298Ns and the XL6009 boost
 - **[wiring-4wd-l298n-pd9v.svg](wiring-4wd-l298n-pd9v.svg)** — Wiring picture for the 4WD chassis with your 2 L298Ns on 9 V straight from the Portronics bank (no booster)
+- **[wiring-4wd-1x-l298n-5v.svg](wiring-4wd-1x-l298n-5v.svg)** — Wiring picture for option D: one L298N for all four motors, straight from the bank's 5 V, with the BOX-3 and the P4-EYE camera
 - **[firmware/box_tank_4wd/](firmware/box_tank_4wd/)** — Drive + RC522 firmware for the 4WD chassis (not compiled yet, not run on hardware)
 
 ## 🖥️ CAD Renders

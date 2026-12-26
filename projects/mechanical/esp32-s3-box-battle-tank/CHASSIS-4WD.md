@@ -258,6 +258,77 @@ the cable and 22.5 W total. Starting or pushing against a wall can briefly ask
 for more than 2.22 A; the firmware's soft start helps. If the bank cuts out
 when you drive off, keep the slider lower.
 
+## Option D: one L298N, straight from the bank's 5 V (added Dec 26)
+
+Your choice on Dec 26: **one** L298N runs all four motors, powered straight
+from the power bank with no booster and no PD trigger. The BOX-3 on its DOCK
+drives it and the ESP32-P4-EYE camera rides along on the same 5 V. Options A,
+B and C above still stand.
+
+**Wiring picture for option D:** [wiring-4wd-1x-l298n-5v.svg](wiring-4wd-1x-l298n-5v.svg)
+
+![4WD wiring with one L298N on the bank's 5 V](wiring-4wd-1x-l298n-5v.svg)
+
+**Expect it to be slow.** ST's L298 datasheet gives a total drop of 1.8 V
+typical and 3.2 V maximum at 1 A per channel, and here each channel carries
+two motors. From 5 V that leaves the motors roughly 2 to 3 V, at or under the
+3 to 6 V TT motors are usually sold for. It should crawl on a smooth floor;
+turning on the spot needs the most torque and may stall, more so on carpet. If
+it's too weak, put option C's 9 V PD trigger in front of this same board (and
+the 5V-EN jumper back on), or use option A's TB6612s, which lose far less.
+
+### Power for option D
+
+1. Bank **port 1** to the DOCK USB-C with the A-to-C cable (the BOX keeps its
+   own port, as before).
+2. Bank **port 2** to the cut USB cable. Red (5 V) through the SS12D00 switch
+   to the L298N's **12V** terminal, and on from there to its **+5V** terminal.
+   Black to **GND**.
+3. One 1000 uF capacitor across 12V and GND, stripe to GND.
+4. A jumper from a DOCK GND pin to the L298N GND, so everything shares ground.
+5. **P4-EYE:** a USB-C plug pigtail on the cut cable's red and black, *before*
+   the switch, so the camera stays on when the motors are switched off. If the
+   camera restarts when the tank drives off, run it on its own Li-ion battery
+   (the board has a battery connector).
+
+On the L298N:
+- **5V-EN jumper OFF.** Options B and C keep it on because 8 to 9 V lets the
+  board's 78M05 regulator make 5 V. From 5 V it can't (a 78M05 needs about 2 V
+  more in than out), and the L298's logic supply needs 4.5 to 7 V. So the
+  jumper comes off and the bank's 5 V goes into the **+5V** terminal instead.
+- **ENA and ENB jumpers off**, so GPIO 10 and 13 set the speed. Each EN has two
+  pins: wire the one marked ENA or ENB, not the 5 V pin beside it.
+
+### Logic for option D (same 6 GPIOs)
+
+| DOCK GPIO | L298N pin | Does |
+|---|---|---|
+| 10 | ENA | Left speed |
+| 11 | IN1 | Left direction |
+| 12 | IN2 | Left direction |
+| 13 | ENB | Right speed |
+| 14 | IN3 | Right direction |
+| 21 | IN4 | Right direction |
+
+Motors: both left motors on **OUT1/OUT2** (in parallel), both right motors on
+**OUT3/OUT4**. The RC522 and IR pins don't change; the picture leaves them out,
+like option C's.
+
+### Firmware for option D
+
+Same as B and C: `#define MOTOR_DRIVER_L298N 1`. The pins are already right:
+the firmware drives one left motor (10/11/12) and one right motor (13/14/21),
+and on one board those are channels A and B. On 5 V expect to drive with the
+speed slider near 100%, and `MIN_DUTY` (450) will probably have to go up before
+the first notch of the joystick moves the wheels. Tune both on the bench.
+
+### Current, roughly (my estimates, not measured)
+
+The L298 is rated 2 A per channel. At 2 to 3 V the TT motors draw less than at
+6 V, so cruising should fit the bank port, but two stalled motors on one side
+can approach that 2 A, and the drop grows with current (the datasheet's
+maximum is 4.9 V at 2 A). The firmware's soft start helps.
+
 ## Where things sit (no printing needed)
 
 The kit's plates are full of holes, so everything mounts with M3 screws,
@@ -331,3 +402,6 @@ If you download one and its licence allows sharing, put it in a new
   while the USB-A port also powers the BOX; the trigger board's price; the
   motor and current figures (my estimates). The wiring picture was checked
   only with my own preview renderer, not in a browser.
+- Option D (added Dec 26): how fast it drives and whether it turns on the
+  spot on 5 V, the right `MIN_DUTY`, and whether the P4-EYE restarts when the
+  motors start. The picture was checked in Edge only.
