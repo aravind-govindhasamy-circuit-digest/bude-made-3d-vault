@@ -262,10 +262,14 @@ when you drive off, keep the slider lower.
 
 Your choice on Dec 26: **one** L298N runs all four motors, powered straight
 from the power bank with no booster and no PD trigger. The BOX-3 on its DOCK
-drives it and the ESP32-P4-EYE camera rides along on the same 5 V. Options A,
-B and C above still stand.
+drives it from its own USB-C power. The ESP32-P4-EYE camera is **never wired
+into this circuit**: it runs on its own battery and streams to the phone over
+Wi-Fi. Options A, B and C above still stand.
+
+![Work in progress: one L298N on the 4WD chassis with the BOX DOCK](photos/4wd-one-l298n-dec26.jpg)
 
 **Wiring picture for option D:** [wiring-4wd-1x-l298n-5v.svg](wiring-4wd-1x-l298n-5v.svg)
+(also as [PNG](wiring-4wd-1x-l298n-5v.png))
 
 ![4WD wiring with one L298N on the bank's 5 V](wiring-4wd-1x-l298n-5v.svg)
 
@@ -274,8 +278,9 @@ typical and 3.2 V maximum at 1 A per channel, and here each channel carries
 two motors. From 5 V that leaves the motors roughly 2 to 3 V, at or under the
 3 to 6 V TT motors are usually sold for. It should crawl on a smooth floor;
 turning on the spot needs the most torque and may stall, more so on carpet. If
-it's too weak, put option C's 9 V PD trigger in front of this same board (and
-the 5V-EN jumper back on), or use option A's TB6612s, which lose far less.
+it's too weak, put option C's 9 V PD trigger (or option B's XL6009 at 7 to 9 V)
+in front of this same board, with the 5V-EN jumper back on and the +5V
+terminal left empty, or use option A's TB6612s, which lose far less.
 
 ### Power for option D
 
@@ -284,12 +289,10 @@ the 5V-EN jumper back on), or use option A's TB6612s, which lose far less.
 2. Bank **port 2** to the cut USB cable. Red (5 V) through the SS12D00 switch
    to the L298N's **12V** terminal, and on from there to its **+5V** terminal.
    Black to **GND**.
-3. One 1000 uF capacitor across 12V and GND, stripe to GND.
-4. A jumper from a DOCK GND pin to the L298N GND, so everything shares ground.
-5. **P4-EYE:** a USB-C plug pigtail on the cut cable's red and black, *before*
-   the switch, so the camera stays on when the motors are switched off. If the
-   camera restarts when the tank drives off, run it on its own Li-ion battery
-   (the board has a battery connector).
+3. One 1000 uF capacitor across 12V and GND, stripe to GND (recommended; see
+   below).
+4. A jumper from a DOCK GND pin to the L298N GND. The shared ground is needed
+   for the signals.
 
 On the L298N:
 - **5V-EN jumper OFF.** Options B and C keep it on because 8 to 9 V lets the
@@ -298,6 +301,17 @@ On the L298N:
   jumper comes off and the bank's 5 V goes into the **+5V** terminal instead.
 - **ENA and ENB jumpers off**, so GPIO 10 and 13 set the speed. Each EN has two
   pins: wire the one marked ENA or ENB, not the 5 V pin beside it.
+- Terminal order on this common board is 12V, GND, +5V, with 12V beside
+  OUT1/OUT2 and +5V beside the ENA/IN pins. Read the print on your board first.
+- The DOCK headers have only 3V3 and GND, no 5 V input. **Never put 5 V or the
+  motor supply on a 3V3 pin.**
+
+**Is the 1000 uF needed?** Not strictly: the board already has its own 220 uF
+capacitors, and it may run without. It's still worth the few rupees here,
+because the L298's logic now sits on the motor supply with only 0.5 V to spare
+above its 4.5 V minimum, and the 1 kHz motor PWM pulls current in pulses
+through the thin USB cable. The capacitor smooths those pulses. If you build
+without it and the motors stutter or cut out as they start, add it first.
 
 ### Logic for option D (same 6 GPIOs)
 
@@ -308,7 +322,7 @@ On the L298N:
 | 12 | IN2 | Left direction |
 | 13 | ENB | Right speed |
 | 14 | IN3 | Right direction |
-| 21 | IN4 | Right direction |
+| 21 (the other header) | IN4 | Right direction |
 
 Motors: both left motors on **OUT1/OUT2** (in parallel), both right motors on
 **OUT3/OUT4**. The RC522 and IR pins don't change; the picture leaves them out,
@@ -324,10 +338,15 @@ the first notch of the joystick moves the wheels. Tune both on the bench.
 
 ### Current, roughly (my estimates, not measured)
 
-The L298 is rated 2 A per channel. At 2 to 3 V the TT motors draw less than at
-6 V, so cruising should fit the bank port, but two stalled motors on one side
-can approach that 2 A, and the drop grows with current (the datasheet's
-maximum is 4.9 V at 2 A). The firmware's soft start helps.
+The L298 is rated 2 A per channel, and each channel now carries two motors. At
+2 to 3 V the TT motors draw less than at 6 V, so cruising should fit the bank
+port, but two stalled motors on one side can approach that 2 A, and the drop
+grows with current (the datasheet's maximum is 4.9 V at 2 A). Don't hold the
+tank stalled against a wall, and check the heatsink after a few minutes. The
+firmware's soft start helps.
+
+Not run yet: the wiring is unfinished in the photo and the firmware is still
+not compiled.
 
 ## Where things sit (no printing needed)
 
@@ -403,5 +422,4 @@ If you download one and its licence allows sharing, put it in a new
   motor and current figures (my estimates). The wiring picture was checked
   only with my own preview renderer, not in a browser.
 - Option D (added Dec 26): how fast it drives and whether it turns on the
-  spot on 5 V, the right `MIN_DUTY`, and whether the P4-EYE restarts when the
-  motors start. The picture was checked in Edge only.
+  spot on 5 V, and the right `MIN_DUTY`. The picture was checked in Edge only.
