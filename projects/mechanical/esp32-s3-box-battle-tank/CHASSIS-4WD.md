@@ -273,6 +273,16 @@ Wi-Fi. Options A, B and C above still stand.
 *Second photo, before first power-on: a USB-to-TTL board stands in for the USB-A
 breakout. Wiring not confirmed yet, so follow the tables, not the photo.*
 
+**Close-ups of the wiring, before first power-on (Dec 26).** The six signal
+wires and the grounds match the tables below. The 5V-EN jumper is still on in
+these photos; it has to come off first.
+
+- [Whole chassis from above](photos/4wd-wiring-closeup-1-top-view-dec26.jpg)
+- [DOCK pins from the side](photos/4wd-wiring-closeup-2-dock-pins-1-dec26.jpg)
+- [DOCK pins from behind](photos/4wd-wiring-closeup-3-dock-pins-2-dec26.jpg)
+- [L298N power terminals](photos/4wd-wiring-closeup-4-l298n-terminals-dec26.jpg)
+- [L298N and DOCK together](photos/4wd-wiring-closeup-5-l298n-and-dock-dec26.jpg)
+
 **Wiring picture for option D:** [wiring-4wd-1x-l298n-5v.svg](wiring-4wd-1x-l298n-5v.svg)
 (also as [PNG](wiring-4wd-1x-l298n-5v.png))
 
