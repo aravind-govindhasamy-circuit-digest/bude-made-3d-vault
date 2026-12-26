@@ -2,7 +2,6 @@
 <defs>
   <linearGradient id="can" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".45" stop-color="#bdbdbd"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient>
   <linearGradient id="bank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f343a"/><stop offset=".5" stop-color="#4a515a"/><stop offset="1" stop-color="#2f343a"/></linearGradient>
-  <radialGradient id="lens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5a6a8a"/><stop offset=".35" stop-color="#1a2233"/><stop offset="1" stop-color="#050608"/></radialGradient>
 </defs>
 <rect x="0" y="0" width="2140" height="1480" rx="0" fill="#ffffff" stroke="none" stroke-width="2" />
 <polyline points="1306,183 1410,183 1410,456" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
@@ -27,12 +26,6 @@
 <polyline points="1240,500 1240,580 1306,580" fill="none" stroke="#e0201b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="420,540 1306,540" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="420,540 1306,540" fill="none" stroke="#151515" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="492,440 492,500" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="492,440 492,500" fill="none" stroke="#e0201b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="528,440 548,440 548,540" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="528,440 548,440 548,540" fill="none" stroke="#151515" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="510,330 510,430" fill="none" stroke="#4a4a4a" stroke-width="13" stroke-linecap="round"/>
-<rect x="484" y="424" width="52" height="22" rx="5" fill="#2b2b2b" stroke="none" stroke-width="2" />
 <line x1="1180" y1="590" x2="1180" y2="500" stroke="#fff" stroke-width="8"/><line x1="1180" y1="590" x2="1180" y2="500" stroke="#888" stroke-width="3"/>
 <line x1="1200" y1="590" x2="1200" y2="540" stroke="#888" stroke-width="3"/>
 <polyline points="955,860 1000,860 1000,540" fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
@@ -49,8 +42,6 @@
 <polyline points="955,1050 1170,1050 1170,755 1312,755" fill="none" stroke="#7a3fc0" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="955,1088 1205,1088 1205,780 1312,780" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="955,1088 1205,1088 1205,780 1312,780" fill="none" stroke="#19a7c9" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="492" cy="500" r="8" fill="#e0201b" stroke="#1b1916" stroke-width="2"/>
-<circle cx="548" cy="540" r="8" fill="#151515" stroke="#1b1916" stroke-width="2"/>
 <circle cx="1240" cy="500" r="8" fill="#e0201b" stroke="#1b1916" stroke-width="2"/>
 <circle cx="1000" cy="540" r="8" fill="#151515" stroke="#1b1916" stroke-width="2"/>
 <circle cx="1180" cy="500" r="8" fill="#e0201b" stroke="#1b1916" stroke-width="2"/>
@@ -89,15 +80,8 @@
 <text x="1152" y="624" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="#555">1000 µF</text>
 <text x="820" y="478" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="46" font-weight="bold" text-anchor="start" fill="#1b1916">~5 V</text>
 <text x="820" y="602" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="46" font-weight="bold" text-anchor="start" fill="#1b1916">GND</text>
-<rect x="420" y="170" width="180" height="150" rx="20" fill="#2c2f33" stroke="#16181a" stroke-width="3" />
-<circle cx="510" cy="238" r="46" fill="#16181a" stroke="none" stroke-width="2"/>
-<circle cx="510" cy="238" r="36" fill="url(#lens)" stroke="#3a3f47" stroke-width="4"/>
-<circle cx="498" cy="226" r="7" fill="rgba(255,255,255,.55)" stroke="none" stroke-width="2"/>
-<rect x="496" y="316" width="28" height="10" rx="3" fill="#9a9a9a" stroke="none" stroke-width="2" />
-<text x="622" y="214" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="start" fill="#1b1916">ESP32-P4-EYE camera</text>
-<text x="622" y="244" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#555">USB-C 5 V in</text>
-<text x="622" y="270" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#555">Wi-Fi stream to the phone,</text>
-<text x="622" y="294" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#555">no data wires</text>
+<text x="60" y="200" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" text-anchor="start" fill="#555">ESP32-P4-EYE camera: not wired here.</text>
+<text x="60" y="228" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#555">It runs on its own battery and streams to the phone over Wi-Fi.</text>
 <text x="725" y="742" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#1b1916">ESP32-S3-BOX-3 on its DOCK</text>
 <rect x="540" y="1030" width="370" height="120" rx="18" fill="#3a3d42" stroke="#1f2124" stroke-width="3" />
 <text x="725" y="1124" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="#d6d9dd">DOCK</text>
@@ -160,7 +144,7 @@
 <circle cx="1704" cy="775" r="15" fill="#fff" stroke="#1b1916" stroke-width="3"/>
 <text x="1704" y="782" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1b1916">4</text>
 <text x="1730" y="782" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#1b1916">1000 µF across 12V and GND,</text>
-<text x="1730" y="808" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#555">stripe to GND</text>
+<text x="1730" y="808" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#555">stripe to GND (recommended)</text>
 <g transform="translate(1000 150)">
     <rect x="18" y="-14" width="20" height="16" rx="3" fill="#f4f4f4" stroke="#bbb"/>
     <rect x="18" y="98" width="20" height="16" rx="3" fill="#f4f4f4" stroke="#bbb"/>

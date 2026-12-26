@@ -250,9 +250,9 @@ The drive page shows it:
 - **Stream format:** the page works with a plain MJPEG stream (shown in an
   `<img>`). If the camera's stream is a web page or RTSP instead, it won't
   show, and we'll need its exact address format.
-- **Power:** the bank's two USB-A ports already feed the DOCK and the motor
-  pigtail. So the camera takes 5 V from the pigtail through a USB-C plug, or
-  runs on its own Li-ion battery.
+- **Power:** the camera is never wired into the tank's circuit (your rule,
+  Dec 26). It runs on its own Li-ion battery and only talks to the phone over
+  Wi-Fi; the bank's two USB-A ports feed the DOCK and the motors.
 
 ## Milestones
 
