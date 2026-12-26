@@ -50,6 +50,10 @@ label{font-size:14px;text-shadow:0 0 4px #000}.dim{color:#8a99a6}#lr{font-size:1
  <input id="ssid" type="text" placeholder="network name">
  <input id="pass" type="password" placeholder="password (leave empty to keep the saved one)">
  <p id="sta" class="dim"></p>
+ <b>Tank Wi-Fi password</b>
+ <p class="dim">For the tank's own network, 8 to 63 characters. The default one is public,
+ so set your own. Leave empty to keep the current one.</p>
+ <input id="appass" type="password" placeholder="new tank password (leave empty to keep)">
  <button id="save">Save</button><button id="close">Close</button>
  <p class="dim">Saving a new Wi-Fi restarts the tank. The motors stay braked while it restarts.</p>
 </div>
@@ -86,10 +90,13 @@ fetch('/cfg').then(r=>r.json()).then(c=>{camUrl=c.cam||'';$('camurl').value=camU
 // ---- settings
 $('gear').onclick=()=>$('set').style.display='block';
 $('close').onclick=()=>$('set').style.display='none';
+// POST, so the passwords never sit in a URL
 $('save').onclick=()=>{const q=new URLSearchParams({cam:$('camurl').value.trim(),ssid:$('ssid').value.trim(),
- pass:$('pass').value});fetch('/save?'+q).then(r=>r.text()).then(t=>{
+ pass:$('pass').value,appass:$('appass').value});
+ fetch('/save',{method:'POST',body:q}).then(r=>r.text().then(t=>{if(!r.ok){alert(t||'Not saved');return}
+ $('pass').value='';$('appass').value='';
  camUrl=$('camurl').value.trim();camStart();$('set').style.display='none';
- if(t==='restart')$('link').textContent='restarting';});};
+ if(t==='restart')$('link').textContent='restarting';})).catch(()=>alert('Not saved: tank not reachable'));};
 
 // ---- joystick
 const ring=$('ring'),knob=$('knob');let pid=null;

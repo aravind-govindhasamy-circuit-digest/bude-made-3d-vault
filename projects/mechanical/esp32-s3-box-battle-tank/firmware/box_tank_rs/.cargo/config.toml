@@ -15,3 +15,6 @@ build-std = ["std", "panic_abort"]
 MCU = "esp32s3"
 # Use the ESP-IDF that is already installed and activated (flash.ps1 runs its export.ps1).
 ESP_IDF_TOOLS_INSTALL_DIR = "fromenv"
+# With target-dir moved out, embuild can't find this folder and silently ignores
+# sdkconfig.defaults. This points it back here (esp-idf-sys BUILD-OPTIONS.md).
+CARGO_WORKSPACE_DIR = { value = "", relative = true }

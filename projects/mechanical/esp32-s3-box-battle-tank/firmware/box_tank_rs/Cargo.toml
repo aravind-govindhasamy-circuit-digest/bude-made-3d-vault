@@ -21,6 +21,7 @@ anyhow = "1"
 esp-idf-svc = "0.54.2"
 mfrc522 = "0.8.0"
 sha1_smol = "1.0.1"
+embedded-svc = { version = "0.29", default-features = false }
 
 [build-dependencies]
 embuild = "0.33"

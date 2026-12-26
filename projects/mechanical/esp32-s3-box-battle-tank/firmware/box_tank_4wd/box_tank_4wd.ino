@@ -51,7 +51,7 @@
 // starting duty, and brakes by holding EN high with IN1 = IN2 = HIGH.
 #define MOTOR_DRIVER_L298N 1
 
-static const char *AP_PASSWORD = "battle123";   // 8+ characters
+static const char *AP_PASSWORD = "battle123";   // default only: public, so set your own from the page
 
 static const uint32_t FAILSAFE_MS = 300;        // brake if the phone goes quiet
 static const bool  INVERT_LEFT  = false;        // flip if a track runs backwards
@@ -97,7 +97,7 @@ static bool     failsafe = true;
 
 // saved settings (set from the page, kept in flash)
 Preferences prefs;
-static String camUrl, homeSsid, homePass, hostName;
+static String camUrl, homeSsid, homePass, hostName, apPass;
 
 WebServer http(80);
 WiFiServer wsServer(81);
@@ -272,11 +272,16 @@ void handleCfg() {   // never sends the Wi-Fi password back
   http.send(200, "application/json", js);
 }
 
-void handleSave() {
-  String cam = http.arg("cam"), ssid = http.arg("ssid"), pass = http.arg("pass");
+void handleSave() {   // the page POSTs a form; http.arg() reads the body
+  String cam = http.arg("cam"), ssid = http.arg("ssid"), pass = http.arg("pass"), ap = http.arg("appass");
   cam.trim(); ssid.trim();
   if (cam.length() && !cam.startsWith("http://") && !cam.startsWith("https://")) cam = "http://" + cam;
-  bool wifiChanged = (ssid != homeSsid) || (pass.length() > 0 && pass != homePass);
+  if (ap.length() && (ap.length() < 8 || ap.length() > 63)) {
+    http.send(400, "text/plain", "The tank password must be 8 to 63 characters"); return;
+  }
+  bool apChanged = ap.length() && ap != apPass;
+  if (apChanged) prefs.putString("appass", ap);
+  bool wifiChanged = (ssid != homeSsid) || (pass.length() > 0 && pass != homePass) || apChanged;
   prefs.putString("cam", cam); camUrl = cam;
   if (wifiChanged) {
     prefs.putString("ssid", ssid);
@@ -309,6 +314,8 @@ void setup() {
   camUrl   = prefs.getString("cam", "");
   homeSsid = prefs.getString("ssid", "");
   homePass = prefs.getString("pass", "");
+  apPass   = prefs.getString("appass", AP_PASSWORD);
+  if (apPass.length() < 8 || apPass.length() > 63) apPass = AP_PASSWORD;
   char host[16]; snprintf(host, sizeof(host), "boxtank-%02x", myId);
   hostName = host;
 
@@ -323,7 +330,7 @@ void setup() {
   } else {
     WiFi.mode(WIFI_AP);
   }
-  WiFi.softAP(myName, AP_PASSWORD, ch, 0, 3);   // up to 3 clients: phone + camera + spare
+  WiFi.softAP(myName, apPass.c_str(), ch, 0, 3);   // up to 3 clients: phone + camera + spare
   WiFi.setSleep(false);                         // lower, steadier latency for driving
   MDNS.begin(host);
 
@@ -338,8 +345,11 @@ void setup() {
 
   delay(500);
   Serial.printf("\n%s (ID %02X), Wi-Fi channel %d\n", myName, myId, ch);
-  Serial.printf("join %s, password %s, open http://%s\n", myName, AP_PASSWORD,
-                WiFi.softAPIP().toString().c_str());
+  if (apPass == AP_PASSWORD)
+    Serial.printf("join %s with the DEFAULT password %s (public: set your own in the page's settings)\n", myName, AP_PASSWORD);
+  else
+    Serial.printf("join %s with your saved password\n", myName);
+  Serial.printf("open http://%s\n", WiFi.softAPIP().toString().c_str());
   if (homeSsid.length()) {
     if (WiFi.status() == WL_CONNECTED)
       Serial.printf("also on %s: open http://%s or http://%s.local\n", homeSsid.c_str(),

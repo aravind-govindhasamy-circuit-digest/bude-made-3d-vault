@@ -4,15 +4,53 @@ The 4WD drive firmware ([../box_tank_4wd](../box_tank_4wd/)) ported to Rust on
 ESP-IDF, for the ESP32-S3-BOX-3 on its DOCK. It keeps the same pins, Wi-Fi
 network, phone page (read straight from `../box_tank_4wd/page.h`), WebSocket on
 port 81, 300 ms failsafe, soft start, saved settings and RC522 reader. It is set
-for the L298N (`const L298N: bool = true;` in `src/main.rs`).
+for the L298N (`const L298N: bool = true;` in `src/drive.rs`).
 
 Not ported: mDNS (`boxtank-xx.local`). On home Wi-Fi, open the tank by the IP
 address the serial log prints.
 
-> Status, Dec 26 2026: ESP-IDF builds with it, but the Rust code itself has not
-> compiled through yet (first build in progress). Not flashed, not driven with motors.
+> Status, Dec 26 2026: builds; not flashed yet and not driven with motors.
 > At every boot it checks the WebSocket handshake against RFC 6455's example,
-> the drive maths and the page, and stops with a message if any check fails.
+> the drive maths, the settings checks and the page, and stops with a message
+> if any check fails.
+
+## How it's built
+
+| File | Does |
+|---|---|
+| `src/main.rs` | Start-up: motors braked, Wi-Fi, HTTP, threads |
+| `src/drive.rs` | Motors, drive maths, and the 10 ms drive loop (the settings to tune are at the top) |
+| `src/ws.rs` | The phone's WebSocket on port 81 |
+| `src/web.rs` | The page, settings (checked, kept in NVS) and `/card` |
+
+Each part runs on its own, so a slow or hostile network client can't keep the
+motors running:
+- **The drive loop runs alone on the main task.** It only reads the latest
+  command, so the 300 ms failsafe always brakes in time. If the loop ever
+  stalls for 2 s, the **task watchdog** resets the chip, and the motors are
+  braked again at boot.
+- **The WebSocket has its own thread.** A phone that goes silent for 2 s is
+  dropped, and the newest phone takes over.
+- **ESP-IDF's HTTP server** runs the page and settings in its own task.
+- **An `aux` thread** reads the RC522 and rejoins home Wi-Fi if it drops.
+
+## Security
+
+- **Tank Wi-Fi password:** WPA2. The default `battle123` is public (it's in this
+  repo), so set your own in the page's settings (8 to 63 characters). The serial
+  log warns while the default is in use and never prints a saved password.
+- **Settings are POSTed** in the request body, never in the URL, and every field
+  is checked (lengths, WPA rules, http/https camera address) before it's saved.
+  `/cfg` never sends a password back.
+- **Other websites can't drive it or change it.** A WebSocket or settings POST
+  from a page on another site (the Origin header) is refused. That stops a web
+  page the phone happens to open from reaching `192.168.4.1`.
+- **Not covered:** when the tank is also on your home Wi-Fi, anyone on that
+  network can open the page and drive it. Leave home Wi-Fi empty if that matters.
+
+Worth adding on the hardware side: a 10 kΩ pull-down from each of ENA and ENB to
+GND. It keeps the motors off during the instant after a reset, before the
+firmware drives the pins (most L298N boards have no resistor there).
 
 ## The board (read from it on Dec 26 2026)
 
@@ -61,9 +99,14 @@ It loads both environments, builds in release, flashes with `partitions.csv`
 (a 3 MB app) and opens the serial monitor. The first build compiles ESP-IDF and
 takes about 10 minutes.
 
-Two things that look odd but are needed:
+Three things that look odd but are needed:
 - **The build goes to `C:\bt`** (`.cargo/config.toml`). esp-idf-sys refuses a
   target path longer than 10 characters on Windows.
+- **`CARGO_WORKSPACE_DIR` in `.cargo/config.toml`.** With the target folder moved,
+  embuild can't find this folder and silently ignores `sdkconfig.defaults`. Then
+  the main task gets 3.5 KB of stack and the log goes to the wrong port. After
+  changing `sdkconfig.defaults`, run `cargo clean --release -p esp-idf-sys` so
+  it's applied.
 - **`libc` is held at 0.2.191** (and `rustix` at 1.1.4) in `Cargo.lock`. libc
   0.2.192 dropped `flock` for ESP-IDF targets, which breaks esp-idf-sys 0.39's
   build. Don't run a plain `cargo update` until esp-idf-sys has caught up.
