@@ -286,9 +286,15 @@ terminal left empty, or use option A's TB6612s, which lose far less.
 
 1. Bank **port 1** to the DOCK USB-C with the A-to-C cable (the BOX keeps its
    own port, as before).
-2. Bank **port 2** to the cut USB cable. Red (5 V) through the SS12D00 switch
-   to the L298N's **12V** terminal, and on from there to its **+5V** terminal.
-   Black to **GND**.
+2. Bank **port 2** to a USB-A plug breakout board (a USB-A plug on a small
+   board with VBUS, D-, D+ and GND pins), or to any old USB cable with its far
+   end cut off. Jumper wires from VBUS (5 V) to the L298N's **12V** terminal,
+   and on from there to its **+5V** terminal. GND to **GND**. Leave D- and D+
+   empty. Dupont jumpers are thin, so keep these two short. If they get warm,
+   double them up.
+
+   There's no switch: to stop the motors, unplug port 2. The BOX stays on
+   port 1.
 3. One 1000 uF capacitor across 12V and GND, stripe to GND (recommended; see
    below).
 4. A jumper from a DOCK GND pin to the L298N GND. The shared ground is needed
@@ -310,7 +316,7 @@ On the L298N:
 capacitors, and it may run without. It's still worth the few rupees here,
 because the L298's logic now sits on the motor supply with only 0.5 V to spare
 above its 4.5 V minimum, and the 1 kHz motor PWM pulls current in pulses
-through the thin USB cable. The capacitor smooths those pulses. If you build
+through thin jumper wires. The capacitor smooths those pulses. If you build
 without it and the motors stutter or cut out as they start, add it first.
 
 ### Logic for option D (same 6 GPIOs)

@@ -68,13 +68,18 @@
 <rect x="268" y="810" width="8" height="20" rx="0" fill="#2f6fd6" stroke="none" stroke-width="2" />
 <rect x="284" y="805" width="46" height="30" rx="3" fill="#c9c9c9" stroke="#888" stroke-width="2" />
 <text x="272" y="794" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" text-anchor="end" fill="#fff">port 1</text>
-<polyline points="330,520 410,520" fill="none" stroke="#2a2a2a" stroke-width="18" stroke-linecap="round"/>
-<rect x="404" y="490" width="22" height="60" rx="6" fill="#2a2a2a" stroke="none" stroke-width="2" />
-<text x="300" y="470" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#555">cut USB cable</text>
+<rect x="330" y="478" width="84" height="84" rx="6" fill="#1e6b45" stroke="#124a2f" stroke-width="2" />
+<rect x="400" y="495" width="10" height="10" rx="0" fill="#d4af37" stroke="none" stroke-width="2" />
+<text x="394" y="504" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#e8f5ee">5V</text>
+<rect x="400" y="508" width="10" height="10" rx="0" fill="#d4af37" stroke="none" stroke-width="2" />
+<text x="394" y="517" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#e8f5ee">D-</text>
+<rect x="400" y="522" width="10" height="10" rx="0" fill="#d4af37" stroke="none" stroke-width="2" />
+<text x="394" y="531" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#e8f5ee">D+</text>
+<rect x="400" y="535" width="10" height="10" rx="0" fill="#d4af37" stroke="none" stroke-width="2" />
+<text x="394" y="544" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#e8f5ee">G</text>
+<text x="300" y="466" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#555">USB-A plug breakout</text>
+<text x="300" y="596" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" text-anchor="start" fill="#555">(or any old USB cable, far end cut off)</text>
 <text x="300" y="880" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#555">USB-A to USB-C</text>
-<rect x="640" y="480" width="90" height="40" rx="6" fill="#1d1d1d" stroke="none" stroke-width="2" />
-<rect x="660" y="491" width="26" height="18" rx="3" fill="#f4f4f4" stroke="none" stroke-width="2" />
-<text x="685" y="466" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" fill="#555">motor switch (SS12D00)</text>
 <rect x="1166" y="590" width="48" height="56" rx="8" fill="#1d3f8f" stroke="#122a60" stroke-width="2" />
 <rect x="1198" y="590" width="12" height="56" rx="0" fill="#cfd8ea" stroke="none" stroke-width="2" />
 <text x="1152" y="624" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="17" font-weight="normal" text-anchor="end" fill="#555">1000 µF</text>
@@ -129,6 +134,8 @@
 <text x="1406" y="787" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1b1916">3</text>
 <circle cx="1046" cy="617" r="15" fill="#fff" stroke="#1b1916" stroke-width="3"/>
 <text x="1046" y="624" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1b1916">4</text>
+<circle cx="520" cy="460" r="15" fill="#fff" stroke="#1b1916" stroke-width="3"/>
+<text x="520" y="467" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1b1916">5</text>
 <circle cx="1704" cy="541" r="15" fill="#fff" stroke="#1b1916" stroke-width="3"/>
 <text x="1704" y="548" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1b1916">1</text>
 <text x="1730" y="548" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#1b1916">5V-EN jumper OFF</text>
@@ -145,6 +152,10 @@
 <text x="1704" y="782" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1b1916">4</text>
 <text x="1730" y="782" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#1b1916">1000 µF across 12V and GND,</text>
 <text x="1730" y="808" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#555">stripe to GND (recommended)</text>
+<circle cx="1704" cy="853" r="15" fill="#fff" stroke="#1b1916" stroke-width="3"/>
+<text x="1704" y="860" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="middle" fill="#1b1916">5</text>
+<text x="1730" y="860" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" text-anchor="start" fill="#1b1916">No switch: unplug port 2</text>
+<text x="1730" y="886" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="18" font-weight="normal" text-anchor="start" fill="#555">(the breakout) to stop the motors</text>
 <g transform="translate(1000 150)">
     <rect x="18" y="-14" width="20" height="16" rx="3" fill="#f4f4f4" stroke="#bbb"/>
     <rect x="18" y="98" width="20" height="16" rx="3" fill="#f4f4f4" stroke="#bbb"/>
@@ -196,7 +207,7 @@
 <text x="1433" y="118" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="54" font-weight="bold" text-anchor="middle" fill="#1b1916">LEFT MOTORS</text>
 <text x="1433" y="1336" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="54" font-weight="bold" text-anchor="middle" fill="#1b1916">RIGHT MOTORS</text>
 <text x="60" y="70" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" text-anchor="start" fill="#1b1916">BOX Tank 4WD: one L298N, power bank direct</text>
-<text x="60" y="108" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#444">Plain 5 V, no booster. Same 6 GPIOs; firmware MOTOR_DRIVER_L298N 1.</text>
+<text x="60" y="108" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="22" font-weight="normal" text-anchor="start" fill="#444">Plain 5 V, no booster, no switch. Same 6 GPIOs; firmware MOTOR_DRIVER_L298N 1.</text>
 <text x="60" y="1290" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" text-anchor="start" fill="#1b1916">Signal wires from the DOCK (3.3 V logic is fine for the L298N)</text>
 <rect x="60" y="1314" width="42" height="12" rx="3" fill="#f2c300" stroke="none" stroke-width="2" />
 <text x="114" y="1326" font-family="DejaVu Sans, Verdana, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" text-anchor="start" fill="#1b1916">GPIO 10 → ENA (left speed)</text>
