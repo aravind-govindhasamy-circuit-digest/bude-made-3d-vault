@@ -1,0 +1,13 @@
+# Rust std needs a bigger main task stack than C.
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16000
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+# 1 ms ticks, so the 1 ms loop sleep is 1 ms and not 10.
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+# Logs on the BOX's own USB-C port (USB Serial/JTAG), not the header UART.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# Phones send long headers; the 512-byte default answers 431.
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+CONFIG_HTTPD_MAX_URI_LEN=1024
+# http server + WebSocket listener + phone + camera fit easily.
+CONFIG_LWIP_MAX_SOCKETS=16

@@ -387,6 +387,10 @@ standoffs, zip ties or foam tape:
 
 ## Firmware
 
+**Rust version (Dec 26):** [firmware/box_tank_rs](firmware/box_tank_rs/) is the
+same firmware in Rust on ESP-IDF v5.5.6, set for the L298N, with the board's
+details read from your BOX-3 and a one-command `flash.ps1`. Use either one.
+
 [firmware/box_tank_4wd](firmware/box_tank_4wd/) is the drive firmware from
 [firmware/box_tank](firmware/box_tank/) (kept unchanged) with:
 

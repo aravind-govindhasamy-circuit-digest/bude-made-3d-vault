@@ -45,11 +45,11 @@
 // ======================= settings you may want to change ===================
 // Which motor driver you wired (see CHASSIS-4WD.md):
 //   0 = 2 x TB6612FNG on the bank's 5 V (default)
-//   1 = 2 x L298N on about 8 V from an XL6009 boost module
+//   1 = L298N: 2 boards on 8 to 9 V (options B, C) or 1 board on the bank's 5 V (option D)
 // Same 6 pins either way. Setting 1 drops the PWM to 1 kHz (the L298N's old
 // transistors are too slow for 20 kHz; you'll hear a faint whine), raises the
 // starting duty, and brakes by holding EN high with IN1 = IN2 = HIGH.
-#define MOTOR_DRIVER_L298N 0
+#define MOTOR_DRIVER_L298N 1
 
 static const char *AP_PASSWORD = "battle123";   // 8+ characters
 

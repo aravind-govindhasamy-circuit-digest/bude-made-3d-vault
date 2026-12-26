@@ -1,0 +1,26 @@
+[package]
+name = "box_tank_rs"
+version = "0.1.0"
+edition = "2021"
+description = "BOX tank 4WD drive firmware in Rust on ESP-IDF (ESP32-S3-BOX-3)"
+
+[[bin]]
+name = "box_tank_rs"
+harness = false # no test harness on the chip
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[dependencies]
+log = "0.4"
+anyhow = "1"
+esp-idf-svc = "0.54.2"
+mfrc522 = "0.8.0"
+sha1_smol = "1.0.1"
+
+[build-dependencies]
+embuild = "0.33"

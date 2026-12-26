@@ -1,0 +1,17 @@
+[build]
+target = "xtensa-esp32s3-espidf"
+# esp-idf-sys builds ESP-IDF inside the target folder and, on Windows, refuses a
+# target path longer than 10 characters. So the build lives outside the repo.
+target-dir = "C:/bt"
+
+[target.xtensa-esp32s3-espidf]
+linker = "ldproxy"
+rustflags = ["--cfg", "espidf_time64"]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+MCU = "esp32s3"
+# Use the ESP-IDF that is already installed and activated (flash.ps1 runs its export.ps1).
+ESP_IDF_TOOLS_INSTALL_DIR = "fromenv"
