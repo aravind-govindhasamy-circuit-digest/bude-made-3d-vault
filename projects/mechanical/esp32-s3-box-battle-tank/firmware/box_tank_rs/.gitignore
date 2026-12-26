@@ -1,3 +1,5 @@
 /target
 /.embuild
 sdkconfig
+# Wi-Fi name and password (copy src/secrets.rs.example)
+/src/secrets.rs

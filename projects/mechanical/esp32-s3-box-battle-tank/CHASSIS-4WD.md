@@ -387,9 +387,11 @@ standoffs, zip ties or foam tape:
 
 ## Firmware
 
-**Rust version (Dec 26):** [firmware/box_tank_rs](firmware/box_tank_rs/) is the
-same firmware in Rust on ESP-IDF v5.5.6, set for the L298N, with the board's
-details read from your BOX-3 and a one-command `flash.ps1`. Use either one.
+**Rust version (Dec 26):** [firmware/box_tank_rs](firmware/box_tank_rs/), in Rust
+on ESP-IDF v5.5.6, set for the L298N, is driven by the Rover Arcade game in
+Jetson_Projects (`04_autonomous_rover/game/rover_arcade.py`) over the office
+Wi-Fi. It has no phone page and no network of its own, and it shows its IP and
+status on the BOX screen. The Arduino version below still has the phone page.
 
 [firmware/box_tank_4wd](firmware/box_tank_4wd/) is the drive firmware from
 [firmware/box_tank](firmware/box_tank/) (kept unchanged) with:

@@ -1,11 +1,10 @@
 //! Motors, drive maths and the drive loop.
 //!
-//! The drive loop owns the motors and never waits on the network: the WebSocket and
-//! HTTP run in other threads and only leave the latest command in `State`. So the
-//! failsafe brakes within FAILSAFE whatever Wi-Fi does. The task watchdog resets
-//! the chip if this loop ever stalls.
+//! The drive loop owns the motors and never waits on the network: the game's HTTP
+//! commands (cmd.rs) run in another task and only leave the latest command in
+//! `State`. So the failsafe brakes within FAILSAFE whatever Wi-Fi does. The task
+//! watchdog resets the chip if this loop ever stalls.
 
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -21,7 +20,15 @@ use crate::lock;
 /// true = L298N (options B, C, D: 1 kHz, higher start duty, brake with EN high).
 /// false = 2 x TB6612FNG (20 kHz).
 pub const L298N: bool = true;
-pub const FAILSAFE: Duration = Duration::from_millis(300); // brake if the phone goes quiet
+/// Brake if the game goes quiet. The Grid rover protocol's own hold time: the game
+/// sends a command every 100 ms and expects the rover to stop 0.5 s after the last.
+pub const FAILSAFE: Duration = Duration::from_millis(500);
+/// The game's speed (m/s) that means full power. 0.35 is the game's hard cap
+/// (V_HARD_MAX in teach_repeat/drive.py), so its top speed is this tank's top speed.
+/// Not measured: the tank has no wheel encoders.
+pub const FULL_SPEED_MPS: f32 = 0.35;
+/// The game's turn rate (deg/s, counter-clockwise) that means a full spin; the game's W_CAP.
+pub const FULL_TURN_DPS: f32 = 60.0;
 const INVERT_LEFT: bool = false; // flip if a side runs backwards
 const INVERT_RIGHT: bool = false;
 const SWAP_SIDES: bool = false; // flip if left/right are swapped
@@ -34,16 +41,25 @@ pub const MOTOR_HZ: u32 = if L298N { 1_000 } else { 20_000 };
 pub const MAXD: i32 = 1023; // 10-bit PWM
 const TICK: Duration = Duration::from_millis(10);
 
-/// What the phone asks for, and what the motors are doing. Shared between threads.
-#[derive(Default)]
+/// What the game asks for, and what the motors are doing. Shared between threads.
+#[derive(Default, Clone)]
 pub struct State {
-    pub x: i32, // joystick, -100..100
-    pub y: i32,
-    pub last_cmd: Option<Instant>, // None until the connected phone sends one
-    pub phone: bool,
+    pub v: f32, // commanded speed, m/s (forward +)
+    pub w: f32, // commanded turn, deg/s (counter-clockwise = left +)
+    pub last_cmd: Option<Instant>, // None until the game sends one
+    pub x: f32, // estimated pose for the game: metres and degrees (counter-clockwise)
+    pub y: f32,
+    pub yaw: f32,
     pub l: i32, // current duty, -MAXD..MAXD
     pub r: i32,
     pub failsafe: bool,
+}
+
+impl State {
+    /// True while the game's last command is under FAILSAFE old.
+    pub fn fresh(&self) -> bool {
+        self.last_cmd.is_some_and(|t| t.elapsed() < FAILSAFE)
+    }
 }
 pub type Shared = Arc<Mutex<State>>;
 
@@ -108,8 +124,25 @@ fn mix(x: i32, y: i32) -> (i32, i32) {
     (to_duty(l as i32), to_duty(r as i32))
 }
 
+/// The game's speed and turn rate -> joystick (x right +, y forward +), -100..100.
+/// A counter-clockwise turn (w > 0) is a left turn, so x goes negative.
+fn vw_to_stick(v: f32, w: f32) -> (i32, i32) {
+    let pct = |a: f32, full: f32| (a / full * 100.0).round().clamp(-100.0, 100.0) as i32;
+    (-pct(w, FULL_TURN_DPS), pct(v, FULL_SPEED_MPS))
+}
+
+/// Moves the pose estimate on by one step of the commanded speed and turn.
+// ponytail: commanded, not measured (no encoders, IMU not read): a stalled or slipping
+// tank still "moves" for the game. Use the BOX-3 IMU's gyro for yaw if the drift matters.
+fn advance(x: f32, y: f32, yaw: f32, v: f32, w: f32, dt: f32) -> (f32, f32, f32) {
+    let yaw = yaw + w * dt;
+    let (s, c) = yaw.to_radians().sin_cos();
+    let wrapped = (yaw + 180.0).rem_euclid(360.0) - 180.0;
+    (x + v * c * dt, y + v * s * dt, wrapped)
+}
+
 /// Every 10 ms: latest command -> mix -> ramp -> motors. Never returns.
-pub fn run(mut left: Motor, mut right: Motor, shared: Shared, restart: &AtomicBool) -> ! {
+pub fn run(mut left: Motor, mut right: Motor, shared: Shared) -> ! {
     let wdt = unsafe { sys::esp_task_wdt_add(core::ptr::null_mut()) };
     if wdt != sys::ESP_OK {
         warn!("task watchdog not watching the drive loop (error {wdt})");
@@ -117,16 +150,22 @@ pub fn run(mut left: Motor, mut right: Motor, shared: Shared, restart: &AtomicBo
     let (mut cur_l, mut cur_r, mut failsafe) = (0, 0, true);
     let mut motor_ok = true; // log a motor error once, not 100 times a second
     let mut next = Instant::now();
+    let mut prev = next;
     loop {
-        let (fresh, x, y) = {
+        let (fresh, v, w) = {
             let s = lock(&shared);
-            (s.phone && s.last_cmd.is_some_and(|t| t.elapsed() < FAILSAFE), s.x, s.y)
+            (s.fresh(), s.v, s.w)
         };
         if fresh == failsafe {
             failsafe = !fresh;
-            info!("{}", if failsafe { "FAILSAFE: no commands, motors braked" } else { "driving" });
+            info!("{}", if failsafe { "FAILSAFE: no commands from the game, motors braked" } else { "game commands arriving" });
         }
-        let (tl, tr) = if fresh { mix(x, y) } else { (0, 0) };
+        let (tl, tr) = if fresh {
+            let (x, y) = vw_to_stick(v, w);
+            mix(x, y)
+        } else {
+            (0, 0)
+        };
         cur_l = ramp_to(cur_l, tl);
         cur_r = ramp_to(cur_r, tr);
         match apply(&mut left, &mut right, cur_l, cur_r) {
@@ -137,14 +176,15 @@ pub fn run(mut left: Motor, mut right: Motor, shared: Shared, restart: &AtomicBo
             }
             Err(_) => {}
         }
+        let now = Instant::now();
+        let dt = (now - prev).as_secs_f32();
+        prev = now;
         {
             let mut s = lock(&shared);
+            if fresh {
+                (s.x, s.y, s.yaw) = advance(s.x, s.y, s.yaw, v, w, dt);
+            }
             (s.l, s.r, s.failsafe) = (cur_l, cur_r, failsafe);
-        }
-        if restart.load(Ordering::SeqCst) {
-            apply(&mut left, &mut right, 0, 0).ok();
-            std::thread::sleep(Duration::from_millis(300));
-            unsafe { sys::esp_restart() };
         }
         unsafe { sys::esp_task_wdt_reset() };
         next += TICK;
@@ -166,5 +206,15 @@ pub fn self_test() -> Result<()> {
     ensure!(mix(5, -5) == (0, 0), "the stick dead zone moved the motors");
     let (l, r) = mix(100, 0); // spin on the spot: equal and opposite
     ensure!(l > 0 && r < 0 && l == -r, "spin on the spot gave {l}, {r}");
+    // The game's units and signs: full speed is full ahead, w > 0 turns left, v < 0 reverses.
+    ensure!(vw_to_stick(FULL_SPEED_MPS, 0.0) == (0, 100), "full speed gave {:?}", vw_to_stick(FULL_SPEED_MPS, 0.0));
+    let (sx, sy) = vw_to_stick(0.0, FULL_TURN_DPS);
+    let (l, r) = mix(sx, sy);
+    ensure!(l < 0 && r > 0, "a counter-clockwise turn gave L {l}, R {r} (should turn left)");
+    let (sx, sy) = vw_to_stick(-FULL_SPEED_MPS, 0.0);
+    ensure!(mix(sx, sy) == (-MAXD, -MAXD), "full reverse gave {:?}", mix(sx, sy));
+    ensure!(vw_to_stick(9.0, -900.0) == (100, 100), "out-of-range command not clamped");
+    let (x, y, yaw) = advance(0.0, 0.0, 170.0, 1.0, 20.0, 1.0); // turns past 180: wraps to -170
+    ensure!((yaw + 170.0).abs() < 1e-3 && x < -0.9 && y.abs() < 0.2, "pose step gave {x}, {y}, {yaw}");
     Ok(())
 }
