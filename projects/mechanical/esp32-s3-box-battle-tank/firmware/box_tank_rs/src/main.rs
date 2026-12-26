@@ -16,11 +16,13 @@ mod drive;
 mod screen;
 mod secrets;
 
+use std::collections::VecDeque;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
 use anyhow::{anyhow, Result};
 use esp_idf_svc::eventloop::EspSystemEventLoop;
+use esp_idf_svc::log::{EspIdfLogFilter, EspLogger};
 use esp_idf_svc::hal::gpio::PinDriver;
 use esp_idf_svc::hal::ledc::{config::TimerConfig, LedcDriver, LedcTimerDriver, Resolution};
 use esp_idf_svc::hal::peripherals::Peripherals;
@@ -32,7 +34,7 @@ use esp_idf_svc::netif::{EspNetif, NetifConfiguration, NetifStack};
 use esp_idf_svc::nvs::EspDefaultNvsPartition;
 use esp_idf_svc::sys;
 use esp_idf_svc::wifi::{AuthMethod, ClientConfiguration, Configuration, EspWifi, WifiDriver};
-use log::{error, info, warn};
+use log::{error, info, warn, Level, Log, Metadata, Record};
 use mfrc522::comm::blocking::spi::SpiInterface;
 use mfrc522::Mfrc522;
 
@@ -62,9 +64,47 @@ pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
+/// Seconds since boot.
+pub fn uptime_s() -> u64 {
+    (unsafe { sys::esp_timer_get_time() } / 1_000_000) as u64
+}
+
+/// The serial log as before, plus the last warnings and errors kept for /status, so
+/// they can be read over Wi-Fi without a USB cable.
+struct BoxLogger;
+static ESP_LOG: EspLogger = EspLogger::new(EspIdfLogFilter::new());
+static BOX_LOGGER: BoxLogger = BoxLogger;
+static RECENT: Mutex<VecDeque<String>> = Mutex::new(VecDeque::new());
+const RECENT_MAX: usize = 10;
+
+impl Log for BoxLogger {
+    fn enabled(&self, m: &Metadata) -> bool {
+        ESP_LOG.enabled(m)
+    }
+    fn log(&self, r: &Record) {
+        ESP_LOG.log(r);
+        if r.level() <= Level::Warn {
+            let line = format!("{}s {} {}", uptime_s(), r.level(), r.args());
+            let mut q = lock(&RECENT);
+            if q.len() >= RECENT_MAX {
+                q.pop_front();
+            }
+            q.push_back(line);
+        }
+    }
+    fn flush(&self) {}
+}
+
+/// The last warnings and errors, oldest first, each stamped with seconds since boot.
+pub fn recent_errors() -> Vec<String> {
+    lock(&RECENT).iter().cloned().collect()
+}
+
 fn main() {
     sys::link_patches();
-    esp_idf_svc::log::EspLogger::initialize_default();
+    if log::set_logger(&BOX_LOGGER).is_ok() {
+        ESP_LOG.filter().initialize(); // the log level from sdkconfig, as before
+    }
     // Every start-up error lands here instead of panicking. The motors were braked
     // first thing (or never started); restart and try again rather than sit half-up.
     if let Err(e) = run() {

@@ -44,7 +44,7 @@ Then open `http://localhost:8095/` (or `http://<jetson-ip>:8095/` when it runs o
 |---|---|
 | `POST /cmd` | `{"cmd":"vel","v":0.2,"w":-30,"hold":1}`: v m/s (forward +), w deg/s (counter-clockwise = left +). Clamped to 0.35 m/s and 60 deg/s. |
 | `POST /cmd` | `stop` or `{"cmd":"stop"}`: brake now. |
-| `GET /status` | `{"x","y","yaw","v","w","l","r","fs","card","rst","name"}` |
+| `GET /status` | `{"x","y","yaw","v","w","l","r","fs","card","rst","up","errors","name"}` |
 
 - **Hold:** every command holds for 0.5 s, the Grid rover's hold time. Without a
   new one the motors brake. The game sends one every 100 ms.
@@ -56,8 +56,15 @@ Then open `http://localhost:8095/` (or `http://<jetson-ip>:8095/` when it runs o
   - `l`, `r`: motor power in %.
   - `fs`: true while braked for lack of commands.
   - `rst`: why the chip last restarted.
+  - `up`: seconds since that restart.
+  - `errors`: the last 10 warnings and errors from the firmware's own log, each
+    as `"<up>s <level> <message>"`, oldest first. An empty list means none since
+    the restart. Open `http://<box-ip>/status` in a browser to read them without
+    the USB cable.
   - No `bv` and no `imu`: there's no battery reading and the IMU isn't read
-    yet. The game skips both checks when they're missing.
+    yet. Rover Arcade skips both checks when they're missing. The 3D tank
+    battle's Real Rover button (`rover_sim_3d.py`) skips the battery check and
+    reports "no battery reading".
 
 ## The screen
 

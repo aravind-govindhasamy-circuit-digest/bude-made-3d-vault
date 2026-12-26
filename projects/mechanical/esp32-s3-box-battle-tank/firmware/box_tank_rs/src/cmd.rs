@@ -55,12 +55,13 @@ fn round(a: f32, places: i32) -> f64 {
     (f64::from(a) * k).round() / k
 }
 
-fn status_json(st: &State, info: &Info, name: &str, rst: &str) -> String {
+fn status_json(st: &State, info: &Info, name: &str, rst: &str, up: u64, errors: &[String]) -> String {
     json!({
         "x": round(st.x, 3), "y": round(st.y, 3), "yaw": round(st.yaw, 1),
         "v": round(st.v, 3), "w": round(st.w, 1),
         "l": st.l * 100 / MAXD, "r": st.r * 100 / MAXD, "fs": st.failsafe,
         "card": info.card, "rst": rst, "name": name,
+        "up": up, "errors": errors,
     })
     .to_string()
 }
@@ -108,7 +109,7 @@ pub fn register(
     http.fn_handler("/status", Method::Get, move |req| {
         let st = lock(&shared).clone();
         let inf = lock(&info).clone();
-        reply(req, 200, &status_json(&st, &inf, &name, rst))
+        reply(req, 200, &status_json(&st, &inf, &name, rst, crate::uptime_s(), &crate::recent_errors()))
     })?;
     Ok(())
 }
@@ -127,8 +128,10 @@ pub fn self_test() -> Result<()> {
     ensure!(from_browser(Some("http://evil.example")) && !from_browser(None), "Origin check");
     let st = State { x: 1.23456, yaw: -90.04, l: MAXD, failsafe: true, ..Default::default() };
     let inf = Info { card: "04A1B2".into(), ..Default::default() };
-    let js: Value = serde_json::from_str(&status_json(&st, &inf, "BoxTank-EA", "POWERON")).map_err(anyhow::Error::from)?;
+    let errs = ["5s WARN screen: \"x\"".to_string()];
+    let js: Value = serde_json::from_str(&status_json(&st, &inf, "BoxTank-EA", "POWERON", 42, &errs)).map_err(anyhow::Error::from)?;
     ensure!(js["x"] == 1.235 && js["y"] == 0.0 && js["yaw"] == -90.0, "status pose: {js}");
     ensure!(js["l"] == 100 && js["fs"] == true && js["card"] == "04A1B2" && js.get("bv").is_none(), "status: {js}");
+    ensure!(js["up"] == 42 && js["errors"][0] == errs[0], "status errors: {js}");
     Ok(())
 }

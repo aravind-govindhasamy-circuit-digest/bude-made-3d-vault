@@ -1,5 +1,6 @@
 //! Status on the BOX-3's 2.4" screen, in its own thread so it can never hold up the
-//! motors. A screen fault is logged and the tank keeps driving.
+//! motors. A failed draw is logged (and shows in /status) and retried a second later
+//! with the backlight left on; the tank keeps driving either way.
 //!
 //! Panel settings from Espressif's esp-box-3 BSP 3.2.1 (include/bsp/esp-box-3.h and
 //! esp-box-3.c): ILI9342C on SPI at 40 MHz (SCLK 7, MOSI 6, CS 5, DC 4), reset on 48
@@ -75,7 +76,10 @@ fn run(p: Pins, shared: &Shared, info: &SharedInfo, name: &str, rst: &str) -> Re
     reset.set_low()?;
     FreeRtos::delay_ms(120);
 
-    let spi = SpiDriver::new(p.spi, p.sclk, p.mosi, None::<AnyIOPin>, &config::DriverConfig::new().dma(Dma::Auto(4096)))?;
+    // No DMA: with DMA, every odd-sized write needs a fresh DMA buffer from the heap, which
+    // can fail once Wi-Fi and the game's requests are using it (the screen went dark about 5 s
+    // after boot, Dec 26). Without it esp-idf-hal sends 64-byte chunks: slower, never allocates.
+    let spi = SpiDriver::new(p.spi, p.sclk, p.mosi, None::<AnyIOPin>, &config::DriverConfig::new().dma(Dma::Disabled))?;
     let dev = SpiDeviceDriver::new(spi, Some(p.cs), &config::Config::new().baudrate(Hertz(40_000_000)))?;
     let mut buf = [0u8; 1024];
     let di = SpiInterface::new(dev, PinDriver::output(p.dc)?, &mut buf);
@@ -95,10 +99,12 @@ fn run(p: Pins, shared: &Shared, info: &SharedInfo, name: &str, rst: &str) -> Re
     info!("screen on");
 
     let mut shown: Vec<(String, Rgb565)> = Vec::new();
+    let mut last_err: Option<String> = None;
     loop {
         let st = lock(shared).clone();
         let inf = lock(info).clone();
         let now = lines(&st, &inf, name, rst);
+        let mut failed = None;
         for (i, line) in now.iter().enumerate() {
             if shown.get(i) != Some(line) {
                 let style = MonoTextStyleBuilder::new()
@@ -107,13 +113,30 @@ fn run(p: Pins, shared: &Shared, info: &SharedInfo, name: &str, rst: &str) -> Re
                     .background_color(Rgb565::BLACK)
                     .build();
                 // Padded to the full width, so the old text is overwritten in one pass (no flicker).
-                Text::with_baseline(&format!("{:<COLS$}", line.0), Point::new(4, 8 + 33 * i as i32), style, Baseline::Top)
-                    .draw(&mut d)
-                    .map_err(|e| anyhow!("LCD draw: {e:?}"))?;
+                let text = format!("{:<COLS$}", line.0);
+                if let Err(e) = Text::with_baseline(&text, Point::new(4, 8 + 33 * i as i32), style, Baseline::Top).draw(&mut d) {
+                    failed = Some(format!("{e:?}"));
+                    break;
+                }
             }
         }
-        shown = now;
-        std::thread::sleep(Duration::from_millis(250));
+        match failed {
+            None => {
+                if last_err.take().is_some() {
+                    info!("screen: drawing again");
+                }
+                shown = now;
+                std::thread::sleep(Duration::from_millis(250));
+            }
+            Some(e) => {
+                if last_err.as_deref() != Some(e.as_str()) {
+                    warn!("screen: draw failed ({e}), retrying every second; the tank still drives");
+                }
+                last_err = Some(e);
+                shown.clear(); // redraw every line once it works again
+                std::thread::sleep(Duration::from_secs(1));
+            }
+        }
     }
 }
 
