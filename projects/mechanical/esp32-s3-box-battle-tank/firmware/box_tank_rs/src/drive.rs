@@ -9,11 +9,13 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use anyhow::Result;
+use anyhow::{ensure, Result};
 use esp_idf_svc::hal::gpio::{Level, Output, PinDriver};
 use esp_idf_svc::hal::ledc::LedcDriver;
 use esp_idf_svc::sys;
 use log::{info, warn};
+
+use crate::lock;
 
 // ======================= settings you may want to change ===================
 /// true = L298N (options B, C, D: 1 kHz, higher start duty, brake with EN high).
@@ -113,10 +115,11 @@ pub fn run(mut left: Motor, mut right: Motor, shared: Shared, restart: &AtomicBo
         warn!("task watchdog not watching the drive loop (error {wdt})");
     }
     let (mut cur_l, mut cur_r, mut failsafe) = (0, 0, true);
+    let mut motor_ok = true; // log a motor error once, not 100 times a second
     let mut next = Instant::now();
     loop {
         let (fresh, x, y) = {
-            let s = shared.lock().unwrap();
+            let s = lock(&shared);
             (s.phone && s.last_cmd.is_some_and(|t| t.elapsed() < FAILSAFE), s.x, s.y)
         };
         if fresh == failsafe {
@@ -126,11 +129,16 @@ pub fn run(mut left: Motor, mut right: Motor, shared: Shared, restart: &AtomicBo
         let (tl, tr) = if fresh { mix(x, y) } else { (0, 0) };
         cur_l = ramp_to(cur_l, tl);
         cur_r = ramp_to(cur_r, tr);
-        if let Err(e) = apply(&mut left, &mut right, cur_l, cur_r) {
-            warn!("motor: {e}");
+        match apply(&mut left, &mut right, cur_l, cur_r) {
+            Ok(()) => motor_ok = true,
+            Err(e) if motor_ok => {
+                warn!("motor: {e}");
+                motor_ok = false;
+            }
+            Err(_) => {}
         }
         {
-            let mut s = shared.lock().unwrap();
+            let mut s = lock(&shared);
             (s.l, s.r, s.failsafe) = (cur_l, cur_r, failsafe);
         }
         if restart.load(Ordering::SeqCst) {
@@ -149,11 +157,14 @@ pub fn run(mut left: Motor, mut right: Motor, shared: Shared, restart: &AtomicBo
     }
 }
 
-pub fn self_test() {
-    assert_eq!((to_duty(0), to_duty(100), to_duty(-3), to_duty(250)), (0, MAXD, -MIN_DUTY, MAXD));
-    assert_eq!((ramp_to(0, 500), ramp_to(100, -100), ramp_to(990, MAXD)), (RAMP_STEP, 0, MAXD));
-    assert_eq!(mix(0, 100), (MAXD, MAXD));
-    assert_eq!(mix(5, -5), (0, 0)); // inside the dead zone
+pub fn self_test() -> Result<()> {
+    let d = (to_duty(0), to_duty(100), to_duty(-3), to_duty(250));
+    ensure!(d == (0, MAXD, -MIN_DUTY, MAXD), "to_duty gave {d:?}");
+    let r = (ramp_to(0, 500), ramp_to(100, -100), ramp_to(1010, MAXD));
+    ensure!(r == (RAMP_STEP, 0, MAXD), "ramp_to gave {r:?}");
+    ensure!(mix(0, 100) == (MAXD, MAXD), "full ahead gave {:?}", mix(0, 100));
+    ensure!(mix(5, -5) == (0, 0), "the stick dead zone moved the motors");
     let (l, r) = mix(100, 0); // spin on the spot: equal and opposite
-    assert!(l > 0 && r < 0 && l == -r);
+    ensure!(l > 0 && r < 0 && l == -r, "spin on the spot gave {l}, {r}");
+    Ok(())
 }

@@ -8,13 +8,15 @@ use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 
-use anyhow::Result;
+use anyhow::{ensure, Result};
 use embedded_svc::http::Headers;
 use esp_idf_svc::http::server::EspHttpServer;
 use esp_idf_svc::http::Method;
 use esp_idf_svc::io::Write;
 use esp_idf_svc::nvs::{EspNvs, NvsDefault};
-use log::info;
+use log::{error, info};
+
+use crate::lock;
 
 /// Default password for the tank's own network. It is in a public repo, so change it
 /// from the page's settings; the serial log warns until you do.
@@ -198,7 +200,7 @@ pub fn register(
     http.fn_handler("/cfg", Method::Get, move |req| {
         // never sends a password back
         let js = {
-            let s = s.lock().unwrap();
+            let s = lock(&s);
             format!(
                 "{{\"cam\":\"{}\",\"ssid\":\"{}\",\"sta\":\"{}\",\"host\":\"\"}}",
                 json_esc(&s.cam),
@@ -234,9 +236,16 @@ pub fn register(
             Ok(f) => f,
             Err(msg) => return reply(req, 400, msg),
         };
-        let restart = {
-            let mut s = settings.lock().unwrap();
-            save(form, &mut s, &nvs.lock().unwrap())?
+        let saved = {
+            let mut s = lock(&settings);
+            save(form, &mut s, &lock(&nvs))
+        };
+        let restart = match saved {
+            Ok(r) => r,
+            Err(e) => {
+                error!("saving settings failed: {e:#}");
+                return reply(req, 500, "Could not save to flash, try again");
+            }
         };
         info!("settings saved{}", if restart { ", Wi-Fi changed: restarting" } else { "" });
         reply(req, 200, if restart { "restart" } else { "ok" })?;
@@ -246,7 +255,7 @@ pub fn register(
 
     http.fn_handler("/card", Method::Get, move |req| {
         let js = {
-            let c = card.lock().unwrap();
+            let c = lock(&card);
             let age = c.at.filter(|_| !c.id.is_empty()).map_or("null".into(), |t| t.elapsed().as_secs().to_string());
             format!("{{\"reader\":{},\"card\":\"{}\",\"seconds_ago\":{age}}}", c.reader, c.id)
         };
@@ -262,21 +271,21 @@ pub fn register(
     Ok(())
 }
 
-pub fn self_test() {
-    assert_eq!(form_arg("cam=http%3A%2F%2Fa&ssid=My+Net&pass=", "ssid"), "My Net");
-    assert_eq!(url_decode("caf%C3%A9%2"), "café%2");
-    assert_eq!(
-        validate("cam=192.168.4.200%2Fstream&ssid=Home&pass=&appass="),
-        Ok(Form { cam: "http://192.168.4.200/stream".into(), ssid: "Home".into(), pass: "".into(), ap_pass: "".into() })
-    );
-    assert!(validate("cam=ftp%3A%2F%2Fx").is_err());
-    assert!(validate("pass=short").is_err());
-    assert!(validate("appass=12345678").is_ok());
-    assert!(validate(&format!("ssid={}", "x".repeat(33))).is_err());
-    assert!(same_origin(None, Some("192.168.4.1")));
-    assert!(same_origin(Some("http://192.168.4.1"), Some("192.168.4.1:81")));
-    assert!(!same_origin(Some("https://evil.example"), Some("192.168.4.1")));
-    assert!(!same_origin(Some("null"), Some("192.168.4.1")));
-    assert_eq!(json_esc("a\"b\\c\n"), "a\\\"b\\\\c ");
-    assert!(page().starts_with("<!doctype html>") && page().trim_end().ends_with("</html>"));
+pub fn self_test() -> Result<()> {
+    ensure!(form_arg("cam=http%3A%2F%2Fa&ssid=My+Net&pass=", "ssid") == "My Net", "form decoding");
+    ensure!(url_decode("caf%C3%A9%2") == "café%2", "URL decoding");
+    let f = validate("cam=192.168.4.200%2Fstream&ssid=Home&pass=&appass=");
+    let want = Form { cam: "http://192.168.4.200/stream".into(), ssid: "Home".into(), pass: "".into(), ap_pass: "".into() };
+    ensure!(f == Ok(want), "a good form gave {f:?}");
+    ensure!(validate("cam=ftp%3A%2F%2Fx").is_err(), "ftp camera accepted");
+    ensure!(validate("pass=short").is_err(), "short Wi-Fi password accepted");
+    ensure!(validate("appass=12345678").is_ok(), "good tank password refused");
+    ensure!(validate(&format!("ssid={}", "x".repeat(33))).is_err(), "33-character Wi-Fi name accepted");
+    ensure!(same_origin(None, Some("192.168.4.1")), "no-Origin request refused");
+    ensure!(same_origin(Some("http://192.168.4.1"), Some("192.168.4.1:81")), "own page refused");
+    ensure!(!same_origin(Some("https://evil.example"), Some("192.168.4.1")), "other site accepted");
+    ensure!(!same_origin(Some("null"), Some("192.168.4.1")), "null origin accepted");
+    ensure!(json_esc("a\"b\\c\n") == "a\\\"b\\\\c ", "JSON escaping");
+    ensure!(page().starts_with("<!doctype html>") && page().trim_end().ends_with("</html>"), "page.h markers moved");
+    Ok(())
 }

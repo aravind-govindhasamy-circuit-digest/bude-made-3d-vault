@@ -9,10 +9,10 @@ for the L298N (`const L298N: bool = true;` in `src/drive.rs`).
 Not ported: mDNS (`boxtank-xx.local`). On home Wi-Fi, open the tank by the IP
 address the serial log prints.
 
-> Status, Dec 26 2026: builds; not flashed yet and not driven with motors.
-> At every boot it checks the WebSocket handshake against RFC 6455's example,
-> the drive maths, the settings checks and the page, and stops with a message
-> if any check fails.
+> Status, Dec 26 2026: **flashed and booting on the BOX-3.** The boot log shows
+> the self-test passing, the HTTP server up and BoxTank-EA on 192.168.4.1. A
+> Wi-Fi scan from the PC sees it as WPA2-Personal on channel 1. Not yet tried
+> from a phone, and not driven with motors.
 
 ## How it's built
 
@@ -33,6 +33,22 @@ motors running:
   dropped, and the newest phone takes over.
 - **ESP-IDF's HTTP server** runs the page and settings in its own task.
 - **An `aux` thread** reads the RC522 and rejoins home Wi-Fi if it drops.
+
+## Errors
+
+There's no try/catch in Rust: errors are values (`Result`), passed up with `?`
+and handled where something sensible can be done. Nothing in the firmware can
+panic while running (no `unwrap`, `expect` or `assert`):
+- **Start-up** (`run()` in main.rs): any error is logged, then the chip restarts
+  after 3 s. The motors are braked before anything else starts.
+- **Self-test fails:** the motors stay braked, the error repeats in the log every
+  5 s, and nothing else starts. No restart loop.
+- **While running:** each thread handles its own errors and carries on. A motor
+  error is logged once, a dropped phone just disconnects, a failed save tells the
+  phone "Could not save". Locks use `lock()`, which never panics.
+- **If a thread dies anyway,** its commands stop arriving and the failsafe brakes
+  within 300 ms. If the drive loop itself stalls, the watchdog resets the chip.
+- `cargo clippy` is clean.
 
 ## Security
 
@@ -64,7 +80,7 @@ Read with `esptool v5.3.1 chip-id` over the BOX-3's own USB-C port:
 | Radio | Wi-Fi, Bluetooth 5 (LE) |
 | PSRAM | 16 MB embedded, 1.8 V (`AP_1v8`) |
 | Crystal | 40 MHz |
-| Flash | 16 MB (Espressif's spec for the BOX-3; not read from this board) |
+| Flash | 16 MB, GigaDevice (read by espflash and the bootloader) |
 | USB | Native USB-Serial/JTAG: "USB Serial Device" VID 303A, PID 1001 (COM9 on this PC) |
 | Tank ID | EA, from the Wi-Fi MAC, so the network is **BoxTank-EA** on channel 1 |
 
@@ -96,7 +112,7 @@ Rust toolchain `esp` (installed with espup; `~/export-esp.ps1`), `ldproxy` and
 ```
 
 It loads both environments, builds in release, flashes with `partitions.csv`
-(a 3 MB app) and opens the serial monitor. The first build compiles ESP-IDF and
+(a 3 MB app; this firmware is 1.1 MB) and opens the serial monitor. The first build compiles ESP-IDF and
 takes about 10 minutes.
 
 Three things that look odd but are needed:

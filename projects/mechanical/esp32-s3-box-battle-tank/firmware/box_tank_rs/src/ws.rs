@@ -8,10 +8,11 @@ use std::io::{ErrorKind, Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::time::{Duration, Instant};
 
-use anyhow::Result;
+use anyhow::{ensure, Result};
 use log::{info, warn};
 
 use crate::drive::{Shared, MAXD};
+use crate::lock;
 use crate::web::same_origin;
 
 const MAX_BUF: usize = 256;
@@ -42,7 +43,7 @@ fn serve(listener: TcpListener, shared: Shared, id: u8) -> ! {
                 Ok(s) => {
                     info!("phone connected ({peer})");
                     client = Some(Client { s, buf: Vec::new(), last_rx: Instant::now() });
-                    let mut st = shared.lock().unwrap();
+                    let mut st = lock(&shared);
                     (st.phone, st.x, st.y, st.last_cmd) = (true, 0, 0, None);
                 }
                 Err(why) => warn!("refused a WebSocket from {peer}: {why}"),
@@ -55,7 +56,7 @@ fn serve(listener: TcpListener, shared: Shared, id: u8) -> ! {
                 Ok(msgs) => {
                     for m in msgs {
                         if let Some((x, y)) = parse_cmd(&m) {
-                            let mut st = shared.lock().unwrap();
+                            let mut st = lock(&shared);
                             (st.x, st.y, st.last_cmd) = (x, y, Some(Instant::now()));
                         }
                     }
@@ -65,7 +66,7 @@ fn serve(listener: TcpListener, shared: Shared, id: u8) -> ! {
             if gone.is_none() && t_status.elapsed() >= Duration::from_millis(200) {
                 t_status = Instant::now();
                 let js = {
-                    let st = shared.lock().unwrap();
+                    let st = lock(&shared);
                     format!(
                         "{{\"id\":\"{id:02X}\",\"l\":{},\"r\":{},\"fs\":{}}}",
                         st.l * 100 / MAXD,
@@ -81,7 +82,7 @@ fn serve(listener: TcpListener, shared: Shared, id: u8) -> ! {
         if let Some(why) = gone {
             info!("phone gone ({why})");
             client = None;
-            shared.lock().unwrap().phone = false;
+            lock(&shared).phone = false;
         }
         std::thread::sleep(Duration::from_millis(2));
     }
@@ -212,11 +213,15 @@ fn parse_cmd(msg: &str) -> Option<(i32, i32)> {
     Some((x.clamp(-100, 100), y.clamp(-100, 100)))
 }
 
-pub fn self_test() {
+pub fn self_test() -> Result<()> {
     // RFC 6455's own example key and answer.
-    assert_eq!(accept_key("dGhlIHNhbXBsZSBub25jZQ=="), "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=");
-    assert_eq!((base64(b"a"), base64(b"ab"), base64(b"abc")), ("YQ==".into(), "YWI=".into(), "YWJj".into()));
-    assert_eq!(parse_cmd("35,-180,0"), Some((35, -100)));
-    assert_eq!(parse_cmd("35,abc,0"), None);
-    assert_eq!(header("GET / HTTP/1.1\r\nsec-websocket-key: k1 \r\n\r\n", "Sec-WebSocket-Key"), Some("k1"));
+    let k = accept_key("dGhlIHNhbXBsZSBub25jZQ==");
+    ensure!(k == "s3pPLMBiTxaQ9kYGzzhZRbK+xOo=", "WebSocket accept key gave {k}");
+    let b = (base64(b"a"), base64(b"ab"), base64(b"abc"));
+    ensure!(b == ("YQ==".into(), "YWI=".into(), "YWJj".into()), "base64 gave {b:?}");
+    ensure!(parse_cmd("35,-180,0") == Some((35, -100)), "command not clamped");
+    ensure!(parse_cmd("35,abc,0").is_none(), "bad command accepted");
+    let h = header("GET / HTTP/1.1\r\nsec-websocket-key: k1 \r\n\r\n", "Sec-WebSocket-Key");
+    ensure!(h == Some("k1"), "header lookup gave {h:?}");
+    Ok(())
 }

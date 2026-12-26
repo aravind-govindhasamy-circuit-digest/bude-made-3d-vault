@@ -16,10 +16,10 @@ mod web;
 mod ws;
 
 use std::net::Ipv4Addr;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
-use anyhow::Result;
+use anyhow::{anyhow, Result};
 use esp_idf_svc::eventloop::EspSystemEventLoop;
 use esp_idf_svc::hal::gpio::PinDriver;
 use esp_idf_svc::hal::ledc::{config::TimerConfig, LedcDriver, LedcTimerDriver, Resolution};
@@ -34,7 +34,7 @@ use esp_idf_svc::sys;
 use esp_idf_svc::wifi::{
     AccessPointConfiguration, AuthMethod, ClientConfiguration, Configuration, EspWifi, WifiDriver,
 };
-use log::{info, warn};
+use log::{error, info, warn};
 use mfrc522::comm::blocking::spi::SpiInterface;
 use mfrc522::Mfrc522;
 
@@ -44,9 +44,25 @@ use mfrc522::Mfrc522;
 //   RC522: SDA/CS 9, SCK 40, MOSI 41, MISO 42, RST to 3V3
 // Never use GPIO 19/20 (USB) or 43/44 (serial).
 
-fn main() -> Result<()> {
+/// Locks a mutex even if a thread panicked while holding it. The data behind these
+/// locks (numbers and strings) is always valid, so a poisoned lock is no reason to stop.
+pub fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+fn main() {
     sys::link_patches();
     esp_idf_svc::log::EspLogger::initialize_default();
+    // Every start-up error lands here instead of panicking. The motors were braked
+    // first thing (or never started); restart and try again rather than sit half-up.
+    if let Err(e) = run() {
+        error!("start-up failed: {e:#}. Restarting in 3 s");
+        std::thread::sleep(Duration::from_secs(3));
+        unsafe { sys::esp_restart() };
+    }
+}
+
+fn run() -> Result<()> {
     let p = Peripherals::take()?;
 
     // Motors braked first thing.
@@ -66,15 +82,20 @@ fn main() -> Result<()> {
     };
     drive::apply(&mut left, &mut right, 0, 0)?;
 
-    // Fails loudly at boot if the protocol, drive maths, checks or page are ever broken.
-    drive::self_test();
-    ws::self_test();
-    web::self_test();
+    // Catches a broken build before anything moves. On failure the motors stay braked
+    // and the error repeats in the log; no restart loop, nothing else starts.
+    if let Err(e) = drive::self_test().and_then(|_| ws::self_test()).and_then(|_| web::self_test()) {
+        loop {
+            drive::apply(&mut left, &mut right, 0, 0).ok();
+            error!("SELF-TEST FAILED: {e:#}. Motors braked. Fix the firmware and flash again.");
+            std::thread::sleep(Duration::from_secs(5));
+        }
+    }
     info!("self-test passed");
 
     // ID from the chip's MAC, 1..254
     let mut mac = [0u8; 6];
-    unsafe { sys::esp_read_mac(mac.as_mut_ptr(), sys::esp_mac_type_t_ESP_MAC_WIFI_STA) };
+    sys::esp!(unsafe { sys::esp_read_mac(mac.as_mut_ptr(), sys::esp_mac_type_t_ESP_MAC_WIFI_STA) })?;
     let id = 1 + ((mac[3] ^ mac[4] ^ mac[5]) as u32 % 254) as u8;
     let name = format!("BoxTank-{id:02X}");
 
@@ -98,12 +119,12 @@ fn main() -> Result<()> {
         ap_netif,
     )?;
     let (home_ssid, home_pass, ap_pass) = {
-        let s = settings.lock().unwrap();
+        let s = lock(&settings);
         (s.ssid.clone(), s.pass.clone(), s.ap_pass.clone())
     };
     let ap = AccessPointConfiguration {
-        ssid: name.as_str().try_into().unwrap(),
-        password: ap_pass.as_str().try_into().unwrap(),
+        ssid: name.as_str().try_into().map_err(|_| anyhow!("tank name too long"))?,
+        password: ap_pass.as_str().try_into().map_err(|_| anyhow!("tank password too long"))?,
         channel: 1 + (id % 3) * 5, // spread tanks over channels 1, 6 and 11
         auth_method: AuthMethod::WPA2Personal,
         max_connections: 3, // phone + camera + spare
@@ -121,17 +142,22 @@ fn main() -> Result<()> {
         wifi.set_configuration(&Configuration::Mixed(sta, ap))?;
     }
     wifi.start()?;
-    unsafe { sys::esp_wifi_set_ps(sys::wifi_ps_type_t_WIFI_PS_NONE) }; // steadier latency for driving
+    // No Wi-Fi power save: steadier latency for driving. Not fatal if refused.
+    if let Err(e) = sys::esp!(unsafe { sys::esp_wifi_set_ps(sys::wifi_ps_type_t_WIFI_PS_NONE) }) {
+        warn!("Wi-Fi power save still on: {e}");
+    }
     if !home_ssid.is_empty() {
         // Join home Wi-Fi first (up to 10 s, motors braked). The tank's own network stays
         // up but moves to the home network's channel (a radio limit of AP + station).
-        wifi.connect().ok();
+        if let Err(e) = wifi.connect() {
+            warn!("home Wi-Fi: {e}");
+        }
         let t = Instant::now();
         while t.elapsed() < Duration::from_secs(10) && !wifi.is_up().unwrap_or(false) {
             std::thread::sleep(Duration::from_millis(250));
         }
     }
-    settings.lock().unwrap().sta_ip = sta_ip(&wifi);
+    lock(&settings).sta_ip = sta_ip(&wifi);
 
     // HTTP: the page, settings and the last RFID card.
     let card: web::Card = Default::default();
@@ -162,10 +188,10 @@ fn main() -> Result<()> {
             None
         }
     };
-    card.lock().unwrap().reader = rfid.is_some();
+    lock(&card).reader = rfid.is_some();
 
     {
-        let s = settings.lock().unwrap();
+        let s = lock(&settings);
         let (mut ch, mut second) = (0u8, 0);
         unsafe { sys::esp_wifi_get_channel(&mut ch, &mut second) };
         info!("{name} (ID {id:02X}), Wi-Fi channel {ch}");
@@ -195,7 +221,7 @@ fn main() -> Result<()> {
                 if let Ok(uid) = r.reqa().and_then(|atqa| r.select(&atqa)) {
                     let hex: String = uid.as_bytes().iter().map(|b| format!("{b:02X}")).collect();
                     r.hlta().ok();
-                    let mut c = card.lock().unwrap();
+                    let mut c = lock(&card);
                     if hex != c.id || c.at.is_none_or(|t| t.elapsed() > Duration::from_secs(2)) {
                         info!("card: {hex}");
                     }
@@ -207,7 +233,7 @@ fn main() -> Result<()> {
                 if !wifi.is_connected().unwrap_or(false) {
                     wifi.connect().ok();
                 }
-                s.lock().unwrap().sta_ip = sta_ip(&wifi);
+                lock(&s).sta_ip = sta_ip(&wifi);
             }
             std::thread::sleep(Duration::from_millis(100));
         }
