@@ -258,6 +258,47 @@ the cable and 22.5 W total. Starting or pushing against a wall can briefly ask
 for more than 2.22 A; the firmware's soft start helps. If the bank cuts out
 when you drive off, keep the slider lower.
 
+## Option D: one L298N, BOX powered straight by USB-C (added Dec 26)
+
+The build started on Dec 26: one L298N for all four motors, and the BOX on its
+own USB-C power. Options A, B and C above still stand.
+
+![Work in progress: one L298N on the 4WD chassis with the BOX DOCK](photos/4wd-one-l298n-dec26.jpg)
+
+**Motors:** both left motors share OUT1/OUT2, both right motors share OUT3/OUT4.
+
+| L298N pin | DOCK GPIO |
+|---|---|
+| ENA | 10 |
+| IN1 | 11 |
+| IN2 | 12 |
+| ENB | 13 |
+| IN3 | 14 |
+| IN4 | 21 (the other header) |
+
+That is 6 signal wires. ENA and ENB jumpers off. These are the same pins as
+before, so the firmware needs only `#define MOTOR_DRIVER_L298N 1`.
+
+**Power**
+
+| From | To |
+|---|---|
+| Bank USB-A, 5 V | DOCK USB-C (powers the BOX) |
+| Motor supply +, 7 to 9 V (XL6009 from option B, or the 9 V trigger from option C) | L298N **12V** |
+| Motor supply - | L298N **GND** |
+| DOCK header GND | L298N **GND** (shared ground, needed for the signals) |
+| Nothing | L298N **+5V** (leave empty, 5V-EN jumper on) |
+
+- The DOCK headers have only 3V3 and GND, no 5 V input. **Never put 5 V or the
+  motor supply on a 3V3 pin.**
+- Terminal order on this common L298N board is 12V, GND, +5V, with 12V beside
+  OUT1/OUT2 and +5V beside the ENA/IN pins. Read the print on your board first.
+- One L298N channel is rated 2 A and now carries two motors. Don't hold the
+  tank stalled against a wall, and check the heatsink after a few minutes.
+
+Not run yet: the wiring is unfinished in the photo and the firmware is still
+not compiled.
+
 ## Where things sit (no printing needed)
 
 The kit's plates are full of holes, so everything mounts with M3 screws,
